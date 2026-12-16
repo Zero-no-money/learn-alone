@@ -1,4 +1,5 @@
 import { api } from "./api.js";
+import { icon } from "./icons.js";
 import {
   enhanceAcademicDom,
   escapeHtml,
@@ -11,8 +12,11 @@ export async function renderLessonView(
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
 ) {
   root.innerHTML = `<div class="loading-box">Đang tải bài học...</div>`;
-  let slideOnly = false;
+
+  // "full" | "compact" (collapse university_reference blocks by default) | "slide" (hide university_reference)
+  let viewMode = localStorage.getItem("uet_lesson_mode") || "compact";
   let sidebarTab = "lessons";
+  let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
 
   try {
     const data = await api.getLesson(courseId, lessonId);
@@ -21,35 +25,82 @@ export async function renderLessonView(
     const recallStates = { ...(progress.activeRecallStates || {}) };
     const refsById = Object.fromEntries((course.references || []).map((r) => [r.id, r]));
 
+    // Track which lesson groups in left sidebar are expanded (only current lesson expanded initially)
+    const expandedLessons = new Set([lesson.id]);
+
     const paint = async () => {
       const sidebarLessonsHtml = (course.lessons || [])
         .map((l) => {
           const isCurrent = l.id === lesson.id;
-          const secsDone = (l.sections || []).filter((s) => completedSet.has(`${l.id}::${s.id}`)).length;
+          const isOpen = expandedLessons.has(l.id);
+          const secs = l.sections || [];
+          const secsDone = secs.filter((s) => completedSet.has(`${l.id}::${s.id}`)).length;
+          const subLinks = secs
+            .map((s) => {
+              const done = completedSet.has(`${l.id}::${s.id}`);
+              return `
+                <a class="nav-sublink" data-sub-key="${escapeHtml(l.id)}::${escapeHtml(s.id)}"
+                   href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}?section=${encodeURIComponent(s.id)}">
+                  <span class="status-dot ${done ? "done" : ""}"></span>
+                  <span>${escapeHtml(s.title)}</span>
+                </a>
+              `;
+            })
+            .join("");
+
           return `
-            <a class="sidebar-lesson-link ${isCurrent ? "active" : ""}"
-               href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
-              <div>${escapeHtml(l.title)}</div>
-              <div style="font-size:0.76rem;color:var(--text-muted);">${secsDone}/${l.sectionCount} mục • ~${l.estimatedMinutes || 20} phút</div>
-            </a>
+            <div class="nav-group ${isCurrent ? "current" : ""} ${isOpen ? "" : "collapsed"}" data-group-lid="${escapeHtml(l.id)}">
+              <div class="nav-group-header">
+                <button class="nav-group-toggle" type="button" data-toggle-lid="${escapeHtml(l.id)}"
+                        aria-label="${isOpen ? "Thu gọn" : "Mở rộng"}" aria-expanded="${isOpen}">
+                  ${icon(isOpen ? "chevronDown" : "chevronRight")}
+                </button>
+                <a class="nav-group-link" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
+                  ${escapeHtml(l.title)}
+                </a>
+                <span class="nav-group-count" data-count-lid="${escapeHtml(l.id)}">${secsDone}/${l.sectionCount}</span>
+              </div>
+              <div class="nav-sublist">${subLinks}</div>
+            </div>
           `;
         })
         .join("");
 
-      const coverageHtml = (course.coverageMap || []).length
-        ? (course.coverageMap || [])
+      // Group Coverage Map by PDF file inside collapsible <details>
+      const covByPdf = new Map();
+      (course.coverageMap || []).forEach((c) => {
+        const key = c.pdfFile || "Tài liệu PDF";
+        if (!covByPdf.has(key)) covByPdf.set(key, []);
+        covByPdf.get(key).push(c);
+      });
+
+      const coverageHtml = covByPdf.size
+        ? Array.from(covByPdf.entries())
             .map(
-              (c) => `
-              <div class="coverage-item">
-                <div><strong>${escapeHtml(c.topic)}</strong></div>
-                <div style="color:var(--text-muted);">${escapeHtml(c.pdfFile)} • <span class="mono">${escapeHtml(c.pageRange)}</span></div>
-                <a href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(c.lessonId)}?section=${encodeURIComponent(c.sectionId || "")}"
-                   style="font-size:0.78rem;">→ Đi tới mục bài học</a>
-              </div>
+              ([pdfName, items], idx) => `
+              <details class="cov-group" ${idx === 0 ? "open" : ""}>
+                <summary>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHtml(pdfName)}">${escapeHtml(pdfName)}</span>
+                  <span class="tag">${items.length}</span>
+                </summary>
+                <div class="cov-list">
+                  ${items
+                    .map(
+                      (c) => `
+                      <a class="cov-row"
+                         href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(c.lessonId)}?section=${encodeURIComponent(c.sectionId || "")}">
+                        <span class="cov-pages">${escapeHtml(c.pageRange)}</span>
+                        <span>${escapeHtml(c.topic)}</span>
+                      </a>
+                    `
+                    )
+                    .join("")}
+                </div>
+              </details>
             `
             )
             .join("")
-        : `<div style="font-size:0.84rem;color:var(--text-muted);">Chưa có bảng Coverage Map.</div>`;
+        : `<div style="font-size:0.82rem;color:var(--text-muted);padding:8px;">Chưa có bảng Coverage Map.</div>`;
 
       const sectionsHtml = (lesson.sections || [])
         .map((sec) => {
@@ -57,60 +108,64 @@ export async function renderLessonView(
           const isDone = completedSet.has(secKey);
 
           const visibleBlocks = (sec.blocks || []).filter(
-            (b) => !slideOnly || b.sourceType === "slide"
+            (b) => viewMode !== "slide" || b.sourceType === "slide"
           );
+
           const blocksHtml = visibleBlocks.length
             ? visibleBlocks
                 .map((blk) => {
                   const isSlide = blk.sourceType === "slide";
-                  const badgeHtml = isSlide
-                    ? `<span class="tag tag-slide">[Trong slide lớp] ${escapeHtml(blk.slidePages || "")}</span>`
-                    : `<span class="tag tag-ref">[Mở rộng chuẩn ĐH]</span>`;
-                  const refLinks = !isSlide
+                  const startCollapsed = !isSlide && viewMode === "compact";
+                  const metaLeft = isSlide
+                    ? `<span class="source-dot slide"></span>
+                       <span class="tag tag-slide">Slide lớp • ${escapeHtml(blk.slidePages || "")}</span>`
+                    : `<span class="source-dot ref"></span>
+                       <span class="tag tag-ref">Mở rộng chuẩn ĐH</span>`;
+
+                  const refSummary = !isSlide
                     ? (blk.referenceIds || [])
-                        .map((rid) => {
-                          const r = refsById[rid];
-                          if (!r) return `<code>${escapeHtml(rid)}</code>`;
-                          return r.url
-                            ? `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.title)}</a>`
-                            : `<span>${escapeHtml(r.title)}</span>`;
-                        })
-                        .join(" • ")
-                    : escapeHtml(blk.sourceFile || "");
+                        .map((rid) => refsById[rid]?.title || rid)
+                        .join(" · ")
+                    : "";
+
+                  const toggleBtn = !isSlide
+                    ? `<button class="btn btn-ghost btn-xs btn-toggle-block" type="button">
+                         ${startCollapsed ? "Mở xem chi tiết" : "Thu gọn"}
+                       </button>`
+                    : "";
 
                   return `
-                    <div class="content-block ${escapeHtml(blk.sourceType)}">
+                    <div class="content-block ${escapeHtml(blk.sourceType)} ${startCollapsed ? "block-collapsed" : ""}">
                       <div class="block-meta">
-                        ${badgeHtml}
-                        <span style="color:var(--text-muted);">${refLinks}</span>
+                        <div class="block-meta-left">
+                          ${metaLeft}
+                          ${refSummary ? `<span style="color:var(--text-muted);">${escapeHtml(refSummary)}</span>` : ""}
+                        </div>
+                        ${toggleBtn}
                       </div>
-                      <div class="md-body">${renderMarkdownHtml(blk.markdown)}</div>
+                      <div class="block-content-wrap md-body">${renderMarkdownHtml(blk.markdown)}</div>
                     </div>
                   `;
                 })
                 .join("")
-            : `<div class="empty-box" style="padding:14px;">Mục này chỉ có kiến thức mở rộng chuẩn ĐH (đang bật chế độ chỉ xem slide lớp).</div>`;
+            : `<div class="empty-box" style="padding:16px;">Mục này chỉ có phần mở rộng chuẩn ĐH (đang bật chế độ Chỉ Slide).</div>`;
 
           const visibleDiagrams = (sec.diagrams || []).filter(
-            (d) => !slideOnly || d.sourceType === "slide"
+            (d) => viewMode !== "slide" || d.sourceType === "slide"
           );
           const diagramsHtml = visibleDiagrams
             .map((d) => {
               if (d.kind === "mermaid") {
                 return `
                   <div class="diagram-card">
-                    <div class="diagram-title">📐 ${escapeHtml(d.title || "Sơ đồ minh họa")}</div>
+                    <div class="diagram-title">${icon("layers")} <span>${escapeHtml(d.title || "Sơ đồ minh họa")}</span></div>
                     <div class="mermaid-box" data-mermaid-code="${escapeHtml(d.code || "")}">Đang vẽ sơ đồ...</div>
                     ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)}</div>` : ""}
                   </div>
                 `;
               }
               if (typeof d.assetPath !== "string" || !d.assetPath.trim()) {
-                return `
-                  <div class="diagram-card">
-                    <div class="warning-banner">Thiếu đường dẫn hình minh họa (<code>assetPath</code>) cho sơ đồ "${escapeHtml(d.title || "")}".</div>
-                  </div>
-                `;
+                return `<div class="warning-banner">Thiếu đường dẫn ảnh cho "${escapeHtml(d.title || "")}".</div>`;
               }
               const imgUrl = `/assets/${encodeURIComponent(courseId)}/${d.assetPath
                 .split("/")
@@ -118,9 +173,9 @@ export async function renderLessonView(
                 .join("/")}`;
               return `
                 <div class="diagram-card">
-                  <div class="diagram-title">🖼️ ${escapeHtml(d.title || "Hình minh họa")}</div>
+                  <div class="diagram-title">${icon("image")} <span>${escapeHtml(d.title || "Hình minh họa")}</span></div>
                   <img class="study-image" src="${imgUrl}" alt="${escapeHtml(d.title || "")}" data-caption="${escapeHtml(d.caption || d.title || "")}" />
-                  ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)} (bấm ảnh để phóng to)</div>` : ""}
+                  ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)} • bấm để phóng to</div>` : ""}
                 </div>
               `;
             })
@@ -128,8 +183,8 @@ export async function renderLessonView(
 
           const tipsHtml = (sec.examTips || []).length
             ? `<div class="tips-box">
-                <strong>🎯 Lưu ý đi thi UET:</strong>
-                <ul style="margin:6px 0 0;padding-left:20px;">
+                <div class="tips-header">${icon("lightbulb")} <span>Lưu ý đi thi UET</span></div>
+                <ul>
                   ${sec.examTips.map((t) => `<li class="md-body">${renderMarkdownHtml(t)}</li>`).join("")}
                 </ul>
               </div>`
@@ -141,27 +196,34 @@ export async function renderLessonView(
               const curStatus = recallStates[rKey] || "";
               const statusTag =
                 curStatus === "understood"
-                  ? `<span class="tag tag-success">✓ Đã hiểu</span>`
+                  ? `<span class="tag tag-success">${icon("check")} Đã hiểu</span>`
                   : curStatus === "needs_review"
-                  ? `<span class="tag tag-danger">⚠ Đã thêm vào Sổ lỗi sai</span>`
-                  : `<span class="tag">Chưa kiểm tra</span>`;
+                  ? `<span class="tag tag-danger">${icon("alertCircle")} Đã lưu lỗi sai</span>`
+                  : `<span class="tag">Kiểm tra nhanh</span>`;
+
               return `
                 <div class="recall-card" data-sec-id="${escapeHtml(sec.id)}" data-recall-id="${escapeHtml(ar.id)}">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                    <strong>🧠 Active Recall — Kiểm tra hiểu bản chất</strong>
+                  <div class="recall-header">
+                    <span style="display:inline-flex;align-items:center;gap:6px;">${icon("sparkles")} Active Recall</span>
                     <span class="recall-status-slot">${statusTag}</span>
                   </div>
-                  <div class="md-body" style="margin-bottom:8px;">${renderMarkdownHtml(ar.question)}</div>
-                  ${ar.hint ? `<details style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;"><summary style="cursor:pointer;">Gợi ý nhỏ</summary><div>${renderMarkdownHtml(ar.hint)}</div></details>` : ""}
-                  <textarea class="recall-thought" rows="2" placeholder="Tự thử trả lời hoặc ghi lại ý chính của bạn trước khi xem đáp án..."></textarea>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-                    <button class="btn btn-secondary btn-sm btn-reveal-recall" type="button">Xem đáp án & giải thích</button>
+                  <div class="md-body" style="margin-bottom:10px;">${renderMarkdownHtml(ar.question)}</div>
+                  <div class="recall-actions-bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <button class="btn btn-secondary btn-xs btn-open-recall" type="button">Tự trả lời &amp; xem đáp án</button>
+                    ${ar.hint ? `<button class="btn btn-ghost btn-xs btn-show-hint" type="button">Gợi ý</button>` : ""}
                   </div>
-                  <div class="recall-answer hidden" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--recall-border);">
+                  ${ar.hint ? `<div class="recall-hint hidden" style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);">${renderMarkdownHtml(ar.hint)}</div>` : ""}
+                  <div class="recall-work hidden" style="margin-top:10px;">
+                    <textarea class="recall-thought" rows="2" placeholder="Ghi nhanh ý chính của bạn trước khi mở đáp án..."></textarea>
+                    <div style="margin-top:8px;">
+                      <button class="btn btn-primary btn-xs btn-reveal-recall" type="button">Hiện đáp án chuẩn</button>
+                    </div>
+                  </div>
+                  <div class="recall-answer hidden" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border-strong);">
                     <div class="md-body">${renderMarkdownHtml(ar.answerMarkdown)}</div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
-                      <button class="btn btn-success btn-sm btn-mark-recall" data-status="understood" type="button">✓ Đã hiểu vững</button>
-                      <button class="btn btn-danger btn-sm btn-mark-recall" data-status="needs_review" type="button">⚠ Cần ôn lại (lưu Sổ lỗi sai)</button>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                      <button class="btn btn-success btn-xs btn-mark-recall" data-status="understood" type="button">${icon("check")} Đã hiểu vững</button>
+                      <button class="btn btn-danger btn-xs btn-mark-recall" data-status="needs_review" type="button">${icon("alertCircle")} Lưu Sổ lỗi sai</button>
                     </div>
                   </div>
                 </div>
@@ -170,17 +232,12 @@ export async function renderLessonView(
             .join("");
 
           return `
-            <section class="card section-card" id="sec-${escapeHtml(sec.id)}">
+            <section class="section-card" id="sec-${escapeHtml(sec.id)}">
               <div class="section-header">
-                <div>
-                  <h2>${escapeHtml(sec.title)}</h2>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-                    ${(sec.conceptTags || []).map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`).join("")}
-                  </div>
-                </div>
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+                <h2>${escapeHtml(sec.title)}</h2>
+                <label class="complete-toggle ${isDone ? "checked" : ""}">
                   <input type="checkbox" class="sec-complete-cb" data-sec-id="${escapeHtml(sec.id)}" ${isDone ? "checked" : ""} />
-                  Hoàn thành mục
+                  <span>${isDone ? "Đã học" : "Đánh dấu xong"}</span>
                 </label>
               </div>
               ${blocksHtml}
@@ -192,70 +249,88 @@ export async function renderLessonView(
         })
         .join("");
 
+      const objectivesHtml = (lesson.objectives || []).length
+        ? `<details class="quiet-details">
+            <summary>
+              <span>Mục tiêu bài học (${lesson.objectives.length})</span>
+              ${icon("chevronDown")}
+            </summary>
+            <div class="quiet-details-body">
+              <ul style="margin:0;padding-left:18px;">
+                ${lesson.objectives.map((o) => `<li class="md-body" style="margin-bottom:4px;">${renderMarkdownHtml(o)}</li>`).join("")}
+              </ul>
+            </div>
+          </details>`
+        : "";
+
       const refsFooterHtml = (course.references || []).length
-        ? `<section class="card">
-            <h3 style="margin:0 0 10px;">📚 Nguồn tham khảo chuẩn đại học của môn</h3>
-            <ul style="margin:0;padding-left:20px;font-size:0.9rem;">
-              ${(course.references || [])
-                .map(
-                  (r) =>
-                    `<li style="margin-bottom:6px;">
-                      <strong>${escapeHtml(r.title)}</strong>${r.authorOrOrg ? ` — ${escapeHtml(r.authorOrOrg)}` : ""}
-                      ${r.url ? ` (<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Mở nguồn</a>)` : ""}
-                      ${r.note ? `<div style="color:var(--text-muted);font-size:0.84rem;">${escapeHtml(r.note)}</div>` : ""}
-                    </li>`
-                )
-                .join("")}
-            </ul>
-          </section>`
+        ? `<details class="quiet-details">
+            <summary>
+              <span>Nguồn tham khảo chuẩn đại học (${course.references.length})</span>
+              ${icon("chevronDown")}
+            </summary>
+            <div class="quiet-details-body">
+              <ul style="margin:0;padding-left:18px;">
+                ${(course.references || [])
+                  .map(
+                    (r) =>
+                      `<li style="margin-bottom:6px;">
+                        <strong>${escapeHtml(r.title)}</strong>${r.authorOrOrg ? ` — ${escapeHtml(r.authorOrOrg)}` : ""}
+                        ${r.url ? ` · <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Mở nguồn ${icon("externalLink")}</a>` : ""}
+                      </li>`
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          </details>`
         : "";
 
       root.innerHTML = `
-        <div class="page-header">
-          <div>
-            <div style="font-size:0.86rem;color:var(--text-muted);margin-bottom:4px;">
-              <a href="#/">← Môn học</a> / <span class="mono">${escapeHtml(course.code)}</span> ${escapeHtml(course.title)}
+        <div class="lesson-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}">
+          <aside class="sidebar-wrap">
+            <button id="btn-expand-sidebar" class="icon-btn sidebar-rail-btn" type="button" title="Mở mục lục" aria-label="Mở mục lục">
+              ${icon("panelLeftOpen")}
+            </button>
+            <div class="sidebar-panel">
+              <div class="sidebar-top">
+                <div class="sidebar-tabs">
+                  <button class="sidebar-tab ${sidebarTab === "lessons" ? "active" : ""}" data-tab="lessons" type="button">Mục lục</button>
+                  <button class="sidebar-tab ${sidebarTab === "coverage" ? "active" : ""}" data-tab="coverage" type="button">Độ phủ PDF</button>
+                </div>
+                <button id="btn-collapse-sidebar" class="icon-btn" type="button" title="Thu gọn thanh bên" aria-label="Thu gọn thanh bên">
+                  ${icon("panelLeftClose")}
+                </button>
+              </div>
+              ${sidebarTab === "lessons" ? sidebarLessonsHtml : coverageHtml}
             </div>
-            <h1>${escapeHtml(lesson.title)}</h1>
-            <p>${escapeHtml(lesson.summary || "")}</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="#/course/${encodeURIComponent(courseId)}/exams">📝 Vào phòng thi thử</a>
-          </div>
-        </div>
-
-        <div class="lesson-layout">
-          <aside class="card sidebar">
-            <div class="tabs">
-              <button class="tab-btn ${sidebarTab === "lessons" ? "active" : ""}" data-tab="lessons" type="button">Bài học</button>
-              <button class="tab-btn ${sidebarTab === "coverage" ? "active" : ""}" data-tab="coverage" type="button">Độ phủ PDF</button>
-            </div>
-            ${sidebarTab === "lessons" ? sidebarLessonsHtml : coverageHtml}
           </aside>
 
-          <div>
-            <div class="card filter-bar">
-              <div style="font-size:0.88rem;">
-                <strong>Chế độ hiển thị kiến thức:</strong>
-                ${slideOnly ? "Đang lọc <strong>chỉ kiến thức trong slide lớp</strong> (ôn gấp)." : "Đang hiện <strong>đầy đủ (Slide lớp + Mở rộng chuẩn ĐH)</strong>."}
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button id="btn-filter-all" class="btn btn-sm ${!slideOnly ? "btn-primary" : "btn-secondary"}" type="button">Đầy đủ</button>
-                <button id="btn-filter-slide" class="btn btn-sm ${slideOnly ? "btn-primary" : "btn-secondary"}" type="button">Chỉ kiến thức slide</button>
+          <div class="lesson-main">
+            <div class="breadcrumb">
+              <a href="#/">${icon("arrowLeft")} Môn học</a>
+              <span>/</span>
+              <span class="mono">${escapeHtml(course.code)}</span>
+            </div>
+
+            <div class="lesson-toolbar">
+              <div>
+                <h1 class="lesson-header-title">${escapeHtml(lesson.title)}</h1>
+                ${lesson.summary ? `<p class="lesson-header-summary">${escapeHtml(lesson.summary)}</p>` : ""}
               </div>
             </div>
 
-            ${
-              (lesson.objectives || []).length
-                ? `<div class="card" style="margin-bottom:18px;">
-                    <strong>Mục tiêu sau bài học:</strong>
-                    <ul style="margin:6px 0 0;padding-left:20px;font-size:0.9rem;">
-                      ${lesson.objectives.map((o) => `<li>${escapeHtml(o)}</li>`).join("")}
-                    </ul>
-                  </div>`
-                : ""
-            }
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+              <div class="segmented" role="group" aria-label="Chế độ xem bài học">
+                <button class="seg-btn ${viewMode === "compact" ? "active" : ""}" data-mode="compact" type="button">Gọn (Thu mở rộng)</button>
+                <button class="seg-btn ${viewMode === "full" ? "active" : ""}" data-mode="full" type="button">Đầy đủ</button>
+                <button class="seg-btn ${viewMode === "slide" ? "active" : ""}" data-mode="slide" type="button">Chỉ Slide</button>
+              </div>
+              <a class="btn btn-primary btn-sm" href="#/course/${encodeURIComponent(courseId)}/exams">
+                ${icon("clipboard")} Luyện đề thi
+              </a>
+            </div>
 
+            ${objectivesHtml}
             ${sectionsHtml}
             ${refsFooterHtml}
           </div>
@@ -265,34 +340,85 @@ export async function renderLessonView(
       enhanceAcademicDom(root);
       await renderMermaidDiagrams(root);
 
+      // Collapse / expand entire sidebar
+      const shell = root.querySelector(".lesson-shell");
+      root.querySelector("#btn-collapse-sidebar")?.addEventListener("click", () => {
+        sidebarCollapsed = true;
+        localStorage.setItem("uet_sidebar_collapsed", "1");
+        shell?.classList.add("sidebar-collapsed");
+      });
+      root.querySelector("#btn-expand-sidebar")?.addEventListener("click", () => {
+        sidebarCollapsed = false;
+        localStorage.setItem("uet_sidebar_collapsed", "0");
+        shell?.classList.remove("sidebar-collapsed");
+      });
+
       // Sidebar tab switch
-      root.querySelectorAll(".tab-btn").forEach((btn) => {
+      root.querySelectorAll(".sidebar-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           sidebarTab = btn.dataset.tab;
           paint();
         });
       });
 
-      // Block-level source filter
-      root.querySelector("#btn-filter-all")?.addEventListener("click", () => {
-        slideOnly = false;
-        paint();
-      });
-      root.querySelector("#btn-filter-slide")?.addEventListener("click", () => {
-        slideOnly = true;
-        paint();
+      // Accordion toggle per lesson group in sidebar (targeted DOM, no full repaint)
+      root.querySelectorAll(".nav-group-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lid = btn.dataset.toggleLid;
+          const group = root.querySelector(`.nav-group[data-group-lid="${CSS.escape(lid)}"]`);
+          if (!group) return;
+          const nowOpen = group.classList.toggle("collapsed") === false;
+          if (nowOpen) expandedLessons.add(lid);
+          else expandedLessons.delete(lid);
+          btn.setAttribute("aria-expanded", String(nowOpen));
+          btn.innerHTML = icon(nowOpen ? "chevronDown" : "chevronRight");
+        });
       });
 
-      // Section completion checkboxes
+      // 3-mode reading control
+      root.querySelectorAll(".seg-btn[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          viewMode = btn.dataset.mode;
+          localStorage.setItem("uet_lesson_mode", viewMode);
+          paint();
+        });
+      });
+
+      // Per-block expand/collapse for university_reference
+      root.querySelectorAll(".btn-toggle-block").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const blk = btn.closest(".content-block");
+          if (!blk) return;
+          const collapsed = blk.classList.toggle("block-collapsed");
+          btn.textContent = collapsed ? "Mở xem chi tiết" : "Thu gọn";
+        });
+      });
+
+      // Section completion checkbox (targeted update + live sidebar sync)
       root.querySelectorAll(".sec-complete-cb").forEach((cb) => {
         cb.addEventListener("change", async () => {
           const secId = cb.dataset.secId;
           const completed = cb.checked;
+          const label = cb.closest(".complete-toggle");
+          const span = label?.querySelector("span");
           try {
             await api.setProgress({ courseId, lessonId: lesson.id, sectionId: secId, completed });
             if (completed) completedSet.add(`${lesson.id}::${secId}`);
             else completedSet.delete(`${lesson.id}::${secId}`);
-            showToast(completed ? "Đã đánh dấu hoàn thành mục." : "Đã bỏ đánh dấu hoàn thành.");
+            label?.classList.toggle("checked", completed);
+            if (span) span.textContent = completed ? "Đã học" : "Đánh dấu xong";
+
+            // Sync sidebar dot & count
+            const subLink = root.querySelector(`.nav-sublink[data-sub-key="${CSS.escape(`${lesson.id}::${secId}`)}"]`);
+            subLink?.querySelector(".status-dot")?.classList.toggle("done", completed);
+            const curLessonSummary = (course.lessons || []).find((x) => x.id === lesson.id);
+            if (curLessonSummary) {
+              const doneCnt = (curLessonSummary.sections || []).filter((s) =>
+                completedSet.has(`${lesson.id}::${s.id}`)
+              ).length;
+              const cntEl = root.querySelector(`[data-count-lid="${CSS.escape(lesson.id)}"]`);
+              if (cntEl) cntEl.textContent = `${doneCnt}/${curLessonSummary.sectionCount}`;
+            }
           } catch (e) {
             cb.checked = !completed;
             showToast(`Lỗi lưu tiến độ: ${e.message}`);
@@ -300,14 +426,19 @@ export async function renderLessonView(
         });
       });
 
-      // Active Recall interactions
+      // Active Recall progressive reveal
       const secById = Object.fromEntries((lesson.sections || []).map((s) => [s.id, s]));
       root.querySelectorAll(".recall-card").forEach((card) => {
-        const revealBtn = card.querySelector(".btn-reveal-recall");
-        const ansBox = card.querySelector(".recall-answer");
-        revealBtn?.addEventListener("click", () => {
-          ansBox?.classList.remove("hidden");
-          revealBtn.classList.add("hidden");
+        card.querySelector(".btn-show-hint")?.addEventListener("click", () => {
+          card.querySelector(".recall-hint")?.classList.toggle("hidden");
+        });
+        card.querySelector(".btn-open-recall")?.addEventListener("click", (e) => {
+          e.currentTarget.classList.add("hidden");
+          card.querySelector(".recall-work")?.classList.remove("hidden");
+        });
+        card.querySelector(".btn-reveal-recall")?.addEventListener("click", (e) => {
+          e.currentTarget.classList.add("hidden");
+          card.querySelector(".recall-answer")?.classList.remove("hidden");
         });
 
         card.querySelectorAll(".btn-mark-recall").forEach((btn) => {
@@ -337,14 +468,14 @@ export async function renderLessonView(
               if (slot) {
                 slot.innerHTML =
                   status === "understood"
-                    ? `<span class="tag tag-success">✓ Đã hiểu</span>`
-                    : `<span class="tag tag-danger">⚠ Đã thêm vào Sổ lỗi sai</span>`;
+                    ? `<span class="tag tag-success">${icon("check")} Đã hiểu</span>`
+                    : `<span class="tag tag-danger">${icon("alertCircle")} Đã lưu lỗi sai</span>`;
               }
               await refreshMistakeBadge();
               showToast(
                 status === "needs_review"
-                  ? "Đã lưu vào Sổ lỗi sai & cập nhật weak-topics.json!"
-                  : "Tuyệt vời! Đã ghi nhận bạn hiểu vững mục này."
+                  ? "Đã lưu vào Sổ lỗi sai & cập nhật weak-topics.json"
+                  : "Đã ghi nhận hiểu vững mục này"
               );
             } catch (e) {
               showToast(`Lỗi lưu Active Recall: ${e.message}`);

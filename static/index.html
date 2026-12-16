@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UET CS Study Hub — Hệ thống Học & Luyện thi KHMT</title>
+  <title>UET CS Study Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css" />
   <link rel="stylesheet" href="/static/styles.css" />
@@ -16,25 +16,20 @@
     <div class="topbar-inner">
       <a class="brand" href="#/">
         <span class="brand-badge">UET</span>
-        <div>
-          <div class="brand-title">CS Study Hub</div>
-          <div class="brand-sub">Khoa học Máy tính • ĐHQGHN</div>
-        </div>
+        <span class="brand-title">CS Study Hub</span>
       </a>
       <nav class="topnav">
         <a href="#/" class="nav-link" data-nav="dashboard">Môn học</a>
         <a href="#/mistakes" class="nav-link" data-nav="mistakes">
           Sổ lỗi sai <span id="nav-mistake-badge" class="badge-pill hidden">0</span>
         </a>
-        <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" title="Chuyển chế độ Sáng/Tối">
-          Chế độ tối
-        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Chuyển chế độ Sáng/Tối" title="Chuyển chế độ Sáng/Tối"></button>
       </nav>
     </div>
   </header>
 
   <main id="app" class="app-shell">
-    <div class="loading-box">Đang tải UET CS Study Hub...</div>
+    <div class="loading-box">Đang tải...</div>
   </main>
 
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">

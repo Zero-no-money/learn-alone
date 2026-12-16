@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { renderDashboard } from "./dashboard.js";
 import { renderExamListView, renderExamRoom } from "./exam_view.js";
+import { icon } from "./icons.js";
 import { renderLessonView } from "./lesson_view.js";
 import { renderMistakesView } from "./mistakes_view.js";
 import { initLightbox } from "./renderer.js";
@@ -35,7 +36,13 @@ function initTheme() {
   const apply = (theme) => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("uet_study_theme", theme);
-    if (btn) btn.textContent = theme === "dark" ? "Chế độ sáng" : "Chế độ tối";
+    if (btn) {
+      const isDark = theme === "dark";
+      btn.innerHTML = icon(isDark ? "sun" : "moon");
+      const label = isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+    }
   };
   const saved = localStorage.getItem("uet_study_theme") || "light";
   apply(saved);

@@ -1,4 +1,5 @@
 import { api } from "./api.js";
+import { icon } from "./icons.js";
 import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
 
 const STATUS_LABELS = {
@@ -33,24 +34,24 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
               const c = courseById[m.courseId];
               const canJump = Boolean(c && m.lessonId && m.lessonExists !== false);
               return `
-                <article class="card section-card" data-mid="${m.id}">
+                <article class="section-card" data-mid="${m.id}">
                   <div class="section-header">
                     <div>
                       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
                         <span class="tag tag-primary mono">${escapeHtml(c?.code || m.courseId)}</span>
                         <span class="tag ${st.cls}">${escapeHtml(st.text)}</span>
-                        <span class="tag">${m.sourceType === "exam" ? "Từ Đề thi" : "Từ Active Recall"}</span>
+                        <span class="tag">${m.sourceType === "exam" ? "Đề thi" : "Active Recall"}</span>
                         ${(m.conceptTags || []).map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`).join("")}
                       </div>
-                      <h3 style="margin:0;font-size:1.05rem;">${escapeHtml(m.title)}</h3>
+                      <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(m.title)}</h3>
                     </div>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                       ${
                         canJump
-                          ? `<a class="btn btn-secondary btn-sm" href="#/course/${encodeURIComponent(m.courseId)}/lesson/${encodeURIComponent(m.lessonId)}?section=${encodeURIComponent(m.sectionId || "")}">📖 Mở bài lý thuyết</a>`
+                          ? `<a class="btn btn-secondary btn-xs" href="#/course/${encodeURIComponent(m.courseId)}/lesson/${encodeURIComponent(m.lessonId)}?section=${encodeURIComponent(m.sectionId || "")}">${icon("book")} Xem lý thuyết</a>`
                           : `<span class="tag" title="Bài học gốc không còn tồn tại">Không tìm thấy bài gốc</span>`
                       }
-                      <select class="select-input mistake-status-sel" data-mid="${m.id}" style="width:auto;padding:6px 10px;font-size:0.82rem;">
+                      <select class="select-input mistake-status-sel" data-mid="${m.id}" style="width:auto;padding:5px 10px;font-size:0.8rem;">
                         <option value="needs_review" ${m.status === "needs_review" ? "selected" : ""}>Chưa khắc phục</option>
                         <option value="reviewing" ${m.status === "reviewing" ? "selected" : ""}>Đang ôn</option>
                         <option value="mastered" ${m.status === "mastered" ? "selected" : ""}>Đã vững</option>
@@ -60,14 +61,17 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
 
                   <div class="md-body">${renderMarkdownHtml(m.promptMarkdown)}</div>
 
-                  <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                    <input type="text" class="text-input mistake-note-edit" data-mid="${m.id}" value="${escapeHtml(m.note || "")}" placeholder="Ghi chú lỗi hay mắc của bạn..." style="flex:1;min-width:220px;" />
-                    <button class="btn btn-ghost btn-sm btn-save-note" data-mid="${m.id}" type="button">Lưu ghi chú</button>
+                  <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <input type="text" class="text-input mistake-note-edit" data-mid="${m.id}" value="${escapeHtml(m.note || "")}" placeholder="Ghi chú lỗi hay mắc..." style="flex:1;min-width:220px;" />
+                    <button class="btn btn-ghost btn-xs btn-save-note" data-mid="${m.id}" type="button">Lưu ghi chú</button>
                   </div>
 
-                  <details style="margin-top:12px;">
-                    <summary style="cursor:pointer;font-weight:600;color:var(--primary);">Mở lời giải chuẩn (thử tự nhớ trước khi xem)</summary>
-                    <div class="md-body" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+                  <details class="quiet-details" style="margin-top:12px;margin-bottom:0;">
+                    <summary>
+                      <span>Mở lời giải chuẩn</span>
+                      ${icon("chevronDown")}
+                    </summary>
+                    <div class="quiet-details-body md-body" style="padding-top:8px;border-top:1px solid var(--border);">
                       ${renderMarkdownHtml(m.solutionMarkdown)}
                     </div>
                   </details>
@@ -75,19 +79,19 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
               `;
             })
             .join("")
-        : `<div class="empty-box">Không có mục lỗi sai nào khớp bộ lọc. Bạn đang làm rất tốt!</div>`;
+        : `<div class="empty-box">Không có mục lỗi sai nào khớp bộ lọc.</div>`;
 
       root.innerHTML = `
         <div class="page-header">
           <div>
-            <h1>Sổ Lỗi Sai & Ôn Điểm Yếu</h1>
-            <p>Tổng hợp các câu làm sai và khái niệm chưa vững để ôn tập trung và nhờ Antigravity sinh đề xoáy sâu đúng lỗ hổng.</p>
+            <h1>Sổ lỗi sai</h1>
+            <p>Tổng hợp câu làm sai và khái niệm chưa vững để ôn tập trung hoặc xuất đề luyện điểm yếu.</p>
           </div>
-          <button id="btn-export-weak" class="btn btn-primary" type="button">⚡ Xuất & Copy yêu cầu ôn điểm yếu</button>
+          <button id="btn-export-weak" class="btn btn-primary btn-sm" type="button">${icon("sparkles")} Xuất đề ôn điểm yếu</button>
         </div>
 
-        <div class="card" style="margin-bottom:18px;">
-          <div class="filters-row" style="margin-bottom:0;">
+        <div class="card" style="margin-bottom:18px;padding:14px;">
+          <div class="filters-row">
             <select id="f-course" class="select-input">
               <option value="">Tất cả môn học</option>
               ${courses
@@ -109,7 +113,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
               <option value="active_recall" ${filters.sourceType === "active_recall" ? "selected" : ""}>Active Recall</option>
             </select>
             <select id="f-tag" class="select-input">
-              <option value="">Tất cả khái niệm (#tag)</option>
+              <option value="">Tất cả khái niệm</option>
               ${allTags
                 .map(
                   (t) =>

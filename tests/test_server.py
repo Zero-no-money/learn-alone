@@ -197,6 +197,11 @@ class TestServer(unittest.TestCase):
             for path, expected_mime in (
                 ("/static/styles.css", "text/css"),
                 ("/static/js/main.js", "text/javascript"),
+                ("/static/js/icons.js", "text/javascript"),
+                ("/static/js/dashboard.js", "text/javascript"),
+                ("/static/js/lesson_view.js", "text/javascript"),
+                ("/static/js/exam_view.js", "text/javascript"),
+                ("/static/js/mistakes_view.js", "text/javascript"),
                 ("/static/js/renderer.js", "text/javascript"),
             ):
                 with request.urlopen(f"{base}{path}") as resp:
