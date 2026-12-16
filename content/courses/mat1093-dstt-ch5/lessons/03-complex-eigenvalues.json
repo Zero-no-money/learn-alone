@@ -1,0 +1,57 @@
+{
+  "id": "03-complex-eigenvalues",
+  "courseId": "mat1093-dstt-ch5",
+  "title": "Bài 3: Giá trị riêng phức, Phép quay ẩn & Mặt phẳng bất biến (5.5)",
+  "summary": "Tìm giá trị riêng & vector riêng phức trên C^n, tính chất liên hợp phức, phân tích ma trận thực 2x2 dạng A = PCP^-1 biểu diễn phép quay + co giãn, và chứng minh GVR của ma trận thực đối xứng.",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Tìm được giá trị riêng phức và cơ sở không gian riêng trong $\\mathbb{C}^2$ một cách gọn gàng.",
+    "Phân tích ma trận thực $2 \\times 2$ có GVR phức $\\lambda = a - bi$ ($b \\ne 0$) về dạng $A = PCP^{-1}$ với $P = [\\text{Re}\\,\\mathbf{v}\\ \\ \\text{Im}\\,\\mathbf{v}]$ và $C = \\begin{bmatrix}a & -b\\\\ b & a\\end{bmatrix}$.",
+    "Xác định đúng hệ số co giãn $r = |\\lambda|$ và góc quay $\\varphi \\in (-\\pi, \\pi]$ của phép biến đổi $\\mathbf{x} \\mapsto C\\mathbf{x}$, đồng thời chứng minh được mọi ma trận thực đối xứng chỉ có GVR thực."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-5-complex",
+      "title": "5.5. Giá trị riêng phức, Định lý 11 ($A = PCP^{-1}$) & Ý nghĩa phép quay",
+      "conceptTags": ["complex-eigenvalues", "rotation-scaling", "symmetric-real-eigenvalues", "invariant-plane"],
+      "blocks": [
+        {
+          "id": "b-5-5-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 86–107",
+          "sourceFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "markdown": "### Giá trị riêng phức & Tính chất liên hợp của ma trận thực (tr. 86–99)\n\n- Theo Định lý cơ bản đại số, đa thức đặc trưng bậc $n$ luôn có đúng $n$ nghiệm trong $\\mathbb{C}$ (tính cả bội). Ví dụ phép quay $\\pi/2$: $A = \\begin{bmatrix}0 & -1\\\\ 1 & 0\\end{bmatrix}$ không có GVR thực vì $\\lambda^2 + 1 = 0$, nhưng trên $\\mathbb{C}^2$ có $\\lambda = \\pm i$ với $\\mathbf{v} = \\begin{bmatrix}1\\\\ \\mp i\\end{bmatrix}$.\n- **Mẹo giải hệ phức $2 \\times 2$ (Ví dụ 16, tr. 91):** Vì $\\lambda I - A$ suy biến nên 2 hàng phụ thuộc tuyến tính — **chỉ cần lấy 1 trong 2 phương trình** để rút $x_1$ theo $x_2$, chọn $x_2$ khử mẫu để có vector riêng đẹp!\n- **Cặp liên hợp phức (tr. 95–99):** Với mọi ma trận **thực** $A$, ta có $\\overline{A\\mathbf{x}} = A\\overline{\\mathbf{x}}$, do đó:\n  $$A\\mathbf{x} = \\lambda \\mathbf{x} \\implies A\\overline{\\mathbf{x}} = \\overline{\\lambda}\\,\\overline{\\mathbf{x}}$$\n  Nghĩa là các giá trị riêng phức và vector riêng phức của ma trận thực luôn xuất hiện thành **từng cặp liên hợp** $(\\lambda, \\mathbf{v})$ và $(\\overline{\\lambda}, \\overline{\\mathbf{v}})$.\n\n### Phép quay kết hợp co giãn & Định lý 11 (tr. 100–106)\n\n- **Ví dụ 19 (Ma trận dạng chuẩn $C$):** Với $C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix}$ ($a, b \\in \\mathbb{R}$ không đồng thời bằng $0$), các GVR là $\\lambda = a \\pm bi$. Đặt $r = |\\lambda| = \\sqrt{a^2 + b^2}$ và $\\varphi \\in (-\\pi, \\pi]$ thỏa $\\cos\\varphi = a/r, \\sin\\varphi = b/r$:\n  $$C = \\begin{bmatrix} r & 0 \\\\ 0 & r \\end{bmatrix} \\begin{bmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{bmatrix}$$\n  Ánh xạ $\\mathbf{x} \\mapsto C\\mathbf{x}$ là hợp của **phép quay ngược chiều kim đồng hồ góc $\\varphi$** và **phép co giãn tỉ lệ $r = |\\lambda|$**.\n- **Định lý 11 (tr. 103):** Cho ma trận thực $A$ cỡ $2 \\times 2$ có GVR phức **$\\lambda = a - bi$** ($b \\ne 0$) và vector riêng tương ứng $\\mathbf{v} \\in \\mathbb{C}^2$. Khi đó:\n  $$A = PCP^{-1}, \\quad \\text{với } P = \\begin{bmatrix} \\text{Re}\\,\\mathbf{v} & \\text{Im}\\,\\mathbf{v} \\end{bmatrix} \\text{ và } C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix}$$\n- **Mặt phẳng bất biến trong $\\mathbb{R}^3$ (Ví dụ 21, tr. 104–106):** Nếu $A$ cỡ $3 \\times 3$ có 1 cặp GVR phức và 1 GVR thực, thì tồn tại một **mặt phẳng bất biến** nơi $A$ quay + co giãn theo cặp GVR phức, còn dọc theo trục vector riêng thực thì nhân theo GVR thực (tạo quỹ đạo xoắn trên mặt trụ)."
+        },
+        {
+          "id": "b-5-5-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "markdown": "### Chứng minh chuẩn đại học cho BT Mục 5 Câu 3, 4, 6 (tr. 6)\n\n#### 1. Tại sao $P = [\\text{Re}\\,\\mathbf{v}\\ \\ \\text{Im}\\,\\mathbf{v}]$ lại đi với $\\lambda = a - bi$ (dấu trừ!)? (BT Câu 6)\nKhai triển $A(\\text{Re}\\,\\mathbf{v} + i\\,\\text{Im}\\,\\mathbf{v}) = (a - bi)(\\text{Re}\\,\\mathbf{v} + i\\,\\text{Im}\\,\\mathbf{v}) = (a\\,\\text{Re}\\,\\mathbf{v} + b\\,\\text{Im}\\,\\mathbf{v}) + i(-b\\,\\text{Re}\\,\\mathbf{v} + a\\,\\text{Im}\\,\\mathbf{v})$.\nĐồng nhất phần thực và phần ảo (vì $A$ thực nên $A(\\text{Re}\\,\\mathbf{v}) = \\text{Re}(A\\mathbf{v})$ và $A(\\text{Im}\\,\\mathbf{v}) = \\text{Im}(A\\mathbf{v})$ — BT Câu 5):\n$$A(\\text{Re}\\,\\mathbf{v}) = a\\,\\text{Re}\\,\\mathbf{v} + b\\,\\text{Im}\\,\\mathbf{v}, \\qquad A(\\text{Im}\\,\\mathbf{v}) = -b\\,\\text{Re}\\,\\mathbf{v} + a\\,\\text{Im}\\,\\mathbf{v}$$\nViết thành tích ma trận cho ra chính xác $AP = P\\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = PC$! *(Nếu bạn chọn $\\lambda = a + bi$ thì góc trên phải của $C$ sẽ là $+b$, góc dưới trái là $-b$, dễ bị lệch dấu chuẩn trong Định lý 11!)*\n\n#### 2. Chứng minh mọi ma trận thực đối xứng $A^T = A$ chỉ có GVR thực (BT Câu 3–4)\nGiả sử $A\\mathbf{x} = \\lambda\\mathbf{x}$ với $\\mathbf{x} \\in \\mathbb{C}^n \\setminus \\{\\mathbf{0}\\}$. Đặt số vô hướng $q = \\overline{\\mathbf{x}}^T A \\mathbf{x}$:\n- Một mặt: $q = \\overline{\\mathbf{x}}^T (\\lambda \\mathbf{x}) = \\lambda (\\overline{\\mathbf{x}}^T \\mathbf{x}) = \\lambda \\sum_{j=1}^n |x_j|^2$.\n- Mặt khác, vì $q$ là ma trận $1\\times 1$ nên $q = q^T$, và $A$ thực đối xứng ($\\overline{A} = A, A^T = A$):\n  $$\\overline{q} = \\overline{\\overline{\\mathbf{x}}^T A \\mathbf{x}} = \\mathbf{x}^T A \\overline{\\mathbf{x}} = (\\mathbf{x}^T A \\overline{\\mathbf{x}})^T = \\overline{\\mathbf{x}}^T A^T \\mathbf{x} = \\overline{\\mathbf{x}}^T A \\mathbf{x} = q$$\n- Do $\\overline{q} = q$ nên $q \\in \\mathbb{R}$, đồng thời $\\sum |x_j|^2 > 0$ (vì $\\mathbf{x} \\ne \\mathbf{0}$), suy ra **$\\lambda = q / \\sum |x_j|^2 \\in \\mathbb{R}$**!\n- *(Lưu ý lỗi gõ nhỏ trên đề BT Câu 4 tr. 6: ý đúng là phần thực $\\text{Re}\\,\\mathbf{x}$ — nếu $\\ne \\mathbf{0}$ — là một **vector riêng** thực của $A$, vì $A(\\text{Re}\\,\\mathbf{x}) = \\text{Re}(A\\mathbf{x}) = \\text{Re}(\\lambda \\mathbf{x}) = \\lambda \\,\\text{Re}\\,\\mathbf{x}$ do $\\lambda \\in \\mathbb{R}$.)*"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-complex-svg",
+          "title": "Tác động hình học của giá trị riêng phức theo mô-đun r = |λ|",
+          "kind": "image",
+          "sourceType": "university_reference",
+          "assetPath": "complex-rotation-scaling.svg",
+          "caption": "Trực giác Slide tr. 94, 100 & 129–131: |λ| = 1 cho ellipse đóng, |λ| < 1 cho xoắn ốc hút về O, |λ| > 1 cho xoắn ốc đẩy ra xa O."
+        }
+      ],
+      "examTips": [
+        "**Cẩn thận bẫy dấu trong Định lý 11:** Muốn $C = \\begin{bmatrix}a & -b\\\\ b & a\\end{bmatrix}$ đúng dạng đề bài với $P = [\\text{Re}\\,\\mathbf{v}\\ \\ \\text{Im}\\,\\mathbf{v}]$, bạn phải chọn nghiệm **$\\lambda = a - bi$** (phần ảo mang dấu trừ trước $b$) để tìm $\\mathbf{v}$!",
+        "Với BT Câu 2b ($A = \\begin{bmatrix}\\sqrt{3} & 3\\\\ -3 & \\sqrt{3}\\end{bmatrix}$): đây có dạng $\\begin{bmatrix}a & -b\\\\ b & a\\end{bmatrix}$ với $a = \\sqrt{3}, b = -3$ $\\implies r = \\sqrt{3 + 9} = 2\\sqrt{3}$, $\\cos\\varphi = \\frac{1}{2}, \\sin\\varphi = -\\frac{\\sqrt{3}}{2} \\implies \\varphi = -\\frac{\\pi}{3}$ (nằm trong $(-\\pi, \\pi]$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-5-angle",
+          "question": "Cho ma trận $A = \\begin{bmatrix} \\sqrt{3} & -1 \\\\ 1 & \\sqrt{3} \\end{bmatrix}$ (BT Mục 5 Câu 2a). Tìm các giá trị riêng, hệ số co giãn $r$ và góc quay $\\varphi \\in (-\\pi, \\pi]$.",
+          "hint": "Đối chiếu trực tiếp với $C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = r\\begin{bmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{bmatrix}$.",
+          "answerMarkdown": "Ta có $a = \\sqrt{3}, b = 1$:\n- Các giá trị riêng: $\\lambda = \\sqrt{3} \\pm i$.\n- Hệ số co giãn: $r = \\sqrt{(\\sqrt{3})^2 + 1^2} = \\mathbf{2}$.\n- Góc quay: $\\cos\\varphi = \\frac{\\sqrt{3}}{2}, \\sin\\varphi = \\frac{1}{2} \\implies \\varphi = \\mathbf{\\frac{\\pi}{6}}$.",
+          "conceptTags": ["complex-eigenvalues", "rotation-scaling"]
+        }
+      ]
+    }
+  ]
+}

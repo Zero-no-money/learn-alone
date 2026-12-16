@@ -1,0 +1,170 @@
+{
+  "id": "01-chapter5-uet-exam",
+  "courseId": "mat1093-dstt-ch5",
+  "title": "Đề luyện tập tổng hợp Chương 5 chuẩn UET — MAT1093 (Đề số 01)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề thi chuẩn Đại số tuyến tính UET (90 phút, đề đóng, thang 10.0): phủ trọn 7 phần Chương 5 (Giá trị riêng, Đa thức đặc trưng, Đồng dạng, Chéo hóa tham số, Giá trị riêng phức A = PCP^-1, Hệ động lực rời rạc & Chuỗi Markov).",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["eigenvalue-definition", "characteristic-polynomial"],
+      "relatedLessonId": "01-eigenvalues-characteristic",
+      "relatedSectionId": "sec-5-1-eigen",
+      "promptMarkdown": "Giả sử $\\lambda = 2$ là một giá trị riêng của ma trận vuông $A$. Khẳng định nào sau đây **luôn đúng** về ma trận $B = A^2 + A - 6I$?",
+      "options": [
+        { "id": "a", "text": "$B$ luôn khả nghịch với $\\det(B) = 6$" },
+        { "id": "b", "text": "$0$ là một giá trị riêng của $B$, suy ra $\\det(B) = 0$" },
+        { "id": "c", "text": "$2$ là một giá trị riêng của $B$" },
+        { "id": "d", "text": "$B$ là ma trận không ($B = 0$)" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Nếu $A\\mathbf{x} = 2\\mathbf{x}$ ($\\mathbf{x} \\ne \\mathbf{0}$), thì:\n$$B\\mathbf{x} = (A^2 + A - 6I)\\mathbf{x} = (2^2 + 2 - 6)\\mathbf{x} = 0\\mathbf{x}$$\nDo $\\mathbf{x} \\ne \\mathbf{0}$, suy ra $\\mu = 0$ là một giá trị riêng của $B$, kéo theo $\\det(B) = 0$ ($B$ không khả nghịch, nhưng chưa chắc $B = 0$ nếu $A$ còn các giá trị riêng khác). **Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q1-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["characteristic-polynomial", "triangular-matrix"],
+      "relatedLessonId": "01-eigenvalues-characteristic",
+      "relatedSectionId": "sec-5-2-charpoly",
+      "promptMarkdown": "Nếu đa thức đặc trưng của ma trận đồng hành $A = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ a & b & c \\end{bmatrix}$ là $\\chi_A(\\lambda) = \\lambda^3 - 4\\lambda^2 - 5\\lambda - 6$ thì bộ $(a, b, c)$ bằng:",
+      "options": [
+        { "id": "a", "text": "$(4, 5, 6)$" },
+        { "id": "b", "text": "$(-6, -5, -4)$" },
+        { "id": "c", "text": "$(6, 5, 4)$" },
+        { "id": "d", "text": "$(-4, -5, -6)$" }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Khai triển $\\det(\\lambda I - A) = \\begin{vmatrix} \\lambda & -1 & 0 \\\\ 0 & \\lambda & -1 \\\\ -a & -b & \\lambda - c \\end{vmatrix}$ theo cột 1:\n$$\\chi_A(\\lambda) = \\lambda[\\lambda(\\lambda - c) - b] - a(1) = \\lambda^3 - c\\lambda^2 - b\\lambda - a$$\nĐồng nhất hệ số với $\\lambda^3 - 4\\lambda^2 - 5\\lambda - 6$ được $c = 4, b = 5, a = 6 \\implies (a, b, c) = (6, 5, 4)$. **Đáp án đúng: C.**",
+      "rubric": [
+        { "id": "q2-r1", "criterion": "Chọn đúng đáp án C", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["complex-eigenvalues", "rotation-scaling"],
+      "relatedLessonId": "03-complex-eigenvalues",
+      "relatedSectionId": "sec-5-5-complex",
+      "promptMarkdown": "Phép biến đổi tuyến tính $\\mathbf{x} \\mapsto A\\mathbf{x}$ trên $\\mathbb{R}^2$ với $A = \\begin{bmatrix} \\sqrt{3} & -1 \\\\ 1 & \\sqrt{3} \\end{bmatrix}$ là hợp của một phép quay góc $\\varphi \\in (-\\pi, \\pi]$ và phép co giãn hệ số $r$. Giá trị $(r, \\varphi)$ là:",
+      "options": [
+        { "id": "a", "text": "$(2, \\pi/6)$" },
+        { "id": "b", "text": "$(2, -\\pi/6)$" },
+        { "id": "c", "text": "$(4, \\pi/3)$" },
+        { "id": "d", "text": "$(2, \\pi/3)$" }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Ma trận có dạng chuẩn $C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix}$ với $a = \\sqrt{3}, b = 1$.\n- Hệ số co giãn: $r = \\sqrt{a^2 + b^2} = \\sqrt{3 + 1} = 2$.\n- Góc quay: $\\cos\\varphi = \\frac{\\sqrt{3}}{2}, \\sin\\varphi = \\frac{1}{2} \\implies \\varphi = \\frac{\\pi}{6}$.\n**Đáp án đúng: A.**",
+      "rubric": [
+        { "id": "q3-r1", "criterion": "Chọn đúng đáp án A", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["regular-stochastic-matrix", "markov-chain"],
+      "relatedLessonId": "04-dynamical-systems-markov",
+      "relatedSectionId": "sec-5-7-markov",
+      "promptMarkdown": "Xét hai ma trận ngẫu nhiên $P_1 = \\begin{bmatrix} 0.7 & 0 \\\\ 0.3 & 1 \\end{bmatrix}$ và $P_2 = \\begin{bmatrix} 0 & 0.7 \\\\ 1 & 0.3 \\end{bmatrix}$. Khẳng định nào sau đây đúng?",
+      "options": [
+        { "id": "a", "text": "Cả $P_1$ và $P_2$ đều là ma trận ngẫu nhiên chính quy" },
+        { "id": "b", "text": "Chỉ có $P_1$ là ma trận ngẫu nhiên chính quy" },
+        { "id": "c", "text": "Chỉ có $P_2$ là ma trận ngẫu nhiên chính quy" },
+        { "id": "d", "text": "Cả $P_1$ và $P_2$ đều không phải ma trận ngẫu nhiên chính quy" }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "- Với $P_1$: mọi lũy thừa $P_1^k = \\begin{bmatrix} 0.7^k & 0 \\\\ 1 - 0.7^k & 1 \\end{bmatrix}$ ($k \\ge 1$) đều có phần tử $(1, 2) = 0$ nên $P_1$ **không chính quy**.\n- Với $P_2$: ta có $P_2^2 = \\begin{bmatrix} 0.7 & 0.21 \\\\ 0.3 & 0.79 \\end{bmatrix}$ có tất cả các phần tử dương chặt ($> 0$), nên $P_2$ **chính quy**.\n**Đáp án đúng: C.**",
+      "rubric": [
+        { "id": "q4-r1", "criterion": "Chọn đúng đáp án C", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": ["matrix-similarity", "characteristic-polynomial"],
+      "relatedLessonId": "01-eigenvalues-characteristic",
+      "relatedSectionId": "sec-5-2-charpoly",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích chặt chẽ (nêu phản ví dụ cụ thể nếu Sai):**\n\n*\"Nếu hai ma trận vuông $A, B$ cùng cấp có cùng đa thức đặc trưng thì $A$ và $B$ đồng dạng với nhau.\"*",
+      "solutionMarkdown": "**SAI.**\n\n**Phản ví dụ (Slide tr. 39):** Xét hai ma trận cấp $2 \\times 2$:\n$$A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix} = 2I_2$$\n- Cả $A$ và $B$ đều là ma trận tam giác trên có đường chéo $(2, 2)$, nên có **cùng đa thức đặc trưng** $\\chi_A(\\lambda) = \\chi_B(\\lambda) = (\\lambda - 2)^2$.\n- Tuy nhiên, với mọi ma trận khả nghịch $P$, ta luôn có $P^{-1}BP = P^{-1}(2I_2)P = 2P^{-1}P = 2I_2 \\ne A$.\n- Do đó $A$ và $B$ **không đồng dạng** (cũng có thể giải thích: $\\dim E_2(A) = 1 \\ne 2 = \\dim E_2(B)$).",
+      "rubric": [
+        { "id": "q5-r1", "criterion": "Kết luận chính xác là SAI", "points": 0.25 },
+        { "id": "q5-r2", "criterion": "Đưa ra cặp phản ví dụ hợp lệ có cùng đa thức đặc trưng (như [[2,1],[0,2]] và 2I_2)", "points": 0.25 },
+        { "id": "q5-r3", "criterion": "Chứng minh chặt chẽ chúng không đồng dạng (P^-1(2I)P = 2I ≠ A hoặc khác dim E_2)", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.5,
+      "conceptTags": ["diagonalization", "geometric-multiplicity", "characteristic-polynomial"],
+      "relatedLessonId": "02-diagonalization-linear-maps",
+      "relatedSectionId": "sec-5-3-diag",
+      "promptMarkdown": "Cho ma trận phụ thuộc tham số thực $a$:\n$$A = \\begin{bmatrix} -1 & a & -1 \\\\ -3 & 5 & -1 \\\\ -3 & 3 & 1 \\end{bmatrix}$$\n\n1. **(0.75 điểm)** Chứng minh rằng với mọi số thực $a$, $\\lambda = 2$ luôn là một giá trị riêng của $A$.\n2. **(1.75 điểm)** Khi $a = 3$, xét xem $A$ có chéo hóa được không; nếu có, hãy tìm một ma trận khả nghịch $P$ và ma trận đường chéo $D$ sao cho $P^{-1}AP = D$.",
+      "solutionMarkdown": "### 1. Chứng minh $\\lambda = 2$ là giá trị riêng của $A$ với mọi $a \\in \\mathbb{R}$\nTa xét ma trận $A - 2I_3$:\n$$A - 2I_3 = \\begin{bmatrix} -3 & a & -1 \\\\ -3 & 3 & -1 \\\\ -3 & 3 & -1 \\end{bmatrix}$$\nNhận thấy **hàng 2 và hàng 3 hoàn toàn giống nhau** với mọi $a \\in \\mathbb{R}$, do đó $\\det(A - 2I_3) = 0$ (tức $\\det(2I_3 - A) = 0$) với mọi $a$. Vậy $\\lambda = 2$ luôn là một giá trị riêng của $A$.\n\n### 2. Chéo hóa ma trận $A$ khi $a = 3$\nKhi $a = 3$, ta có $A = \\begin{bmatrix} -1 & 3 & -1 \\\\ -3 & 5 & -1 \\\\ -3 & 3 & 1 \\end{bmatrix}$.\n\n**Bước 1 — Tìm các giá trị riêng:**\n- Với $\\lambda = 2$: $A - 2I_3 = \\begin{bmatrix} -3 & 3 & -1 \\\\ -3 & 3 & -1 \\\\ -3 & 3 & -1 \\end{bmatrix}$ có hạng $r(A - 2I_3) = 1$, suy ra $\\dim E_2(A) = 3 - 1 = 2$. Theo Định lý 6, bội đại số của $\\lambda = 2$ ít nhất là $2$.\n- Tổng 3 giá trị riêng bằng vết $\\text{tr}(A) = -1 + 5 + 1 = 5 \\implies$ giá trị riêng còn lại là $\\lambda_3 = 5 - 2 - 2 = 1$.\n- (Kiểm tra trực tiếp: $\\chi_A(\\lambda) = (\\lambda - 2)^2(\\lambda - 1) = 0$ cho $\\lambda = 2$ bội 2 và $\\lambda = 1$ bội 1.)\n\n**Bước 2 — Tìm cơ sở các không gian riêng:**\n- Với $\\lambda = 2$: hệ $(A - 2I_3)\\mathbf{x} = \\mathbf{0} \\iff -3x_1 + 3x_2 - x_3 = 0 \\iff x_3 = -3x_1 + 3x_2$ ($x_1, x_2$ tự do).\n  Chọn cơ sở $E_2(A)$ gồm 2 vector độc lập tuyến tính:\n  $$\\mathbf{p}_1 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\qquad \\mathbf{p}_2 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\end{bmatrix}$$\n- Với $\\lambda = 1$: giải $(A - I_3)\\mathbf{x} = \\mathbf{0}$ với $A - I_3 = \\begin{bmatrix} -2 & 3 & -1 \\\\ -3 & 4 & -1 \\\\ -3 & 3 & 0 \\end{bmatrix}$.\n  Từ hàng 3: $-3x_1 + 3x_2 = 0 \\implies x_2 = x_1$. Thay vào hàng 1: $-2x_1 + 3x_1 - x_3 = 0 \\implies x_3 = x_1$.\n  Chọn cơ sở $E_1(A)$ là $\\mathbf{p}_3 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$.\n\n**Bước 3 — Kết luận chéo hóa:**\nVì $\\dim E_2(A) + \\dim E_1(A) = 2 + 1 = 3$, nên $A$ **chéo hóa được** với:\n$$P = \\begin{bmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 1 \\\\ 0 & 3 & 1 \\end{bmatrix}, \\qquad D = P^{-1}AP = \\begin{bmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$$",
+      "rubric": [
+        { "id": "q6-r1", "criterion": "Ý 1: Lập A - 2I_3 và chỉ ra hàng 2 = hàng 3 ⇒ det(2I - A) = 0 với mọi a", "points": 0.75 },
+        { "id": "q6-r2", "criterion": "Ý 2: Tìm đúng đầy đủ giá trị riêng λ = 2 (bội 2) và λ = 1 (bội 1)", "points": 0.5 },
+        { "id": "q6-r3", "criterion": "Ý 2: Tìm đúng 2 vector riêng ĐLTT của E_2(A) và 1 vector riêng của E_1(A)", "points": 0.75 },
+        { "id": "q6-r4", "criterion": "Ý 2: Lập đúng cặp ma trận P và đường chéo D khớp đúng thứ tự cột", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": ["complex-eigenvalues", "rotation-scaling"],
+      "relatedLessonId": "03-complex-eigenvalues",
+      "relatedSectionId": "sec-5-5-complex",
+      "promptMarkdown": "Cho ma trận thực $A = \\begin{bmatrix} 1 & -2 \\\\ 1 & 3 \\end{bmatrix}$ tác động trên $\\mathbb{C}^2$.\n\n1. **(1.0 điểm)** Tìm tất cả các giá trị riêng phức và một cơ sở cho mỗi không gian riêng tương ứng trong $\\mathbb{C}^2$.\n2. **(1.0 điểm)** Tìm một ma trận thực khả nghịch $P$ và ma trận $C$ có dạng $\\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix}$ sao cho $A = PCP^{-1}$.",
+      "solutionMarkdown": "### 1. Tìm giá trị riêng phức & cơ sở không gian riêng trong $\\mathbb{C}^2$\n- Phương trình đặc trưng:\n  $$\\chi_A(\\lambda) = \\det\\begin{bmatrix} \\lambda - 1 & 2 \\\\ -1 & \\lambda - 3 \\end{bmatrix} = (\\lambda - 1)(\\lambda - 3) + 2 = \\lambda^2 - 4\\lambda + 5 = 0$$\n  Giải ra hai nghiệm phức liên hợp: **$\\lambda_1 = 2 - i$** và **$\\lambda_2 = 2 + i$**.\n- Với $\\lambda_1 = 2 - i$: xét hệ $(A - (2 - i)I)\\mathbf{x} = \\mathbf{0}$:\n  $$\\begin{bmatrix} -1 + i & -2 \\\\ 1 & 1 + i \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$$\n  Hai hàng phụ thuộc tuyến tính; từ phương trình 2: $x_1 + (1 + i)x_2 = 0 \\implies x_1 = (-1 - i)x_2$. Chọn $x_2 = 1$, ta có cơ sở của $E_{2-i}(A)$ là $\\left\\{ \\mathbf{v}_1 = \\begin{bmatrix} -1 - i \\\\ 1 \\end{bmatrix} \\right\\}$.\n- Do $A$ là ma trận thực, cơ sở của không gian riêng ứng với $\\lambda_2 = \\overline{\\lambda_1} = 2 + i$ là liên hợp phức $\\left\\{ \\mathbf{v}_2 = \\overline{\\mathbf{v}_1} = \\begin{bmatrix} -1 + i \\\\ 1 \\end{bmatrix} \\right\\}$.\n\n### 2. Phân tích $A = PCP^{-1}$ theo Định lý 11\nVới $\\lambda_1 = a - bi = 2 - 1\\cdot i$ (nên $a = 2, b = 1$) và vector riêng $\\mathbf{v}_1 = \\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix} + i \\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix}$:\n$$\\text{Re}\\,\\mathbf{v}_1 = \\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}, \\qquad \\text{Im}\\,\\mathbf{v}_1 = \\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix}$$\nLập ma trận:\n$$P = \\begin{bmatrix} \\text{Re}\\,\\mathbf{v}_1 & \\text{Im}\\,\\mathbf{v}_1 \\end{bmatrix} = \\begin{bmatrix} -1 & -1 \\\\ 1 & 0 \\end{bmatrix}, \\qquad C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = \\begin{bmatrix} 2 & -1 \\\\ 1 & 2 \\end{bmatrix}$$\n*(Kiểm tra: $AP = \\begin{bmatrix}-3 & -1\\\\ 2 & -1\\end{bmatrix} = PC$ và $\\det(P) = 1 \\ne 0$, thỏa mãn $A = PCP^{-1}$.)*",
+      "rubric": [
+        { "id": "q7-r1", "criterion": "Tìm đúng phương trình đặc trưng λ² - 4λ + 5 = 0 và hai GVR λ = 2 ± i", "points": 0.5 },
+        { "id": "q7-r2", "criterion": "Tìm đúng cơ sở không gian riêng trên C² cho cả 2 - i và 2 + i", "points": 0.5 },
+        { "id": "q7-r3", "criterion": "Tách đúng Re(v) và Im(v) ứng với λ = a - bi = 2 - i để lập P khả nghịch", "points": 0.5 },
+        { "id": "q7-r4", "criterion": "Viết đúng ma trận C = [[2, -1], [1, 2]] khớp dấu AP = PC", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.5,
+      "conceptTags": ["discrete-dynamical-systems", "attractor-repeller-saddle", "markov-chain", "steady-state-vector"],
+      "relatedLessonId": "04-dynamical-systems-markov",
+      "relatedSectionId": "sec-5-6-dynamical",
+      "promptMarkdown": "**Bài toán ứng dụng tổng hợp (Hệ động lực rời rạc & Chuỗi Markov):**\n\n1. **(1.25 điểm)** Xét hệ động lực rời rạc $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ với $A = \\begin{bmatrix} 1.7 & -0.3 \\\\ -1.2 & 0.8 \\end{bmatrix}$. Hãy phân loại gốc tọa độ $O$ (điểm hút, điểm đẩy hay điểm yên ngựa) và chỉ rõ **hướng hút mạnh nhất**, **hướng đẩy mạnh nhất**.\n2. **(1.25 điểm)** Một ngôi làng có 2 đài phát thanh: Tin tức ($T$) và Nhạc ($N$). Sau mỗi giờ nghỉ nửa tiếng: trong số người đang nghe Tin tức, $70\\%$ tiếp tục nghe Tin tức và $30\\%$ chuyển sang Nhạc; trong số người đang nghe Nhạc, $60\\%$ chuyển sang Tin tức và $40\\%$ tiếp tục nghe Nhạc.\n   - (a) Viết ma trận ngẫu nhiên $P$ mô tả sự chuyển đổi trên (ghi rõ thứ tự hàng/cột).\n   - (b) Nếu lúc 8:15 sáng $100\\%$ mọi người nghe Tin tức, tính tỉ lệ nghe Nhạc lúc 9:25 sáng (sau 2 giờ nghỉ lúc 8:30 và 9:00).\n   - (c) Tìm vector trạng thái dừng $\\mathbf{q}$ và giải thích vì sao về lâu dài tỉ lệ nghe Tin tức không phụ thuộc trạng thái ban đầu.",
+      "solutionMarkdown": "### 1. Hệ động lực $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ với $A = \\begin{bmatrix} 1.7 & -0.3 \\\\ -1.2 & 0.8 \\end{bmatrix}$\n- Phương trình đặc trưng:\n  $$\\chi_A(\\lambda) = \\lambda^2 - (1.7 + 0.8)\\lambda + (1.7\\cdot 0.8 - 0.36) = \\lambda^2 - 2.5\\lambda + 1 = (\\lambda - 2)(\\lambda - 0.5) = 0$$\n  Suy ra $\\lambda_1 = 2$ và $\\lambda_2 = 0.5$.\n- Vì $|\\lambda_1| = 2 > 1$ và $|\\lambda_2| = 0.5 < 1$, gốc tọa độ $O$ là **điểm yên ngựa (saddle point)**.\n- Tìm vector riêng tương ứng:\n  - Với $\\lambda_1 = 2$: $(A - 2I)\\mathbf{x} = \\mathbf{0} \\iff -0.3x_1 - 0.3x_2 = 0 \\implies \\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ -1 \\end{bmatrix}$. Đây là **hướng đẩy mạnh nhất** (đường thẳng qua $O$ theo phương $\\mathbf{v}_1$).\n  - Với $\\lambda_2 = 0.5$: $(A - 0.5I)\\mathbf{x} = \\mathbf{0} \\iff 1.2x_1 - 0.3x_2 = 0 \\implies \\mathbf{v}_2 = \\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}$. Đây là **hướng hút mạnh nhất** (đường thẳng qua $O$ theo phương $\\mathbf{v}_2$).\n\n### 2. Chuỗi Markov Đài phát thanh\n- **(a) Ma trận ngẫu nhiên $P$** (thứ tự trạng thái: hàng/cột 1 = Tin tức $T$, hàng/cột 2 = Nhạc $N$; cột là *Từ*, hàng là *Đến*):\n  $$P = \\begin{bmatrix} 0.7 & 0.6 \\\\ 0.3 & 0.4 \\end{bmatrix}$$\n  *(Kiểm tra: tổng mỗi cột đều bằng $1.0$.)*\n- **(b) Tỉ lệ sau 2 giờ nghỉ:** Trạng thái ban đầu $\\mathbf{x}_0 = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$.\n  $$\\mathbf{x}_1 = P\\mathbf{x}_0 = \\begin{bmatrix} 0.7 \\\\ 0.3 \\end{bmatrix}, \\qquad \\mathbf{x}_2 = P\\mathbf{x}_1 = \\begin{bmatrix} 0.7 & 0.6 \\\\ 0.3 & 0.4 \\end{bmatrix} \\begin{bmatrix} 0.7 \\\\ 0.3 \\end{bmatrix} = \\begin{bmatrix} 0.67 \\\\ 0.33 \\end{bmatrix}$$\n  Vậy lúc 9:25 sáng có **$33\\%$** thính giả nghe đài Nhạc.\n- **(c) Vector trạng thái dừng & Sự hội tụ:**\n  Giải $(P - I)\\mathbf{x} = \\mathbf{0} \\iff \\begin{bmatrix} -0.3 & 0.6 \\\\ 0.3 & -0.6 \\end{bmatrix} \\mathbf{x} = \\mathbf{0} \\iff x_1 = 2x_2$.\n  Chọn vector nguyên $\\mathbf{w} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$, chuẩn hóa theo tổng $2 + 1 = 3$ được vector trạng thái dừng:\n  $$\\mathbf{q} = \\begin{bmatrix} 2/3 \\\\ 1/3 \\end{bmatrix} \\approx \\begin{bmatrix} 66.67\\% \\\\ 33.33\\% \\end{bmatrix}$$\n  Vì tất cả các phần tử của $P$ đều **dương chặt ($> 0$)** nên $P$ là **ma trận ngẫu nhiên chính quy**. Theo **Định lý 13**, $\\mathbf{q}$ là duy nhất và mọi chuỗi Markov xuất phát từ bất kỳ $\\mathbf{x}_0$ nào đều hội tụ về $\\mathbf{q}$ (về lâu dài luôn có $2/3 \\approx 66.7\\%$ nghe Tin tức).",
+      "rubric": [
+        { "id": "q8-r1", "criterion": "Ý 1: Tìm đúng λ₁ = 2, λ₂ = 0.5 và kết luận gốc tọa độ O là điểm yên ngựa", "points": 0.5 },
+        { "id": "q8-r2", "criterion": "Ý 1: Tìm đúng vector riêng và chỉ rõ v₁ = (1, -1)^T là hướng đẩy, v₂ = (1, 4)^T là hướng hút", "points": 0.75 },
+        { "id": "q8-r3", "criterion": "Ý 2a-b: Viết đúng ma trận ngẫu nhiên P (tổng cột = 1) và tính đúng x₂ = (0.67, 0.33)^T ⇒ 33% nghe Nhạc", "points": 0.5 },
+        { "id": "q8-r4", "criterion": "Ý 2c: Giải đúng vector trạng thái dừng q = (2/3, 1/3)^T và lập luận P chính quy ⇒ hội tụ không phụ thuộc x₀ theo Định lý 13", "points": 0.75 }
+      ]
+    }
+  ]
+}

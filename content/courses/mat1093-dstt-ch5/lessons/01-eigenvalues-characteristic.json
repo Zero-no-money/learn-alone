@@ -1,0 +1,91 @@
+{
+  "id": "01-eigenvalues-characteristic",
+  "courseId": "mat1093-dstt-ch5",
+  "title": "Bài 1: Giá trị riêng, Vector riêng, Phương trình đặc trưng & Đồng dạng (5.1 – 5.2)",
+  "summary": "Nắm chắc định nghĩa GVR/VTR, không gian riêng, ứng dụng PageRank, đa thức đặc trưng, bội đại số, tính chất ma trận đồng dạng và toàn bộ mẹo giải nhanh Bài tập Mục 1.",
+  "estimatedMinutes": 45,
+  "objectives": [
+    "Kiểm tra chính xác một số $\\lambda$ hoặc vector $\\mathbf{x}$ có phải là giá trị riêng / vector riêng của ma trận $A$ hay không.",
+    "Lập phương trình đặc trưng $\\chi_A(\\lambda) = \\det(\\lambda I - A) = 0$, tìm tất cả giá trị riêng (kèm bội đại số) và cơ sở không gian riêng $E_\\lambda(A)$.",
+    "Vận dụng thành thạo định lý về tính độc lập tuyến tính (Định lý 1), ma trận tam giác (Định lý 3), ma trận đồng dạng (Định lý 4), vết và định thức."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-1-eigen",
+      "title": "5.1. Giá trị riêng, Vector riêng, Không gian riêng & Ứng dụng PageRank",
+      "conceptTags": ["eigenvalue-definition", "eigenspace", "linear-independence", "pagerank"],
+      "blocks": [
+        {
+          "id": "b-5-1-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 1–27",
+          "sourceFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "markdown": "### Bài toán mở đầu: Hệ động lực rời rạc & Cú đốm phương Bắc (tr. 2–9)\n\nDân số cú đốm cái theo từng năm $k$ được mô tả bởi vector $\\mathbf{x}_k = (j_k, s_k, a_k)^T$ (non, cận trưởng thành, trưởng thành) thỏa phương trình sai phân tuyến tính:\n\n$$\\mathbf{x}_{k+1} = A\\mathbf{x}_k, \\qquad A = \\begin{bmatrix} 0 & 0 & 0.33 \\\\ 0.18 & 0 & 0 \\\\ 0 & 0.71 & 0.94 \\end{bmatrix} \\implies \\mathbf{x}_n = A^n \\mathbf{x}_0$$\n\nĐể dự đoán dài hạn ($n \\to \\infty$) mà không phải nhân ma trận hàng trăm lần, ta cần tìm các hướng đặc biệt không bị đổi phương dưới tác động của $A$.\n\n### Định nghĩa 1 (tr. 10–14)\n\nCho ma trận vuông $A$ cỡ $n \\times n$. Vô hướng $\\lambda$ là **giá trị riêng (eigenvalue)** của $A$ nếu phương trình\n\n$$A\\mathbf{x} = \\lambda \\mathbf{x} \\iff (A - \\lambda I)\\mathbf{x} = \\mathbf{0}$$\n\ncó nghiệm **không tầm thường** $\\mathbf{x} \\ne \\mathbf{0}$. Mọi nghiệm $\\mathbf{x} \\ne \\mathbf{0}$ như vậy gọi là **vector riêng (eigenvector)** ứng với $\\lambda$.\n\n- **Chú ý quan trọng (tr. 13):** Vector riêng **bắt buộc khác $\\mathbf{0}$**, nhưng giá trị riêng $\\lambda$ **có thể bằng $0$** (khi và chỉ khi $A$ không khả nghịch, tức $\\det(A) = 0$).\n- **Không gian riêng** $E_\\lambda(A) = \\text{Nul}(A - \\lambda I) = \\{\\mathbf{x} \\in \\mathbb{R}^n : (A - \\lambda I)\\mathbf{x} = \\mathbf{0}\\}$ là một không gian con của $\\mathbb{R}^n$ (chứa $\\mathbf{0}$ và mọi vector riêng ứng với $\\lambda$).\n\n### Ứng dụng kinh điển: Thuật toán Google PageRank (tr. 18–21)\n\nVới $N$ trang web, ma trận liên kết $A$ có cột $j$ chia đều xác suất theo số liên kết đi ra từ trang $j$. Để xử lý trang cụt/tách rời, thêm bước nhảy ngẫu nhiên với xác suất $15\\%$:\n\n$$B = 0.15 \\begin{bmatrix} 1/4 & \\cdots & 1/4 \\\\ \\vdots & \\ddots & \\vdots \\\\ 1/4 & \\cdots & 1/4 \\end{bmatrix} + 0.85 A$$\n\nVector thứ hạng ổn định $\\mathbf{p}$ chính là **vector riêng ứng với giá trị riêng $\\lambda = 1$** ($B\\mathbf{p} = \\mathbf{p}$ có tổng các thành phần bằng $1$).\n\n### Định lý 1 & Phương trình sai phân (tr. 22–26)\n\n- **Định lý 1:** Nếu $\\mathbf{v}_1, \\dots, \\mathbf{v}_r$ là các vector riêng tương ứng với các giá trị riêng **đôi một phân biệt** $\\lambda_1, \\dots, \\lambda_r$ của $A$, thì tập $\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_r\\}$ **độc lập tuyến tính**. *(Chứng minh bằng phản chứng: chọn chỉ số nhỏ nhất $p$ sao cho $\\mathbf{v}_{p+1} = \\sum_{i=1}^p c_i \\mathbf{v}_i$, nhân $A$ rồi trừ $\\lambda_{p+1}$ lần phương trình ban đầu để suy ra $c_i(\\lambda_i - \\lambda_{p+1}) = 0 \\implies c_i = 0 \\implies \\mathbf{v}_{p+1} = \\mathbf{0}$, mâu thuẫn.)*\n- **Mệnh đề 1:** Nếu $\\mathbf{u}, \\mathbf{v}$ là vector riêng ứng với $\\lambda, \\mu$ thì $\\mathbf{x}_k = c_1 \\lambda^k \\mathbf{u} + c_2 \\mu^k \\mathbf{v}$ là nghiệm của phương trình sai phân $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$."
+        },
+        {
+          "id": "b-5-1-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "markdown": "### Công thức rút gọn cực mạnh cho Bài tập Mục 1 (Câu 4, 8, Slide tr. 27)\n\nNếu $A\\mathbf{x} = \\lambda \\mathbf{x}$ ($\\mathbf{x} \\ne \\mathbf{0}$), thì cùng vector riêng $\\mathbf{x}$ đó dẫn ngay đến quy tắc **ánh xạ đa thức giá trị riêng**:\n\n| Ma trận biến đổi | Giá trị riêng tương ứng (với cùng $\\mathbf{x}$) | Điều kiện |\n| :--- | :---: | :--- |\n| $kA$ | $k\\lambda$ | Mọi $k \\in \\mathbb{R}$ |\n| $A^m$ | $\\lambda^m$ | Mọi số nguyên $m \\ge 0$ |\n| $A^{-1}$ | $\\lambda^{-1} = 1/\\lambda$ | $A$ khả nghịch ($\\lambda \\ne 0$) |\n| $p(A) = c_m A^m + \\dots + c_1 A + c_0 I$ | $p(\\lambda) = c_m \\lambda^m + \\dots + c_1 \\lambda + c_0$ | Mọi đa thức $p$ |\n\n**Áp dụng nhanh BT Mục 1 Câu 8 (tr. 1):** Nếu $\\lambda = 2$ là giá trị riêng của $A$, thì ma trận $B = A^2 + A - 6I$ có một giá trị riêng là $2^2 + 2 - 6 = 0$, suy ra ngay **$\\det(A^2 + A - 6I) = 0$** (tức $A^2 + A - 6I$ suy biến / không khả nghịch)!"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-eigenspace-svg",
+          "title": "Minh họa hình học Vector riêng & Không gian riêng 2 chiều E₂(A)",
+          "kind": "image",
+          "sourceType": "slide",
+          "assetPath": "eigenspace-scaling.svg",
+          "caption": "Trực giác Slide tr. 11 & tr. 17: chỉ những vector nằm trong không gian riêng mới giữ nguyên phương sau phép nhân ma trận A."
+        }
+      ],
+      "examTips": [
+        "Khi đề yêu cầu **kiểm tra** $\\mathbf{x}$ có phải vector riêng của $A$ không (BT Mục 1 Câu 1–2): **KHÔNG cần giải phương trình đặc trưng!** Chỉ cần tính trực tiếp $A\\mathbf{x}$ rồi kiểm tra xem $A\\mathbf{x}$ có tỉ lệ với $\\mathbf{x}$ không (và nhớ kiểm tra $\\mathbf{x} \\ne \\mathbf{0}$).",
+        "Đừng quên ghi rõ $t \\ne 0$ khi kết luận tập các vector riêng (vd: $t(4, 1)^T, t \\ne 0$), còn khi kết luận **không gian riêng** $E_\\lambda(A)$ thì lấy mọi $t \\in \\mathbb{R}$ (bao gồm cả vector $\\mathbf{0}$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-1-zero",
+          "question": "Một ma trận vuông $A$ có thể có giá trị riêng $\\lambda = 0$ không? Có thể có vector riêng $\\mathbf{x} = \\mathbf{0}$ không? Giải thích điều kiện để $\\lambda = 0$ là giá trị riêng.",
+          "hint": "Thay $\\lambda = 0$ vào $A\\mathbf{x} = \\lambda \\mathbf{x}$ và nhắc lại Định lý ma trận khả nghịch.",
+          "answerMarkdown": "- **Vector riêng $\\mathbf{x}$ KHÔNG bao giờ được bằng $\\mathbf{0}$** (vì $A\\mathbf{0} = \\lambda \\mathbf{0}$ đúng tầm thường với mọi $\\lambda$).\n- **Giá trị riêng $\\lambda$ CÓ THỂ bằng $0$**, xảy ra khi và chỉ khi $A\\mathbf{x} = \\mathbf{0}$ có nghiệm không tầm thường $\\iff \\det(A) = 0$ ($A$ không khả nghịch).",
+          "conceptTags": ["eigenvalue-definition", "eigenspace"]
+        }
+      ]
+    },
+    {
+      "id": "sec-5-2-charpoly",
+      "title": "5.2. Phương trình đặc trưng, Bội đại số & Ma trận đồng dạng",
+      "conceptTags": ["characteristic-polynomial", "algebraic-multiplicity", "triangular-matrix", "matrix-similarity"],
+      "blocks": [
+        {
+          "id": "b-5-2-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 28–44",
+          "sourceFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "markdown": "### Phương trình đặc trưng & Định lý 2 (tr. 28–31)\n\n$$\\chi_A(\\lambda) = \\det(\\lambda I - A) = 0$$\n\n- $\\chi_A(\\lambda)$ là đa thức monic bậc $n$ (hệ số $\\lambda^n$ bằng $1$), gọi là **đa thức đặc trưng** của $A$.\n- **Quy trình 3 bước chuẩn (tr. 30):**\n  1. Tính đa thức đặc trưng $\\chi_A(\\lambda) = \\det(\\lambda I - A)$.\n  2. Giải $\\chi_A(\\lambda) = 0$ tìm tất cả giá trị riêng $\\lambda_i$ (nếu $\\lambda_i$ là nghiệm bội $k$ thì gọi là **giá trị riêng bội $k$**, hay *bội đại số* — Định nghĩa 2, tr. 31).\n  3. Với từng $\\lambda_i$, giải hệ thuần nhất $(\\lambda_i I - A)\\mathbf{x} = \\mathbf{0}$ để tìm cơ sở không gian riêng $E_{\\lambda_i}(A)$.\n\n### Định lý 3: Ma trận tam giác (tr. 35–36)\n\nCác giá trị riêng của một ma trận tam giác trên (hoặc tam giác dưới, ma trận đường chéo) chính là **các phần tử nằm trên đường chéo chính** của nó.\n\n### Ma trận đồng dạng & Định lý 4 (tr. 37–39)\n\n$A$ và $B$ cỡ $n \\times n$ gọi là **đồng dạng** nếu tồn tại ma trận khả nghịch $P$ sao cho $B = P^{-1}AP$ (hay $A = PBP^{-1}$).\n\n- **Định lý 4:** Nếu $A$ và $B$ đồng dạng thì $\\chi_B(\\lambda) = \\chi_A(\\lambda)$, do đó chúng có **cùng đa thức đặc trưng và cùng các giá trị riêng**.\n  *Chứng minh (tr. 38):* $\\det(\\lambda I - P^{-1}AP) = \\det(P^{-1}(\\lambda I - A)P) = \\det(P^{-1})\\det(\\lambda I - A)\\det(P) = \\det(\\lambda I - A)$.\n- **Chú ý 1 (Bẫy đi thi cực hay gặp — tr. 39):**\n  1. Chiều ngược lại **SAI**: $\\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}$ và $\\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ có cùng đa thức đặc trưng $(\\lambda - 2)^2$ nhưng **KHÔNG đồng dạng** (vì $P^{-1}(2I)P = 2I$ với mọi $P$ khả nghịch!).\n  2. **Đồng dạng $\\ne$ Tương đương theo hàng** ($B = EA$): các phép biến đổi sơ cấp theo hàng làm **thay đổi** giá trị riêng!"
+        },
+        {
+          "id": "b-5-2-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-mit1806", "ref-lay"],
+          "markdown": "### 3 Công cụ vàng từ Vết (Trace), Định thức & Ma trận đồng hành (Giải nhanh BT Mục 1 Câu 5, 7, 9, 10, 11)\n\nVới mọi ma trận vuông $A$ cấp $n$ có các giá trị riêng $\\lambda_1, \\dots, \\lambda_n$ (tính cả bội đại số, kể cả phức):\n\n1. **Định lý Vết & Định thức (Vieta cho đa thức đặc trưng):**\n   $$\\text{tr}(A) = \\sum_{i=1}^n a_{ii} = \\lambda_1 + \\lambda_2 + \\dots + \\lambda_n, \\qquad \\det(A) = \\lambda_1 \\lambda_2 \\cdots \\lambda_n$$\n   - **Hệ quả BT Mục 4 Câu 8 (tr. 5):** Hai ma trận đồng dạng có cùng đa thức đặc trưng $\\implies$ cùng hệ số bậc $n-1$ là $-\\text{tr}(A)$ $\\implies$ **cùng vết** (hoặc chứng minh trực tiếp $\\text{tr}(P^{-1}AP) = \\text{tr}((AP)P^{-1}) = \\text{tr}(A)$).\n   - **Áp dụng BT Mục 1 Câu 5 & 10:** $A = \\begin{bmatrix} 1 & 0 & -1 \\\\ 99 & a & 17 \\\\ 2 & 0 & b \\end{bmatrix}$ khai triển theo cột 2 ra ngay $(\\lambda - a)[(\\lambda - 1)(\\lambda - b) + 2] = 0$. Biết GVR là $2$ (bội 2) và $3$ $\\implies$ một trong 2 cách: (i) $a = 2$ và $1 + b = 2 + 3 = 5 \\implies b = 4$, kiểm tra $\\det$ khối $2\\times 2$: $1\\cdot 4 + 2 = 6 = 2\\cdot 3$ (thỏa!); (ii) $a = 3$ và $1+b=4 \\implies b=3$, kiểm tra $1\\cdot 3 + 2 = 5 \\ne 4$ (loại!). Vậy $(a, b) = (2, 4)$ cực nhanh không cần nhân tung!\n2. **Ma trận đồng hành (Companion Matrix — BT Mục 1 Câu 7):**\n   $$A = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ a & b & c \\end{bmatrix} \\implies \\chi_A(\\lambda) = \\det(\\lambda I - A) = \\lambda^3 - c\\lambda^2 - b\\lambda - a$$\n   So sánh với $\\lambda^3 - 4\\lambda^2 - 5\\lambda - 6$ suy ra ngay $(a, b, c) = (6, 5, 4)$!\n3. **GVR bất biến theo tham số $m$ (BT Mục 1 Câu 11):** Khi $m$ chỉ xuất hiện ở 1 ô $a_{32}$, ta chọn $\\lambda$ sao cho phần bù đại số của ô chứa $m$ bằng $0$, hoặc khai triển $\\det(\\lambda I - A)$ gom hệ số đứng trước $m$: với $A = \\begin{bmatrix} 9/2 & 2 & -1 \\\\ 5 & 3 & 2 \\\\ 5 & m & 0 \\end{bmatrix}$, hệ số của $m$ trong $\\det(\\lambda I - A)$ là $-(-1)\\cdot (-2\\lambda + 9 - 5) = -2\\lambda + 4 = 0 \\iff \\lambda = 2$, thay $\\lambda = 2$ kiểm tra $\\det(2I - A) = 0$ đúng với mọi $m$!"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Luôn tự kiểm tra nghiệm đa thức đặc trưng bằng **2 phép thử 3 giây**: tổng các GVR phải bằng **vết** $\\text{tr}(A)$ và tích các GVR phải bằng **$\\det(A)$**. Sai 1 trong 2 là chắc chắn tính nhầm định thức!",
+        "Đừng bao giờ khử Gauss ma trận $A$ trước rồi mới lấy đường chéo làm giá trị riêng — phép biến đổi sơ cấp theo hàng làm **hỏng hoàn toàn giá trị riêng** (chỉ được khử Gauss trên ma trận $(\\lambda I - A)$ **sau khi đã có $\\lambda$** để giải hệ tìm vector riêng)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-2-similar",
+          "question": "Nếu $A$ và $B$ đồng dạng thì chúng có cùng đa thức đặc trưng. Chiều ngược lại có đúng không? Nêu ví dụ minh họa.",
+          "hint": "So sánh ma trận vô hướng $2I_2$ với ma trận tam giác trên có đường chéo là $2, 2$ nhưng phần tử góc trên phải khác $0$.",
+          "answerMarkdown": "**Chiều ngược lại SAI.** Ví dụ $A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}$ và $B = \\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ có cùng đa thức đặc trưng $(\\lambda - 2)^2$, nhưng không đồng dạng vì $P^{-1}BP = P^{-1}(2I)P = 2I \\ne A$ với mọi $P$ khả nghịch.",
+          "conceptTags": ["matrix-similarity", "characteristic-polynomial"]
+        }
+      ]
+    }
+  ]
+}

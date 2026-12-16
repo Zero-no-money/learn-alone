@@ -1,0 +1,91 @@
+{
+  "id": "02-diagonalization-linear-maps",
+  "courseId": "mat1093-dstt-ch5",
+  "title": "Bài 2: Chéo hóa ma trận, Ánh xạ tuyến tính & Chuyển cơ sở (5.3 – 5.4)",
+  "summary": "Thành thạo điều kiện cần và đủ để chéo hóa A = PDP^-1, tính nhanh A^k, tìm ma trận của ánh xạ tuyến tính qua cặp cơ sở, công thức chuyển cơ sở A' = P^-1AP và dạng chuẩn Jordan.",
+  "estimatedMinutes": 50,
+  "objectives": [
+    "Kiểm tra khả năng chéo hóa của ma trận bằng so sánh bội hình học và bội đại số (Định lý 5, 6, 7).",
+    "Tìm ma trận khả nghịch $P$ và ma trận đường chéo $D$ sao cho $P^{-1}AP = D$, từ đó tính lũy thừa bậc cao $A^k$.",
+    "Lập ma trận của ánh xạ tuyến tính $T: V \\to W$ đối với cặp cơ sở $B, B'$ và tính ma trận khi đổi cơ sở $A' = P^{-1}AP$."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-3-diag",
+      "title": "5.3. Chéo hóa ma trận ($A = PDP^{-1}$) & Tính lũy thừa $A^k$",
+      "conceptTags": ["diagonalization", "geometric-multiplicity", "matrix-powers", "simultaneous-diagonalization"],
+      "blocks": [
+        {
+          "id": "b-5-3-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 45–66",
+          "sourceFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "markdown": "### Lũy thừa ma trận đường chéo & Ma trận chéo hóa được (tr. 46–52)\n\n- **Mệnh đề 2:** Nếu $D = \\text{diag}(d_1, \\dots, d_n)$ thì $D^k = \\text{diag}(d_1^k, \\dots, d_n^k)$ với mọi $k \\ge 0$.\n- **Mệnh đề 3:** Nếu $A = PDP^{-1}$ thì $A^k = PD^kP^{-1} = P\\,\\text{diag}(d_1^k, \\dots, d_n^k)\\,P^{-1}$.\n- **Định nghĩa 3:** $A$ vuông cấp $n$ là **chéo hóa được** nếu tồn tại $P$ khả nghịch và $D$ đường chéo sao cho $A = PDP^{-1}$ (tương đương $P^{-1}AP = D$).\n\n### Bộ 3 Định lý cốt lõi về Chéo hóa (tr. 52–65)\n\n1. **Định lý 5:** $A$ vuông cấp $n$ chéo hóa được $\\iff$ $A$ có **$n$ vector riêng độc lập tuyến tính** (tạo thành *cơ sở vector riêng* của $\\mathbb{R}^n$). Khi đó các cột của $P = [\\mathbf{p}_1\\ \\dots\\ \\mathbf{p}_n]$ là $n$ vector riêng đó và $D = \\text{diag}(\\lambda_1, \\dots, \\lambda_n)$ theo **đúng thứ tự tương ứng**.\n2. **Định lý 6 (Tiêu chuẩn vàng):** Gọi $\\lambda_1, \\dots, \\lambda_p$ là các giá trị riêng phân biệt của $A$:\n   - (a) Với mọi $k$, **bội hình học $\\le$ bội đại số**: $1 \\le \\dim E_{\\lambda_k}(A) \\le m_a(\\lambda_k)$.\n   - (b) $A$ chéo hóa được $\\iff \\sum_{k=1}^p \\dim E_{\\lambda_k}(A) = n \\iff$ (i) $\\chi_A(\\lambda)$ phân tích hết thành thừa số tuyến tính (trên $\\mathbb{R}$ nếu chéo hóa thực) **và** (ii) $\\dim E_{\\lambda_k}(A) = m_a(\\lambda_k)$ với mọi $k$.\n   - (c) Hợp các cơ sở $\\mathcal{B}_1 \\cup \\dots \\cup \\mathcal{B}_p$ của các không gian riêng tạo thành cơ sở vector riêng của $\\mathbb{R}^n$.\n3. **Định lý 7 (Điều kiện đủ 1 chiều — tr. 65):** Nếu $A$ cấp $n$ có **$n$ giá trị riêng phân biệt**, thì $A$ **chắc chắn chéo hóa được**. *(Chú ý 2: Chiều ngược lại SAI — Ví dụ 8 tr. 59 chéo hóa được dù chỉ có 2 giá trị riêng $\\lambda_1 = 1$ (bội 1) và $\\lambda_2 = -2$ (bội 2) vì $\\dim E_{-2}(A) = 2$.)*\n\n### Quy trình 3 bước & Chú ý 1 (tr. 57–58)\n\n1. Tìm tất cả giá trị riêng của $A$ và bội đại số của chúng.\n2. Với mỗi giá trị riêng bội $k$, tìm cơ sở không gian riêng $E_\\lambda(A)$. Nếu số vector cơ sở $< k$ $\\implies$ kết luận ngay **$A$ không chéo hóa được** (như Ví dụ 9 tr. 64: $A = \\begin{bmatrix}1 & 2\\\\ 0 & 1\\end{bmatrix}$ có $\\lambda = 1$ bội 2 nhưng $\\dim E_1 = 1 < 2$).\n3. Xếp đủ $n$ vector riêng vào các cột của $P$ và các $\\lambda_i$ tương ứng lên đường chéo của $D$. **Chú ý 1:** Nếu đề chỉ yêu cầu chéo hóa (tìm $P, D$), **không cần tính $P^{-1}$**; chỉ tính $P^{-1}$ khi cần tính $A^k$."
+        },
+        {
+          "id": "b-5-3-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-friedberg", "ref-mit1806"],
+          "markdown": "### Ví dụ hoàn chỉnh tính $A^{2025}$ (Slide tr. 66 Câu 1)\n\nCho $A = \\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix}$.\n1. $\\chi_A(\\lambda) = (\\lambda - 4)(\\lambda + 1) + 6 = \\lambda^2 - 3\\lambda + 2 = (\\lambda - 1)(\\lambda - 2) \\implies \\lambda_1 = 1, \\lambda_2 = 2$.\n2. Vector riêng: với $\\lambda_1 = 1$, $(A - I)\\mathbf{x} = \\mathbf{0} \\implies \\mathbf{p}_1 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$; với $\\lambda_2 = 2$, $(A - 2I)\\mathbf{x} = \\mathbf{0} \\implies \\mathbf{p}_2 = \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}$.\n3. Lập $P = \\begin{bmatrix} 1 & 3 \\\\ 1 & 2 \\end{bmatrix} \\implies P^{-1} = -\\begin{bmatrix} 2 & -3 \\\\ -1 & 1 \\end{bmatrix} = \\begin{bmatrix} -2 & 3 \\\\ 1 & -1 \\end{bmatrix}$, $D = \\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}$.\n4. Suy ra:\n$$A^{2025} = PD^{2025}P^{-1} = \\begin{bmatrix} 1 & 3 \\\\ 1 & 2 \\end{bmatrix} \\begin{bmatrix} 1 & 0 \\\\ 0 & 2^{2025} \\end{bmatrix} \\begin{bmatrix} -2 & 3 \\\\ 1 & -1 \\end{bmatrix} = \\begin{bmatrix} 3\\cdot 2^{2025} - 2 & 3 - 3\\cdot 2^{2025} \\\\ 2\\cdot 2^{2025} - 2 & 3 - 2\\cdot 2^{2025} \\end{bmatrix}$$\n*(Mẹo kiểm tra nhanh: thay $k = 1$ được $\\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix} = A$ — chuẩn 100%!)*\n\n### Ý tưởng chứng minh bài sao `**` (BT Mục 2 Câu 8 tr. 2)\n\n**Định lý đồng thời chéo hóa:** Hai ma trận $A, B$ cùng cấp chéo hóa được có chung ma trận chéo hóa $P$ $\\iff AB = BA$.\n- **Chiều ($\\Rightarrow$):** Nếu $A = PD_1P^{-1}$ và $B = PD_2P^{-1}$ thì $AB = PD_1D_2P^{-1} = PD_2D_1P^{-1} = BA$ (do 2 ma trận đường chéo luôn giao hoán).\n- **Chiều ($\\Leftarrow$):** Nếu $AB = BA$, với mỗi không gian riêng $E_\\lambda(A)$ và $\\mathbf{v} \\in E_\\lambda(A)$, ta có $A(B\\mathbf{v}) = B(A\\mathbf{v}) = \\lambda (B\\mathbf{v})$, nên $E_\\lambda(A)$ là không gian con $B$-bất biến. Hạn chế của $B$ trên mỗi $E_\\lambda(A)$ vẫn chéo hóa được, nên mỗi $E_\\lambda(A)$ có một cơ sở gồm các vector riêng chung của cả $A$ và $B$; ghép lại cho ta cơ sở chung của $\\mathbb{R}^n$."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Thứ tự các cột của $P$ và thứ tự các phần tử trên đường chéo của $D$ **phải khớp 1-1**! Nếu đổi cột 1 và cột 2 của $P$ thì phải đổi vị trí $\\lambda_1, \\lambda_2$ trong $D$ tương ứng.",
+        "Với bài toán tham số $a$ (BT Mục 2 Câu 5–7): trước tiên chứng minh 1 giá trị riêng cố định không phụ thuộc $a$ bằng cách chỉ ra $\\det(\\lambda_0 I - A) = 0$ (thường có 2 hàng/cột tỉ lệ hoặc tổng cột/hàng bằng nhau)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-3-diag-4x4",
+          "question": "(Slide tr. 66 Câu 3) Cho ma trận $A$ cỡ $4 \\times 4$ có đúng 3 giá trị riêng phân biệt là $5, 3, -2$ và biết $\\dim E_3(A) = 2$. Hỏi $A$ có chéo hóa được không? Giải thích chặt chẽ.",
+          "hint": "Dùng bất đẳng thức $1 \\le \\dim E_\\lambda(A) \\le m_a(\\lambda)$ và tổng số chiều các không gian riêng.",
+          "answerMarkdown": "**CÓ, $A$ chéo hóa được.**\n- Vì mỗi giá trị riêng có bội hình học ít nhất bằng 1, ta có $\\dim E_5(A) \\ge 1$, $\\dim E_{-2}(A) \\ge 1$ và giả thiết cho $\\dim E_3(A) = 2$.\n- Tổng số chiều $\\dim E_5 + \\dim E_3 + \\dim E_{-2} \\ge 1 + 2 + 1 = 4$. Mặt khác tổng này không vượt quá cấp ma trận $n = 4$.\n- Suy ra $\\sum \\dim E_{\\lambda_k}(A) = 4 = n$. Theo Định lý 6, $A$ chéo hóa được.",
+          "conceptTags": ["diagonalization", "geometric-multiplicity"]
+        }
+      ]
+    },
+    {
+      "id": "sec-5-4-linmap",
+      "title": "5.4. Ma trận ánh xạ tuyến tính, Chuyển cơ sở & Dạng chuẩn Jordan",
+      "conceptTags": ["linear-transformation-matrix", "change-of-basis", "matrix-similarity", "jordan-form"],
+      "blocks": [
+        {
+          "id": "b-5-4-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 67–85",
+          "sourceFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "markdown": "### Giá trị riêng & Vector riêng của ánh xạ tuyến tính (tr. 67–69)\n\n- **Định nghĩa 4:** Cho $T: V \\to V$ tuyến tính. Vector $\\mathbf{x} \\in V \\setminus \\{\\mathbf{0}\\}$ là vector riêng ứng với $\\lambda$ nếu $T(\\mathbf{x}) = \\lambda \\mathbf{x}$. *(Ví dụ 10 tr. 68: tín hiệu $s_k = \\cos(k\\pi/2)$ là vector riêng của toán tử dịch trái 2 bước $D(\\{x_k\\}) = \\{x_{k+2}\\}$ với $\\lambda = -1$.)*\n\n### 5.4.1. Ma trận của ánh xạ tuyến tính đối với cặp cơ sở (tr. 70–74)\n\n- **Định lý 8:** Cho $T: V \\to W$ với cơ sở $B = \\{\\mathbf{v}_1, \\dots, \\mathbf{v}_n\\}$ của $V$ và $B'$ của $W$. Ma trận của $T$ đối với cặp cơ sở $B, B'$ có cột thứ $j$ là vector tọa độ $[T(\\mathbf{v}_j)]_{B'}$:\n  $$A = \\begin{bmatrix} [T(\\mathbf{v}_1)]_{B'} & [T(\\mathbf{v}_2)]_{B'} & \\cdots & [T(\\mathbf{v}_n)]_{B'} \\end{bmatrix} \\implies [T(\\mathbf{v})]_{B'} = A [\\mathbf{v}]_B \\quad \\forall \\mathbf{v} \\in V$$\n  *(Ví dụ 12 tr. 74: đạo hàm $D_x: P_2 \\to P_1$ với $B = \\{1, x, x^2\\}, B' = \\{1, x\\}$ có ma trận $\\begin{bmatrix}0 & 1 & 0\\\\ 0 & 0 & 2\\end{bmatrix}$.)*\n\n### 5.4.2. Chuyển cơ sở, Chéo hóa ánh xạ & Dạng chuẩn Jordan (tr. 75–85)\n\n- **Định lý 9 (Chuyển cơ sở):** Cho $T: V \\to V$ có ma trận $A = [T]_B$ trong cơ sở $B$ và $A' = [T]_{B'}$ trong cơ sở $B'$. Nếu $P$ là **ma trận chuyển cơ sở từ $B'$ sang $B$** (tức $[\\mathbf{v}]_B = P[\\mathbf{v}]_{B'}$, các cột của $P$ là tọa độ các vector của $B'$ viết trong $B$), thì:\n  $$A' = P^{-1}AP$$\n- **Định lý 10 (Chéo hóa ánh xạ tuyến tính — tr. 77–79):** Nếu $A = PDP^{-1}$ và $\\mathcal{B}$ là cơ sở tạo bởi các cột của $P$ (các vector riêng của $A$), thì $[T]_{\\mathcal{B}} = D$ là ma trận đường chéo.\n- **Chú ý 4 & Dạng chuẩn Jordan (Ví dụ 15, tr. 80–83):** Khi $A$ không chéo hóa được (vd $A = \\begin{bmatrix} 4 & -9 \\\\ 4 & -8 \\end{bmatrix}$ có $\\chi_A(\\lambda) = (\\lambda+2)^2$ nhưng $\\dim E_{-2} = 1$), $A$ vẫn đồng dạng với ma trận tam giác trên gọi là **dạng chuẩn Jordan** $J = \\begin{bmatrix} -2 & 1 \\\\ 0 & -2 \\end{bmatrix}$ qua cơ sở gồm vector riêng và vector riêng suy rộng.\n- **Mẹo tính nhanh $P^{-1}AP$ (tr. 84):** Thay vì tính riêng $P^{-1}$ rồi nhân 3 ma trận, hãy tính $AP$ rồi khử Gauss-Jordan ma trận ghép khối $\\begin{bmatrix} P & AP \\end{bmatrix} \\longrightarrow \\begin{bmatrix} I & P^{-1}AP \\end{bmatrix}$!"
+        },
+        {
+          "id": "b-5-4-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "markdown": "### Mẹo không bao giờ nhầm chiều ma trận chuyển cơ sở $P$ (BT Mục 4 Câu 2–7)\n\nSinh viên rất hay lộn giữa $P$ và $P^{-1}$ khi gặp bài 2 cơ sở đều không chuẩn tắc $B$ và $B'$. Hãy nhớ **1 quy tắc duy nhất**:\n\n1. Viết $B = [\\mathbf{b}_1\\ \\dots\\ \\mathbf{b}_n]$ và $B' = [\\mathbf{b}'_1\\ \\dots\\ \\mathbf{b}'_n]$ dưới dạng ma trận cột (trong cơ sở chuẩn tắc).\n2. Vì $B [\\mathbf{v}]_B = \\mathbf{v} = B' [\\mathbf{v}]_{B'}$, ta suy ra ngay:\n   $$[\\mathbf{v}]_B = \\underbrace{(B^{-1} B')}_{P} [\\mathbf{v}]_{B'} \\implies P = B^{-1} B'$$\n   (Cách tìm bằng khử Gauss-Jordan cực gọn: biến đổi sơ cấp theo hàng $\\begin{bmatrix} B & B' \\end{bmatrix} \\longrightarrow \\begin{bmatrix} I & P \\end{bmatrix}$!)\n3. Khi $B$ là cơ sở chính tắc ($B = I$) thì $P = B'$ chính là ma trận ghép trực tiếp các cột của $B'$.\n4. Kiểm tra chéo (BT Mục 4 Câu 2d): tính $[T(\\mathbf{v})]_{B'}$ bằng 2 cách $A'[\\mathbf{v}]_{B'}$ và $P^{-1}[T(\\mathbf{v})]_B$ phải cho kết quả khớp tuyệt đối."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-similarity-commute",
+          "title": "Sơ đồ giao hoán biểu diễn ma trận đồng dạng A = PCP⁻¹ (Slide tr. 80)",
+          "kind": "mermaid",
+          "sourceType": "slide",
+          "code": "graph LR\n  X[\"Vector x (cơ sở B)\"] -->|\"Nhân A\"| AX[\"Ax (cơ sở B)\"]\n  X -->|\"Đổi tọa độ: nhân P⁻¹\"| XB[\"[x]_B' (cơ sở B')\"]\n  XB -->|\"Nhân C = P⁻¹AP\"| AXB[\"[Ax]_B' (cơ sở B')\"]\n  AXB -->|\"Đổi về gốc: nhân P\"| AX",
+          "caption": "Hai con đường từ x sang Ax hoàn toàn tương đương: A = P C P⁻¹ (tức C = P⁻¹ A P)."
+        }
+      ],
+      "examTips": [
+        "Với BT Mục 3 Câu 3 ($T: P_2 \\to \\mathbb{R}^3, T(p) = (p(1), p(2), p(3))$): cột 1 là $T(1)=(1,1,1)^T$, cột 2 là $T(x)=(1,2,3)^T$, cột 3 là $T(x^2)=(1,4,9)^T$ — đây chính là ma trận Vandermonde có $\\det \\ne 0$ nên $\\ker(T) = \\{\\mathbf{0}\\}$!",
+        "Đừng quên BT Mục 3 Câu 1 ($S = T^5 - 3T^4 + T^3 - T^2 + T - 3I$): chỉ cần tìm GVR $\\lambda$ của $T$ (ở đây là $0, 1, 2$), rồi thay trực tiếp từng $\\lambda$ vào đa thức $p(\\lambda) = \\lambda^5 - 3\\lambda^4 + \\lambda^3 - \\lambda^2 + \\lambda - 3$ — tuyệt đối không nhân lũy thừa ma trận!"
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-4-p-direction",
+          "question": "Cho hai cơ sở bất kỳ $B$ và $B'$ của $\\mathbb{R}^n$, với $A = [T]_B$. Nếu $P$ là ma trận chuyển từ $B'$ sang $B$ (tức $[\\mathbf{v}]_B = P[\\mathbf{v}]_{B'}$), hãy viết công thức tìm $P$ từ hai ma trận cột $B, B'$ và công thức tìm $A' = [T]_{B'}$.",
+          "hint": "Xuất phát từ đẳng thức $B[\\mathbf{v}]_B = B'[\\mathbf{v}]_{B'}$ và $[T(\\mathbf{v})]_{B'} = P^{-1}[T(\\mathbf{v})]_B$.",
+          "answerMarkdown": "- Ma trận chuyển cơ sở từ $B'$ sang $B$: **$P = B^{-1}B'$** (tìm bằng khử $[B \\mid B'] \\to [I \\mid P]$).\n- Ma trận của $T$ trong cơ sở $B'$: **$A' = P^{-1}AP$**.",
+          "conceptTags": ["change-of-basis", "linear-transformation-matrix"]
+        }
+      ]
+    }
+  ]
+}
