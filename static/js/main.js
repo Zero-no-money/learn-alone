@@ -1,0 +1,119 @@
+import { api } from "./api.js";
+import { renderDashboard } from "./dashboard.js";
+import { renderExamListView, renderExamRoom } from "./exam_view.js";
+import { renderLessonView } from "./lesson_view.js";
+import { renderMistakesView } from "./mistakes_view.js";
+import { initLightbox } from "./renderer.js";
+
+let currentCleanup = null;
+
+function showToast(message) {
+  const root = document.getElementById("toast-root");
+  if (!root) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = message;
+  root.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+async function refreshMistakeBadge() {
+  try {
+    const { mistakes } = await api.listMistakes();
+    const openCount = mistakes.filter((m) => m.status !== "mastered").length;
+    const badge = document.getElementById("nav-mistake-badge");
+    if (!badge) return;
+    badge.textContent = String(openCount);
+    badge.classList.toggle("hidden", openCount === 0);
+  } catch {
+    // ignore badge refresh errors
+  }
+}
+
+function initTheme() {
+  const btn = document.getElementById("theme-toggle");
+  const apply = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("uet_study_theme", theme);
+    if (btn) btn.textContent = theme === "dark" ? "Chế độ sáng" : "Chế độ tối";
+  };
+  const saved = localStorage.getItem("uet_study_theme") || "light";
+  apply(saved);
+  btn?.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    route();
+  });
+}
+
+function setActiveNav(key) {
+  document.querySelectorAll(".nav-link").forEach((el) => {
+    el.classList.toggle("active", el.dataset.nav === key);
+  });
+}
+
+async function route() {
+  if (typeof currentCleanup === "function") {
+    currentCleanup();
+    currentCleanup = null;
+  }
+
+  const app = document.getElementById("app");
+  const rawHash = (window.location.hash || "#/").slice(1);
+  const [pathPart, queryPart = ""] = rawHash.split("?");
+  const params = new URLSearchParams(queryPart);
+  const parts = pathPart.split("/").filter(Boolean).map(decodeURIComponent);
+
+  const shared = {
+    showToast,
+    refreshMistakeBadge,
+    onCleanup: (fn) => {
+      currentCleanup = fn;
+    },
+  };
+
+  if (parts.length === 0) {
+    setActiveNav("dashboard");
+    await renderDashboard(app, shared);
+    return;
+  }
+
+  if (parts[0] === "mistakes") {
+    setActiveNav("mistakes");
+    await renderMistakesView(app, { ...shared, initialCourseId: params.get("courseId") || "" });
+    return;
+  }
+
+  if (parts[0] === "course" && parts[1] && parts[2] === "lesson" && parts[3]) {
+    setActiveNav("dashboard");
+    await renderLessonView(app, {
+      ...shared,
+      courseId: parts[1],
+      lessonId: parts[3],
+      targetSectionId: params.get("section") || "",
+    });
+    return;
+  }
+
+  if (parts[0] === "course" && parts[1] && parts[2] === "exams") {
+    setActiveNav("dashboard");
+    await renderExamListView(app, { ...shared, courseId: parts[1] });
+    return;
+  }
+
+  if (parts[0] === "course" && parts[1] && parts[2] === "exam" && parts[3]) {
+    setActiveNav("dashboard");
+    await renderExamRoom(app, { ...shared, courseId: parts[1], examId: parts[3] });
+    return;
+  }
+
+  window.location.hash = "#/";
+}
+
+window.addEventListener("hashchange", route);
+window.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  initLightbox();
+  refreshMistakeBadge();
+  route();
+});

@@ -171,6 +171,40 @@ class TestServer(unittest.TestCase):
         self.assertEqual(len(data["courses"]), 1)
         self.assertGreaterEqual(len(data["warnings"]), 1)
 
+    def test_spa_index_and_js_modules_served(self):
+        real_static = Path(__file__).resolve().parent.parent / "static"
+        srv = create_server(
+            host="127.0.0.1",
+            port=0,
+            static_dir=real_static,
+            courses_root=self.courses_root,
+            db_path=self.root / "data" / "spa_test.db",
+            weak_topics_path=self.root / "data" / "spa_weak.json",
+        )
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        base = f"http://127.0.0.1:{srv.server_address[1]}"
+        try:
+            with request.urlopen(f"{base}/") as resp:
+                self.assertEqual(resp.status, 200)
+                html = resp.read().decode("utf-8")
+                self.assertIn('id="app"', html)
+                self.assertIn("katex", html.lower())
+                self.assertIn("mermaid", html.lower())
+
+            for path, expected_mime in (
+                ("/static/styles.css", "text/css"),
+                ("/static/js/main.js", "text/javascript"),
+                ("/static/js/renderer.js", "text/javascript"),
+            ):
+                with request.urlopen(f"{base}{path}") as resp:
+                    self.assertEqual(resp.status, 200)
+                    self.assertIn(expected_mime, resp.headers.get("Content-Type", ""))
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            t.join(timeout=2)
+
 
 if __name__ == "__main__":
     unittest.main()
