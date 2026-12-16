@@ -100,7 +100,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     const promptCompile = `Dùng skill uet-study-compiler biên soạn môn [MÃ MÔN, vd: INT2214 - Nguyên lý hệ điều hành] từ file PDF tại [ĐƯỜNG DẪN FILE PDF] vào dự án uet-cs-study-hub (đủ Coverage Map, trích dẫn trang slide, nguồn chuẩn ĐH, minh họa và đề thi UET thang 10.0).`;
     const promptWeak = `Dùng skill uet-study-compiler đọc file data/weak-topics.json trong dự án uet-cs-study-hub và tạo 1 đề luyện tập chuẩn UET (thang 10.0) xoáy sâu vào các lỗi mình hay sai.`;
 
-    root.innerHTML = `
+    root.innerHTML = `<div class="page-enter">
       <div class="page-header">
         <div>
           <h1>Môn học UET</h1>
@@ -133,7 +133,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
 
       ${warningsHtml}
       ${cardsHtml}
-    `;
+    </div>`;
 
     const drawer = root.querySelector("#pdf-helper-drawer");
     root.querySelector("#btn-toggle-helper")?.addEventListener("click", () => {

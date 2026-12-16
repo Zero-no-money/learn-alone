@@ -1,3 +1,5 @@
+import { icon } from "./icons.js";
+
 export function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -48,8 +50,96 @@ export function renderMarkdownHtml(markdown) {
   return restoreMath(html, tokens);
 }
 
+function classifyHeading(text) {
+  const t = String(text || "").toLowerCase();
+  if (/(mẹo|lưu ý|chú ý|trực giác|công cụ vàng|ý tưởng|nhận xét|cảnh báo)/.test(t)) {
+    return { kind: "tip", iconName: "lightbulb", label: "Lưu ý" };
+  }
+  if (/(ví dụ|ứng dụng|bài toán|quy trình|mẫu cài đặt|duyệt đồ thị|so sánh|tại sao)/.test(t)) {
+    return { kind: "example", iconName: "terminal", label: "Ví dụ" };
+  }
+  if (/(định nghĩa|khái niệm|ký hiệu|chuỗi markov|cây tìm kiếm|binary heap|ma trận của ánh xạ)/.test(t)) {
+    return { kind: "definition", iconName: "book", label: "Định nghĩa" };
+  }
+  if (
+    /(định lý|hệ quả|mệnh đề|tính chất|chứng minh|công thức|phương trình|đồng dạng|lũy thừa|chéo hóa|nghiệm tổng quát|phân loại|giá trị riêng|phép quay|chuyển cơ sở)/.test(
+      t
+    )
+  ) {
+    return { kind: "theorem", iconName: "sparkles", label: "Định lý" };
+  }
+  return { kind: "concept", iconName: "bookmark", label: "Kiến thức" };
+}
+
+function transformAcademicCallouts(container) {
+  container.querySelectorAll(".content-block .md-body").forEach((mdEl) => {
+    if (mdEl.dataset.calloutsDone === "1") return;
+    const children = Array.from(mdEl.childNodes);
+    const hasH3 = children.some((n) => n.nodeType === 1 && n.tagName === "H3");
+    if (!hasH3) {
+      mdEl.dataset.calloutsDone = "1";
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    let idx = 0;
+
+    // Preserve any introductory nodes before the first H3
+    while (idx < children.length && !(children[idx].nodeType === 1 && children[idx].tagName === "H3")) {
+      frag.appendChild(children[idx]);
+      idx += 1;
+    }
+
+    while (idx < children.length) {
+      const h3 = children[idx];
+      idx += 1;
+      const meta = classifyHeading(h3.textContent || "");
+
+      const card = document.createElement("div");
+      card.className = `callout-card callout-${meta.kind}`;
+
+      const header = document.createElement("div");
+      header.className = "callout-header";
+
+      const badge = document.createElement("span");
+      badge.className = "callout-icon-badge";
+      badge.innerHTML = icon(meta.iconName);
+
+      const title = document.createElement("h3");
+      title.className = "callout-title";
+      while (h3.firstChild) title.appendChild(h3.firstChild);
+
+      const pill = document.createElement("span");
+      pill.className = "callout-kind-pill";
+      pill.textContent = meta.label;
+
+      header.appendChild(badge);
+      header.appendChild(title);
+      header.appendChild(pill);
+
+      const body = document.createElement("div");
+      body.className = "callout-body";
+      while (idx < children.length && !(children[idx].nodeType === 1 && children[idx].tagName === "H3")) {
+        body.appendChild(children[idx]);
+        idx += 1;
+      }
+
+      card.appendChild(header);
+      if (body.childNodes.length) card.appendChild(body);
+      frag.appendChild(card);
+    }
+
+    mdEl.innerHTML = "";
+    mdEl.appendChild(frag);
+    mdEl.dataset.calloutsDone = "1";
+  });
+}
+
 export function enhanceAcademicDom(container) {
   if (!container) return;
+
+  // Group lesson headings into styled Callout Cards before math rendering
+  transformAcademicCallouts(container);
 
   // KaTeX math rendering (graceful no-op if offline)
   if (typeof window.renderMathInElement === "function") {
@@ -109,11 +199,11 @@ export async function renderMermaidDiagrams(container) {
   const boxes = container.querySelectorAll(".mermaid-box[data-mermaid-code]");
   if (!boxes.length) return;
 
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
   if (window.mermaid && typeof window.mermaid.initialize === "function") {
     window.mermaid.initialize({
       startOnLoad: false,
-      theme: isDark ? "dark" : "default",
+      theme: isLight ? "default" : "dark",
       securityLevel: "loose",
     });
   }

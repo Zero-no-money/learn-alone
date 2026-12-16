@@ -81,7 +81,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
             .join("")
         : `<div class="empty-box">Không có mục lỗi sai nào khớp bộ lọc.</div>`;
 
-      root.innerHTML = `
+      root.innerHTML = `<div class="page-enter">
         <div class="page-header">
           <div>
             <h1>Sổ lỗi sai</h1>
@@ -125,7 +125,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
         </div>
 
         ${cardsHtml}
-      `;
+      </div>`;
 
       enhanceAcademicDom(root);
 

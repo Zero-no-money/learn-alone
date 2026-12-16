@@ -67,7 +67,7 @@ export async function renderExamListView(root, { courseId }) {
       : `<div class="empty-box">Chưa có đề thi nào cho môn này.</div>`;
 
     const firstLesson = course.lessons?.[0]?.id;
-    root.innerHTML = `
+    root.innerHTML = `<div class="page-enter">
       <div class="breadcrumb">
         <a href="#/">${icon("arrowLeft")} Môn học</a>
         <span>/</span>
@@ -85,7 +85,7 @@ export async function renderExamListView(root, { courseId }) {
         }
       </div>
       <div class="course-grid">${cards}</div>
-    `;
+    </div>`;
   } catch (err) {
     root.innerHTML = `<div class="warning-banner">Lỗi tải phòng thi: ${escapeHtml(err.message)}</div>`;
   }

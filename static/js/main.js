@@ -7,6 +7,7 @@ import { renderMistakesView } from "./mistakes_view.js";
 import { initLightbox } from "./renderer.js";
 
 let currentCleanup = null;
+let progressCleanup = null;
 
 function showToast(message) {
   const root = document.getElementById("toast-root");
@@ -35,7 +36,7 @@ function initTheme() {
   const btn = document.getElementById("theme-toggle");
   const apply = (theme) => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("uet_study_theme", theme);
+    localStorage.setItem("uet_study_theme_v2", theme);
     if (btn) {
       const isDark = theme === "dark";
       btn.innerHTML = icon(isDark ? "sun" : "moon");
@@ -44,13 +45,52 @@ function initTheme() {
       btn.setAttribute("aria-label", label);
     }
   };
-  const saved = localStorage.getItem("uet_study_theme") || "light";
+  const saved = localStorage.getItem("uet_study_theme_v2") || "dark";
   apply(saved);
   btn?.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     apply(next);
     window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));
   });
+}
+
+function setReadingProgressEnabled(enabled) {
+  if (typeof progressCleanup === "function") {
+    progressCleanup();
+    progressCleanup = null;
+  }
+  const bar = document.getElementById("reading-progress-bar");
+  if (!bar) return;
+
+  if (!enabled) {
+    bar.classList.remove("active");
+    bar.style.transform = "scaleX(0)";
+    return;
+  }
+
+  let rafId = 0;
+  const update = () => {
+    rafId = 0;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    bar.classList.toggle("active", maxScroll > 40);
+  };
+
+  const onScroll = () => {
+    if (!rafId) rafId = window.requestAnimationFrame(update);
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+
+  progressCleanup = () => {
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+    if (rafId) window.cancelAnimationFrame(rafId);
+  };
 }
 
 function setActiveNav(key) {
@@ -81,12 +121,14 @@ async function route() {
 
   if (parts.length === 0) {
     setActiveNav("dashboard");
+    setReadingProgressEnabled(false);
     await renderDashboard(app, shared);
     return;
   }
 
   if (parts[0] === "mistakes") {
     setActiveNav("mistakes");
+    setReadingProgressEnabled(false);
     await renderMistakesView(app, { ...shared, initialCourseId: params.get("courseId") || "" });
     return;
   }
@@ -99,11 +141,13 @@ async function route() {
       lessonId: parts[3],
       targetSectionId: params.get("section") || "",
     });
+    setReadingProgressEnabled(true);
     return;
   }
 
   if (parts[0] === "course" && parts[1] && parts[2] === "exams") {
     setActiveNav("dashboard");
+    setReadingProgressEnabled(false);
     await renderExamListView(app, { ...shared, courseId: parts[1] });
     return;
   }
@@ -111,6 +155,7 @@ async function route() {
   if (parts[0] === "course" && parts[1] && parts[2] === "exam" && parts[3]) {
     setActiveNav("dashboard");
     await renderExamRoom(app, { ...shared, courseId: parts[1], examId: parts[3] });
+    setReadingProgressEnabled(true);
     return;
   }
 

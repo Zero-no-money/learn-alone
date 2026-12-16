@@ -7,6 +7,9 @@ import {
   renderMermaidDiagrams,
 } from "./renderer.js";
 
+// Persist last active indicator position across lesson switches so it glides smoothly
+let lastSidebarPill = { top: null, height: null };
+
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
@@ -18,6 +21,9 @@ export async function renderLessonView(
   let sidebarTab = "lessons";
   let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
 
+  let sectionObserver = null;
+  let pillSyncTimer = null;
+
   try {
     const data = await api.getLesson(courseId, lessonId);
     const { course, lesson, progress } = data;
@@ -27,8 +33,73 @@ export async function renderLessonView(
 
     // Track which lesson groups in left sidebar are expanded (only current lesson expanded initially)
     const expandedLessons = new Set([lesson.id]);
+    let activeSectionId = targetSectionId || lesson.sections?.[0]?.id || "";
 
-    const paint = async () => {
+    const teardownObservers = () => {
+      if (sectionObserver) {
+        sectionObserver.disconnect();
+        sectionObserver = null;
+      }
+      if (pillSyncTimer) {
+        clearTimeout(pillSyncTimer);
+        pillSyncTimer = null;
+      }
+    };
+
+    const syncActivePill = (animateFromPrevious = false) => {
+      const navList = root.querySelector(".sidebar-nav-list");
+      const pill = root.querySelector(".sidebar-active-pill");
+      if (!navList || !pill) return;
+
+      // Prefer active sublink inside current expanded lesson, otherwise current lesson header
+      const curGroup = root.querySelector(`.nav-group[data-group-lid="${CSS.escape(lesson.id)}"]`);
+      let target = null;
+      if (curGroup && !curGroup.classList.contains("collapsed") && activeSectionId) {
+        target = navList.querySelector(
+          `.nav-sublink[data-sub-key="${CSS.escape(`${lesson.id}::${activeSectionId}`)}"]`
+        );
+      }
+      if (!target) {
+        target = curGroup?.querySelector(".nav-group-header") || null;
+      }
+      if (!target) {
+        pill.classList.remove("visible");
+        return;
+      }
+
+      const listRect = navList.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const nextTop = Math.max(0, targetRect.top - listRect.top + 3);
+      const nextHeight = Math.max(18, targetRect.height - 6);
+
+      if (animateFromPrevious && lastSidebarPill.top !== null && lastSidebarPill.height !== null) {
+        pill.style.transition = "none";
+        pill.style.transform = `translateY(${lastSidebarPill.top}px)`;
+        pill.style.height = `${lastSidebarPill.height}px`;
+        pill.classList.add("visible");
+        void pill.offsetHeight; // force reflow so transition glides from previous lesson position
+        pill.style.transition = "";
+      }
+
+      pill.style.transform = `translateY(${nextTop}px)`;
+      pill.style.height = `${nextHeight}px`;
+      pill.classList.add("visible");
+      lastSidebarPill = { top: nextTop, height: nextHeight };
+    };
+
+    const setActiveSublink = (secId) => {
+      if (!secId) return;
+      activeSectionId = secId;
+      const activeKey = `${lesson.id}::${secId}`;
+      root.querySelectorAll(".nav-sublink").forEach((a) => {
+        a.classList.toggle("active", a.dataset.subKey === activeKey);
+      });
+      syncActivePill(false);
+    };
+
+    const paint = async (isInitialRender = false) => {
+      teardownObservers();
+
       const sidebarLessonsHtml = (course.lessons || [])
         .map((l) => {
           const isCurrent = l.id === lesson.id;
@@ -37,9 +108,12 @@ export async function renderLessonView(
           const secsDone = secs.filter((s) => completedSet.has(`${l.id}::${s.id}`)).length;
           const subLinks = secs
             .map((s) => {
-              const done = completedSet.has(`${l.id}::${s.id}`);
+              const key = `${l.id}::${s.id}`;
+              const done = completedSet.has(key);
+              const isSubActive = isCurrent && s.id === activeSectionId;
               return `
-                <a class="nav-sublink" data-sub-key="${escapeHtml(l.id)}::${escapeHtml(s.id)}"
+                <a class="nav-sublink ${isSubActive ? "active" : ""}" data-sub-key="${escapeHtml(key)}"
+                   data-sec-id="${escapeHtml(s.id)}" data-lid="${escapeHtml(l.id)}"
                    href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}?section=${encodeURIComponent(s.id)}">
                   <span class="status-dot ${done ? "done" : ""}"></span>
                   <span>${escapeHtml(s.title)}</span>
@@ -53,14 +127,18 @@ export async function renderLessonView(
               <div class="nav-group-header">
                 <button class="nav-group-toggle" type="button" data-toggle-lid="${escapeHtml(l.id)}"
                         aria-label="${isOpen ? "Thu gọn" : "Mở rộng"}" aria-expanded="${isOpen}">
-                  ${icon(isOpen ? "chevronDown" : "chevronRight")}
+                  ${icon("chevronRight")}
                 </button>
                 <a class="nav-group-link" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
                   ${escapeHtml(l.title)}
                 </a>
                 <span class="nav-group-count" data-count-lid="${escapeHtml(l.id)}">${secsDone}/${l.sectionCount}</span>
               </div>
-              <div class="nav-sublist">${subLinks}</div>
+              <div class="nav-sublist-collapse">
+                <div class="nav-sublist-inner">
+                  <div class="nav-sublist">${subLinks}</div>
+                </div>
+              </div>
             </div>
           `;
         })
@@ -118,7 +196,7 @@ export async function renderLessonView(
                   const startCollapsed = !isSlide && viewMode === "compact";
                   const metaLeft = isSlide
                     ? `<span class="source-dot slide"></span>
-                       <span class="tag tag-slide">Slide lớp • ${escapeHtml(blk.slidePages || "")}</span>`
+                       <span class="tag tag-slide">Slide lớp · ${escapeHtml(blk.slidePages || "")}</span>`
                     : `<span class="source-dot ref"></span>
                        <span class="tag tag-ref">Mở rộng chuẩn ĐH</span>`;
 
@@ -129,8 +207,9 @@ export async function renderLessonView(
                     : "";
 
                   const toggleBtn = !isSlide
-                    ? `<button class="btn btn-ghost btn-xs btn-toggle-block" type="button">
-                         ${startCollapsed ? "Mở xem chi tiết" : "Thu gọn"}
+                    ? `<button class="btn btn-ghost btn-xs btn-toggle-block" type="button" aria-expanded="${!startCollapsed}">
+                         <span>${startCollapsed ? "Mở xem chi tiết" : "Thu gọn"}</span>
+                         ${icon("chevronDown")}
                        </button>`
                     : "";
 
@@ -143,7 +222,11 @@ export async function renderLessonView(
                         </div>
                         ${toggleBtn}
                       </div>
-                      <div class="block-content-wrap md-body">${renderMarkdownHtml(blk.markdown)}</div>
+                      <div class="block-collapse">
+                        <div class="block-collapse-inner">
+                          <div class="block-content-wrap md-body">${renderMarkdownHtml(blk.markdown)}</div>
+                        </div>
+                      </div>
                     </div>
                   `;
                 })
@@ -175,7 +258,7 @@ export async function renderLessonView(
                 <div class="diagram-card">
                   <div class="diagram-title">${icon("image")} <span>${escapeHtml(d.title || "Hình minh họa")}</span></div>
                   <img class="study-image" src="${imgUrl}" alt="${escapeHtml(d.title || "")}" data-caption="${escapeHtml(d.caption || d.title || "")}" />
-                  ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)} • bấm để phóng to</div>` : ""}
+                  ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)} · bấm để phóng to</div>` : ""}
                 </div>
               `;
             })
@@ -232,13 +315,13 @@ export async function renderLessonView(
             .join("");
 
           return `
-            <section class="section-card" id="sec-${escapeHtml(sec.id)}">
+            <section class="section-card" id="sec-${escapeHtml(sec.id)}" data-sec-id="${escapeHtml(sec.id)}">
               <div class="section-header">
                 <h2>${escapeHtml(sec.title)}</h2>
-                <label class="complete-toggle ${isDone ? "checked" : ""}">
-                  <input type="checkbox" class="sec-complete-cb" data-sec-id="${escapeHtml(sec.id)}" ${isDone ? "checked" : ""} />
-                  <span>${isDone ? "Đã học" : "Đánh dấu xong"}</span>
-                </label>
+                <button type="button" class="complete-btn ${isDone ? "is-done" : ""}" data-sec-id="${escapeHtml(sec.id)}" aria-pressed="${isDone}">
+                  <span class="complete-icon-ring">${icon("check")}</span>
+                  <span class="complete-label">${isDone ? "Đã học" : "Đánh dấu xong"}</span>
+                </button>
               </div>
               ${blocksHtml}
               ${diagramsHtml}
@@ -301,11 +384,18 @@ export async function renderLessonView(
                   ${icon("panelLeftClose")}
                 </button>
               </div>
-              ${sidebarTab === "lessons" ? sidebarLessonsHtml : coverageHtml}
+              ${
+                sidebarTab === "lessons"
+                  ? `<div class="sidebar-nav-list">
+                       <div class="sidebar-active-pill" aria-hidden="true"></div>
+                       ${sidebarLessonsHtml}
+                     </div>`
+                  : coverageHtml
+              }
             </div>
           </aside>
 
-          <div class="lesson-main">
+          <div class="lesson-main ${isInitialRender ? "page-enter" : ""}">
             <div class="breadcrumb">
               <a href="#/">${icon("arrowLeft")} Môn học</a>
               <span>/</span>
@@ -340,6 +430,30 @@ export async function renderLessonView(
       enhanceAcademicDom(root);
       await renderMermaidDiagrams(root);
 
+      // Position sliding sidebar indicator
+      if (sidebarTab === "lessons" && !sidebarCollapsed) {
+        window.requestAnimationFrame(() => syncActivePill(isInitialRender));
+      }
+
+      // Scroll-spy sections so sliding sidebar bar tracks current reading section
+      if ("IntersectionObserver" in window && sidebarTab === "lessons") {
+        sectionObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length) {
+              const sid = visible[0].target.dataset.secId;
+              if (sid && sid !== activeSectionId) {
+                setActiveSublink(sid);
+              }
+            }
+          },
+          { rootMargin: "-90px 0px -65% 0px", threshold: 0.05 }
+        );
+        root.querySelectorAll(".section-card[data-sec-id]").forEach((el) => sectionObserver.observe(el));
+      }
+
       // Collapse / expand entire sidebar
       const shell = root.querySelector(".lesson-shell");
       root.querySelector("#btn-collapse-sidebar")?.addEventListener("click", () => {
@@ -351,17 +465,18 @@ export async function renderLessonView(
         sidebarCollapsed = false;
         localStorage.setItem("uet_sidebar_collapsed", "0");
         shell?.classList.remove("sidebar-collapsed");
+        window.requestAnimationFrame(() => syncActivePill(false));
       });
 
       // Sidebar tab switch
       root.querySelectorAll(".sidebar-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           sidebarTab = btn.dataset.tab;
-          paint();
+          paint(false);
         });
       });
 
-      // Accordion toggle per lesson group in sidebar (targeted DOM, no full repaint)
+      // Smooth accordion toggle per lesson group in sidebar (CSS Grid height transition + sliding pill sync)
       root.querySelectorAll(".nav-group-toggle").forEach((btn) => {
         btn.addEventListener("click", () => {
           const lid = btn.dataset.toggleLid;
@@ -371,7 +486,23 @@ export async function renderLessonView(
           if (nowOpen) expandedLessons.add(lid);
           else expandedLessons.delete(lid);
           btn.setAttribute("aria-expanded", String(nowOpen));
-          btn.innerHTML = icon(nowOpen ? "chevronDown" : "chevronRight");
+          btn.setAttribute("aria-label", nowOpen ? "Thu gọn" : "Mở rộng");
+          syncActivePill(false);
+          if (pillSyncTimer) clearTimeout(pillSyncTimer);
+          pillSyncTimer = setTimeout(() => syncActivePill(false), 300);
+        });
+      });
+
+      // Smooth in-lesson jump when clicking a sublink of the current lesson
+      root.querySelectorAll(".nav-sublink").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          if (a.dataset.lid === lesson.id && a.dataset.secId) {
+            e.preventDefault();
+            setActiveSublink(a.dataset.secId);
+            document
+              .getElementById(`sec-${a.dataset.secId}`)
+              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         });
       });
 
@@ -380,37 +511,55 @@ export async function renderLessonView(
         btn.addEventListener("click", () => {
           viewMode = btn.dataset.mode;
           localStorage.setItem("uet_lesson_mode", viewMode);
-          paint();
+          paint(false);
         });
       });
 
-      // Per-block expand/collapse for university_reference
-      root.querySelectorAll(".btn-toggle-block").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const blk = btn.closest(".content-block");
-          if (!blk) return;
+      // Smooth height expand/collapse for "Mở rộng chuẩn ĐH" blocks
+      root.querySelectorAll(".content-block.university_reference").forEach((blk) => {
+        const meta = blk.querySelector(".block-meta");
+        const btn = blk.querySelector(".btn-toggle-block");
+        const labelSpan = btn?.querySelector("span");
+        const toggleBlock = () => {
           const collapsed = blk.classList.toggle("block-collapsed");
-          btn.textContent = collapsed ? "Mở xem chi tiết" : "Thu gọn";
+          if (labelSpan) labelSpan.textContent = collapsed ? "Mở xem chi tiết" : "Thu gọn";
+          btn?.setAttribute("aria-expanded", String(!collapsed));
+        };
+        meta?.addEventListener("click", (e) => {
+          if (e.target.closest("a")) return;
+          toggleBlock();
         });
       });
 
-      // Section completion checkbox (targeted update + live sidebar sync)
-      root.querySelectorAll(".sec-complete-cb").forEach((cb) => {
-        cb.addEventListener("change", async () => {
-          const secId = cb.dataset.secId;
-          const completed = cb.checked;
-          const label = cb.closest(".complete-toggle");
-          const span = label?.querySelector("span");
+      // Interactive bouncy "Đánh dấu xong" button + live sidebar sync
+      root.querySelectorAll(".complete-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (btn.disabled) return;
+          const secId = btn.dataset.secId;
+          const nextCompleted = !btn.classList.contains("is-done");
+          const labelSpan = btn.querySelector(".complete-label");
+
+          btn.disabled = true;
+          btn.classList.toggle("is-done", nextCompleted);
+          btn.setAttribute("aria-pressed", String(nextCompleted));
+          if (labelSpan) labelSpan.textContent = nextCompleted ? "Đã học" : "Đánh dấu xong";
+          if (nextCompleted) {
+            btn.classList.remove("just-checked");
+            void btn.offsetWidth;
+            btn.classList.add("just-checked");
+            setTimeout(() => btn.classList.remove("just-checked"), 460);
+          }
+
           try {
-            await api.setProgress({ courseId, lessonId: lesson.id, sectionId: secId, completed });
-            if (completed) completedSet.add(`${lesson.id}::${secId}`);
+            await api.setProgress({ courseId, lessonId: lesson.id, sectionId: secId, completed: nextCompleted });
+            if (nextCompleted) completedSet.add(`${lesson.id}::${secId}`);
             else completedSet.delete(`${lesson.id}::${secId}`);
-            label?.classList.toggle("checked", completed);
-            if (span) span.textContent = completed ? "Đã học" : "Đánh dấu xong";
 
             // Sync sidebar dot & count
-            const subLink = root.querySelector(`.nav-sublink[data-sub-key="${CSS.escape(`${lesson.id}::${secId}`)}"]`);
-            subLink?.querySelector(".status-dot")?.classList.toggle("done", completed);
+            const subLink = root.querySelector(
+              `.nav-sublink[data-sub-key="${CSS.escape(`${lesson.id}::${secId}`)}"]`
+            );
+            subLink?.querySelector(".status-dot")?.classList.toggle("done", nextCompleted);
             const curLessonSummary = (course.lessons || []).find((x) => x.id === lesson.id);
             if (curLessonSummary) {
               const doneCnt = (curLessonSummary.sections || []).filter((s) =>
@@ -420,8 +569,13 @@ export async function renderLessonView(
               if (cntEl) cntEl.textContent = `${doneCnt}/${curLessonSummary.sectionCount}`;
             }
           } catch (e) {
-            cb.checked = !completed;
+            // Revert optimistic UI on error
+            btn.classList.toggle("is-done", !nextCompleted);
+            btn.setAttribute("aria-pressed", String(!nextCompleted));
+            if (labelSpan) labelSpan.textContent = !nextCompleted ? "Đã học" : "Đánh dấu xong";
             showToast(`Lỗi lưu tiến độ: ${e.message}`);
+          } finally {
+            btn.disabled = false;
           }
         });
       });
@@ -491,13 +645,17 @@ export async function renderLessonView(
       renderMermaidDiagrams(root);
     };
     window.addEventListener("uet:themechange", handleThemeChange);
-    onCleanup?.(() => window.removeEventListener("uet:themechange", handleThemeChange));
+    onCleanup?.(() => {
+      teardownObservers();
+      window.removeEventListener("uet:themechange", handleThemeChange);
+    });
 
-    await paint();
+    await paint(true);
 
     if (targetSectionId) {
       const targetEl = document.getElementById(`sec-${targetSectionId}`);
       if (targetEl) {
+        setActiveSublink(targetSectionId);
         targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         showToast("Mục lý thuyết cũ đã được gộp hoặc đổi vị trí trong bài học này.");
