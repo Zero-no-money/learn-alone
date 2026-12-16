@@ -335,6 +335,17 @@ class TestValidator(unittest.TestCase):
             errors = validate_course_dir(course_dir)
             self.assertTrue(any("<svg>" in e["message"] for e in errors))
 
+    def test_unescaped_control_char_in_latex_math_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "int2210-dsa"
+            _build_valid_course(course_dir)
+            lfile = course_dir / "lessons" / "l1.json"
+            data = json.loads(lfile.read_text(encoding="utf-8"))
+            data["sections"][0]["blocks"][0]["markdown"] = "Công thức lỗi ($\times \\lambda$)"
+            _write_json(lfile, data)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("control character" in e["message"] for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

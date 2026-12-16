@@ -8,12 +8,13 @@
   --surface: #121215;
   --surface-elevated: #18181b;
   --surface-subtle: #151519;
-  --surface-math: #18181b;
-  --glass-bg: rgba(9, 9, 11, 0.8);
+  --surface-math: #050507;
+  --glass-bg: rgba(9, 9, 11, 0.78);
+  --glass-card: rgba(18, 18, 22, 0.84);
 
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --specular: rgba(255, 255, 255, 0.04);
+  --specular: rgba(255, 255, 255, 0.14);
 
   --text: #f4f4f5;
   --text-secondary: #a1a1aa;
@@ -52,10 +53,10 @@
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 14px;
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--specular);
-  --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--specular);
+  --shadow-xs: 0 2px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 0 var(--specular);
+  --shadow-sm: 0 12px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 0 var(--specular);
 
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -66,6 +67,7 @@
   --surface-subtle: #f4f4f6;
   --surface-math: #f8f9fc;
   --glass-bg: rgba(250, 250, 250, 0.82);
+  --glass-card: rgba(255, 255, 255, 0.9);
 
   --border: rgba(9, 9, 11, 0.08);
   --border-strong: rgba(9, 9, 11, 0.16);
@@ -131,7 +133,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient Indigo / Cyan Radial Glow at top of viewport */
+/* Volumetric Top Dome Spotlight (Indigo #4F46E5 / 20% + Cyan #06B6D4 / 10%) */
 body::before {
   content: "";
   position: fixed;
@@ -139,15 +141,31 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(720px circle at 16% -12%, rgba(99, 102, 241, 0.16), transparent 62%),
-    radial-gradient(580px circle at 88% -10%, rgba(34, 211, 238, 0.11), transparent 58%);
-  transition: opacity 0.35s ease;
+    radial-gradient(ellipse 82% 440px at 50% -90px, rgba(79, 70, 229, 0.22) 0%, rgba(6, 182, 212, 0.11) 42%, transparent 72%),
+    radial-gradient(560px circle at 14% 8%, rgba(79, 70, 229, 0.12), transparent 60%),
+    radial-gradient(520px circle at 88% 4%, rgba(6, 182, 212, 0.09), transparent 58%);
+  transition: opacity 0.4s var(--ease-out-expo);
+}
+
+/* Subtle Cinema Film Grain Overlay (opacity: 0.032, pointer-events: none) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
 }
 
 [data-theme="light"] body::before {
   background:
-    radial-gradient(720px circle at 16% -12%, rgba(79, 70, 229, 0.08), transparent 62%),
-    radial-gradient(580px circle at 88% -10%, rgba(8, 145, 178, 0.06), transparent 58%);
+    radial-gradient(ellipse 80% 420px at 50% -90px, rgba(79, 70, 229, 0.08) 0%, rgba(6, 182, 212, 0.05) 45%, transparent 72%);
+}
+[data-theme="light"] body::after {
+  opacity: 0;
 }
 
 h1, h2, h3, h4, .brand-title {
@@ -412,14 +430,42 @@ a:hover {
   font-size: 0.75rem;
 }
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
   color: #fff;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 16px rgba(99, 102, 241, 0.25);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(99, 102, 241, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(34, 211, 238, 0.22) 54%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.68s var(--ease-out-expo);
+  pointer-events: none;
 }
 .btn-primary:hover:not(:disabled) {
   background: linear-gradient(180deg, #7477f5 0%, #5850ec 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.4);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    0 0 32px rgba(99, 102, 241, 0.55),
+    0 0 14px rgba(34, 211, 238, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+.btn-primary:hover:not(:disabled)::after {
+  transform: translateX(130%);
 }
 .btn-secondary {
   background: var(--surface-elevated);
@@ -527,11 +573,50 @@ a:hover {
 }
 
 .card {
-  background: var(--surface);
+  background: var(--glass-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow-xs);
+}
+
+/* Cursor Spotlight (Flashlight hover glow tracking mouse position) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(99, 102, 241, 0.16),
+    rgba(6, 182, 212, 0.065) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.32s var(--ease-out-expo);
+  z-index: 0;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+[data-theme="light"] .spotlight-card::before {
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(79, 70, 229, 0.08),
+    rgba(6, 182, 212, 0.04) 42%,
+    transparent 72%
+  );
 }
 
 .tag {
@@ -1484,20 +1569,106 @@ a:hover {
   font-weight: 600;
 }
 
-/* Highlighted Dark Formula Box (#18181B) */
-.md-body .katex-display {
+/* Cinematic Dark Formula Box (#050507) + Hover Glow + Copy LaTeX Button */
+.katex-box {
+  position: relative;
   background: var(--surface-math);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  margin: 14px 0;
+  max-width: 100%;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 6px 22px rgba(0, 0, 0, 0.36);
+  transition:
+    border-color 0.28s var(--ease-out-expo),
+    box-shadow 0.28s var(--ease-out-expo);
+}
+.katex-box:hover {
+  border-color: rgba(96, 165, 250, 0.44);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 0 26px rgba(59, 130, 246, 0.18),
+    0 8px 26px rgba(0, 0, 0, 0.45);
+}
+[data-theme="light"] .katex-box {
+  border-color: rgba(9, 9, 11, 0.1);
+  box-shadow: 0 2px 6px rgba(9, 9, 11, 0.05);
+}
+[data-theme="light"] .katex-box:hover {
+  border-color: rgba(79, 70, 229, 0.35);
+  box-shadow: 0 0 18px rgba(79, 70, 229, 0.1);
+}
+
+.katex-box .katex-display {
+  margin: 0 !important;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.copy-latex-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(18, 18, 22, 0.88);
+  backdrop-filter: blur(8px);
+  color: #a1a1aa;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition:
+    opacity 0.22s var(--ease-out-expo),
+    transform 0.22s var(--ease-out-expo),
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.katex-box:hover .copy-latex-btn,
+.katex-box:focus-within .copy-latex-btn,
+.copy-latex-btn.copied {
+  opacity: 1;
+  transform: translateY(0);
+}
+.copy-latex-btn:hover {
+  color: #f4f4f5;
+  border-color: rgba(96, 165, 250, 0.45);
+  background: rgba(30, 41, 59, 0.9);
+}
+.copy-latex-btn.copied {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+.copy-latex-btn .ui-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Fallback if any bare .katex-display exists outside .katex-box */
+.md-body > .katex-display {
+  background: var(--surface-math);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  padding: 18px 22px;
   margin: 14px 0;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  box-shadow: inset 0 1px 0 var(--specular), 0 2px 10px rgba(0, 0, 0, 0.22);
-}
-[data-theme="light"] .md-body .katex-display {
-  box-shadow: 0 1px 4px rgba(9, 9, 11, 0.05);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 6px 22px rgba(0, 0, 0, 0.36);
 }
 .md-body .katex-display > .katex {
   display: inline-block;
@@ -1568,7 +1739,86 @@ a:hover {
   background: rgba(255, 255, 255, 0.14);
 }
 
-/* Collapsible Proof / Detail Accordions inside Markdown */
+/* Smooth Physics Accordions (Mục tiêu bài học, Nguồn tham khảo & Chứng minh chi tiết) */
+.smooth-accordion {
+  background: var(--glass-card);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.24s var(--ease-out-expo);
+}
+.smooth-accordion:hover {
+  border-color: rgba(129, 140, 248, 0.32);
+}
+.md-body .smooth-accordion {
+  background: #0d0d10;
+  margin: 12px 0 4px;
+}
+[data-theme="light"] .md-body .smooth-accordion {
+  background: #f8f9fc;
+}
+.smooth-accordion-trigger {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+.md-body .smooth-accordion-trigger {
+  color: var(--primary-bright);
+  padding: 10px 14px;
+}
+.smooth-accordion-trigger:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.025);
+}
+.smooth-accordion-trigger .ui-icon {
+  color: var(--text-muted);
+  transition: transform 0.32s var(--ease-out-expo);
+}
+.smooth-accordion.is-open > .smooth-accordion-trigger .ui-icon {
+  transform: rotate(180deg);
+}
+.smooth-accordion-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s var(--ease-out-expo),
+    opacity 0.28s var(--ease-out-expo);
+}
+.smooth-accordion.is-open > .smooth-accordion-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.smooth-accordion-inner {
+  overflow: hidden;
+  min-width: 0;
+}
+.smooth-accordion-body {
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+[data-theme="light"] .smooth-accordion-body {
+  border-top-color: rgba(9, 9, 11, 0.08);
+}
+
+/* Collapsible Proof / Detail Accordions fallback inside Markdown */
 .md-body details {
   background: #0d0d10;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1632,7 +1882,9 @@ a:hover {
    Diagrams (Brilliant.org x Linear Dark SVG Sub-cards), Exam Tips & Recall
    ========================================================================== */
 .diagram-card {
-  background: var(--surface);
+  background: var(--glass-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   margin: 18px 0;
@@ -1697,12 +1949,12 @@ a:hover {
 }
 .svg-subcard {
   background: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
   padding: 14px 14px 12px;
   overflow: hidden;
   min-width: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 .svg-subcard-title {
   display: flex;

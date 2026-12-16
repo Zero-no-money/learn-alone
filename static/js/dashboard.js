@@ -1,6 +1,6 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
-import { escapeHtml } from "./renderer.js";
+import { escapeHtml, initCursorSpotlight } from "./renderer.js";
 
 function gradeTagClass(letter) {
   if (!letter) return "tag";
@@ -104,7 +104,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
       <div class="page-header">
         <div>
           <h1>Môn học UET</h1>
-          <p>Học tập có trích dẫn trang slide, đối chiếu giáo trình đại học và luyện đề thang 10 VNU.</p>
+          <p>Học tập cô đọng, minh họa trực quan và luyện đề chuẩn thang điểm 10 đại học.</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <button id="btn-toggle-helper" class="btn btn-secondary btn-sm" type="button">${icon("plus")} Nạp PDF mới</button>
@@ -136,6 +136,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     </div>`;
 
     const drawer = root.querySelector("#pdf-helper-drawer");
+    initCursorSpotlight(root);
     root.querySelector("#btn-toggle-helper")?.addEventListener("click", () => {
       drawer?.classList.toggle("hidden");
     });

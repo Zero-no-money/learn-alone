@@ -141,6 +141,9 @@ export function enhanceAcademicDom(container) {
   // Group lesson headings into styled Callout Cards before math rendering
   transformAcademicCallouts(container);
 
+  // Upgrade markdown <details> proof blocks into smooth physics accordions
+  upgradeSmoothAccordions(container);
+
   // KaTeX math rendering (graceful no-op if offline)
   if (typeof window.renderMathInElement === "function") {
     try {
@@ -155,6 +158,9 @@ export function enhanceAcademicDom(container) {
       // Fallback: leave math text visible
     }
   }
+
+  // Wrap display formulas in cinematic #050507 box with hover Copy LaTeX button
+  enhanceKatexBoxes(container);
 
   // Highlight.js + copy buttons on code blocks
   container.querySelectorAll("pre code").forEach((codeEl) => {
@@ -193,6 +199,107 @@ export function enhanceAcademicDom(container) {
 
   // Scroll-triggered SVG stroke-dashoffset draw animations
   initSvgDrawAnimations(container);
+
+  // Bind cursor-tracking spotlight on cards & formula boxes
+  initCursorSpotlight(container);
+}
+
+export function initCursorSpotlight(container) {
+  if (!container) return;
+  const targets = container.querySelectorAll(".course-card, .callout-card, .diagram-card, .katex-box");
+  targets.forEach((el) => {
+    el.classList.add("spotlight-card");
+    if (el.dataset.spotlightBound === "1") return;
+    el.dataset.spotlightBound = "1";
+    el.addEventListener("pointermove", (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--spot-x", `${(e.clientX - rect.left).toFixed(1)}px`);
+      el.style.setProperty("--spot-y", `${(e.clientY - rect.top).toFixed(1)}px`);
+    });
+  });
+}
+
+function enhanceKatexBoxes(container) {
+  container.querySelectorAll(".katex-display").forEach((disp) => {
+    if (disp.parentElement?.classList.contains("katex-box")) return;
+    const rawLatex = disp.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim() || "";
+    const box = document.createElement("div");
+    box.className = "katex-box spotlight-card";
+    disp.parentNode?.insertBefore(box, disp);
+    box.appendChild(disp);
+
+    if (rawLatex) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-latex-btn";
+      btn.title = "Sao chép mã LaTeX";
+      btn.innerHTML = `${icon("copy")} <span>Copy LaTeX</span>`;
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(rawLatex);
+          btn.classList.add("copied");
+          btn.innerHTML = `${icon("check")} <span>Đã copy</span>`;
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = `${icon("copy")} <span>Copy LaTeX</span>`;
+          }, 1500);
+        } catch {
+          btn.innerHTML = `${icon("alertCircle")} <span>Lỗi copy</span>`;
+          setTimeout(() => {
+            btn.innerHTML = `${icon("copy")} <span>Copy LaTeX</span>`;
+          }, 1500);
+        }
+      });
+      box.appendChild(btn);
+    }
+  });
+}
+
+function upgradeSmoothAccordions(container) {
+  container.querySelectorAll(".md-body details").forEach((det) => {
+    if (det.dataset.upgradedAccordion === "1") return;
+    const summaryEl = det.querySelector(":scope > summary");
+    const titleHtml = summaryEl ? summaryEl.innerHTML : "Xem chi tiết";
+    const startOpen = det.hasAttribute("open");
+
+    const acc = document.createElement("div");
+    acc.className = `smooth-accordion ${startOpen ? "is-open" : ""}`;
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "smooth-accordion-trigger";
+    trigger.setAttribute("aria-expanded", String(startOpen));
+    trigger.innerHTML = `<span>${titleHtml}</span>${icon("chevronDown")}`;
+
+    const collapse = document.createElement("div");
+    collapse.className = "smooth-accordion-collapse";
+    const inner = document.createElement("div");
+    inner.className = "smooth-accordion-inner";
+    const body = document.createElement("div");
+    body.className = "smooth-accordion-body";
+
+    Array.from(det.childNodes).forEach((node) => {
+      if (node !== summaryEl) body.appendChild(node);
+    });
+
+    inner.appendChild(body);
+    collapse.appendChild(inner);
+    acc.appendChild(trigger);
+    acc.appendChild(collapse);
+
+    det.parentNode?.replaceChild(acc, det);
+  });
+
+  // Bind every .smooth-accordion trigger exactly once
+  container.querySelectorAll(".smooth-accordion").forEach((acc) => {
+    const trigger = acc.querySelector(":scope > .smooth-accordion-trigger");
+    if (!trigger || trigger.dataset.boundSmooth === "1") return;
+    trigger.dataset.boundSmooth = "1";
+    trigger.addEventListener("click", () => {
+      const open = acc.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(open));
+    });
+  });
 }
 
 function initSvgDrawAnimations(container) {

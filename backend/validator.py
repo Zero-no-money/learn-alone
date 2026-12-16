@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
 EPSILON = 1e-6
+MATH_CONTROL_CHAR_RE = re.compile(r"\$[^$]*[\x07\x08\x0b\x0c\t][^$]*\$")
 VALID_BLOCK_SOURCES = {"slide", "university_reference"}
 VALID_DIAGRAM_KINDS = {"mermaid", "image", "svg"}
 VALID_EXAM_STYLES = {"closed_book", "open_book"}
@@ -166,7 +168,15 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                                 f"Unknown referenceId '{rid}' not declared in course.json",
                                             )
                                         )
-                        _require_non_empty_str(blk, "markdown", rel, bpath, errors)
+                        md_val = _require_non_empty_str(blk, "markdown", rel, bpath, errors)
+                        if md_val and MATH_CONTROL_CHAR_RE.search(md_val):
+                            errors.append(
+                                _err(
+                                    rel,
+                                    f"{bpath}.markdown",
+                                    "Unescaped control character (e.g. \\t/\\b/\\f) found inside LaTeX math; use double backslash (e.g. \\\\times)",
+                                )
+                            )
 
                 raw_diagrams = sec.get("diagrams")
                 if raw_diagrams is not None and not isinstance(raw_diagrams, list):
