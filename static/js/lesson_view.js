@@ -3,6 +3,8 @@ import { icon } from "./icons.js";
 import {
   enhanceAcademicDom,
   escapeHtml,
+  openLightbox,
+  openSvgLightbox,
   renderMarkdownHtml,
   renderMermaidDiagrams,
 } from "./renderer.js";
@@ -197,8 +199,7 @@ export async function renderLessonView(
                   const metaLeft = isSlide
                     ? `<span class="source-dot slide"></span>
                        <span class="tag tag-slide">Slide lớp · ${escapeHtml(blk.slidePages || "")}</span>`
-                    : `<span class="source-dot ref"></span>
-                       <span class="tag tag-ref">Mở rộng chuẩn ĐH</span>`;
+                    : `<span class="ref-cap-badge">${icon("graduationCap")} <span>Mở rộng chuẩn ĐH</span></span>`;
 
                   const refSummary = !isSlide
                     ? (blk.referenceIds || [])
@@ -218,12 +219,13 @@ export async function renderLessonView(
                       <div class="block-meta">
                         <div class="block-meta-left">
                           ${metaLeft}
-                          ${refSummary ? `<span style="color:var(--text-muted);">${escapeHtml(refSummary)}</span>` : ""}
+                          ${refSummary ? `<span class="ref-source-summary">${escapeHtml(refSummary)}</span>` : ""}
                         </div>
                         ${toggleBtn}
                       </div>
                       <div class="block-collapse">
                         <div class="block-collapse-inner">
+                          ${!isSlide ? `<div class="ref-inner-divider"></div>` : ""}
                           <div class="block-content-wrap md-body">${renderMarkdownHtml(blk.markdown)}</div>
                         </div>
                       </div>
@@ -238,15 +240,60 @@ export async function renderLessonView(
           );
           const diagramsHtml = visibleDiagrams
             .map((d) => {
+              const footerHtml = d.caption
+                ? `<div class="diagram-footer">${icon("info")} <span>${escapeHtml(d.caption)}</span></div>`
+                : "";
+
               if (d.kind === "mermaid") {
                 return `
                   <div class="diagram-card">
-                    <div class="diagram-title">${icon("layers")} <span>${escapeHtml(d.title || "Sơ đồ minh họa")}</span></div>
-                    <div class="mermaid-box" data-mermaid-code="${escapeHtml(d.code || "")}">Đang vẽ sơ đồ...</div>
-                    ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)}</div>` : ""}
+                    <div class="diagram-header">
+                      <div class="diagram-title">${icon("layers")} <span>${escapeHtml(d.title || "Sơ đồ minh họa")}</span></div>
+                    </div>
+                    <div class="diagram-body">
+                      <div class="mermaid-box" data-mermaid-code="${escapeHtml(d.code || "")}">Đang vẽ sơ đồ...</div>
+                    </div>
+                    ${footerHtml}
                   </div>
                 `;
               }
+
+              if (d.kind === "svg") {
+                const panels = Array.isArray(d.panels) && d.panels.length ? d.panels : null;
+                const innerMarkup = panels
+                  ? `<div class="svg-subgrid cols-${Math.min(3, panels.length)}">
+                      ${panels
+                        .map(
+                          (p) => `
+                          <div class="svg-subcard">
+                            <div class="svg-subcard-title">
+                              <span>${escapeHtml(p.title || "")}</span>
+                              ${p.badge ? `<span class="svg-subcard-badge">${escapeHtml(p.badge)}</span>` : ""}
+                            </div>
+                            <div class="svg-canvas">${p.svg || ""}</div>
+                          </div>
+                        `
+                        )
+                        .join("")}
+                    </div>`
+                  : `<div class="svg-subcard">
+                       <div class="svg-canvas">${d.svg || ""}</div>
+                     </div>`;
+
+                return `
+                  <div class="diagram-card" data-diagram-kind="svg" data-caption="${escapeHtml(d.caption || d.title || "")}">
+                    <div class="diagram-header">
+                      <div class="diagram-title">${icon("layers")} <span>${escapeHtml(d.title || "Minh họa hình học")}</span></div>
+                      <button class="diagram-zoom-btn" type="button" title="Phóng to sơ đồ" aria-label="Phóng to sơ đồ">
+                        ${icon("maximize2")}
+                      </button>
+                    </div>
+                    <div class="diagram-body">${innerMarkup}</div>
+                    ${footerHtml}
+                  </div>
+                `;
+              }
+
               if (typeof d.assetPath !== "string" || !d.assetPath.trim()) {
                 return `<div class="warning-banner">Thiếu đường dẫn ảnh cho "${escapeHtml(d.title || "")}".</div>`;
               }
@@ -255,10 +302,19 @@ export async function renderLessonView(
                 .map(encodeURIComponent)
                 .join("/")}`;
               return `
-                <div class="diagram-card">
-                  <div class="diagram-title">${icon("image")} <span>${escapeHtml(d.title || "Hình minh họa")}</span></div>
-                  <img class="study-image" src="${imgUrl}" alt="${escapeHtml(d.title || "")}" data-caption="${escapeHtml(d.caption || d.title || "")}" />
-                  ${d.caption ? `<div class="diagram-caption">${escapeHtml(d.caption)} · bấm để phóng to</div>` : ""}
+                <div class="diagram-card" data-diagram-kind="image" data-img-src="${imgUrl}" data-caption="${escapeHtml(d.caption || d.title || "")}">
+                  <div class="diagram-header">
+                    <div class="diagram-title">${icon("image")} <span>${escapeHtml(d.title || "Hình minh họa")}</span></div>
+                    <button class="diagram-zoom-btn" type="button" title="Phóng to hình" aria-label="Phóng to hình">
+                      ${icon("maximize2")}
+                    </button>
+                  </div>
+                  <div class="diagram-body">
+                    <div class="svg-subcard">
+                      <img class="study-image" src="${imgUrl}" alt="${escapeHtml(d.title || "")}" data-caption="${escapeHtml(d.caption || d.title || "")}" />
+                    </div>
+                  </div>
+                  ${footerHtml}
                 </div>
               `;
             })
@@ -512,6 +568,21 @@ export async function renderLessonView(
           viewMode = btn.dataset.mode;
           localStorage.setItem("uet_lesson_mode", viewMode);
           paint(false);
+        });
+      });
+
+      // Diagram Maximize2 zoom buttons (supports both inline SVG sub-cards and images)
+      root.querySelectorAll(".diagram-card .diagram-zoom-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".diagram-card");
+          if (!card) return;
+          const caption = card.dataset.caption || "";
+          if (card.dataset.diagramKind === "svg") {
+            const body = card.querySelector(".diagram-body");
+            if (body) openSvgLightbox(body.innerHTML, caption);
+          } else if (card.dataset.imgSrc) {
+            openLightbox(card.dataset.imgSrc, caption);
+          }
         });
       });
 

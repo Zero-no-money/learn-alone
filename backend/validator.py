@@ -7,7 +7,7 @@ from typing import Any
 
 EPSILON = 1e-6
 VALID_BLOCK_SOURCES = {"slide", "university_reference"}
-VALID_DIAGRAM_KINDS = {"mermaid", "image"}
+VALID_DIAGRAM_KINDS = {"mermaid", "image", "svg"}
 VALID_EXAM_STYLES = {"closed_book", "open_book"}
 VALID_QUESTION_TYPES = {"mcq", "true_false_explain", "essay"}
 VALID_DIFFICULTIES = {"foundation", "application", "advanced"}
@@ -182,6 +182,26 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                             errors.append(_err(rel, f"{dpath}.kind", f"Invalid diagram kind '{kind}'"))
                         elif kind == "mermaid":
                             _require_non_empty_str(diag, "code", rel, dpath, errors)
+                        elif kind == "svg":
+                            raw_panels = diag.get("panels")
+                            raw_svg = diag.get("svg")
+                            if isinstance(raw_panels, list) and len(raw_panels) > 0:
+                                for p_idx, panel in enumerate(raw_panels):
+                                    ppath = f"{dpath}.panels[{p_idx}]"
+                                    if not isinstance(panel, dict):
+                                        errors.append(_err(rel, ppath, "SVG panel must be an object"))
+                                        continue
+                                    _require_non_empty_str(panel, "title", rel, ppath, errors)
+                                    psvg = _require_non_empty_str(panel, "svg", rel, ppath, errors)
+                                    if psvg and "<svg" not in psvg.lower():
+                                        errors.append(_err(rel, f"{ppath}.svg", "SVG panel must contain an <svg> element"))
+                            elif isinstance(raw_svg, str) and raw_svg.strip():
+                                if "<svg" not in raw_svg.lower():
+                                    errors.append(_err(rel, f"{dpath}.svg", "Inline SVG diagram must contain an <svg> element"))
+                            else:
+                                errors.append(
+                                    _err(rel, dpath, "SVG diagram requires non-empty 'svg' string or 'panels' list")
+                                )
                         elif kind == "image":
                             asset_rel = _require_non_empty_str(diag, "assetPath", rel, dpath, errors)
                             if asset_rel:

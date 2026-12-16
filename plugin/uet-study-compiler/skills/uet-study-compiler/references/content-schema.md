@@ -56,7 +56,18 @@ Tất cả học liệu được lưu dưới:
       ],
       "diagrams": [
         { "id": "d1", "title": "Sơ đồ trạng thái", "kind": "mermaid", "sourceType": "slide", "code": "stateDiagram-v2\n  New --> Ready", "caption": "Chú thích" },
-        { "id": "d2", "title": "Hình minh họa", "kind": "image", "sourceType": "university_reference", "assetPath": "process-memory.png", "caption": "Lưu tại assets/process-memory.png" }
+        {
+          "id": "d2",
+          "title": "Minh họa hình học (Dark-Mode Inline SVG 2 cột)",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            { "title": "Trường hợp A", "svg": "<svg viewBox=\"0 0 380 240\" xmlns=\"http://www.w3.org/2000/svg\">...</svg>" },
+            { "title": "Trường hợp B", "svg": "<svg viewBox=\"0 0 380 240\" xmlns=\"http://www.w3.org/2000/svg\">...</svg>" }
+          ],
+          "caption": "Chú thích ngắn gọn hiển thị ở thanh footer của thẻ"
+        },
+        { "id": "d3", "title": "Hình minh họa từ file", "kind": "image", "sourceType": "university_reference", "assetPath": "process-memory.svg", "caption": "Lưu tại assets/process-memory.svg (bắt buộc nền tối/trong suốt)" }
       ],
       "examTips": ["Mẹo tránh bẫy đi thi UET"],
       "activeRecall": [

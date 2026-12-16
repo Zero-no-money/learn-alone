@@ -190,6 +190,61 @@ export function enhanceAcademicDom(container) {
     img.dataset.boundLightbox = "1";
     img.addEventListener("click", () => openLightbox(img.src, img.dataset.caption || img.alt || ""));
   });
+
+  // Scroll-triggered SVG stroke-dashoffset draw animations
+  initSvgDrawAnimations(container);
+}
+
+function initSvgDrawAnimations(container) {
+  const cards = container.querySelectorAll(".diagram-card");
+  if (!cards.length) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  cards.forEach((card) => {
+    const drawEls = card.querySelectorAll(".svg-draw");
+    if (!drawEls.length) {
+      card.classList.add("svg-animated");
+      return;
+    }
+    if (reduced) {
+      card.classList.add("svg-animated");
+      return;
+    }
+
+    drawEls.forEach((el) => {
+      if (el.dataset.drawPrepared === "1") return;
+      el.dataset.drawPrepared = "1";
+      let length = 320;
+      try {
+        if (typeof el.getTotalLength === "function") {
+          length = Math.ceil(el.getTotalLength()) + 2;
+        }
+      } catch {
+        // keep fallback length
+      }
+      if (!el.getAttribute("stroke-dasharray")) {
+        el.style.strokeDasharray = `${length}`;
+      }
+      el.style.strokeDashoffset = `${length}`;
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              card.classList.add("svg-animated");
+              obs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      obs.observe(card);
+    } else {
+      card.classList.add("svg-animated");
+    }
+  });
 }
 
 let mermaidCounter = 0;
@@ -227,10 +282,35 @@ export async function renderMermaidDiagrams(container) {
 export function openLightbox(src, caption = "") {
   const lb = document.getElementById("lightbox");
   const img = document.getElementById("lightbox-img");
+  const svgStage = document.getElementById("lightbox-svg-stage");
   const cap = document.getElementById("lightbox-caption");
   if (!lb || !img) return;
+  if (svgStage) {
+    svgStage.innerHTML = "";
+    svgStage.classList.add("hidden");
+  }
+  img.classList.remove("hidden");
   img.src = src;
   img.alt = caption;
+  if (cap) cap.textContent = caption;
+  lb.classList.remove("hidden");
+}
+
+export function openSvgLightbox(markupHtml, caption = "") {
+  const lb = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  const svgStage = document.getElementById("lightbox-svg-stage");
+  const cap = document.getElementById("lightbox-caption");
+  if (!lb || !svgStage) return;
+  if (img) img.classList.add("hidden");
+  svgStage.innerHTML = markupHtml;
+  svgStage.querySelectorAll(".svg-draw").forEach((el) => {
+    el.style.strokeDashoffset = "0";
+  });
+  svgStage.querySelectorAll(".svg-fade").forEach((el) => {
+    el.style.opacity = "1";
+  });
+  svgStage.classList.remove("hidden");
   if (cap) cap.textContent = caption;
   lb.classList.remove("hidden");
 }

@@ -301,6 +301,40 @@ class TestValidator(unittest.TestCase):
             errors = validate_course_dir(course_dir)
             self.assertGreaterEqual(len(errors), 5)
 
+    def test_inline_svg_diagram_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "int2210-dsa"
+            _build_valid_course(course_dir)
+            lfile = course_dir / "lessons" / "l1.json"
+            data = json.loads(lfile.read_text(encoding="utf-8"))
+            data["sections"][0]["diagrams"].append(
+                {
+                    "id": "d-svg-ok",
+                    "title": "Inline SVG 2 cột",
+                    "kind": "svg",
+                    "sourceType": "slide",
+                    "panels": [
+                        {"title": "A", "svg": "<svg viewBox='0 0 100 100'></svg>"},
+                        {"title": "B", "svg": "<svg viewBox='0 0 100 100'></svg>"},
+                    ],
+                }
+            )
+            _write_json(lfile, data)
+            self.assertEqual(validate_course_dir(course_dir), [])
+
+            data["sections"][0]["diagrams"].append(
+                {
+                    "id": "d-svg-bad",
+                    "title": "Broken SVG",
+                    "kind": "svg",
+                    "sourceType": "slide",
+                    "svg": "not-an-svg",
+                }
+            )
+            _write_json(lfile, data)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("<svg>" in e["message"] for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
