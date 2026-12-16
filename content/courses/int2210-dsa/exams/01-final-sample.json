@@ -1,0 +1,183 @@
+{
+  "id": "01-final-sample",
+  "courseId": "int2210-dsa",
+  "title": "Đề thi cuối kỳ mẫu chuẩn UET — INT2210 (Đề số 01)",
+  "durationMinutes": 120,
+  "examStyle": "open_book",
+  "totalPoints": 10.0,
+  "description": "Đề luyện tập tổng hợp chuẩn cấu trúc INT2210 UET (120 phút, được dùng tài liệu giấy): 4 câu trắc nghiệm lý thuyết, 2 câu Đúng/Sai giải thích và 3 câu tự luận tính toán/code/chạy tay.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["big-o", "recurrence"],
+      "relatedLessonId": "01-complexity-and-linear",
+      "relatedSectionId": "sec-asymptotic",
+      "promptMarkdown": "Độ phức tạp thời gian của đoạn mã sau là bao nhiêu?\n\n```cpp\nint sum = 0;\nfor (int i = 1; i <= n; i *= 2)\n    for (int j = 0; j < n; j++)\n        sum++;\n```",
+      "options": [
+        { "id": "a", "text": "$\\Theta(n)$" },
+        { "id": "b", "text": "$\\Theta(n \\log n)$" },
+        { "id": "c", "text": "$\\Theta(n^2)$" },
+        { "id": "d", "text": "$\\Theta(\\log^2 n)$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Vòng ngoài tăng `i` theo lũy thừa của 2 nên chạy $\\lfloor \\log_2 n \\rfloor + 1 = \\Theta(\\log n)$ lần. Với mỗi lần lặp ngoài, vòng trong chạy đúng $n$ lần. Tổng số phép toán là $\\Theta(n \\log n)$. **Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q1-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["bst", "tree-traversal"],
+      "relatedLessonId": "02-trees-and-graphs",
+      "relatedSectionId": "sec-bst-heap",
+      "promptMarkdown": "Phép duyệt nào trên Cây tìm kiếm nhị phân (BST) luôn xuất ra các khóa theo thứ tự tăng dần?",
+      "options": [
+        { "id": "a", "text": "Preorder (Tiền thứ tự)" },
+        { "id": "b", "text": "Postorder (Hậu thứ tự)" },
+        { "id": "c", "text": "Inorder (Trung thứ tự)" },
+        { "id": "d", "text": "Level-order (BFS theo tầng)" }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Do mọi nút bên trái nhỏ hơn gốc và mọi nút bên phải lớn hơn gốc, duyệt **Inorder** (Trái → Gốc → Phải) luôn trả về dãy khóa tăng dần. **Đáp án đúng: C.**",
+      "rubric": [
+        { "id": "q2-r1", "criterion": "Chọn đúng đáp án C", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["heap"],
+      "relatedLessonId": "02-trees-and-graphs",
+      "relatedSectionId": "sec-bst-heap",
+      "promptMarkdown": "Độ phức tạp thời gian chặt của thuật toán xây dựng Binary Heap từ một mảng $n$ phần tử bất kỳ theo phương pháp bottom-up (`buildHeap` của Floyd) là:",
+      "options": [
+        { "id": "a", "text": "$\\Theta(n)$" },
+        { "id": "b", "text": "$\\Theta(n \\log n)$" },
+        { "id": "c", "text": "$\\Theta(\\log n)$" },
+        { "id": "d", "text": "$\\Theta(n^2)$" }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Thuật toán `buildHeap` gọi `siftDown` từ nút $\\lfloor n/2 \\rfloor$ về 1 có tổng chi phí bị chặn bởi $n \\sum_{h=0}^{\\infty} h/2^h = 2n = \\Theta(n)$. **Đáp án đúng: A.**",
+      "rubric": [
+        { "id": "q3-r1", "criterion": "Chọn đúng đáp án A", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["dijkstra", "graph"],
+      "relatedLessonId": "02-trees-and-graphs",
+      "relatedSectionId": "sec-graphs-dijkstra",
+      "promptMarkdown": "Độ phức tạp thời gian của thuật toán Dijkstra trên đồ thị biểu diễn bằng danh sách kề kết hợp Binary Min-Heap là:",
+      "options": [
+        { "id": "a", "text": "$O(V + E)$" },
+        { "id": "b", "text": "$O((V + E) \\log V)$" },
+        { "id": "c", "text": "$O(V \\cdot E)$" },
+        { "id": "d", "text": "$O(V^3)$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Mỗi đỉnh lấy ra khỏi Heap 1 lần ($O(V \\log V)$) và mỗi cạnh thư giãn tối đa 1 lần kéo theo cập nhật Heap ($O(E \\log V)$), tổng là $O((V + E) \\log V)$. **Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q4-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": ["bst"],
+      "relatedLessonId": "02-trees-and-graphs",
+      "relatedSectionId": "sec-bst-heap",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích ngắn gọn:**\n\n*\"Thao tác tìm kiếm trên Cây tìm kiếm nhị phân (BST) thông thường luôn có độ phức tạp thời gian $O(\\log n)$ trong mọi trường hợp.\"*",
+      "solutionMarkdown": "**SAI.**\n\n- Độ phức tạp tìm kiếm trên BST là $O(h)$ với $h$ là chiều cao của cây.\n- Nếu chèn các khóa theo thứ tự tăng dần (hoặc giảm dần), BST không tự cân bằng sẽ suy biến thành một danh sách liên kết có chiều cao $h = n - 1$, khiến tìm kiếm trong trường hợp xấu nhất tốn **$O(n)$**.",
+      "rubric": [
+        { "id": "q5-r1", "criterion": "Kết luận đúng là SAI", "points": 0.25 },
+        { "id": "q5-r2", "criterion": "Chỉ ra độ phức tạp phụ thuộc chiều cao O(h) và ví dụ suy biến h = n - 1 ⇒ O(n)", "points": 0.75 }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": ["dijkstra", "graph"],
+      "relatedLessonId": "02-trees-and-graphs",
+      "relatedSectionId": "sec-graphs-dijkstra",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích ngắn gọn (nêu phản ví dụ nếu Sai):**\n\n*\"Nếu đồ thị có hướng có một cạnh trọng số âm nhưng KHÔNG chứa chu trình âm, thuật toán Dijkstra vẫn luôn tìm đúng đường đi ngắn nhất từ nguồn $S$.\"*",
+      "solutionMarkdown": "**SAI.**\n\n**Phản ví dụ:** Xét 3 đỉnh $S, A, B$ với các cạnh $S \\xrightarrow{2} A$, $S \\xrightarrow{5} B$, $B \\xrightarrow{-4} A$. Đồ thị không có chu trình âm.\n- Bước 1: Dijkstra chốt $S(0)$, cập nhật $d[A]=2, d[B]=5$.\n- Bước 2: Chốt $A$ với $d[A]=2$ (vì $2 < 5$).\n- Bước 3: Chốt $B(5)$, dù $5 + (-4) = 1 < 2$ nhưng $A$ đã bị chốt trước đó nên Dijkstra trả sai $d[A] = 2$ (đúng phải là $1$ theo đường $S \\to B \\to A$).",
+      "rubric": [
+        { "id": "q6-r1", "criterion": "Kết luận đúng là SAI", "points": 0.25 },
+        { "id": "q6-r2", "criterion": "Đưa ra phản ví dụ hợp lệ hoặc giải thích đúng vì sao tính bất biến tham lam bị phá vỡ", "points": 0.75 }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": ["master-theorem", "recurrence"],
+      "relatedLessonId": "01-complexity-and-linear",
+      "relatedSectionId": "sec-asymptotic",
+      "promptMarkdown": "Giải hai hệ thức truy hồi sau theo ký hiệu tiệm cận chặt $\\Theta$ (trình bày rõ tham số $a, b$, $n^{\\log_b a}$ và trường hợp áp dụng của Định lý Thợ):\n\n1. $T_1(n) = 2T_1(n/2) + n \\log n$\n2. $T_2(n) = 9T_2(n/3) + n$",
+      "solutionMarkdown": "### 1. Giải $T_1(n) = 2T_1(n/2) + n \\log n$\n- Tham số: $a = 2, b = 2 \\implies n^{\\log_b a} = n^{\\log_2 2} = n$.\n- Ta có $f(n) = n \\log n = \\Theta(n^1 \\log^1 n)$ (không lớn hơn $n$ theo nhân tử đa thức $n^\\varepsilon$).\n- Áp dụng **Trường hợp 2 mở rộng** ($k = 1$): $T_1(n) = \\Theta(n \\log^{1+1} n) = \\Theta(n \\log^2 n)$.\n\n### 2. Giải $T_2(n) = 9T_2(n/3) + n$\n- Tham số: $a = 9, b = 3 \\implies n^{\\log_b a} = n^{\\log_3 9} = n^2$.\n- Ta có $f(n) = n = O(n^{2 - \\varepsilon})$ với $\\varepsilon = 1 > 0$.\n- Áp dụng **Trường hợp 1**: $T_2(n) = \\Theta(n^2)$.",
+      "rubric": [
+        { "id": "q7-r1", "criterion": "Xác định đúng a=2, b=2, n^(log_b a)=n cho T1", "points": 0.25 },
+        { "id": "q7-r2", "criterion": "Áp dụng đúng TH2 mở rộng (k=1) kết luận T1(n) = Θ(n log^2 n)", "points": 0.75 },
+        { "id": "q7-r3", "criterion": "Xác định đúng a=9, b=3, n^(log_b a)=n^2 cho T2", "points": 0.25 },
+        { "id": "q7-r4", "criterion": "Chỉ ra ε > 0 và áp dụng TH1 kết luận T2(n) = Θ(n^2)", "points": 0.75 }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": ["linked-list"],
+      "relatedLessonId": "01-complexity-and-linear",
+      "relatedSectionId": "sec-linear-ds",
+      "promptMarkdown": "Cho cấu trúc nút danh sách liên kết đơn `struct Node { int val; Node* next; };`.\n\n1. Viết hàm `Node* reverseList(Node* head)` đảo ngược danh sách liên kết đơn **tại chỗ** (không tạo nút mới).\n2. Phân tích độ phức tạp thời gian và không gian phụ của hàm vừa viết.",
+      "solutionMarkdown": "### 1. Cài đặt C++ chuẩn (Iterative 3 con trỏ)\n\n```cpp\nNode* reverseList(Node* head) {\n    Node* prev = nullptr;\n    Node* curr = head;\n    while (curr != nullptr) {\n        Node* nextNode = curr->next;\n        curr->next = prev;\n        prev = curr;\n        curr = nextNode;\n    }\n    return prev;\n}\n```\n\n- Xử lý tự nhiên các trường hợp biên: `head == nullptr` trả về `nullptr`; danh sách 1 nút trả về chính `head`.\n\n### 2. Phân tích độ phức tạp\n- **Thời gian:** $\\Theta(n)$ vì duyệt đúng mỗi nút một lần với số phép gán hằng số.\n- **Không gian phụ:** $\\Theta(1)$ vì chỉ dùng 3 con trỏ phụ `prev`, `curr`, `nextNode`.",
+      "rubric": [
+        { "id": "q8-r1", "criterion": "Lưu lại curr->next trước khi đổi liên kết curr->next = prev", "points": 0.75 },
+        { "id": "q8-r2", "criterion": "Cập nhật đúng prev, curr và trả về prev; an toàn với danh sách rỗng/1 phần tử", "points": 0.75 },
+        { "id": "q8-r3", "criterion": "Phân tích đúng thời gian Θ(n) và bộ nhớ phụ Θ(1)", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": ["dijkstra", "graph"],
+      "relatedLessonId": "02-trees-and-graphs",
+      "relatedSectionId": "sec-graphs-dijkstra",
+      "promptMarkdown": "Cho đồ thị có hướng có trọng số không âm gồm 5 đỉnh $\\{S, A, B, C, D\\}$ và các cạnh:\n\n- $(S, A) = 10$, $(S, B) = 3$\n- $(B, A) = 4$, $(B, C) = 8$, $(B, D) = 2$\n- $(A, C) = 2$\n- $(D, C) = 5$\n\nChạy tay từng bước thuật toán **Dijkstra** từ đỉnh nguồn $S$ (lập bảng $d[v]$ và $\\text{prev}[v]$ sau mỗi bước chốt đỉnh), sau đó nêu rõ đường đi ngắn nhất và độ dài từ $S$ đến $C$.",
+      "solutionMarkdown": "### Bảng chạy tay Dijkstra từ $S$\n\n| Bước | Chốt đỉnh $u$ | $S$ | $A$ | $B$ | $C$ | $D$ |\n| :--- | :--- | :---: | :---: | :---: | :---: | :---: |\n| Khởi tạo | — | **0** | $\\infty$ | $\\infty$ | $\\infty$ | $\\infty$ |\n| 1 | $S(0)$ | 0* | 10(S) | **3**(S) | $\\infty$ | $\\infty$ |\n| 2 | $B(3)$ | 0* | 7(B) | 3* | 11(B) | **5**(B) |\n| 3 | $D(5)$ | 0* | **7**(B) | 3* | 10(D) | 5* |\n| 4 | $A(7)$ | 0* | 7* | 3* | **9**(A) | 5* |\n| 5 | $C(9)$ | 0* | 7* | 3* | 9* | 5* |\n\n### Kết luận\n- Đường đi ngắn nhất từ $S$ đến $C$: **$S \\to B \\to A \\to C$**.\n- Tổng độ dài ngắn nhất: $d[C] = 3 + 4 + 2 = \\mathbf{9}$.",
+      "rubric": [
+        { "id": "q9-r1", "criterion": "Chốt đúng thứ tự 5 đỉnh: S(0) → B(3) → D(5) → A(7) → C(9)", "points": 0.75 },
+        { "id": "q9-r2", "criterion": "Cập nhật chính xác các bước thư giãn trung gian (A: 10→7, C: 11→10→9)", "points": 0.75 },
+        { "id": "q9-r3", "criterion": "Truy vết đúng đường đi S → B → A → C với tổng trọng số 9", "points": 0.5 }
+      ]
+    }
+  ]
+}

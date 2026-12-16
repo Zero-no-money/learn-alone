@@ -1,0 +1,91 @@
+{
+  "id": "01-complexity-and-linear",
+  "courseId": "int2210-dsa",
+  "title": "Bài 1: Phân tích độ phức tạp & Cấu trúc tuyến tính",
+  "summary": "Nắm vững các ký hiệu tiệm cận Big-O/Theta/Omega, giải hệ thức truy hồi bằng Master Theorem và thao tác chuẩn trên Linked List, Stack, Queue.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phân biệt chính xác $O$, $\\Omega$, $\\Theta$ và tính độ phức tạp cho vòng lặp lồng nhau hoặc hàm đệ quy.",
+    "Áp dụng đúng 3 trường hợp của Định lý Thợ (Master Theorem) kèm kiểm tra điều kiện chính quy.",
+    "Cài đặt thao tác con trỏ an toàn trên Linked List và mô phỏng tay Stack cho biểu thức trung tố → hậu tố."
+  ],
+  "sections": [
+    {
+      "id": "sec-asymptotic",
+      "title": "1.1. Phân tích độ phức tạp & Định lý Thợ (Master Theorem)",
+      "conceptTags": ["big-o", "master-theorem", "recurrence"],
+      "blocks": [
+        {
+          "id": "blk-asym-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 1–11",
+          "sourceFile": "INT2210_UET_Sample_Slides.pdf",
+          "markdown": "### Định nghĩa hình thức các ký hiệu tiệm cận\n\nCho hai hàm không âm $f(n)$ và $g(n)$:\n\n- **Cận trên ($O$):** $f(n) = O(g(n))$ nếu tồn tại hằng số $c > 0$ và $n_0 \\ge 1$ sao cho $0 \\le f(n) \\le c \\cdot g(n)$ với mọi $n \\ge n_0$.\n- **Cận dưới ($\\Omega$):** $f(n) = \\Omega(g(n))$ nếu tồn tại $c > 0, n_0 \\ge 1$ sao cho $0 \\le c \\cdot g(n) \\le f(n)$ với mọi $n \\ge n_0$.\n- **Cận chặt ($\\Theta$):** $f(n) = \\Theta(g(n)) \\iff f(n) = O(g(n)) \\text{ và } f(n) = \\Omega(g(n))$.\n\n### Hệ thức truy hồi & Định lý Thợ\n\nVới hệ thức dạng $T(n) = a T(n/b) + f(n)$ trong đó $a \\ge 1, b > 1$, đặt $c_{\\text{crit}} = \\log_b a$:\n\n1. Nếu $f(n) = O(n^{c_{\\text{crit}} - \\varepsilon})$ với $\\varepsilon > 0$ nào đó $\\implies T(n) = \\Theta(n^{\\log_b a})$.\n2. Nếu $f(n) = \\Theta(n^{c_{\\text{crit}}} \\log^k n)$ với $k \\ge 0$ $\\implies T(n) = \\Theta(n^{\\log_b a} \\log^{k+1} n)$.\n3. Nếu $f(n) = \\Omega(n^{c_{\\text{crit}} + \\varepsilon})$ và thỏa **điều kiện chính quy** $a f(n/b) \\le c f(n)$ ($c < 1$, $n$ đủ lớn) $\\implies T(n) = \\Theta(f(n))$."
+        },
+        {
+          "id": "blk-asym-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-clrs", "ref-mit6006"],
+          "markdown": "### Trực giác nhanh để không bao giờ nhớ nhầm Master Theorem\n\nCây đệ quy có chiều cao $\\log_b n$ và số lá là $a^{\\log_b n} = n^{\\log_b a}$. Định lý Thợ thực chất chỉ là cuộc đua chi phí giữa **tổng chi phí ở tầng lá** ($n^{\\log_b a}$) và **chi phí gộp tại gốc** ($f(n)$):\n\n- **Lá thắng** (TH1): tổng chi phí dồn ở đáy cây $\\implies \\Theta(n^{\\log_b a})$.\n- **Hòa** (TH2): mỗi tầng tốn chi phí tương đương nhau, nhân thêm số tầng $\\log n$.\n- **Gốc thắng** (TH3): chi phí giảm theo cấp số nhân từ gốc xuống lá $\\implies \\Theta(f(n))$.\n\n#### Ví dụ chạy tay: $T(n) = 2T(n/2) + n \\log n$\n\n- Ta có $a = 2, b = 2 \\implies n^{\\log_2 2} = n^1$.\n- So sánh $f(n) = n \\log n$ với $n^1$: đây **không** phải TH3 vì chênh lệch chỉ là nhân tử $\\log n$ (nhỏ hơn $n^\\varepsilon$ với mọi $\\varepsilon > 0$).\n- Rơi đúng **TH2 mở rộng** với $k = 1$: $f(n) = \\Theta(n^1 \\log^1 n) \\implies T(n) = \\Theta(n \\log^2 n)$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-recursion-tree",
+          "title": "Cây đệ quy minh họa Merge Sort: T(n) = 2T(n/2) + cn",
+          "kind": "mermaid",
+          "sourceType": "university_reference",
+          "code": "graph TD\n  R[\"Tầng 0: cn\"] --> L1[\"cn/2\"]\n  R --> R1[\"cn/2\"]\n  L1 --> L21[\"cn/4\"]\n  L1 --> L22[\"cn/4\"]\n  R1 --> R21[\"cn/4\"]\n  R1 --> R22[\"cn/4\"]\n  style R fill:#eef5ff,stroke:#1a56db",
+          "caption": "Mỗi tầng có tổng chi phí đúng bằng cn, có log2(n) + 1 tầng ⇒ Θ(n log n)."
+        }
+      ],
+      "examTips": [
+        "Trong đề thi INT2210 UET, câu $T(n) = 2T(n/2) + n \\log n$ là bẫy kinh điển: rất nhiều bạn nhầm sang TH3 thay vì TH2 mở rộng ($k=1$).",
+        "Đừng quên kiểm tra vòng lặp có biến bước nhảy nhân đôi (`i *= 2`) chỉ chạy $\\Theta(\\log n)$ lần thay vì $\\Theta(n)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-master-1",
+          "question": "Giải hệ thức truy hồi $T(n) = 4T(n/2) + n^2$ theo ký hiệu $\\Theta$. Nó rơi vào trường hợp nào của Master Theorem?",
+          "hint": "Tính $n^{\\log_b a} = n^{\\log_2 4}$ trước rồi so sánh với $f(n) = n^2$.",
+          "answerMarkdown": "Ta có $a = 4, b = 2 \\implies n^{\\log_2 4} = n^2$. Vì $f(n) = n^2 = \\Theta(n^2 \\log^0 n)$, rơi vào **Trường hợp 2** ($k = 0$), suy ra $T(n) = \\Theta(n^2 \\log n)$.",
+          "conceptTags": ["master-theorem", "recurrence"]
+        }
+      ]
+    },
+    {
+      "id": "sec-linear-ds",
+      "title": "1.2. Danh sách liên kết, Stack & Queue",
+      "conceptTags": ["linked-list", "stack", "queue"],
+      "blocks": [
+        {
+          "id": "blk-linear-slide",
+          "sourceType": "slide",
+          "slidePages": "tr. 12–21",
+          "sourceFile": "INT2210_UET_Sample_Slides.pdf",
+          "markdown": "### So sánh độ phức tạp cốt lõi\n\n| Thao tác | Mảng động (Dynamic Array) | Danh sách liên kết đơn (Singly Linked List) |\n| :--- | :--- | :--- |\n| Truy cập phần tử thứ $i$ | $O(1)$ | $O(n)$ |\n| Chèn / Xóa ở đầu | $O(n)$ | $O(1)$ |\n| Chèn / Xóa ở cuối | $O(1)$ amortized | $O(1)$ nếu có `tail` (xóa cuối vẫn $O(n)$ với đơn) |\n| Tìm kiếm theo giá trị | $O(n)$ (hoặc $O(\\log n)$ nếu đã sắp) | $O(n)$ |\n\n### Ứng dụng Stack: Đổi Trung tố → Hậu tố (Shunting-Yard rút gọn)\n\n- Gặp toán hạng: đẩy thẳng ra output.\n- Gặp `(`: đẩy vào Stack.\n- Gặp `)`: pop ra output cho đến khi gặp `(` (bỏ cặp ngoặc).\n- Gặp toán tử `op`: pop các toán tử ở đỉnh Stack có độ ưu tiên $\\ge$ `op` (với toán tử kết hợp trái), rồi đẩy `op` vào Stack."
+        },
+        {
+          "id": "blk-linear-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-sedgewick"],
+          "markdown": "### Mẫu cài đặt C++ phát hiện chu trình Linked List (Floyd's Tortoise & Hare)\n\n```cpp\nstruct Node {\n    int val;\n    Node* next;\n};\n\nbool hasCycle(Node* head) {\n    Node* slow = head;\n    Node* fast = head;\n    while (fast != nullptr && fast->next != nullptr) {\n        slow = slow->next;\n        fast = fast->next->next;\n        if (slow == fast) return true;\n    }\n    return false;\n}\n```\n\n- **Thời gian:** $O(n)$ — khoảng cách giữa `fast` và `slow` trong vòng lặp giảm đi 1 sau mỗi bước nên chắc chắn gặp nhau trong không quá độ dài chu trình.\n- **Bộ nhớ phụ:** $O(1)$ (tốt hơn dùng `unordered_set` tốn $O(n)$ bộ nhớ)."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Khi viết hàm xử lý Linked List trong đề tự luận UET, luôn kiểm tra 3 trường hợp biên: `head == nullptr`, danh sách 1 phần tử, và thao tác ngay tại đầu/cuối danh sách.",
+        "Với bài chuyển trung tố sang hậu tố, hãy kẻ bảng 3 cột (`Ký tự đọc`, `Stack`, `Output`) để không nhầm và ăn trọn điểm trình bày."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-stack-postfix",
+          "question": "Chuyển biểu thức trung tố `A + B * (C - D)` sang biểu thức hậu tố (Postfix).",
+          "hint": "Lưu ý thứ tự ưu tiên `*` cao hơn `+` và ngoặc `(...)` được xử lý trước.",
+          "answerMarkdown": "Kết quả hậu tố: **`A B C D - * +`**.\n\n- Đọc `A` → output: `A`\n- `+` đẩy stack: `[+]`\n- `B` → output: `A B`\n- `*` ưu tiên cao hơn `+` → stack: `[+, *]`\n- `(` → stack: `[+, *, (]`\n- `C`, `-`, `D` → output `A B C D`, stack `[+, *, (, -]`\n- `)` → pop `-` và bỏ `(` → output `A B C D -`, stack `[+, *]`\n- Hết chuỗi → pop `*` rồi `+` → **`A B C D - * +`**.",
+          "conceptTags": ["stack"]
+        }
+      ]
+    }
+  ]
+}

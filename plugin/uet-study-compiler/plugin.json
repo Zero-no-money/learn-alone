@@ -1,0 +1,11 @@
+{
+  "name": "uet-study-compiler",
+  "displayName": "UET CS Study Compiler",
+  "description": "Biên soạn tài liệu PDF môn Khoa học Máy tính (UET - ĐHQGHN) thành giáo trình học tập có Coverage Map, nguồn chuẩn đại học, minh họa và đề thi thang 10.0 cho UET CS Study Hub.",
+  "version": "1.0.0",
+  "suggestedPrompts": [
+    "Dùng uet-study-compiler biên soạn môn INT2214 từ file PDF slide này vào UET CS Study Hub",
+    "Dùng uet-study-compiler đọc data/weak-topics.json và tạo đề luyện tập chuẩn UET xoáy sâu vào lỗi hay sai",
+    "Dùng uet-study-compiler bổ sung chương mới từ PDF vào môn đã có mà không mất tiến độ cũ"
+  ]
+}
