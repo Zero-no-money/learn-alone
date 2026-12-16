@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.superpowers/
+data/study_state.db
+data/study_state.db-journal
+data/study_state.db-wal
+data/weak-topics.json
