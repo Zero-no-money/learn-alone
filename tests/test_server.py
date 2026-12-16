@@ -191,6 +191,8 @@ class TestServer(unittest.TestCase):
                 self.assertIn('id="app"', html)
                 self.assertIn("katex", html.lower())
                 self.assertIn("mermaid", html.lower())
+                self.assertIn("marked@12.0.2/lib/marked.umd.js", html)
+                self.assertIn("@highlightjs/cdn-assets@11.10.0/highlight.min.js", html)
 
             for path, expected_mime in (
                 ("/static/styles.css", "text/css"),
@@ -204,6 +206,67 @@ class TestServer(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
             t.join(timeout=2)
+
+    def test_orphan_mistake_flag_progress_cap_and_bad_post_payloads(self):
+        # Record progress on both existing section and removed section
+        status, _ = _http_json(
+            f"{self.base}/api/progress",
+            method="POST",
+            body={"courseId": "int2210-dsa", "lessonId": "l1", "sectionId": "s1", "completed": True},
+        )
+        self.assertEqual(status, 200)
+        status, _ = _http_json(
+            f"{self.base}/api/progress",
+            method="POST",
+            body={"courseId": "int2210-dsa", "lessonId": "deleted-l", "sectionId": "deleted-s", "completed": True},
+        )
+        self.assertEqual(status, 200)
+
+        status, courses_resp = _http_json(f"{self.base}/api/courses")
+        self.assertEqual(status, 200)
+        c0 = courses_resp["courses"][0]
+        # Only active sections count toward course progress (must not exceed total sectionCount)
+        self.assertEqual(c0["completedActiveSectionsCount"], 1)
+        self.assertIn("l1", c0["lessonIds"])
+
+        # Add an active recall mistake on a nonexistent lesson -> lessonExists must be False
+        status, _ = _http_json(
+            f"{self.base}/api/active-recall",
+            method="POST",
+            body={
+                "courseId": "int2210-dsa",
+                "lessonId": "deleted-l",
+                "sectionId": "deleted-s",
+                "recallId": "ar-old",
+                "status": "needs_review",
+                "questionText": "Old Q",
+                "answerMarkdown": "Old A",
+                "conceptTags": ["old"],
+            },
+        )
+        self.assertEqual(status, 200)
+        status, m_resp = _http_json(f"{self.base}/api/mistakes?courseId=int2210-dsa")
+        self.assertEqual(status, 200)
+        self.assertFalse(m_resp["mistakes"][0]["lessonExists"])
+
+        # Malformed POST payload types return 400 Bad Request (never 500)
+        status, _ = _http_json(
+            f"{self.base}/api/exams/submit",
+            method="POST",
+            body={
+                "courseId": "int2210-dsa",
+                "examId": "e1",
+                "answers": "not-a-dict",
+                "durationUsedSeconds": "abc",
+            },
+        )
+        self.assertEqual(status, 400)
+        status, _ = _http_json(
+            f"{self.base}/api/progress",
+            method="POST",
+            body={"courseId": "int2210-dsa", "lessonId": "l1", "sectionId": "s1", "completed": "false"},
+        )
+        self.assertEqual(status, 400)
 
 
 if __name__ == "__main__":

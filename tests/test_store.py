@@ -180,6 +180,41 @@ class TestStore(unittest.TestCase):
             weak_data = json.loads(weak_path.read_text(encoding="utf-8"))
             self.assertEqual(weak_data["courses"], {})
 
+    def test_concurrent_export_weak_topics_is_thread_safe(self):
+        import threading
+
+        with tempfile.TemporaryDirectory() as tmp:
+            weak_path = Path(tmp) / "weak-topics.json"
+            store = StudyStore(Path(tmp) / "study.db", weak_path)
+            errors = []
+
+            def worker(idx: int):
+                try:
+                    for j in range(5):
+                        store.upsert_mistake(
+                            course_id="int2210-dsa",
+                            source_type="exam",
+                            source_ref_id=f"ex::{idx}-{j}",
+                            title=f"Q {idx}-{j}",
+                            prompt_markdown="P",
+                            solution_markdown="S",
+                            concept_tags=["big-o"],
+                            lesson_id="l1",
+                            section_id="s1",
+                        )
+                except Exception as exc:  # pragma: no cover
+                    errors.append(exc)
+
+            threads = [threading.Thread(target=worker, args=(i,)) for i in range(4)]
+            for t in threads:
+                t.start()
+            for t in threads:
+                t.join()
+
+            self.assertEqual(errors, [])
+            weak_data = json.loads(weak_path.read_text(encoding="utf-8"))
+            self.assertEqual(weak_data["courses"]["int2210-dsa"]["openMistakesCount"], 20)
+
 
 if __name__ == "__main__":
     unittest.main()

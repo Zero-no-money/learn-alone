@@ -4,6 +4,8 @@ from contextlib import contextmanager
 import json
 import os
 import sqlite3
+import tempfile
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
@@ -22,13 +24,14 @@ class StudyStore:
     def __init__(self, db_path: Path, weak_topics_path: Path) -> None:
         self.db_path = Path(db_path)
         self.weak_topics_path = Path(weak_topics_path)
+        self._export_lock = threading.Lock()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.weak_topics_path.parent.mkdir(parents=True, exist_ok=True)
         self._init_db()
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=10.0)
         conn.row_factory = sqlite3.Row
         try:
             with conn:
@@ -104,6 +107,73 @@ class StudyStore:
                 );
                 """
             )
+
+    def _upsert_mistake_on_conn(
+        self,
+        conn: sqlite3.Connection,
+        course_id: str,
+        source_type: str,
+        source_ref_id: str,
+        title: str,
+        prompt_markdown: str,
+        solution_markdown: str,
+        concept_tags: list[str],
+        lesson_id: str | None,
+        section_id: str | None,
+        note: str,
+        status: str,
+        now: str,
+    ) -> sqlite3.Row:
+        existing = conn.execute(
+            """
+            SELECT id, note FROM mistakes
+            WHERE course_id = ? AND source_type = ? AND source_ref_id = ?
+            """,
+            (course_id, source_type, source_ref_id),
+        ).fetchone()
+        effective_note = note if note else (existing["note"] if existing else "")
+        conn.execute(
+            """
+            INSERT INTO mistakes (
+                course_id, source_type, source_ref_id, title,
+                prompt_markdown, solution_markdown, concept_tags_json,
+                lesson_id, section_id, note, status, updated_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(course_id, source_type, source_ref_id)
+            DO UPDATE SET
+                title = excluded.title,
+                prompt_markdown = excluded.prompt_markdown,
+                solution_markdown = excluded.solution_markdown,
+                concept_tags_json = excluded.concept_tags_json,
+                lesson_id = excluded.lesson_id,
+                section_id = excluded.section_id,
+                note = excluded.note,
+                status = excluded.status,
+                updated_at = excluded.updated_at
+            """,
+            (
+                course_id,
+                source_type,
+                source_ref_id,
+                title,
+                prompt_markdown,
+                solution_markdown,
+                json.dumps(concept_tags, ensure_ascii=False),
+                lesson_id,
+                section_id,
+                effective_note,
+                status,
+                now,
+            ),
+        )
+        return conn.execute(
+            """
+            SELECT * FROM mistakes
+            WHERE course_id = ? AND source_type = ? AND source_ref_id = ?
+            """,
+            (course_id, source_type, source_ref_id),
+        ).fetchone()
 
     def set_section_progress(
         self, course_id: str, lesson_id: str, section_id: str, completed: bool
@@ -211,6 +281,7 @@ class StudyStore:
         if status not in VALID_RECALL_STATUSES:
             raise ValueError(f"Invalid Active Recall status: {status}")
         now = _utc_now()
+        ref_id = f"{lesson_id}::{section_id}::{recall_id}"
         with self._connect() as conn:
             conn.execute(
                 """
@@ -221,24 +292,23 @@ class StudyStore:
                 """,
                 (course_id, lesson_id, section_id, recall_id, status, now),
             )
-
-        ref_id = f"{lesson_id}::{section_id}::{recall_id}"
-        if status == "needs_review":
-            self.upsert_mistake(
-                course_id=course_id,
-                source_type="active_recall",
-                source_ref_id=ref_id,
-                title=question_text[:120],
-                prompt_markdown=question_text,
-                solution_markdown=answer_markdown,
-                concept_tags=concept_tags,
-                lesson_id=lesson_id,
-                section_id=section_id,
-                note=note,
-                status="needs_review",
-            )
-        else:
-            with self._connect() as conn:
+            if status == "needs_review":
+                self._upsert_mistake_on_conn(
+                    conn=conn,
+                    course_id=course_id,
+                    source_type="active_recall",
+                    source_ref_id=ref_id,
+                    title=question_text[:120],
+                    prompt_markdown=question_text,
+                    solution_markdown=answer_markdown,
+                    concept_tags=concept_tags,
+                    lesson_id=lesson_id,
+                    section_id=section_id,
+                    note=note,
+                    status="needs_review",
+                    now=now,
+                )
+            else:
                 conn.execute(
                     """
                     UPDATE mistakes SET status = 'mastered', updated_at = ?
@@ -246,8 +316,8 @@ class StudyStore:
                     """,
                     (now, course_id, ref_id),
                 )
-            self.export_weak_topics()
 
+        self.export_weak_topics()
         return {
             "courseId": course_id,
             "lessonId": lesson_id,
@@ -330,6 +400,7 @@ class StudyStore:
         course_id = exam["courseId"]
         exam_id = exam["id"]
         exam_title = exam.get("title", exam_id)
+        notes_map = mistake_notes or {}
 
         with self._connect() as conn:
             cur = conn.execute(
@@ -364,26 +435,34 @@ class StudyStore:
                 (course_id, exam_id),
             )
 
-        notes_map = mistake_notes or {}
+            if save_mistakes and graded["suggestedMistakes"]:
+                q_by_id = {
+                    q["id"]: q
+                    for q in (exam.get("questions") or [])
+                    if isinstance(q, dict) and isinstance(q.get("id"), str)
+                }
+                for item in graded["suggestedMistakes"]:
+                    qid = item["questionId"]
+                    q = q_by_id.get(qid, {})
+                    title = f"{exam_title} — Câu {q.get('number', qid)}"
+                    self._upsert_mistake_on_conn(
+                        conn=conn,
+                        course_id=course_id,
+                        source_type="exam",
+                        source_ref_id=f"{exam_id}::{qid}",
+                        title=title,
+                        prompt_markdown=str(q.get("promptMarkdown", "")),
+                        solution_markdown=str(q.get("solutionMarkdown", "")),
+                        concept_tags=list(item.get("conceptTags", [])),
+                        lesson_id=item.get("relatedLessonId"),
+                        section_id=item.get("relatedSectionId"),
+                        note=str(notes_map.get(qid, "")),
+                        status="needs_review",
+                        now=now,
+                    )
+
         if save_mistakes and graded["suggestedMistakes"]:
-            q_by_id = {q["id"]: q for q in exam.get("questions", [])}
-            for item in graded["suggestedMistakes"]:
-                qid = item["questionId"]
-                q = q_by_id.get(qid, {})
-                title = f"{exam_title} — Câu {q.get('number', qid)}"
-                self.upsert_mistake(
-                    course_id=course_id,
-                    source_type="exam",
-                    source_ref_id=f"{exam_id}::{qid}",
-                    title=title,
-                    prompt_markdown=q.get("promptMarkdown", ""),
-                    solution_markdown=q.get("solutionMarkdown", ""),
-                    concept_tags=list(q.get("conceptTags", [])),
-                    lesson_id=q.get("relatedLessonId"),
-                    section_id=q.get("relatedSectionId"),
-                    note=notes_map.get(qid, ""),
-                    status="needs_review",
-                )
+            self.export_weak_topics()
 
         return {
             "id": attempt_id,
@@ -444,56 +523,21 @@ class StudyStore:
             raise ValueError(f"Invalid mistake status: {status}")
         now = _utc_now()
         with self._connect() as conn:
-            existing = conn.execute(
-                """
-                SELECT id, note FROM mistakes
-                WHERE course_id = ? AND source_type = ? AND source_ref_id = ?
-                """,
-                (course_id, source_type, source_ref_id),
-            ).fetchone()
-            effective_note = note if note else (existing["note"] if existing else "")
-            conn.execute(
-                """
-                INSERT INTO mistakes (
-                    course_id, source_type, source_ref_id, title,
-                    prompt_markdown, solution_markdown, concept_tags_json,
-                    lesson_id, section_id, note, status, updated_at
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(course_id, source_type, source_ref_id)
-                DO UPDATE SET
-                    title = excluded.title,
-                    prompt_markdown = excluded.prompt_markdown,
-                    solution_markdown = excluded.solution_markdown,
-                    concept_tags_json = excluded.concept_tags_json,
-                    lesson_id = excluded.lesson_id,
-                    section_id = excluded.section_id,
-                    note = excluded.note,
-                    status = excluded.status,
-                    updated_at = excluded.updated_at
-                """,
-                (
-                    course_id,
-                    source_type,
-                    source_ref_id,
-                    title,
-                    prompt_markdown,
-                    solution_markdown,
-                    json.dumps(concept_tags, ensure_ascii=False),
-                    lesson_id,
-                    section_id,
-                    effective_note,
-                    status,
-                    now,
-                ),
+            row = self._upsert_mistake_on_conn(
+                conn=conn,
+                course_id=course_id,
+                source_type=source_type,
+                source_ref_id=source_ref_id,
+                title=title,
+                prompt_markdown=prompt_markdown,
+                solution_markdown=solution_markdown,
+                concept_tags=concept_tags,
+                lesson_id=lesson_id,
+                section_id=section_id,
+                note=note,
+                status=status,
+                now=now,
             )
-            row = conn.execute(
-                """
-                SELECT * FROM mistakes
-                WHERE course_id = ? AND source_type = ? AND source_ref_id = ?
-                """,
-                (course_id, source_type, source_ref_id),
-            ).fetchone()
 
         self.export_weak_topics()
         return self._row_to_mistake(row)
@@ -551,40 +595,50 @@ class StudyStore:
         return self._row_to_mistake(updated)
 
     def export_weak_topics(self) -> dict[str, Any]:
-        with self._connect() as conn:
-            rows = conn.execute(
-                "SELECT * FROM mistakes WHERE status != 'mastered' ORDER BY updated_at DESC, id DESC"
-            ).fetchall()
+        with self._export_lock:
+            with self._connect() as conn:
+                rows = conn.execute(
+                    "SELECT * FROM mistakes WHERE status != 'mastered' ORDER BY updated_at DESC, id DESC"
+                ).fetchall()
 
-        courses_summary: dict[str, dict[str, Any]] = {}
-        for row in rows:
-            m = self._row_to_mistake(row)
-            cid = m["courseId"]
-            bucket = courses_summary.setdefault(
-                cid,
-                {"courseId": cid, "openMistakesCount": 0, "conceptCounts": {}, "items": []},
-            )
-            bucket["openMistakesCount"] += 1
-            for tag in m["conceptTags"]:
-                bucket["conceptCounts"][tag] = bucket["conceptCounts"].get(tag, 0) + 1
-            bucket["items"].append(
-                {
-                    "id": m["id"],
-                    "sourceType": m["sourceType"],
-                    "title": m["title"],
-                    "conceptTags": m["conceptTags"],
-                    "lessonId": m["lessonId"],
-                    "sectionId": m["sectionId"],
-                    "note": m["note"],
-                    "status": m["status"],
-                }
-            )
+            courses_summary: dict[str, dict[str, Any]] = {}
+            for row in rows:
+                m = self._row_to_mistake(row)
+                cid = m["courseId"]
+                bucket = courses_summary.setdefault(
+                    cid,
+                    {"courseId": cid, "openMistakesCount": 0, "conceptCounts": {}, "items": []},
+                )
+                bucket["openMistakesCount"] += 1
+                for tag in m["conceptTags"]:
+                    bucket["conceptCounts"][tag] = bucket["conceptCounts"].get(tag, 0) + 1
+                bucket["items"].append(
+                    {
+                        "id": m["id"],
+                        "sourceType": m["sourceType"],
+                        "title": m["title"],
+                        "conceptTags": m["conceptTags"],
+                        "lessonId": m["lessonId"],
+                        "sectionId": m["sectionId"],
+                        "note": m["note"],
+                        "status": m["status"],
+                    }
+                )
 
-        payload = {"generatedAt": _utc_now(), "courses": courses_summary}
-        tmp_path = self.weak_topics_path.with_suffix(".json.tmp")
-        tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        os.replace(tmp_path, self.weak_topics_path)
-        return payload
+            payload = {"generatedAt": _utc_now(), "courses": courses_summary}
+            serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+            fd, tmp_name = tempfile.mkstemp(
+                prefix="weak-topics-", suffix=".tmp", dir=str(self.weak_topics_path.parent)
+            )
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(serialized)
+                os.replace(tmp_name, self.weak_topics_path)
+            except Exception:
+                if os.path.exists(tmp_name):
+                    os.unlink(tmp_name)
+                raise
+            return payload
 
     @staticmethod
     def _row_to_mistake(row: sqlite3.Row) -> dict[str, Any]:

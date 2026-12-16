@@ -42,7 +42,7 @@ function initTheme() {
   btn?.addEventListener("click", () => {
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     apply(next);
-    route();
+    window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));
   });
 }
 

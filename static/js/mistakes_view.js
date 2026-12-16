@@ -31,7 +31,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
             .map((m) => {
               const st = STATUS_LABELS[m.status] || { text: m.status, cls: "" };
               const c = courseById[m.courseId];
-              const canJump = Boolean(c && m.lessonId);
+              const canJump = Boolean(c && m.lessonId && m.lessonExists !== false);
               return `
                 <article class="card section-card" data-mid="${m.id}">
                   <div class="section-header">

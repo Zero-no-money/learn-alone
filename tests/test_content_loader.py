@@ -87,6 +87,42 @@ class TestContentLoader(unittest.TestCase):
             self.assertIsNotNone(resolved)
             self.assertTrue(resolved.is_file())
 
+    def test_wrong_typed_lesson_and_exam_fields_do_not_crash_loader(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cdir = root / "weird"
+            _build_valid_course(cdir)
+            _write_json(
+                cdir / "course.json",
+                {
+                    "id": "weird",
+                    "code": "INT0000",
+                    "title": "Weird",
+                    "credits": 3,
+                    "sourcePdfs": "not-list",
+                    "references": "not-list",
+                    "coverageMap": "not-list",
+                    "lessonOrder": [{"bad": 1}],
+                },
+            )
+            _write_json(
+                cdir / "lessons" / "l1.json",
+                {"id": "l1", "courseId": "weird", "title": "L1", "sections": 123},
+            )
+            _write_json(
+                cdir / "exams" / "e1.json",
+                {"id": "e1", "courseId": "weird", "title": "E1", "questions": [None, {"difficulty": ["x"]}]},
+            )
+            loader = ContentLoader(root)
+            listing = loader.list_courses()
+            self.assertEqual(len(listing["courses"]), 1)
+            self.assertEqual(listing["courses"][0]["sourcePdfs"], [])
+            self.assertIsInstance(listing["courses"][0]["lessonIds"], list)
+            self.assertIsInstance(listing["courses"][0]["sectionKeys"], list)
+            detail = loader.get_course("weird")
+            self.assertIsNotNone(detail)
+            self.assertGreaterEqual(len(detail["warnings"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

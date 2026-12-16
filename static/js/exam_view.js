@@ -189,7 +189,7 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           .map((q) => {
             const isAns = Boolean(answers[q.id] && String(answers[q.id]).trim());
             const isFlag = flagged.has(q.id);
-            return `<button class="q-nav-btn ${isAns ? "answered" : ""} ${isFlag ? "flagged" : ""}" data-jump="q-${escapeHtml(q.id)}" type="button">${q.number}${isFlag ? "⚑" : ""}</button>`;
+            return `<button class="q-nav-btn ${isAns ? "answered" : ""} ${isFlag ? "flagged" : ""}" data-nav-qid="${escapeHtml(q.id)}" data-qnum="${escapeHtml(q.number)}" data-jump="q-${escapeHtml(q.id)}" type="button">${q.number}${isFlag ? "⚑" : ""}</button>`;
           })
           .join("");
 
@@ -261,6 +261,16 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
 
         enhanceAcademicDom(root);
 
+        const syncNavBtn = (qid) => {
+          const btn = root.querySelector(`.q-nav-btn[data-nav-qid="${CSS.escape(qid)}"]`);
+          if (!btn) return;
+          const isAns = Boolean(answers[qid] && String(answers[qid]).trim());
+          const isFlag = flagged.has(qid);
+          btn.classList.toggle("answered", isAns);
+          btn.classList.toggle("flagged", isFlag);
+          btn.textContent = `${btn.dataset.qnum}${isFlag ? "⚑" : ""}`;
+        };
+
         root.querySelectorAll(".q-nav-btn").forEach((b) =>
           b.addEventListener("click", () => {
             document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -268,14 +278,21 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
         );
         root.querySelectorAll("input[type='radio'][data-qid]").forEach((radio) => {
           radio.addEventListener("change", () => {
-            answers[radio.dataset.qid] = radio.value;
+            const qid = radio.dataset.qid;
+            answers[qid] = radio.value;
+            const qCard = document.getElementById(`q-${qid}`);
+            qCard?.querySelectorAll(".mcq-option").forEach((lbl) => {
+              const inp = lbl.querySelector("input[type='radio']");
+              lbl.classList.toggle("selected", Boolean(inp?.checked));
+            });
+            syncNavBtn(qid);
             scheduleDraftSave();
-            paint();
           });
         });
         root.querySelectorAll(".essay-input").forEach((ta) => {
           ta.addEventListener("input", () => {
             answers[ta.dataset.qid] = ta.value;
+            syncNavBtn(ta.dataset.qid);
             scheduleDraftSave();
           });
         });
@@ -284,17 +301,23 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
             const qid = btn.dataset.qid;
             if (flagged.has(qid)) flagged.delete(qid);
             else flagged.add(qid);
+            btn.textContent = flagged.has(qid) ? "⚑ Bỏ gắn cờ" : "⚐ Gắn cờ xem lại";
+            syncNavBtn(qid);
             scheduleDraftSave();
-            paint();
           });
         });
-        root.querySelector("#btn-toggle-pause")?.addEventListener("click", () => {
+        root.querySelector("#btn-toggle-pause")?.addEventListener("click", (e) => {
           paused = !paused;
-          paint();
+          e.currentTarget.textContent = paused ? "▶ Tiếp tục" : "⏸ Tạm dừng";
         });
-        root.querySelector("#btn-toggle-mode")?.addEventListener("click", () => {
+        root.querySelector("#btn-toggle-mode")?.addEventListener("click", (e) => {
           timedMode = !timedMode;
-          paint();
+          e.currentTarget.textContent = timedMode ? "Đổi sang không bấm giờ" : "Bật bấm giờ";
+          const timerEl = document.getElementById("exam-timer-val");
+          if (timerEl) {
+            timerEl.textContent = timedMode ? formatTime(remainingSeconds) : "Không bấm giờ";
+            timerEl.classList.toggle("urgent", timedMode && remainingSeconds <= 300);
+          }
         });
         root.querySelector("#btn-finish-exam")?.addEventListener("click", enterGradingPhase);
         return;
@@ -331,8 +354,8 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
               </div>`;
 
           const noteBox =
-            !qr.full && !isDone
-              ? `<div style="margin-top:10px;">
+            !isDone
+              ? `<div class="mistake-note-wrap ${qr.full ? "hidden" : ""}" data-note-wrap="${escapeHtml(q.id)}" style="margin-top:10px;">
                   <label style="font-size:0.84rem;color:var(--text-muted);display:block;margin-bottom:4px;">Ghi chú nguyên nhân sai / mất điểm (sẽ lưu vào Sổ lỗi sai):</label>
                   <input type="text" class="text-input mistake-note-input" data-qid="${escapeHtml(q.id)}" value="${escapeHtml(mistakeNotes[q.id] || "")}" placeholder="vd: Nhầm công thức Master Theorem, thiếu trường hợp biên..." />
                 </div>`
@@ -343,7 +366,7 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
               <div class="section-header">
                 <div>
                   <span class="tag tag-primary">Câu ${q.number}</span>
-                  <span class="tag ${qr.full ? "tag-success" : "tag-danger"}">${qr.earned} / ${qr.max} điểm</span>
+                  <span class="tag ${qr.full ? "tag-success" : "tag-danger"}" data-score-badge="${escapeHtml(q.id)}">${qr.earned} / ${qr.max} điểm</span>
                 </div>
                 ${
                   q.relatedLessonId
@@ -382,7 +405,7 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
         <div class="score-summary-banner">
           <div>
             <div style="font-size:0.86rem;color:var(--text-muted);">Tổng điểm quy đổi chuẩn VNU (ĐHQGHN)</div>
-            <div class="score-big">${live.vnu.score10.toFixed(2)} / 10.0 • ${escapeHtml(live.vnu.letter)} <span style="font-size:1rem;font-weight:600;">(GPA ${live.vnu.gpa4.toFixed(1)})</span></div>
+            <div id="live-score-big" class="score-big">${live.vnu.score10.toFixed(2)} / 10.0 • ${escapeHtml(live.vnu.letter)} <span style="font-size:1rem;font-weight:600;">(GPA ${live.vnu.gpa4.toFixed(1)})</span></div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             ${
@@ -410,7 +433,22 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           if (cb.checked) arr.add(rid);
           else arr.delete(rid);
           checkedRubric[qid] = Array.from(arr);
-          paint();
+
+          const updated = computeLiveGrading();
+          const scoreEl = document.getElementById("live-score-big");
+          if (scoreEl) {
+            scoreEl.innerHTML = `${updated.vnu.score10.toFixed(2)} / 10.0 • ${escapeHtml(updated.vnu.letter)} <span style="font-size:1rem;font-weight:600;">(GPA ${updated.vnu.gpa4.toFixed(1)})</span>`;
+          }
+          const qRes = updated.perQuestion[qid];
+          const badge = root.querySelector(`[data-score-badge="${CSS.escape(qid)}"]`);
+          if (badge && qRes) {
+            badge.textContent = `${qRes.earned} / ${qRes.max} điểm`;
+            badge.className = `tag ${qRes.full ? "tag-success" : "tag-danger"}`;
+          }
+          const noteWrap = root.querySelector(`[data-note-wrap="${CSS.escape(qid)}"]`);
+          if (noteWrap && qRes) {
+            noteWrap.classList.toggle("hidden", qRes.full);
+          }
         });
       });
 
@@ -420,7 +458,11 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
         });
       });
 
-      root.querySelector("#btn-save-attempt")?.addEventListener("click", async () => {
+      root.querySelector("#btn-save-attempt")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.textContent = "Đang lưu kết quả...";
         const saveMistakes = Boolean(root.querySelector("#cb-save-mistakes")?.checked);
         const usedSec = Math.max(0, totalSeconds - remainingSeconds);
         try {
@@ -438,8 +480,10 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           await refreshMistakeBadge();
           showToast(`Đã lưu kết quả ${savedAttempt.score10}/10 (${savedAttempt.letter})!`);
           paint();
-        } catch (e) {
-          showToast(`Lỗi lưu kết quả: ${e.message}`);
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = "💾 Lưu kết quả & Cập nhật Sổ lỗi sai";
+          showToast(`Lỗi lưu kết quả: ${err.message}`);
         }
       });
     };

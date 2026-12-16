@@ -8,7 +8,7 @@ import {
 
 export async function renderLessonView(
   root,
-  { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge }
+  { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
 ) {
   root.innerHTML = `<div class="loading-box">Đang tải bài học...</div>`;
   let slideOnly = false;
@@ -105,6 +105,13 @@ export async function renderLessonView(
                   </div>
                 `;
               }
+              if (typeof d.assetPath !== "string" || !d.assetPath.trim()) {
+                return `
+                  <div class="diagram-card">
+                    <div class="warning-banner">Thiếu đường dẫn hình minh họa (<code>assetPath</code>) cho sơ đồ "${escapeHtml(d.title || "")}".</div>
+                  </div>
+                `;
+              }
               const imgUrl = `/assets/${encodeURIComponent(courseId)}/${d.assetPath
                 .split("/")
                 .map(encodeURIComponent)
@@ -142,7 +149,7 @@ export async function renderLessonView(
                 <div class="recall-card" data-sec-id="${escapeHtml(sec.id)}" data-recall-id="${escapeHtml(ar.id)}">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
                     <strong>🧠 Active Recall — Kiểm tra hiểu bản chất</strong>
-                    ${statusTag}
+                    <span class="recall-status-slot">${statusTag}</span>
                   </div>
                   <div class="md-body" style="margin-bottom:8px;">${renderMarkdownHtml(ar.question)}</div>
                   ${ar.hint ? `<details style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;"><summary style="cursor:pointer;">Gợi ý nhỏ</summary><div>${renderMarkdownHtml(ar.hint)}</div></details>` : ""}
@@ -311,6 +318,8 @@ export async function renderLessonView(
             const sec = secById[secId];
             const ar = (sec?.activeRecall || []).find((x) => x.id === recallId);
             const thought = card.querySelector(".recall-thought")?.value?.trim() || "";
+            const markBtns = card.querySelectorAll(".btn-mark-recall");
+            markBtns.forEach((b) => (b.disabled = true));
             try {
               await api.recordActiveRecall({
                 courseId,
@@ -324,26 +333,44 @@ export async function renderLessonView(
                 note: thought ? `Ghi chú lúc tự kiểm tra: ${thought}` : "",
               });
               recallStates[`${lesson.id}::${secId}::${recallId}`] = status;
+              const slot = card.querySelector(".recall-status-slot");
+              if (slot) {
+                slot.innerHTML =
+                  status === "understood"
+                    ? `<span class="tag tag-success">✓ Đã hiểu</span>`
+                    : `<span class="tag tag-danger">⚠ Đã thêm vào Sổ lỗi sai</span>`;
+              }
               await refreshMistakeBadge();
               showToast(
                 status === "needs_review"
                   ? "Đã lưu vào Sổ lỗi sai & cập nhật weak-topics.json!"
                   : "Tuyệt vời! Đã ghi nhận bạn hiểu vững mục này."
               );
-              paint();
             } catch (e) {
               showToast(`Lỗi lưu Active Recall: ${e.message}`);
+            } finally {
+              markBtns.forEach((b) => (b.disabled = false));
             }
           });
         });
       });
     };
 
+    const handleThemeChange = () => {
+      renderMermaidDiagrams(root);
+    };
+    window.addEventListener("uet:themechange", handleThemeChange);
+    onCleanup?.(() => window.removeEventListener("uet:themechange", handleThemeChange));
+
     await paint();
 
     if (targetSectionId) {
       const targetEl = document.getElementById(`sec-${targetSectionId}`);
-      targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        showToast("Mục lý thuyết cũ đã được gộp hoặc đổi vị trí trong bài học này.");
+      }
     }
   } catch (err) {
     root.innerHTML = `<div class="warning-banner">Không tải được bài học: ${escapeHtml(err.message)}</div>`;

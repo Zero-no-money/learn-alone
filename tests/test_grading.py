@@ -29,6 +29,15 @@ class TestGrading(unittest.TestCase):
         self.assertEqual(score_to_vnu_grade(10.5)["score10"], 10.0)
         self.assertEqual(score_to_vnu_grade(-1.0)["score10"], 0.0)
 
+    def test_vnu_grade_handles_nan_inf_and_half_up_rounding(self):
+        self.assertEqual(score_to_vnu_grade(float("nan"))["score10"], 0.0)
+        self.assertEqual(score_to_vnu_grade(float("nan"))["letter"], "F")
+        self.assertEqual(score_to_vnu_grade(float("inf"))["score10"], 0.0)
+        # Half-up rounding matches JS Math.round(x * 100) / 100
+        res = score_to_vnu_grade(8.995)
+        self.assertEqual(res["score10"], 9.0)
+        self.assertEqual(res["letter"], "A+")
+
     def test_grade_exam_submission_mcq_and_essay_rubric(self):
         exam = {
             "id": "ex-1",

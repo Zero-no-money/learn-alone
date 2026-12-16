@@ -233,6 +233,74 @@ class TestValidator(unittest.TestCase):
             self.assertIn("Duplicate", messages)
             self.assertIn("Invalid JSON", messages)
 
+    def test_wrong_typed_and_unhashable_fields_do_not_crash_validator(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "bad-types"
+            _build_valid_course(course_dir)
+            _write_json(
+                course_dir / "course.json",
+                {
+                    "id": "bad-types",
+                    "code": "INT9999",
+                    "title": "Bad Types",
+                    "credits": True,
+                    "sourcePdfs": "not-a-list",
+                    "references": 123,
+                    "coverageMap": {"invalid": 1},
+                    "lessonOrder": [{"unhashable": 1}],
+                },
+            )
+            _write_json(
+                course_dir / "lessons" / "l1.json",
+                {
+                    "id": "l1",
+                    "courseId": "bad-types",
+                    "title": "Lesson",
+                    "sections": [
+                        {
+                            "id": "s1",
+                            "title": "Sec",
+                            "blocks": [
+                                {
+                                    "id": "b1",
+                                    "sourceType": ["unhashable"],
+                                    "referenceIds": [["bad"]],
+                                    "markdown": "x",
+                                }
+                            ],
+                            "diagrams": 42,
+                            "activeRecall": "oops",
+                        }
+                    ],
+                },
+            )
+            _write_json(
+                course_dir / "exams" / "e1.json",
+                {
+                    "id": "e1",
+                    "courseId": "bad-types",
+                    "title": "Exam",
+                    "durationMinutes": True,
+                    "examStyle": {"bad": 1},
+                    "totalPoints": True,
+                    "questions": [
+                        {
+                            "id": "q1",
+                            "type": ["mcq"],
+                            "difficulty": {"x": 1},
+                            "points": True,
+                            "promptMarkdown": "P",
+                            "solutionMarkdown": "S",
+                            "options": [{"id": ["unhashable"]}],
+                            "correctOptionId": ["unhashable"],
+                            "rubric": [{"id": "r1", "criterion": "C", "points": True}],
+                        }
+                    ],
+                },
+            )
+            errors = validate_course_dir(course_dir)
+            self.assertGreaterEqual(len(errors), 5)
+
 
 if __name__ == "__main__":
     unittest.main()

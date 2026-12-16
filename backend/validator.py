@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,10 @@ VALID_DIFFICULTIES = {"foundation", "application", "advanced"}
 
 def _err(file: str, path: str, message: str) -> dict[str, str]:
     return {"file": file, "path": path, "message": message}
+
+
+def _is_positive_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val)) and float(val) > 0
 
 
 def _load_json(path: Path, rel_name: str, errors: list[dict[str, str]]) -> dict[str, Any] | None:
@@ -53,8 +58,7 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
     course_id = _require_non_empty_str(course, "id", "course.json", "$", errors)
     _require_non_empty_str(course, "code", "course.json", "$", errors)
     _require_non_empty_str(course, "title", "course.json", "$", errors)
-    credits = course.get("credits")
-    if not isinstance(credits, (int, float)) or credits <= 0:
+    if not _is_positive_number(course.get("credits")):
         errors.append(_err("course.json", "$.credits", "Field 'credits' must be a positive number"))
 
     for list_field in ("sourcePdfs", "references", "coverageMap", "lessonOrder"):
@@ -62,17 +66,19 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
             errors.append(_err("course.json", f"$.{list_field}", f"Field '{list_field}' must be a list"))
 
     ref_ids: set[str] = set()
-    for idx, ref in enumerate(course.get("references") or []):
-        rpath = f"$.references[{idx}]"
-        if not isinstance(ref, dict):
-            errors.append(_err("course.json", rpath, "Reference entry must be an object"))
-            continue
-        rid = _require_non_empty_str(ref, "id", "course.json", rpath, errors)
-        _require_non_empty_str(ref, "title", "course.json", rpath, errors)
-        if rid:
-            if rid in ref_ids:
-                errors.append(_err("course.json", rpath, f"Duplicate reference id '{rid}'"))
-            ref_ids.add(rid)
+    raw_refs = course.get("references")
+    if isinstance(raw_refs, list):
+        for idx, ref in enumerate(raw_refs):
+            rpath = f"$.references[{idx}]"
+            if not isinstance(ref, dict):
+                errors.append(_err("course.json", rpath, "Reference entry must be an object"))
+                continue
+            rid = _require_non_empty_str(ref, "id", "course.json", rpath, errors)
+            _require_non_empty_str(ref, "title", "course.json", rpath, errors)
+            if rid:
+                if rid in ref_ids:
+                    errors.append(_err("course.json", rpath, f"Duplicate reference id '{rid}'"))
+                ref_ids.add(rid)
 
     # Validate lessons
     lessons_dir = course_dir / "lessons"
@@ -134,7 +140,7 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                 errors.append(_err(rel, bpath, f"Duplicate block id '{bid}'"))
                             seen_block_ids.add(bid)
                         stype = blk.get("sourceType")
-                        if stype not in VALID_BLOCK_SOURCES:
+                        if not isinstance(stype, str) or stype not in VALID_BLOCK_SOURCES:
                             errors.append(
                                 _err(rel, f"{bpath}.sourceType", f"Invalid block sourceType '{stype}'")
                             )
@@ -152,7 +158,7 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                 )
                             else:
                                 for rid in rlist:
-                                    if rid not in ref_ids:
+                                    if not isinstance(rid, str) or rid not in ref_ids:
                                         errors.append(
                                             _err(
                                                 rel,
@@ -162,66 +168,78 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                         )
                         _require_non_empty_str(blk, "markdown", rel, bpath, errors)
 
-                for d_idx, diag in enumerate(sec.get("diagrams") or []):
-                    dpath = f"{spath}.diagrams[{d_idx}]"
-                    if not isinstance(diag, dict):
-                        errors.append(_err(rel, dpath, "Diagram must be an object"))
-                        continue
-                    kind = diag.get("kind")
-                    if kind not in VALID_DIAGRAM_KINDS:
-                        errors.append(_err(rel, f"{dpath}.kind", f"Invalid diagram kind '{kind}'"))
-                    elif kind == "mermaid":
-                        _require_non_empty_str(diag, "code", rel, dpath, errors)
-                    elif kind == "image":
-                        asset_rel = _require_non_empty_str(diag, "assetPath", rel, dpath, errors)
-                        if asset_rel:
-                            candidate = (assets_root / asset_rel).resolve()
-                            if not candidate.is_relative_to(assets_root) or not candidate.is_file():
-                                errors.append(
-                                    _err(
-                                        rel,
-                                        f"{dpath}.assetPath",
-                                        f"Asset '{asset_rel}' not found under course assets/",
+                raw_diagrams = sec.get("diagrams")
+                if raw_diagrams is not None and not isinstance(raw_diagrams, list):
+                    errors.append(_err(rel, f"{spath}.diagrams", "Field 'diagrams' must be a list"))
+                elif isinstance(raw_diagrams, list):
+                    for d_idx, diag in enumerate(raw_diagrams):
+                        dpath = f"{spath}.diagrams[{d_idx}]"
+                        if not isinstance(diag, dict):
+                            errors.append(_err(rel, dpath, "Diagram must be an object"))
+                            continue
+                        kind = diag.get("kind")
+                        if not isinstance(kind, str) or kind not in VALID_DIAGRAM_KINDS:
+                            errors.append(_err(rel, f"{dpath}.kind", f"Invalid diagram kind '{kind}'"))
+                        elif kind == "mermaid":
+                            _require_non_empty_str(diag, "code", rel, dpath, errors)
+                        elif kind == "image":
+                            asset_rel = _require_non_empty_str(diag, "assetPath", rel, dpath, errors)
+                            if asset_rel:
+                                candidate = (assets_root / asset_rel).resolve()
+                                if not candidate.is_relative_to(assets_root) or not candidate.is_file():
+                                    errors.append(
+                                        _err(
+                                            rel,
+                                            f"{dpath}.assetPath",
+                                            f"Asset '{asset_rel}' not found under course assets/",
+                                        )
                                     )
-                                )
 
-                for ar_idx, ar in enumerate(sec.get("activeRecall") or []):
-                    arpath = f"{spath}.activeRecall[{ar_idx}]"
-                    if not isinstance(ar, dict):
-                        errors.append(_err(rel, arpath, "Active recall item must be an object"))
-                        continue
-                    arid = _require_non_empty_str(ar, "id", rel, arpath, errors)
-                    if arid:
-                        if arid in seen_recall_ids:
-                            errors.append(_err(rel, arpath, f"Duplicate activeRecall id '{arid}'"))
-                        seen_recall_ids.add(arid)
-                    _require_non_empty_str(ar, "question", rel, arpath, errors)
-                    _require_non_empty_str(ar, "answerMarkdown", rel, arpath, errors)
+                raw_recall = sec.get("activeRecall")
+                if raw_recall is not None and not isinstance(raw_recall, list):
+                    errors.append(_err(rel, f"{spath}.activeRecall", "Field 'activeRecall' must be a list"))
+                elif isinstance(raw_recall, list):
+                    for ar_idx, ar in enumerate(raw_recall):
+                        arpath = f"{spath}.activeRecall[{ar_idx}]"
+                        if not isinstance(ar, dict):
+                            errors.append(_err(rel, arpath, "Active recall item must be an object"))
+                            continue
+                        arid = _require_non_empty_str(ar, "id", rel, arpath, errors)
+                        if arid:
+                            if arid in seen_recall_ids:
+                                errors.append(_err(rel, arpath, f"Duplicate activeRecall id '{arid}'"))
+                            seen_recall_ids.add(arid)
+                        _require_non_empty_str(ar, "question", rel, arpath, errors)
+                        _require_non_empty_str(ar, "answerMarkdown", rel, arpath, errors)
 
     # Validate course.lessonOrder and course.coverageMap references
-    for idx, lid in enumerate(course.get("lessonOrder") or []):
-        if lid not in seen_lesson_ids:
-            errors.append(
-                _err("course.json", f"$.lessonOrder[{idx}]", f"Unknown lessonId '{lid}' in lessonOrder")
-            )
-
-    for idx, cov in enumerate(course.get("coverageMap") or []):
-        cpath = f"$.coverageMap[{idx}]"
-        if not isinstance(cov, dict):
-            errors.append(_err("course.json", cpath, "coverageMap item must be an object"))
-            continue
-        cov_lid = cov.get("lessonId")
-        cov_sid = cov.get("sectionId")
-        if cov_lid not in lesson_sections:
-            errors.append(_err("course.json", cpath, f"coverageMap references unknown lessonId '{cov_lid}'"))
-        elif cov_sid and cov_sid not in lesson_sections[cov_lid]:
-            errors.append(
-                _err(
-                    "course.json",
-                    cpath,
-                    f"coverageMap references unknown sectionId '{cov_sid}' in lesson '{cov_lid}'",
+    raw_order = course.get("lessonOrder")
+    if isinstance(raw_order, list):
+        for idx, lid in enumerate(raw_order):
+            if not isinstance(lid, str) or lid not in seen_lesson_ids:
+                errors.append(
+                    _err("course.json", f"$.lessonOrder[{idx}]", f"Unknown lessonId '{lid}' in lessonOrder")
                 )
-            )
+
+    raw_cov = course.get("coverageMap")
+    if isinstance(raw_cov, list):
+        for idx, cov in enumerate(raw_cov):
+            cpath = f"$.coverageMap[{idx}]"
+            if not isinstance(cov, dict):
+                errors.append(_err("course.json", cpath, "coverageMap item must be an object"))
+                continue
+            cov_lid = cov.get("lessonId")
+            cov_sid = cov.get("sectionId")
+            if not isinstance(cov_lid, str) or cov_lid not in lesson_sections:
+                errors.append(_err("course.json", cpath, f"coverageMap references unknown lessonId '{cov_lid}'"))
+            elif cov_sid is not None and (not isinstance(cov_sid, str) or (cov_sid and cov_sid not in lesson_sections[cov_lid])):
+                errors.append(
+                    _err(
+                        "course.json",
+                        cpath,
+                        f"coverageMap references unknown sectionId '{cov_sid}' in lesson '{cov_lid}'",
+                    )
+                )
 
     # Validate exams
     exams_dir = course_dir / "exams"
@@ -242,15 +260,17 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                     errors.append(_err(rel, "$.id", f"Duplicate exam id '{eid}'"))
                 seen_exam_ids.add(eid)
 
-            if exam.get("examStyle") not in VALID_EXAM_STYLES:
-                errors.append(_err(rel, "$.examStyle", f"Invalid examStyle '{exam.get('examStyle')}'"))
-            duration = exam.get("durationMinutes")
-            if not isinstance(duration, (int, float)) or duration <= 0:
+            style = exam.get("examStyle")
+            if not isinstance(style, str) or style not in VALID_EXAM_STYLES:
+                errors.append(_err(rel, "$.examStyle", f"Invalid examStyle '{style}'"))
+            if not _is_positive_number(exam.get("durationMinutes")):
                 errors.append(_err(rel, "$.durationMinutes", "durationMinutes must be > 0"))
-            total_points = exam.get("totalPoints")
-            if not isinstance(total_points, (int, float)) or total_points <= 0:
+            raw_total = exam.get("totalPoints")
+            if not _is_positive_number(raw_total):
                 errors.append(_err(rel, "$.totalPoints", "totalPoints must be > 0"))
                 total_points = None
+            else:
+                total_points = float(raw_total)
 
             questions = exam.get("questions")
             if not isinstance(questions, list) or len(questions) == 0:
@@ -270,34 +290,39 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                         errors.append(_err(rel, qpath, f"Duplicate question id '{qid}'"))
                     seen_qids.add(qid)
                 qtype = q.get("type")
-                if qtype not in VALID_QUESTION_TYPES:
+                if not isinstance(qtype, str) or qtype not in VALID_QUESTION_TYPES:
                     errors.append(_err(rel, f"{qpath}.type", f"Invalid question type '{qtype}'"))
-                if q.get("difficulty") not in VALID_DIFFICULTIES:
-                    errors.append(
-                        _err(rel, f"{qpath}.difficulty", f"Invalid difficulty '{q.get('difficulty')}'")
-                    )
+                diff = q.get("difficulty")
+                if not isinstance(diff, str) or diff not in VALID_DIFFICULTIES:
+                    errors.append(_err(rel, f"{qpath}.difficulty", f"Invalid difficulty '{diff}'"))
                 _require_non_empty_str(q, "promptMarkdown", rel, qpath, errors)
                 _require_non_empty_str(q, "solutionMarkdown", rel, qpath, errors)
 
-                qpts = q.get("points")
-                if not isinstance(qpts, (int, float)) or qpts <= 0:
+                raw_qpts = q.get("points")
+                if not _is_positive_number(raw_qpts):
                     errors.append(_err(rel, f"{qpath}.points", "Question points must be > 0"))
                     qpts = None
                 else:
-                    q_points_sum += float(qpts)
+                    qpts = float(raw_qpts)
+                    q_points_sum += qpts
 
                 if qtype == "mcq":
                     opts = q.get("options")
                     if not isinstance(opts, list) or len(opts) < 2:
                         errors.append(_err(rel, f"{qpath}.options", "MCQ requires at least 2 options"))
                     else:
-                        opt_ids = {o.get("id") for o in opts if isinstance(o, dict)}
-                        if q.get("correctOptionId") not in opt_ids:
+                        opt_ids = {
+                            o.get("id")
+                            for o in opts
+                            if isinstance(o, dict) and isinstance(o.get("id"), str) and o.get("id").strip()
+                        }
+                        correct_id = q.get("correctOptionId")
+                        if not isinstance(correct_id, str) or correct_id not in opt_ids:
                             errors.append(
                                 _err(
                                     rel,
                                     f"{qpath}.correctOptionId",
-                                    f"correctOptionId '{q.get('correctOptionId')}' not in options",
+                                    f"correctOptionId '{correct_id}' not in options",
                                 )
                             )
 
@@ -318,26 +343,26 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                 errors.append(_err(rel, rpath, f"Duplicate rubric id '{rid}'"))
                             seen_rids.add(rid)
                         _require_non_empty_str(r, "criterion", rel, rpath, errors)
-                        rpts = r.get("points")
-                        if not isinstance(rpts, (int, float)) or rpts <= 0:
+                        raw_rpts = r.get("points")
+                        if not _is_positive_number(raw_rpts):
                             errors.append(_err(rel, f"{rpath}.points", "Rubric points must be > 0"))
                         else:
-                            r_sum += float(rpts)
-                    if qpts is not None and abs(r_sum - float(qpts)) > EPSILON:
+                            r_sum += float(raw_rpts)
+                    if qpts is not None and abs(r_sum - qpts) > EPSILON:
                         errors.append(
                             _err(
                                 rel,
                                 f"{qpath}.rubric",
-                                f"Rubric points sum ({r_sum:.4f}) != question points ({float(qpts):.4f})",
+                                f"Rubric points sum ({r_sum:.4f}) != question points ({qpts:.4f})",
                             )
                         )
 
-            if total_points is not None and abs(q_points_sum - float(total_points)) > EPSILON:
+            if total_points is not None and abs(q_points_sum - total_points) > EPSILON:
                 errors.append(
                     _err(
                         rel,
                         "$.totalPoints",
-                        f"Sum of question points ({q_points_sum:.4f}) != totalPoints ({float(total_points):.4f})",
+                        f"Sum of question points ({q_points_sum:.4f}) != totalPoints ({total_points:.4f})",
                     )
                 )
 

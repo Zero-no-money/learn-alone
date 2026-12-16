@@ -74,8 +74,14 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _read_json_body(self) -> tuple[dict[str, Any] | None, str | None]:
-        length = int(self.headers.get("Content-Length", "0") or "0")
-        if length <= 0:
+        raw_len = self.headers.get("Content-Length", "0") or "0"
+        try:
+            length = int(raw_len)
+        except ValueError:
+            return None, "Invalid Content-Length header"
+        if length < 0:
+            return None, "Negative Content-Length header"
+        if length == 0:
             return {}, None
         try:
             raw = self.rfile.read(length).decode("utf-8")
@@ -89,6 +95,13 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
     def _has_traversal(self, raw_path: str) -> bool:
         decoded = unquote(raw_path)
         return ".." in decoded or "\\" in decoded
+
+    @staticmethod
+    def _require_str(body: dict[str, Any], key: str) -> str:
+        val = body.get(key)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"Field '{key}' must be a non-empty string")
+        return val
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
@@ -136,7 +149,17 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
             enriched = []
             for course in listing["courses"]:
                 prog = self.server.store.get_course_progress(course["id"])
-                enriched.append({**course, "progress": prog})
+                active_section_set = set(course.get("sectionKeys") or [])
+                completed_active = sum(
+                    1 for key in prog.get("completedSections", []) if key in active_section_set
+                )
+                enriched.append(
+                    {
+                        **course,
+                        "completedActiveSectionsCount": completed_active,
+                        "progress": prog,
+                    }
+                )
             self._send_json(
                 HTTPStatus.OK,
                 {"courses": enriched, "warnings": listing["warnings"]},
@@ -150,7 +173,30 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
                 concept_tag=(query.get("conceptTag") or [None])[0],
                 source_type=(query.get("sourceType") or [None])[0],
             )
-            self._send_json(HTTPStatus.OK, {"mistakes": mistakes})
+            listing = self.server.loader.list_courses()
+            lesson_ids_by_course = {
+                c["id"]: set(c.get("lessonIds") or []) for c in listing["courses"]
+            }
+            section_keys_by_course = {
+                c["id"]: set(c.get("sectionKeys") or []) for c in listing["courses"]
+            }
+            enriched_mistakes = []
+            for m in mistakes:
+                cid = m["courseId"]
+                lid = m.get("lessonId")
+                sid = m.get("sectionId")
+                lesson_exists = bool(lid and lid in lesson_ids_by_course.get(cid, set()))
+                section_exists = bool(
+                    lesson_exists and sid and f"{lid}::{sid}" in section_keys_by_course.get(cid, set())
+                )
+                enriched_mistakes.append(
+                    {
+                        **m,
+                        "lessonExists": lesson_exists,
+                        "sectionExists": section_exists,
+                    }
+                )
+            self._send_json(HTTPStatus.OK, {"mistakes": enriched_mistakes})
             return
 
         segments = [s for s in path.strip("/").split("/") if s]
@@ -223,32 +269,46 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
 
         if path == "/api/progress":
             try:
+                course_id = self._require_str(body, "courseId")
+                lesson_id = self._require_str(body, "lessonId")
+                section_id = self._require_str(body, "sectionId")
+                completed = body.get("completed", True)
+                if not isinstance(completed, bool):
+                    raise ValueError("Field 'completed' must be a boolean")
                 res = self.server.store.set_section_progress(
-                    course_id=body["courseId"],
-                    lesson_id=body["lessonId"],
-                    section_id=body["sectionId"],
-                    completed=bool(body.get("completed", True)),
+                    course_id=course_id,
+                    lesson_id=lesson_id,
+                    section_id=section_id,
+                    completed=completed,
                 )
-            except KeyError as exc:
-                self._send_json(HTTPStatus.BAD_REQUEST, {"error": f"Missing field: {exc}"})
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
             self._send_json(HTTPStatus.OK, {"progress": res})
             return
 
         if path == "/api/active-recall":
             try:
+                course_id = self._require_str(body, "courseId")
+                lesson_id = self._require_str(body, "lessonId")
+                section_id = self._require_str(body, "sectionId")
+                recall_id = self._require_str(body, "recallId")
+                status_val = self._require_str(body, "status")
+                raw_tags = body.get("conceptTags", [])
+                if not isinstance(raw_tags, list) or not all(isinstance(t, str) for t in raw_tags):
+                    raise ValueError("Field 'conceptTags' must be a list of strings")
                 res = self.server.store.record_active_recall(
-                    course_id=body["courseId"],
-                    lesson_id=body["lessonId"],
-                    section_id=body["sectionId"],
-                    recall_id=body["recallId"],
-                    status=body["status"],
-                    question_text=body.get("questionText", ""),
-                    answer_markdown=body.get("answerMarkdown", ""),
-                    concept_tags=list(body.get("conceptTags") or []),
-                    note=body.get("note", ""),
+                    course_id=course_id,
+                    lesson_id=lesson_id,
+                    section_id=section_id,
+                    recall_id=recall_id,
+                    status=status_val,
+                    question_text=str(body.get("questionText", "")),
+                    answer_markdown=str(body.get("answerMarkdown", "")),
+                    concept_tags=raw_tags,
+                    note=str(body.get("note", "")),
                 )
-            except (KeyError, ValueError) as exc:
+            except ValueError as exc:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
             self._send_json(HTTPStatus.OK, {"activeRecall": res})
@@ -256,36 +316,64 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
 
         if path == "/api/exams/draft":
             try:
+                course_id = self._require_str(body, "courseId")
+                exam_id = self._require_str(body, "examId")
+                answers = body.get("answers", {})
+                flagged = body.get("flagged", [])
+                remaining = body.get("remainingSeconds")
+                if not isinstance(answers, dict):
+                    raise ValueError("Field 'answers' must be an object")
+                if not isinstance(flagged, list):
+                    raise ValueError("Field 'flagged' must be a list")
+                if remaining is not None and (not isinstance(remaining, int) or isinstance(remaining, bool)):
+                    raise ValueError("Field 'remainingSeconds' must be an integer or null")
                 res = self.server.store.save_exam_draft(
-                    course_id=body["courseId"],
-                    exam_id=body["examId"],
-                    answers=dict(body.get("answers") or {}),
-                    flagged=list(body.get("flagged") or []),
-                    remaining_seconds=body.get("remainingSeconds"),
+                    course_id=course_id,
+                    exam_id=exam_id,
+                    answers=answers,
+                    flagged=flagged,
+                    remaining_seconds=remaining,
                 )
-            except KeyError as exc:
-                self._send_json(HTTPStatus.BAD_REQUEST, {"error": f"Missing field: {exc}"})
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
             self._send_json(HTTPStatus.OK, {"draft": res})
             return
 
         if path == "/api/exams/submit":
-            course_id = body.get("courseId")
-            exam_id = body.get("examId")
-            if not course_id or not exam_id:
-                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "courseId and examId are required"})
+            try:
+                course_id = self._require_str(body, "courseId")
+                exam_id = self._require_str(body, "examId")
+                answers = body.get("answers", {})
+                checked_rubric = body.get("checkedRubricIds", {})
+                duration_used = body.get("durationUsedSeconds", 0)
+                save_mistakes = body.get("saveMistakes", True)
+                mistake_notes = body.get("mistakeNotes", {})
+                if not isinstance(answers, dict):
+                    raise ValueError("Field 'answers' must be an object")
+                if not isinstance(checked_rubric, dict):
+                    raise ValueError("Field 'checkedRubricIds' must be an object")
+                if not isinstance(duration_used, int) or isinstance(duration_used, bool) or duration_used < 0:
+                    raise ValueError("Field 'durationUsedSeconds' must be a non-negative integer")
+                if not isinstance(save_mistakes, bool):
+                    raise ValueError("Field 'saveMistakes' must be a boolean")
+                if not isinstance(mistake_notes, dict):
+                    raise ValueError("Field 'mistakeNotes' must be an object")
+            except ValueError as exc:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
                 return
+
             exam = self.server.loader.get_exam(course_id, exam_id)
             if exam is None:
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Exam not found"})
                 return
             attempt = self.server.store.submit_exam_attempt(
                 exam=exam,
-                answers=dict(body.get("answers") or {}),
-                checked_rubric_ids=dict(body.get("checkedRubricIds") or {}),
-                duration_used_seconds=int(body.get("durationUsedSeconds") or 0),
-                save_mistakes=bool(body.get("saveMistakes", True)),
-                mistake_notes=dict(body.get("mistakeNotes") or {}),
+                answers=answers,
+                checked_rubric_ids=checked_rubric,
+                duration_used_seconds=duration_used,
+                save_mistakes=save_mistakes,
+                mistake_notes=mistake_notes,
             )
             self._send_json(HTTPStatus.OK, {"attempt": attempt})
             return
@@ -293,6 +381,9 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/weak-topics/export":
             payload = self.server.store.export_weak_topics()
             target_course = body.get("courseId")
+            if target_course is not None and not isinstance(target_course, str):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Field 'courseId' must be a string"})
+                return
             if target_course:
                 prompt = (
                     f"Dùng skill uet-study-compiler đọc file data/weak-topics.json "
@@ -331,11 +422,19 @@ class StudyHubRequestHandler(BaseHTTPRequestHandler):
             except ValueError:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid mistake id"})
                 return
+            status_val = body.get("status")
+            note_val = body.get("note")
+            if status_val is not None and not isinstance(status_val, str):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Field 'status' must be a string"})
+                return
+            if note_val is not None and not isinstance(note_val, str):
+                self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Field 'note' must be a string"})
+                return
             try:
                 updated = self.server.store.update_mistake(
                     mistake_id=mistake_id,
-                    status=body.get("status"),
-                    note=body.get("note"),
+                    status=status_val,
+                    note=note_val,
                 )
             except ValueError as exc:
                 self._send_json(HTTPStatus.BAD_REQUEST, {"error": str(exc)})

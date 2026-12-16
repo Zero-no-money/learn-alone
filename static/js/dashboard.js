@@ -33,12 +33,15 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
           ${courses
             .map((c) => {
               const prog = c.progress || {};
-              const done = (prog.completedSections || []).length;
+              const done = typeof c.completedActiveSectionsCount === "number"
+                ? c.completedActiveSectionsCount
+                : (prog.completedSections || []).length;
               const total = c.sectionCount || 0;
-              const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+              const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
               const best = prog.bestAttempt;
               const openMistakes = prog.openMistakesCount || 0;
-              const pdfText = (c.sourcePdfs || []).map((p) => p.filename).join(", ") || "Chưa gắn PDF";
+              const pdfList = Array.isArray(c.sourcePdfs) ? c.sourcePdfs : [];
+              const pdfText = pdfList.map((p) => p?.filename).filter(Boolean).join(", ") || "Chưa gắn PDF";
 
               const studyHref = c.firstLessonId
                 ? `#/course/${encodeURIComponent(c.id)}/lesson/${encodeURIComponent(c.firstLessonId)}`
