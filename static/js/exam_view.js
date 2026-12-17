@@ -47,7 +47,6 @@ export async function renderExamListView(root, { courseId }) {
                 </div>
                 <div>
                   <h2 class="course-title">${escapeHtml(e.title)}</h2>
-                  ${e.description ? `<p class="course-desc">${escapeHtml(e.description)}</p>` : ""}
                 </div>
                 <div style="font-size:0.8rem;color:var(--text-muted);">
                   ${e.questionCount} câu · Nền tảng ${diff.foundation || 0} · Vận dụng ${diff.application || 0} · Nâng cao ${diff.advanced || 0}
@@ -71,12 +70,11 @@ export async function renderExamListView(root, { courseId }) {
       <div class="breadcrumb">
         <a href="#/">${icon("arrowLeft")} Môn học</a>
         <span>/</span>
-        <span class="mono">${escapeHtml(course.code)}</span>
+        <span>${escapeHtml(course.title)}</span>
       </div>
       <div class="page-header">
         <div>
           <h1>Phòng thi — ${escapeHtml(course.title)}</h1>
-          <p>Tự lưu nháp khi làm bài, tự động chấm trắc nghiệm và chấm tự luận theo biểu điểm từng ý thang 10 VNU.</p>
         </div>
         ${
           firstLesson
@@ -230,7 +228,7 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
 
         root.innerHTML = `
           <div class="breadcrumb">
-            <a href="#/course/${encodeURIComponent(courseId)}/exams">${icon("arrowLeft")} Phòng thi ${escapeHtml(course.code)}</a>
+            <a href="#/course/${encodeURIComponent(courseId)}/exams">${icon("arrowLeft")} ${escapeHtml(course.title)}</a>
           </div>
           <div class="page-header">
             <div>
@@ -394,7 +392,7 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
 
       root.innerHTML = `
         <div class="breadcrumb">
-          <a href="#/course/${encodeURIComponent(courseId)}/exams">${icon("arrowLeft")} Phòng thi ${escapeHtml(course.code)}</a>
+          <a href="#/course/${encodeURIComponent(courseId)}/exams">${icon("arrowLeft")} ${escapeHtml(course.title)}</a>
         </div>
         <div class="page-header">
           <div>

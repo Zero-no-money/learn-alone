@@ -19,9 +19,10 @@ Trước khi ghi file, luôn đọc nhanh 2 tài liệu tham chiếu đi kèm:
 
 ## Quy trình 5 bước bắt buộc
 
-### Bước 1: Nhận diện môn UET, Lọc sắc bén & Kiểm kê toàn bộ PDF (Zero-Omission, Zero-Fluff)
-1. Xác định mã học phần UET (vd: `INT2210`, `MAT1093`, `INT2214`...) và thư mục đích `content/courses/<courseId>/` (lowercase kebab-case).
-2. Đọc **toàn bộ các trang PDF** sinh viên gửi (dùng `read_file` trên PDF; nếu dài thì đọc theo từng lô để không bỏ sót nội dung nào).
+### Bước 1: Nhận diện môn học theo tên tự nhiên, Lọc sắc bén & Kiểm kê tài liệu (Zero-Omission, Zero-Fluff)
+1. **Nhận diện theo tên môn tự nhiên (KHÔNG yêu cầu mã môn):** Sinh viên sẽ gọi môn học bằng tên tự nhiên trong prompt (vd: *"Môn Đại Số"*, *"Môn Tư Duy Tính Toán"*, *"Môn Hệ Điều Hành"*). Tự tạo thư mục đích `content/courses/<slug>/` (lowercase kebab-case, vd: `dai-so`, `tu-duy-tinh-toan`) và điền `id` / `code` / `credits` nội bộ vào `course.json` (các trường kỹ thuật này chỉ dùng nội bộ cho schema, **không hiển thị** ra giao diện).
+2. **Không viết lời dẫn hành chính thừa:** Đặt `title` ngắn gọn, rõ ràng theo đúng tên môn/chương; để trống `description`, `semester` và không viết lời mở đầu kiểu *"Biên soạn đầy đủ..."*, *"Học phần..."*, *"Nắm chắc..."* — tập trung 100% vào kiến thức cần học.
+3. Đọc **toàn bộ các trang PDF** sinh viên gửi (dùng `read_file` trên PDF; nếu dài thì đọc theo từng lô để không bỏ sót nội dung nào).
 3. **Lọc kiến thức sắc bén (Phân biệt Trọng tâm thi cử vs Kiến thức nền):**
    - Giữ **100%** định nghĩa, định lý, điều kiện biên, công thức, thuật toán và dạng bài tập ra thi UET.
    - **Loại bỏ triệt để** các đoạn kể chuyện lan man, dẫn dắt rườm rà, nội dung lặp lại hoặc chi tiết ngoài trọng tâm.

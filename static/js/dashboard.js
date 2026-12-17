@@ -49,19 +49,11 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
 
               return `
                 <article class="card course-card">
-                  <div class="course-code-row">
-                    <span class="tag tag-primary mono">${escapeHtml(c.code)}</span>
-                    <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(c.credits)} TC${c.semester ? ` · ${escapeHtml(c.semester)}` : ""}</span>
-                  </div>
-
-                  <div>
-                    <h2 class="course-title">${escapeHtml(c.title)}</h2>
-                    ${c.description ? `<p class="course-desc">${escapeHtml(c.description)}</p>` : ""}
-                  </div>
+                  <h2 class="course-title">${escapeHtml(c.title)}</h2>
 
                   <div>
                     <div class="progress-meta">
-                      <span>Tiến độ học</span>
+                      <span>Tiến độ</span>
                       <strong>${done}/${total} mục (${pct}%)</strong>
                     </div>
                     <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -95,36 +87,35 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
             })
             .join("")}
         </div>`
-      : `<div class="empty-box">Chưa có môn học nào trong <code>content/courses/</code>. Bấm <strong>Nạp PDF mới</strong> để lấy câu lệnh biên soạn.</div>`;
+      : `<div class="empty-box">Chưa có môn học nào. Bấm <strong>Thêm tài liệu</strong> để lấy câu lệnh biên soạn.</div>`;
 
-    const promptCompile = `Dùng skill uet-study-compiler biên soạn môn [MÃ MÔN, vd: INT2214 - Nguyên lý hệ điều hành] từ file PDF tại [ĐƯỜNG DẪN FILE PDF] vào dự án uet-cs-study-hub (đủ Coverage Map, trích dẫn trang slide, nguồn chuẩn ĐH, minh họa và đề thi UET thang 10.0).`;
-    const promptWeak = `Dùng skill uet-study-compiler đọc file data/weak-topics.json trong dự án uet-cs-study-hub và tạo 1 đề luyện tập chuẩn UET (thang 10.0) xoáy sâu vào các lỗi mình hay sai.`;
+    const promptCompile = `Dùng skill uet-study-compiler biên soạn Môn [TÊN MÔN, vd: Đại Số / Tư Duy Tính Toán] từ tài liệu đính kèm vào dự án uet-cs-study-hub (chuẩn cô đọng, có ví dụ đặc trưng, minh họa SVG nền tối và đề luyện tập thang 10).`;
+    const promptWeak = `Dùng skill uet-study-compiler đọc file data/weak-topics.json trong dự án uet-cs-study-hub và tạo 1 đề luyện tập thang 10 tập trung vào các lỗi mình hay sai.`;
 
     root.innerHTML = `<div class="page-enter">
       <div class="page-header">
         <div>
-          <h1>Môn học UET</h1>
-          <p>Học tập cô đọng, minh họa trực quan và luyện đề chuẩn thang điểm 10 đại học.</p>
+          <h1>Môn học</h1>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button id="btn-toggle-helper" class="btn btn-secondary btn-sm" type="button">${icon("plus")} Nạp PDF mới</button>
+          <button id="btn-toggle-helper" class="btn btn-secondary btn-sm" type="button">${icon("plus")} Thêm tài liệu</button>
           <button id="btn-refresh-courses" class="btn btn-ghost btn-sm" type="button" title="Quét lại thư mục học liệu">${icon("refresh")} Làm mới</button>
         </div>
       </div>
 
       <section id="pdf-helper-drawer" class="helper-drawer hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-          <strong style="font-size:0.94rem;">Biên soạn thêm học liệu từ PDF bằng Antigravity</strong>
+          <strong style="font-size:0.92rem;">Thêm môn học hoặc chương mới từ tài liệu</strong>
           <button id="btn-close-helper" class="btn btn-ghost btn-xs" type="button">Đóng</button>
         </div>
         <div class="helper-grid">
           <div class="prompt-box">
-            <strong style="font-size:0.82rem;">1. Biên soạn PDF môn học / chương mới</strong>
+            <strong style="font-size:0.82rem;">1. Thêm tài liệu môn mới / chương mới</strong>
             <pre id="tpl-compile">${escapeHtml(promptCompile)}</pre>
             <button class="btn btn-secondary btn-xs copy-tpl-btn" data-target="tpl-compile" type="button">${icon("copy")} Copy câu lệnh</button>
           </div>
           <div class="prompt-box">
-            <strong style="font-size:0.82rem;">2. Sinh đề thi xoáy sâu vào Sổ lỗi sai</strong>
+            <strong style="font-size:0.82rem;">2. Tạo đề ôn tập từ Sổ lỗi sai</strong>
             <pre id="tpl-weak">${escapeHtml(promptWeak)}</pre>
             <button class="btn btn-secondary btn-xs copy-tpl-btn" data-target="tpl-weak" type="button">${icon("copy")} Copy câu lệnh</button>
           </div>
@@ -145,7 +136,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     });
 
     root.querySelector("#btn-refresh-courses")?.addEventListener("click", () => {
-      showToast("Đã quét lại thư mục content/courses/");
+      showToast("Đã cập nhật danh sách môn học");
       renderDashboard(root, { showToast, refreshMistakeBadge });
     });
 

@@ -38,7 +38,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
                   <div class="section-header">
                     <div>
                       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-                        <span class="tag tag-primary mono">${escapeHtml(c?.code || m.courseId)}</span>
+                        <span class="tag tag-primary">${escapeHtml(c?.title || m.courseId)}</span>
                         <span class="tag ${st.cls}">${escapeHtml(st.text)}</span>
                         <span class="tag">${m.sourceType === "exam" ? "Đề thi" : "Active Recall"}</span>
                         ${(m.conceptTags || []).map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`).join("")}
@@ -85,7 +85,6 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
         <div class="page-header">
           <div>
             <h1>Sổ lỗi sai</h1>
-            <p>Tổng hợp câu làm sai và khái niệm chưa vững để ôn tập trung hoặc xuất đề luyện điểm yếu.</p>
           </div>
           <button id="btn-export-weak" class="btn btn-primary btn-sm" type="button">${icon("sparkles")} Xuất đề ôn điểm yếu</button>
         </div>
@@ -97,7 +96,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
               ${courses
                 .map(
                   (c) =>
-                    `<option value="${escapeHtml(c.id)}" ${filters.courseId === c.id ? "selected" : ""}>${escapeHtml(c.code)} — ${escapeHtml(c.title)}</option>`
+                    `<option value="${escapeHtml(c.id)}" ${filters.courseId === c.id ? "selected" : ""}>${escapeHtml(c.title)}</option>`
                 )
                 .join("")}
             </select>

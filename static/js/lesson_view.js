@@ -402,13 +402,12 @@ export async function renderLessonView(
             <div class="breadcrumb">
               <a href="#/">${icon("arrowLeft")} Môn học</a>
               <span>/</span>
-              <span class="mono">${escapeHtml(course.code)}</span>
+              <span>${escapeHtml(course.title)}</span>
             </div>
 
             <div class="lesson-toolbar">
               <div style="flex:1;min-width:260px;">
                 <h1 class="lesson-header-title">${escapeHtml(lesson.title)}</h1>
-                ${lesson.summary ? `<p class="lesson-header-summary">${escapeHtml(lesson.summary)}</p>` : ""}
               </div>
               <a class="btn btn-primary btn-sm" href="#/course/${encodeURIComponent(courseId)}/exams">
                 ${icon("clipboard")} Luyện đề thi
