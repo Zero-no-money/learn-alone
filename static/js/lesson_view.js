@@ -9,24 +9,16 @@ import {
   renderMermaidDiagrams,
 } from "./renderer.js";
 
-// Persist horizontal active underline position across lesson switches for smooth sliding
-let lastTaskbarIndicator = { left: null, width: null };
-
-function shortTabTitle(title, idx) {
-  const clean = String(title || "").trim();
-  if (!clean) return `Bài ${idx + 1}`;
-  // Trim trailing parenthetical like "(5.1 – 5.2)" so horizontal tabs stay super crisp
-  return clean.replace(/\s*\([^)]*\)\s*$/, "");
-}
-
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
 ) {
-  root.innerHTML = `<div class="loading-box">Đang tải bài học...</div>`;
+  root.innerHTML = `<div class="loading-box" style="margin:28px auto;max-width:680px;">Đang tải bài học...</div>`;
 
+  let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
+  let cramMode = localStorage.getItem("uet_cram_mode") === "1";
   let sectionObserver = null;
-  let taskbarCollapsed = localStorage.getItem("uet_taskbar_collapsed") === "1";
+  let scrollRaf = 0;
 
   try {
     const data = await api.getLesson(courseId, lessonId);
@@ -40,94 +32,58 @@ export async function renderLessonView(
     const prevLesson = currentIdx > 0 ? lessonsList[currentIdx - 1] : null;
     const nextLesson = currentIdx >= 0 && currentIdx < lessonsList.length - 1 ? lessonsList[currentIdx + 1] : null;
 
+    const expandedLessons = new Set([lesson.id]);
     let activeSectionId = targetSectionId || lesson.sections?.[0]?.id || "";
 
-    const teardownObservers = () => {
-      if (sectionObserver) {
-        sectionObserver.disconnect();
-        sectionObserver = null;
-      }
-    };
+    document.body.classList.add("in-lesson-view");
+    root.dataset.courseId = courseId;
+    root.dataset.lessonId = lesson.id;
 
-    const syncTaskbarBar = (animateFromPrevious = false) => {
-      const strip = root.querySelector(".taskbar-lessons");
-      const bar = root.querySelector(".taskbar-active-bar");
-      const activeTab = strip?.querySelector(".taskbar-lesson-tab.active");
-      if (!strip || !bar || !activeTab) return;
-
-      const nextLeft = activeTab.offsetLeft + 8;
-      const nextWidth = Math.max(24, activeTab.offsetWidth - 16);
-
-      if (animateFromPrevious && lastTaskbarIndicator.left !== null && lastTaskbarIndicator.width !== null) {
-        bar.style.transition = "none";
-        bar.style.transform = `translateX(${lastTaskbarIndicator.left}px)`;
-        bar.style.width = `${lastTaskbarIndicator.width}px`;
-        bar.classList.add("visible");
-        void bar.offsetWidth;
-        bar.style.transition = "";
-      }
-
-      bar.style.transform = `translateX(${nextLeft}px)`;
-      bar.style.width = `${nextWidth}px`;
-      bar.classList.add("visible");
-      lastTaskbarIndicator = { left: nextLeft, width: nextWidth };
-
-      // Ensure active tab is visible inside horizontal scroll container
-      if (typeof activeTab.scrollIntoView === "function") {
-        activeTab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-      }
-    };
-
-    const secTitleById = Object.fromEntries((lesson.sections || []).map((s) => [s.id, s.title]));
-
-    const setActiveSectionPill = (secId) => {
-      if (!secId) return;
-      activeSectionId = secId;
-      root.querySelectorAll(".taskbar-sec-pill").forEach((pill) => {
-        pill.classList.toggle("active", pill.dataset.secId === secId);
-      });
-      const compactSec = root.querySelector("#taskbar-compact-sec");
-      if (compactSec && secTitleById[secId]) {
-        compactSec.textContent = secTitleById[secId];
-      }
-    };
-
-    const lessonTabsHtml = lessonsList
-      .map((l, idx) => {
+    const sidebarLessonsHtml = lessonsList
+      .map((l) => {
         const isCurrent = l.id === lesson.id;
+        const isOpen = expandedLessons.has(l.id);
         const secs = l.sections || [];
         const secsDone = secs.filter((s) => completedSet.has(`${l.id}::${s.id}`)).length;
+        const subLinks = secs
+          .map((s) => {
+            const key = `${l.id}::${s.id}`;
+            const done = completedSet.has(key);
+            const isSubActive = isCurrent && s.id === activeSectionId;
+            return `
+              <a class="sb-sublink ${isSubActive ? "active" : ""}"
+                 data-sub-key="${escapeHtml(key)}"
+                 data-sec-id="${escapeHtml(s.id)}"
+                 data-lid="${escapeHtml(l.id)}"
+                 href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}?section=${encodeURIComponent(s.id)}">
+                <span class="status-dot ${done ? "done" : ""}"></span>
+                <span class="sb-sublink-text">${escapeHtml(s.title)}</span>
+              </a>
+            `;
+          })
+          .join("");
+
         return `
-          <a class="taskbar-lesson-tab ${isCurrent ? "active" : ""}"
-             href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}"
-             title="${escapeHtml(l.title)}">
-            <span class="taskbar-lesson-label">${escapeHtml(shortTabTitle(l.title, idx))}</span>
-            <span class="taskbar-lesson-count" data-count-lid="${escapeHtml(l.id)}">${secsDone}/${l.sectionCount}</span>
-          </a>
+          <div class="sb-group ${isCurrent ? "current" : ""} ${isOpen ? "" : "collapsed"}" data-group-lid="${escapeHtml(l.id)}">
+            <div class="sb-group-header">
+              <button class="sb-group-toggle" type="button" data-toggle-lid="${escapeHtml(l.id)}"
+                      aria-label="${isOpen ? "Thu gọn" : "Mở rộng"}" aria-expanded="${isOpen}">
+                ${icon("chevronRight")}
+              </button>
+              <a class="sb-group-link" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
+                ${escapeHtml(l.title)}
+              </a>
+              <span class="sb-group-count" data-count-lid="${escapeHtml(l.id)}">${secsDone}/${l.sectionCount}</span>
+            </div>
+            <div class="sb-sublist-collapse">
+              <div class="sb-sublist-inner">
+                <div class="sb-sublist">${subLinks}</div>
+              </div>
+            </div>
+          </div>
         `;
       })
       .join("");
-
-    const sectionPillsHtml = (lesson.sections || []).length
-      ? `<div class="taskbar-secondary">
-           <span class="taskbar-sec-heading">Trong bài:</span>
-           ${(lesson.sections || [])
-             .map((s) => {
-               const done = completedSet.has(`${lesson.id}::${s.id}`);
-               const isAct = s.id === activeSectionId;
-               return `
-                 <a class="taskbar-sec-pill ${isAct ? "active" : ""}"
-                    data-sec-id="${escapeHtml(s.id)}"
-                    data-sub-key="${escapeHtml(lesson.id)}::${escapeHtml(s.id)}"
-                    href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(lesson.id)}?section=${encodeURIComponent(s.id)}">
-                   <span class="status-dot ${done ? "done" : ""}"></span>
-                   <span>${escapeHtml(s.title)}</span>
-                 </a>
-               `;
-             })
-             .join("")}
-         </div>`
-      : "";
 
     const sectionsHtml = (lesson.sections || [])
       .map((sec) => {
@@ -323,7 +279,7 @@ export async function renderLessonView(
       .join("");
 
     const objectivesHtml = (lesson.objectives || []).length
-      ? `<div class="smooth-accordion">
+      ? `<div class="smooth-accordion cram-hide-soft">
           <button type="button" class="smooth-accordion-trigger" aria-expanded="false">
             <span>Mục tiêu bài học (${lesson.objectives.length})</span>
             ${icon("chevronDown")}
@@ -341,7 +297,7 @@ export async function renderLessonView(
       : "";
 
     const refsFooterHtml = (course.references || []).length
-      ? `<div class="smooth-accordion">
+      ? `<div class="smooth-accordion cram-hide-soft">
           <button type="button" class="smooth-accordion-trigger" aria-expanded="false">
             <span>Tài liệu tham khảo chuẩn đại học (${course.references.length})</span>
             ${icon("chevronDown")}
@@ -388,66 +344,80 @@ export async function renderLessonView(
           </nav>`
         : "";
 
-    const curShortTitle = shortTabTitle(lesson.title, Math.max(0, currentIdx));
-    const curSecTitle = secTitleById[activeSectionId] || "";
+    const isDarkTheme = document.documentElement.getAttribute("data-theme") !== "light";
 
     root.innerHTML = `
-      <div class="lesson-page">
-        <nav id="lesson-taskbar" class="lesson-taskbar ${taskbarCollapsed ? "is-collapsed" : ""}" aria-label="Thanh tác vụ bài học">
-          <div class="taskbar-compact">
-            <div class="taskbar-compact-left">
-              <a class="taskbar-back" href="#/" title="Quay lại danh sách môn học">
+      <div id="lesson-workspace" class="lesson-workspace ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${cramMode ? "cram-mode" : ""}">
+        <header class="lesson-topbar">
+          <div class="lesson-topbar-inner">
+            <div class="lesson-topbar-left">
+              <button id="btn-toggle-sidebar" class="icon-btn" type="button"
+                      title="${sidebarCollapsed ? "Mở danh sách bài học" : "Thu gọn thanh bài học"}"
+                      aria-label="Thu gọn hoặc mở danh sách bài học"
+                      aria-expanded="${!sidebarCollapsed}">
+                ${icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose")}
+              </button>
+              <a class="lesson-back-btn" href="#/">
                 ${icon("arrowLeft")} <span>Môn học</span>
               </a>
-              <span class="taskbar-divider" aria-hidden="true"></span>
-              <span class="taskbar-compact-title">${escapeHtml(curShortTitle)}</span>
-              ${curSecTitle ? `<span style="color:var(--text-muted);">·</span><span id="taskbar-compact-sec" class="taskbar-compact-sec">${escapeHtml(curSecTitle)}</span>` : ""}
+              <span class="topbar-sep" aria-hidden="true">/</span>
+              <span class="lesson-topbar-title" title="${escapeHtml(lesson.title)}">${escapeHtml(lesson.title)}</span>
             </div>
-            <div class="taskbar-actions">
-              <a class="btn btn-secondary btn-xs" href="#/course/${encodeURIComponent(courseId)}/exams">
-                ${icon("clipboard")} Thi thử
+
+            <div class="lesson-topbar-right">
+              <label class="cram-switch ${cramMode ? "is-on" : ""}" for="cram-mode-toggle" title="Ẩn lời giải ví dụ & hình minh họa để ôn lướt công thức, thuật toán và bẫy hay gặp">
+                <input type="checkbox" id="cram-mode-toggle" role="switch" ${cramMode ? "checked" : ""} />
+                <span class="cram-switch-track" aria-hidden="true"><span class="cram-switch-thumb"></span></span>
+                <span class="cram-switch-label">⚡ Chế độ Trước giờ G</span>
+              </label>
+
+              <a class="btn btn-gradient btn-sm" href="#/course/${encodeURIComponent(courseId)}/exams">
+                ${icon("clipboard")} <span>Luyện đề thi</span>
               </a>
-              <button id="btn-expand-taskbar" class="taskbar-toggle-btn" type="button" aria-expanded="false" title="Mở thanh bài học">
-                ${icon("chevronDown")} <span>Mở thanh bài học</span>
+
+              <button id="lesson-theme-toggle" class="icon-btn" type="button"
+                      title="${isDarkTheme ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}"
+                      aria-label="Chuyển chế độ Sáng/Tối">
+                ${icon(isDarkTheme ? "sun" : "moon")}
               </button>
             </div>
           </div>
+          <div class="lesson-progress-track" aria-hidden="true">
+            <div id="lesson-progress-bar" class="lesson-progress-bar"></div>
+          </div>
+        </header>
 
-          <div class="taskbar-expanded-wrap">
-            <div class="taskbar-expanded-inner">
-              <div class="taskbar-primary">
-                <a class="taskbar-back" href="#/" title="Quay lại danh sách môn học">
-                  ${icon("arrowLeft")} <span>Môn học</span>
+        <div class="lesson-body-grid">
+          <aside class="lesson-sidebar" aria-label="Danh sách bài học">
+            <div class="lesson-sidebar-inner">
+              <div class="sb-header">
+                <span class="sb-course-name" title="${escapeHtml(course.title)}">${escapeHtml(course.title)}</span>
+                <a class="sb-mistakes-link" href="#/mistakes?courseId=${encodeURIComponent(courseId)}" title="Mở Sổ lỗi sai">
+                  Sổ lỗi sai
                 </a>
-                <span class="taskbar-divider" aria-hidden="true"></span>
-                <div class="taskbar-lessons">
-                  <div class="taskbar-active-bar" aria-hidden="true"></div>
-                  ${lessonTabsHtml}
-                </div>
-                <div class="taskbar-actions">
-                  <a class="btn btn-primary btn-xs" href="#/course/${encodeURIComponent(courseId)}/exams">
-                    ${icon("clipboard")} Luyện đề thi
-                  </a>
-                  <button id="btn-collapse-taskbar" class="taskbar-toggle-btn" type="button" aria-expanded="true" title="Thu gọn thanh tác vụ">
-                    ${icon("chevronUp")} <span>Thu gọn</span>
-                  </button>
-                </div>
               </div>
-              ${sectionPillsHtml}
+              <div class="sb-list">${sidebarLessonsHtml}</div>
             </div>
-          </div>
-        </nav>
+          </aside>
 
-        <div class="lesson-main page-enter">
-          <div class="lesson-hero">
-            <div class="lesson-course-kicker">${escapeHtml(course.title)}</div>
-            <h1 class="lesson-header-title">${escapeHtml(lesson.title)}</h1>
-          </div>
+          <main class="lesson-canvas page-enter">
+            <div class="lesson-canvas-inner">
+              <div id="cram-status-banner" class="cram-status-banner ${cramMode ? "" : "hidden"}">
+                <span><strong>⚡ Chế độ Trước giờ G đang bật:</strong> Đang ẩn lời giải chi tiết của Ví dụ và khung Minh họa hình học — tập trung vào Công thức cốt lõi, Thuật toán giải và Bẫy hay gặp.</span>
+                <button id="btn-exit-cram" class="btn btn-ghost btn-xs" type="button">Tắt</button>
+              </div>
 
-          ${objectivesHtml}
-          ${sectionsHtml}
-          ${refsFooterHtml}
-          ${pagerHtml}
+              <div class="lesson-hero">
+                <div class="lesson-course-kicker">${escapeHtml(course.title)}</div>
+                <h1 class="lesson-header-title">${escapeHtml(lesson.title)}</h1>
+              </div>
+
+              ${objectivesHtml}
+              ${sectionsHtml}
+              ${refsFooterHtml}
+              ${pagerHtml}
+            </div>
+          </main>
         </div>
       </div>
     `;
@@ -455,29 +425,109 @@ export async function renderLessonView(
     enhanceAcademicDom(root);
     await renderMermaidDiagrams(root);
 
-    // Position sliding horizontal active bar under current lesson tab
-    if (!taskbarCollapsed) {
-      window.requestAnimationFrame(() => syncTaskbarBar(true));
-    }
+    const workspace = root.querySelector("#lesson-workspace");
+    const sidebarToggleBtn = root.querySelector("#btn-toggle-sidebar");
+    const cramInput = root.querySelector("#cram-mode-toggle");
+    const cramSwitchLabel = root.querySelector(".cram-switch");
+    const cramBanner = root.querySelector("#cram-status-banner");
+    const progressBar = root.querySelector("#lesson-progress-bar");
 
-    // Collapse / Expand Top Taskbar (persisted in localStorage)
-    const taskbarEl = root.querySelector("#lesson-taskbar");
-    root.querySelector("#btn-collapse-taskbar")?.addEventListener("click", () => {
-      taskbarCollapsed = true;
-      localStorage.setItem("uet_taskbar_collapsed", "1");
-      taskbarEl?.classList.add("is-collapsed");
-    });
-    root.querySelector("#btn-expand-taskbar")?.addEventListener("click", () => {
-      taskbarCollapsed = false;
-      localStorage.setItem("uet_taskbar_collapsed", "0");
-      taskbarEl?.classList.remove("is-collapsed");
-      window.requestAnimationFrame(() => syncTaskbarBar(false));
+    // Collapsible Left Sidebar toggle
+    sidebarToggleBtn?.addEventListener("click", () => {
+      sidebarCollapsed = !sidebarCollapsed;
+      localStorage.setItem("uet_sidebar_collapsed", sidebarCollapsed ? "1" : "0");
+      workspace?.classList.toggle("sidebar-collapsed", sidebarCollapsed);
+      sidebarToggleBtn.setAttribute("aria-expanded", String(!sidebarCollapsed));
+      sidebarToggleBtn.title = sidebarCollapsed ? "Mở danh sách bài học" : "Thu gọn thanh bài học";
+      sidebarToggleBtn.innerHTML = icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose");
     });
 
-    const handleResize = () => syncTaskbarBar(false);
-    window.addEventListener("resize", handleResize);
+    // "⚡ Chế độ Trước giờ G" Toggle Switch
+    const applyCramMode = (enabled) => {
+      cramMode = enabled;
+      localStorage.setItem("uet_cram_mode", enabled ? "1" : "0");
+      workspace?.classList.toggle("cram-mode", enabled);
+      cramSwitchLabel?.classList.toggle("is-on", enabled);
+      cramBanner?.classList.toggle("hidden", !enabled);
+      if (cramInput) cramInput.checked = enabled;
+    };
 
-    // Scroll-spy sections so top taskbar section pills track reading position
+    cramInput?.addEventListener("change", () => {
+      applyCramMode(Boolean(cramInput.checked));
+      showToast(
+        cramMode
+          ? "⚡ Đã bật Chế độ Trước giờ G — Ẩn lời giải ví dụ & hình minh họa"
+          : "Đã tắt Chế độ Trước giờ G — Hiển thị đầy đủ bài học"
+      );
+    });
+    root.querySelector("#btn-exit-cram")?.addEventListener("click", () => {
+      applyCramMode(false);
+    });
+
+    // Lesson header theme toggle button (delegates to global #theme-toggle so theme state stays unified)
+    const lessonThemeBtn = root.querySelector("#lesson-theme-toggle");
+    const syncLessonThemeBtn = () => {
+      if (!lessonThemeBtn) return;
+      const dark = document.documentElement.getAttribute("data-theme") !== "light";
+      lessonThemeBtn.innerHTML = icon(dark ? "sun" : "moon");
+      lessonThemeBtn.title = dark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
+    };
+    lessonThemeBtn?.addEventListener("click", () => {
+      document.getElementById("theme-toggle")?.click();
+    });
+
+    // Smooth reading progress bar on Lesson topbar
+    const updateProgress = () => {
+      scrollRaf = 0;
+      if (!progressBar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      progressBar.classList.toggle("active", maxScroll > 40);
+    };
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateProgress);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateProgress();
+
+    // Sidebar lesson group accordion toggle
+    root.querySelectorAll(".sb-group-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lid = btn.dataset.toggleLid;
+        const group = root.querySelector(`.sb-group[data-group-lid="${CSS.escape(lid)}"]`);
+        if (!group) return;
+        const nowOpen = group.classList.toggle("collapsed") === false;
+        if (nowOpen) expandedLessons.add(lid);
+        else expandedLessons.delete(lid);
+        btn.setAttribute("aria-expanded", String(nowOpen));
+        btn.setAttribute("aria-label", nowOpen ? "Thu gọn" : "Mở rộng");
+      });
+    });
+
+    const setActiveSublink = (secId) => {
+      if (!secId) return;
+      activeSectionId = secId;
+      const activeKey = `${lesson.id}::${secId}`;
+      root.querySelectorAll(".sb-sublink").forEach((a) => {
+        a.classList.toggle("active", a.dataset.subKey === activeKey);
+      });
+    };
+
+    // Smooth jump when clicking a sub-section in the current lesson
+    root.querySelectorAll(".sb-sublink").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        if (a.dataset.lid === lesson.id && a.dataset.secId) {
+          e.preventDefault();
+          setActiveSublink(a.dataset.secId);
+          document.getElementById(`sec-${a.dataset.secId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Scroll-spy for sidebar sub-sections
     if ("IntersectionObserver" in window) {
       sectionObserver = new IntersectionObserver(
         (entries) => {
@@ -486,29 +536,15 @@ export async function renderLessonView(
             .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
           if (visible.length) {
             const sid = visible[0].target.dataset.secId;
-            if (sid && sid !== activeSectionId) {
-              setActiveSectionPill(sid);
-            }
+            if (sid && sid !== activeSectionId) setActiveSublink(sid);
           }
         },
-        { rootMargin: "-170px 0px -55% 0px", threshold: 0.05 }
+        { rootMargin: "-80px 0px -60% 0px", threshold: 0.05 }
       );
       root.querySelectorAll(".section-card[data-sec-id]").forEach((el) => sectionObserver.observe(el));
     }
 
-    // Smooth jump when clicking a section quick-jump pill
-    root.querySelectorAll(".taskbar-sec-pill").forEach((pill) => {
-      pill.addEventListener("click", (e) => {
-        const sid = pill.dataset.secId;
-        if (sid) {
-          e.preventDefault();
-          setActiveSectionPill(sid);
-          document.getElementById(`sec-${sid}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
-
-    // Diagram Maximize2 zoom buttons (supports both inline SVG sub-cards and images)
+    // Diagram Maximize2 zoom buttons
     root.querySelectorAll(".diagram-card .diagram-zoom-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const card = btn.closest(".diagram-card");
@@ -528,18 +564,15 @@ export async function renderLessonView(
       const meta = blk.querySelector(".block-meta");
       const btn = blk.querySelector(".btn-toggle-block");
       const labelSpan = btn?.querySelector("span");
-      const toggleBlock = () => {
+      meta?.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
         const collapsed = blk.classList.toggle("block-collapsed");
         if (labelSpan) labelSpan.textContent = collapsed ? "Mở xem chi tiết" : "Thu gọn";
         btn?.setAttribute("aria-expanded", String(!collapsed));
-      };
-      meta?.addEventListener("click", (e) => {
-        if (e.target.closest("a")) return;
-        toggleBlock();
       });
     });
 
-    // Interactive bouncy "Đánh dấu xong" button + live top taskbar sync
+    // Interactive bouncy "Đánh dấu xong" button + live sidebar sync
     root.querySelectorAll(".complete-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
         if (btn.disabled) return;
@@ -563,11 +596,8 @@ export async function renderLessonView(
           if (nextCompleted) completedSet.add(`${lesson.id}::${secId}`);
           else completedSet.delete(`${lesson.id}::${secId}`);
 
-          // Sync top taskbar section dot & lesson tab progress counter
-          const secPill = root.querySelector(
-            `.taskbar-sec-pill[data-sub-key="${CSS.escape(`${lesson.id}::${secId}`)}"]`
-          );
-          secPill?.querySelector(".status-dot")?.classList.toggle("done", nextCompleted);
+          const subLink = root.querySelector(`.sb-sublink[data-sub-key="${CSS.escape(`${lesson.id}::${secId}`)}"]`);
+          subLink?.querySelector(".status-dot")?.classList.toggle("done", nextCompleted);
           const curLessonSummary = lessonsList.find((x) => x.id === lesson.id);
           if (curLessonSummary) {
             const doneCnt = (curLessonSummary.sections || []).filter((s) =>
@@ -586,6 +616,32 @@ export async function renderLessonView(
         }
       });
     });
+
+    // Listen for "+ Ghim vào Sổ lỗi sai" from Warning Callout Cards (localStorage + backend Sổ lỗi sai sync)
+    const handlePinTrap = async (ev) => {
+      const { key, title, body, sectionId, pinned } = ev.detail || {};
+      showToast(pinned ? "Đã ghim bẫy hay gặp vào Sổ lỗi sai!" : "Đã bỏ ghim khỏi Sổ lỗi sai.");
+      if (pinned && key) {
+        try {
+          const sec = (lesson.sections || []).find((s) => s.id === sectionId);
+          await api.recordActiveRecall({
+            courseId,
+            lessonId: lesson.id,
+            sectionId: sectionId || lesson.sections?.[0]?.id || "sec",
+            recallId: `pin-${key.slice(-24)}`,
+            status: "needs_review",
+            questionText: title || "Bẫy hay gặp cần tránh",
+            answerMarkdown: body || "",
+            conceptTags: sec?.conceptTags || [],
+            note: "Ghim từ khung Bẫy hay gặp trong bài học",
+          });
+          await refreshMistakeBadge();
+        } catch {
+          // localStorage state is already saved; ignore offline API sync errors
+        }
+      }
+    };
+    window.addEventListener("uet:pintrap", handlePinTrap);
 
     // Active Recall progressive reveal
     const secById = Object.fromEntries((lesson.sections || []).map((s) => [s.id, s]));
@@ -648,25 +704,32 @@ export async function renderLessonView(
     });
 
     const handleThemeChange = () => {
+      syncLessonThemeBtn();
       renderMermaidDiagrams(root);
     };
     window.addEventListener("uet:themechange", handleThemeChange);
+
     onCleanup?.(() => {
-      teardownObservers();
-      window.removeEventListener("resize", handleResize);
+      document.body.classList.remove("in-lesson-view");
+      if (sectionObserver) sectionObserver.disconnect();
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("uet:pintrap", handlePinTrap);
       window.removeEventListener("uet:themechange", handleThemeChange);
     });
 
     if (targetSectionId) {
       const targetEl = document.getElementById(`sec-${targetSectionId}`);
       if (targetEl) {
-        setActiveSectionPill(targetSectionId);
+        setActiveSublink(targetSectionId);
         targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         showToast("Mục lý thuyết cũ đã được gộp hoặc đổi vị trí trong bài học này.");
       }
     }
   } catch (err) {
-    root.innerHTML = `<div class="warning-banner">Không tải được bài học: ${escapeHtml(err.message)}</div>`;
+    document.body.classList.remove("in-lesson-view");
+    root.innerHTML = `<div class="warning-banner" style="margin:28px auto;max-width:680px;">Không tải được bài học: ${escapeHtml(err.message)}</div>`;
   }
 }

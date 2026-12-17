@@ -1,5 +1,7 @@
 import { icon } from "./icons.js";
 
+const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
+
 export function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -7,6 +9,24 @@ export function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function loadPinnedTraps() {
+  try {
+    const raw = localStorage.getItem(PINNED_TRAPS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function savePinnedTraps(map) {
+  try {
+    localStorage.setItem(PINNED_TRAPS_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage quota issues
+  }
 }
 
 function protectMath(markdown) {
@@ -53,27 +73,211 @@ export function renderMarkdownHtml(markdown) {
 function classifyHeading(text) {
   const t = String(text || "").toLowerCase();
   if (/(mẹo|lưu ý|chú ý|trực giác|công cụ vàng|ý tưởng|nhận xét|cảnh báo)/.test(t)) {
-    return { kind: "tip", iconName: "lightbulb", label: "Lưu ý" };
+    return { kind: "tip", iconName: "lightbulb" };
   }
   if (/(ví dụ|ứng dụng|bài toán|quy trình|mẫu cài đặt|duyệt đồ thị|so sánh|tại sao)/.test(t)) {
-    return { kind: "example", iconName: "terminal", label: "Ví dụ" };
+    return { kind: "example", iconName: "terminal" };
   }
   if (/(định nghĩa|khái niệm|ký hiệu|chuỗi markov|cây tìm kiếm|binary heap|ma trận của ánh xạ)/.test(t)) {
-    return { kind: "definition", iconName: "book", label: "Định nghĩa" };
+    return { kind: "definition", iconName: "book" };
   }
   if (
     /(định lý|hệ quả|mệnh đề|tính chất|chứng minh|công thức|phương trình|đồng dạng|lũy thừa|chéo hóa|nghiệm tổng quát|phân loại|giá trị riêng|phép quay|chuyển cơ sở)/.test(
       t
     )
   ) {
-    return { kind: "theorem", iconName: "sparkles", label: "Định lý" };
+    return { kind: "theorem", iconName: "sparkles" };
   }
-  return { kind: "concept", iconName: "bookmark", label: "Kiến thức" };
+  return { kind: "concept", iconName: "bookmark" };
 }
 
-function transformAcademicCallouts(container) {
-  container.querySelectorAll(".content-block .md-body").forEach((mdEl) => {
+function getLeadStrong(li) {
+  // Handle both <li><strong>...</strong>...</li> and <li><p><strong>...</strong>...</p>...</li>
+  const firstEl = li.firstElementChild;
+  if (!firstEl) return null;
+  if (firstEl.tagName === "STRONG") return firstEl;
+  if (firstEl.tagName === "P" && firstEl.firstElementChild?.tagName === "STRONG") {
+    return firstEl.firstElementChild;
+  }
+  return null;
+}
+
+function buildAlgoBlock(li) {
+  const nestedList = li.querySelector(":scope > ol, :scope > ul");
+  const steps = nestedList ? Array.from(nestedList.querySelectorAll(":scope > li")) : [];
+  if (!steps.length) return null;
+
+  const card = document.createElement("div");
+  card.className = "study-block block-algo";
+
+  const header = document.createElement("div");
+  header.className = "study-block-header";
+  header.innerHTML = `<span class="study-block-title">${icon("listOrdered")} <span>Thuật toán giải nhanh</span></span><span class="study-block-tag">Quy trình ${steps.length} bước</span>`;
+  card.appendChild(header);
+
+  const pipeline = document.createElement("div");
+  pipeline.className = "algo-pipeline";
+
+  steps.forEach((stepLi, idx) => {
+    const row = document.createElement("div");
+    row.className = "algo-step";
+
+    const num = document.createElement("span");
+    num.className = "algo-step-badge";
+    num.textContent = `Bước ${idx + 1}`;
+
+    const content = document.createElement("div");
+    content.className = "algo-step-content";
+    while (stepLi.firstChild) content.appendChild(stepLi.firstChild);
+
+    row.appendChild(num);
+    row.appendChild(content);
+    pipeline.appendChild(row);
+  });
+
+  card.appendChild(pipeline);
+  return card;
+}
+
+function buildExampleBlock(li, leadStrong) {
+  const rawLabel = leadStrong?.textContent || "";
+  const badgeMatch = rawLabel.match(/\[([^\]]+)\]/);
+  const diffLabel = badgeMatch ? badgeMatch[1].trim() : "Mức 1: Vận dụng cơ bản";
+  const levelClass = /mức\s*3/i.test(diffLabel)
+    ? "diff-l3"
+    : /mức\s*2/i.test(diffLabel)
+    ? "diff-l2"
+    : "diff-l1";
+
+  const card = document.createElement("div");
+  card.className = "study-block block-example";
+
+  const header = document.createElement("div");
+  header.className = "study-block-header";
+  header.innerHTML = `
+    <span class="study-block-title">${icon("terminal")} <span>Ví dụ đặc trưng</span></span>
+    <span class="diff-badge ${levelClass}">${escapeHtml(diffLabel)}</span>
+  `;
+  card.appendChild(header);
+
+  // Remove the lead <strong> label itself so the prompt reads cleanly inside the Example Callout
+  if (leadStrong) {
+    const parent = leadStrong.parentElement;
+    leadStrong.remove();
+    if (parent && parent.tagName === "P" && !parent.textContent.trim() && !parent.children.length) {
+      parent.remove();
+    }
+  }
+
+  const nestedSolution = li.querySelector(":scope > ul, :scope > ol");
+  const promptEl = document.createElement("div");
+  promptEl.className = "example-prompt";
+
+  Array.from(li.childNodes).forEach((node) => {
+    if (node !== nestedSolution) {
+      if (node.nodeType === 3) {
+        const trimmed = node.textContent.replace(/^\s+/, "");
+        if (trimmed) promptEl.appendChild(document.createTextNode(trimmed));
+      } else {
+        promptEl.appendChild(node);
+      }
+    }
+  });
+
+  card.appendChild(promptEl);
+
+  if (nestedSolution) {
+    const solWrap = document.createElement("div");
+    solWrap.className = "example-solution-wrap";
+
+    const solCollapse = document.createElement("div");
+    solCollapse.className = "example-solution-collapse";
+    const solInner = document.createElement("div");
+    solInner.className = "example-solution-inner";
+    const solBody = document.createElement("div");
+    solBody.className = "example-solution";
+
+    const solLabel = document.createElement("div");
+    solLabel.className = "example-solution-label";
+    solLabel.textContent = "Lời giải chi tiết";
+    solBody.appendChild(solLabel);
+    solBody.appendChild(nestedSolution);
+
+    solInner.appendChild(solBody);
+    solCollapse.appendChild(solInner);
+    solWrap.appendChild(solCollapse);
+
+    const cramHint = document.createElement("div");
+    cramHint.className = "cram-hidden-note";
+    cramHint.textContent = "Đã ẩn lời giải chi tiết trong Chế độ Trước giờ G";
+    solWrap.appendChild(cramHint);
+
+    card.appendChild(solWrap);
+  }
+
+  return card;
+}
+
+function buildWarningBlock(li, leadStrong, trapMeta) {
+  const pinnedMap = loadPinnedTraps();
+  const isPinned = Boolean(pinnedMap[trapMeta.key]);
+
+  const card = document.createElement("div");
+  card.className = "study-block block-warning";
+
+  const header = document.createElement("div");
+  header.className = "study-block-header";
+  header.innerHTML = `
+    <span class="study-block-title">${icon("alertTriangle")} <span>Bẫy hay gặp</span></span>
+    <button type="button" class="btn-pin-trap ${isPinned ? "is-pinned" : ""}"
+            data-trap-key="${escapeHtml(trapMeta.key)}"
+            data-trap-title="${escapeHtml(trapMeta.title)}"
+            data-sec-id="${escapeHtml(trapMeta.sectionId || "")}"
+            aria-pressed="${isPinned}">
+      ${icon(isPinned ? "check" : "pin")}
+      <span>${isPinned ? "Đã ghim vào Sổ lỗi sai" : "+ Ghim vào Sổ lỗi sai"}</span>
+    </button>
+  `;
+  card.appendChild(header);
+
+  if (leadStrong) {
+    const parent = leadStrong.parentElement;
+    leadStrong.remove();
+    if (parent && parent.tagName === "P" && !parent.textContent.trim() && !parent.children.length) {
+      parent.remove();
+    }
+  }
+
+  const body = document.createElement("div");
+  body.className = "warning-body";
+  const nestedUl = li.querySelector(":scope > ul, :scope > ol");
+  if (nestedUl) {
+    body.appendChild(nestedUl);
+  } else {
+    const p = document.createElement("p");
+    Array.from(li.childNodes).forEach((n) => {
+      if (n.nodeType === 3) {
+        const t = n.textContent.replace(/^\s+/, "");
+        if (t) p.appendChild(document.createTextNode(t));
+      } else {
+        p.appendChild(n);
+      }
+    });
+    if (p.childNodes.length) body.appendChild(p);
+  }
+
+  card.appendChild(body);
+  card.dataset.rawTrapText = body.textContent.trim();
+  return card;
+}
+
+function transformAcademicBlocks(container) {
+  const courseId = container.dataset.courseId || "";
+  const lessonId = container.dataset.lessonId || "";
+
+  container.querySelectorAll(".content-block .md-body").forEach((mdEl, blkIdx) => {
     if (mdEl.dataset.calloutsDone === "1") return;
+    const secId = mdEl.closest(".section-card")?.dataset.secId || `sec-${blkIdx}`;
     const children = Array.from(mdEl.childNodes);
     const hasH3 = children.some((n) => n.nodeType === 1 && n.tagName === "H3");
     if (!hasH3) {
@@ -83,8 +287,8 @@ function transformAcademicCallouts(container) {
 
     const frag = document.createDocumentFragment();
     let idx = 0;
+    let topicCounter = 0;
 
-    // Preserve any introductory nodes before the first H3
     while (idx < children.length && !(children[idx].nodeType === 1 && children[idx].tagName === "H3")) {
       frag.appendChild(children[idx]);
       idx += 1;
@@ -93,13 +297,76 @@ function transformAcademicCallouts(container) {
     while (idx < children.length) {
       const h3 = children[idx];
       idx += 1;
-      const meta = classifyHeading(h3.textContent || "");
+      topicCounter += 1;
+      const topicTitleText = (h3.textContent || "").trim();
+      const meta = classifyHeading(topicTitleText);
 
-      const card = document.createElement("div");
-      card.className = `callout-card callout-${meta.kind}`;
+      const topicNodes = [];
+      while (idx < children.length && !(children[idx].nodeType === 1 && children[idx].tagName === "H3")) {
+        topicNodes.push(children[idx]);
+        idx += 1;
+      }
 
-      const header = document.createElement("div");
-      header.className = "callout-header";
+      // Extract structured Block 2 (Algo), Block 3 (Example), Block 4 (Warning) out of top-level ULs
+      const algoCards = [];
+      const exampleCards = [];
+      const warningCards = [];
+      const coreNodes = [];
+
+      topicNodes.forEach((node) => {
+        if (node.nodeType === 1 && node.tagName === "UL") {
+          const remainingLis = [];
+          Array.from(node.querySelectorAll(":scope > li")).forEach((li, liIdx) => {
+            const lead = getLeadStrong(li);
+            const leadTxt = (lead?.textContent || "").trim().toLowerCase();
+
+            if (/^(thuật toán giải nhanh|quy trình)/.test(leadTxt) && li.querySelector(":scope > ol, :scope > ul")) {
+              const built = buildAlgoBlock(li);
+              if (built) {
+                algoCards.push(built);
+                return;
+              }
+            }
+            if (/^ví dụ/.test(leadTxt)) {
+              exampleCards.push(buildExampleBlock(li, lead));
+              return;
+            }
+            if (/^(bẫy hay gặp|lưu ý tránh nhầm|chú ý quan trọng)/.test(leadTxt)) {
+              const trapKey = `${courseId}::${lessonId}::${secId}::t${topicCounter}-w${liIdx}`;
+              warningCards.push(
+                buildWarningBlock(li, lead, {
+                  key: trapKey,
+                  title: `Bẫy hay gặp — ${topicTitleText}`,
+                  sectionId: secId,
+                })
+              );
+              return;
+            }
+            remainingLis.push(li);
+          });
+
+          if (remainingLis.length) {
+            const cleanUl = document.createElement("ul");
+            remainingLis.forEach((li) => cleanUl.appendChild(li));
+            coreNodes.push(cleanUl);
+          }
+        } else {
+          coreNodes.push(node);
+        }
+      });
+
+      const group = document.createElement("div");
+      group.className = "topic-group";
+
+      // Block 1: Cốt lõi & Công thức
+      const coreCard = document.createElement("div");
+      coreCard.className = `study-block block-core callout-${meta.kind}`;
+
+      const coreHeader = document.createElement("div");
+      coreHeader.className = "study-block-header";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "callout-header-left";
 
       const badge = document.createElement("span");
       badge.className = "callout-icon-badge";
@@ -109,32 +376,83 @@ function transformAcademicCallouts(container) {
       title.className = "callout-title";
       while (h3.firstChild) title.appendChild(h3.firstChild);
 
-      header.appendChild(badge);
-      header.appendChild(title);
+      titleWrap.appendChild(badge);
+      titleWrap.appendChild(title);
 
-      const body = document.createElement("div");
-      body.className = "callout-body";
-      while (idx < children.length && !(children[idx].nodeType === 1 && children[idx].tagName === "H3")) {
-        body.appendChild(children[idx]);
-        idx += 1;
-      }
+      const coreTag = document.createElement("span");
+      coreTag.className = "study-block-tag";
+      coreTag.textContent = "Cốt lõi & Công thức";
 
-      card.appendChild(header);
-      if (body.childNodes.length) card.appendChild(body);
-      frag.appendChild(card);
+      coreHeader.appendChild(titleWrap);
+      coreHeader.appendChild(coreTag);
+      coreCard.appendChild(coreHeader);
+
+      const coreBody = document.createElement("div");
+      coreBody.className = "callout-body";
+      coreNodes.forEach((n) => coreBody.appendChild(n));
+      coreCard.appendChild(coreBody);
+
+      group.appendChild(coreCard);
+      algoCards.forEach((c) => group.appendChild(c));
+      exampleCards.forEach((c) => group.appendChild(c));
+      warningCards.forEach((c) => group.appendChild(c));
+
+      frag.appendChild(group);
     }
 
     mdEl.innerHTML = "";
     mdEl.appendChild(frag);
     mdEl.dataset.calloutsDone = "1";
   });
+
+  // Bind "+ Ghim vào Sổ lỗi sai" buttons
+  container.querySelectorAll(".btn-pin-trap").forEach((btn) => {
+    if (btn.dataset.pinBound === "1") return;
+    btn.dataset.pinBound = "1";
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.trapKey || "";
+      const title = btn.dataset.trapTitle || "Bẫy hay gặp";
+      const sectionId = btn.dataset.secId || "";
+      const card = btn.closest(".block-warning");
+      const bodyText = card?.dataset.rawTrapText || card?.querySelector(".warning-body")?.textContent?.trim() || "";
+
+      const pinnedMap = loadPinnedTraps();
+      const nextPinned = !pinnedMap[key];
+      if (nextPinned) {
+        pinnedMap[key] = {
+          key,
+          title,
+          body: bodyText,
+          courseId,
+          lessonId,
+          sectionId,
+          pinnedAt: new Date().toISOString(),
+        };
+      } else {
+        delete pinnedMap[key];
+      }
+      savePinnedTraps(pinnedMap);
+
+      btn.classList.toggle("is-pinned", nextPinned);
+      btn.setAttribute("aria-pressed", String(nextPinned));
+      btn.innerHTML = `${icon(nextPinned ? "check" : "pin")} <span>${
+        nextPinned ? "Đã ghim vào Sổ lỗi sai" : "+ Ghim vào Sổ lỗi sai"
+      }</span>`;
+
+      window.dispatchEvent(
+        new CustomEvent("uet:pintrap", {
+          detail: { key, title, body: bodyText, sectionId, pinned: nextPinned },
+        })
+      );
+    });
+  });
 }
 
 export function enhanceAcademicDom(container) {
   if (!container) return;
 
-  // Group lesson headings into styled Callout Cards before math rendering
-  transformAcademicCallouts(container);
+  // Structure lesson topics into 4 blocks (Core, Algo, Example Callout, Warning Callout)
+  transformAcademicBlocks(container);
 
   // Upgrade markdown <details> proof blocks into smooth physics accordions
   upgradeSmoothAccordions(container);
@@ -154,7 +472,7 @@ export function enhanceAcademicDom(container) {
     }
   }
 
-  // Wrap display formulas in cinematic #050507 box with hover Copy LaTeX button
+  // Wrap display formulas in framed KaTeX box with hover Copy LaTeX button
   enhanceKatexBoxes(container);
 
   // Highlight.js + copy buttons on code blocks
@@ -286,11 +604,7 @@ function initSvgDrawAnimations(container) {
 
   cards.forEach((card) => {
     const drawEls = card.querySelectorAll(".svg-draw");
-    if (!drawEls.length) {
-      card.classList.add("svg-animated");
-      return;
-    }
-    if (reduced) {
+    if (!drawEls.length || reduced) {
       card.classList.add("svg-animated");
       return;
     }
