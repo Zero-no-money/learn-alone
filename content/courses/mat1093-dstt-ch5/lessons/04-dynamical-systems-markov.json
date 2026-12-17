@@ -96,5 +96,26 @@
         }
       ]
     }
-  ]
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Hệ động lực & Chuỗi Markov (5.6 – 5.7)",
+    "columns": ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"],
+    "rows": [
+      [
+        "**Điểm hút vs. Điểm đẩy vs. Yên ngựa**",
+        "Hút: mọi quỹ đạo co về $O$; Đẩy: mọi quỹ đạo văng ra xa $O$; Yên ngựa: hút theo 1 trục và đẩy theo trục kia.",
+        "So sánh mô-đun $|\\lambda_i|$ với $1$: mọi $|\\lambda_i| < 1$ (hút), mọi $|\\lambda_i| > 1$ (đẩy), có cả lớn hơn và nhỏ hơn $1$ (yên ngựa)."
+      ],
+      [
+        "**Ma trận ngẫu nhiên ($P$) vs. Chính quy**",
+        "Ngẫu nhiên bảo toàn tổng xác suất bằng $1$; chính quy đảm bảo trạng thái hòa trộn hoàn toàn về một điểm cân bằng duy nhất.",
+        "Ngẫu nhiên: phần tử $\\ge 0$ và **tổng mỗi cột = 1**. Chính quy: tồn tại $k \\ge 1$ sao cho mọi phần tử của $P^k$ đều $> 0$."
+      ],
+      [
+        "**Vector trạng thái dừng ($\\mathbf{q}$)**",
+        "Phân bố xác suất cân bằng bất biến khi $k \\to \\infty$ ($P\\mathbf{q} = \\mathbf{q}$), độc lập với trạng thái đầu nếu $P$ chính quy.",
+        "Giải $(P - I)\\mathbf{q} = \\mathbf{0}$ rồi **chuẩn hóa** chia cho tổng các thành phần để $\\sum q_i = 1$."
+      ]
+    ]
+  }
 }

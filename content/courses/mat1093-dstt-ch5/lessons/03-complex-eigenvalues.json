@@ -53,5 +53,31 @@
         }
       ]
     }
-  ]
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Trị riêng Thực vs. Phức & Phép quay (5.5)",
+    "columns": ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"],
+    "rows": [
+      [
+        "**Trị riêng thực ($\\lambda \\in \\mathbb{R}$)**",
+        "Kéo giãn / co lại thuần túy dọc theo đường thẳng bất biến thực (đảo chiều nếu $\\lambda < 0$).",
+        "Giải $\\det(\\lambda I - A) = 0$ có $\\Delta \\ge 0$; dùng dạng chéo $A = PDP^{-1}$."
+      ],
+      [
+        "**Cặp trị riêng phức ($\\lambda = a \\pm bi, b \\ne 0$)**",
+        "Phép **quay góc $\\varphi$ kết hợp co giãn tỉ lệ $r$** trong mặt phẳng bất biến (không có đường thẳng thực bất biến).",
+        "Giải $\\det(\\lambda I - A) = 0$ với $\\Delta < 0$; luôn xuất hiện theo cặp liên hợp phức."
+      ],
+      [
+        "**Dạng chuẩn $C = \\begin{bmatrix}a & -b \\\\ b & a\\end{bmatrix}$**",
+        "Biểu diễn chính xác phép quay–co giãn trong hệ tọa độ nền $P = [\\text{Re}\\,\\mathbf{v}\\ \\ \\text{Im}\\,\\mathbf{v}]$.",
+        "Chọn nghiệm $\\lambda = a - bi$ để tìm vector riêng $\\mathbf{v}$, tách phần thực/ảo lập $P$ sao cho $A = PCP^{-1}$."
+      ],
+      [
+        "**Hệ số $r$ & Góc quay $\\varphi$**",
+        "$r > 1$: xoắn ốc bung ra; $r < 1$: xoắn ốc hút về $O$; $r = 1$: quay trên đường tròn/elip.",
+        "Tính $r = \\sqrt{a^2 + b^2} = \\sqrt{\\det C}$; xác định $\\varphi \\in (-\\pi, \\pi]$ từ $\\cos\\varphi = a/r,\\ \\sin\\varphi = b/r$."
+      ]
+    ]
+  }
 }

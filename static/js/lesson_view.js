@@ -9,6 +9,33 @@ import {
   renderMermaidDiagrams,
 } from "./renderer.js";
 
+const MASTERY_STORAGE_KEY = "uet_section_mastery";
+const MASTERY_CYCLE = ["none", "urgent", "okay", "mastered"];
+const MASTERY_META = {
+  none: { label: "Chưa học", short: "Chưa học" },
+  urgent: { label: "Cần ôn gấp", short: "Ôn gấp" },
+  okay: { label: "Tạm ổn", short: "Tạm ổn" },
+  mastered: { label: "Thành thạo", short: "Thành thạo" },
+};
+
+function loadMasteryMap() {
+  try {
+    const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveMasteryMap(map) {
+  try {
+    localStorage.setItem(MASTERY_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
@@ -34,31 +61,68 @@ export async function renderLessonView(
 
     const expandedLessons = new Set([lesson.id]);
     let activeSectionId = targetSectionId || lesson.sections?.[0]?.id || "";
+    const masteryMap = loadMasteryMap();
+
+    const getMastery = (lid, sid) => {
+      const fullKey = `${courseId}::${lid}::${sid}`;
+      const saved = masteryMap[fullKey];
+      if (MASTERY_CYCLE.includes(saved)) return saved;
+      return completedSet.has(`${lid}::${sid}`) ? "mastered" : "none";
+    };
+
+    const computeCourseMasteryStats = () => {
+      let total = 0;
+      let mastered = 0;
+      for (const l of lessonsList) {
+        for (const s of l.sections || []) {
+          total += 1;
+          if (getMastery(l.id, s.id) === "mastered") mastered += 1;
+        }
+      }
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+      return { total, mastered, pct };
+    };
 
     document.body.classList.add("in-lesson-view");
     root.dataset.courseId = courseId;
     root.dataset.lessonId = lesson.id;
+
+    const initialMasteryStats = computeCourseMasteryStats();
 
     const sidebarLessonsHtml = lessonsList
       .map((l) => {
         const isCurrent = l.id === lesson.id;
         const isOpen = expandedLessons.has(l.id);
         const secs = l.sections || [];
-        const secsDone = secs.filter((s) => completedSet.has(`${l.id}::${s.id}`)).length;
+        const secsMastered = secs.filter((s) => getMastery(l.id, s.id) === "mastered").length;
         const subLinks = secs
           .map((s) => {
             const key = `${l.id}::${s.id}`;
-            const done = completedSet.has(key);
+            const fullKey = `${courseId}::${l.id}::${s.id}`;
+            const state = getMastery(l.id, s.id);
+            const meta = MASTERY_META[state] || MASTERY_META.none;
+            const nextState = MASTERY_CYCLE[(MASTERY_CYCLE.indexOf(state) + 1) % MASTERY_CYCLE.length];
+            const nextMeta = MASTERY_META[nextState];
             const isSubActive = isCurrent && s.id === activeSectionId;
             return `
-              <a class="sb-sublink ${isSubActive ? "active" : ""}"
-                 data-sub-key="${escapeHtml(key)}"
-                 data-sec-id="${escapeHtml(s.id)}"
-                 data-lid="${escapeHtml(l.id)}"
-                 href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}?section=${encodeURIComponent(s.id)}">
-                <span class="status-dot ${done ? "done" : ""}"></span>
-                <span class="sb-sublink-text">${escapeHtml(s.title)}</span>
-              </a>
+              <div class="sb-subitem ${isSubActive ? "active" : ""}" data-sub-key="${escapeHtml(key)}">
+                <button type="button"
+                        class="mastery-dot-btn mastery-${state}"
+                        data-mastery-key="${escapeHtml(fullKey)}"
+                        data-lid="${escapeHtml(l.id)}"
+                        data-sec-id="${escapeHtml(s.id)}"
+                        title="${escapeHtml(meta.label)} — Bấm để chuyển sang: ${escapeHtml(nextMeta.label)}"
+                        aria-label="Mức độ ${escapeHtml(s.title)}: ${escapeHtml(meta.label)}">
+                  <span class="mastery-dot"></span>
+                </button>
+                <a class="sb-sublink ${isSubActive ? "active" : ""}"
+                   data-sub-key="${escapeHtml(key)}"
+                   data-sec-id="${escapeHtml(s.id)}"
+                   data-lid="${escapeHtml(l.id)}"
+                   href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}?section=${encodeURIComponent(s.id)}">
+                  <span class="sb-sublink-text">${escapeHtml(s.title)}</span>
+                </a>
+              </div>
             `;
           })
           .join("");
@@ -73,7 +137,7 @@ export async function renderLessonView(
               <a class="sb-group-link" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
                 ${escapeHtml(l.title)}
               </a>
-              <span class="sb-group-count" data-count-lid="${escapeHtml(l.id)}">${secsDone}/${l.sectionCount}</span>
+              <span class="sb-group-count" data-count-lid="${escapeHtml(l.id)}">${secsMastered}/${l.sectionCount}</span>
             </div>
             <div class="sb-sublist-collapse">
               <div class="sb-sublist-inner">
@@ -310,6 +374,41 @@ export async function renderLessonView(
         </div>`
       : "";
 
+    const comparisonTableHtml =
+      lesson.comparisonTable && Array.isArray(lesson.comparisonTable.rows) && lesson.comparisonTable.rows.length
+        ? `<section class="comparison-card" aria-label="${escapeHtml(lesson.comparisonTable.title || "Bảng đối chiếu nhanh")}">
+            <div class="comparison-header">
+              <div class="comparison-title">${icon("layers")} <span>${escapeHtml(lesson.comparisonTable.title || "Bảng đối chiếu nhanh")}</span></div>
+              <span class="comparison-badge">Đối chiếu nhanh</span>
+            </div>
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    ${(lesson.comparisonTable.columns || ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"])
+                      .map((col) => `<th>${escapeHtml(col)}</th>`)
+                      .join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${lesson.comparisonTable.rows
+                    .map(
+                      (row) => `<tr>
+                        ${row
+                          .map(
+                            (cell, cIdx) =>
+                              `<td class="${cIdx === 0 ? "comp-col-concept" : ""}"><div class="md-body comp-cell">${renderMarkdownHtml(cell)}</div></td>`
+                          )
+                          .join("")}
+                      </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>`
+        : "";
+
     const refsFooterHtml = (course.references || []).length
       ? `<div class="smooth-accordion cram-hide-soft">
           <button type="button" class="smooth-accordion-trigger" aria-expanded="false">
@@ -410,6 +509,21 @@ export async function renderLessonView(
                   Sổ lỗi sai
                 </a>
               </div>
+              <div class="sb-mastery-box" aria-label="Tiến độ thành thạo môn học">
+                <div class="sb-mastery-row">
+                  <span class="sb-mastery-title">Thành thạo</span>
+                  <span class="sb-mastery-pct" id="sb-mastery-pct">${initialMasteryStats.pct}% (${initialMasteryStats.mastered}/${initialMasteryStats.total})</span>
+                </div>
+                <div class="sb-mastery-track" id="sb-mastery-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${initialMasteryStats.pct}">
+                  <div class="sb-mastery-fill" id="sb-mastery-fill" style="width:${initialMasteryStats.pct}%"></div>
+                </div>
+                <div class="sb-mastery-legend" title="Bấm chấm tròn cạnh mỗi mục con để xoay vòng trạng thái">
+                  <span><i class="m-dot m-none"></i>Chưa</span>
+                  <span><i class="m-dot m-urgent"></i>Gấp</span>
+                  <span><i class="m-dot m-okay"></i>Ổn</span>
+                  <span><i class="m-dot m-mastered"></i>Vững</span>
+                </div>
+              </div>
               <div class="sb-list">${sidebarLessonsHtml}</div>
             </div>
           </aside>
@@ -428,6 +542,7 @@ export async function renderLessonView(
 
               ${objectivesHtml}
               ${sectionsHtml}
+              ${comparisonTableHtml}
               ${refsFooterHtml}
               ${pagerHtml}
             </div>
@@ -525,10 +640,63 @@ export async function renderLessonView(
       if (!secId) return;
       activeSectionId = secId;
       const activeKey = `${lesson.id}::${secId}`;
+      root.querySelectorAll(".sb-subitem").forEach((row) => {
+        row.classList.toggle("active", row.dataset.subKey === activeKey);
+      });
       root.querySelectorAll(".sb-sublink").forEach((a) => {
         a.classList.toggle("active", a.dataset.subKey === activeKey);
       });
     };
+
+    const refreshMasteryProgressUi = (changedLid = "") => {
+      const stats = computeCourseMasteryStats();
+      const pctEl = root.querySelector("#sb-mastery-pct");
+      const fillEl = root.querySelector("#sb-mastery-fill");
+      const trackEl = root.querySelector("#sb-mastery-track");
+      if (pctEl) pctEl.textContent = `${stats.pct}% (${stats.mastered}/${stats.total})`;
+      if (fillEl) fillEl.style.width = `${stats.pct}%`;
+      if (trackEl) trackEl.setAttribute("aria-valuenow", String(stats.pct));
+
+      const targetLessons = changedLid
+        ? lessonsList.filter((x) => x.id === changedLid)
+        : lessonsList;
+      targetLessons.forEach((l) => {
+        const masteredCnt = (l.sections || []).filter((s) => getMastery(l.id, s.id) === "mastered").length;
+        const cntEl = root.querySelector(`[data-count-lid="${CSS.escape(l.id)}"]`);
+        if (cntEl) cntEl.textContent = `${masteredCnt}/${l.sectionCount}`;
+      });
+    };
+
+    const applyMasteryStateToDot = (btn, nextState) => {
+      MASTERY_CYCLE.forEach((st) => btn.classList.remove(`mastery-${st}`));
+      btn.classList.add(`mastery-${nextState}`);
+      const meta = MASTERY_META[nextState] || MASTERY_META.none;
+      const afterState = MASTERY_CYCLE[(MASTERY_CYCLE.indexOf(nextState) + 1) % MASTERY_CYCLE.length];
+      const afterMeta = MASTERY_META[afterState];
+      btn.title = `${meta.label} — Bấm để chuyển sang: ${afterMeta.label}`;
+      btn.setAttribute("aria-label", `Mức độ thành thạo: ${meta.label}`);
+      btn.classList.remove("just-cycled");
+      void btn.offsetWidth;
+      btn.classList.add("just-cycled");
+      setTimeout(() => btn.classList.remove("just-cycled"), 320);
+    };
+
+    // Click mastery dot to cycle: Xám (none) -> Đỏ (urgent) -> Vàng (okay) -> Xanh lá (mastered)
+    root.querySelectorAll(".mastery-dot-btn").forEach((dotBtn) => {
+      dotBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const lid = dotBtn.dataset.lid || "";
+        const sid = dotBtn.dataset.secId || "";
+        const fullKey = dotBtn.dataset.masteryKey || `${courseId}::${lid}::${sid}`;
+        const curState = getMastery(lid, sid);
+        const nextState = MASTERY_CYCLE[(MASTERY_CYCLE.indexOf(curState) + 1) % MASTERY_CYCLE.length];
+        masteryMap[fullKey] = nextState;
+        saveMasteryMap(masteryMap);
+        applyMasteryStateToDot(dotBtn, nextState);
+        refreshMasteryProgressUi(lid);
+      });
+    });
 
     // Smooth jump when clicking a sub-section in the current lesson
     root.querySelectorAll(".sb-sublink").forEach((a) => {
@@ -610,16 +778,18 @@ export async function renderLessonView(
           if (nextCompleted) completedSet.add(`${lesson.id}::${secId}`);
           else completedSet.delete(`${lesson.id}::${secId}`);
 
-          const subLink = root.querySelector(`.sb-sublink[data-sub-key="${CSS.escape(`${lesson.id}::${secId}`)}"]`);
-          subLink?.querySelector(".status-dot")?.classList.toggle("done", nextCompleted);
-          const curLessonSummary = lessonsList.find((x) => x.id === lesson.id);
-          if (curLessonSummary) {
-            const doneCnt = (curLessonSummary.sections || []).filter((s) =>
-              completedSet.has(`${lesson.id}::${s.id}`)
-            ).length;
-            const cntEl = root.querySelector(`[data-count-lid="${CSS.escape(lesson.id)}"]`);
-            if (cntEl) cntEl.textContent = `${doneCnt}/${curLessonSummary.sectionCount}`;
+          const fullKey = `${courseId}::${lesson.id}::${secId}`;
+          const dotBtn = root.querySelector(`.mastery-dot-btn[data-mastery-key="${CSS.escape(fullKey)}"]`);
+          if (nextCompleted) {
+            masteryMap[fullKey] = "mastered";
+            saveMasteryMap(masteryMap);
+            if (dotBtn) applyMasteryStateToDot(dotBtn, "mastered");
+          } else if (getMastery(lesson.id, secId) === "mastered") {
+            masteryMap[fullKey] = "none";
+            saveMasteryMap(masteryMap);
+            if (dotBtn) applyMasteryStateToDot(dotBtn, "none");
           }
+          refreshMasteryProgressUi(lesson.id);
         } catch (e) {
           btn.classList.toggle("is-done", !nextCompleted);
           btn.setAttribute("aria-pressed", String(!nextCompleted));

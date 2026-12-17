@@ -99,5 +99,36 @@
         }
       ]
     }
-  ]
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Phân biệt khái niệm dễ nhầm (5.1 – 5.2)",
+    "columns": ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"],
+    "rows": [
+      [
+        "**Giá trị riêng ($\\lambda$)**",
+        "Hệ số co giãn (hoặc đảo chiều nếu $\\lambda < 0$) trên phương bất biến; **được phép $\\lambda = 0$**.",
+        "Giải $\\chi_A(\\lambda) = \\det(\\lambda I - A) = 0$; nếu $A$ tam giác thì đọc ngay đường chéo chính."
+      ],
+      [
+        "**Vector riêng ($\\mathbf{x} \\ne \\mathbf{0}$)**",
+        "Hướng đặc biệt chỉ co giãn mà không xoay lệch phương ($A\\mathbf{x} = \\lambda\\mathbf{x}$); **bắt buộc $\\mathbf{x} \\ne \\mathbf{0}$**.",
+        "Thay $\\lambda$ vào giải hệ $(\\lambda I - A)\\mathbf{x} = \\mathbf{0}$, lấy nghiệm khác $\\mathbf{0}$ (ghi rõ tham số $t \\ne 0$)."
+      ],
+      [
+        "**Không gian riêng ($E_\\lambda(A)$)**",
+        "Toàn bộ đường thẳng / mặt phẳng bất biến đi qua gốc $O$ ứng với cùng một $\\lambda$ (**có chứa $\\mathbf{0}$**).",
+        "$E_\\lambda(A) = \\text{Nul}(A - \\lambda I) = \\text{span}\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_d\\}$ (lấy mọi $t \\in \\mathbb{R}$)."
+      ],
+      [
+        "**Không gian con ($W \\le \\mathbb{R}^n$)**",
+        "Tập con phẳng bất kỳ đi qua gốc $O$, đóng phép cộng & nhân vô hướng (không nhất thiết bất biến dưới $A$).",
+        "Kiểm tra $\\mathbf{0} \\in W$ và tính đóng tuyến tính, hoặc biểu diễn dưới dạng $\\text{Col}(M)$, $\\text{Nul}(M)$."
+      ],
+      [
+        "**Ma trận đồng dạng ($B = P^{-1}AP$)**",
+        "Cùng một phép biến đổi tuyến tính nhìn từ hai cơ sở khác nhau — **khác hẳn** tương đương hàng ($EA$).",
+        "Kiểm tra điều kiện cần: cùng $\\chi(\\lambda)$, $\\text{tr}$, $\\det$; chứng minh bằng cách tìm $P$ khả nghịch sao cho $AP = PB$."
+      ]
+    ]
+  }
 }

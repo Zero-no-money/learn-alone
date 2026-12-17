@@ -95,5 +95,26 @@
         }
       ]
     }
-  ]
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Cây & Thuật toán Đồ thị",
+    "columns": ["Khái niệm", "Bản chất trực quan", "Cách chọn nhanh khi thi"],
+    "rows": [
+      [
+        "**BST vs. Binary Heap**",
+        "BST sắp toàn cục (trái $<$ gốc $<$ phải); Heap chỉ đảm bảo thứ tự cục bộ cha–con để lấy min/max nhanh.",
+        "Cần tìm kiếm / duyệt tăng dần (Inorder) dùng BST; cần lấy phần tử nhỏ nhất/lớn nhất liên tục ($O(\\log n)$) dùng Heap."
+      ],
+      [
+        "**BFS vs. DFS**",
+        "BFS loang từng lớp đồng tâm từ nguồn; DFS đi sâu hết một nhánh rồi quay lui.",
+        "Đường đi ngắn nhất đồ thị **không trọng số** dùng BFS ($O(V+E)$); tìm chu trình / Topo Sort dùng DFS."
+      ],
+      [
+        "**Dijkstra vs. Bellman-Ford**",
+        "Dijkstra tham lam chốt dần đỉnh gần nhất; Bellman-Ford thư giãn toàn bộ cạnh lặp $V - 1$ lượt.",
+        "Trọng số **không âm** dùng Dijkstra $O((V+E)\\log V)$; có **cạnh âm** bắt buộc dùng Bellman-Ford $O(VE)$."
+      ]
+    ]
+  }
 }

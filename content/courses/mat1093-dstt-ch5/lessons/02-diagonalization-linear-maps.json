@@ -87,5 +87,31 @@
         }
       ]
     }
-  ]
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Chéo hóa & Chuyển cơ sở (5.3 – 5.4)",
+    "columns": ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"],
+    "rows": [
+      [
+        "**Bội đại số ($m_a$) vs. Bội hình học ($m_g$)**",
+        "$m_a$ là số lần lặp nghiệm của $\\chi_A(\\lambda)$; $m_g = \\dim E_\\lambda(A)$ là số chiều thực sự của không gian riêng ($1 \\le m_g \\le m_a$).",
+        "Đọc $m_a$ từ số mũ $(\\lambda - \\lambda_i)^{m_a}$; tính $m_g = n - \\text{rank}(\\lambda_i I - A)$."
+      ],
+      [
+        "**Chéo hóa được ($A = PDP^{-1}$)**",
+        "Tồn tại cơ sở gồm toàn vector riêng sao cho $A$ chỉ co giãn độc lập dọc theo từng trục cơ sở.",
+        "Kiểm tra $\\sum m_g(\\lambda_i) = n$ (tương đương $m_g = m_a$ với mọi $\\lambda_i$); xếp cột của $P$ khớp thứ tự đường chéo $D$."
+      ],
+      [
+        "**Khả nghịch ($\\det A \\ne 0$)**",
+        "Phép biến đổi không bóp không gian về số chiều thấp hơn (không có vector khác $\\mathbf{0}$ bị đẩy về $\\mathbf{0}$).",
+        "Kiểm tra $\\lambda = 0$ không phải giá trị riêng — **độc lập hoàn toàn** với tính chéo hóa được."
+      ],
+      [
+        "**Ma trận chuyển cơ sở ($P$) vs. $[T]_B$**",
+        "$P$ đổi tọa độ cùng một vector giữa hai hệ trục; $[T]_B$ mô tả tác động của phép biến đổi $T$ trong hệ trục $B$.",
+        "Khử $[B \\mid B'] \\to [I \\mid P]$ để tìm $P = B^{-1}B'$; sau đó tính $[T]_{B'} = P^{-1}[T]_B P$."
+      ]
+    ]
+  }
 }

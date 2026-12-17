@@ -154,7 +154,12 @@ async function route() {
 
   if (parts[0] === "course" && parts[1] && parts[2] === "exam" && parts[3]) {
     setActiveNav("dashboard");
-    await renderExamRoom(app, { ...shared, courseId: parts[1], examId: parts[3] });
+    await renderExamRoom(app, {
+      ...shared,
+      courseId: parts[1],
+      examId: parts[3],
+      initialDurationMinutes: Number(params.get("duration")) || 0,
+    });
     setReadingProgressEnabled(true);
     return;
   }

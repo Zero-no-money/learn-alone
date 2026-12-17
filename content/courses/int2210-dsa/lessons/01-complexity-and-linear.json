@@ -87,5 +87,26 @@
         }
       ]
     }
-  ]
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Độ phức tạp & Cấu trúc tuyến tính",
+    "columns": ["Khái niệm", "Bản chất trực quan", "Cách xác định nhanh"],
+    "rows": [
+      [
+        "**Big-$O$ vs. $\\Omega$ vs. $\\Theta$**",
+        "$O$ là chặn trên (xấu nhất), $\\Omega$ là chặn dưới (tốt nhất), $\\Theta$ là chặn chặt hai đầu.",
+        "Bỏ hằng số và bậc thấp; nếu chặn trên và chặn dưới cùng bậc $f(n)$ thì kết luận $\\Theta(f(n))$."
+      ],
+      [
+        "**Mảng động vs. Danh sách liên kết**",
+        "Mảng nằm liền kề trên RAM (truy cập ngẫu nhiên $O(1)$); Linked List nối bằng con trỏ (chèn/xóa đầu $O(1)$).",
+        "Cần đọc theo chỉ số `[i]` chọn Mảng; cần chèn/xóa liên tục ở đầu/giữa (đã có con trỏ) chọn Linked List."
+      ],
+      [
+        "**Stack (LIFO) vs. Queue (FIFO)**",
+        "Stack vào sau ra trước (chồng đĩa); Queue vào trước ra trước (hàng đợi).",
+        "Dùng Stack cho đệ quy, ngoặc, DFS, biểu thức hậu tố; dùng Queue cho BFS và điều phối tuần tự."
+      ]
+    ]
+  }
 }

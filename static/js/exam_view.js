@@ -2,6 +2,27 @@ import { api } from "./api.js";
 import { icon } from "./icons.js";
 import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
 
+const EXAM_DURATION_PRESETS = [45, 60, 90];
+const DURATION_PREF_KEY = "uet_exam_duration_pref";
+
+function loadDurationPref(fallback = 60) {
+  try {
+    const val = Number(localStorage.getItem(DURATION_PREF_KEY));
+    if (EXAM_DURATION_PRESETS.includes(val)) return val;
+  } catch {
+    // ignore storage errors
+  }
+  return EXAM_DURATION_PRESETS.includes(fallback) ? fallback : 60;
+}
+
+function saveDurationPref(mins) {
+  try {
+    localStorage.setItem(DURATION_PREF_KEY, String(mins));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 function formatTime(totalSec) {
   const s = Math.max(0, Math.floor(totalSec));
   const m = Math.floor(s / 60);
@@ -26,6 +47,7 @@ export async function renderExamListView(root, { courseId }) {
   root.innerHTML = `<div class="loading-box">Đang tải danh sách đề thi...</div>`;
   try {
     const course = await api.getCourse(courseId);
+    let selectedDuration = loadDurationPref(60);
     const attemptsByExam = {};
     (course.attempts || []).forEach((a) => {
       attemptsByExam[a.examId] = attemptsByExam[a.examId] || [];
@@ -37,8 +59,10 @@ export async function renderExamListView(root, { courseId }) {
           .map((e) => {
             const hist = attemptsByExam[e.id] || [];
             const diff = e.difficultyBreakdown || {};
+            const qCount = Math.max(1, Number(e.questionCount) || 1);
+            const targetSec = Math.round((selectedDuration * 60) / qCount);
             return `
-              <article class="card course-card">
+              <article class="card course-card" data-exam-card="${escapeHtml(e.id)}" data-qcount="${qCount}">
                 <div class="course-code-row">
                   <span class="tag tag-primary">${icon("clock")} ${e.durationMinutes} phút · ${e.totalPoints}đ</span>
                   <span class="tag ${e.examStyle === "open_book" ? "tag-success" : "tag-warning"}">
@@ -51,19 +75,27 @@ export async function renderExamListView(root, { courseId }) {
                 <div style="font-size:0.8rem;color:var(--text-muted);">
                   ${e.questionCount} câu · Nền tảng ${diff.foundation || 0} · Vận dụng ${diff.application || 0} · Nâng cao ${diff.advanced || 0}
                 </div>
+                <div class="exam-card-pace-hint" data-pace-hint="${escapeHtml(e.id)}">
+                  Áp lực mục tiêu (${selectedDuration}p): <strong>≈ ${formatTime(targetSec)} / câu</strong>
+                </div>
                 ${
                   hist.length
                     ? `<div style="font-size:0.82rem;color:var(--text-secondary);">Gần nhất: <strong>${hist[0].score10}/10 (${escapeHtml(hist[0].letter)})</strong> · ${hist.length} lần làm</div>`
                     : ""
                 }
                 <div class="card-actions">
-                  <a class="btn btn-primary btn-sm" href="#/course/${encodeURIComponent(courseId)}/exam/${encodeURIComponent(e.id)}">${icon("clipboard")} Bắt đầu làm đề</a>
+                  <a class="btn btn-primary btn-sm btn-start-exam" data-exam-id="${escapeHtml(e.id)}" href="#/course/${encodeURIComponent(courseId)}/exam/${encodeURIComponent(e.id)}?duration=${selectedDuration}">${icon("clipboard")} Bắt đầu làm đề (${selectedDuration}p)</a>
                 </div>
               </article>
             `;
           })
           .join("")
       : `<div class="empty-box">Chưa có đề thi nào cho môn này.</div>`;
+
+    const presetBtnsHtml = EXAM_DURATION_PRESETS.map(
+      (m) =>
+        `<button type="button" class="pacing-preset-btn ${m === selectedDuration ? "active" : ""}" data-preset-min="${m}">${m} phút</button>`
+    ).join("");
 
     const firstLesson = course.lessons?.[0]?.id;
     root.innerHTML = `<div class="page-enter">
@@ -82,14 +114,47 @@ export async function renderExamListView(root, { courseId }) {
             : ""
         }
       </div>
+      <div class="exam-preset-toolbar" role="group" aria-label="Chọn thời lượng bấm giờ phòng thi">
+        <span class="exam-preset-label">${icon("clock")} Chọn thời lượng đếm ngược (Pacing Timer):</span>
+        <div class="pacing-preset-group">${presetBtnsHtml}</div>
+      </div>
       <div class="course-grid">${cards}</div>
     </div>`;
+
+    root.querySelectorAll(".exam-preset-toolbar .pacing-preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mins = Number(btn.dataset.presetMin);
+        if (!EXAM_DURATION_PRESETS.includes(mins)) return;
+        selectedDuration = mins;
+        saveDurationPref(mins);
+        root.querySelectorAll(".exam-preset-toolbar .pacing-preset-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.presetMin) === mins);
+        });
+        root.querySelectorAll("[data-exam-card]").forEach((card) => {
+          const eid = card.dataset.examCard;
+          const qCount = Math.max(1, Number(card.dataset.qcount) || 1);
+          const targetSec = Math.round((mins * 60) / qCount);
+          const hint = card.querySelector(`[data-pace-hint="${CSS.escape(eid)}"]`);
+          if (hint) {
+            hint.innerHTML = `Áp lực mục tiêu (${mins}p): <strong>≈ ${formatTime(targetSec)} / câu</strong>`;
+          }
+          const startBtn = card.querySelector(".btn-start-exam");
+          if (startBtn) {
+            startBtn.href = `#/course/${encodeURIComponent(courseId)}/exam/${encodeURIComponent(eid)}?duration=${mins}`;
+            startBtn.innerHTML = `${icon("clipboard")} Bắt đầu làm đề (${mins}p)`;
+          }
+        });
+      });
+    });
   } catch (err) {
     root.innerHTML = `<div class="warning-banner">Lỗi tải phòng thi: ${escapeHtml(err.message)}</div>`;
   }
 }
 
-export async function renderExamRoom(root, { courseId, examId, showToast, refreshMistakeBadge, onCleanup }) {
+export async function renderExamRoom(
+  root,
+  { courseId, examId, initialDurationMinutes = 0, showToast, refreshMistakeBadge, onCleanup }
+) {
   root.innerHTML = `<div class="loading-box">Đang mở đề thi...</div>`;
   let timerHandle = null;
   let draftTimeout = null;
@@ -101,17 +166,80 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
 
   try {
     const { course, exam, draft } = await api.getExam(courseId, examId);
-    const totalSeconds = (exam.durationMinutes || 90) * 60;
+    const hasExplicitPreset = EXAM_DURATION_PRESETS.includes(initialDurationMinutes);
+    let selectedMinutes = hasExplicitPreset
+      ? initialDurationMinutes
+      : loadDurationPref(exam.durationMinutes || 60);
+    if (hasExplicitPreset) saveDurationPref(selectedMinutes);
+    let selectedTotalSeconds = selectedMinutes * 60;
 
     let phase = "taking"; // "taking" | "grading" | "done"
     let timedMode = true;
     let paused = false;
-    let remainingSeconds = draft?.remainingSeconds ?? totalSeconds;
+    let remainingSeconds = hasExplicitPreset
+      ? selectedTotalSeconds
+      : (draft?.remainingSeconds != null && draft.remainingSeconds <= selectedTotalSeconds
+          ? draft.remainingSeconds
+          : selectedTotalSeconds);
+    let elapsedSeconds = Math.max(0, selectedTotalSeconds - remainingSeconds);
     const answers = { ...(draft?.answers || {}) };
     const flagged = new Set(draft?.flagged || []);
     const checkedRubric = {};
     const mistakeNotes = {};
     let savedAttempt = null;
+
+    const totalQuestions = (exam.questions || []).length;
+    const countAnsweredQuestions = () =>
+      (exam.questions || []).filter((q) => Boolean(answers[q.id] && String(answers[q.id]).trim())).length;
+
+    const getPacingSnapshot = () => {
+      const answeredCount = countAnsweredQuestions();
+      const targetPerQ = totalQuestions > 0 ? Math.round(selectedTotalSeconds / totalQuestions) : 0;
+      const avgSec = answeredCount > 0 ? Math.round(elapsedSeconds / answeredCount) : null;
+      let paceState = "neutral";
+      if (avgSec !== null && targetPerQ > 0) {
+        if (avgSec <= targetPerQ) paceState = "good";
+        else if (avgSec <= targetPerQ * 1.25) paceState = "warn";
+        else paceState = "over";
+      }
+      const pctRemaining =
+        selectedTotalSeconds > 0 ? Math.max(0, Math.min(100, (remainingSeconds / selectedTotalSeconds) * 100)) : 0;
+      return { answeredCount, targetPerQ, avgSec, paceState, pctRemaining };
+    };
+
+    const updatePacingUi = () => {
+      const snap = getPacingSnapshot();
+      const timerEl = document.getElementById("exam-timer-val");
+      if (timerEl) {
+        timerEl.textContent = timedMode ? formatTime(remainingSeconds) : "Không bấm giờ";
+        timerEl.classList.toggle("urgent", timedMode && remainingSeconds <= 300);
+      }
+
+      const avgEl = document.getElementById("exam-avg-per-q");
+      if (avgEl) {
+        avgEl.classList.remove("pace-good", "pace-warn", "pace-over", "pace-neutral");
+        avgEl.classList.add(`pace-${snap.paceState}`);
+        if (snap.avgSec !== null) {
+          avgEl.textContent = `${formatTime(snap.avgSec)} / câu`;
+        } else if (elapsedSeconds > 0) {
+          avgEl.textContent = `${formatTime(elapsedSeconds)} (câu đầu)`;
+        } else {
+          avgEl.textContent = `00:00 / câu`;
+        }
+      }
+
+      const metaEl = document.getElementById("exam-answered-meta");
+      if (metaEl) {
+        metaEl.textContent = `Đã làm ${snap.answeredCount}/${totalQuestions} câu · Mục tiêu ${formatTime(snap.targetPerQ)}/câu`;
+      }
+
+      const fillEl = document.getElementById("exam-pacing-fill");
+      if (fillEl) {
+        fillEl.style.width = `${timedMode ? snap.pctRemaining.toFixed(2) : 100}%`;
+        fillEl.classList.toggle("is-warn", timedMode && snap.pctRemaining <= 25 && snap.pctRemaining > 10);
+        fillEl.classList.toggle("is-urgent", timedMode && snap.pctRemaining <= 10);
+      }
+    };
 
     const scheduleDraftSave = () => {
       if (phase !== "taking") return;
@@ -134,11 +262,8 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
       timerHandle = setInterval(() => {
         if (phase !== "taking" || !timedMode || paused) return;
         remainingSeconds = Math.max(0, remainingSeconds - 1);
-        const el = document.getElementById("exam-timer-val");
-        if (el) {
-          el.textContent = formatTime(remainingSeconds);
-          el.classList.toggle("urgent", remainingSeconds <= 300);
-        }
+        elapsedSeconds += 1;
+        updatePacingUi();
         if (remainingSeconds === 0) {
           clearTimers();
           showToast("Hết giờ làm bài! Chuyển sang bước chấm điểm & đối chiếu lời giải.");
@@ -226,6 +351,12 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           })
           .join("");
 
+        const presetBtnsHtml = EXAM_DURATION_PRESETS.map(
+          (m) =>
+            `<button type="button" class="pacing-preset-btn ${m === selectedMinutes ? "active" : ""}" data-preset-min="${m}">${m}p</button>`
+        ).join("");
+        const initialSnap = getPacingSnapshot();
+
         root.innerHTML = `
           <div class="breadcrumb">
             <a href="#/course/${encodeURIComponent(courseId)}/exams">${icon("arrowLeft")} ${escapeHtml(course.title)}</a>
@@ -238,19 +369,43 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           </div>
 
           <div class="exam-sticky-bar">
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="exam-pacing-left">
               <div>
-                <div style="font-size:0.72rem;color:var(--text-muted);">Thời gian còn lại</div>
+                <div class="pacing-kicker">Thời gian còn lại</div>
                 <div id="exam-timer-val" class="timer-display ${remainingSeconds <= 300 ? "urgent" : ""}">
                   ${timedMode ? formatTime(remainingSeconds) : "Không bấm giờ"}
                 </div>
               </div>
+              <div class="pacing-preset-wrap" role="group" aria-label="Chọn thời lượng thi">
+                <div class="pacing-kicker">Thời lượng</div>
+                <div class="pacing-preset-group">${presetBtnsHtml}</div>
+              </div>
+              <div class="exam-pacing-stat">
+                <div class="pacing-kicker">TB đã dùng / câu</div>
+                <div id="exam-avg-per-q" class="pacing-avg-val pace-${initialSnap.paceState}">
+                  ${
+                    initialSnap.avgSec !== null
+                      ? `${formatTime(initialSnap.avgSec)} / câu`
+                      : elapsedSeconds > 0
+                      ? `${formatTime(elapsedSeconds)} (câu đầu)`
+                      : "00:00 / câu"
+                  }
+                </div>
+                <div id="exam-answered-meta" class="pacing-sub-meta">
+                  Đã làm ${initialSnap.answeredCount}/${totalQuestions} câu · Mục tiêu ${formatTime(initialSnap.targetPerQ)}/câu
+                </div>
+              </div>
+            </div>
+            <div class="exam-pacing-actions">
               <button id="btn-toggle-pause" class="btn btn-secondary btn-xs" type="button">
                 ${icon(paused ? "play" : "pause")} ${paused ? "Tiếp tục" : "Tạm dừng"}
               </button>
               <button id="btn-toggle-mode" class="btn btn-ghost btn-xs" type="button">${timedMode ? "Tắt bấm giờ" : "Bật bấm giờ"}</button>
+              <button id="btn-finish-exam" class="btn btn-primary btn-sm" type="button">Nộp bài &amp; Chấm điểm</button>
             </div>
-            <button id="btn-finish-exam" class="btn btn-primary btn-sm" type="button">Nộp bài &amp; Chấm điểm</button>
+            <div class="exam-pacing-track" aria-hidden="true">
+              <div id="exam-pacing-fill" class="exam-pacing-fill" style="width:${initialSnap.pctRemaining.toFixed(2)}%"></div>
+            </div>
           </div>
 
           <div class="q-nav-grid">${navBtns}</div>
@@ -284,6 +439,7 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
               lbl.classList.toggle("selected", Boolean(inp?.checked));
             });
             syncNavBtn(qid);
+            updatePacingUi();
             scheduleDraftSave();
           });
         });
@@ -291,7 +447,31 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           ta.addEventListener("input", () => {
             answers[ta.dataset.qid] = ta.value;
             syncNavBtn(ta.dataset.qid);
+            updatePacingUi();
             scheduleDraftSave();
+          });
+        });
+        root.querySelectorAll(".exam-sticky-bar .pacing-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mins = Number(btn.dataset.presetMin);
+            if (!EXAM_DURATION_PRESETS.includes(mins)) return;
+            selectedMinutes = mins;
+            selectedTotalSeconds = mins * 60;
+            remainingSeconds = selectedTotalSeconds;
+            elapsedSeconds = 0;
+            timedMode = true;
+            paused = false;
+            saveDurationPref(mins);
+            root.querySelectorAll(".exam-sticky-bar .pacing-preset-btn").forEach((b) => {
+              b.classList.toggle("active", Number(b.dataset.presetMin) === mins);
+            });
+            const pauseBtn = root.querySelector("#btn-toggle-pause");
+            if (pauseBtn) pauseBtn.innerHTML = `${icon("pause")} Tạm dừng`;
+            const modeBtn = root.querySelector("#btn-toggle-mode");
+            if (modeBtn) modeBtn.textContent = "Tắt bấm giờ";
+            updatePacingUi();
+            scheduleDraftSave();
+            showToast(`Đã đặt bộ đếm ngược ${mins} phút`);
           });
         });
         root.querySelectorAll(".btn-flag-q").forEach((btn) => {
@@ -311,13 +491,10 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
         root.querySelector("#btn-toggle-mode")?.addEventListener("click", (e) => {
           timedMode = !timedMode;
           e.currentTarget.textContent = timedMode ? "Tắt bấm giờ" : "Bật bấm giờ";
-          const timerEl = document.getElementById("exam-timer-val");
-          if (timerEl) {
-            timerEl.textContent = timedMode ? formatTime(remainingSeconds) : "Không bấm giờ";
-            timerEl.classList.toggle("urgent", timedMode && remainingSeconds <= 300);
-          }
+          updatePacingUi();
         });
         root.querySelector("#btn-finish-exam")?.addEventListener("click", enterGradingPhase);
+        updatePacingUi();
         return;
       }
 
@@ -404,6 +581,10 @@ export async function renderExamRoom(root, { courseId, examId, showToast, refres
           <div>
             <div style="font-size:0.82rem;color:var(--text-muted);">Điểm quy đổi chuẩn VNU (ĐHQGHN)</div>
             <div id="live-score-big" class="score-big">${live.vnu.score10.toFixed(2)} / 10.0 · ${escapeHtml(live.vnu.letter)} <span style="font-size:0.95rem;font-weight:600;">(GPA ${live.vnu.gpa4.toFixed(1)})</span></div>
+            <div style="font-size:0.79rem;color:var(--text-secondary);margin-top:4px;">
+              ⏱ Thời gian đã dùng: <strong>${formatTime(elapsedSeconds)}</strong> / ${selectedMinutes} phút ·
+              TB: <strong>${countAnsweredQuestions() > 0 ? formatTime(Math.round(elapsedSeconds / countAnsweredQuestions())) : "00:00"} / câu</strong>
+            </div>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             ${
