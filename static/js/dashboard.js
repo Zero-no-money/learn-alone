@@ -31,10 +31,20 @@ async function buildHeroHtml(courses) {
     course = courses.find((c) => c.firstLessonId) || courses[0];
     eyebrow = "Bắt đầu học";
     cta = "Học bài đầu tiên";
-    lessonTitle = course.title;
     href = course.firstLessonId
       ? `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(course.firstLessonId)}`
       : `#/course/${encodeURIComponent(course.id)}/exams`;
+    if (course.firstLessonId) {
+      try {
+        const firstData = await api.getLesson(course.id, course.firstLessonId);
+        lessonTitle = cleanLessonLabel(firstData?.lesson?.title);
+      } catch {
+        lessonTitle = "";
+      }
+    }
+    if (!lessonTitle) {
+      lessonTitle = cleanLessonLabel(course.lessons?.[0]?.title) || "Bài 1: Khởi động chương học";
+    }
   }
 
   const theme = getCourseTheme(course, courses.indexOf(course));
@@ -54,7 +64,19 @@ async function buildHeroHtml(courses) {
       </a>
       <div class="streak-card" aria-label="Chuỗi ngày học">
         <div class="streak-top">
-          <span class="streak-flame ${streak.current ? "is-lit" : ""}" aria-hidden="true">🔥</span>
+          <span class="streak-flame ${streak.current ? "is-lit" : ""}" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="la-flame-grad" x1="12" y1="22" x2="12" y2="2" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ea580c" />
+                  <stop offset="55%" stop-color="#f97316" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+              </defs>
+              <path d="M12 2c.7 3.2-1.8 4.9-1.2 7.4.3 1.2 1.4 2 2.4 1.6 1-.4 1.3-1.8.8-3.4 2.7 1.8 4.5 4.7 4.5 7.9A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.5c0-3.4 2.1-6.7 6.5-13.5Z" fill="url(#la-flame-grad)"/>
+              <path d="M12 13.5c1 1.4 2.2 2.6 2.2 4.3a2.2 2.2 0 1 1-4.4 0c0-1.6 1.1-2.9 2.2-4.3Z" fill="#fef08a"/>
+            </svg>
+          </span>
           <div><strong class="streak-count">${streak.current}</strong><span class="streak-unit"> ngày liên tiếp</span></div>
         </div>
         <div class="streak-week">
@@ -113,38 +135,53 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
 
               return `
                 <article class="card course-card" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
-                  <h2 class="course-title">${escapeHtml(c.title)}</h2>
+                  <div class="course-cover" style="background:${theme.mesh}">
+                    <svg class="course-cover-grid" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">
+                      <defs>
+                        <pattern id="cover-grid-${ci}" width="20" height="20" patternUnits="userSpaceOnUse">
+                          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
+                        </pattern>
+                      </defs>
+                      <rect width="320" height="80" fill="url(#cover-grid-${ci})"/>
+                      <path d="M 0 62 Q 95 18 190 48 T 320 22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+                      <circle cx="190" cy="48" r="3" fill="rgba(255,255,255,0.55)"/>
+                    </svg>
+                    <span class="course-cover-pill">${escapeHtml(theme.label)}</span>
+                  </div>
+                  <div class="course-card-body">
+                    <h2 class="course-title">${escapeHtml(c.title)}</h2>
 
-                  <div>
-                    <div class="progress-meta">
-                      <span>Tiến độ</span>
-                      <strong>${done}/${total} mục (${pct}%)</strong>
+                    <div>
+                      <div class="progress-meta">
+                        <span>Tiến độ</span>
+                        <strong>${done}/${total} mục (${pct}%)</strong>
+                      </div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
                     </div>
-                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-                  </div>
 
-                  <div class="course-metrics">
-                    <span style="font-size:0.78rem;color:var(--text-muted);">${c.lessonCount} bài · ${c.examCount} đề</span>
-                    ${
-                      best
-                        ? `<span class="${gradeTagClass(best.letter)}">${best.score10}/10 (${escapeHtml(best.letter)})</span>`
-                        : ""
-                    }
-                    ${
-                      openMistakes > 0
-                        ? `<span class="tag tag-danger">${openMistakes} lỗi cần ôn</span>`
-                        : ""
-                    }
-                  </div>
+                    <div class="course-metrics">
+                      <span style="font-size:0.78rem;color:var(--text-muted);">${c.lessonCount} bài · ${c.examCount} đề</span>
+                      ${
+                        best
+                          ? `<span class="${gradeTagClass(best.letter)}">${best.score10}/10 (${escapeHtml(best.letter)})</span>`
+                          : ""
+                      }
+                      ${
+                        openMistakes > 0
+                          ? `<span class="tag tag-danger">${openMistakes} lỗi cần ôn</span>`
+                          : ""
+                      }
+                    </div>
 
-                  <div class="card-actions">
-                    <a class="btn btn-primary btn-sm" href="${studyHref}">${icon("book")} Học bài</a>
-                    <a class="btn btn-secondary btn-sm" href="#/course/${encodeURIComponent(c.id)}/exams">${icon("clipboard")} Thi thử</a>
-                    ${
-                      openMistakes > 0
-                        ? `<a class="btn btn-ghost btn-sm" href="#/mistakes?courseId=${encodeURIComponent(c.id)}">Ôn lỗi</a>`
-                        : ""
-                    }
+                    <div class="card-actions">
+                      <a class="btn btn-primary btn-sm" href="${studyHref}">${icon("book")} Học bài</a>
+                      <a class="btn btn-secondary btn-sm" href="#/course/${encodeURIComponent(c.id)}/exams">${icon("clipboard")} Thi thử</a>
+                      ${
+                        openMistakes > 0
+                          ? `<a class="btn btn-ghost btn-sm" href="#/mistakes?courseId=${encodeURIComponent(c.id)}">Ôn lỗi</a>`
+                          : ""
+                      }
+                    </div>
                   </div>
                 </article>
               `;

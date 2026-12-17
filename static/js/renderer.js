@@ -132,7 +132,8 @@ function buildAlgoBlock(li) {
 
     const num = document.createElement("span");
     num.className = "algo-step-badge";
-    num.textContent = `Bước ${idx + 1}`;
+    num.textContent = `${idx + 1}`;
+    num.setAttribute("aria-label", `Bước ${idx + 1}`);
 
     const content = document.createElement("div");
     content.className = "algo-step-content";

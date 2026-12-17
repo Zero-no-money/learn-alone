@@ -56,7 +56,6 @@ export async function renderLessonView(
   let cramMode = localStorage.getItem("uet_cram_mode") === "1";
   const isMobileViewport = () => window.matchMedia("(max-width: 960px)").matches;
   let sectionObserver = null;
-  let scrollRaf = 0;
 
   try {
     const data = await api.getLesson(courseId, lessonId);
@@ -514,9 +513,6 @@ export async function renderLessonView(
               </button>
             </div>
           </div>
-          <div class="lesson-progress-track" aria-hidden="true">
-            <div id="lesson-progress-bar" class="lesson-progress-bar"></div>
-          </div>
         </header>
 
         <div class="lesson-body-grid">
@@ -603,7 +599,6 @@ export async function renderLessonView(
     const cramInput = root.querySelector("#cram-mode-toggle");
     const cramSwitchLabel = root.querySelector(".cram-switch");
     const cramBanner = root.querySelector("#cram-status-banner");
-    const progressBar = root.querySelector("#lesson-progress-bar");
 
     // Collapsible Left Sidebar (Desktop) & Slide-out Drawer (Mobile <= 960px)
     const mobileBackdrop = root.querySelector("#mobile-sidebar-backdrop");
@@ -699,23 +694,6 @@ export async function renderLessonView(
     lessonThemeBtn?.addEventListener("click", () => {
       document.getElementById("theme-toggle")?.click();
     });
-
-    // Smooth reading progress bar on Lesson topbar
-    const updateProgress = () => {
-      scrollRaf = 0;
-      if (!progressBar) return;
-      const doc = document.documentElement;
-      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      progressBar.classList.toggle("active", maxScroll > 40);
-    };
-    const onScroll = () => {
-      if (!scrollRaf) scrollRaf = window.requestAnimationFrame(updateProgress);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    updateProgress();
 
     // Sidebar lesson group accordion toggle
     root.querySelectorAll(".sb-group-toggle").forEach((btn) => {
@@ -1166,9 +1144,6 @@ export async function renderLessonView(
       document.body.classList.remove("in-lesson-view");
       document.body.classList.remove("mobile-drawer-locked");
       if (sectionObserver) sectionObserver.disconnect();
-      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
       window.removeEventListener("resize", handleViewportResize);
       window.removeEventListener("keydown", handleDrawerKeydown);
       window.removeEventListener("keydown", handleStudyShortcuts);

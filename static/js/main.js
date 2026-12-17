@@ -72,26 +72,37 @@ function setReadingProgressEnabled(enabled) {
   }
 
   let rafId = 0;
-  const update = () => {
+  let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  const applyBar = () => {
     rafId = 0;
-    const doc = document.documentElement;
-    const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    const ratio = cachedMaxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll)) : 0;
     bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    bar.classList.toggle("active", maxScroll > 40);
+    bar.classList.toggle("active", cachedMaxScroll > 40);
+  };
+
+  const recalcBounds = () => {
+    cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (!rafId) rafId = window.requestAnimationFrame(applyBar);
   };
 
   const onScroll = () => {
-    if (!rafId) rafId = window.requestAnimationFrame(update);
+    if (!rafId) rafId = window.requestAnimationFrame(applyBar);
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
-  update();
+  window.addEventListener("resize", recalcBounds, { passive: true });
+  let ro = null;
+  if ("ResizeObserver" in window) {
+    ro = new ResizeObserver(recalcBounds);
+    ro.observe(document.body);
+  }
+  applyBar();
 
   progressCleanup = () => {
     window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onScroll);
+    window.removeEventListener("resize", recalcBounds);
+    ro?.disconnect();
     if (rafId) window.cancelAnimationFrame(rafId);
   };
 }

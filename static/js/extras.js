@@ -6,21 +6,52 @@
 
 /* ---------- Subject colour themes ---------- */
 const THEME_PALETTE = [
-  { accent: "#6366f1", rgb: "99, 102, 241", label: "Indigo" },
-  { accent: "#10b981", rgb: "16, 185, 129", label: "Emerald" },
-  { accent: "#06b6d4", rgb: "6, 182, 212", label: "Cyan" },
-  { accent: "#f59e0b", rgb: "245, 158, 11", label: "Amber" },
-  { accent: "#f43f5e", rgb: "244, 63, 94", label: "Rose" },
-  { accent: "#a855f7", rgb: "168, 85, 247", label: "Violet" },
+  {
+    accent: "#4f46e5",
+    rgb: "79, 70, 229",
+    label: "Đại số · Chương 5",
+    mesh: "radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.72), transparent 55%), radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.65), transparent 55%), linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%)",
+  },
+  {
+    accent: "#0891b2",
+    rgb: "8, 145, 178",
+    label: "Đại số · Chương 6",
+    mesh: "radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.7), transparent 55%), radial-gradient(circle at 85% 70%, rgba(99, 102, 241, 0.62), transparent 55%), linear-gradient(135deg, #0f172a 0%, #1d4ed8 48%, #06b6d4 100%)",
+  },
+  {
+    accent: "#10b981",
+    rgb: "16, 185, 129",
+    label: "Khoa học máy tính",
+    mesh: "radial-gradient(circle at 18% 20%, rgba(52, 211, 153, 0.65), transparent 55%), radial-gradient(circle at 82% 80%, rgba(20, 184, 166, 0.6), transparent 55%), linear-gradient(135deg, #064e3b 0%, #059669 52%, #14b8a6 100%)",
+  },
+  {
+    accent: "#f59e0b",
+    rgb: "245, 158, 11",
+    label: "Toán & Thuật toán",
+    mesh: "radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.6), transparent 55%), linear-gradient(135deg, #451a03 0%, #b45309 50%, #f59e0b 100%)",
+  },
+  {
+    accent: "#f43f5e",
+    rgb: "244, 63, 94",
+    label: "Hệ thống",
+    mesh: "radial-gradient(circle at 20% 20%, rgba(251, 113, 133, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.58), transparent 55%), linear-gradient(135deg, #4c0519 0%, #be123c 50%, #f43f5e 100%)",
+  },
+  {
+    accent: "#a855f7",
+    rgb: "168, 85, 247",
+    label: "Chuyên đề",
+    mesh: "radial-gradient(circle at 20% 20%, rgba(192, 132, 252, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.6), transparent 55%), linear-gradient(135deg, #2e1065 0%, #6d28d9 50%, #a855f7 100%)",
+  },
 ];
 
 export function getCourseTheme(course, index = 0) {
   const id = String(course?.id || "").toLowerCase();
+  if (id.includes("ch6")) return THEME_PALETTE[1];
   if (id.startsWith("mat")) return THEME_PALETTE[0];
-  if (id.startsWith("int")) return THEME_PALETTE[1];
+  if (id.startsWith("int")) return THEME_PALETTE[2];
   let hash = 0;
   for (const ch of id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  return THEME_PALETTE[2 + ((hash + index) % (THEME_PALETTE.length - 2))];
+  return THEME_PALETTE[(hash + index) % THEME_PALETTE.length];
 }
 
 /* ---------- Streak & last visit ---------- */
@@ -114,6 +145,23 @@ if (pomo.day !== dayKey()) {
 }
 const pomoMounts = new Set();
 let pomoTimer = 0;
+let pomoDocClickBound = false;
+
+function syncPomoTimer() {
+  if (pomo.running && pomoMounts.size > 0) {
+    if (!pomoTimer) pomoTimer = setInterval(pomoTick, 1000);
+  } else if (pomoTimer) {
+    clearInterval(pomoTimer);
+    pomoTimer = 0;
+  }
+}
+
+function closeAllPomoPopovers() {
+  pomoMounts.forEach((m) => {
+    m.querySelector(".pomo-pop")?.classList.add("hidden");
+    m.querySelector(".pomo-btn")?.setAttribute("aria-expanded", "false");
+  });
+}
 
 function savePomo() {
   try {
@@ -170,10 +218,7 @@ function pomoTick() {
     switchMode(wasFocus ? "rest" : "focus");
   }
   pomoMounts.forEach((m) => (m.isConnected ? m.__render() : pomoMounts.delete(m)));
-  if (!pomoMounts.size && pomoTimer) {
-    clearInterval(pomoTimer);
-    pomoTimer = 0;
-  }
+  syncPomoTimer();
 }
 
 function pomoToggleRun() {
@@ -190,6 +235,10 @@ function pomoToggleRun() {
 
 export function mountPomodoro(host, { position = "append" } = {}) {
   if (!host) return;
+  if (!pomoDocClickBound) {
+    pomoDocClickBound = true;
+    document.addEventListener("click", closeAllPomoPopovers);
+  }
   const wrap = document.createElement("div");
   wrap.className = "pomo-widget";
   wrap.innerHTML = `
@@ -213,37 +262,48 @@ export function mountPomodoro(host, { position = "append" } = {}) {
 
   const btn = wrap.querySelector(".pomo-btn");
   const pop = wrap.querySelector(".pomo-pop");
-  const q = (s) => wrap.querySelector(s);
+  const timeEl = wrap.querySelector(".pomo-time");
+  const bigEl = wrap.querySelector(".pomo-big");
+  const startEl = wrap.querySelector(".pomo-start");
+  const sessionsEl = wrap.querySelector(".pomo-sessions");
+  const modeBtns = wrap.querySelectorAll("[data-mode]");
+  let lastSnap = "";
 
   wrap.__render = () => {
-    const t = fmtClock(currentRemaining());
-    q(".pomo-time").textContent = t;
-    q(".pomo-big").textContent = t;
-    q(".pomo-start").textContent = pomo.running ? "Tạm dừng" : "Bắt đầu";
+    const rem = currentRemaining();
+    const t = fmtClock(rem);
+    const total = POMO_MODES[pomo.mode].minutes * 60 * 1000;
+    const pct = Math.round((1 - rem / total) * 100);
+    const snap = `${t}|${pomo.running}|${pomo.mode}|${pomo.sessions}|${pct}`;
+    if (snap === lastSnap) return;
+    lastSnap = snap;
+
+    timeEl.textContent = t;
+    bigEl.textContent = t;
+    startEl.textContent = pomo.running ? "Tạm dừng" : "Bắt đầu";
     btn.classList.toggle("is-running", pomo.running);
     btn.classList.toggle("is-rest", pomo.mode === "rest");
-    wrap.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("is-active", b.dataset.mode === pomo.mode));
-    q(".pomo-sessions").textContent = `Hôm nay: ${pomo.sessions} phiên tập trung`;
-    const total = POMO_MODES[pomo.mode].minutes * 60 * 1000;
-    wrap.style.setProperty("--pomo-pct", `${Math.round((1 - currentRemaining() / total) * 100)}%`);
+    modeBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.mode === pomo.mode));
+    sessionsEl.textContent = `Hôm nay: ${pomo.sessions} phiên tập trung`;
+    wrap.style.setProperty("--pomo-pct", `${pct}%`);
   };
 
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
-    const open = pop.classList.toggle("hidden") === false;
-    btn.setAttribute("aria-expanded", String(open));
+    const wasHidden = pop.classList.contains("hidden");
+    closeAllPomoPopovers();
+    if (wasHidden) {
+      pop.classList.remove("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    }
   });
   pop.addEventListener("click", (e) => e.stopPropagation());
-  document.addEventListener("click", () => {
-    pop.classList.add("hidden");
-    btn.setAttribute("aria-expanded", "false");
-  });
-  q(".pomo-start").addEventListener("click", pomoToggleRun);
-  q(".pomo-reset").addEventListener("click", () => {
+  startEl.addEventListener("click", pomoToggleRun);
+  wrap.querySelector(".pomo-reset").addEventListener("click", () => {
     switchMode(pomo.mode);
     pomoTick();
   });
-  wrap.querySelectorAll("[data-mode]").forEach((b) =>
+  modeBtns.forEach((b) =>
     b.addEventListener("click", () => {
       switchMode(b.dataset.mode);
       pomoTick();
@@ -252,7 +312,7 @@ export function mountPomodoro(host, { position = "append" } = {}) {
 
   pomoMounts.add(wrap);
   wrap.__render();
-  if (!pomoTimer) pomoTimer = setInterval(pomoTick, 500);
+  syncPomoTimer();
 }
 
 /* ---------- Draggable dot-product diagram ---------- */

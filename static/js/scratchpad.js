@@ -24,8 +24,9 @@ export function initFloatingScratchpad() {
 
   const panel = document.createElement("aside");
   panel.id = "scratchpad-panel";
-  panel.className = "scratchpad-panel hidden";
+  panel.className = "scratchpad-panel";
   panel.setAttribute("aria-label", "Bảng nháp nhanh");
+  panel.setAttribute("aria-hidden", "true");
   panel.innerHTML = `
     <div class="spad-header" id="spad-drag-handle" title="Kéo để di chuyển bảng nháp">
       <div class="spad-title">${icon("edit3")} <span>Nháp nhanh</span></div>
@@ -105,52 +106,54 @@ export function initFloatingScratchpad() {
   });
 
   const setOpen = (open) => {
-    panel.classList.toggle("hidden", !open);
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
     fab.classList.toggle("is-active", open);
     if (open) {
       panel.classList.remove("is-minimized");
-      textarea?.focus();
+      setTimeout(() => textarea?.focus(), 90);
     }
   };
 
   fab.addEventListener("click", () => {
-    setOpen(panel.classList.contains("hidden"));
+    setOpen(!panel.classList.contains("is-open"));
   });
   closeBtn?.addEventListener("click", () => setOpen(false));
   minBtn?.addEventListener("click", () => {
     panel.classList.toggle("is-minimized");
   });
 
-  // Smooth drag support on desktop
-  let dragging = false;
-  let offsetX = 0;
-  let offsetY = 0;
-
+  // Smooth drag support on desktop (attach move/up listeners only while dragging)
   dragHandle?.addEventListener("pointerdown", (e) => {
     if (e.target.closest("button")) return;
     if (window.matchMedia("(max-width: 640px)").matches) return;
     const rect = panel.getBoundingClientRect();
-    dragging = true;
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
+    const offsetX = e.clientX - rect.left;
+    const offsetY = e.clientY - rect.top;
+    const panelW = panel.offsetWidth;
     panel.style.left = `${rect.left}px`;
     panel.style.top = `${rect.top}px`;
     panel.style.right = "auto";
     panel.style.bottom = "auto";
     dragHandle.setPointerCapture?.(e.pointerId);
-  });
 
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const maxX = Math.max(8, window.innerWidth - panel.offsetWidth - 8);
-    const maxY = Math.max(8, window.innerHeight - 48);
-    const nextX = Math.max(8, Math.min(maxX, e.clientX - offsetX));
-    const nextY = Math.max(8, Math.min(maxY, e.clientY - offsetY));
-    panel.style.left = `${nextX}px`;
-    panel.style.top = `${nextY}px`;
-  });
+    const onMove = (ev) => {
+      const maxX = Math.max(8, window.innerWidth - panelW - 8);
+      const maxY = Math.max(8, window.innerHeight - 48);
+      const nextX = Math.max(8, Math.min(maxX, ev.clientX - offsetX));
+      const nextY = Math.max(8, Math.min(maxY, ev.clientY - offsetY));
+      panel.style.left = `${nextX}px`;
+      panel.style.top = `${nextY}px`;
+    };
 
-  window.addEventListener("pointerup", () => {
-    dragging = false;
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
   });
 }
