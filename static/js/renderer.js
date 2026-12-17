@@ -109,13 +109,8 @@ function transformAcademicCallouts(container) {
       title.className = "callout-title";
       while (h3.firstChild) title.appendChild(h3.firstChild);
 
-      const pill = document.createElement("span");
-      pill.className = "callout-kind-pill";
-      pill.textContent = meta.label;
-
       header.appendChild(badge);
       header.appendChild(title);
-      header.appendChild(pill);
 
       const body = document.createElement("div");
       body.className = "callout-body";
@@ -199,24 +194,6 @@ export function enhanceAcademicDom(container) {
 
   // Scroll-triggered SVG stroke-dashoffset draw animations
   initSvgDrawAnimations(container);
-
-  // Bind cursor-tracking spotlight on cards & formula boxes
-  initCursorSpotlight(container);
-}
-
-export function initCursorSpotlight(container) {
-  if (!container) return;
-  const targets = container.querySelectorAll(".course-card, .callout-card, .diagram-card, .katex-box");
-  targets.forEach((el) => {
-    el.classList.add("spotlight-card");
-    if (el.dataset.spotlightBound === "1") return;
-    el.dataset.spotlightBound = "1";
-    el.addEventListener("pointermove", (e) => {
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--spot-x", `${(e.clientX - rect.left).toFixed(1)}px`);
-      el.style.setProperty("--spot-y", `${(e.clientY - rect.top).toFixed(1)}px`);
-    });
-  });
 }
 
 function enhanceKatexBoxes(container) {
@@ -224,7 +201,7 @@ function enhanceKatexBoxes(container) {
     if (disp.parentElement?.classList.contains("katex-box")) return;
     const rawLatex = disp.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim() || "";
     const box = document.createElement("div");
-    box.className = "katex-box spotlight-card";
+    box.className = "katex-box";
     disp.parentNode?.insertBefore(box, disp);
     box.appendChild(disp);
 

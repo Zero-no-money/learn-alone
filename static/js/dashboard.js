@@ -1,6 +1,6 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
-import { escapeHtml, initCursorSpotlight } from "./renderer.js";
+import { escapeHtml } from "./renderer.js";
 
 function gradeTagClass(letter) {
   if (!letter) return "tag";
@@ -127,7 +127,6 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     </div>`;
 
     const drawer = root.querySelector("#pdf-helper-drawer");
-    initCursorSpotlight(root);
     root.querySelector("#btn-toggle-helper")?.addEventListener("click", () => {
       drawer?.classList.toggle("hidden");
     });

@@ -26,6 +26,7 @@ export async function renderLessonView(
   root.innerHTML = `<div class="loading-box">Đang tải bài học...</div>`;
 
   let sectionObserver = null;
+  let taskbarCollapsed = localStorage.getItem("uet_taskbar_collapsed") === "1";
 
   try {
     const data = await api.getLesson(courseId, lessonId);
@@ -77,12 +78,18 @@ export async function renderLessonView(
       }
     };
 
+    const secTitleById = Object.fromEntries((lesson.sections || []).map((s) => [s.id, s.title]));
+
     const setActiveSectionPill = (secId) => {
       if (!secId) return;
       activeSectionId = secId;
       root.querySelectorAll(".taskbar-sec-pill").forEach((pill) => {
         pill.classList.toggle("active", pill.dataset.secId === secId);
       });
+      const compactSec = root.querySelector("#taskbar-compact-sec");
+      if (compactSec && secTitleById[secId]) {
+        compactSec.textContent = secTitleById[secId];
+      }
     };
 
     const lessonTabsHtml = lessonsList
@@ -381,25 +388,54 @@ export async function renderLessonView(
           </nav>`
         : "";
 
+    const curShortTitle = shortTabTitle(lesson.title, Math.max(0, currentIdx));
+    const curSecTitle = secTitleById[activeSectionId] || "";
+
     root.innerHTML = `
       <div class="lesson-page">
-        <nav class="lesson-taskbar" aria-label="Thanh tác vụ bài học">
-          <div class="taskbar-primary">
-            <a class="taskbar-back" href="#/" title="Quay lại danh sách môn học">
-              ${icon("arrowLeft")} <span>Môn học</span>
-            </a>
-            <span class="taskbar-divider" aria-hidden="true"></span>
-            <div class="taskbar-lessons">
-              <div class="taskbar-active-bar" aria-hidden="true"></div>
-              ${lessonTabsHtml}
+        <nav id="lesson-taskbar" class="lesson-taskbar ${taskbarCollapsed ? "is-collapsed" : ""}" aria-label="Thanh tác vụ bài học">
+          <div class="taskbar-compact">
+            <div class="taskbar-compact-left">
+              <a class="taskbar-back" href="#/" title="Quay lại danh sách môn học">
+                ${icon("arrowLeft")} <span>Môn học</span>
+              </a>
+              <span class="taskbar-divider" aria-hidden="true"></span>
+              <span class="taskbar-compact-title">${escapeHtml(curShortTitle)}</span>
+              ${curSecTitle ? `<span style="color:var(--text-muted);">·</span><span id="taskbar-compact-sec" class="taskbar-compact-sec">${escapeHtml(curSecTitle)}</span>` : ""}
             </div>
             <div class="taskbar-actions">
-              <a class="btn btn-primary btn-xs" href="#/course/${encodeURIComponent(courseId)}/exams">
-                ${icon("clipboard")} Luyện đề thi
+              <a class="btn btn-secondary btn-xs" href="#/course/${encodeURIComponent(courseId)}/exams">
+                ${icon("clipboard")} Thi thử
               </a>
+              <button id="btn-expand-taskbar" class="taskbar-toggle-btn" type="button" aria-expanded="false" title="Mở thanh bài học">
+                ${icon("chevronDown")} <span>Mở thanh bài học</span>
+              </button>
             </div>
           </div>
-          ${sectionPillsHtml}
+
+          <div class="taskbar-expanded-wrap">
+            <div class="taskbar-expanded-inner">
+              <div class="taskbar-primary">
+                <a class="taskbar-back" href="#/" title="Quay lại danh sách môn học">
+                  ${icon("arrowLeft")} <span>Môn học</span>
+                </a>
+                <span class="taskbar-divider" aria-hidden="true"></span>
+                <div class="taskbar-lessons">
+                  <div class="taskbar-active-bar" aria-hidden="true"></div>
+                  ${lessonTabsHtml}
+                </div>
+                <div class="taskbar-actions">
+                  <a class="btn btn-primary btn-xs" href="#/course/${encodeURIComponent(courseId)}/exams">
+                    ${icon("clipboard")} Luyện đề thi
+                  </a>
+                  <button id="btn-collapse-taskbar" class="taskbar-toggle-btn" type="button" aria-expanded="true" title="Thu gọn thanh tác vụ">
+                    ${icon("chevronUp")} <span>Thu gọn</span>
+                  </button>
+                </div>
+              </div>
+              ${sectionPillsHtml}
+            </div>
+          </div>
         </nav>
 
         <div class="lesson-main page-enter">
@@ -420,7 +456,23 @@ export async function renderLessonView(
     await renderMermaidDiagrams(root);
 
     // Position sliding horizontal active bar under current lesson tab
-    window.requestAnimationFrame(() => syncTaskbarBar(true));
+    if (!taskbarCollapsed) {
+      window.requestAnimationFrame(() => syncTaskbarBar(true));
+    }
+
+    // Collapse / Expand Top Taskbar (persisted in localStorage)
+    const taskbarEl = root.querySelector("#lesson-taskbar");
+    root.querySelector("#btn-collapse-taskbar")?.addEventListener("click", () => {
+      taskbarCollapsed = true;
+      localStorage.setItem("uet_taskbar_collapsed", "1");
+      taskbarEl?.classList.add("is-collapsed");
+    });
+    root.querySelector("#btn-expand-taskbar")?.addEventListener("click", () => {
+      taskbarCollapsed = false;
+      localStorage.setItem("uet_taskbar_collapsed", "0");
+      taskbarEl?.classList.remove("is-collapsed");
+      window.requestAnimationFrame(() => syncTaskbarBar(false));
+    });
 
     const handleResize = () => syncTaskbarBar(false);
     window.addEventListener("resize", handleResize);

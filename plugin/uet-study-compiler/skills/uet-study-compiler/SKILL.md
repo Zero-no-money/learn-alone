@@ -55,11 +55,11 @@ Mọi bài học biên soạn mới hoặc viết lại **bắt buộc tuân th�
      ```
      *(Luôn để 1 dòng trống sau `</summary>` và trước `</details>` để Markdown và LaTeX bên trong render chuẩn xác.)*
 
-3. **Cấu trúc cố định cho mỗi mục nhỏ (`### ...`) — BẮT BUỘC có Ví dụ đặc trưng:**
-   - 🎯 **Bản chất:** 1 câu ngắn gọn giải thích khái niệm/định lý này dùng để làm gì.
-   - 📐 **Công thức / Thuật toán:** Khối toán học `$$...$$` hoặc quy trình giải từng bước (`Bước 1 → Bước 2 → Bước 3`).
-   - 💡 **Ví dụ đặc trưng:** 1 (hoặc vài) ví dụ số liệu cụ thể, giải ngắn gọn 2–3 bước ngay bên dưới để sinh viên hiểu ngay cách dùng công thức/định lý.
-   - ⚠️ **Bẫy hay gặp:** 1–2 gạch đầu dòng chỉ đúng lỗi sinh viên hay mắc khi làm bài.
+3. **Cấu trúc cố định cho mỗi mục nhỏ (`### ...`) — BẮT BUỘC có Ví dụ đặc trưng & KHÔNG dùng emoji làm gạch đầu dòng:**
+   - **Bản chất:** 1 câu ngắn gọn giải thích khái niệm/định lý này dùng để làm gì.
+   - **Công thức / Thuật toán:** Khối toán học `$$...$$` hoặc quy trình giải từng bước (`Bước 1 → Bước 2 → Bước 3`).
+   - **Ví dụ đặc trưng:** 1 (hoặc vài) ví dụ số liệu cụ thể, giải ngắn gọn 2–3 bước ngay bên dưới để sinh viên hiểu ngay cách dùng công thức/định lý.
+   - **Bẫy hay gặp:** 1–2 gạch đầu dòng chỉ đúng lỗi sinh viên hay mắc khi làm bài.
 
 4. **An toàn cú pháp LaTeX trong JSON:**
    - Mọi lệnh LaTeX bắt đầu bằng `\t`, `\b`, `\f`, `\r`, `\n` (`\\times`, `\\to`, `\\text`, `\\theta`, `\\begin`, `\\mathbf`, `\\frac`, `\\right`, `\\mathbb`, `\\ne`) **bắt buộc phải thoát dấu gạch chéo kép (`\\\\`)** trong JSON để không bị biến thành ký tự điều khiển Tab/Backspace/FormFeed.
