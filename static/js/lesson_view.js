@@ -10,6 +10,7 @@ import {
   renderMermaidDiagrams,
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
+import { celebrate, mountPomodoro, touchStudyDay } from "./extras.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
 const MASTERY_CYCLE = ["none", "urgent", "okay", "mastered"];
@@ -688,6 +689,7 @@ export async function renderLessonView(
 
     // Lesson header theme toggle button (delegates to global #theme-toggle so theme state stays unified)
     const lessonThemeBtn = root.querySelector("#lesson-theme-toggle");
+    mountPomodoro(root.querySelector(".lesson-topbar-right"), { position: "prepend" });
     const syncLessonThemeBtn = () => {
       if (!lessonThemeBtn) return;
       const dark = document.documentElement.getAttribute("data-theme") !== "light";
@@ -748,6 +750,12 @@ export async function renderLessonView(
       const trackEl = root.querySelector("#sb-mastery-track");
       if (pctEl) pctEl.textContent = `${stats.pct}% (${stats.mastered}/${stats.total})`;
       if (fillEl) fillEl.style.width = `${stats.pct}%`;
+      [fillEl, pctEl].forEach((el) => {
+        if (!el) return;
+        el.classList.remove("mastery-bump");
+        void el.offsetWidth;
+        el.classList.add("mastery-bump");
+      });
       if (trackEl) trackEl.setAttribute("aria-valuenow", String(stats.pct));
 
       const targetLessons = changedLid
@@ -758,6 +766,7 @@ export async function renderLessonView(
         const cntEl = root.querySelector(`[data-count-lid="${CSS.escape(l.id)}"]`);
         if (cntEl) cntEl.textContent = `${masteredCnt}/${l.sectionCount}`;
       });
+      return stats;
     };
 
     const applyMasteryStateToDot = (btn, nextState) => {
@@ -959,7 +968,15 @@ export async function renderLessonView(
             saveMasteryMap(masteryMap);
             if (dotBtn) applyMasteryStateToDot(dotBtn, "none");
           }
-          refreshMasteryProgressUi(lesson.id);
+          const stats = refreshMasteryProgressUi(lesson.id);
+          if (nextCompleted) {
+            touchStudyDay();
+            celebrate(
+              stats.total && stats.mastered >= stats.total
+                ? "Tuyệt vời! Bạn đã thành thạo toàn bộ chương này (100%)"
+                : `Hoàn thành mục này! Thành thạo ${stats.pct}% (${stats.mastered}/${stats.total})`
+            );
+          }
         } catch (e) {
           btn.classList.toggle("is-done", !nextCompleted);
           btn.setAttribute("aria-pressed", String(!nextCompleted));

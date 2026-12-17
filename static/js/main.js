@@ -7,6 +7,7 @@ import { renderMistakesView } from "./mistakes_view.js";
 import { initLightbox } from "./renderer.js";
 import { initFloatingScratchpad } from "./scratchpad.js";
 import { initGlobalSearchPalette } from "./search_palette.js";
+import { mountPomodoro, recordVisit } from "./extras.js";
 
 let currentCleanup = null;
 let progressCleanup = null;
@@ -137,6 +138,7 @@ async function route() {
 
   if (parts[0] === "course" && parts[1] && parts[2] === "lesson" && parts[3]) {
     setActiveNav("dashboard");
+    recordVisit({ courseId: parts[1], lessonId: parts[3], sectionId: params.get("section") || "" });
     await renderLessonView(app, {
       ...shared,
       courseId: parts[1],
@@ -175,6 +177,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initLightbox();
   initGlobalSearchPalette();
   initFloatingScratchpad();
+  mountPomodoro(document.querySelector(".topnav"), { position: "prepend" });
   refreshMistakeBadge();
   route();
 });

@@ -1,6 +1,69 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
 import { escapeHtml } from "./renderer.js";
+import { getCourseTheme, getLastVisit, getStreakInfo } from "./extras.js";
+
+function cleanLessonLabel(title) {
+  return String(title || "")
+    .replace(/\s*\(\s*\d+(?:\.\d+)?(?:\s*[–—&-]\s*\d+(?:\.\d+)?)?\s*\)\s*$/, "")
+    .trim();
+}
+
+async function buildHeroHtml(courses) {
+  if (!courses.length) return "";
+  const last = getLastVisit();
+  let course = last ? courses.find((c) => c.id === last.courseId) : null;
+  let lessonTitle = "";
+  let href = "";
+  let eyebrow = "Tiếp tục học ngay";
+  let cta = "Tiếp tục";
+
+  if (course && last) {
+    href = `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(last.lessonId)}${last.sectionId ? `?section=${encodeURIComponent(last.sectionId)}` : ""}`;
+    try {
+      const data = await api.getLesson(course.id, last.lessonId);
+      lessonTitle = cleanLessonLabel(data?.lesson?.title);
+    } catch {
+      course = null;
+    }
+  }
+  if (!course) {
+    course = courses.find((c) => c.firstLessonId) || courses[0];
+    eyebrow = "Bắt đầu học";
+    cta = "Học bài đầu tiên";
+    lessonTitle = course.title;
+    href = course.firstLessonId
+      ? `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(course.firstLessonId)}`
+      : `#/course/${encodeURIComponent(course.id)}/exams`;
+  }
+
+  const theme = getCourseTheme(course, courses.indexOf(course));
+  const total = course.sectionCount || 0;
+  const done = typeof course.completedActiveSectionsCount === "number" ? course.completedActiveSectionsCount : 0;
+  const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
+  const streak = getStreakInfo();
+
+  return `
+    <section class="home-hero" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
+      <a class="hero-continue" href="${href}">
+        <span class="hero-eyebrow">${eyebrow}</span>
+        <strong class="hero-title">${escapeHtml(lessonTitle)}</strong>
+        <span class="hero-sub">${escapeHtml(course.title)}</span>
+        <span class="hero-progress"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
+        <span class="hero-foot"><span>${done}/${total} mục · ${pct}%</span><span class="hero-cta">${cta} →</span></span>
+      </a>
+      <div class="streak-card" aria-label="Chuỗi ngày học">
+        <div class="streak-top">
+          <span class="streak-flame ${streak.current ? "is-lit" : ""}" aria-hidden="true">🔥</span>
+          <div><strong class="streak-count">${streak.current}</strong><span class="streak-unit"> ngày liên tiếp</span></div>
+        </div>
+        <div class="streak-week">
+          ${streak.week.map((d) => `<span class="streak-day ${d.done ? "is-done" : ""} ${d.today ? "is-today" : ""}"><i></i>${d.label}</span>`).join("")}
+        </div>
+        <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi 👏" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi!" : "Mở một bài để bắt đầu chuỗi"}</span>
+      </div>
+    </section>`;
+}
 
 function gradeTagClass(letter) {
   if (!letter) return "tag";
@@ -32,7 +95,8 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     const cardsHtml = courses.length
       ? `<div class="course-grid">
           ${courses
-            .map((c) => {
+            .map((c, ci) => {
+              const theme = getCourseTheme(c, ci);
               const prog = c.progress || {};
               const done =
                 typeof c.completedActiveSectionsCount === "number"
@@ -48,7 +112,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
                 : `#/course/${encodeURIComponent(c.id)}/exams`;
 
               return `
-                <article class="card course-card">
+                <article class="card course-card" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
                   <h2 class="course-title">${escapeHtml(c.title)}</h2>
 
                   <div>
@@ -89,10 +153,13 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
         </div>`
       : `<div class="empty-box">Chưa có môn học nào. Bấm <strong>Thêm tài liệu</strong> để lấy câu lệnh biên soạn.</div>`;
 
+    const heroHtml = await buildHeroHtml(courses).catch(() => "");
+
     const promptCompile = `Biên soạn Môn [TÊN MÔN, vd: Đại Số / Tư Duy Tính Toán] từ tài liệu đính kèm vào Learn Alone (chuẩn cô đọng, có ví dụ đặc trưng, bảng đối chiếu nhanh, minh họa SVG và đề luyện tập thang 10).`;
     const promptWeak = `Tạo 1 đề luyện tập thang 10 trong Learn Alone tập trung vào các lỗi mình hay sai trong Sổ lỗi sai.`;
 
     root.innerHTML = `<div class="page-enter">
+      ${heroHtml}
       <div class="page-header">
         <div>
           <h1>Môn học</h1>

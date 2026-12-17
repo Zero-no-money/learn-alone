@@ -48,6 +48,21 @@
             }
           ],
           "caption": "Trực giác hình học: tích vô hướng bằng 0 tương đương vuông góc (Pythagoras), và mọi ma trận A đều tách miền nguồn/miền đích thành hai cặp không gian con trực giao."
+        },
+        {
+          "id": "diag-ch6-dot-drag",
+          "title": "Thực hành: kéo vector để xem tích vô hướng thay đổi",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Kéo đầu mút u, v hoặc trượt góc",
+              "badge": "u · v = ‖u‖‖v‖cos θ",
+              "interactive": "dot-drag",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"></svg>"
+            }
+          ],
+          "caption": "Kéo hai chấm tròn (hoặc dùng thanh trượt góc): tích vô hướng bằng 0 đúng lúc hai vector vuông góc, âm khi góc tù. Đường nét đứt là hình chiếu của v lên u."
         }
       ],
       "examTips": [

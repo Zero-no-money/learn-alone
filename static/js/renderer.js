@@ -6,6 +6,7 @@ import {
   matchExampleGenerator,
 } from "./example_generators.js";
 import { icon } from "./icons.js";
+import { initDotProductDiagrams } from "./extras.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
 
@@ -774,6 +775,7 @@ export function enhanceAcademicDom(container) {
 
   // Interactive SVG controls (real-time λ range slider on ℝ² eigen diagram)
   initInteractiveEigenDiagrams(container);
+  initDotProductDiagrams(container);
 }
 
 function enhanceKatexBoxes(container) {
