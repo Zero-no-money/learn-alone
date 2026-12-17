@@ -821,7 +821,7 @@ export function attachCardTiltSpotlight(root) {
       const py = Math.min(1, Math.max(0, (lastY - rect.top) / rect.height));
       card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
       card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-      if (!reduceMotion) {
+      if (!reduceMotion && !card.classList.contains("subject-card")) {
         const rx = (0.5 - py) * 5.2; // subtle +-2.6deg
         const ry = (px - 0.5) * 6.0; // subtle +-3.0deg
         card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);

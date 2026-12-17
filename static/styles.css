@@ -4,6 +4,10 @@
    harmonized Light/Dark themes, interactive study & exam tools.
    ========================================================================== */
 
+html {
+  scroll-padding-top: 74px;
+}
+
 :root,
 [data-theme="dark"] {
   --bg: #0b0c0e;
@@ -6168,12 +6172,13 @@ body.mobile-drawer-locked {
 
 /* 1. Above-the-Fold Vertical Rhythm (1440x900 shows Hero + Môn học + Luyện thi tổng hợp) */
 body:not(.in-lesson-view) .app-shell {
-  padding-top: 16px;
+  padding-top: 34px;
   padding-bottom: 120px;
 }
 .home-hero {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   gap: 12px;
+  scroll-margin-top: 78px;
 }
 .hero-continue {
   padding: 13px 20px;
@@ -6186,7 +6191,10 @@ body:not(.in-lesson-view) .app-shell {
   font-size: 1.5rem;
 }
 .dashboard-section-header {
-  margin-bottom: 10px;
+  margin-top: 20px;
+  padding-top: 6px;
+  margin-bottom: 16px;
+  scroll-margin-top: 78px;
 }
 .dashboard-section-title {
   font-size: 1.22rem;
@@ -6204,8 +6212,9 @@ body:not(.in-lesson-view) .app-shell {
   padding: 18px 20px;
 }
 .combined-section {
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: 22px;
+  padding-top: 16px;
+  scroll-margin-top: 78px;
 }
 .combined-empty-card {
   padding: 12px 18px;
@@ -6394,9 +6403,9 @@ body:not(.in-lesson-view) .app-shell {
 
 /* 6. Notebook Mode: Crisp Ruled Graph Paper + Classic Navy Linen Hardcover (#1E3A5F) + Cream Label */
 [data-theme="notebook"] body:not(.in-lesson-view) .app-shell {
-  margin-top: 16px;
+  margin-top: 24px;
   margin-bottom: 64px;
-  padding-top: 22px;
+  padding-top: 38px;
   padding-bottom: 104px;
 }
 [data-theme="notebook"] .app-shell,
@@ -7105,7 +7114,9 @@ body.in-lesson-view .reading-progress-track {
 
 /* 2. Paperclip Clearance & Crisp Dashed "+ Thêm môn học mới" Card */
 [data-theme="notebook"] .dashboard-section-header {
-  margin-bottom: 20px;
+  margin-top: 22px;
+  padding-top: 6px;
+  margin-bottom: 18px;
 }
 [data-theme="notebook"] .subject-paperclip {
   top: -10px;
@@ -7411,53 +7422,65 @@ body.in-lesson-view .reading-progress-track {
   color: rgba(92, 61, 12, 0.56);
 }
 
-/* 4. Tactile Subject Book Cover: 3D Page-Peek, Gold Foil Emboss & Bottom Bookmark */
+/* 4. Tactile Subject Book Cover: 100% Flush Cover + Crisp 3px Page Edge + Hover Lift */
 .subject-book-wrap {
   position: relative;
-  perspective: 1200px;
-  margin-bottom: 14px;
+  height: 100%;
+  margin-bottom: 0;
 }
 .book-pages-edge {
   position: absolute;
-  top: 7px;
-  bottom: 7px;
-  right: 2px;
-  width: 18px;
-  border-radius: 0 9px 9px 0;
+  inset: 3px -3px -3px 6px;
+  border-radius: 5px 12px 12px 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 2px 4px 10px -4px rgba(0, 0, 0, 0.25);
+  z-index: 0;
+  transform: translate(0, 0);
+  transition: transform 0.28s var(--ease-out-expo), opacity 0.24s ease;
+  pointer-events: none;
+}
+[data-theme="light"] .book-pages-edge {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-color: #cbd5e1;
+  box-shadow: 2px 4px 10px -4px rgba(15, 23, 42, 0.14);
+}
+[data-theme="notebook"] .book-pages-edge {
   background:
     repeating-linear-gradient(
       90deg,
-      #f8f6ef 0px,
-      #f8f6ef 2px,
-      #dfd9ca 2px,
-      #dfd9ca 3px
+      #f8f5ec 0px,
+      #f8f5ec 2px,
+      #e2dac8 2px,
+      #e2dac8 3px
     );
-  border: 1px solid #d4cbb8;
-  box-shadow: 4px 8px 16px -6px rgba(0, 0, 0, 0.28);
-  z-index: 0;
-  transform: translateX(0);
-  transition: transform 0.34s var(--ease-out-expo), opacity 0.28s ease;
-  pointer-events: none;
+  border: 1px solid #cfc4ae;
+  box-shadow: 2px 5px 12px -4px rgba(44, 42, 41, 0.26);
 }
 .subject-book-wrap .subject-card {
   position: relative;
   z-index: 2;
+  width: 100%;
   height: 100%;
   transform-origin: left center;
-  transform: perspective(1150px)
-    rotateX(var(--rx, 0deg))
-    rotateY(calc(var(--ry, 0deg) + var(--book-ry, 0deg)))
-    translateY(0);
+  transform: perspective(1200px) rotateY(0deg) translateY(0);
   overflow: visible;
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s var(--ease-out-expo),
+    border-color 0.22s ease;
 }
 .subject-book-wrap:hover .subject-card {
-  --book-ry: -7deg;
+  transform: perspective(1200px) rotateY(-3deg) translateY(-2px);
   box-shadow:
-    -4px 0 12px rgba(0, 0, 0, 0.18),
-    14px 18px 34px -14px rgba(0, 0, 0, 0.44);
+    -3px 0 10px rgba(0, 0, 0, 0.14),
+    10px 16px 30px -12px rgba(0, 0, 0, 0.38);
+}
+[data-theme="notebook"] .subject-book-wrap:hover .subject-card {
+  background-color: #1e3a5f;
 }
 .subject-book-wrap:hover .book-pages-edge {
-  transform: translateX(7px);
+  transform: translate(2px, 1px);
 }
 
 /* Bottom Silk Bookmark Tail */
