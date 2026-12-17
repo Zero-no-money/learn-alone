@@ -36,7 +36,7 @@ export function applyTheme(theme) {
   if (meta) {
     meta.setAttribute(
       "content",
-      next === "dark" ? "#09090b" : next === "notebook" ? "#fcf9f2" : "#f8fafc"
+      next === "dark" ? "#0b0c0e" : next === "notebook" ? "#efece6" : "#f6f8fa"
     );
   }
   window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));
@@ -82,38 +82,13 @@ export function setDefaultCloze(enabled) {
   );
 }
 
-function ensureNotebookDeskOrnament() {
-  if (document.getElementById("notebook-desk-ornament")) return;
-  const el = document.createElement("div");
-  el.id = "notebook-desk-ornament";
-  el.className = "notebook-desk-ornament";
-  el.setAttribute("aria-hidden", "true");
-  el.innerHTML = `
-    <svg class="nb-ruler" width="210" height="34" viewBox="0 0 210 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="1" y="1" width="208" height="32" rx="4" fill="#fde68a" fill-opacity="0.72" stroke="#d97706" stroke-width="1.2"/>
-      <path d="M14 1v10 M24 1v6 M34 1v10 M44 1v6 M54 1v10 M64 1v6 M74 1v10 M84 1v6 M94 1v10 M104 1v6 M114 1v10 M124 1v6 M134 1v10 M144 1v6 M154 1v10 M164 1v6 M174 1v10 M184 1v6 M194 1v10" stroke="#92400e" stroke-width="1.1"/>
-      <text x="12" y="25" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#78350f">0    1    2    3    4    5    6    7    8    9</text>
-    </svg>
-    <svg class="nb-pencil" width="176" height="22" viewBox="0 0 176 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="16" height="14" rx="3" fill="#fda4af" stroke="#be123c" stroke-width="1"/>
-      <rect x="18" y="4" width="9" height="14" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
-      <rect x="27" y="4" width="118" height="14" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
-      <line x1="27" y1="9" x2="145" y2="9" stroke="#fcd34d" stroke-width="1.4"/>
-      <line x1="27" y1="13" x2="145" y2="13" stroke="#d97706" stroke-width="1.2"/>
-      <polygon points="145,4 172,11 145,18" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
-      <polygon points="164,8.9 172,11 164,13.1" fill="#1e293b"/>
-    </svg>
-  `;
-  document.body.appendChild(el);
-}
-
 let settingsInitialized = false;
 
 export function initSettingsSystem() {
   if (!settingsInitialized) {
     settingsInitialized = true;
     applyTheme(getTheme());
-    ensureNotebookDeskOrnament();
+    document.getElementById("notebook-desk-ornament")?.remove();
     document.addEventListener("click", (e) => {
       const trigger = e.target.closest('[data-open-settings="1"]');
       if (trigger) {
@@ -150,19 +125,19 @@ export function openSettingsModal(initialTab = "theme") {
         {
           id: "light",
           title: "Light Mode",
-          desc: "Nền ngọc trai #F8FAFC lưới chấm mịn dịu mắt",
+          desc: "Phong cách Notion & Stripe — nền xám ngọc trai #F6F8FA, thẻ trắng tinh sắc nét",
           previewClass: "preview-light",
         },
         {
           id: "dark",
           title: "Dark Mode",
-          desc: "Nền tối sâu #09090B chuẩn Linear, dịu mắt ban đêm",
+          desc: "Phong cách Linear — nền đen ánh than #0B0C0E, quầng sáng chàm, viền mảnh",
           previewClass: "preview-dark",
         },
         {
           id: "notebook",
           title: "Notebook Mode",
-          desc: "Cuốn sổ kẻ ô ly kèm bút chì, thước kẻ sinh động",
+          desc: "Phong cách Bear & Craft — giấy ngà xếp lớp #FAF8F5, gáy sổ Moleskine tinh tế",
           previewClass: "preview-notebook",
         },
       ];
