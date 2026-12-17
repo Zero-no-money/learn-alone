@@ -6,7 +6,7 @@ Nền tảng tự học và luyện thi chuẩn đại học chạy **100% Stati
 - **Bố cục bài học 4 khối rõ ràng:** Cốt lõi & Công thức (KaTeX + nút Copy LaTeX), Thuật toán giải nhanh từng bước, Ví dụ đặc trưng tương tác (Active Recall ẩn/hiện gợi ý & lời giải + đổi số luyện thêm), Bẫy hay gặp (ghim trực tiếp vào Sổ lỗi sai).
 - **Minh họa hình học SVG tương tác:** Đồng bộ chế độ Sáng/Tối, thanh trượt trị riêng $\lambda$ co giãn/đảo chiều vector $A\mathbf{u} = \lambda\mathbf{u}$ theo thời gian thực.
 - **Tối ưu hóa ôn thi:**
-  - Chế độ **⚡ Trước giờ G** giúp lướt nhanh công thức, thuật toán và bẫy hay gặp.
+  - Chế độ **Learn Only** giúp lướt nhanh công thức, thuật toán và bẫy hay gặp.
   - Chấm màu mức độ thành thạo 4 trạng thái (Chưa học → Cần ôn gấp → Tạm ổn → Thành thạo) cùng thanh tiến độ `%` trên Sidebar, lưu trực tiếp trên `localStorage`.
   - **Bảng đối chiếu nhanh** phân biệt khái niệm dễ nhầm cuối mỗi bài học.
   - **Phòng luyện đề thi** kèm **Pacing Timer (45p / 60p / 90p)**, đo thời gian trung bình trên từng câu, chấm điểm theo biểu điểm thang 10.0 & quy đổi điểm chữ, và **Sổ lỗi sai** lưu bền vững trên trình duyệt.

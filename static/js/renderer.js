@@ -264,7 +264,7 @@ function buildExampleBlock(li, leadStrong, topicTitle = "") {
 
     const cramHint = document.createElement("div");
     cramHint.className = "cram-hidden-note";
-    cramHint.textContent = "Đã ẩn lời giải chi tiết trong Chế độ Trước giờ G";
+    cramHint.textContent = "Đã ẩn lời giải chi tiết trong chế độ Learn Only";
     solWrap.appendChild(cramHint);
 
     card.appendChild(solWrap);

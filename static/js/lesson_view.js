@@ -36,6 +36,12 @@ function saveMasteryMap(map) {
   }
 }
 
+function cleanTaskbarTitle(title) {
+  return String(title || "")
+    .replace(/\s*\(\s*\d+(?:\.\d+)?(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*\)\s*$/g, "")
+    .trim();
+}
+
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
@@ -135,7 +141,7 @@ export async function renderLessonView(
                 ${icon("chevronRight")}
               </button>
               <a class="sb-group-link" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
-                ${escapeHtml(l.title)}
+                ${escapeHtml(cleanTaskbarTitle(l.title))}
               </a>
               <span class="sb-group-count" data-count-lid="${escapeHtml(l.id)}">${secsMastered}/${l.sectionCount}</span>
             </div>
@@ -442,7 +448,7 @@ export async function renderLessonView(
               prevLesson
                 ? `<a class="pager-card prev" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(prevLesson.id)}">
                      <span class="pager-kicker">← Bài trước</span>
-                     <span class="pager-title">${escapeHtml(prevLesson.title)}</span>
+                     <span class="pager-title">${escapeHtml(cleanTaskbarTitle(prevLesson.title))}</span>
                    </a>`
                 : `<div></div>`
             }
@@ -450,7 +456,7 @@ export async function renderLessonView(
               nextLesson
                 ? `<a class="pager-card next" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(nextLesson.id)}">
                      <span class="pager-kicker">Bài tiếp theo →</span>
-                     <span class="pager-title">${escapeHtml(nextLesson.title)}</span>
+                     <span class="pager-title">${escapeHtml(cleanTaskbarTitle(nextLesson.title))}</span>
                    </a>`
                 : `<div></div>`
             }
@@ -474,14 +480,14 @@ export async function renderLessonView(
                 ${icon("arrowLeft")} <span>Môn học</span>
               </a>
               <span class="topbar-sep" aria-hidden="true">/</span>
-              <span class="lesson-topbar-title" title="${escapeHtml(lesson.title)}">${escapeHtml(lesson.title)}</span>
+              <span class="lesson-topbar-title" title="${escapeHtml(cleanTaskbarTitle(lesson.title))}">${escapeHtml(cleanTaskbarTitle(lesson.title))}</span>
             </div>
 
             <div class="lesson-topbar-right">
-              <label class="cram-switch ${cramMode ? "is-on" : ""}" for="cram-mode-toggle" title="Ẩn lời giải ví dụ & hình minh họa để ôn lướt công thức, thuật toán và bẫy hay gặp">
+              <label class="cram-switch ${cramMode ? "is-on" : ""}" for="cram-mode-toggle" title="Ẩn lời giải ví dụ & hình minh họa để tập trung vào công thức cốt lõi, thuật toán và bẫy hay gặp">
                 <input type="checkbox" id="cram-mode-toggle" role="switch" ${cramMode ? "checked" : ""} />
                 <span class="cram-switch-track" aria-hidden="true"><span class="cram-switch-thumb"></span></span>
-                <span class="cram-switch-label">⚡ Chế độ Trước giờ G</span>
+                <span class="cram-switch-label">Learn Only</span>
               </label>
 
               <a class="btn btn-gradient btn-sm" href="#/course/${encodeURIComponent(courseId)}/exams">
@@ -531,13 +537,13 @@ export async function renderLessonView(
           <main class="lesson-canvas page-enter">
             <div class="lesson-canvas-inner">
               <div id="cram-status-banner" class="cram-status-banner ${cramMode ? "" : "hidden"}">
-                <span><strong>⚡ Chế độ Trước giờ G đang bật:</strong> Đang ẩn lời giải chi tiết của Ví dụ và khung Minh họa hình học — tập trung vào Công thức cốt lõi, Thuật toán giải và Bẫy hay gặp.</span>
+                <span><strong>Learn Only đang bật:</strong> Đang ẩn lời giải chi tiết của Ví dụ và khung Minh họa hình học — tập trung vào Công thức cốt lõi, Thuật toán giải và Bẫy hay gặp.</span>
                 <button id="btn-exit-cram" class="btn btn-ghost btn-xs" type="button">Tắt</button>
               </div>
 
               <div class="lesson-hero">
                 <div class="lesson-course-kicker">${escapeHtml(course.title)}</div>
-                <h1 class="lesson-header-title">${escapeHtml(lesson.title)}</h1>
+                <h1 class="lesson-header-title">${escapeHtml(cleanTaskbarTitle(lesson.title))}</h1>
               </div>
 
               ${objectivesHtml}
@@ -571,7 +577,7 @@ export async function renderLessonView(
       sidebarToggleBtn.innerHTML = icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose");
     });
 
-    // "⚡ Chế độ Trước giờ G" Toggle Switch
+    // "Learn Only" Toggle Switch
     const applyCramMode = (enabled) => {
       cramMode = enabled;
       localStorage.setItem("uet_cram_mode", enabled ? "1" : "0");
@@ -585,8 +591,8 @@ export async function renderLessonView(
       applyCramMode(Boolean(cramInput.checked));
       showToast(
         cramMode
-          ? "⚡ Đã bật Chế độ Trước giờ G — Ẩn lời giải ví dụ & hình minh họa"
-          : "Đã tắt Chế độ Trước giờ G — Hiển thị đầy đủ bài học"
+          ? "Đã bật Learn Only — Ẩn lời giải ví dụ & hình minh họa"
+          : "Đã tắt Learn Only — Hiển thị đầy đủ bài học"
       );
     });
     root.querySelector("#btn-exit-cram")?.addEventListener("click", () => {
