@@ -1,0 +1,146 @@
+{
+  "id": "mat1093-dstt-ch4",
+  "code": "MAT1093",
+  "title": "Đại số tuyến tính — Chương 4: Không gian vector",
+  "credits": 4,
+  "semester": "",
+  "description": "",
+  "sourcePdfs": [
+    {
+      "filename": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pagesCount": 102,
+      "addedAt": "2026-12-17"
+    },
+    {
+      "filename": "chapter4-exercises_(1).pdf",
+      "pagesCount": 11,
+      "addedAt": "2026-12-17"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-lay-ch4",
+      "title": "Linear Algebra and Its Applications (Chapter 4: Vector Spaces)",
+      "authorOrOrg": "David C. Lay, Steven R. Lay & Judi J. McDonald (Pearson)",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra-and-its-applications/P200000006266",
+      "note": "Giáo trình chuẩn cho toàn bộ hệ thống tiên đề không gian vector, không gian con, hệ tọa độ, số chiều và ứng dụng xử lý tín hiệu rời rạc."
+    },
+    {
+      "id": "ref-mit1806-ch4",
+      "title": "MIT 18.06: Linear Algebra (Lectures 6–13: Column Space, Nullspace, Independence, Basis, Dimension & Four Subspaces)",
+      "authorOrOrg": "Prof. Gilbert Strang — MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "note": "Trực giác hình học về không gian cột, không gian hạch, định lý hạng - số khuyết và cấu trúc không gian vector."
+    },
+    {
+      "id": "ref-friedberg-ch4",
+      "title": "Linear Algebra (4th Edition, Chapter 1–2: Vector Spaces, Linear Transformations & Change of Coordinates)",
+      "authorOrOrg": "Stephen H. Friedberg, Arnold J. Insel & Lawrence E. Spence",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra/P200000006278",
+      "note": "Tài liệu lý thuyết chặt chẽ về hạt nhân, ảnh của ánh xạ tuyến tính, đẳng cấu không gian vector và ma trận chuyển cơ sở."
+    }
+  ],
+  "coverageMap": [
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 1–17",
+      "topic": "4.1 Không gian vector thực (10 tiên đề), tính duy nhất của vector không và vector đối, không gian con, tiêu chuẩn kiểm tra không gian con và không gian bao tuyến tính Span",
+      "lessonId": "01-vector-spaces-subspaces",
+      "sectionId": "sec-4-1-spaces"
+    },
+    {
+      "pdfFile": "chapter4-exercises_(1).pdf",
+      "pageRange": "tr. 1–3 (Mục 1–2)",
+      "topic": "Bài tập kiểm tra 10 tiên đề (phép toán không chuẩn), kiểm tra không gian con, tổng H + K, giao H ∩ K, phản ví dụ hợp H ∪ K và tham số hóa bao tuyến tính",
+      "lessonId": "01-vector-spaces-subspaces",
+      "sectionId": "sec-4-1-spaces"
+    },
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 18–33",
+      "topic": "4.2 Không gian hạch Nul(A), Không gian cột Col(A), Không gian dòng Row(A), Hạt nhân Ker(T) và Ảnh Im(T) của ánh xạ tuyến tính (đạo hàm, dao động điều hòa, lọc trung bình trượt)",
+      "lessonId": "01-vector-spaces-subspaces",
+      "sectionId": "sec-4-2-null-col-row-maps"
+    },
+    {
+      "pdfFile": "chapter4-exercises_(1).pdf",
+      "pageRange": "tr. 6–8 (Mục 4)",
+      "topic": "Bài tập tìm Ker(T), Im(T), ma trận biểu diễn ánh xạ tuyến tính trên R^n, ma trận vuông và không gian đa thức",
+      "lessonId": "01-vector-spaces-subspaces",
+      "sectionId": "sec-4-2-null-col-row-maps"
+    },
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 34–49",
+      "topic": "4.3 Độc lập tuyến tính, Phụ thuộc tuyến tính, Định lý tập sinh và Cơ sở (cơ sở chuẩn tắc, cơ sở của Col(A), Row(A) và Nul(A))",
+      "lessonId": "02-independence-basis-dimension",
+      "sectionId": "sec-4-3-indep-basis"
+    },
+    {
+      "pdfFile": "chapter4-exercises_(1).pdf",
+      "pageRange": "tr. 3–6 (Mục 3)",
+      "topic": "Bài tập xét độc lập tuyến tính trên ma trận/đa thức, không gian ma trận đối xứng và rút trích cơ sở từ tập sinh",
+      "lessonId": "02-independence-basis-dimension",
+      "sectionId": "sec-4-3-indep-basis"
+    },
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 61–76",
+      "topic": "4.5 Số chiều dim(V), Định lý cơ sở, Hạng của ma trận, Định lý Hạng - Số khuyết (Rank-Nullity), Định lý ma trận khả nghịch mở rộng và giao không gian con",
+      "lessonId": "02-independence-basis-dimension",
+      "sectionId": "sec-4-5-dim-rank"
+    },
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 50–60",
+      "topic": "4.4 Hệ tọa độ: Định lý biểu diễn duy nhất, vector tọa độ [x]_B, ma trận chuyển tọa độ P_B và đẳng cấu tuyến tính sang R^n",
+      "lessonId": "03-coordinates-change-of-basis",
+      "sectionId": "sec-4-4-coordinates"
+    },
+    {
+      "pdfFile": "chapter4-exercises_(1).pdf",
+      "pageRange": "tr. 7–8 (Mục 4: Diện tích)",
+      "topic": "Ứng dụng ma trận chuyển tọa độ và định thức tính diện tích tam giác qua biến đổi tuyến tính",
+      "lessonId": "03-coordinates-change-of-basis",
+      "sectionId": "sec-4-4-coordinates"
+    },
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 77–83",
+      "topic": "4.6 Ma trận chuyển cơ sở P_{C <- B}, quy tắc hợp thành, nghịch đảo và thuật toán Gauss-Jordan [P_C | P_B] -> [I_n | P_{C <- B}]",
+      "lessonId": "03-coordinates-change-of-basis",
+      "sectionId": "sec-4-6-change-basis"
+    },
+    {
+      "pdfFile": "chapter4-exercises_(1).pdf",
+      "pageRange": "tr. 8–9 (Mục 5)",
+      "topic": "Bài tập tìm tọa độ và ma trận chuyển cơ sở giữa hai cơ sở bất kỳ trên R^2, R^3 và P_2",
+      "lessonId": "03-coordinates-change-of-basis",
+      "sectionId": "sec-4-6-change-basis"
+    },
+    {
+      "pdfFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+      "pageRange": "tr. 84–102",
+      "topic": "4.7 Ứng dụng xử lý tín hiệu số: không gian dãy hai phía S, 6 tín hiệu cơ bản, toán tử dịch thời gian S, hệ thống bất biến thời gian tuyến tính (LTI), không gian con hữu hạn S_n và hạt nhân bộ lọc",
+      "lessonId": "04-digital-signal-processing",
+      "sectionId": "sec-4-7-dsp"
+    },
+    {
+      "pdfFile": "chapter4-exercises_(1).pdf",
+      "pageRange": "tr. 9–11 (Mục 6)",
+      "topic": "Bài tập kiểm tra hệ LTI, tìm hạt nhân bộ lọc sai phân, dựng bộ lọc từ tín hiệu mũ và khảo sát không gian con chẵn/lẻ",
+      "lessonId": "04-digital-signal-processing",
+      "sectionId": "sec-4-7-dsp"
+    }
+  ],
+  "lessonOrder": [
+    "01-vector-spaces-subspaces",
+    "02-independence-basis-dimension",
+    "03-coordinates-change-of-basis",
+    "04-digital-signal-processing"
+  ],
+  "examIds": [
+    "01-chapter4-uet-exam"
+  ],
+  "defaultMode": "scannable"
+}

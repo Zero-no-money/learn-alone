@@ -475,16 +475,174 @@ const GENERATORS = {
       };
     },
   },
+  ch4_span_param_h: {
+    generate() {
+      const c1 = pick([-2, -1, 1, 2]);
+      const c2 = pick([-2, -1, 1, 2]);
+      const y1 = c1 + 2 * c2;
+      const y2 = -c1 + c2;
+      const h = 2 * c1 + 5 * c2;
+      return {
+        promptMd: `Tìm tất cả giá trị thực của $h$ để vector $\\mathbf{y} = (${y1}, ${y2}, h)^T$ thuộc không gian bao tuyến tính $\\text{Span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\}$ với $\\mathbf{v}_1 = (1, -1, 2)^T$, $\\mathbf{v}_2 = (2, 1, 5)^T$ và $\\mathbf{v}_3 = (-3, -3, -8)^T$.`,
+        hint: "Lập ma trận mở rộng [v₁ v₂ v₃ | y] và khử Gauss; tìm điều kiện của h để hàng cuối toàn 0 ở vế trái có vế phải bằng 0.",
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập giá trị h để hệ nhất quán:",
+          placeholder: "vd: 12",
+          accepted: [String(h), `h=${h}`],
+          answerDisplay: `h = ${h}`,
+        },
+        solutionStepsMd: [
+          `Lập ma trận mở rộng $[\\mathbf{v}_1\\ \\mathbf{v}_2\\ \\mathbf{v}_3 \\mid \\mathbf{y}] = \\begin{bmatrix} 1 & 2 & -3 & ${y1} \\\\ -1 & 1 & -3 & ${y2} \\\\ 2 & 5 & -8 & h \\end{bmatrix}$.`,
+          `Biến đổi dòng: $R_2 \\leftarrow R_2 + R_1 \\implies [0,\\ 3,\\ -6,\\ ${y1 + y2}]$, và $R_3 \\leftarrow R_3 - 2R_1 \\implies [0,\\ 1,\\ -2,\\ h - ${2 * y1}]$.`,
+          `Khử tiếp $R_3 \\leftarrow 3R_3 - R_2 \\implies \\big[0,\\ 0,\\ 0,\\ 3h - ${3 * h}\\big]$. Hệ có nghiệm $\\iff 3h - ${3 * h} = 0 \\iff$ **$h = ${h}$** (với $\\mathbf{y} = ${c1}\\mathbf{v}_1 ${c2 >= 0 ? "+" : "-"} ${Math.abs(c2)}\\mathbf{v}_2$).`,
+        ],
+      };
+    },
+  },
+  ch4_rank_nullity: {
+    generate() {
+      const m = pick([4, 5, 6]);
+      const n = pick([7, 8, 9]);
+      const r = m - randInt(0, 2);
+      const nullity = n - r;
+      const nulAT = m - r;
+      return {
+        promptMd: `Cho ma trận thực $A$ cỡ $${m} \\times ${n}$ có không gian hạch thỏa mãn $\\dim\\text{Nul}(A) = ${nullity}$. Hãy tính cặp số chiều $\\big(\\text{rank}(A),\\ \\dim\\text{Nul}(A^T)\\big)$.`,
+        hint: "Áp dụng Định lý Hạng - Số khuyết: rank(A) + dim Nul(A) = n (số cột), và rank(A) + dim Nul(Aᵀ) = m (số hàng).",
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập cặp (rank(A), dim Nul(Aᵀ)):",
+          placeholder: "vd: 4, 1",
+          accepted: [`${r},${nulAT}`, `(${r},${nulAT})`, `${r} ${nulAT}`],
+          answerDisplay: `(${r}, ${nulAT})`,
+        },
+        solutionStepsMd: [
+          `Ma trận $A$ có $m = ${m}$ hàng và $n = ${n}$ cột.`,
+          `Áp dụng Định lý Hạng - Số khuyết cho $A$: $\\text{rank}(A) = n - \\dim\\text{Nul}(A) = ${n} - ${nullity} = ${r}$.`,
+          `Áp dụng cho ma trận chuyển vị $A^T$ (cỡ $${n} \\times ${m}$): $\\dim\\text{Nul}(A^T) = m - \\text{rank}(A) = ${m} - ${r} = ${nulAT}$. Vậy cặp cần tìm là **$(${r},\\ ${nulAT})$**.`,
+        ],
+      };
+    },
+  },
+  ch4_coord_oblique: {
+    generate() {
+      const basis = pick([
+        { b1: [2, 1], b2: [-1, 1], det: 3 },
+        { b1: [1, 2], b2: [1, -1], det: -3 },
+        { b1: [3, 1], b2: [2, 1], det: 1 },
+      ]);
+      const c1 = pick([-3, -2, -1, 1, 2, 3]);
+      const c2 = pick([-3, -2, -1, 1, 2, 3]);
+      const x1 = c1 * basis.b1[0] + c2 * basis.b2[0];
+      const x2 = c1 * basis.b1[1] + c2 * basis.b2[1];
+      return {
+        promptMd: `Trong $\\mathbb{R}^2$, cho cơ sở có thứ tự $\\mathcal{B} = (\\mathbf{b}_1, \\mathbf{b}_2)$ với $\\mathbf{b}_1 = (${basis.b1[0]}, ${basis.b1[1]})^T$, $\\mathbf{b}_2 = (${basis.b2[0]}, ${basis.b2[1]})^T$ và vector $\\mathbf{x} = (${x1}, ${x2})^T$. Hãy tìm vector tọa độ $[\\mathbf{x}]_{\\mathcal{B}}$.`,
+        hint: "Giải hệ phương trình P_B [x]_B = x, tức tìm c₁, c₂ sao cho c₁ b₁ + c₂ b₂ = x.",
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập vector tọa độ [x]_B (c₁, c₂):",
+          placeholder: "vd: 3, 2",
+          accepted: [`${c1},${c2}`, `(${c1},${c2})`, `${c1} ${c2}`],
+          answerDisplay: `[x]_B = (${c1}, ${c2})ᵀ`,
+        },
+        solutionStepsMd: [
+          `Lập ma trận chuyển tọa độ $P_{\\mathcal{B}} = \\begin{bmatrix} ${basis.b1[0]} & ${basis.b2[0]} \\\\ ${basis.b1[1]} & ${basis.b2[1]} \\end{bmatrix}$ ($\\det P_{\\mathcal{B}} = ${basis.det} \\ne 0$).`,
+          `Giải hệ $c_1 \\begin{bmatrix} ${basis.b1[0]} \\\\ ${basis.b1[1]} \\end{bmatrix} + c_2 \\begin{bmatrix} ${basis.b2[0]} \\\\ ${basis.b2[1]} \\end{bmatrix} = \\begin{bmatrix} ${x1} \\\\ ${x2} \\end{bmatrix}$ thu được $c_1 = ${c1},\\ c_2 = ${c2}$.`,
+          `Vậy **$[\\mathbf{x}]_{\\mathcal{B}} = (${c1},\\ ${c2})^T$** (kiểm tra lại: $${c1}\\mathbf{b}_1 ${c2 >= 0 ? "+" : "-"} ${Math.abs(c2)}\\mathbf{b}_2 = (${x1}, ${x2})^T$).`,
+        ],
+      };
+    },
+  },
+  ch4_change_basis_2x2: {
+    generate() {
+      const C = pick([
+        [1, 2, 1, 3],
+        [2, 1, 1, 1],
+        [1, 1, 1, 2],
+        [3, 2, 1, 1],
+      ]); // det(C) = +1
+      const M = pick([
+        [2, 1, 1, 2],
+        [3, 2, -1, 1],
+        [4, 3, -2, -1],
+        [2, -1, 3, -1],
+        [5, 2, -3, -1],
+      ]);
+      // B = C * M
+      const b11 = C[0] * M[0] + C[1] * M[2];
+      const b12 = C[0] * M[1] + C[1] * M[3];
+      const b21 = C[2] * M[0] + C[3] * M[2];
+      const b22 = C[2] * M[1] + C[3] * M[3];
+      return {
+        promptMd: `Tìm ma trận chuyển cơ sở $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ trong $\\mathbb{R}^2$ với $\\mathcal{B} = \\big((${b11}, ${b21})^T,\\ (${b12}, ${b22})^T\\big)$ và $\\mathcal{C} = \\big((${C[0]}, ${C[2]})^T,\\ (${C[1]}, ${C[3]})^T\\big)$.`,
+        hint: "Xếp đúng thứ tự cơ sở ĐÍCH bên trái: [P_C | P_B] và khử Gauss-Jordan về [I₂ | P_{C←B}] (hoặc tính P_C⁻¹ P_B).",
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập 4 phần tử P_{C←B} theo hàng (m₁₁, m₁₂, m₂₁, m₂₂):",
+          placeholder: "vd: 2, 1, 1, 2",
+          accepted: [
+            `${M[0]},${M[1]},${M[2]},${M[3]}`,
+            `${M[0]} ${M[1]} ${M[2]} ${M[3]}`,
+            `[[${M[0]},${M[1]}],[${M[2]},${M[3]}]]`,
+          ],
+          answerDisplay: `[[${M[0]}, ${M[1]}], [${M[2]}, ${M[3]}]]`,
+        },
+        solutionStepsMd: [
+          `Lập ma trận $P_{\\mathcal{C}} = ${formatMatrix2x2([[C[0], C[1]], [C[2], C[3]]])}$ (có $\\det P_{\\mathcal{C}} = 1$) và $P_{\\mathcal{B}} = ${formatMatrix2x2([[b11, b12], [b21, b22]])}$.`,
+          `Nghịch đảo $P_{\\mathcal{C}}^{-1} = ${formatMatrix2x2([[C[3], -C[1]], [-C[2], C[0]]])}$, hoặc khử Gauss-Jordan $\\big[P_{\\mathcal{C}} \\mid P_{\\mathcal{B}}\\big] \\sim \\big[I_2 \\mid P_{\\mathcal{C} \\leftarrow \\mathcal{B}}\\big]$.`,
+          `Tính $P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = P_{\\mathcal{C}}^{-1} P_{\\mathcal{B}} = $ **$${formatMatrix2x2([[M[0], M[1]], [M[2], M[3]]])}$** (kiểm tra cột 1: $${M[0]}\\mathbf{c}_1 ${M[2] >= 0 ? "+" : "-"} ${Math.abs(M[2])}\\mathbf{c}_2 = (${b11}, ${b21})^T = \\mathbf{b}_1$).`,
+        ],
+      };
+    },
+  },
+  ch4_dsp_filter: {
+    generate() {
+      const pair = pick([
+        [3, 2],
+        [4, 3],
+        [5, 4],
+        [5, 2],
+        [5, 3],
+        [7, 3],
+        [6, 5],
+      ]);
+      const [a, b] = pair;
+      return {
+        promptMd: `Trên không gian tín hiệu hai phía $\\mathcal{S} = \\mathbb{R}^{\\mathbb{Z}}$, cho bộ lọc LTI $T = ${a}I - ${b}S$ (với $(Sx)_k = x_{k-1}$). Tìm hằng số $r \\ne 0$ sao cho tín hiệu hàm mũ $x_k = r^k$ thuộc $\\text{Ker}(T)$.`,
+        hint: "Thay x_k = r^k và (Sx)_k = r^{k-1} vào phương trình a x_k - b x_{k-1} = 0 rồi rút r^{k-1} làm thừa số chung.",
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập cơ số r (dạng phân số a/b):",
+          placeholder: "vd: 2/3",
+          accepted: [`${b}/${a}`, `r=${b}/${a}`],
+          answerDisplay: `r = ${b}/${a}`,
+        },
+        solutionStepsMd: [
+          `Thay $x_k = r^k$ vào $(Tx)_k = ${a}x_k - ${b}x_{k-1} = 0$:`,
+          `$${a}r^k - ${b}r^{k-1} = r^{k-1}(${a}r - ${b}) = 0 \\iff ${a}r - ${b} = 0$.`,
+          `Vậy cơ số mũ bị triệt tiêu là **$r = \\frac{${b}}{${a}}$**, tức $\\text{Ker}(T) = \\text{Span}\\left\\{\\left(\\left(\\frac{${b}}{${a}}\\right)^k\\right)_{k\\in\\mathbb{Z}}\\right\\}$ trên $\\mathcal{S}$ (và $\\{\\mathbf{0}\\}$ trên $\\mathcal{S}_f$).`,
+        ],
+      };
+    },
+  },
 };
 
 export function matchExampleGenerator(topicTitle, promptText = "") {
   const title = (topicTitle || "").toLowerCase();
   const combined = `${title} ${(promptText || "").toLowerCase()}`;
 
+  // Chapter 4 specific generators (matched purely on non-KaTeX text so DOM spans never interfere)
+  if (/(định lý 1: không gian bao tuyến tính|thuộc không gian bao tuyến tính)/.test(combined)) return "ch4_span_param_h";
+  if (/(hạng - số khuyết.*ma trận cỡ|tính số chiều từ dạng tham số)/.test(combined)) return "ch4_rank_nullity";
+  if (/(định nghĩa 9 & định lý 6–7: vector tọa độ)/.test(combined)) return "ch4_coord_oblique";
+  if (/(tìm ma trận chuyển cơ sở)/.test(combined)) return "ch4_change_basis_2x2";
+  if (/(bộ lọc sai phân & cách tìm)/.test(combined)) return "ch4_dsp_filter";
+
   // Chapter 5 specific generators (strictly scoped so they never leak into other chapters)
   if (/(ánh xạ đa thức|p\(a\)|không khả nghịch.*a\^)/.test(combined)) return "poly_eigenvalue";
   if (/(pagerank|trang web)/.test(combined)) return "pagerank_2node";
-  if (/(sai phân|x_k = a\^k)/.test(combined)) return "difference_equation";
+  if (/(phương trình sai phân|x_k = a\^k)/.test(combined)) return "difference_equation";
   if (/(giá trị riêng.*vector riêng.*không gian riêng|kiểm tra.*vector riêng)/.test(combined)) return "check_eigenvector";
   if (/(ma trận tam giác)/.test(combined)) return "triangular_matrix";
   if (/(ma trận đồng dạng|đồng dạng.*định lý 4)/.test(combined)) return "similarity_counterexample";
@@ -605,6 +763,41 @@ export function getInitialQuickCheck(generatorKey) {
       placeholder: "vd: 3, 0.7",
       accepted: ["3,0.7", "(3,0.7)", "3 0.7", "3,7/10"],
       answerDisplay: "y = 3 + 0.7x",
+    },
+    ch4_span_param_h: {
+      type: "text",
+      prompt: "Nhập giá trị h để y ∈ Span:",
+      placeholder: "vd: 5",
+      accepted: ["5", "h=5"],
+      answerDisplay: "h = 5",
+    },
+    ch4_rank_nullity: {
+      type: "text",
+      prompt: "Nhập cặp (rank(A), dim Nul(Aᵀ)):",
+      placeholder: "vd: 5, 0",
+      accepted: ["5,0", "(5,0)", "5 0"],
+      answerDisplay: "(5, 0)",
+    },
+    ch4_coord_oblique: {
+      type: "text",
+      prompt: "Nhập vector tọa độ [x]_B (c₁, c₂):",
+      placeholder: "vd: 3, 2",
+      accepted: ["3,2", "(3,2)", "3 2"],
+      answerDisplay: "[x]_B = (3, 2)ᵀ",
+    },
+    ch4_change_basis_2x2: {
+      type: "text",
+      prompt: "Nhập 4 phần tử P_{C←B} theo hàng (m₁₁, m₁₂, m₂₁, m₂₂):",
+      placeholder: "vd: 6, 4, -5, -3",
+      accepted: ["6,4,-5,-3", "6 4 -5 -3", "[[6,4],[-5,-3]]"],
+      answerDisplay: "[[6, 4], [-5, -3]]",
+    },
+    ch4_dsp_filter: {
+      type: "text",
+      prompt: "Với T = 3I - 2S trên S, tín hiệu x_k = r^k thuộc Ker(T) khi r bằng:",
+      placeholder: "vd: 2/3",
+      accepted: ["2/3", "r=2/3"],
+      answerDisplay: "r = 2/3",
     },
   };
   return (generatorKey && defaults[generatorKey]) || null;

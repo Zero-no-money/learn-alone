@@ -1,0 +1,169 @@
+{
+  "id": "01-chapter4-uet-exam",
+  "courseId": "mat1093-dstt-ch4",
+  "title": "Đề luyện tập tổng hợp Chương 4 chuẩn UET — Đại số tuyến tính (Đề số 01)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề luyện tập chuẩn Đại số tuyến tính UET (90 phút, đề đóng, thang 10.0): phủ trọn 7 phần Chương 4 (Không gian vector, Không gian con, Nul/Col/Row, Ánh xạ tuyến tính, Độc lập tuyến tính & Cơ sở, Hệ tọa độ, Số chiều & Hạng - Số khuyết, Chuyển cơ sở và Xử lý tín hiệu số).",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["subspace", "span"],
+      "relatedLessonId": "01-vector-spaces-subspaces",
+      "relatedSectionId": "sec-4-1-spaces",
+      "promptMarkdown": "Tập hợp nào sau đây là một **không gian con** của $\\mathbb{R}^3$ (với hai phép toán cộng và nhân vô hướng chuẩn tắc)?",
+      "options": [
+        { "id": "a", "text": "$W_1 = \\{(x, y, z)^T \\in \\mathbb{R}^3 : x + y - z = 1\\}$" },
+        { "id": "b", "text": "$W_2 = \\{(x, y, z)^T \\in \\mathbb{R}^3 : xy = 0\\}$" },
+        { "id": "c", "text": "$W_3 = \\{(a - 2b,\\ b,\\ 3a + b)^T : a, b \\in \\mathbb{R}\\}$" },
+        { "id": "d", "text": "$W_4 = \\{(x, y, z)^T \\in \\mathbb{R}^3 : x \\ge 0,\\ y \\ge 0,\\ z \\ge 0\\}$" }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "- $W_1$ không chứa vector $\\mathbf{0} = (0,0,0)^T$ nên không phải không gian con.\n- $W_2$ không đóng phép cộng: $(1,0,0)^T, (0,1,0)^T \\in W_2$ nhưng tổng $(1,1,0)^T \\notin W_2$.\n- $W_4$ không đóng phép nhân với số âm (ví dụ $-1 \\cdot (1,0,0)^T \\notin W_4$).\n- $W_3 = \\{a(1, 0, 3)^T + b(-2, 1, 1)^T : a, b \\in \\mathbb{R}\\} = \\text{Span}\\{(1,0,3)^T,\\ (-2,1,1)^T\\}$ nên chắc chắn là một không gian con của $\\mathbb{R}^3$. **Đáp án đúng: C.**",
+      "rubric": [
+        { "id": "q1-r1", "criterion": "Chọn đúng đáp án C", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["rank-nullity", "dimension"],
+      "relatedLessonId": "02-independence-basis-dimension",
+      "relatedSectionId": "sec-4-5-dim-rank",
+      "promptMarkdown": "Cho ma trận thực $A$ cỡ $5 \\times 9$ có không gian hạch $\\text{Nul}(A)$ thỏa mãn $\\dim\\text{Nul}(A) = 5$. Khẳng định nào sau đây **ĐÚNG**?",
+      "options": [
+        { "id": "a", "text": "$\\text{rank}(A) = 5$ và $\\text{Col}(A) = \\mathbb{R}^5$" },
+        { "id": "b", "text": "$\\text{rank}(A) = 4$ và $\\dim\\text{Col}(A) = 4$" },
+        { "id": "c", "text": "$\\dim\\text{Row}(A) = 5$ và $\\dim\\text{Nul}(A^T) = 0$" },
+        { "id": "d", "text": "$\\text{rank}(A) = 4$ và $\\text{Nul}(A)$ nằm trong $\\mathbb{R}^5$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Ma trận $A$ có $m = 5$ hàng và $n = 9$ cột. Theo Định lý Hạng - Số khuyết:\n$$\\text{rank}(A) = n - \\dim\\text{Nul}(A) = 9 - 5 = 4$$\nVì $\\dim\\text{Col}(A) = \\dim\\text{Row}(A) = \\text{rank}(A) = 4$, khẳng định (B) đúng (lưu ý $\\text{Nul}(A)$ nằm trong $\\mathbb{R}^9$, không phải $\\mathbb{R}^5$). **Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q2-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["coordinate-vector", "isomorphism"],
+      "relatedLessonId": "03-coordinates-change-of-basis",
+      "relatedSectionId": "sec-4-4-coordinates",
+      "promptMarkdown": "Trong không gian đa thức $\\mathbb{P}_2$, xét cơ sở có thứ tự $\\mathcal{B} = (1 + t,\\ 1 - t,\\ t^2)$. Vector tọa độ $[p]_{\\mathcal{B}}$ của đa thức $p(t) = 5 + t - 3t^2$ là:",
+      "options": [
+        { "id": "a", "text": "$(3,\\ 2,\\ -3)^T$" },
+        { "id": "b", "text": "$(2,\\ 3,\\ -3)^T$" },
+        { "id": "c", "text": "$(5,\\ 1,\\ -3)^T$" },
+        { "id": "d", "text": "$(3,\\ -2,\\ -3)^T$" }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Đặt $p(t) = c_1(1 + t) + c_2(1 - t) + c_3 t^2 = (c_1 + c_2) + (c_1 - c_2)t + c_3 t^2 = 5 + t - 3t^2$. Đồng nhất hệ số: $c_3 = -3$, $c_1 + c_2 = 5$, $c_1 - c_2 = 1 \\implies c_1 = 3,\\ c_2 = 2$. Vậy $[p]_{\\mathcal{B}} = (3, 2, -3)^T$. **Đáp án đúng: A.**",
+      "rubric": [
+        { "id": "q3-r1", "criterion": "Chọn đúng đáp án A", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["filter-kernel", "shift-operator", "lti-system"],
+      "relatedLessonId": "04-digital-signal-processing",
+      "relatedSectionId": "sec-4-7-dsp",
+      "promptMarkdown": "Trên không gian tín hiệu hai phía $\\mathcal{S} = \\mathbb{R}^{\\mathbb{Z}}$, xét bộ lọc tuyến tính bất biến thời gian $T = 2I - 5S$ (với $(Sx)_k = x_{k-1}$). Với hằng số $c \\ne 0$ nào thì tín hiệu hàm mũ $x_k = c^k$ thuộc hạt nhân $\\text{Ker}(T)$?",
+      "options": [
+        { "id": "a", "text": "$c = \\frac{2}{5}$" },
+        { "id": "b", "text": "$c = \\frac{5}{2}$" },
+        { "id": "c", "text": "$c = -\\frac{5}{2}$" },
+        { "id": "d", "text": "$c = -\\frac{2}{5}$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Thay $x_k = c^k$ vào phương trình $(Tx)_k = 2x_k - 5x_{k-1} = 0$:\n$$2c^k - 5c^{k-1} = c^{k-1}(2c - 5) = 0 \\iff c = \\frac{5}{2}$$\n**Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q4-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": ["matrix-subspace-bases", "column-space"],
+      "relatedLessonId": "02-independence-basis-dimension",
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích chặt chẽ:**\n\n*\"Nếu các phép biến đổi sơ cấp theo dòng đưa ma trận thực $A$ về dạng bậc thang $U$, và hai cột đầu tiên của $U$ là hai cột chốt, thì hai cột đầu tiên của chính ma trận $U$ đó tạo thành một cơ sở cho không gian cột $\\text{Col}(A)$.\"*",
+      "solutionMarkdown": "**SAI.**\n\n- Phép biến đổi sơ cấp theo dòng bảo toàn mối quan hệ phụ thuộc tuyến tính giữa các cột (tức là $A\\mathbf{x} = \\mathbf{0} \\iff U\\mathbf{x} = \\mathbf{0}$), nhưng làm thay đổi không gian cột nói chung ($\\text{Col}(U) \\ne \\text{Col}(A)$).\n- Do đó, ta chỉ dùng $U$ để xác định **vị trí** các cột chốt (ở đây là cột $1$ và cột $2$), rồi phải quay lại lấy **cột $1$ và cột $2$ của ma trận $A$ BAN ĐẦU** làm cơ sở cho $\\text{Col}(A)$.\n- *(Minh họa nhanh: nếu $A = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}$ đưa về $U = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}$, hai cột của $U$ trùng cơ sở $\\mathbb{R}^2$, nhưng với $A$ cỡ $3 \\times 2$ có $U$ hàng $3$ toàn $0$, các cột của $U$ đều có tọa độ thứ ba bằng $0$ nên không thể sinh ra tọa độ thứ ba khác $0$ của $\\text{Col}(A)$).*",
+      "rubric": [
+        { "id": "q5-r1", "criterion": "Kết luận chính xác là SAI", "points": 0.25 },
+        { "id": "q5-r2", "criterion": "Giải thích đúng phép biến đổi dòng bảo toàn quan hệ cột nhưng không bảo toàn không gian cột Col(A)", "points": 0.5 },
+        { "id": "q5-r3", "criterion": "Nêu rõ phải lấy hai cột tương ứng của ma trận A ban đầu làm cơ sở cho Col(A)", "points": 0.25 }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": ["matrix-subspace-bases", "null-space", "column-space", "row-space", "rank-nullity"],
+      "relatedLessonId": "02-independence-basis-dimension",
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "promptMarkdown": "Cho ma trận thực $A = \\begin{bmatrix} 1 & -2 & 2 & 3 \\\\ 2 & -4 & 5 & 8 \\\\ 1 & -2 & 3 & 5 \\end{bmatrix}$.\n\n1. **(0.75 điểm)** Tìm một cơ sở cho không gian cột $\\text{Col}(A)$ và một cơ sở cho không gian dòng $\\text{Row}(A)$.\n2. **(0.75 điểm)** Tìm một cơ sở cho không gian hạch $\\text{Nul}(A)$.\n3. **(0.5 điểm)** Xác nhận Định lý Hạng - Số khuyết cho ma trận $A$, và kiểm tra xem vector $\\mathbf{b} = (1, 3, 2)^T$ có thuộc $\\text{Col}(A)$ hay không (nếu có, chỉ ra một tổ hợp tuyến tính biểu diễn $\\mathbf{b}$ qua cơ sở $\\text{Col}(A)$).",
+      "solutionMarkdown": "### 1. Khử Gauss-Jordan tìm cơ sở $\\text{Col}(A)$ và $\\text{Row}(A)$\nĐưa $A$ về dạng bậc thang rút gọn $B$:\n$$A = \\begin{bmatrix} 1 & -2 & 2 & 3 \\\\ 2 & -4 & 5 & 8 \\\\ 1 & -2 & 3 & 5 \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 - R_1}} \\begin{bmatrix} 1 & -2 & 2 & 3 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 1 & 2 \\end{bmatrix} \\xrightarrow{\\substack{R_3 - R_2 \\\\ R_1 - 2R_2}} \\begin{bmatrix} 1 & -2 & 0 & -1 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$\n- Hai cột chốt nằm ở **cột $1$ và cột $3$**.\n- **Cơ sở $\\text{Col}(A)$** (lấy cột $1$ và cột $3$ từ **$A$ ban đầu**): $\\left\\{ \\begin{bmatrix} 1 \\\\ 2 \\\\ 1 \\end{bmatrix},\\ \\begin{bmatrix} 2 \\\\ 5 \\\\ 3 \\end{bmatrix} \\right\\}$.\n- **Cơ sở $\\text{Row}(A)$** (lấy $2$ hàng khác không của $B$): $\\big\\{ (1, -2, 0, -1),\\ (0, 0, 1, 2) \\big\\}$.\n\n### 2. Cơ sở của $\\text{Nul}(A)$\nHệ $B\\mathbf{x} = \\mathbf{0}$ tương đương:\n$$\\begin{cases} x_1 = 2x_2 + x_4 \\\\ x_3 = -2x_4 \\end{cases} \\quad (x_2, x_4 \\in \\mathbb{R} \\text{ tự do})$$\nViết nghiệm tổng quát dưới dạng tham số:\n$$\\mathbf{x} = x_2 \\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + x_4 \\begin{bmatrix} 1 \\\\ 0 \\\\ -2 \\\\ 1 \\end{bmatrix}$$\nVậy cơ sở của $\\text{Nul}(A)$ là $\\left\\{ (2, 1, 0, 0)^T,\\ (1, 0, -2, 1)^T \\right\\}$.\n\n### 3. Kiểm chứng Rank - Nullity & Kiểm tra $\\mathbf{b} \\in \\text{Col}(A)$\n- Ta có $\\text{rank}(A) = \\dim\\text{Col}(A) = 2$ và $\\dim\\text{Nul}(A) = 2 \\implies \\text{rank}(A) + \\dim\\text{Nul}(A) = 2 + 2 = 4 = n$ (số cột của $A$).\n- Thử biểu diễn $\\mathbf{b} = (1, 3, 2)^T$ theo hai vector cơ sở của $\\text{Col}(A)$: nhận thấy\n  $$-1\\begin{bmatrix} 1 \\\\ 2 \\\\ 1 \\end{bmatrix} + 1\\begin{bmatrix} 2 \\\\ 5 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 3 \\\\ 2 \\end{bmatrix} = \\mathbf{b}$$\n  Do đó **$\\mathbf{b} \\in \\text{Col}(A)$** (ứng với một nghiệm riêng $\\mathbf{x} = (-1, 0, 1, 0)^T$).",
+      "rubric": [
+        { "id": "q6-r1", "criterion": "Ý 1: Khử Gauss đúng về bậc thang rút gọn và chỉ ra đúng cột chốt 1, 3", "points": 0.5 },
+        { "id": "q6-r2", "criterion": "Ý 1–2: Kết luận đúng cơ sở Col(A) từ A gốc, cơ sở Row(A) và cơ sở Nul(A)", "points": 1.0 },
+        { "id": "q6-r3", "criterion": "Ý 3: Kiểm chứng đúng rank(A) + dim Nul(A) = 2 + 2 = 4 và chỉ ra b = -a₁ + a₃ ∈ Col(A)", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.5,
+      "conceptTags": ["change-of-basis-matrix", "gauss-jordan-basis", "coordinate-vector", "isomorphism"],
+      "relatedLessonId": "03-coordinates-change-of-basis",
+      "relatedSectionId": "sec-4-6-change-basis",
+      "promptMarkdown": "1. **(1.5 điểm)** Trong $\\mathbb{R}^2$, cho hai cơ sở có thứ tự $\\mathcal{B} = \\big(\\mathbf{b}_1 = (3, 1)^T,\\ \\mathbf{b}_2 = (5, 2)^T\\big)$ và $\\mathcal{C} = \\big(\\mathbf{c}_1 = (1, 1)^T,\\ \\mathbf{c}_2 = (2, 3)^T\\big)$.\n   - (a) Dùng thuật toán Gauss-Jordan tìm ma trận chuyển cơ sở $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$.\n   - (b) Cho vector $\\mathbf{x}$ có tọa độ $[\\mathbf{x}]_{\\mathcal{B}} = (2, -1)^T$. Hãy tìm $[\\mathbf{x}]_{\\mathcal{C}}$ và vector $\\mathbf{x}$ trong cơ sở chuẩn.\n2. **(1.0 điểm)** Trong không gian đa thức $\\mathbb{P}_2$, chứng minh rằng bộ ba $\\mathcal{D} = (1 + t,\\ t + t^2,\\ 1 + t^2)$ là một cơ sở của $\\mathbb{P}_2$, và tìm vector tọa độ $[p]_{\\mathcal{D}}$ của đa thức $p(t) = 3 + t + 4t^2$.",
+      "solutionMarkdown": "### 1. Chuyển cơ sở trong $\\mathbb{R}^2$\n- **(a) Lập $[P_{\\mathcal{C}} \\mid P_{\\mathcal{B}}]$ và khử Gauss-Jordan:**\n  $$\\left[\\begin{array}{cc|cc} 1 & 2 & 3 & 5 \\\\ 1 & 3 & 1 & 2 \\end{array}\\right] \\xrightarrow{R_2 - R_1} \\left[\\begin{array}{cc|cc} 1 & 2 & 3 & 5 \\\\ 0 & 1 & -2 & -3 \\end{array}\\right] \\xrightarrow{R_1 - 2R_2} \\left[\\begin{array}{cc|cc} 1 & 0 & 7 & 11 \\\\ 0 & 1 & -2 & -3 \\end{array}\\right]$$\n  Vậy $P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = \\begin{bmatrix} 7 & 11 \\\\ -2 & -3 \\end{bmatrix}$ *(kiểm tra: $7\\mathbf{c}_1 - 2\\mathbf{c}_2 = (3, 1)^T = \\mathbf{b}_1$ và $11\\mathbf{c}_1 - 3\\mathbf{c}_2 = (5, 2)^T = \\mathbf{b}_2$, chính xác!)*.\n- **(b) Tìm $[\\mathbf{x}]_{\\mathcal{C}}$ và $\\mathbf{x}$:**\n  $$[\\mathbf{x}]_{\\mathcal{C}} = P_{\\mathcal{C} \\leftarrow \\mathcal{B}} [\\mathbf{x}]_{\\mathcal{B}} = \\begin{bmatrix} 7 & 11 \\\\ -2 & -3 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ -1 \\end{bmatrix}$$\n  Vector trong cơ sở chuẩn: $\\mathbf{x} = P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}} = 2\\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix} - 1\\begin{bmatrix} 5 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$ *(kiểm chứng từ $\\mathcal{C}$: $3(1,1)^T - 1(2,3)^T = (1,0)^T$, khớp hoàn toàn)*.\n\n### 2. Chứng minh cơ sở và tìm tọa độ trong $\\mathbb{P}_2$\n- Dùng đẳng cấu tọa độ theo cơ sở chuẩn $\\mathcal{E} = (1, t, t^2)$, xếp ba đa thức của $\\mathcal{D}$ thành ma trận cột:\n  $$M = \\begin{bmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix}, \\qquad \\det(M) = 1(1 - 0) + 1(1 - 0) = 2 \\ne 0$$\n  Vì $\\det(M) \\ne 0$ nên $3$ vector trong $\\mathcal{D}$ độc lập tuyến tính; lại biết $\\dim(\\mathbb{P}_2) = 3$, theo Định lý Cơ sở, $\\mathcal{D}$ là một **cơ sở của $\\mathbb{P}_2$**.\n- Tìm $[p]_{\\mathcal{D}} = (c_1, c_2, c_3)^T$ với $p(t) = 3 + t + 4t^2$ tức giải hệ:\n  $$\\begin{cases} c_1 + c_3 = 3 \\\\ c_1 + c_2 = 1 \\\\ c_2 + c_3 = 4 \\end{cases} \\implies 2(c_1 + c_2 + c_3) = 8 \\implies c_1 + c_2 + c_3 = 4 \\implies c_1 = 0,\\ c_2 = 1,\\ c_3 = 3$$\n  Vậy $[p]_{\\mathcal{D}} = (0, 1, 3)^T$ *(kiểm tra: $0(1+t) + 1(t+t^2) + 3(1+t^2) = 3 + t + 4t^2$)*.",
+      "rubric": [
+        { "id": "q7-r1", "criterion": "Ý 1a: Lập đúng [P_C | P_B] và khử Gauss-Jordan ra đúng P_{C <- B} = [[7, 11], [-2, -3]]", "points": 0.75 },
+        { "id": "q7-r2", "criterion": "Ý 1b: Tính đúng [x]_C = (3, -1)ᵀ và x = (1, 0)ᵀ", "points": 0.75 },
+        { "id": "q7-r3", "criterion": "Ý 2: Chuyển sang R³ tính det(M) = 2 ≠ 0 và dùng dim(P₂) = 3 kết luận D là cơ sở", "points": 0.5 },
+        { "id": "q7-r4", "criterion": "Ý 2: Giải hệ đồng nhất tìm đúng [p]_D = (0, 1, 3)ᵀ", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.5,
+      "conceptTags": ["linear-transformation-ker-im", "filter-kernel", "lti-system", "subspace"],
+      "relatedLessonId": "04-digital-signal-processing",
+      "relatedSectionId": "sec-4-7-dsp",
+      "promptMarkdown": "**Bài toán tổng hợp (Ánh xạ tuyến tính, Xử lý tín hiệu số & Chứng minh lý thuyết):**\n\n1. **(1.25 điểm)** Cho ánh xạ tuyến tính $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ xác định bởi $T(x, y, z)^T = (x - z,\\ 2x - y - 2z,\\ -x + 2y + z)^T$. Hãy tìm một cơ sở của hạt nhân $\\text{Ker}(T)$, một cơ sở của ảnh $\\text{Im}(T)$ và kiểm chứng công thức số chiều $\\dim\\text{Ker}(T) + \\dim\\text{Im}(T) = 3$.\n2. **(0.75 điểm)** Trên không gian tín hiệu hai phía $\\mathcal{S} = \\mathbb{R}^{\\mathbb{Z}}$:\n   - (a) Tìm hạt nhân $\\text{Ker}(F)$ của bộ lọc $F = 4I - 3S$ trên $\\mathcal{S}$ và trên không gian con hỗ trợ hữu hạn $\\mathcal{S}_f$.\n   - (b) Thiết kế một bộ lọc tuyến tính bất biến thời gian $L = aI + bS$ ($a, b$ nguyên) sao cho tín hiệu $x_k = \\left(\\frac{2}{5}\\right)^k$ nằm trong $\\text{Ker}(L)$.\n3. **(0.5 điểm)** Cho $H$ và $K$ là hai không gian con bất kỳ của không gian vector $V$. Chứng minh rằng giao $H \\cap K$ luôn là một không gian con của $V$.",
+      "solutionMarkdown": "### 1. Hạt nhân và Ảnh của ánh xạ tuyến tính $T$\nViết $T(\\mathbf{v}) = A\\mathbf{v}$ với $A = \\begin{bmatrix} 1 & 0 & -1 \\\\ 2 & -1 & -2 \\\\ -1 & 2 & 1 \\end{bmatrix}$. Khử Gauss-Jordan $A$:\n$$\\begin{bmatrix} 1 & 0 & -1 \\\\ 2 & -1 & -2 \\\\ -1 & 2 & 1 \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 + R_1}} \\begin{bmatrix} 1 & 0 & -1 \\\\ 0 & -1 & 0 \\\\ 0 & 2 & 0 \\end{bmatrix} \\xrightarrow{\\substack{R_2 \\leftarrow -R_2 \\\\ R_3 - 2R_2}} \\begin{bmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$$\n- **Hạt nhân $\\text{Ker}(T) = \\text{Nul}(A)$:** Từ $x - z = 0,\\ y = 0 \\implies (x, y, z)^T = z(1, 0, 1)^T$. Vậy cơ sở của $\\text{Ker}(T)$ là $\\big\\{(1, 0, 1)^T\\big\\}$ ($\\dim\\text{Ker}(T) = 1$).\n- **Ảnh $\\text{Im}(T) = \\text{Col}(A)$:** Cột chốt là cột $1$ và cột $2$ của $A$ ban đầu ⇒ cơ sở của $\\text{Im}(T)$ là $\\big\\{(1, 2, -1)^T,\\ (0, -1, 2)^T\\big\\}$ ($\\dim\\text{Im}(T) = 2$).\n- **Kiểm chứng:** $\\dim\\text{Ker}(T) + \\dim\\text{Im}(T) = 1 + 2 = 3 = \\dim(\\mathbb{R}^3)$.\n\n### 2. Hạt nhân bộ lọc LTI & Thiết kế bộ lọc\n- **(a) Bộ lọc $F = 4I - 3S$:** Phương trình $(Fx)_k = 4x_k - 3x_{k-1} = 0 \\iff x_k = \\frac{3}{4}x_{k-1} \\iff x_k = \\left(\\frac{3}{4}\\right)^k x_0$.\n  - Trên $\\mathcal{S}$: $\\text{Ker}(F) = \\text{Span}\\left\\{\\left(\\left(\\frac{3}{4}\\right)^k\\right)_{k \\in \\mathbb{Z}}\\right\\}$ ($\\dim = 1$).\n  - Trên $\\mathcal{S}_f$: Vì $\\left(\\frac{3}{4}\\right)^k x_0$ khác $0$ tại vô hạn chỉ số nếu $x_0 \\ne 0$, bắt buộc $x_0 = 0 \\implies \\text{Ker}(F|_{\\mathcal{S}_f}) = \\{\\mathbf{0}\\}$.\n- **(b) Thiết kế $L = aI + bS$:** Để $(Lx)_k = a\\left(\\frac{2}{5}\\right)^k + b\\left(\\frac{2}{5}\\right)^{k-1} = 0$ với mọi $k \\in \\mathbb{Z}$, cần $\\frac{2}{5}a + b = 0$. Chọn $a = 5,\\ b = -2$ thu được $L = 5I - 2S$.\n\n### 3. Chứng minh $H \\cap K$ là không gian con của $V$\n1. **Chứa $\\mathbf{0}_V$:** Vì $H \\le V$ và $K \\le V$ nên $\\mathbf{0}_V \\in H$ và $\\mathbf{0}_V \\in K \\implies \\mathbf{0}_V \\in H \\cap K$.\n2. **Đóng phép cộng và nhân vô hướng:** Lấy $\\mathbf{u}, \\mathbf{v} \\in H \\cap K$ và $c, d \\in \\mathbb{R}$. Vì $\\mathbf{u}, \\mathbf{v} \\in H$ ($H \\le V$) nên $c\\mathbf{u} + d\\mathbf{v} \\in H$; tương tự vì $\\mathbf{u}, \\mathbf{v} \\in K$ ($K \\le V$) nên $c\\mathbf{u} + d\\mathbf{v} \\in K$. Suy ra $c\\mathbf{u} + d\\mathbf{v} \\in H \\cap K$. Vậy $H \\cap K \\le V$. $\\blacksquare$",
+      "rubric": [
+        { "id": "q8-r1", "criterion": "Ý 1: Lập ma trận biểu diễn A, tìm đúng cơ sở Ker(T), cơ sở Im(T) và kiểm chứng dim Ker + dim Im = 3", "points": 1.25 },
+        { "id": "q8-r2", "criterion": "Ý 2a: Tìm đúng Ker(F) trên S và phân biệt được Ker(F) = {0} trên S_f", "points": 0.5 },
+        { "id": "q8-r3", "criterion": "Ý 2b: Thiết kế đúng bộ lọc nguyên L = 5I - 2S (hoặc bội nguyên tương đương)", "points": 0.25 },
+        { "id": "q8-r4", "criterion": "Ý 3: Chứng minh chặt chẽ 0_V ∈ H ∩ K và đóng dưới tổ hợp tuyến tính cu + dv ∈ H ∩ K", "points": 0.5 }
+      ]
+    }
+  ]
+}

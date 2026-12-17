@@ -1,0 +1,153 @@
+{
+  "id": "02-independence-basis-dimension",
+  "courseId": "mat1093-dstt-ch4",
+  "title": "Bài 2: Độc lập tuyến tính, Cơ sở, Số chiều & Định lý Hạng - Số khuyết (4.3 & 4.5)",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Xét độc lập tuyến tính và phụ thuộc tuyến tính trên tập vector, đa thức, ma trận và hàm lượng giác.",
+    "Tìm chính xác cơ sở của ba không gian ma trận Col(A), Row(A) và Nul(A) từ ma trận bậc thang (tránh bẫy lấy cột của ma trận đã biến đổi).",
+    "Tính số chiều, vận dụng Định lý Cơ sở, Định lý Hạng - Số khuyết rank(A) + nullity(A) = n và công thức giao không gian con."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-3-indep-basis",
+      "title": "4.3. Độc lập tuyến tính, Định lý tập sinh & Cơ sở của Nul(A), Col(A), Row(A)",
+      "conceptTags": ["linear-independence", "basis", "spanning-set-theorem", "matrix-subspace-bases"],
+      "blocks": [
+        {
+          "id": "b-4-3-indep-basis",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+          "markdown": "### Định nghĩa 7–8 & Định lý 4–5: Độc lập tuyến tính, Định lý tập sinh & Cơ sở\n\n- **Bản chất:** Độc lập tuyến tính nghĩa là không có vector nào thừa (không biểu diễn được qua các vector còn lại); một **cơ sở** là tập sinh tối thiểu vừa đủ dựng toàn bộ không gian con mà không dư phần tử nào.\n- **Công thức cốt lõi:**\n\n$$\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_p\\} \\text{ độc lập tuyến tính} \\iff \\left( c_1\\mathbf{v}_1 + \\cdots + c_p\\mathbf{v}_p = \\mathbf{0} \\implies c_1 = \\cdots = c_p = 0 \\right)$$\n\n$$\\mathcal{B} = (\\mathbf{b}_1, \\dots, \\mathbf{b}_n) \\text{ là cơ sở của } H \\iff \\begin{cases} 1.\\ \\mathcal{B} \\text{ độc lập tuyến tính} \\\\ 2.\\ \\text{Span}(\\mathcal{B}) = H \\end{cases}$$\n\n- **Các cơ sở chuẩn tắc cần nhớ:**\n  - $\\mathbb{R}^n$: $\\mathcal{E} = (\\mathbf{e}_1, \\dots, \\mathbf{e}_n)$.\n  - Không gian đa thức $\\mathbb{P}_n$: $(1,\\ t,\\ t^2,\\ \\dots,\\ t^n)$ (có **$n + 1$** phần tử!).\n  - Không gian ma trận đối xứng $M_{n\\times n}^{\\text{sym}}$: gồm $n$ ma trận đơn vị trên đường chéo $E_{ii}$ và $\\frac{n(n-1)}{2}$ ma trận $E_{ij} + E_{ji}\\ (i < j)$.\n- **Thuật toán giải nhanh (Rút trích cơ sở cho 3 không gian của ma trận $A$ cỡ $m \\times n$):**\n  1. **Khử Gauss đưa $A$ về dạng bậc thang $U$** (hoặc bậc thang rút gọn $B$), xác định vị trí các **cột chốt**.\n  2. **Cơ sở của $\\text{Col}(A)$:** Lấy đúng các cột tại vị trí cột chốt của **ma trận $A$ BAN ĐẦU** (vì phép biến đổi sơ cấp dòng giữ nguyên quan hệ tuyến tính giữa các cột $A\\mathbf{x} = \\mathbf{0} \\iff U\\mathbf{x} = \\mathbf{0}$, nhưng làm thay đổi chính $\\text{Col}(A)$!).\n  3. **Cơ sở của $\\text{Row}(A)$:** Lấy các **hàng khác $\\mathbf{0}$** của ma trận bậc thang $U$ hoặc $B$ (vì biến đổi dòng không làm đổi không gian dòng).\n  4. **Cơ sở của $\\text{Nul}(A)$:** Giải $B\\mathbf{x} = \\mathbf{0}$ theo các ẩn tự do (gán lần lượt một ẩn tự do bằng $1$, còn lại bằng $0$).\n- **Ví dụ đặc trưng [Mức 2: Tìm cơ sở $\\text{Col}(A)$, $\\text{Row}(A)$, $\\text{Nul}(A)$]:** Cho ma trận $A = \\begin{bmatrix} 1 & 2 & 3 & 1 \\\\ 2 & 4 & 7 & 4 \\\\ 1 & 2 & 4 & 3 \\end{bmatrix}$. Hãy tìm một cơ sở cho $\\text{Col}(A)$, $\\text{Row}(A)$ và $\\text{Nul}(A)$.\n  - Đưa $A$ về bậc thang rút gọn $B$:\n    $$\\begin{bmatrix} 1 & 2 & 3 & 1 \\\\ 2 & 4 & 7 & 4 \\\\ 1 & 2 & 4 & 3 \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 - R_1}} \\begin{bmatrix} 1 & 2 & 3 & 1 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 1 & 2 \\end{bmatrix} \\xrightarrow{\\substack{R_3 - R_2 \\\\ R_1 - 3R_2}} \\begin{bmatrix} 1 & 2 & 0 & -5 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$\n  - Hai cột chốt nằm ở **cột 1 và cột 3** ⇒\n    - Cơ sở $\\text{Col}(A)$ (lấy từ **$A$ ban đầu**): $\\left\\{(1, 2, 1)^T,\\ (3, 7, 4)^T\\right\\}$.\n    - Cơ sở $\\text{Row}(A)$ (hàng khác không của $B$): $\\left\\{(1, 2, 0, -5),\\ (0, 0, 1, 2)\\right\\}$.\n    - Với $B\\mathbf{x} = \\mathbf{0}$: $x_1 = -2x_2 + 5x_4,\\ x_3 = -2x_4$ (ẩn tự do $x_2, x_4$) ⇒ cơ sở $\\text{Nul}(A)$: $\\left\\{(-2, 1, 0, 0)^T,\\ (5, 0, -2, 1)^T\\right\\}$.\n- **Bẫy hay gặp:**\n  - Lấy các cột chốt của ma trận **bậc thang $U$** làm cơ sở cho $\\text{Col}(A)$ — đây là lỗi mất điểm kinh điển (cột của $U$ có các số $0$ ở cuối nên sinh ra một không gian khác hẳn $\\text{Col}(A)$!).\n  - Khi cho $n$ vector trong $\\mathbb{R}^n$, tính $\\det[\\mathbf{v}_1\\ \\cdots\\ \\mathbf{v}_n]$: chỉ dùng được khi số vector **đúng bằng số tọa độ** (ma trận vuông)."
+        },
+        {
+          "id": "b-4-3-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay-ch4", "ref-friedberg-ch4"],
+          "markdown": "### Công cụ giải nhanh: Xét độc lập tuyến tính trên Đa thức, Ma trận & Hàm số\n\n- **Bản chất:** Mọi đẳng thức $c_1\\mathbf{v}_1 + \\cdots + c_p\\mathbf{v}_p = \\mathbf{0}_V$ trong $\\mathbb{P}_n$ hoặc $M_{m\\times n}$ đều biến đổi thành một hệ đồng nhất theo các hệ số $c_i$ bằng cách đồng nhất hệ số hai vế.\n- **Dấu hiệu nhận biết nhanh:**\n  - Hai vector phụ thuộc tuyến tính $\\iff$ một vector là bội của vector kia (nhớ ngay: $\\{\\sin t\\cos t,\\ \\sin 2t\\}$ **phụ thuộc tuyến tính** vì $\\sin 2t = 2\\sin t\\cos t$, còn $\\{\\sin t,\\ \\cos t\\}$ **độc lập tuyến tính**).\n  - Tập các đa thức có **bậc đôi một khác nhau** (ví dụ $\\{1,\\ t + 1,\\ t^2 - 3t\\}$) luôn **độc lập tuyến tính**.\n- **Ví dụ đặc trưng [Mức 2: Độc lập tuyến tính trên $\\mathbb{P}_2$ và Ma trận]:**\n  - **(a)** Xét sự độc lập tuyến tính của $\\{p_1(t) = 1,\\ p_2(t) = t,\\ p_3(t) = 4 - t\\}$ trong $\\mathbb{P}_2$.\n    - Nhận xét ngay $p_3(t) = 4p_1(t) - p_2(t) \\iff 4p_1(t) - p_2(t) - p_3(t) = 0$ ⇒ **phụ thuộc tuyến tính**.\n  - **(b)** Cho $4$ ma trận $\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}, \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}, \\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}$ trong không gian ma trận đối xứng $M_{2\\times 2}^{\\text{sym}}$.\n    - Đồng nhất $\\begin{bmatrix} c_1 & c_2 \\\\ c_2 & c_3 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} \\implies c_1 = c_2 = c_3 = 0$, và mọi ma trận đối xứng $\\begin{bmatrix} a & b \\\\ b & d \\end{bmatrix}$ đều tách thành $a E_{11} + b (E_{12}+E_{21}) + d E_{22}$ ⇒ đây là **cơ sở** của $M_{2\\times 2}^{\\text{sym}}$ (vậy $\\dim M_{2\\times 2}^{\\text{sym}} = 3$).\n- **Bẫy hay gặp:** Tập hợp chứa vector $\\mathbf{0}$ (ví dụ $\\{0,\\ t,\\ t^2\\}$) **luôn phụ thuộc tuyến tính** vì có thể chọn hệ số cho $\\mathbf{0}$ bằng $1 \\ne 0$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-ch4-basis-extract",
+          "title": "Minh họa Rút trích Cơ sở từ Tập sinh & Quy tắc lấy Cơ sở Col(A) vs Row(A)",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Định lý tập sinh: Bỏ vector thừa mà không thu hẹp Span",
+              "badge": "Span{v₁,v₂,v₃} = Span{v₁,v₂}",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"48,166 156,56 320,56 212,166\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.4\"/><line x1=\"132\" y1=\"134\" x2=\"228\" y2=\"134\" stroke=\"var(--svg-u)\" stroke-width=\"3\" class=\"svg-draw\"/><polygon points=\"233,134 223,129.5 223,138.5\" fill=\"var(--svg-u)\"/><line x1=\"132\" y1=\"134\" x2=\"174\" y2=\"86\" stroke=\"var(--svg-v)\" stroke-width=\"3\" class=\"svg-draw\"/><polygon points=\"177,82 167.5,86.5 174.5,92.5\" fill=\"var(--svg-v)\"/><line x1=\"132\" y1=\"134\" x2=\"254\" y2=\"86\" stroke=\"var(--svg-av)\" stroke-width=\"2.2\" stroke-dasharray=\"5 4\" class=\"svg-draw svg-draw-delayed\"/><polygon points=\"258,84 247.5,83.8 250.8,92\" fill=\"var(--svg-av)\"/><circle cx=\"132\" cy=\"134\" r=\"3.8\" fill=\"var(--svg-origin)\"/><g class=\"svg-fade\"><text x=\"186\" y=\"152\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\">b₁</text><text x=\"134\" y=\"100\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\">b₂</text><text x=\"248\" y=\"72\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-av)\" text-anchor=\"middle\">v₃ = b₁ + b₂ (bỏ!)</text><text x=\"180\" y=\"202\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--svg-text)\" text-anchor=\"middle\">Bỏ v₃ nằm trong Span{b₁, b₂} ⇒ giữ nguyên mặt phẳng</text><text x=\"180\" y=\"218\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">{b₁, b₂} độc lập tuyến tính và sinh mặt phẳng nên là cơ sở</text></g></svg>"
+            },
+            {
+              "title": "Col(A) lấy từ A ban đầu — Row(A) lấy từ dạng bậc thang U",
+              "badge": "Bẫy thi kinh điển",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"20\" y=\"28\" width=\"124\" height=\"118\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><rect x=\"216\" y=\"28\" width=\"124\" height=\"118\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"52\" width=\"24\" height=\"82\" rx=\"4\" fill=\"var(--svg-u)\" fill-opacity=\"0.22\" stroke=\"var(--svg-u)\" stroke-width=\"1.3\"/><rect x=\"84\" y=\"52\" width=\"24\" height=\"82\" rx=\"4\" fill=\"var(--svg-u)\" fill-opacity=\"0.22\" stroke=\"var(--svg-u)\" stroke-width=\"1.3\"/><rect x=\"226\" y=\"54\" width=\"104\" height=\"22\" rx=\"4\" fill=\"var(--svg-au)\" fill-opacity=\"0.22\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><rect x=\"226\" y=\"84\" width=\"104\" height=\"22\" rx=\"4\" fill=\"var(--svg-au)\" fill-opacity=\"0.22\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><line x1=\"150\" y1=\"87\" x2=\"206\" y2=\"87\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"2\"/><polygon points=\"211,87 202,83 202,91\" fill=\"var(--svg-axis-arrow)\"/><g class=\"svg-fade\"><text x=\"82\" y=\"44\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Ma trận A gốc</text><text x=\"278\" y=\"44\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Bậc thang U</text><text x=\"180\" y=\"76\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Khử Gauss</text><text x=\"278\" y=\"128\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">[ 0  0  0  0 ]</text><text x=\"82\" y=\"166\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Cột chốt của A</text><text x=\"82\" y=\"181\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">→ Cơ sở Col(A)</text><text x=\"278\" y=\"166\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Hàng khác 0 của U</text><text x=\"278\" y=\"181\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">→ Cơ sở Row(A)</text><text x=\"180\" y=\"214\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--svg-av)\" text-anchor=\"middle\">Tuyệt đối KHÔNG lấy cột của U làm cơ sở Col(A)!</text></g></svg>"
+            }
+          ],
+          "caption": "Nguyên tắc sống còn khi tìm cơ sở không gian ma trận: U chỉ dùng để chỉ điểm vị trí cột chốt cho Col(A) và đọc trực tiếp các hàng khác 0 cho Row(A)."
+        }
+      ],
+      "examTips": [
+        "**Chú ý chiều dài không gian của Row(A):** Có thể viết cơ sở của $\\text{Row}(A)$ dưới dạng vector hàng $(1, 2, 0, -5)$ hoặc vector cột tương ứng tùy theo quy ước bài — nhưng nhất định không được lấy các cột của $U$ cho $\\text{Col}(A)$.",
+        "**Tìm tập con tạo thành cơ sở từ một tập S:** Xếp các vector của $S$ thành **cột** của ma trận $A$, khử Gauss tìm các cột chốt, rồi chọn lại đúng các vector tương ứng từ $S$ ban đầu."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-3-col-row",
+          "question": "Cho ma trận $A$ được biến đổi dòng sơ cấp về bậc thang $U = \\begin{bmatrix} 1 & 2 & 0 & -3 \\\\ 0 & 0 & 1 & 4 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$. Có kết luận được $\\{(1,0,0)^T, (0,1,0)^T\\}$ là cơ sở của $\\text{Col}(A)$ không?",
+          "hint": "Phép biến đổi dòng có bảo toàn không gian cột của ma trận không?",
+          "answerMarkdown": "**KHÔNG.** Hai cột chốt ở $U$ là cột $1$ và cột $3$, nên ta phải quay lại lấy **cột $1$ và cột $3$ của ma trận $A$ ban đầu** mới tạo thành cơ sở của $\\text{Col}(A)$. Ngược lại, hai hàng khác không của $U$ đúng là cơ sở của $\\text{Row}(A)$.",
+          "conceptTags": ["matrix-subspace-bases"]
+        }
+      ]
+    },
+    {
+      "id": "sec-4-5-dim-rank",
+      "title": "4.5. Số chiều, Định lý cơ sở, Định lý Hạng - Số khuyết & Định lý ma trận khả nghịch",
+      "conceptTags": ["dimension", "basis-theorem", "rank-nullity", "invertible-matrix-theorem"],
+      "blocks": [
+        {
+          "id": "b-4-5-dim-rank-nullity",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+          "markdown": "### Định nghĩa 10–11 & Định lý 8–12: Số chiều, Định lý Cơ sở & Hạng - Số khuyết\n\n- **Bản chất:** Mọi cơ sở của một không gian hữu hạn chiều đều có cùng một số lượng phần tử gọi là **số chiều**, và tổng số chiều của không gian ảnh cộng không gian hạt nhân luôn đúng bằng số biến đầu vào.\n- **Công thức cốt lõi:**\n\n$$\\dim(\\{\\mathbf{0}\\}) = 0, \\quad \\dim(\\mathbb{R}^n) = n, \\quad \\dim(\\mathbb{P}_n) = n + 1, \\quad \\dim(M_{m\\times n}) = mn$$\n\n$$\\text{rank}(A) + \\text{nullity}(A) = n \\qquad (A \\text{ cỡ } m \\times n,\\ \\text{rank}(A) = \\dim\\text{Col}(A) = \\dim\\text{Row}(A),\\ \\text{nullity}(A) = \\dim\\text{Nul}(A))$$\n\n$$\\dim\\text{Ker}(T) + \\dim\\text{Im}(T) = \\dim(V) \\qquad (T: V \\to W \\text{ tuyến tính})$$\n\n- **Định lý Cơ sở (\"Đếm trước khi chứng minh\"):** Nếu biết trước $\\dim(V) = p \\ge 1$, thì bất kỳ tập hợp gồm **đúng $p$ vector** nào trong $V$:\n  - Độc lập tuyến tính $\\iff$ Là tập sinh của $V$ $\\iff$ Là **cơ sở** của $V$ *(chỉ cần kiểm tra 1 trong 2 điều kiện!)*. \n  - Tập có **nhiều hơn $p$** vector trong $V$ **chắc chắn phụ thuộc tuyến tính**; tập có **ít hơn $p$** vector **không thể sinh ra $V$**.\n- **Mở rộng Định lý Ma trận khả nghịch (cho $A$ vuông cỡ $n \\times n$):** Các cột của $A$ tạo thành cơ sở $\\mathbb{R}^n \\iff \\text{Col}(A) = \\mathbb{R}^n \\iff \\text{Nul}(A) = \\{\\mathbf{0}\\} \\iff \\text{rank}(A) = n \\iff \\text{nullity}(A) = 0$.\n- **Thuật toán giải nhanh:**\n  1. **Bài toán ma trận cỡ lớn ($6\\times 9$, $4\\times 7$):** Áp dụng ngay $\\text{rank}(A) \\le \\min(m, n)$ và $\\text{nullity}(A) = n - \\text{rank}(A)$ (ví dụ ma trận $6 \\times 9$ có hạng tối đa là $6$, nên $\\dim\\text{Nul}(A) \\ge 9 - 6 = 3$!).\n  2. **Kiểm tra tập con bằng số chiều:** Nếu $H \\le V$ và $\\dim(H) = \\dim(V) < \\infty$ ⇒ suy ra ngay $H = V$.\n  3. **Kiểm tra ánh xạ $T: V \\to W$ khi $\\dim V = \\dim W$:** $T$ đơn ánh $\\iff T$ toàn ánh $\\iff T$ song ánh.\n- **Ví dụ đặc trưng [Mức 2: Tính số chiều từ dạng tham số & Rank-Nullity]:** Cho $H = \\text{Span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3, \\mathbf{v}_4\\}$ biết $2\\mathbf{v}_2 + \\mathbf{v}_3 = \\mathbf{0}$ và $A$ là một ma trận cỡ $5 \\times 8$ có $\\dim\\text{Nul}(A) = 3$. Tính chặn trên $\\dim(H)$, $\\text{rank}(A)$ và $\\dim\\text{Row}(A)$.\n  - Vì $\\mathbf{v}_3 = -2\\mathbf{v}_2 \\in \\text{Span}\\{\\mathbf{v}_2\\}$ nên $\\mathbf{v}_3$ dư ⇒ $H = \\text{Span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_4\\} \\implies \\dim(H) \\le 3$ (và bằng $3$ nếu $\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_4$ độc lập tuyến tính).\n  - Với ma trận $A$ cỡ $5 \\times 8$ ($n = 8$ cột): $\\text{rank}(A) = n - \\text{nullity}(A) = 8 - 3 = 5$. Vì $\\dim\\text{Row}(A) = \\text{rank}(A)$ nên $\\dim\\text{Row}(A) = 5$ và $\\text{Col}(A) = \\mathbb{R}^5$!\n- **Bẫy hay gặp:** Quên $\\dim(\\mathbb{P}_n) = n + 1$ (chẳng hạn $\\mathbb{P}_3$ có số chiều là **$4$**, không phải $3$!), và dùng $m$ thay cho $n$ trong công thức $\\text{rank}(A) + \\text{nullity}(A) = n$.\n\n<details>\n<summary>Xem chứng minh ngắn gọn Định lý số chiều của cơ sở & Định lý Grassmann</summary>\n\n- **Mọi cơ sở có cùng số phần tử:** Giả sử $\\mathcal{B}$ có $n$ phần tử và $\\mathcal{C}$ có nhiều hơn $n$ phần tử; biểu diễn $\\mathcal{C}$ qua hệ tọa độ $\\mathcal{B}$ sẽ cho một ma trận cỡ $n \\times k$ với $k > n$, luôn có nghiệm không tầm thường ⇒ $\\mathcal{C}$ phụ thuộc tuyến tính (mâu thuẫn!).\n- **Công thức giao và tổng (Grassmann):** Lấy cơ sở của $H \\cap K$ rồi mở rộng sang $H$ và $K$ ta được $\\dim(H + K) = \\dim(H) + \\dim(K) - \\dim(H \\cap K)$. $\\blacksquare$\n\n</details>"
+        },
+        {
+          "id": "b-4-5-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-mit1806-ch4", "ref-friedberg-ch4"],
+          "markdown": "### Công cụ giải nhanh: Công thức Grassmann $\\dim(H + K) = \\dim H + \\dim K - \\dim(H \\cap K)$\n\n- **Bản chất:** Liên kết chặt chẽ số chiều của không gian tổng và không gian giao, giúp tìm kích thước giao điểm của hai mặt phẳng/không gian con trong $\\mathbb{R}^n$ mà không cần giải cả hệ phức tạp.\n- **Công thức cốt lõi:**\n\n$$\\dim(H + K) = \\dim(H) + \\dim(K) - \\dim(H \\cap K), \\qquad \\dim(H \\cap K) \\ge \\dim(H) + \\dim(K) - \\dim(V)$$\n\n- **Ví dụ đặc trưng [Mức 3: Chặn dưới số chiều giao của hai không gian con]:** Trong $\\mathbb{R}^5$, cho hai không gian con $H, K$ có $\\dim(H) = 3$ và $\\dim(K) = 4$. Tìm giá trị nhỏ nhất có thể của $\\dim(H \\cap K)$.\n  - Do $H + K \\le \\mathbb{R}^5$ nên $\\dim(H + K) \\le 5$.\n  - Theo Grassmann: $\\dim(H \\cap K) = \\dim(H) + \\dim(K) - \\dim(H + K) \\ge 3 + 4 - 5 = 2$. Vậy $H \\cap K$ phải có số chiều **ít nhất bằng $2$**.\n- **Bẫy hay gặp:** Tưởng $\\dim(H \\cup K)$ tuân theo công thức Grassmann — hợp $H \\cup K$ không phải không gian vector nên **không có khái niệm số chiều**, công thức chỉ áp dụng cho tổng **$H + K$**."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-ch4-rank-nullity",
+          "title": "Minh họa Các không gian con của ℝ³ & Cân bằng Rank-Nullity",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Phân loại các không gian con của ℝ³ theo số chiều",
+              "badge": "dim = 0, 1, 2, 3",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"14\" y=\"20\" width=\"104\" height=\"86\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.2\"/><circle cx=\"66\" cy=\"68\" r=\"4.5\" fill=\"var(--svg-av)\"/><text x=\"66\" y=\"36\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">dim = 0</text><text x=\"66\" y=\"92\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Chỉ gồm {0}</text><rect x=\"128\" y=\"20\" width=\"104\" height=\"86\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.2\"/><line x1=\"146\" y1=\"86\" x2=\"214\" y2=\"46\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"66\" r=\"3.2\" fill=\"var(--svg-origin)\"/><text x=\"180\" y=\"36\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">dim = 1</text><text x=\"180\" y=\"98\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đường thẳng qua O</text><rect x=\"242\" y=\"20\" width=\"104\" height=\"86\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.2\"/><polygon points=\"254,84 276,46 334,46 312,84\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><circle cx=\"294\" cy=\"65\" r=\"3\" fill=\"var(--svg-origin)\"/><text x=\"294\" y=\"36\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">dim = 2</text><text x=\"294\" y=\"98\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Mặt phẳng qua O</text><rect x=\"54\" y=\"120\" width=\"252\" height=\"84\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><line x1=\"146\" y1=\"174\" x2=\"214\" y2=\"174\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><line x1=\"146\" y1=\"174\" x2=\"146\" y2=\"136\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/><line x1=\"146\" y1=\"174\" x2=\"118\" y2=\"192\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><text x=\"218\" y=\"158\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\">dim = 3: Toàn bộ ℝ³</text><text x=\"218\" y=\"174\" font-size=\"10\" fill=\"var(--svg-text-muted)\">H ≤ ℝ³, dim H = 3 ⇒ H = ℝ³</text><text x=\"180\" y=\"222\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--svg-text)\" text-anchor=\"middle\">Nếu H ≤ K và dim H = dim K &lt; ∞ ⇒ H = K</text></svg>"
+            },
+            {
+              "title": "Định lý Hạng - Số khuyết: rank(A) + nullity(A) = n",
+              "badge": "Pivot + Free = n",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"24\" y=\"42\" width=\"312\" height=\"46\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.4\"/><rect x=\"24\" y=\"42\" width=\"172\" height=\"46\" rx=\"8\" fill=\"var(--svg-u)\" fill-opacity=\"0.22\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><rect x=\"196\" y=\"42\" width=\"140\" height=\"46\" rx=\"8\" fill=\"var(--svg-av)\" fill-opacity=\"0.22\" stroke=\"var(--svg-av)\" stroke-width=\"1.8\"/><text x=\"110\" y=\"62\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">rank(A) = r</text><text x=\"110\" y=\"78\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Cột chốt = dim Col = dim Row</text><text x=\"266\" y=\"62\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-av)\" text-anchor=\"middle\">nullity(A) = n − r</text><text x=\"266\" y=\"78\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Ẩn tự do = dim Nul(A)</text><line x1=\"24\" y1=\"104\" x2=\"336\" y2=\"104\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"1.8\"/><text x=\"180\" y=\"120\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">Tổng số cột n của ma trận A (cỡ m × n)</text><rect x=\"30\" y=\"142\" width=\"300\" height=\"52\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.2\"/><text x=\"180\" y=\"164\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Ví dụ: A cỡ 5 × 8 có rank(A) = 5</text><text x=\"180\" y=\"182\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.3\" fill=\"var(--svg-text)\" text-anchor=\"middle\">⇒ dim Nul(A) = 8 − 5 = 3 | dim Nul(Aᵀ) = 5 − 5 = 0</text><text x=\"180\" y=\"216\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">rank(A) ≤ min(m, n)  |  dim Ker(T) + dim Im(T) = dim V</text></svg>"
+            }
+          ],
+          "caption": "Định lý Hạng - Số khuyết phân hoạch đúng n cột của A thành r cột chốt và (n − r) cột tự do; trong ℝ³, mọi không gian con 3 chiều chỉ có thể là toàn bộ ℝ³."
+        }
+      ],
+      "examTips": [
+        "**Mẹo câu Đúng/Sai dùng Định lý Cơ sở:** Khi đề cho đúng $n$ vector trong không gian $n$ chiều, lập tức dùng phép đếm: nếu kiểm tra được một nửa (chỉ độc lập tuyến tính hoặc chỉ là tập sinh) ⇒ lập tức suy ra là cơ sở!",
+        "**Kiểm tra nhanh bài tập 4 không gian con:** Cộng $\\text{rank}(A) + \\dim\\text{Nul}(A)$ phải đúng bằng số cột $n$; và $\\text{rank}(A) + \\dim\\text{Nul}(A^T)$ phải đúng bằng số hàng $m$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-5-rank-nullity",
+          "question": "Một ma trận $A$ cỡ $4 \\times 7$ có tối đa bao nhiêu cột chốt, và $\\dim\\text{Nul}(A)$ ít nhất bằng bao nhiêu?",
+          "hint": "Số cột chốt tối đa không vượt quá số hàng $m = 4$.",
+          "answerMarkdown": "- Số cột chốt tối đa: $\\text{rank}(A) \\le \\min(4, 7) = 4$.\n- Do $\\dim\\text{Nul}(A) = 7 - \\text{rank}(A)$, nên $\\dim\\text{Nul}(A) \\ge 7 - 4 = 3$ (hệ $A\\mathbf{x} = \\mathbf{0}$ luôn có vô số nghiệm!).",
+          "conceptTags": ["rank-nullity", "dimension"]
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Cơ sở, Số chiều & Định lý Hạng - Số khuyết (4.3 & 4.5)",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Cơ sở $\\text{Col}(A)$ vs. $\\text{Row}(A)$**",
+        "$\\text{Col}(A)$ biến đổi khi khử dòng; $\\text{Row}(A)$ bất biến dưới phép biến đổi dòng.",
+        "Lấy **cột chốt của $A$ gốc** cho $\\text{Col}(A)$, và lấy **hàng khác $0$ của $U$** cho $\\text{Row}(A)$."
+      ],
+      [
+        "**Độc lập tuyến tính trong không gian tổng quát**",
+        "Tổ hợp bằng $0_V$ chỉ có nghiệm tầm thường; chứa vector $0_V$ hoặc hai vector tỉ lệ nhau thì phụ thuộc tuyến tính.",
+        "Với đa thức/ma trận: đồng nhất từng hệ số lập hệ tuyến tính; với nhiều hơn $\\dim V$ vector ⇒ kết luận ngay **phụ thuộc tuyến tính**."
+      ],
+      [
+        "**Số chiều các không gian chuẩn**",
+        "Số phần tử chung của mọi cơ sở của $V$.",
+        "$\\dim\\mathbb{R}^n = n$, $\\dim\\mathbb{P}_n = n + 1$, $\\dim M_{m\\times n} = mn$, $\\dim M_{n\\times n}^{\\text{sym}} = n(n+1)/2$."
+      ],
+      [
+        "**Định lý Cơ sở (Basis Theorem)**",
+        "Khi biết trước $\\dim V = p$, đủ $p$ vector độc lập tuyến tính hoặc sinh ra $V$ thì tự động là cơ sở.",
+        "Chỉ cần kiểm tra 1 trong 2 điều kiện (thường kiểm tra độc lập tuyến tính bằng $\\det \\ne 0$ cho nhanh!)."
+      ],
+      [
+        "**Rank–Nullity vs. Grassmann**",
+        "Rank–Nullity liên kết miền nguồn/ảnh của một $A$ hoặc $T$; Grassmann liên kết tổng và giao $H, K$.",
+        "$\\text{rank}(A) + \\dim\\text{Nul}(A) = n$; $\\dim(H+K) = \\dim H + \\dim K - \\dim(H\\cap K)$."
+      ]
+    ]
+  }
+}

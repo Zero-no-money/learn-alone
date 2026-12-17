@@ -1,0 +1,153 @@
+{
+  "id": "03-coordinates-change-of-basis",
+  "courseId": "mat1093-dstt-ch4",
+  "title": "Bài 3: Hệ tọa độ & Ma trận chuyển cơ sở (4.4 & 4.6)",
+  "summary": "",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Tìm vector tọa độ [x]_B của một vector trong R^n, đa thức P_n hoặc ma trận dựa trên Định lý biểu diễn duy nhất và ma trận chuyển tọa độ P_B.",
+    "Sử dụng đẳng cấu tuyến tính x ↦ [x]_B để chuyển bài toán độc lập tuyến tính trên đa thức/ma trận thành bài toán ma trận cột quen thuộc.",
+    "Thiết lập nhanh ma trận chuyển cơ sở P_{C <- B} bằng công thức P_C^{-1} P_B hoặc thuật toán Gauss-Jordan [P_C | P_B] ~ [I_n | P_{C <- B}] và quy tắc hợp thành."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-4-coordinates",
+      "title": "4.4. Hệ tọa độ, Ma trận chuyển tọa độ P_B & Đẳng cấu tuyến tính",
+      "conceptTags": ["coordinate-vector", "change-of-coordinates-matrix", "isomorphism"],
+      "blocks": [
+        {
+          "id": "b-4-4-coords",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+          "markdown": "### Định nghĩa 9 & Định lý 6–7: Vector tọa độ $[\\mathbf{x}]_{\\mathcal{B}}$, $P_{\\mathcal{B}}$ & Đẳng cấu $V \\cong \\mathbb{R}^n$\n\n- **Bản chất:** Mọi vector trong không gian $n$ chiều trừu tượng (như đa thức hay ma trận) đều được gắn một **tọa độ số duy nhất** trong $\\mathbb{R}^n$ thông qua cơ sở có thứ tự $\\mathcal{B}$ — giống như đổi sang hệ lưới tọa độ nghiêng.\n- **Công thức cốt lõi:** Với cơ sở có thứ tự $\\mathcal{B} = (\\mathbf{b}_1, \\dots, \\mathbf{b}_n)$ của $V$ (hoặc $\\mathbb{R}^n$):\n\n$$\\mathbf{x} = c_1\\mathbf{b}_1 + \\cdots + c_n\\mathbf{b}_n \\iff [\\mathbf{x}]_{\\mathcal{B}} = \\begin{bmatrix} c_1 \\\\ \\vdots \\\\ c_n \\end{bmatrix} \\in \\mathbb{R}^n$$\n\n$$P_{\\mathcal{B}} = [\\mathbf{b}_1\\ \\mathbf{b}_2\\ \\cdots\\ \\mathbf{b}_n] \\implies \\mathbf{x} = P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}}, \\qquad [\\mathbf{x}]_{\\mathcal{B}} = P_{\\mathcal{B}}^{-1}\\mathbf{x}$$\n\n- **Định lý Đẳng cấu ($V \\cong \\mathbb{R}^n$):** Ánh xạ tọa độ $\\mathbf{x} \\mapsto [\\mathbf{x}]_{\\mathcal{B}}$ là **song ánh tuyến tính** ($\\mathbb{P}_n \\cong \\mathbb{R}^{n+1}$), bảo toàn mọi tổ hợp tuyến tính:\n\n$$[c\\mathbf{u} + d\\mathbf{v}]_{\\mathcal{B}} = c[\\mathbf{u}]_{\\mathcal{B}} + d[\\mathbf{v}]_{\\mathcal{B}}$$\n\n- **Thuật toán giải nhanh:**\n  1. **Tìm $\\mathbf{x}$ khi biết $[\\mathbf{x}]_{\\mathcal{B}}$:** Rất dễ — chỉ cần nhân $P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}}$ (lấy từng tọa độ nhân với đúng $\\mathbf{b}_i$ rồi cộng lại).\n  2. **Tìm $[\\mathbf{x}]_{\\mathcal{B}}$ khi biết $\\mathbf{x}$ trong $\\mathbb{R}^n$:** Giải hệ $[P_{\\mathcal{B}} \\mid \\mathbf{x}] \\sim [I_n \\mid [\\mathbf{x}]_{\\mathcal{B}}]$ (nếu $\\mathcal{B}$ là cơ sở $\\mathbb{R}^n$ thì $P_{\\mathcal{B}}$ luôn khả nghịch).\n  3. **Xét độc lập tuyến tính trên $\\mathbb{P}_n$ hoặc $M_{2\\times 2}$:** Chuyển ngay từng đa thức/ma trận sang vector tọa độ theo cơ sở chuẩn $(1, t, \\dots, t^n)$ rồi giải bằng khử Gauss/định thức trên $\\mathbb{R}^{n+1}$.\n- **Ví dụ đặc trưng [Mức 1: Tọa độ trong cơ sở nghiêng $\\mathbb{R}^2$ & Đa thức $\\mathbb{P}_2$]:**\n  - **(a) Trong $\\mathbb{R}^2$:** Cho cơ sở $\\mathcal{B} = (\\mathbf{b}_1, \\mathbf{b}_2)$ với $\\mathbf{b}_1 = (2, 1)^T,\\ \\mathbf{b}_2 = (-1, 1)^T$ và vector $\\mathbf{x} = (4, 5)^T$. Tìm $[\\mathbf{x}]_{\\mathcal{B}}$.\n    - Lập $P_{\\mathcal{B}} = \\begin{bmatrix} 2 & -1 \\\\ 1 & 1 \\end{bmatrix}$ ($\\det P_{\\mathcal{B}} = 3$) và giải $P_{\\mathcal{B}} \\begin{bmatrix} c_1 \\\\ c_2 \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 5 \\end{bmatrix}$:\n    - Từ $c_1 + c_2 = 5$ và $2c_1 - c_2 = 4 \\implies 3c_1 = 9 \\implies c_1 = 3,\\ c_2 = 2$. Vậy $[\\mathbf{x}]_{\\mathcal{B}} = (3, 2)^T$ (kiểm tra: $3\\mathbf{b}_1 + 2\\mathbf{b}_2 = (6-2, 3+2)^T = (4, 5)^T$).\n  - **(b) Trong $\\mathbb{P}_2$:** Cho cơ sở $\\mathcal{B} = (1,\\ 1 + t,\\ (1 + t)^2)$ và $p(t) = 2 - t + 3t^2$. Tìm $[p]_{\\mathcal{B}}$.\n    - Đặt $c_1(1) + c_2(1 + t) + c_3(1 + 2t + t^2) = 2 - t + 3t^2$. Đồng nhất từ bậc cao xuống: $c_3 = 3 \\implies c_2 + 6 = -1 \\implies c_2 = -7 \\implies c_1 - 7 + 3 = 2 \\implies c_1 = 6$. Vậy $[p]_{\\mathcal{B}} = (6, -7, 3)^T$.\n- **Bẫy hay gặp:**\n  - Nhầm chiều nhân giữa $\\mathbf{x} = P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}}$ và $[\\mathbf{x}]_{\\mathcal{B}} = P_{\\mathcal{B}}^{-1}\\mathbf{x}$ (mẹo nhớ: cột của $P_{\\mathcal{B}}$ là các $\\mathbf{b}_i$ viết theo cơ sở **chuẩn**, nên nhân $P_{\\mathcal{B}}$ luôn đưa **từ $\\mathcal{B}$ về cơ sở chuẩn**).\n  - Đổi thứ tự các vector trong cơ sở $\\mathcal{B}$ mà quên đổi thứ tự tương ứng các phần tử của $[\\mathbf{x}]_{\\mathcal{B}}$ (cơ sở luôn là bộ **có thứ tự**!)."
+        },
+        {
+          "id": "b-4-4-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay-ch4", "ref-friedberg-ch4"],
+          "markdown": "### Công cụ giải nhanh: Diện tích tam giác qua biến đổi tuyến tính & Tọa độ trên mặt phẳng con\n\n- **Bản chất:** Phép biến đổi tuyến tính $\\mathbf{x} \\mapsto A\\mathbf{x}$ trên $\\mathbb{R}^2$ phóng đại mọi diện tích theo đúng hệ số $|\\det A|$, vì hình bình hành đơn vị biến thành hình bình hành sinh bởi các cột của $A$.\n- **Công thức cốt lõi:** Với ánh xạ tuyến tính $T(\\mathbf{x}) = A\\mathbf{x}$ trên $\\mathbb{R}^2$:\n\n$$\\text{Diện tích}\\big(T(\\Omega)\\big) = |\\det A| \\cdot \\text{Diện tích}(\\Omega), \\qquad \\text{Diện tích}(\\triangle MNP) = \\frac{1}{2} |\\det[\\overrightarrow{MN}\\ \\overrightarrow{MP}]|$$\n\n- **Ví dụ đặc trưng [Mức 2: Tính diện tích ảnh của tam giác qua ma trận]:** Cho tam giác $MNP$ có tọa độ $M(1, 0),\\ N(4, 0),\\ P(1, 2)$ và phép biến đổi tuyến tính $T(\\mathbf{x}) = A\\mathbf{x}$ với $A = \\begin{bmatrix} 2 & 3 \\\\ -1 & 2 \\end{bmatrix}$. Tính diện tích tam giác ảnh $\\triangle M'N'P'$.\n  - Tam giác ban đầu vuông tại $M$ có hai cạnh góc vuông $MN = 3,\\ MP = 2 \\implies \\text{Diện tích}(\\triangle MNP) = \\frac{1}{2} \\cdot 3 \\cdot 2 = 3$.\n  - Tính $|\\det A| = |2\\cdot 2 - 3(-1)| = 7 \\implies \\text{Diện tích}(\\triangle M'N'P') = 7 \\times 3 = 21$.\n- **Bẫy hay gặp:** Quên dấu trị tuyệt đối $|\\det A|$ khi $\\det A < 0$ (định thức âm chỉ nghĩa là phép biến đổi làm lật hướng, diện tích vẫn luôn không âm!)."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-ch4-coordinates",
+          "title": "Minh họa Hệ tọa độ nghiêng [x]_B & Đẳng cấu tuyến tính P_n ≅ ℝⁿ⁺¹",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Cùng một vector x = (4, 5)ᵀ trong hệ chuẩn vs hệ nghiêng B",
+              "badge": "[x]_B = (3, 2)ᵀ",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><defs><pattern id=\"grid-ch4-3a\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\"><path d=\"M 24 0 L 0 0 0 24\" fill=\"none\" stroke=\"var(--svg-grid)\" stroke-width=\"1\"/></pattern></defs><rect x=\"10\" y=\"8\" width=\"340\" height=\"219\" rx=\"8\" fill=\"url(#grid-ch4-3a)\"/><line x1=\"74\" y1=\"182\" x2=\"122\" y2=\"158\" stroke=\"var(--svg-u)\" stroke-width=\"3\" class=\"svg-draw\"/><polygon points=\"126,156 115.6,156.7 119.6,164.7\" fill=\"var(--svg-u)\"/><line x1=\"74\" y1=\"182\" x2=\"50\" y2=\"158\" stroke=\"var(--svg-v)\" stroke-width=\"3\" class=\"svg-draw\"/><polygon points=\"47,155 51,165 57.3,158.7\" fill=\"var(--svg-v)\"/><line x1=\"74\" y1=\"182\" x2=\"218\" y2=\"110\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><line x1=\"218\" y1=\"110\" x2=\"170\" y2=\"62\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><line x1=\"74\" y1=\"182\" x2=\"167\" y2=\"65\" stroke=\"var(--svg-au)\" stroke-width=\"3.2\" class=\"svg-draw svg-draw-delayed\"/><polygon points=\"170,62 160.2,67.1 167.2,72.7\" fill=\"var(--svg-au)\"/><circle cx=\"74\" cy=\"182\" r=\"3.8\" fill=\"var(--svg-origin)\"/><g class=\"svg-fade\"><text x=\"102\" y=\"182\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\">b₁</text><text x=\"36\" y=\"174\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\">b₂</text><text x=\"182\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-u)\">3b₁</text><text x=\"202\" y=\"84\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\">2b₂</text><text x=\"182\" y=\"62\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\">x = 3b₁ + 2b₂</text><text x=\"180\" y=\"214\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--svg-text)\" text-anchor=\"middle\">[x]_E = (4, 5)ᵀ  ⇔  [x]_B = (3, 2)ᵀ</text></g></svg>"
+            },
+            {
+              "title": "Đẳng cấu tuyến tính biến Đa thức thành Vector cột",
+              "badge": "ℙ_n ≅ ℝⁿ⁺¹",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"12\" y=\"38\" width=\"148\" height=\"134\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.4\"/><rect x=\"200\" y=\"38\" width=\"148\" height=\"134\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.4\"/><line x1=\"164\" y1=\"105\" x2=\"192\" y2=\"105\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"2.2\"/><polygon points=\"197,105 188,100.5 188,109.5\" fill=\"var(--svg-axis-arrow)\"/><g class=\"svg-fade\"><text x=\"86\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Không gian ℙ₂</text><text x=\"274\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Không gian ℝ³</text><text x=\"86\" y=\"88\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" fill=\"var(--svg-text)\" text-anchor=\"middle\">p(t) = a₀ + a₁t + a₂t²</text><text x=\"86\" y=\"116\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">p₁ + 2p₂ = 0</text><text x=\"86\" y=\"144\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Cơ sở B = (1, t, t²)</text><text x=\"274\" y=\"88\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">[p]_B = (a₀, a₁, a₂)ᵀ</text><text x=\"274\" y=\"116\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">[p₁]_B + 2[p₂]_B = 0</text><text x=\"274\" y=\"144\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Độc lập ⇔ det ≠ 0</text><text x=\"180\" y=\"24\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Song ánh bảo toàn cấu trúc tuyến tính</text><text x=\"180\" y=\"206\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"600\" fill=\"var(--svg-text)\" text-anchor=\"middle\">Bài toán độc lập tuyến tính trên V đưa về ℝⁿ⁺¹</text></g></svg>"
+            }
+          ],
+          "caption": "Đổi cơ sở giữ nguyên bản thân vector x trong không gian, chỉ thay đổi bộ số tọa độ mô tả nó; phép gán tọa độ là đẳng cấu biến bài toán đa thức/ma trận về ma trận cột."
+        }
+      ],
+      "examTips": [
+        "**Chiều biến đổi luôn rõ ràng:** $P_{\\mathcal{B}}$ đưa từ tọa độ $\\mathcal{B}$ ra tọa độ chuẩn ($\\mathbf{x} = P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}}$); muốn tìm $[\\mathbf{x}]_{\\mathcal{B}}$ phải giải hệ $P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}} = \\mathbf{x}$ chứ **không** nhân thẳng $P_{\\mathcal{B}}\\mathbf{x}$!",
+        "**Kiểm tra nhanh trong 3 giây:** Tính thử tổ hợp $c_1\\mathbf{b}_1 + \\cdots + c_n\\mathbf{b}_n$ với bộ số vừa tìm được xem có ra đúng $\\mathbf{x}$ ban đầu không."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-4-iso",
+          "question": "Với cơ sở chuẩn $\\mathcal{B} = (1, t, t^2, t^3)$ của $\\mathbb{P}_3$, tìm vector tọa độ $[p]_{\\mathcal{B}}$ của đa thức $p(t) = 5t^3 - 2t + 7$.",
+          "hint": "Cẩn thận hệ số của $t^2$ bằng $0$ và thứ tự từ $t^0$ đến $t^3$!",
+          "answerMarkdown": "Viết theo đúng thứ tự cơ sở $(1, t, t^2, t^3)$: $p(t) = 7\\cdot 1 + (-2)\\cdot t + 0\\cdot t^2 + 5\\cdot t^3 \\implies [p]_{\\mathcal{B}} = (7, -2, 0, 5)^T \\in \\mathbb{R}^4$.",
+          "conceptTags": ["coordinate-vector", "isomorphism"]
+        }
+      ]
+    },
+    {
+      "id": "sec-4-6-change-basis",
+      "title": "4.6. Ma trận chuyển cơ sở P_{C ← B} & Thuật toán Gauss-Jordan",
+      "conceptTags": ["change-of-basis", "change-of-basis-matrix", "gauss-jordan-basis"],
+      "blocks": [
+        {
+          "id": "b-4-6-transition",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+          "markdown": "### Định lý 13: Ma trận chuyển cơ sở $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$\n\n- **Bản chất:** Cho phép quy đổi trực tiếp tọa độ của mọi vector từ cơ sở nguồn $\\mathcal{B}$ sang cơ sở đích $\\mathcal{C}$ mà không cần quay lại hệ tọa độ chuẩn mỗi lần tính.\n- **Công thức cốt lõi:** Với hai cơ sở $\\mathcal{B} = (\\mathbf{b}_1, \\dots, \\mathbf{b}_n)$ và $\\mathcal{C} = (\\mathbf{c}_1, \\dots, \\mathbf{c}_n)$ của $V$:\n\n$$P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = \\Big[\\ [\\mathbf{b}_1]_{\\mathcal{C}} \\quad [\\mathbf{b}_2]_{\\mathcal{C}} \\quad \\cdots \\quad [\\mathbf{b}_n]_{\\mathcal{C}}\\ \\Big], \\qquad [\\mathbf{x}]_{\\mathcal{C}} = P_{\\mathcal{C} \\leftarrow \\mathcal{B}} [\\mathbf{x}]_{\\mathcal{B}}$$\n\n$$P_{\\mathcal{B} \\leftarrow \\mathcal{C}} = \\left(P_{\\mathcal{C} \\leftarrow \\mathcal{B}}\\right)^{-1}, \\qquad P_{\\mathcal{F} \\leftarrow \\mathcal{B}} = P_{\\mathcal{F} \\leftarrow \\mathcal{C}}\\, P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$$\n\n- **Công thức đặc biệt trên $\\mathbb{R}^n$ (Cực nhanh bằng Gauss-Jordan):**\n\n$$P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = P_{\\mathcal{C}}^{-1} P_{\\mathcal{B}}, \\qquad \\Big[ P_{\\mathcal{C}} \\mid P_{\\mathcal{B}} \\Big] \\xrightarrow{\\text{Gauss-Jordan}} \\Big[ I_n \\mid P_{\\mathcal{C} \\leftarrow \\mathcal{B}} \\Big]$$\n\n- **Thuật toán giải nhanh:**\n  1. **Xác định đúng ma trận đứng trái (Cơ sở ĐÍCH):** Muốn tìm $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ (đưa tọa độ từ $\\mathcal{B}$ sang $\\mathcal{C}$), luôn đặt **$\\mathcal{C}$ bên trái** và **$\\mathcal{B}$ bên phải**: $[P_{\\mathcal{C}} \\mid P_{\\mathcal{B}}]$.\n  2. **Khử Gauss-Jordan đồng thời cả hai vế:** Khi bên trái thành $I_n$, khối bên phải chính là $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$.\n  3. **Trường hợp không gian trừu tượng ($\\mathbb{P}_n, M_{2\\times 2}$):** Hoặc tính từng cột $[\\mathbf{b}_j]_{\\mathcal{C}}$ bằng cách biểu diễn $\\mathbf{b}_j$ theo $\\mathcal{C}$, hoặc chuyển cả hai sang tọa độ chuẩn $\\mathcal{E}$ rồi khử $[P_{\\mathcal{C}} \\mid P_{\\mathcal{B}}]$.\n- **Ví dụ đặc trưng [Mức 2: Tính $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ và $P_{\\mathcal{B} \\leftarrow \\mathcal{C}}$]:** Trong $\\mathbb{R}^2$, cho hai cơ sở $\\mathcal{B} = \\big((-9, 1)^T,\\ (-5, -1)^T\\big)$ và $\\mathcal{C} = \\big((1, -4)^T,\\ (3, -5)^T\\big)$. Tìm ma trận chuyển cơ sở $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ và $P_{\\mathcal{B} \\leftarrow \\mathcal{C}}$.\n  - Lập ma trận mở rộng $[P_{\\mathcal{C}} \\mid P_{\\mathcal{B}}]$ và khử Gauss-Jordan:\n    $$\\left[\\begin{array}{cc|cc} 1 & 3 & -9 & -5 \\\\ -4 & -5 & 1 & -1 \\end{array}\\right] \\xrightarrow{R_2 + 4R_1} \\left[\\begin{array}{cc|cc} 1 & 3 & -9 & -5 \\\\ 0 & 7 & -35 & -21 \\end{array}\\right] \\xrightarrow{\\substack{R_2 \\leftarrow \\frac{1}{7}R_2 \\\\ R_1 - 3R_2}} \\left[\\begin{array}{cc|cc} 1 & 0 & 6 & 4 \\\\ 0 & 1 & -5 & -3 \\end{array}\\right]$$\n  - Suy ra $P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = \\begin{bmatrix} 6 & 4 \\\\ -5 & -3 \\end{bmatrix}$ *(kiểm tra cột 1: $6(1, -4)^T - 5(3, -5)^T = (-9, 1)^T = \\mathbf{b}_1$, khớp!)*.\n  - Đảo ngược chiều ($\\det = -18 + 20 = 2$): $P_{\\mathcal{B} \\leftarrow \\mathcal{C}} = (P_{\\mathcal{C} \\leftarrow \\mathcal{B}})^{-1} = \\frac{1}{2}\\begin{bmatrix} -3 & -4 \\\\ 5 & 6 \\end{bmatrix}$.\n- **Bẫy hay gặp:**\n  - Đổi nhầm thứ tự thành $[P_{\\mathcal{B}} \\mid P_{\\mathcal{C}}]$ — kết quả lúc đó bị lộn ngược thành $P_{\\mathcal{B} \\leftarrow \\mathcal{C}}$! Hãy đọc mũi tên $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ từ phải sang trái: **từ $\\mathcal{B}$ sang $\\mathcal{C}$**, và **đích $\\mathcal{C}$ luôn đứng bên trái** cạnh $[\\mathbf{x}]_{\\mathcal{C}}$."
+        },
+        {
+          "id": "b-4-6-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay-ch4", "ref-friedberg-ch4"],
+          "markdown": "### Công cụ giải nhanh: Nhớ ký hiệu $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ qua quy tắc triệt tiêu chỉ số\n\n- **Bản chất:** Mọi lỗi dấu hoặc nhầm chiều khi chuyển cơ sở 2–3 lần liên tiếp đều triệt tiêu nếu viết rõ chỉ số mũi tên kề nhau.\n- **Công thức kiểm tra chéo (Triệt tiêu chỉ số giữa):**\n\n$$[\\mathbf{x}]_{\\mathcal{C}} = P_{\\mathcal{C} \\leftarrow \\mathcal{B}}\\, [\\mathbf{x}]_{\\mathcal{B}}, \\qquad P_{\\mathcal{F} \\leftarrow \\mathcal{B}} = P_{\\mathcal{F} \\leftarrow \\mathcal{C}}\\, P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$$\n\n- **Mẹo ghi nhớ không thể sai:** Chỉ số nguồn $\\mathcal{B}$ ở đuôi mũi tên của $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ đứng sát ngay cạnh $[\\mathbf{x}]_{\\mathcal{B}}$, khi nhân vào sẽ \"nuốt\" nhau còn lại $[\\mathbf{x}]_{\\mathcal{C}}$! Tương tự, ma trận $P_{\\mathcal{B}} = [\\mathbf{b}_1\\ \\cdots\\ \\mathbf{b}_n]$ thực chất chính là $P_{\\mathcal{E} \\leftarrow \\mathcal{B}}$ (chuyển từ $\\mathcal{B}$ về cơ sở chuẩn $\\mathcal{E}$).\n- **Ví dụ đặc trưng [Mức 2: Hợp thành hai lần chuyển cơ sở]:** Cho $[\\mathbf{x}]_{\\mathcal{B}} = (1, 2)^T$, $P_{\\mathcal{C} \\leftarrow \\mathcal{B}} = \\begin{bmatrix} 6 & 4 \\\\ -5 & -3 \\end{bmatrix}$ và $P_{\\mathcal{E} \\leftarrow \\mathcal{C}} = P_{\\mathcal{C}} = \\begin{bmatrix} 1 & 3 \\\\ -4 & -5 \\end{bmatrix}$. Tính $[\\mathbf{x}]_{\\mathcal{C}}$ và $\\mathbf{x}$.\n  - Bước 1: $[\\mathbf{x}]_{\\mathcal{C}} = \\begin{bmatrix} 6 & 4 \\\\ -5 & -3 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 14 \\\\ -11 \\end{bmatrix}$.\n  - Bước 2: $\\mathbf{x} = P_{\\mathcal{C}}[\\mathbf{x}]_{\\mathcal{C}} = \\begin{bmatrix} 1 & 3 \\\\ -4 & -5 \\end{bmatrix}\\begin{bmatrix} 14 \\\\ -11 \\end{bmatrix} = \\begin{bmatrix} -19 \\\\ -1 \\end{bmatrix}$ *(kiểm tra nhanh từ $\\mathcal{B}$: $1(-9,1)^T + 2(-5,-1)^T = (-19, -1)^T$, hoàn toàn trùng khớp!)*."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-ch4-change-basis",
+          "title": "Minh họa Chu trình Chuyển cơ sở & Thuật toán Gauss-Jordan [P_C | P_B]",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Tam giác giao hoán giữa E, B và C",
+              "badge": "P_{C←B} = P_C⁻¹ P_B",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"124\" y=\"24\" width=\"112\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-origin)\" stroke-width=\"1.5\"/><text x=\"180\" y=\"49\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">x = [x]_E</text><rect x=\"24\" y=\"136\" width=\"112\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\"/><text x=\"80\" y=\"161\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">[x]_B</text><rect x=\"224\" y=\"136\" width=\"112\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><text x=\"280\" y=\"161\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">[x]_C</text><line x1=\"84\" y1=\"132\" x2=\"134\" y2=\"70\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><polygon points=\"137,66 127.5,71.2 134.5,76.8\" fill=\"var(--svg-u)\"/><line x1=\"224\" y1=\"68\" x2=\"274\" y2=\"130\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" class=\"svg-draw svg-draw-delayed\"/><polygon points=\"277,134 274.2,123.8 267.4,129.4\" fill=\"var(--svg-au)\"/><line x1=\"140\" y1=\"157\" x2=\"216\" y2=\"157\" stroke=\"var(--svg-v)\" stroke-width=\"2.8\" class=\"svg-draw svg-draw-delayed\"/><polygon points=\"222,157 212,152.5 212,161.5\" fill=\"var(--svg-v)\"/><g class=\"svg-fade\"><text x=\"82\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\">P_B</text><text x=\"266\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\">P_C⁻¹</text><text x=\"180\" y=\"146\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">P_{C ← B}</text><text x=\"180\" y=\"210\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--svg-text)\" text-anchor=\"middle\">Đi đường vòng B → E → C:  [x]_C = P_C⁻¹ (P_B [x]_B)</text></g></svg>"
+            },
+            {
+              "title": "Quy tắc xếp ma trận mở rộng Gauss-Jordan",
+              "badge": "[C | B] → [I | P_{C←B}]",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"16\" y=\"36\" width=\"148\" height=\"64\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.4\"/><line x1=\"90\" y1=\"42\" x2=\"90\" y2=\"94\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><rect x=\"196\" y=\"36\" width=\"148\" height=\"64\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><line x1=\"264\" y1=\"42\" x2=\"264\" y2=\"94\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><line x1=\"168\" y1=\"68\" x2=\"188\" y2=\"68\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"2.2\"/><polygon points=\"193,68 184,64 184,72\" fill=\"var(--svg-axis-arrow)\"/><g class=\"svg-fade\"><text x=\"53\" y=\"72\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">P_C</text><text x=\"127\" y=\"72\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">P_B</text><text x=\"230\" y=\"72\" font-family=\"JetBrains Mono, monospace\" font-size=\"13\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">I_n</text><text x=\"304\" y=\"72\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">P_{C←B}</text><text x=\"53\" y=\"120\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">ĐÍCH (C)</text><text x=\"127\" y=\"120\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">NGUỒN (B)</text><text x=\"304\" y=\"120\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Kết quả</text><rect x=\"20\" y=\"142\" width=\"320\" height=\"48\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-plane-stroke)\" stroke-width=\"1.2\"/><text x=\"180\" y=\"162\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">Mẹo nhớ: C ← B đọc là TỪ B SANG C</text><text x=\"180\" y=\"179\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đích C đứng TRÁI như đẳng thức [x]_C = P_{C←B} [x]_B</text><text x=\"180\" y=\"214\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"600\" fill=\"var(--svg-av)\" text-anchor=\"middle\">Không đổi nhầm [P_B | P_C] vì sẽ ra ma trận nghịch đảo!</text></g></svg>"
+            }
+          ],
+          "caption": "Trực giác chuyển cơ sở: đưa tọa độ từ B qua cơ sở chuẩn E rồi chuyển tiếp vào C bằng P_C⁻¹; trên Rⁿ ghép thẳng [P_C | P_B] để khử một lần duy nhất."
+        }
+      ],
+      "examTips": [
+        "**Khi đề cho $P_{\\mathcal{B}}$ và $P_{\\mathcal{C}}$ cỡ $2\\times 2$:** Dùng thẳng $P_{\\mathcal{C}}^{-1} P_{\\mathcal{B}}$ có thể nhanh hơn khử Gauss-Jordan vì $P_{\\mathcal{C}}^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$.",
+        "**Cẩn thận chiều chuyển cơ sở:** Luôn kiểm tra lại ít nhất cột 1 của $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ xem nhân với các vector của $\\mathcal{C}$ có trả về đúng $\\mathbf{b}_1$ hay không."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-6-order",
+          "question": "Nếu biết hai ma trận chuyển cơ sở $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$ và $P_{\\mathcal{D} \\leftarrow \\mathcal{C}}$, viết công thức tìm $[\\mathbf{x}]_{\\mathcal{D}}$ theo $[\\mathbf{x}]_{\\mathcal{B}}$ và ngược lại.",
+          "hint": "Xếp các chỉ số sao cho cặp chỉ số trung gian $\\mathcal{C}$ đứng liền kề nhau ở giữa.",
+          "answerMarkdown": "- Từ $\\mathcal{B}$ sang $\\mathcal{D}$: $[\\mathbf{x}]_{\\mathcal{D}} = P_{\\mathcal{D} \\leftarrow \\mathcal{C}}\\, P_{\\mathcal{C} \\leftarrow \\mathcal{B}}\\, [\\mathbf{x}]_{\\mathcal{B}}$ (chú ý thứ tự nhân từ phải sang trái).\n- Ngược lại từ $\\mathcal{D}$ về $\\mathcal{B}$: $[\\mathbf{x}]_{\\mathcal{B}} = \\left(P_{\\mathcal{D} \\leftarrow \\mathcal{C}}\\, P_{\\mathcal{C} \\leftarrow \\mathcal{B}}\\right)^{-1}[\\mathbf{x}]_{\\mathcal{D}} = P_{\\mathcal{B} \\leftarrow \\mathcal{C}}\\, P_{\\mathcal{C} \\leftarrow \\mathcal{D}}\\, [\\mathbf{x}]_{\\mathcal{D}}$.",
+          "conceptTags": ["change-of-basis-matrix"]
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Hệ tọa độ & Chuyển cơ sở (4.4 & 4.6)",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Vector tọa độ $[\\mathbf{x}]_{\\mathcal{B}}$**",
+        "Bộ hệ số duy nhất sao cho $\\mathbf{x} = c_1\\mathbf{b}_1 + \\dots + c_n\\mathbf{b}_n$.",
+        "Biết $[\\mathbf{x}]_{\\mathcal{B}}$ tìm $\\mathbf{x}$: nhân $P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}}$; biết $\\mathbf{x}$ tìm $[\\mathbf{x}]_{\\mathcal{B}}$: giải $P_{\\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}} = \\mathbf{x}$."
+      ],
+      [
+        "**Ma trận chuyển tọa độ $P_{\\mathcal{B}}$**",
+        "Ghép các vector cơ sở $\\mathbf{b}_i$ thành cột: $P_{\\mathcal{B}} = [\\mathbf{b}_1\\ \\cdots\\ \\mathbf{b}_n]$.",
+        "Luôn khả nghịch nếu $\\mathcal{B}$ là cơ sở của $\\mathbb{R}^n$; thực chất chính là $P_{\\mathcal{E} \\leftarrow \\mathcal{B}}$."
+      ],
+      [
+        "**Ma trận chuyển cơ sở $P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$**",
+        "Chuyển tọa độ từ cơ sở $\\mathcal{B}$ sang $\\mathcal{C}$: $[\\mathbf{x}]_{\\mathcal{C}} = P_{\\mathcal{C} \\leftarrow \\mathcal{B}}[\\mathbf{x}]_{\\mathcal{B}}$.",
+        "Mỗi cột thứ $j$ là $[\\mathbf{b}_j]_{\\mathcal{C}}$; trên $\\mathbb{R}^n$ tính bằng $[P_{\\mathcal{C}} \\mid P_{\\mathcal{B}}] \\sim [I_n \\mid P_{\\mathcal{C} \\leftarrow \\mathcal{B}}]$."
+      ],
+      [
+        "**Nghịch đảo & Hợp thành chuyển cơ sở**",
+        "Đảo chiều đổi cơ sở tương ứng lấy nghịch đảo ma trận; đổi liên tiếp tương ứng nhân ma trận.",
+        "$P_{\\mathcal{B} \\leftarrow \\mathcal{C}} = (P_{\\mathcal{C} \\leftarrow \\mathcal{B}})^{-1}$; $P_{\\mathcal{F} \\leftarrow \\mathcal{B}} = P_{\\mathcal{F} \\leftarrow \\mathcal{C}}\\, P_{\\mathcal{C} \\leftarrow \\mathcal{B}}$."
+      ],
+      [
+        "**Đẳng cấu $V \\cong \\mathbb{R}^n$**",
+        "Ánh xạ $\\mathbf{x} \\mapsto [\\mathbf{x}]_{\\mathcal{B}}$ bảo toàn cộng, nhân vô hướng và độc lập tuyến tính.",
+        "Gặp bài đa thức $\\mathbb{P}_n$ hoặc ma trận: viết ngay dưới dạng cột tọa độ trong $\\mathbb{R}^{n+1}$ để xét hạng hoặc định thức."
+      ]
+    ]
+  }
+}

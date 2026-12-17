@@ -1,0 +1,99 @@
+{
+  "id": "04-digital-signal-processing",
+  "courseId": "mat1093-dstt-ch4",
+  "title": "Bài 4: Ứng dụng Xử lý tín hiệu số, Hệ LTI & Hạt nhân bộ lọc (4.7)",
+  "summary": "",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Nắm vững cấu trúc không gian dãy hai phía S = R^Z, 6 tín hiệu rời rạc cơ bản và không gian con hữu hạn S_n đẳng cấu với R^{n+1}.",
+    "Thực hiện chính xác phép toán tử dịch thời gian S, S^{-1}, S^j và chứng minh/bác bỏ tính tuyến tính, tính bất biến thời gian (LTI) của một hệ thống.",
+    "Tìm hạt nhân Ker(T) của các bộ lọc sai phân và thiết kế bộ lọc LTI triệt tiêu một tín hiệu mũ hoặc tuần hoàn cho trước."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-7-dsp",
+      "title": "4.7. Không gian dãy tín hiệu S, Toán tử dịch, Hệ LTI & Bộ lọc sai phân",
+      "conceptTags": ["signal-space", "shift-operator", "lti-system", "filter-kernel"],
+      "blocks": [
+        {
+          "id": "b-4-7-signals-lti",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
+          "markdown": "### Định nghĩa: Không gian tín hiệu $\\mathcal{S} = \\mathbb{R}^{\\mathbb{Z}}$, Toán tử dịch $S$ & Hệ thống LTI\n\n- **Bản chất:** Coi một tín hiệu âm thanh/cảm biến lấy mẫu rời rạc là một vector vô hạn chiều hai phía $x = (x_k)_{k \\in \\mathbb{Z}}$, biến các mạch lọc kỹ thuật số thành đa thức của toán tử dịch trễ $S$.\n- **6 tín hiệu cơ bản cần nhớ:**\n  - Xung đơn vị $\\delta_k = \\begin{cases} 1 & k = 0 \\\\ 0 & k \\ne 0 \\end{cases}$; Bước nhảy đơn vị $\\nu_k = \\begin{cases} 1 & k \\ge 0 \\\\ 0 & k < 0 \\end{cases}$.\n  - Hằng $\\chi_k = 1$; Đan dấu $\\alpha_k = (-1)^k$; Hàm mũ $(\\varepsilon_c)_k = c^k\\ (c \\ne 0)$; Fibonacci hai phía $F_{k+2} = F_{k+1} + F_k$.\n- **Công thức cốt lõi (Toán tử dịch & Hệ LTI):**\n\n$$(Sx)_k = x_{k-1} \\text{ (dịch phải / trễ 1 mẫu)}, \\quad (S^{-1}x)_k = x_{k+1} \\text{ (dịch trái / sớm 1 mẫu)}, \\quad (S^j x)_k = x_{k-j}$$\n\n$$T: \\mathcal{S} \\to \\mathcal{S} \\text{ là hệ LTI} \\iff \\begin{cases} 1.\\ T \\text{ tuyến tính: } T(c\\mathbf{x} + d\\mathbf{y}) = cT(\\mathbf{x}) + dT(\\mathbf{y}) \\\\ 2.\\ T \\text{ bất biến thời gian: } T(S^q \\mathbf{x}) = S^q T(\\mathbf{x}) \\quad (\\forall q \\in \\mathbb{Z}) \\end{cases}$$\n\n- **Đa thức toán tử dịch (Bộ lọc số):** Mọi bộ lọc dạng $T = \\sum_{i=0}^m a_i S^i$ (ví dụ bộ lọc trung bình trượt $M_m = \\frac{1}{m}(I + S + \\cdots + S^{m-1})$) **luôn là hệ LTI**.\n- **Không gian con hữu hạn $\\mathcal{S}_n$ vs. Hỗ trợ hữu hạn $\\mathcal{S}_f$:**\n  - $\\mathcal{S}_n = \\{y \\in \\mathcal{S} : y_k = 0\\ \\forall k \\notin \\{0, 1, \\dots, n\\}\\}$ có cơ sở $(\\delta,\\ S\\delta,\\ \\dots,\\ S^n\\delta)$, **$\\dim(\\mathcal{S}_n) = n + 1$** và $\\mathcal{S}_n \\cong \\mathbb{R}^{n+1}$.\n  - $\\mathcal{S}_f$ (tập các tín hiệu chỉ khác $0$ tại hữu hạn chỉ số) là không gian vector con của $\\mathcal{S}$ có **số chiều vô hạn** với cơ sở $\\{S^j\\delta : j \\in \\mathbb{Z}\\}$.\n- **Thuật toán giải nhanh (Kiểm tra hệ LTI trong 10 giây):**\n  1. **Kiểm tra tuyến tính:** Nếu công thức có $x_k^2$, $|x_k|$, $\\sin(x_k)$, hoặc cộng thêm hằng số khác $0$ (như $x_k + 1$) ⇒ **KHÔNG tuyến tính** ⇒ loại ngay không phải LTI.\n  2. **Kiểm tra bất biến thời gian:** Nếu hệ số nhân phụ thuộc vào chỉ số thời gian $k$ (như $T(x)_k = k\\,x_k$ hay $x_{2k}$) ⇒ **KHÔNG bất biến thời gian** (vì dịch $x$ trước khác dịch $T(x)$ sau).\n  3. **Tìm $(S^j\\delta)_k$:** Luôn nhớ $(S^j\\delta)_k = \\delta_{k-j}$ chỉ bằng $1$ tại đúng $k = j$ (dịch **phải** $j$ bước khi $j > 0$).\n- **Ví dụ đặc trưng [Mức 1: Phản ví dụ LTI]:** Kiểm tra tính LTI của hai hệ thống: (a) $(T_1 x)_k = x_k^2$ và (b) $(T_2 x)_k = k\\,x_k$.\n  - **(a) $T_1$:** Thử $(T_1(2x))_k = (2x_k)^2 = 4x_k^2 \\ne 2x_k^2 = 2(T_1 x)_k$ ⇒ **không tuyến tính** (dù bất biến thời gian) ⇒ **không phải LTI**.\n  - **(b) $T_2$:** Tuyến tính rõ ràng, nhưng $(T_2(Sx))_k = k(Sx)_k = k\\,x_{k-1}$, trong khi $(S(T_2 x))_k = (T_2 x)_{k-1} = (k - 1)x_{k-1} \\ne k\\,x_{k-1}$ ⇒ **không bất biến thời gian** ⇒ **không phải LTI**.\n- **Bẫy hay gặp:** Nhầm $(Sx)_k = x_{k+1}$ — **sai!** Trong quy ước chuẩn UET/Lay, $S$ là toán tử **trễ (dịch phải)**: đầu ra tại bước $k$ lấy mẫu cũ tại $k - 1$, tức là **$(Sx)_k = x_{k-1}$**.\n\n### Bộ lọc sai phân & Cách tìm $\\text{Ker}(T)$ phụ thuộc vào miền không gian\n\n- **Bản chất:** Tìm hạt nhân $\\text{Ker}(T)$ cho biết những tần số hoặc tín hiệu mũ nào bị bộ lọc **triệt tiêu hoàn toàn** — và đáp số phụ thuộc chặt chẽ vào việc ta xét trên toàn bộ $\\mathcal{S}$ hay thu hẹp về $\\mathcal{S}_f$.\n- **Công thức cốt lõi:** Với bộ lọc bậc nhất $T = aI + bS$ ($a, b \\ne 0$):\n\n$$(Tx)_k = a x_k + b x_{k-1} = 0 \\iff x_k = \\left(-\\frac{b}{a}\\right) x_{k-1} \\iff x_k = \\left(-\\frac{b}{a}\\right)^k x_0$$\n\n$$\\text{Trên } \\mathcal{S}:\\ \\text{Ker}(T) = \\text{Span}\\left\\{\\left(\\left(-\\frac{b}{a}\\right)^k\\right)_{k\\in\\mathbb{Z}}\\right\\} \\ (\\dim = 1), \\qquad \\text{Trên } \\mathcal{S}_f:\\ \\text{Ker}(T) = \\{0\\}$$\n\n- **Thuật toán giải nhanh:**\n  1. **Tìm $\\text{Ker}(T)$ trên $\\mathcal{S}$:** Viết phương trình sai phân $(Tx)_k = 0$ dưới dạng truy hồi $x_k = r\\,x_{k-1}$, suy ra nghiệm tổng quát $x_k = x_0 r^k$ với cả $k \\ge 0$ lẫn $k < 0$.\n  2. **Kiểm tra lại miền đề bài yêu cầu:** Nếu đề hỏi $\\text{Ker}(T)$ thu hẹp trên $\\mathcal{S}_f$ (hỗ trợ hữu hạn) hay $\\mathcal{S}_n$, vì $r^k \\ne 0$ tại vô hạn chỉ số nên chỉ còn $x_0 = 0 \\implies \\text{Ker}(T) = \\{0\\}$!\n  3. **Bài toán thiết kế bộ lọc triệt tiêu tín hiệu $(\\varepsilon_c)_k = c^k$:** Thay $x_k = c^k$ vào $a x_k + b x_{k-1} = 0 \\implies a c + b = 0$, chọn hệ số nguyên đẹp nhất (ví dụ $c = 4/5 \\implies T = 5I - 4S$ hoặc $I - \\frac{4}{5}S$).\n- **Ví dụ đặc trưng [Mức 2: Tìm Hạt nhân & Thiết kế bộ lọc LTI]:** (a) Cho bộ lọc $T = 3I - 2S$, tìm hạt nhân $\\text{Ker}(T)$ trên $\\mathcal{S}$ và trên $\\mathcal{S}_f$; (b) thiết kế $T = aI + bS$ sao cho tín hiệu $x_k = \\left(\\frac{4}{5}\\right)^k \\in \\text{Ker}(T)$.\n  - **(a) Bộ lọc $T = 3I - 2S$:** Phương trình $(Tx)_k = 3x_k - 2x_{k-1} = 0 \\iff x_k = \\frac{2}{3}x_{k-1} \\iff x_k = \\left(\\frac{2}{3}\\right)^k x_0$ với mọi $k \\in \\mathbb{Z}$.\n    - Trên $\\mathcal{S}$: $\\text{Ker}(T) = \\text{Span}\\left\\{\\left(\\left(\\frac{2}{3}\\right)^k\\right)_{k \\in \\mathbb{Z}}\\right\\}$ (không gian $1$ chiều). Trên $\\mathcal{S}_f$: nếu $x_0 \\ne 0$ thì $(2/3)^k x_0$ khác $0$ với mọi $k \\in \\mathbb{Z}$, không có hỗ trợ hữu hạn ⇒ bắt buộc $x_0 = 0 \\implies \\text{Ker}(T|_{\\mathcal{S}_f}) = \\{0\\}$!\n  - **(b) Thiết kế bộ lọc cho $x_k = (4/5)^k$:** Thay $x_k = (4/5)^k$: $a\\left(\\frac{4}{5}\\right)^k + b\\left(\\frac{4}{5}\\right)^{k-1} = \\left(\\frac{4}{5}\\right)^{k-1}\\left(\\frac{4}{5}a + b\\right) = 0 \\iff b = -\\frac{4}{5}a$. Chọn $a = 5, b = -4 \\implies T = 5I - 4S$.\n- **Bẫy hay gặp:** Chỉ giải $x_k = (2/3)^k x_0$ rồi kết luận luôn giống nhau cho cả $\\mathcal{S}$ và $\\mathcal{S}_f$ — quên rằng tín hiệu hàm mũ khác $0$ trải dài đến $\\pm \\infty$ nên **không thuộc $\\mathcal{S}_f$**!"
+        },
+        {
+          "id": "b-4-7-ref",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-lay-ch4"],
+          "markdown": "### Công cụ giải nhanh: Bộ lọc bậc hai $(I - S - S^2)$ & Không gian con dãy chẵn/lẻ\n\n- **Bản chất:** Đa thức bậc hai theo $S$ tương ứng phương trình sai phân truy hồi tuyến tính bậc hai với nghiệm cơ bản là dãy Fibonacci hoặc lũy thừa nghiệm đặc trưng.\n- **Công thức cốt lõi:**\n\n$$(I - S - S^2)x = 0 \\iff x_k - x_{k-1} - x_{k-2} = 0 \\iff x_k = x_{k-1} + x_{k-2} \\quad (\\text{Fibonacci tổng quát})$$\n\n- **Không gian con dãy chỉ số chẵn / lẻ (dạng bài tập UET):**\n  - Tập $W_{\\text{lẻ}} = \\{x \\in \\mathcal{S} : x_{2m} = 0\\ \\forall m \\in \\mathbb{Z}\\}$ (bằng $0$ tại mọi chỉ số **chẵn**) và $W_{\\text{chẵn}} = \\{x \\in \\mathcal{S} : x_{2m+1} = 0\\ \\forall m \\in \\mathbb{Z}\\}$ đều là các **không gian con** của $\\mathcal{S}$, thỏa $W_{\\text{chẵn}} \\cap W_{\\text{lẻ}} = \\{0\\}$ và $W_{\\text{chẵn}} + W_{\\text{lẻ}} = \\mathcal{S}$.\n- **Ví dụ đặc trưng [Mức 2: Tính toán trực tiếp với bộ lọc trung bình trượt & tín hiệu tuần hoàn]:** Xét tín hiệu tuần hoàn chu kỳ $q = 2$: $p = (\\dots, 1, -1, 1, -1, \\dots) = ((-1)^k)_{k \\in \\mathbb{Z}}$ và bộ lọc trung bình trượt $M_2 = \\frac{1}{2}(I + S)$.\n  - Ta có $(M_2 p)_k = \\frac{1}{2}\\big((-1)^k + (-1)^{k-1}\\big) = \\frac{1}{2}(-1)^k(1 - 1) = 0$ ⇒ bộ lọc trung bình trượt $2$ điểm triệt tiêu hoàn toàn tín hiệu dao động tần số cao nhất $(-1)^k$!\n- **Bẫy hay gặp:** Khi viết $I - S - S^2$, nhiều sinh viên viết nhầm thành $x_k - x_{k+1} - x_{k+2} = 0$ (đổi ngược chiều dịch thời gian)."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-ch4-dsp",
+          "title": "Minh họa Không gian tín hiệu S, Toán tử dịch S và Bộ lọc LTI",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Tác dụng dịch phải (S^j δ)_k = δ_{k-j} và tín hiệu mũ (2/3)^k",
+              "badge": "(Sx)_k = x_{k-1}",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"26\" y1=\"102\" x2=\"334\" y2=\"102\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"116\" y1=\"24\" x2=\"116\" y2=\"114\" stroke=\"var(--svg-axis)\" stroke-width=\"1.1\" stroke-dasharray=\"3 3\"/><line x1=\"116\" y1=\"102\" x2=\"116\" y2=\"44\" stroke=\"var(--svg-u)\" stroke-width=\"3\" class=\"svg-draw\"/><circle cx=\"116\" cy=\"44\" r=\"4.5\" fill=\"var(--svg-u)\"/><line x1=\"212\" y1=\"102\" x2=\"212\" y2=\"44\" stroke=\"var(--svg-au)\" stroke-width=\"3\" class=\"svg-draw svg-draw-delayed\"/><circle cx=\"212\" cy=\"44\" r=\"4.5\" fill=\"var(--svg-au)\"/><path d=\"M 122 48 Q 164 28 206 48\" fill=\"none\" stroke=\"var(--svg-axis-arrow)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\"/><polygon points=\"209,50 202,43 200,50\" fill=\"var(--svg-axis-arrow)\"/><line x1=\"26\" y1=\"188\" x2=\"334\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"68\" y1=\"188\" x2=\"68\" y2=\"140\" stroke=\"var(--svg-av)\" stroke-width=\"2.2\"/><circle cx=\"68\" cy=\"140\" r=\"3.5\" fill=\"var(--svg-av)\"/><line x1=\"116\" y1=\"188\" x2=\"116\" y2=\"156\" stroke=\"var(--svg-av)\" stroke-width=\"2.2\"/><circle cx=\"116\" cy=\"156\" r=\"3.5\" fill=\"var(--svg-av)\"/><line x1=\"164\" y1=\"188\" x2=\"164\" y2=\"166\" stroke=\"var(--svg-av)\" stroke-width=\"2.2\"/><circle cx=\"164\" cy=\"166\" r=\"3.5\" fill=\"var(--svg-av)\"/><line x1=\"212\" y1=\"188\" x2=\"212\" y2=\"174\" stroke=\"var(--svg-av)\" stroke-width=\"2.2\"/><circle cx=\"212\" cy=\"174\" r=\"3.5\" fill=\"var(--svg-av)\"/><line x1=\"260\" y1=\"188\" x2=\"260\" y2=\"179\" stroke=\"var(--svg-av)\" stroke-width=\"2.2\"/><circle cx=\"260\" cy=\"179\" r=\"3.5\" fill=\"var(--svg-av)\"/><g class=\"svg-fade\"><text x=\"116\" y=\"118\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">k=0</text><text x=\"164\" y=\"118\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">1</text><text x=\"212\" y=\"118\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">2</text><text x=\"164\" y=\"32\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">S² (dịch phải 2 bước)</text><text x=\"96\" y=\"52\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"end\">δ_k</text><text x=\"226\" y=\"52\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\">(S²δ)_k</text><text x=\"180\" y=\"140\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-av)\">x_k = (2/3)^k ∈ Ker(3I − 2S) trên S</text><text x=\"180\" y=\"214\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Mọi x_k = (2/3)^k đều khác 0 vô hạn lần nên KHÔNG thuộc S_f</text></g></svg>"
+            },
+            {
+              "title": "Sơ đồ khối Bộ lọc sai phân LTI: T = aI + bS",
+              "badge": "T(S^q x) = S^q T(x)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"22\" y=\"52\" width=\"64\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><text x=\"54\" y=\"77\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">x_k</text><rect x=\"126\" y=\"118\" width=\"76\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><text x=\"164\" y=\"145\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Trễ S</text><circle cx=\"236\" cy=\"73\" r=\"18\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><text x=\"236\" y=\"78\" font-family=\"JetBrains Mono, monospace\" font-size=\"15\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">+</text><rect x=\"276\" y=\"52\" width=\"64\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><text x=\"308\" y=\"77\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">(Tx)_k</text><line x1=\"86\" y1=\"73\" x2=\"212\" y2=\"73\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><polygon points=\"217,73 208,69 208,77\" fill=\"var(--svg-u)\"/><path d=\"M 104 73 L 104 140 L 122 140\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/><path d=\"M 202 140 L 236 140 L 236 95\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2\" class=\"svg-draw svg-draw-delayed\"/><polygon points=\"236,92 232,100 240,100\" fill=\"var(--svg-v)\"/><line x1=\"254\" y1=\"73\" x2=\"272\" y2=\"73\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><polygon points=\"275,73 268,69.5 268,76.5\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"164\" y=\"63\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">× a</text><text x=\"218\" y=\"156\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\">b · x_{k-1}</text><text x=\"180\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-text)\" text-anchor=\"middle\">(Tx)_k = a·x_k + b·x_{k-1}</text><text x=\"180\" y=\"212\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đầu vào (4/5)^k bị triệt tiêu khi 4a/5 + b = 0 (ví dụ T = 5I − 4S)</text></g></svg>"
+            }
+          ],
+          "caption": "Trực giác Xử lý tín hiệu số: Toán tử dịch phải S làm trễ 1 mẫu, biến mỗi bộ lọc sai phân tuyến tính bất biến thời gian thành một đa thức theo S."
+        }
+      ],
+      "examTips": [
+        "**Khi tìm $\\text{Ker}(T)$ của bộ lọc:** Luôn nhìn kỹ miền xác định của $T$ là $\\mathcal{S}$ hay $\\mathcal{S}_f$ (hoặc $\\mathcal{S}_n$) — cùng một công thức $3I - 2S$, trên $\\mathcal{S}$ hạt nhân có chiều $1$ nhưng trên $\\mathcal{S}_f$ lại chỉ có $\\{0\\}$!",
+        "**Nhận diện LTI nhanh:** Tổng hữu hạn $\\sum a_i S^i$ với hệ số $a_i$ **hằng số** luôn là LTI; có $x_k^2$, $+1$ tự do, hay hệ số $k$ trước $x_k$ thì lập tức **không phải LTI**."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-7-dsp",
+          "question": "Tìm hằng số $c$ sao cho tín hiệu mũ $x_k = 3^k$ ($k \\in \\mathbb{Z}$) nằm trong hạt nhân $\\text{Ker}(T)$ của bộ lọc $T = I - cS$ trên $\\mathcal{S}$.",
+          "hint": "Thay $x_k = 3^k$ và $(Sx)_k = x_{k-1} = 3^{k-1}$ vào phương trình $x_k - c x_{k-1} = 0$.",
+          "answerMarkdown": "Ta có $(Tx)_k = 3^k - c\\,3^{k-1} = 3^{k-1}(3 - c) = 0$ với mọi $k \\in \\mathbb{Z} \\iff c = 3$. Vậy bộ lọc cần tìm là $T = I - 3S$.",
+          "conceptTags": ["filter-kernel", "lti-system"]
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Xử lý tín hiệu số & Bộ lọc LTI (4.7)",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Không gian $\\mathcal{S}$ vs. $\\mathcal{S}_f$ vs. $\\mathcal{S}_n$**",
+        "$\\mathcal{S}$: mọi dãy 2 phía; $\\mathcal{S}_f$: khác $0$ hữu hạn lần ($\\dim = \\infty$); $\\mathcal{S}_n$: chỉ khác $0$ trong $0..n$.",
+        "$\\dim(\\mathcal{S}_n) = n + 1$ với cơ sở $(\\delta, S\\delta, \\dots, S^n\\delta)$; $x_k = c^k$ ($c\\ne 0$) thuộc $\\mathcal{S}$ nhưng **không** thuộc $\\mathcal{S}_f$."
+      ],
+      [
+        "**Toán tử dịch $S$ vs. $S^{-1}$**",
+        "$S$ dịch **phải** (trễ 1 bước): $(Sx)_k = x_{k-1}$; $S^{-1}$ dịch **trái** (sớm 1 bước): $(S^{-1}x)_k = x_{k+1}$.",
+        "$(S^j\\delta)_k = \\delta_{k-j}$ có giá trị $1$ tại đúng chỉ số $k = j$."
+      ],
+      [
+        "**Hệ tuyến tính vs. Bất biến thời gian (LTI)**",
+        "Tuyến tính: $T(cx+dy) = cT(x)+dT(y)$; Bất biến thời gian: $T(S^q x) = S^q T(x)$.",
+        "$k\\,x_k$ tuyến tính nhưng **không** bất biến; $x_k^2$ bất biến nhưng **không** tuyến tính; $\\sum a_i S^i$ luôn LTI."
+      ],
+      [
+        "**Hạt nhân bộ lọc $\\text{Ker}(aI + bS)$**",
+        "Tập tín hiệu bị bộ lọc triệt tiêu: $a x_k + b x_{k-1} = 0$.",
+        "Trên $\\mathcal{S}$: $\\text{Span}\\{(-b/a)^k\\}$; trên $\\mathcal{S}_f$: luôn là $\\{\\mathbf{0}\\}$ (nếu $a, b \\ne 0$)."
+      ],
+      [
+        "**Lọc trung bình trượt $M_2 = \\frac{1}{2}(I + S)$**",
+        "Làm mượt nhiễu bằng cách lấy trung bình hai mẫu liên tiếp $(x_k + x_{k-1})/2$.",
+        "Triệt tiêu hoàn toàn tín hiệu đan dấu $\\alpha_k = (-1)^k$, tức $\\text{Ker}(M_2) = \\text{Span}\\{((-1)^k)\\}$."
+      ]
+    ]
+  }
+}
