@@ -2,6 +2,7 @@ import { api } from "./api.js";
 import { exportStudyData, importStudyDataFromFile } from "./backup.js";
 import { icon } from "./icons.js";
 import {
+  applyClozeToAllBlocks,
   enhanceAcademicDom,
   escapeHtml,
   openLightbox,
@@ -11,6 +12,8 @@ import {
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
 import { celebrate, mountPomodoro, touchStudyDay } from "./extras.js";
+import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
+import { getSubjectForCourse } from "./subjects.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
 const MASTERY_CYCLE = ["none", "urgent", "okay", "mastered"];
@@ -60,6 +63,10 @@ export async function renderLessonView(
   try {
     const data = await api.getLesson(courseId, lessonId);
     const { course, lesson, progress } = data;
+    const { courses: allCourses = [] } = await api.listCourses().catch(() => ({ courses: [] }));
+    const parentSubject = getSubjectForCourse(allCourses, courseId);
+    const backHref = parentSubject ? `#/subject/${encodeURIComponent(parentSubject.slug)}` : "#/";
+    const backTitle = parentSubject ? parentSubject.title : "Môn học";
     const { mistakes: courseMistakes = [] } = await api.listMistakes({ courseId }).catch(() => ({ mistakes: [] }));
     let openCourseMistakesCount = courseMistakes.filter((m) => m.status !== "mastered").length;
     const completedSet = new Set(progress.completedSections || []);
@@ -484,8 +491,8 @@ export async function renderLessonView(
                 <span class="sb-toggle-icon-mobile">${icon("menu")}</span>
                 <span class="sb-toggle-label">${sidebarCollapsed ? "Mở mục lục" : "Thu gọn"}</span>
               </button>
-              <a class="lesson-back-btn" href="#/">
-                ${icon("arrowLeft")} <span class="back-label-text">Môn học</span>
+              <a class="lesson-back-btn" href="${backHref}" title="Quay lại ${escapeHtml(backTitle)}">
+                ${icon("arrowLeft")} <span class="back-label-text">${escapeHtml(backTitle)}</span>
               </a>
               <span class="topbar-sep" aria-hidden="true">/</span>
               <span class="lesson-topbar-title" title="${escapeHtml(cleanTaskbarTitle(lesson.title))}">${escapeHtml(cleanTaskbarTitle(lesson.title))}</span>
@@ -496,20 +503,14 @@ export async function renderLessonView(
                 ${icon("search")} <span class="search-btn-text">Tìm kiếm</span> <kbd>Ctrl K</kbd>
               </button>
 
-              <label class="cram-switch ${cramMode ? "is-on" : ""}" for="cram-mode-toggle" title="Ẩn lời giải ví dụ & hình minh họa để tập trung vào công thức cốt lõi, thuật toán và bẫy hay gặp">
-                <input type="checkbox" id="cram-mode-toggle" role="switch" ${cramMode ? "checked" : ""} />
-                <span class="cram-switch-track" aria-hidden="true"><span class="cram-switch-thumb"></span></span>
-                <span class="cram-switch-label">Learn Only</span>
-              </label>
-
               <a class="btn btn-gradient btn-sm btn-topbar-exam" href="#/course/${encodeURIComponent(courseId)}/exams">
                 ${icon("clipboard")} <span>Luyện đề thi</span>
               </a>
 
-              <button id="lesson-theme-toggle" class="icon-btn" type="button"
-                      title="${isDarkTheme ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}"
-                      aria-label="Chuyển chế độ Sáng/Tối">
-                ${icon(isDarkTheme ? "sun" : "moon")}
+              <button id="lesson-settings-btn" class="icon-btn" type="button" data-open-settings="1"
+                      title="Cài đặt (Giao diện & Chế độ học)"
+                      aria-label="Mở Cài đặt">
+                <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               </button>
             </div>
           </div>
@@ -596,8 +597,6 @@ export async function renderLessonView(
 
     const workspace = root.querySelector("#lesson-workspace");
     const sidebarToggleBtn = root.querySelector("#btn-toggle-sidebar");
-    const cramInput = root.querySelector("#cram-mode-toggle");
-    const cramSwitchLabel = root.querySelector(".cram-switch");
     const cramBanner = root.querySelector("#cram-status-banner");
 
     // Collapsible Left Sidebar (Desktop) & Slide-out Drawer (Mobile <= 960px)
@@ -660,40 +659,19 @@ export async function renderLessonView(
     window.addEventListener("resize", handleViewportResize, { passive: true });
     syncSidebarToggleUi();
 
-    // "Learn Only" Toggle Switch
-    const applyCramMode = (enabled) => {
+    // "Learn Only" status sync (toggled via Settings modal or banner "Tắt Learn Only")
+    const applyCramMode = (enabled, persist = true) => {
       cramMode = enabled;
-      localStorage.setItem("uet_cram_mode", enabled ? "1" : "0");
+      if (persist) setLearnOnly(enabled);
       workspace?.classList.toggle("cram-mode", enabled);
-      cramSwitchLabel?.classList.toggle("is-on", enabled);
       cramBanner?.classList.toggle("hidden", !enabled);
-      if (cramInput) cramInput.checked = enabled;
     };
 
-    cramInput?.addEventListener("change", () => {
-      applyCramMode(Boolean(cramInput.checked));
-      showToast(
-        cramMode
-          ? "Đã bật Learn Only — Ẩn lời giải ví dụ & hình minh họa"
-          : "Đã tắt Learn Only — Hiển thị đầy đủ bài học"
-      );
-    });
     root.querySelector("#btn-exit-cram")?.addEventListener("click", () => {
       applyCramMode(false);
     });
 
-    // Lesson header theme toggle button (delegates to global #theme-toggle so theme state stays unified)
-    const lessonThemeBtn = root.querySelector("#lesson-theme-toggle");
     mountPomodoro(root.querySelector(".lesson-topbar-right"), { position: "prepend" });
-    const syncLessonThemeBtn = () => {
-      if (!lessonThemeBtn) return;
-      const dark = document.documentElement.getAttribute("data-theme") !== "light";
-      lessonThemeBtn.innerHTML = icon(dark ? "sun" : "moon");
-      lessonThemeBtn.title = dark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
-    };
-    lessonThemeBtn?.addEventListener("click", () => {
-      document.getElementById("theme-toggle")?.click();
-    });
 
     // Sidebar lesson group accordion toggle
     root.querySelectorAll(".sb-group-toggle").forEach((btn) => {
@@ -1135,10 +1113,20 @@ export async function renderLessonView(
     window.addEventListener("keydown", handleStudyShortcuts);
 
     const handleThemeChange = () => {
-      syncLessonThemeBtn();
       renderMermaidDiagrams(root);
     };
     window.addEventListener("uet:themechange", handleThemeChange);
+
+    const handleSettingsChange = (e) => {
+      const nextLearn = typeof e?.detail?.learnOnly === "boolean" ? e.detail.learnOnly : getLearnOnly();
+      if (nextLearn !== cramMode) {
+        applyCramMode(nextLearn, false);
+      }
+      if (typeof e?.detail?.defaultCloze === "boolean") {
+        applyClozeToAllBlocks(root, e.detail.defaultCloze);
+      }
+    };
+    window.addEventListener("uet:settingschange", handleSettingsChange);
 
     onCleanup?.(() => {
       document.body.classList.remove("in-lesson-view");
@@ -1149,6 +1137,7 @@ export async function renderLessonView(
       window.removeEventListener("keydown", handleStudyShortcuts);
       window.removeEventListener("uet:pintrap", handlePinTrap);
       window.removeEventListener("uet:themechange", handleThemeChange);
+      window.removeEventListener("uet:settingschange", handleSettingsChange);
     });
 
     if (targetSectionId) {

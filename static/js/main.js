@@ -8,6 +8,8 @@ import { initLightbox } from "./renderer.js";
 import { initFloatingScratchpad } from "./scratchpad.js";
 import { initGlobalSearchPalette } from "./search_palette.js";
 import { mountPomodoro, recordVisit } from "./extras.js";
+import { initSettingsSystem } from "./settings_modal.js";
+import { renderSubjectView } from "./subject_view.js";
 
 let currentCleanup = null;
 let progressCleanup = null;
@@ -33,28 +35,6 @@ async function refreshMistakeBadge() {
   } catch {
     // ignore badge refresh errors
   }
-}
-
-function initTheme() {
-  const btn = document.getElementById("theme-toggle");
-  const apply = (theme) => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("uet_study_theme_v2", theme);
-    if (btn) {
-      const isDark = theme === "dark";
-      btn.innerHTML = icon(isDark ? "sun" : "moon");
-      const label = isDark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối";
-      btn.title = label;
-      btn.setAttribute("aria-label", label);
-    }
-  };
-  const saved = localStorage.getItem("uet_study_theme_v2") || "dark";
-  apply(saved);
-  btn?.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    apply(next);
-    window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));
-  });
 }
 
 function setReadingProgressEnabled(enabled) {
@@ -140,6 +120,17 @@ async function route() {
     return;
   }
 
+  if (parts[0] === "subject" && parts[1]) {
+    setActiveNav("dashboard");
+    setReadingProgressEnabled(false);
+    await renderSubjectView(app, {
+      ...shared,
+      subjectSlug: parts[1],
+      initialTab: params.get("tab") || "lessons",
+    });
+    return;
+  }
+
   if (parts[0] === "mistakes") {
     setActiveNav("mistakes");
     setReadingProgressEnabled(false);
@@ -184,7 +175,7 @@ async function route() {
 
 window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", () => {
-  initTheme();
+  initSettingsSystem();
   initLightbox();
   initGlobalSearchPalette();
   initFloatingScratchpad();

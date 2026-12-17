@@ -1,7 +1,10 @@
 import { api } from "./api.js";
+import { getStreakInfo } from "./extras.js";
 import { icon } from "./icons.js";
+import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
-import { getCourseTheme, getLastVisit, getStreakInfo } from "./extras.js";
+import { getLastVisit } from "./extras.js";
+import { groupCoursesBySubject } from "./subjects.js";
 
 function cleanLessonLabel(title) {
   return String(title || "")
@@ -9,7 +12,7 @@ function cleanLessonLabel(title) {
     .trim();
 }
 
-async function buildHeroHtml(courses) {
+async function buildHeroHtml(courses, subjects) {
   if (!courses.length) return "";
   const last = getLastVisit();
   let course = last ? courses.find((c) => c.id === last.courseId) : null;
@@ -47,7 +50,8 @@ async function buildHeroHtml(courses) {
     }
   }
 
-  const theme = getCourseTheme(course, courses.indexOf(course));
+  const ownerSubj = subjects.find((s) => s.chapters.some((ch) => ch.id === course.id));
+  const theme = ownerSubj?.theme || { accent: "#4f46e5", rgb: "79, 70, 229" };
   const total = course.sectionCount || 0;
   const done = typeof course.completedActiveSectionsCount === "number" ? course.completedActiveSectionsCount : 0;
   const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
@@ -101,6 +105,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     const { courses, warnings } = await api.listCourses();
     await refreshMistakeBadge();
 
+    const subjects = groupCoursesBySubject(courses);
     const warningsHtml = warnings.length
       ? `<div class="warning-banner">
           <strong>Cảnh báo học liệu (${warnings.length} lỗi cục bộ):</strong>
@@ -114,145 +119,147 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
         </div>`
       : "";
 
-    const cardsHtml = courses.length
+    const subjectsHtml = subjects.length
       ? `<div class="course-grid">
-          ${courses
-            .map((c, ci) => {
-              const theme = getCourseTheme(c, ci);
-              const prog = c.progress || {};
-              const done =
-                typeof c.completedActiveSectionsCount === "number"
-                  ? c.completedActiveSectionsCount
-                  : (prog.completedSections || []).length;
-              const total = c.sectionCount || 0;
-              const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
-              const best = prog.bestAttempt;
-              const openMistakes = prog.openMistakesCount || 0;
-
-              const studyHref = c.firstLessonId
-                ? `#/course/${encodeURIComponent(c.id)}/lesson/${encodeURIComponent(c.firstLessonId)}`
-                : `#/course/${encodeURIComponent(c.id)}/exams`;
+          ${subjects
+            .map((subj, si) => {
+              const subjectHref = `#/subject/${encodeURIComponent(subj.slug)}`;
+              const examsHref = `#/subject/${encodeURIComponent(subj.slug)}?tab=exams`;
 
               return `
-                <article class="card course-card" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
-                  <div class="course-cover" style="background:${theme.mesh}">
+                <article class="card course-card subject-card" data-subject-href="${subjectHref}" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
+                  <div class="course-cover" style="background:${subj.theme.mesh}">
                     <svg class="course-cover-grid" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">
                       <defs>
-                        <pattern id="cover-grid-${ci}" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <pattern id="cover-grid-${si}" width="20" height="20" patternUnits="userSpaceOnUse">
                           <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
                         </pattern>
                       </defs>
-                      <rect width="320" height="80" fill="url(#cover-grid-${ci})"/>
+                      <rect width="320" height="80" fill="url(#cover-grid-${si})"/>
                       <path d="M 0 62 Q 95 18 190 48 T 320 22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
                       <circle cx="190" cy="48" r="3" fill="rgba(255,255,255,0.55)"/>
                     </svg>
-                    <span class="course-cover-pill">${escapeHtml(theme.label)}</span>
+                    <span class="course-cover-pill">${subj.chapters.length} chương</span>
                   </div>
                   <div class="course-card-body">
-                    <h2 class="course-title">${escapeHtml(c.title)}</h2>
+                    <h2 class="course-title">${escapeHtml(subj.title)}</h2>
 
                     <div>
                       <div class="progress-meta">
-                        <span>Tiến độ</span>
-                        <strong>${done}/${total} mục (${pct}%)</strong>
+                        <span>Tiến độ toàn môn</span>
+                        <strong>${subj.completedSections}/${subj.totalSections} mục (${subj.pct}%)</strong>
                       </div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${subj.pct}%"></div></div>
                     </div>
 
                     <div class="course-metrics">
-                      <span style="font-size:0.78rem;color:var(--text-muted);">${c.lessonCount} bài · ${c.examCount} đề</span>
+                      <span style="font-size:0.78rem;color:var(--text-muted);">${subj.totalLessons} bài · ${subj.totalExams} đề</span>
                       ${
-                        best
-                          ? `<span class="${gradeTagClass(best.letter)}">${best.score10}/10 (${escapeHtml(best.letter)})</span>`
+                        subj.bestAttempt
+                          ? `<span class="${gradeTagClass(subj.bestAttempt.letter)}">Cao nhất: ${subj.bestAttempt.score10}/10</span>`
                           : ""
                       }
                       ${
-                        openMistakes > 0
-                          ? `<span class="tag tag-danger">${openMistakes} lỗi cần ôn</span>`
+                        subj.openMistakesCount > 0
+                          ? `<span class="tag tag-danger">${subj.openMistakesCount} lỗi cần ôn</span>`
                           : ""
                       }
                     </div>
 
                     <div class="card-actions">
-                      <a class="btn btn-primary btn-sm" href="${studyHref}">${icon("book")} Học bài</a>
-                      <a class="btn btn-secondary btn-sm" href="#/course/${encodeURIComponent(c.id)}/exams">${icon("clipboard")} Thi thử</a>
-                      ${
-                        openMistakes > 0
-                          ? `<a class="btn btn-ghost btn-sm" href="#/mistakes?courseId=${encodeURIComponent(c.id)}">Ôn lỗi</a>`
-                          : ""
-                      }
+                      <a class="btn btn-primary btn-sm" href="${subjectHref}">${icon("book")} Vào môn học →</a>
+                      <a class="btn btn-secondary btn-sm" href="${examsHref}">${icon("clipboard")} Đề luyện (${subj.totalExams})</a>
                     </div>
                   </div>
-                </article>
-              `;
+                </article>`;
             })
             .join("")}
         </div>`
-      : `<div class="empty-box">Chưa có môn học nào. Bấm <strong>Thêm tài liệu</strong> để lấy câu lệnh biên soạn.</div>`;
+      : `<div class="empty-box">Chưa có môn học nào. Bấm <strong>+ New</strong> ở góc phải trên để tạo prompt thêm chương mới.</div>`;
 
-    const heroHtml = await buildHeroHtml(courses).catch(() => "");
+    const combinedExams = subjects.flatMap((s) => s.combinedExams);
+    const combinedHtml = combinedExams.length
+      ? `<div class="exam-hub-grid">
+          ${combinedExams
+            .map((ex) => {
+              const best = ex.attempts?.length
+                ? ex.attempts.reduce((a, b) => (b.score10 > a.score10 ? b : a), ex.attempts[0])
+                : null;
+              return `
+                <article class="card exam-hub-card">
+                  <div class="exam-hub-top">
+                    <span class="tag tag-primary">${escapeHtml(ex.subjectTitle)}</span>
+                    <span class="tag">${icon("clock")} ${ex.durationMinutes}p · ${ex.totalPoints}đ</span>
+                    ${best ? `<span class="${gradeTagClass(best.letter)}">${best.score10}/10</span>` : ""}
+                  </div>
+                  <h3 class="exam-hub-title">${escapeHtml(ex.title)}</h3>
+                  <div class="exam-hub-foot">
+                    <span>${ex.questionCount} câu hỏi tổng hợp</span>
+                    <a class="btn btn-primary btn-xs" href="#/course/${encodeURIComponent(ex.courseId)}/exam/${encodeURIComponent(ex.id)}">
+                      ${icon("clipboard")} Làm đề →
+                    </a>
+                  </div>
+                </article>`;
+            })
+            .join("")}
+        </div>`
+      : `<div class="combined-empty-card">
+           <div class="combined-empty-copy">
+             <strong>Chưa có đề thi tổng hợp liên chương</strong>
+             <p>Gộp nhiều chương thành 1 đề thi thử chuẩn UET để tổng ôn toàn diện trước kỳ thi.</p>
+           </div>
+           <button type="button" id="btn-quick-combined" class="btn btn-secondary btn-sm">
+             ${icon("plus")} Tạo đề tổng hợp
+           </button>
+         </div>`;
 
-    const promptCompile = `Biên soạn Môn [TÊN MÔN, vd: Đại Số / Tư Duy Tính Toán] từ tài liệu đính kèm vào Learn Alone (chuẩn cô đọng, có ví dụ đặc trưng, bảng đối chiếu nhanh, minh họa SVG và đề luyện tập thang 10).`;
-    const promptWeak = `Tạo 1 đề luyện tập thang 10 trong Learn Alone tập trung vào các lỗi mình hay sai trong Sổ lỗi sai.`;
+    const heroHtml = await buildHeroHtml(courses, subjects).catch(() => "");
 
     root.innerHTML = `<div class="page-enter">
       ${heroHtml}
-      <div class="page-header">
+
+      <div class="dashboard-section-header">
         <div>
-          <h1>Môn học</h1>
+          <h1 class="dashboard-section-title">Môn học</h1>
+          <p class="dashboard-section-sub">Chọn môn học để xem lộ trình từng chương, bài học chi tiết và đề luyện tập</p>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <button id="btn-toggle-helper" class="btn btn-secondary btn-sm" type="button">${icon("plus")} Thêm tài liệu</button>
-          <button id="btn-refresh-courses" class="btn btn-ghost btn-sm" type="button" title="Quét lại thư mục học liệu">${icon("refresh")} Làm mới</button>
-        </div>
+        <button id="btn-open-new-modal" class="btn btn-primary btn-sm btn-new-action" type="button">
+          ${icon("plus")} <span>New</span>
+        </button>
       </div>
 
-      <section id="pdf-helper-drawer" class="helper-drawer hidden">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-          <strong style="font-size:0.92rem;">Thêm môn học hoặc chương mới từ tài liệu</strong>
-          <button id="btn-close-helper" class="btn btn-ghost btn-xs" type="button">Đóng</button>
-        </div>
-        <div class="helper-grid">
-          <div class="prompt-box">
-            <strong style="font-size:0.82rem;">1. Thêm tài liệu môn mới / chương mới</strong>
-            <pre id="tpl-compile">${escapeHtml(promptCompile)}</pre>
-            <button class="btn btn-secondary btn-xs copy-tpl-btn" data-target="tpl-compile" type="button">${icon("copy")} Copy câu lệnh</button>
-          </div>
-          <div class="prompt-box">
-            <strong style="font-size:0.82rem;">2. Tạo đề ôn tập từ Sổ lỗi sai</strong>
-            <pre id="tpl-weak">${escapeHtml(promptWeak)}</pre>
-            <button class="btn btn-secondary btn-xs copy-tpl-btn" data-target="tpl-weak" type="button">${icon("copy")} Copy câu lệnh</button>
-          </div>
-        </div>
-      </section>
-
       ${warningsHtml}
-      ${cardsHtml}
+      ${subjectsHtml}
+
+      <section class="combined-section" aria-label="Luyện thi tổng hợp">
+        <div class="dashboard-section-header combined-section-head">
+          <div>
+            <h2 class="dashboard-section-title">Luyện thi tổng hợp</h2>
+            <p class="dashboard-section-sub">Các bộ đề tổng hợp nhiều chương & mô phỏng áp lực phòng thi</p>
+          </div>
+          ${
+            combinedExams.length
+              ? `<button type="button" id="btn-quick-combined" class="btn btn-secondary btn-xs">${icon("plus")} Tạo đề mới</button>`
+              : ""
+          }
+        </div>
+        ${combinedHtml}
+      </section>
     </div>`;
 
-    const drawer = root.querySelector("#pdf-helper-drawer");
-    root.querySelector("#btn-toggle-helper")?.addEventListener("click", () => {
-      drawer?.classList.toggle("hidden");
-    });
-    root.querySelector("#btn-close-helper")?.addEventListener("click", () => {
-      drawer?.classList.add("hidden");
+    root.querySelector("#btn-open-new-modal")?.addEventListener("click", () => {
+      openNewPromptModal({ courses, defaultTab: "add", showToast });
     });
 
-    root.querySelector("#btn-refresh-courses")?.addEventListener("click", async () => {
-      await api.listCourses(true);
-      showToast("Đã cập nhật danh sách môn học");
-      renderDashboard(root, { showToast, refreshMistakeBadge });
+    root.querySelector("#btn-quick-combined")?.addEventListener("click", () => {
+      openNewPromptModal({ courses, defaultTab: "combined", showToast });
     });
 
-    root.querySelectorAll(".copy-tpl-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const text = root.querySelector(`#${btn.dataset.target}`)?.textContent || "";
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast("Đã sao chép câu lệnh mẫu!");
-        } catch {
-          showToast("Không sao chép được tự động — hãy bôi đen và Ctrl+C.");
-        }
+    // Make whole subject card clickable (except internal buttons/links)
+    root.querySelectorAll(".subject-card[data-subject-href]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        window.location.hash = card.dataset.subjectHref;
       });
     });
   } catch (err) {

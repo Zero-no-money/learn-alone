@@ -9,6 +9,7 @@ const BACKUP_KEYS = [
   "learn_alone_scratchpad_v1",
   "uet_exam_duration_pref",
   "uet_cram_mode",
+  "la_default_cloze_v1",
   "uet_study_theme_v2",
 ];
 

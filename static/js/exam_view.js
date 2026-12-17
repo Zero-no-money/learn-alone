@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
 import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { getSubjectForCourse } from "./subjects.js";
 
 const EXAM_DURATION_PRESETS = [45, 60, 90];
 const DURATION_PREF_KEY = "uet_exam_duration_pref";
@@ -47,6 +48,10 @@ export async function renderExamListView(root, { courseId }) {
   root.innerHTML = `<div class="loading-box">Đang tải danh sách đề thi...</div>`;
   try {
     const course = await api.getCourse(courseId);
+    const { courses: allCourses = [] } = await api.listCourses().catch(() => ({ courses: [] }));
+    const ownerSubject = getSubjectForCourse(allCourses, courseId);
+    const backHref = ownerSubject ? `#/subject/${encodeURIComponent(ownerSubject.slug)}?tab=exams` : "#/";
+    const backLabel = ownerSubject ? `${ownerSubject.title} (Đề luyện)` : "Môn học";
     let selectedDuration = loadDurationPref(60);
     const attemptsByExam = {};
     (course.attempts || []).forEach((a) => {
@@ -100,7 +105,7 @@ export async function renderExamListView(root, { courseId }) {
     const firstLesson = course.lessons?.[0]?.id;
     root.innerHTML = `<div class="page-enter">
       <div class="breadcrumb">
-        <a href="#/">${icon("arrowLeft")} Môn học</a>
+        <a href="${backHref}">${icon("arrowLeft")} ${escapeHtml(backLabel)}</a>
         <span>/</span>
         <span>${escapeHtml(course.title)}</span>
       </div>

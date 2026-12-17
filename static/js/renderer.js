@@ -7,6 +7,7 @@ import {
 } from "./example_generators.js";
 import { icon } from "./icons.js";
 import { initDotProductDiagrams } from "./extras.js";
+import { getDefaultCloze } from "./settings_modal.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
 
@@ -815,7 +816,23 @@ function enhanceKatexBoxes(container) {
   });
 }
 
+export function applyClozeToAllBlocks(container, enabled) {
+  if (!container) return;
+  container.querySelectorAll(".block-core").forEach((coreCard) => {
+    const btn = coreCard.querySelector(".btn-formula-cloze");
+    if (!btn) return;
+    coreCard.classList.toggle("formula-cloze-on", enabled);
+    btn.classList.toggle("is-active", enabled);
+    btn.setAttribute("aria-pressed", String(enabled));
+    btn.innerHTML = enabled ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+    if (!enabled) {
+      coreCard.querySelectorAll(".katex-box").forEach((b) => b.classList.remove("cloze-revealed"));
+    }
+  });
+}
+
 function initFormulaClozeControls(container) {
+  const defaultCloze = getDefaultCloze();
   container.querySelectorAll(".block-core").forEach((coreCard) => {
     if (coreCard.dataset.clozeBound === "1") return;
     const formulaBoxes = coreCard.querySelectorAll(".katex-box");
@@ -827,10 +844,13 @@ function initFormulaClozeControls(container) {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "btn-formula-cloze";
-    btn.setAttribute("aria-pressed", "false");
-    btn.title = "Làm mờ công thức để tự nhẩm lại, di chuột hoặc bấm vào công thức để hiện rõ";
-    btn.innerHTML = `<span>👁️ Che công thức</span>`;
+    btn.className = `btn-formula-cloze${defaultCloze ? " is-active" : ""}`;
+    btn.setAttribute("aria-pressed", String(defaultCloze));
+    btn.title = "Làm mờ công thức để tự nhẩm lại, bấm vào công thức để lật mở";
+    btn.innerHTML = defaultCloze ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+    if (defaultCloze) {
+      coreCard.classList.add("formula-cloze-on");
+    }
 
     // Replace static tag or place beside it cleanly
     const rightGroup = document.createElement("div");
