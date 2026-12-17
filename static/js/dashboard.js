@@ -1,5 +1,12 @@
 import { api } from "./api.js";
-import { attachCardTiltSpotlight, getLastVisit, getStreakInfo } from "./extras.js";
+import {
+  attachCardTiltSpotlight,
+  captureBookMorph,
+  getLastVisit,
+  getStreakInfo,
+  loadDeskStickyNote,
+  saveDeskStickyNote,
+} from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
@@ -14,6 +21,7 @@ function cleanLessonLabel(title) {
 function buildHeroVectorSvg() {
   return `
     <div class="hero-vector-stage">
+      <div class="hero-vector-float">
       <svg class="hero-vector-svg" viewBox="0 0 230 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="la-hero-plane" x1="36" y1="36" x2="192" y2="128" gradientUnits="userSpaceOnUse">
@@ -92,6 +100,7 @@ function buildHeroVectorSvg() {
         <!-- Origin -->
         <circle cx="112" cy="98" r="4.4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
       </svg>
+      </div>
     </div>`;
 }
 
@@ -183,6 +192,8 @@ async function buildHeroHtml(courses, subjects) {
   const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
   const streak = getStreakInfo();
 
+  const initialSticky = loadDeskStickyNote();
+
   return `
     <section class="home-hero" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
       <a class="hero-continue tilt-card" href="${href}">
@@ -194,9 +205,14 @@ async function buildHeroHtml(courses, subjects) {
         <div class="hero-grid-inner">
           <div class="hero-copy">
             <span class="hero-eyebrow">${eyebrow}</span>
-            <strong class="hero-title">${escapeHtml(lessonTitle)}</strong>
+            <span class="hero-title-wrap">
+              <strong class="hero-title">${escapeHtml(lessonTitle)}</strong>
+              <svg class="hero-hand-underline" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 3 8 Q 62 3 122 7 T 236 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+            </span>
             <span class="hero-sub">${escapeHtml(course.title)}</span>
-            <span class="hero-progress"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
+            <span class="hero-progress progress-shimmer-track"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
             <span class="hero-foot">
               <span>${done}/${total} mục · ${pct}%</span>
               <span class="hero-cta hero-cta-shimmer">${cta} →</span>
@@ -205,37 +221,56 @@ async function buildHeroHtml(courses, subjects) {
           <div class="hero-visual" aria-hidden="true">${buildHeroVectorSvg()}</div>
         </div>
       </a>
-      <div class="streak-card" aria-label="Chuỗi ngày học">
-        <div class="streak-top">
-          <span class="streak-flame ${streak.current ? "is-lit" : ""}" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="la-flame-grad" x1="12" y1="22" x2="12" y2="2" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ea580c" />
-                  <stop offset="55%" stop-color="#f97316" />
-                  <stop offset="100%" stop-color="#facc15" />
-                </linearGradient>
-              </defs>
-              <path d="M12 2c.7 3.2-1.8 4.9-1.2 7.4.3 1.2 1.4 2 2.4 1.6 1-.4 1.3-1.8.8-3.4 2.7 1.8 4.5 4.7 4.5 7.9A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.5c0-3.4 2.1-6.7 6.5-13.5Z" fill="url(#la-flame-grad)"/>
-              <path class="flame-core" d="M12 13.5c1 1.4 2.2 2.6 2.2 4.3a2.2 2.2 0 1 1-4.4 0c0-1.6 1.1-2.9 2.2-4.3Z" fill="#fef08a"/>
-            </svg>
-          </span>
-          <div><strong class="streak-count">${streak.current}</strong><span class="streak-unit"> ngày liên tiếp</span></div>
+      <div class="hero-desk-col">
+        <div class="streak-card" aria-label="Chuỗi ngày học">
+          <div class="streak-top">
+            <span class="streak-flame ${streak.current ? "is-lit" : ""}" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="la-flame-grad" x1="12" y1="22" x2="12" y2="2" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ea580c" />
+                    <stop offset="55%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#facc15" />
+                  </linearGradient>
+                </defs>
+                <path d="M12 2c.7 3.2-1.8 4.9-1.2 7.4.3 1.2 1.4 2 2.4 1.6 1-.4 1.3-1.8.8-3.4 2.7 1.8 4.5 4.7 4.5 7.9A6.5 6.5 0 0 1 12 22a6.5 6.5 0 0 1-6.5-6.5c0-3.4 2.1-6.7 6.5-13.5Z" fill="url(#la-flame-grad)"/>
+                <path class="flame-core" d="M12 13.5c1 1.4 2.2 2.6 2.2 4.3a2.2 2.2 0 1 1-4.4 0c0-1.6 1.1-2.9 2.2-4.3Z" fill="#fef08a"/>
+              </svg>
+            </span>
+            <div class="streak-heading-line">
+              <span class="streak-count-wrap">
+                <strong class="streak-count">${streak.current}</strong>
+                <svg class="streak-hand-circle" viewBox="0 0 46 40" aria-hidden="true">
+                  <path d="M 24 4 C 37 3 44 12 42 22 C 40 33 27 37 16 35 C 5 33 2 22 6 12 C 10 4 21 3 31 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="streak-unit"> ngày liên tiếp</span>
+            </div>
+          </div>
+          <div class="streak-week">
+            ${streak.week
+              .map((d) => {
+                const dayPrefix = d.today ? "Hôm nay" : d.label;
+                const statusText = d.done ? "Đã học xong mục bài ✓" : d.today ? "Chưa học hôm nay" : "Ngày nghỉ học";
+                const tooltipText = `${dayPrefix} (${d.dateLabel || ""}): ${statusText}`;
+                return `<span class="streak-day ${d.done ? "is-done" : ""} ${d.today ? "is-today" : ""}" tabindex="0" aria-label="${escapeHtml(tooltipText)}">
+                  <i></i>${d.label}
+                  <span class="streak-tooltip" role="tooltip">${escapeHtml(tooltipText)}</span>
+                </span>`;
+              })
+              .join("")}
+          </div>
+          <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi 👏" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi!" : "Mở một bài để bắt đầu chuỗi"}</span>
         </div>
-        <div class="streak-week">
-          ${streak.week
-            .map((d) => {
-              const dayPrefix = d.today ? "Hôm nay" : d.label;
-              const statusText = d.done ? "Đã học xong mục bài ✓" : d.today ? "Chưa học hôm nay" : "Ngày nghỉ học";
-              const tooltipText = `${dayPrefix} (${d.dateLabel || ""}): ${statusText}`;
-              return `<span class="streak-day ${d.done ? "is-done" : ""} ${d.today ? "is-today" : ""}" tabindex="0" aria-label="${escapeHtml(tooltipText)}">
-                <i></i>${d.label}
-                <span class="streak-tooltip" role="tooltip">${escapeHtml(tooltipText)}</span>
-              </span>`;
-            })
-            .join("")}
+
+        <div class="desk-sticky-note" aria-label="Ghi chú nhanh trên bàn học">
+          <span class="desk-sticky-tape" aria-hidden="true"></span>
+          <div class="desk-sticky-head">
+            <span class="desk-sticky-title">📌 Mục tiêu hôm nay</span>
+            <span id="desk-sticky-status" class="desk-sticky-status">Tự lưu</span>
+          </div>
+          <textarea id="desk-sticky-input" class="desk-sticky-input" rows="2" placeholder="Ghi nhanh mục tiêu (vd: Xong bài 4.6 + 1 đề)...">${escapeHtml(initialSticky)}</textarea>
         </div>
-        <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi 👏" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi!" : "Mở một bài để bắt đầu chuỗi"}</span>
       </div>
     </section>`;
 }
@@ -284,7 +319,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
         const visibleChapters = subj.chapters.slice(0, 4);
         const hiddenCount = Math.max(0, subj.chapters.length - visibleChapters.length);
         const chapterListHtml = subj.chapters.length
-          ? `<div class="subject-chapter-list" aria-label="Tóm tắt các chương">
+          ? `<div class="subject-chapter-list chapter-roadmap" aria-label="Tóm tắt các chương">
               ${visibleChapters
                 .map((ch) => {
                   const chapHref = ch.firstLessonId
@@ -308,59 +343,63 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
           : "";
 
         return `
-          <article class="card course-card subject-card tilt-card" data-subject-href="${subjectHref}" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
-            <span class="card-spotlight-wrap" aria-hidden="true"><span class="card-spotlight"></span></span>
-            <span class="subject-paperclip" aria-hidden="true">${buildPaperclipSvg()}</span>
-            <div class="course-cover" style="background:${subj.theme.mesh}">
-              <svg class="course-cover-grid" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <pattern id="cover-grid-${si}" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
-                  </pattern>
-                </defs>
-                <rect width="320" height="80" fill="url(#cover-grid-${si})"/>
-                <path d="M 0 62 Q 95 18 190 48 T 320 22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
-                <circle cx="190" cy="48" r="3" fill="rgba(255,255,255,0.55)"/>
-              </svg>
-              <span class="course-cover-pill">${subj.chapters.length} chương</span>
-            </div>
-            <div class="course-card-body">
-              <div class="subject-title-plate">
-                <span class="nb-label-kicker">Môn học</span>
-                <h2 class="course-title">${escapeHtml(subj.title)}</h2>
+          <div class="subject-book-wrap">
+            <span class="book-pages-edge" aria-hidden="true"></span>
+            <article class="card course-card subject-card tilt-card" data-subject-href="${subjectHref}" data-subject-slug="${escapeHtml(subj.slug)}" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
+              <span class="card-spotlight-wrap" aria-hidden="true"><span class="card-spotlight"></span></span>
+              <span class="subject-paperclip" aria-hidden="true">${buildPaperclipSvg()}</span>
+              <span class="subject-bottom-ribbon" aria-hidden="true"></span>
+              <div class="course-cover" style="background:${subj.theme.mesh}">
+                <svg class="course-cover-grid" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <pattern id="cover-grid-${si}" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.8"/>
+                    </pattern>
+                  </defs>
+                  <rect width="320" height="80" fill="url(#cover-grid-${si})"/>
+                  <path d="M 0 62 Q 95 18 190 48 T 320 22" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.6"/>
+                  <circle cx="190" cy="48" r="3" fill="rgba(255,255,255,0.55)"/>
+                </svg>
+                <span class="course-cover-pill">${subj.chapters.length} chương</span>
               </div>
-
-              ${chapterListHtml}
-
-              <div>
-                <div class="progress-meta">
-                  <span>Tiến độ (${subj.chapters.length} chương)</span>
-                  <strong>${subj.completedSections}/${subj.totalSections} mục (${subj.pct}%)</strong>
+              <div class="course-card-body">
+                <div class="subject-title-plate">
+                  <span class="nb-label-kicker">Môn học</span>
+                  <h2 class="course-title">${escapeHtml(subj.title)}</h2>
                 </div>
-                <div class="segmented-progress-track" aria-label="Tiến độ từng chương">${segments}</div>
-              </div>
 
-              <div class="course-metrics">
-                <span class="subject-stat-text">${subj.totalLessons} bài · ${subj.totalExams} đề</span>
-                <span class="meta-duration-badge">${icon("clock")} ~${subj.avgMinutesPerLesson} phút/bài</span>
-                ${
-                  subj.bestAttempt
-                    ? `<span class="${gradeTagClass(subj.bestAttempt.letter)}">Cao nhất: ${subj.bestAttempt.score10}/10</span>`
-                    : ""
-                }
-                ${
-                  subj.openMistakesCount > 0
-                    ? `<span class="tag tag-danger">${subj.openMistakesCount} lỗi cần ôn</span>`
-                    : ""
-                }
-              </div>
+                ${chapterListHtml}
 
-              <div class="card-actions">
-                <a class="btn btn-primary btn-sm" href="${subjectHref}">${icon("book")} Vào môn học →</a>
-                <a class="btn btn-secondary btn-sm" href="${examsHref}">${icon("clipboard")} Đề luyện (${subj.totalExams})</a>
+                <div>
+                  <div class="progress-meta">
+                    <span>Tiến độ (${subj.chapters.length} chương)</span>
+                    <strong>${subj.completedSections}/${subj.totalSections} mục (${subj.pct}%)</strong>
+                  </div>
+                  <div class="segmented-progress-track progress-shimmer-track" aria-label="Tiến độ từng chương">${segments}</div>
+                </div>
+
+                <div class="course-metrics">
+                  <span class="subject-stat-text">${subj.totalLessons} bài · ${subj.totalExams} đề</span>
+                  <span class="meta-duration-badge">${icon("clock")} ~${subj.avgMinutesPerLesson} phút/bài</span>
+                  ${
+                    subj.bestAttempt
+                      ? `<span class="${gradeTagClass(subj.bestAttempt.letter)}">Cao nhất: ${subj.bestAttempt.score10}/10</span>`
+                      : ""
+                  }
+                  ${
+                    subj.openMistakesCount > 0
+                      ? `<span class="tag tag-danger">${subj.openMistakesCount} lỗi cần ôn</span>`
+                      : ""
+                  }
+                </div>
+
+                <div class="card-actions">
+                  <a class="btn btn-primary btn-sm subject-enter-btn" href="${subjectHref}">${icon("book")} Vào môn học →</a>
+                  <a class="btn btn-secondary btn-sm subject-exams-btn" href="${examsHref}">${icon("clipboard")} Đề luyện (${subj.totalExams})</a>
+                </div>
               </div>
-            </div>
-          </article>`;
+            </article>
+          </div>`;
       })
       .join("");
 
@@ -457,13 +496,41 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
       openNewPromptModal({ courses, defaultTab: "combined", showToast });
     });
 
-    // Make whole subject card clickable (except internal buttons/links)
+    // Make whole subject card clickable + capture book morph before navigation
     root.querySelectorAll(".subject-card[data-subject-href]").forEach((card) => {
+      const slug = card.dataset.subjectSlug || "";
+      card.querySelectorAll(".subject-enter-btn, .subject-exams-btn").forEach((link) => {
+        link.addEventListener("click", () => captureBookMorph(card, slug));
+      });
       card.addEventListener("click", (e) => {
         if (e.target.closest("a, button")) return;
+        captureBookMorph(card, slug);
         window.location.hash = card.dataset.subjectHref;
       });
     });
+
+    // Inline Desk Sticky Note auto-save
+    const stickyInput = root.querySelector("#desk-sticky-input");
+    const stickyStatus = root.querySelector("#desk-sticky-status");
+    if (stickyInput) {
+      let saveTimer = 0;
+      const persistNote = () => {
+        saveDeskStickyNote(stickyInput.value);
+        if (stickyStatus) {
+          stickyStatus.textContent = "Đã lưu ✓";
+          stickyStatus.classList.add("is-saved");
+        }
+      };
+      stickyInput.addEventListener("input", () => {
+        if (stickyStatus) {
+          stickyStatus.textContent = "Đang ghi...";
+          stickyStatus.classList.remove("is-saved");
+        }
+        window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(persistNote, 240);
+      });
+      stickyInput.addEventListener("blur", persistNote);
+    }
 
     attachCardTiltSpotlight(root);
   } catch (err) {

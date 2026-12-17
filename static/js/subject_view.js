@@ -7,6 +7,7 @@
  */
 
 import { api } from "./api.js";
+import { playBookMorph } from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
@@ -270,6 +271,12 @@ export async function renderSubjectView(
         </div>
       </div>
     </div>`;
+
+    playBookMorph(root.querySelector(".subject-hero-banner"), subject.slug);
+    root.querySelectorAll(".chapter-group-card").forEach((card, idx) => {
+      card.style.setProperty("--stagger", String(idx));
+      card.classList.add("chapter-stagger-in");
+    });
 
     const applyLessonFilter = (nextFilter) => {
       activeFilter = nextFilter;

@@ -533,3 +533,84 @@ export function attachCardTiltSpotlight(root) {
     });
   });
 }
+
+/* ---------- Desk Sticky Note Persistence ---------- */
+const DESK_NOTE_KEY = "la_desk_sticky_note_v1";
+
+export function loadDeskStickyNote() {
+  try {
+    return localStorage.getItem(DESK_NOTE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveDeskStickyNote(text) {
+  try {
+    localStorage.setItem(DESK_NOTE_KEY, String(text || ""));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+/* ---------- Shared-Element Book-Opening Morph (FLIP) ---------- */
+let pendingBookMorph = null;
+
+export function captureBookMorph(el, slug) {
+  if (!el || !slug) {
+    pendingBookMorph = null;
+    return;
+  }
+  const rect = el.getBoundingClientRect();
+  pendingBookMorph = {
+    slug,
+    left: rect.left,
+    top: rect.top,
+    width: rect.width,
+    height: rect.height,
+    ts: Date.now(),
+  };
+}
+
+export function playBookMorph(targetEl, slug) {
+  if (!pendingBookMorph || !targetEl || pendingBookMorph.slug !== slug) {
+    pendingBookMorph = null;
+    return;
+  }
+  const src = pendingBookMorph;
+  pendingBookMorph = null;
+
+  if (Date.now() - src.ts > 1600) return;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (reduceMotion || typeof targetEl.animate !== "function") return;
+
+  const dst = targetEl.getBoundingClientRect();
+  if (!dst.width || !dst.height) return;
+
+  const dx = src.left - dst.left;
+  const dy = src.top - dst.top;
+  const sx = Math.max(0.25, src.width / dst.width);
+  const sy = Math.max(0.25, src.height / dst.height);
+
+  targetEl.style.transformOrigin = "left center";
+  const anim = targetEl.animate(
+    [
+      {
+        opacity: 0.72,
+        transform: `perspective(1200px) translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotateY(-12deg)`,
+      },
+      {
+        opacity: 1,
+        transform: "perspective(1200px) translate3d(0, 0, 0) scale(1, 1) rotateY(0deg)",
+      },
+    ],
+    {
+      duration: 440,
+      easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      fill: "none",
+    }
+  );
+  anim.onfinish = () => {
+    targetEl.style.transformOrigin = "";
+  };
+}

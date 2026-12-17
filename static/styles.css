@@ -7195,6 +7195,419 @@ body.in-lesson-view .reading-progress-track {
   border-color: #c84b31;
 }
 
+/* ==========================================================================
+   V8 Studio Desk Lighting, Tactile 3D Book Page-Peek, Gold Foil Emboss,
+   Animated Hand-Drawn Strokes, Inline Sticky Note & Chapter Roadmap
+   ========================================================================== */
+
+/* 1. Warm Top-Left Studio Desk Lamp Glow & Tactile Layered Shadows */
+.desk-lamp-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme="notebook"] .desk-lamp-glow {
+  background: radial-gradient(
+    ellipse 72% 58% at 14% 6%,
+    rgba(255, 224, 158, 0.34) 0%,
+    rgba(253, 212, 138, 0.14) 38%,
+    transparent 74%
+  );
+}
+[data-theme="light"] .desk-lamp-glow {
+  background: radial-gradient(
+    ellipse 68% 52% at 12% 4%,
+    rgba(255, 236, 188, 0.32) 0%,
+    rgba(224, 231, 255, 0.14) 40%,
+    transparent 74%
+  );
+}
+[data-theme="dark"] .desk-lamp-glow {
+  background: radial-gradient(
+    ellipse 62% 48% at 10% 4%,
+    rgba(251, 191, 36, 0.085) 0%,
+    rgba(129, 140, 248, 0.07) 38%,
+    transparent 72%
+  );
+}
+
+.hero-continue,
+.streak-card,
+.subject-card {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 12px 26px -12px rgba(0, 0, 0, 0.24);
+}
+
+/* 2. Hero Animated Highlighter Stroke + Continuous 3D Vector Float */
+.hero-title-wrap {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  padding-bottom: 4px;
+  max-width: 100%;
+}
+.hero-hand-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 10px;
+  color: #f59e0b;
+  opacity: 0.72;
+  pointer-events: none;
+}
+[data-theme="notebook"] .hero-hand-underline {
+  color: #e07a24;
+  opacity: 0.78;
+}
+.hero-hand-underline path {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: la-hand-draw 0.95s var(--ease-out-expo) 0.18s forwards;
+}
+@keyframes la-hand-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-vector-float {
+  transform-style: preserve-3d;
+  animation: la-hero-3d-ambient 9s ease-in-out infinite alternate;
+}
+@keyframes la-hero-3d-ambient {
+  0% {
+    transform: translate3d(0, 2px, 0) rotateX(3deg) rotateY(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotateX(-2deg) rotateY(4deg);
+  }
+  100% {
+    transform: translate3d(0, 1px, 0) rotateX(2.5deg) rotateY(7deg);
+  }
+}
+
+/* 3. Right Desk Column: Streak Red Hand-Drawn Circle + Inline Pastel Sticky Note */
+.hero-desk-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.home-hero {
+  align-items: stretch;
+}
+.streak-heading-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.streak-count-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+}
+.streak-hand-circle {
+  position: absolute;
+  inset: -4px -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 8px);
+  color: #ef4444;
+  pointer-events: none;
+}
+[data-theme="notebook"] .streak-hand-circle {
+  color: #c84b31;
+}
+.streak-hand-circle path {
+  stroke-dasharray: 185;
+  stroke-dashoffset: 185;
+  animation: la-hand-draw 1.1s var(--ease-out-expo) 0.35s forwards;
+}
+
+/* Inline Desk Sticky Note */
+.desk-sticky-note {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 14px 10px;
+  border-radius: 4px 10px 8px 6px;
+  border: 1px solid rgba(217, 184, 72, 0.58);
+  background: linear-gradient(168deg, #fef9c3 0%, #fef08a 100%);
+  color: #3b2a08;
+  box-shadow:
+    0 2px 4px rgba(44, 42, 41, 0.08),
+    0 10px 20px -12px rgba(44, 42, 41, 0.32);
+  transform: rotate(-0.45deg);
+  transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease;
+}
+.desk-sticky-note:hover,
+.desk-sticky-note:focus-within {
+  transform: rotate(0deg) translateY(-1px);
+  box-shadow:
+    0 4px 8px rgba(44, 42, 41, 0.1),
+    0 14px 26px -12px rgba(44, 42, 41, 0.38);
+}
+[data-theme="dark"] .desk-sticky-note {
+  background: linear-gradient(168deg, #fdf3b8 0%, #f6df75 100%);
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+}
+.desk-sticky-tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 66px;
+  height: 14px;
+  background: rgba(255, 252, 236, 0.72);
+  border-left: 1px dashed rgba(161, 128, 66, 0.36);
+  border-right: 1px dashed rgba(161, 128, 66, 0.36);
+  box-shadow: 0 2px 4px rgba(44, 42, 41, 0.12);
+  pointer-events: none;
+}
+.desk-sticky-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.desk-sticky-title {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #5c3d0c;
+  letter-spacing: 0.01em;
+}
+.desk-sticky-status {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #7c5816;
+  opacity: 0.78;
+}
+.desk-sticky-status.is-saved {
+  color: #15803d;
+  opacity: 1;
+}
+.desk-sticky-input {
+  width: 100%;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: #362407;
+  font-family: inherit;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  padding: 2px 0 0;
+  outline: none;
+}
+.desk-sticky-input::placeholder {
+  color: rgba(92, 61, 12, 0.56);
+}
+
+/* 4. Tactile Subject Book Cover: 3D Page-Peek, Gold Foil Emboss & Bottom Bookmark */
+.subject-book-wrap {
+  position: relative;
+  perspective: 1200px;
+  margin-bottom: 14px;
+}
+.book-pages-edge {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  right: 2px;
+  width: 18px;
+  border-radius: 0 9px 9px 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f8f6ef 0px,
+      #f8f6ef 2px,
+      #dfd9ca 2px,
+      #dfd9ca 3px
+    );
+  border: 1px solid #d4cbb8;
+  box-shadow: 4px 8px 16px -6px rgba(0, 0, 0, 0.28);
+  z-index: 0;
+  transform: translateX(0);
+  transition: transform 0.34s var(--ease-out-expo), opacity 0.28s ease;
+  pointer-events: none;
+}
+.subject-book-wrap .subject-card {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  transform-origin: left center;
+  transform: perspective(1150px)
+    rotateX(var(--rx, 0deg))
+    rotateY(calc(var(--ry, 0deg) + var(--book-ry, 0deg)))
+    translateY(0);
+  overflow: visible;
+}
+.subject-book-wrap:hover .subject-card {
+  --book-ry: -7deg;
+  box-shadow:
+    -4px 0 12px rgba(0, 0, 0, 0.18),
+    14px 18px 34px -14px rgba(0, 0, 0, 0.44);
+}
+.subject-book-wrap:hover .book-pages-edge {
+  transform: translateX(7px);
+}
+
+/* Bottom Silk Bookmark Tail */
+.subject-bottom-ribbon {
+  position: absolute;
+  bottom: -16px;
+  right: 26px;
+  width: 18px;
+  height: 22px;
+  background: linear-gradient(180deg, var(--accent, #4f46e5) 0%, #312e81 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28));
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: top center;
+  transition: transform 0.32s var(--ease-spring);
+}
+.subject-book-wrap:hover .subject-bottom-ribbon {
+  transform: rotate(-5deg) translateY(3px);
+}
+[data-theme="notebook"] .subject-bottom-ribbon {
+  background: linear-gradient(180deg, #d6553b 0%, #992c17 100%);
+}
+
+/* Notebook Leather-Linen Texture & Gold Foil Embossed Title Plaque */
+[data-theme="notebook"] .subject-card {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(140deg, #254975 0%, #1d385c 52%, #142845 100%);
+  background-size: 6px 6px, auto, auto;
+}
+[data-theme="notebook"] .subject-title-plate {
+  background: linear-gradient(135deg, rgba(13, 27, 48, 0.72), rgba(19, 39, 67, 0.85));
+  border: 1px solid rgba(229, 190, 83, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 163, 0.22),
+    inset 0 0 0 2px rgba(212, 175, 55, 0.14),
+    0 4px 12px rgba(7, 15, 29, 0.36);
+}
+[data-theme="notebook"] .nb-label-kicker {
+  color: rgba(243, 214, 130, 0.88);
+}
+[data-theme="notebook"] .subject-card .course-title {
+  background: linear-gradient(135deg, #fbe8a6 0%, #e5be53 45%, #fff4c8 72%, #c99a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(6, 13, 26, 0.72));
+  letter-spacing: -0.015em;
+}
+
+/* 5. Visual Chapter Roadmap & Progress Shimmer Sweep */
+.chapter-roadmap {
+  position: relative;
+}
+.chapter-roadmap::before {
+  content: "";
+  position: absolute;
+  left: 12.5px;
+  top: 14px;
+  bottom: 14px;
+  width: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--accent-rgb, 99, 102, 241), 0.48),
+    rgba(var(--accent-rgb, 99, 102, 241), 0.16)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme="notebook"] .subject-card .chapter-roadmap::before {
+  background: linear-gradient(180deg, rgba(245, 196, 81, 0.52), rgba(245, 196, 81, 0.18));
+}
+.chapter-roadmap .subject-chapter-row {
+  position: relative;
+  z-index: 1;
+}
+.chapter-roadmap .chap-dot {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+[data-theme="notebook"] .subject-card .chapter-roadmap .chap-dot {
+  box-shadow: 0 0 0 2px #1d385c;
+}
+
+.progress-shimmer-track {
+  position: relative;
+  overflow: hidden;
+}
+.progress-shimmer-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -45%;
+  width: 38%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  animation: la-prog-shimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes la-prog-shimmer {
+  0%, 55% { left: -45%; opacity: 0; }
+  68% { opacity: 1; }
+  95%, 100% { left: 115%; opacity: 0; }
+}
+
+/* Subject Workspace Staggered Chapter Unfold after Book Morph */
+.chapter-stagger-in {
+  animation: la-chap-unfold 0.38s var(--ease-out-expo) both;
+  animation-delay: calc(var(--stagger, 0) * 55ms + 70ms);
+}
+@keyframes la-chap-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .subject-book-wrap {
+    margin-bottom: 12px;
+  }
+  .desk-sticky-note {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-hand-underline path,
+  .streak-hand-circle path {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .hero-vector-float,
+  .progress-shimmer-track::after,
+  .chapter-stagger-in {
+    animation: none !important;
+  }
+}
+
+
 
 
 
