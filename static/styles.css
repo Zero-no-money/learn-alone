@@ -842,29 +842,91 @@ body.in-lesson-view .app-shell {
   padding: 16px 12px 28px;
 }
 
+/* Prominent Header Sidebar Toggle Button */
+.sidebar-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.sidebar-toggle-btn:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.sb-toggle-icon-desktop {
+  display: inline-flex;
+  align-items: center;
+}
+.sb-toggle-icon-mobile {
+  display: none;
+  align-items: center;
+}
+
+.mobile-sidebar-backdrop {
+  display: none;
+}
+.sb-mobile-close-btn {
+  display: none;
+}
+body.mobile-drawer-locked {
+  overflow: hidden;
+}
+
 .sb-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 6px 12px;
+  padding: 0 4px 12px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 .sb-course-name {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.4;
+  color: var(--text);
+  white-space: normal;
+  word-break: break-word;
 }
-.sb-mistakes-link {
-  font-size: 0.73rem;
+
+.sb-mistakes-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 10px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--primary-bright);
-  white-space: nowrap;
-  flex-shrink: 0;
+  text-decoration: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sb-mistakes-btn:hover {
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.sb-mistakes-btn .ui-icon {
+  color: var(--danger);
 }
 
 /* Sidebar Mastery Progress Bar (counts % green "Thành thạo" sections) */
@@ -2771,35 +2833,189 @@ body.in-lesson-view .app-shell {
 
 @media (max-width: 960px) {
   .lesson-body-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+  .lesson-workspace.sidebar-collapsed .lesson-body-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Switch header toggle button to clean mobile menu button */
+  .sb-toggle-icon-desktop,
+  .sb-toggle-label {
+    display: none;
+  }
+  .sb-toggle-icon-mobile {
+    display: inline-flex;
+  }
+  .sidebar-toggle-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Hidden by default on mobile; slides out cleanly from left when opened */
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 58px 0 0 0;
+    z-index: 55;
+    background: rgba(9, 9, 11, 0.55);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .lesson-workspace.mobile-drawer-open .mobile-sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   .lesson-sidebar {
-    position: static;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+    position: fixed;
+    top: 58px;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    height: calc(100vh - 58px);
+    z-index: 60;
+    border-right: 1px solid var(--border-strong);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.28);
+    transform: translateX(-104%);
+    opacity: 1 !important;
+    pointer-events: none;
+    transition: transform 0.28s var(--ease-out-expo);
+  }
+  .lesson-workspace.mobile-drawer-open .lesson-sidebar,
+  .lesson-workspace.sidebar-collapsed.mobile-drawer-open .lesson-sidebar {
+    display: block;
+    transform: translateX(0);
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
   .lesson-sidebar-inner {
     width: 100%;
-    max-height: 300px;
+    height: 100%;
+    max-height: none;
+    padding: 16px 14px 28px;
   }
-  .lesson-workspace.sidebar-collapsed .lesson-sidebar {
-    display: none;
+  .sb-mobile-close-btn {
+    display: inline-flex;
+    flex-shrink: 0;
   }
+
   .lesson-canvas {
     padding: 20px 16px 64px;
   }
-  .lesson-topbar-title {
+  .lesson-topbar-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .lesson-topbar-title,
+  .topbar-sep {
     display: none;
   }
   .cram-switch-label {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
   }
   .lesson-pager,
   .grading-split,
   .svg-subgrid,
   .svg-subgrid.cols-3 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 0 12px;
+  }
+  .app-shell {
+    padding: 20px 12px 56px;
+  }
+  .lesson-canvas {
+    padding: 16px 12px 56px;
+  }
+  .lesson-header-title {
+    font-size: 1.32rem;
+  }
+  .section-header h2 {
+    font-size: 1.12rem;
+  }
+  .lesson-topbar-left,
+  .lesson-topbar-right {
+    gap: 6px;
+  }
+  .lesson-back-btn {
+    padding: 5px 8px;
+    font-size: 0.76rem;
+  }
+  .cram-switch {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .btn-topbar-exam {
+    padding: 6px 9px;
+    font-size: 0.75rem;
+  }
+  .btn-topbar-exam .ui-icon {
+    display: none;
+  }
+  .study-block {
+    padding: 13px 13px;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .study-block-header {
+    gap: 8px;
+  }
+  .katex-box,
+  .md-body > .katex-display {
+    padding: 12px 12px;
+  }
+  .md-body .katex {
+    font-size: 0.94em;
+  }
+  .md-body {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  .md-body .katex-html {
+    max-width: 100%;
+  }
+  .example-actions {
+    gap: 6px;
+  }
+  .btn-example-action {
+    font-size: 0.76rem;
+    padding: 6px 10px;
+  }
+  .exam-sticky-bar {
+    padding: 10px 12px 13px;
+    gap: 10px;
+  }
+  .exam-pacing-left {
+    gap: 12px;
+  }
+  .exam-pacing-stat {
+    padding-left: 0;
+    border-left: none;
+    width: 100%;
+  }
+  .comparison-table {
+    font-size: 0.8rem;
+  }
+  .comparison-table thead th,
+  .comparison-table tbody td {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .lesson-back-btn .back-label-text {
+    display: none;
   }
 }
 

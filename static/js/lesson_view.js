@@ -49,7 +49,9 @@ export async function renderLessonView(
   root.innerHTML = `<div class="loading-box" style="margin:28px auto;max-width:680px;">Đang tải bài học...</div>`;
 
   let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
+  let mobileDrawerOpen = false;
   let cramMode = localStorage.getItem("uet_cram_mode") === "1";
+  const isMobileViewport = () => window.matchMedia("(max-width: 960px)").matches;
   let sectionObserver = null;
   let scrollRaf = 0;
 
@@ -470,14 +472,16 @@ export async function renderLessonView(
         <header class="lesson-topbar">
           <div class="lesson-topbar-inner">
             <div class="lesson-topbar-left">
-              <button id="btn-toggle-sidebar" class="icon-btn" type="button"
-                      title="${sidebarCollapsed ? "Mở danh sách bài học" : "Thu gọn thanh bài học"}"
+              <button id="btn-toggle-sidebar" class="sidebar-toggle-btn" type="button"
+                      title="${sidebarCollapsed ? "Mở danh sách bài học" : "Thu gọn thanh bên trái"}"
                       aria-label="Thu gọn hoặc mở danh sách bài học"
                       aria-expanded="${!sidebarCollapsed}">
-                ${icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose")}
+                <span class="sb-toggle-icon-desktop">${icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose")}</span>
+                <span class="sb-toggle-icon-mobile">${icon("menu")}</span>
+                <span class="sb-toggle-label">${sidebarCollapsed ? "Mở mục lục" : "Thu gọn"}</span>
               </button>
               <a class="lesson-back-btn" href="#/">
-                ${icon("arrowLeft")} <span>Môn học</span>
+                ${icon("arrowLeft")} <span class="back-label-text">Môn học</span>
               </a>
               <span class="topbar-sep" aria-hidden="true">/</span>
               <span class="lesson-topbar-title" title="${escapeHtml(cleanTaskbarTitle(lesson.title))}">${escapeHtml(cleanTaskbarTitle(lesson.title))}</span>
@@ -490,7 +494,7 @@ export async function renderLessonView(
                 <span class="cram-switch-label">Learn Only</span>
               </label>
 
-              <a class="btn btn-gradient btn-sm" href="#/course/${encodeURIComponent(courseId)}/exams">
+              <a class="btn btn-gradient btn-sm btn-topbar-exam" href="#/course/${encodeURIComponent(courseId)}/exams">
                 ${icon("clipboard")} <span>Luyện đề thi</span>
               </a>
 
@@ -507,13 +511,14 @@ export async function renderLessonView(
         </header>
 
         <div class="lesson-body-grid">
-          <aside class="lesson-sidebar" aria-label="Danh sách bài học">
+          <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop" aria-hidden="true"></div>
+          <aside class="lesson-sidebar" id="lesson-sidebar" aria-label="Danh sách bài học">
             <div class="lesson-sidebar-inner">
               <div class="sb-header">
-                <span class="sb-course-name" title="${escapeHtml(course.title)}">${escapeHtml(course.title)}</span>
-                <a class="sb-mistakes-link" href="#/mistakes?courseId=${encodeURIComponent(courseId)}" title="Mở Sổ lỗi sai">
-                  Sổ lỗi sai
-                </a>
+                <span class="sb-course-name">${escapeHtml(course.title)}</span>
+                <button id="btn-close-mobile-sidebar" class="icon-btn sb-mobile-close-btn" type="button" aria-label="Đóng mục lục">
+                  ${icon("x")}
+                </button>
               </div>
               <div class="sb-mastery-box" aria-label="Tiến độ thành thạo môn học">
                 <div class="sb-mastery-row">
@@ -530,6 +535,9 @@ export async function renderLessonView(
                   <span><i class="m-dot m-mastered"></i>Vững</span>
                 </div>
               </div>
+              <a class="sb-mistakes-btn" href="#/mistakes?courseId=${encodeURIComponent(courseId)}" title="Mở Sổ lỗi sai của môn học">
+                ${icon("alertCircle")} <span>Sổ lỗi sai</span>
+              </a>
               <div class="sb-list">${sidebarLessonsHtml}</div>
             </div>
           </aside>
@@ -567,15 +575,65 @@ export async function renderLessonView(
     const cramBanner = root.querySelector("#cram-status-banner");
     const progressBar = root.querySelector("#lesson-progress-bar");
 
-    // Collapsible Left Sidebar toggle
+    // Collapsible Left Sidebar (Desktop) & Slide-out Drawer (Mobile <= 960px)
+    const mobileBackdrop = root.querySelector("#mobile-sidebar-backdrop");
+    const mobileCloseBtn = root.querySelector("#btn-close-mobile-sidebar");
+
+    const syncSidebarToggleUi = () => {
+      if (!sidebarToggleBtn) return;
+      const mobile = isMobileViewport();
+      const isOpen = mobile ? mobileDrawerOpen : !sidebarCollapsed;
+      sidebarToggleBtn.setAttribute("aria-expanded", String(isOpen));
+      sidebarToggleBtn.title = mobile
+        ? isOpen
+          ? "Đóng mục lục"
+          : "Mở mục lục bài học"
+        : sidebarCollapsed
+        ? "Mở danh sách bài học"
+        : "Thu gọn thanh bên trái";
+      const deskIcon = sidebarToggleBtn.querySelector(".sb-toggle-icon-desktop");
+      const labelEl = sidebarToggleBtn.querySelector(".sb-toggle-label");
+      if (deskIcon) deskIcon.innerHTML = icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose");
+      if (labelEl) labelEl.textContent = sidebarCollapsed ? "Mở mục lục" : "Thu gọn";
+    };
+
+    const setMobileDrawerOpen = (open) => {
+      mobileDrawerOpen = Boolean(open);
+      workspace?.classList.toggle("mobile-drawer-open", mobileDrawerOpen);
+      document.body.classList.toggle("mobile-drawer-locked", mobileDrawerOpen);
+      syncSidebarToggleUi();
+    };
+
     sidebarToggleBtn?.addEventListener("click", () => {
+      if (isMobileViewport()) {
+        setMobileDrawerOpen(!mobileDrawerOpen);
+        return;
+      }
       sidebarCollapsed = !sidebarCollapsed;
       localStorage.setItem("uet_sidebar_collapsed", sidebarCollapsed ? "1" : "0");
       workspace?.classList.toggle("sidebar-collapsed", sidebarCollapsed);
-      sidebarToggleBtn.setAttribute("aria-expanded", String(!sidebarCollapsed));
-      sidebarToggleBtn.title = sidebarCollapsed ? "Mở danh sách bài học" : "Thu gọn thanh bài học";
-      sidebarToggleBtn.innerHTML = icon(sidebarCollapsed ? "panelLeftOpen" : "panelLeftClose");
+      syncSidebarToggleUi();
     });
+
+    mobileBackdrop?.addEventListener("click", () => setMobileDrawerOpen(false));
+    mobileCloseBtn?.addEventListener("click", () => setMobileDrawerOpen(false));
+
+    const handleDrawerKeydown = (e) => {
+      if (e.key === "Escape" && mobileDrawerOpen) {
+        setMobileDrawerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleDrawerKeydown);
+
+    const handleViewportResize = () => {
+      if (!isMobileViewport() && mobileDrawerOpen) {
+        setMobileDrawerOpen(false);
+      } else {
+        syncSidebarToggleUi();
+      }
+    };
+    window.addEventListener("resize", handleViewportResize, { passive: true });
+    syncSidebarToggleUi();
 
     // "Learn Only" Toggle Switch
     const applyCramMode = (enabled) => {
@@ -707,6 +765,7 @@ export async function renderLessonView(
     // Smooth jump when clicking a sub-section in the current lesson
     root.querySelectorAll(".sb-sublink").forEach((a) => {
       a.addEventListener("click", (e) => {
+        if (mobileDrawerOpen) setMobileDrawerOpen(false);
         if (a.dataset.lid === lesson.id && a.dataset.secId) {
           e.preventDefault();
           setActiveSublink(a.dataset.secId);
@@ -901,10 +960,13 @@ export async function renderLessonView(
 
     onCleanup?.(() => {
       document.body.classList.remove("in-lesson-view");
+      document.body.classList.remove("mobile-drawer-locked");
       if (sectionObserver) sectionObserver.disconnect();
       if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", handleViewportResize);
+      window.removeEventListener("keydown", handleDrawerKeydown);
       window.removeEventListener("uet:pintrap", handlePinTrap);
       window.removeEventListener("uet:themechange", handleThemeChange);
     });
