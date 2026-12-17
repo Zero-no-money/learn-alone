@@ -10,6 +10,8 @@ EPSILON = 1e-6
 MATH_CONTROL_CHAR_RE = re.compile(r"\$[^$]*[\x07\x08\x0b\x0c\t][^$]*\$")
 VALID_BLOCK_SOURCES = {"slide", "university_reference"}
 VALID_DIAGRAM_KINDS = {"mermaid", "image", "svg"}
+VALID_INTERACTIVE_MODES = {"slider-states", "toggle-states"}
+VALID_THEME_KEYS = {"indigo", "cyan", "emerald", "amber", "rose", "violet"}
 VALID_EXAM_STYLES = {"closed_book", "open_book"}
 VALID_QUESTION_TYPES = {"mcq", "true_false_explain", "essay"}
 VALID_DIFFICULTIES = {"foundation", "application", "advanced"}
@@ -62,6 +64,9 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
     _require_non_empty_str(course, "title", "course.json", "$", errors)
     if not _is_positive_number(course.get("credits")):
         errors.append(_err("course.json", "$.credits", "Field 'credits' must be a positive number"))
+    raw_theme = course.get("themeKey")
+    if raw_theme is not None and (not isinstance(raw_theme, str) or raw_theme not in VALID_THEME_KEYS):
+        errors.append(_err("course.json", "$.themeKey", f"Invalid themeKey '{raw_theme}'"))
 
     for list_field in ("sourcePdfs", "references", "coverageMap", "lessonOrder"):
         if not isinstance(course.get(list_field), list):
@@ -202,9 +207,32 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                         errors.append(_err(rel, ppath, "SVG panel must be an object"))
                                         continue
                                     _require_non_empty_str(panel, "title", rel, ppath, errors)
-                                    psvg = _require_non_empty_str(panel, "svg", rel, ppath, errors)
-                                    if psvg and "<svg" not in psvg.lower():
-                                        errors.append(_err(rel, f"{ppath}.svg", "SVG panel must contain an <svg> element"))
+                                    raw_spec = panel.get("interactiveSpec")
+                                    raw_panel_svg = panel.get("svg")
+                                    if raw_spec is not None:
+                                        if not isinstance(raw_spec, dict):
+                                            errors.append(_err(rel, f"{ppath}.interactiveSpec", "interactiveSpec must be an object"))
+                                        else:
+                                            smode = raw_spec.get("mode")
+                                            if not isinstance(smode, str) or smode not in VALID_INTERACTIVE_MODES:
+                                                errors.append(_err(rel, f"{ppath}.interactiveSpec.mode", f"Invalid interactiveSpec mode '{smode}'"))
+                                            sstates = raw_spec.get("states")
+                                            if not isinstance(sstates, list) or len(sstates) < 2:
+                                                errors.append(_err(rel, f"{ppath}.interactiveSpec.states", "interactiveSpec.states must have at least 2 states"))
+                                            else:
+                                                for st_idx, st in enumerate(sstates):
+                                                    stpath = f"{ppath}.interactiveSpec.states[{st_idx}]"
+                                                    if not isinstance(st, dict):
+                                                        errors.append(_err(rel, stpath, "Interactive state must be an object"))
+                                                        continue
+                                                    _require_non_empty_str(st, "label", rel, stpath, errors)
+                                                    st_svg = _require_non_empty_str(st, "svg", rel, stpath, errors)
+                                                    if st_svg and "<svg" not in st_svg.lower():
+                                                        errors.append(_err(rel, f"{stpath}.svg", "Interactive state svg must contain an <svg> element"))
+                                    if raw_spec is None or (isinstance(raw_panel_svg, str) and raw_panel_svg.strip()):
+                                        psvg = _require_non_empty_str(panel, "svg", rel, ppath, errors)
+                                        if psvg and "<svg" not in psvg.lower():
+                                            errors.append(_err(rel, f"{ppath}.svg", "SVG panel must contain an <svg> element"))
                             elif isinstance(raw_svg, str) and raw_svg.strip():
                                 if "<svg" not in raw_svg.lower():
                                     errors.append(_err(rel, f"{dpath}.svg", "Inline SVG diagram must contain an <svg> element"))
@@ -293,6 +321,9 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
             style = exam.get("examStyle")
             if not isinstance(style, str) or style not in VALID_EXAM_STYLES:
                 errors.append(_err(rel, "$.examStyle", f"Invalid examStyle '{style}'"))
+            raw_combined = exam.get("isCombined")
+            if raw_combined is not None and not isinstance(raw_combined, bool):
+                errors.append(_err(rel, "$.isCombined", "Field 'isCombined' must be a boolean"))
             if not _is_positive_number(exam.get("durationMinutes")):
                 errors.append(_err(rel, "$.durationMinutes", "durationMinutes must be > 0"))
             raw_total = exam.get("totalPoints")

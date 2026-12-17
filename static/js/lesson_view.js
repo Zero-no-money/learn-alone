@@ -12,6 +12,7 @@ import {
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
 import { celebrate, mountPomodoro, touchStudyDay } from "./extras.js";
+import { normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
 import { getSubjectForCourse } from "./subjects.js";
 
@@ -237,6 +238,43 @@ export async function renderLessonView(
                 ? `<div class="svg-subgrid cols-${Math.min(3, panels.length)}">
                     ${panels
                       .map((p) => {
+                        const spec = normalizeInteractiveSpec(p);
+                        if (spec) {
+                          const defIdx = spec.defaultIndex;
+                          const defState = spec.states[defIdx];
+                          const badgeText = defState.badge || p.badge || "";
+                          const sliderHtml =
+                            spec.mode === "slider-states"
+                              ? `<div class="eigen-slider-control">
+                                   <span class="eigen-slider-bound">${escapeHtml(spec.states[0].label)}</span>
+                                   <input type="range" class="eigen-lambda-slider schema-state-slider" min="0" max="${spec.states.length - 1}" step="1" value="${defIdx}" aria-label="${escapeHtml(spec.label)}" />
+                                   <span class="eigen-slider-bound">${escapeHtml(spec.states[spec.states.length - 1].label)}</span>
+                                 </div>`
+                              : "";
+                          const presetBtnsHtml = spec.states
+                            .map(
+                              (st, idx) =>
+                                `<button type="button" class="schema-state-btn ${idx === defIdx ? "is-active" : ""}" data-state-idx="${idx}">${escapeHtml(st.label)}</button>`
+                            )
+                            .join("");
+                          return `
+                          <div class="svg-subcard" data-interactive="schema-states" data-schema-spec="${escapeHtml(JSON.stringify(spec))}">
+                            <div class="svg-subcard-title">
+                              <div class="svg-subcard-title-row">
+                                <span>${escapeHtml(p.title || "")}</span>
+                                ${badgeText ? `<span class="svg-subcard-badge">${escapeHtml(badgeText)}</span>` : ""}
+                              </div>
+                              <div class="schema-control-bar">
+                                <span class="eigen-slider-label">${escapeHtml(spec.label)} <strong class="eigen-lambda-val schema-state-val">${escapeHtml(defState.value)}</strong>${spec.unit ? ` ${escapeHtml(spec.unit)}` : ""}</span>
+                                ${sliderHtml}
+                                <div class="eigen-preset-bar" role="group" aria-label="${escapeHtml(spec.label)}">${presetBtnsHtml}</div>
+                                ${defState.caption ? `<span class="schema-state-caption">${escapeHtml(defState.caption)}</span>` : `<span class="schema-state-caption hidden"></span>`}
+                              </div>
+                            </div>
+                            <div class="svg-canvas">${defState.svg}</div>
+                          </div>`;
+                        }
+
                         const sliderHtml =
                           p.interactive === "eigen-r2"
                             ? `<div class="eigen-slider-bar">
@@ -509,6 +547,12 @@ export async function renderLessonView(
                 ${icon("search")} <span class="search-btn-text">Tìm kiếm</span> <kbd>Ctrl K</kbd>
               </button>
 
+              <button type="button" id="btn-toggle-highlighter" class="btn btn-ghost btn-xs lesson-highlighter-btn"
+                      title="Bật/tắt bút dạ quang để bấm tô sáng đoạn văn bản hoặc gạch đầu dòng"
+                      aria-pressed="false">
+                ${icon("edit3")} <span>Dạ quang</span>
+              </button>
+
               <a class="btn btn-gradient btn-sm btn-topbar-exam" href="#/course/${encodeURIComponent(courseId)}/exams">
                 ${icon("clipboard")} <span>Luyện đề thi</span>
               </a>
@@ -604,6 +648,68 @@ export async function renderLessonView(
     const workspace = root.querySelector("#lesson-workspace");
     const sidebarToggleBtn = root.querySelector("#btn-toggle-sidebar");
     const cramBanner = root.querySelector("#cram-status-banner");
+
+    // Generic Lesson Text Highlighter (schema-independent, persisted per courseId::lessonId)
+    const HIGHLIGHT_STORAGE_KEY = "la_lesson_highlights_v1";
+    const hlLessonKey = `${courseId}::${lesson.id}`;
+    const loadAllHighlights = () => {
+      try {
+        const raw = localStorage.getItem(HIGHLIGHT_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    };
+    const highlightTargets = Array.from(
+      root.querySelectorAll(
+        ".lesson-canvas .study-block p, .lesson-canvas .study-block li, .lesson-canvas .algo-step-content, .lesson-canvas .md-body > p, .lesson-canvas .md-body > ul > li, .lesson-canvas .md-body > ol > li"
+      )
+    );
+    const savedSet = new Set(Array.isArray(loadAllHighlights()[hlLessonKey]) ? loadAllHighlights()[hlLessonKey] : []);
+    highlightTargets.forEach((el, idx) => {
+      el.dataset.hlIndex = String(idx);
+      if (savedSet.has(idx)) el.classList.add("la-user-highlight");
+    });
+
+    const saveLessonHighlights = () => {
+      try {
+        const all = loadAllHighlights();
+        const activeIndices = highlightTargets
+          .filter((el) => el.classList.contains("la-user-highlight"))
+          .map((el) => Number(el.dataset.hlIndex));
+        if (activeIndices.length) {
+          all[hlLessonKey] = activeIndices;
+        } else {
+          delete all[hlLessonKey];
+        }
+        localStorage.setItem(HIGHLIGHT_STORAGE_KEY, JSON.stringify(all));
+      } catch {
+        // ignore quota errors
+      }
+    };
+
+    let highlighterOn = false;
+    const hlBtn = root.querySelector("#btn-toggle-highlighter");
+    hlBtn?.addEventListener("click", () => {
+      highlighterOn = !highlighterOn;
+      hlBtn.classList.toggle("is-active", highlighterOn);
+      hlBtn.setAttribute("aria-pressed", String(highlighterOn));
+      workspace?.classList.toggle("highlighter-active", highlighterOn);
+      if (highlighterOn) {
+        showToast("Đã bật bút dạ quang — bấm vào đoạn văn hoặc ý bất kỳ để tô sáng.");
+      }
+    });
+
+    const lessonCanvasEl = root.querySelector(".lesson-canvas");
+    lessonCanvasEl?.addEventListener("click", (e) => {
+      if (!highlighterOn) return;
+      if (e.target.closest("a, button, input, textarea, summary, .katex-copy-btn")) return;
+      const target = e.target.closest("[data-hl-index]");
+      if (!target) return;
+      target.classList.toggle("la-user-highlight");
+      saveLessonHighlights();
+    });
 
     // Collapsible Left Sidebar (Desktop) & Slide-out Drawer (Mobile <= 960px)
     const mobileBackdrop = root.querySelector("#mobile-sidebar-backdrop");

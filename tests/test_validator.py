@@ -346,6 +346,48 @@ class TestValidator(unittest.TestCase):
             errors = validate_course_dir(course_dir)
             self.assertTrue(any("control character" in e["message"] for e in errors))
 
+    def test_interactive_spec_and_theme_key_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "cs-algo"
+            _build_valid_course(course_dir)
+            cfile = course_dir / "course.json"
+            cdata = json.loads(cfile.read_text(encoding="utf-8"))
+            cdata["themeKey"] = "emerald"
+            _write_json(cfile, cdata)
+
+            lfile = course_dir / "lessons" / "l1.json"
+            data = json.loads(lfile.read_text(encoding="utf-8"))
+            data["sections"][0]["diagrams"].append(
+                {
+                    "id": "d-interactive-spec",
+                    "title": "Mô phỏng từng bước",
+                    "kind": "svg",
+                    "sourceType": "slide",
+                    "panels": [
+                        {
+                            "title": "Thuật toán động",
+                            "interactiveSpec": {
+                                "mode": "slider-states",
+                                "label": "Bước",
+                                "states": [
+                                    {"label": "B1", "svg": "<svg viewBox='0 0 100 100'></svg>"},
+                                    {"label": "B2", "svg": "<svg viewBox='0 0 100 100'></svg>"},
+                                ],
+                            },
+                        }
+                    ],
+                }
+            )
+            _write_json(lfile, data)
+            self.assertEqual(validate_course_dir(course_dir), [])
+
+            data["sections"][0]["diagrams"][-1]["panels"][0]["interactiveSpec"]["states"] = [
+                {"label": "OnlyOne", "svg": "not-svg"}
+            ]
+            _write_json(lfile, data)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("interactiveSpec" in e["path"] for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

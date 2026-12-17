@@ -7607,6 +7607,186 @@ body.in-lesson-view .reading-progress-track {
   }
 }
 
+/* ==========================================================================
+   V9 Schema-Driven Architecture: Chapter Completion Stamp, Focus Sound,
+   Generic Lesson Highlighter & Generic Interactive Visual Lab (interactiveSpec)
+   ========================================================================== */
+
+/* 1. Chapter Completion Stamp & Subject Seal (automatically shown at 100%) */
+.chapter-complete-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(16, 185, 129, 0.65);
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transform: rotate(-3deg);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22);
+}
+[data-theme="light"] .chapter-complete-stamp {
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.65);
+}
+[data-theme="notebook"] .chapter-complete-stamp {
+  color: #b53f27;
+  background: rgba(200, 75, 49, 0.09);
+  border: 2px double rgba(200, 75, 49, 0.72);
+  box-shadow: none;
+}
+
+.subject-complete-seal {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.24);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  color: #ecfdf5;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+[data-theme="notebook"] .subject-complete-seal {
+  position: absolute;
+  top: 12px;
+  right: 48px;
+  z-index: 4;
+  background: rgba(200, 75, 49, 0.16);
+  border-color: rgba(243, 214, 130, 0.72);
+  color: #fde68a;
+}
+
+/* 2. Focus Ambient Sound Selector inside Pomodoro Popover */
+.pomo-sound-box {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pomo-sound-label {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.pomo-sound-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.pomo-sound-btn {
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.pomo-sound-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.pomo-sound-btn.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary-bright);
+  color: var(--primary-bright);
+}
+[data-theme="notebook"] .pomo-sound-btn.is-active {
+  background: rgba(200, 75, 49, 0.12);
+  border-color: #c84b31;
+  color: #b53f27;
+}
+
+/* 3. Generic Lesson Text Highlighter ("Dạ quang") */
+.lesson-highlighter-btn {
+  gap: 5px;
+  white-space: nowrap;
+}
+.lesson-highlighter-btn.is-active {
+  background: rgba(250, 204, 21, 0.22);
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #fbbf24;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+}
+[data-theme="light"] .lesson-highlighter-btn.is-active,
+[data-theme="notebook"] .lesson-highlighter-btn.is-active {
+  background: #fef08a;
+  border-color: #d97706;
+  color: #78350f;
+}
+.lesson-workspace.highlighter-active .lesson-canvas .md-body > p:hover,
+.lesson-workspace.highlighter-active .lesson-canvas .md-body > ul > li:hover,
+.lesson-workspace.highlighter-active .lesson-canvas .md-body > ol > li:hover {
+  cursor: text;
+  outline: 1px dashed rgba(245, 158, 11, 0.55);
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+.md-body .la-user-highlight {
+  background: rgba(250, 204, 21, 0.16);
+  box-shadow: inset 3px 0 0 #f59e0b;
+  border-radius: 4px;
+  padding: 2px 6px;
+  transition: background 0.18s ease;
+}
+[data-theme="light"] .md-body .la-user-highlight,
+[data-theme="notebook"] .md-body .la-user-highlight {
+  background: rgba(254, 240, 138, 0.68);
+  box-shadow: inset 3px 0 0 #d97706;
+}
+
+/* 4. Schema-Driven Generic Interactive Visual Lab (interactiveSpec) */
+.schema-control-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+}
+.schema-state-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.88);
+  color: #cbd5e1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.schema-state-btn:hover {
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #f8fafc;
+  transform: translateY(-1px);
+}
+.schema-state-btn.is-active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+.schema-state-caption {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+.eigen-slider-bound {
+  white-space: nowrap;
+}
+
+
 
 
 

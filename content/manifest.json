@@ -6,6 +6,7 @@
       "dirName": "mat1093-dstt-ch4",
       "code": "MAT1093",
       "title": "Đại số tuyến tính — Chương 4: Không gian vector",
+      "themeKey": "",
       "credits": 4,
       "semester": "",
       "description": "",
@@ -215,6 +216,7 @@
         {
           "id": "01-chapter4-uet-exam",
           "title": "Đề luyện tập tổng hợp Chương 4 chuẩn UET — Đại số tuyến tính (Đề số 01)",
+          "isCombined": false,
           "durationMinutes": 90,
           "totalPoints": 10.0,
           "examStyle": "closed_book",
@@ -233,6 +235,7 @@
       "dirName": "mat1093-dstt-ch5",
       "code": "MAT1093",
       "title": "Đại số tuyến tính — Chương 5: Giá trị riêng & Vector riêng",
+      "themeKey": "",
       "credits": 4,
       "semester": "",
       "description": "",
@@ -449,6 +452,7 @@
         {
           "id": "01-chapter5-uet-exam",
           "title": "Đề luyện tập tổng hợp Chương 5 chuẩn UET — MAT1093 (Đề số 01)",
+          "isCombined": false,
           "durationMinutes": 90,
           "totalPoints": 10.0,
           "examStyle": "closed_book",
@@ -467,6 +471,7 @@
       "dirName": "mat1093-dstt-ch6",
       "code": "MAT1093",
       "title": "Đại số tuyến tính — Chương 6: Tính trực giao & Bình phương nhỏ nhất",
+      "themeKey": "",
       "credits": 4,
       "semester": "",
       "description": "",
@@ -669,6 +674,7 @@
         {
           "id": "01-chapter6-uet-exam",
           "title": "Đề luyện tập tổng hợp Chương 6 chuẩn UET — Đại số tuyến tính (Đề số 01)",
+          "isCombined": false,
           "durationMinutes": 90,
           "totalPoints": 10.0,
           "examStyle": "closed_book",

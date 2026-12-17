@@ -13,7 +13,7 @@ Biên soạn tài liệu học phần Khoa học Máy tính (Trường Đại h�
 
 Trước khi ghi file, luôn đọc nhanh 2 tài liệu tham chiếu đi kèm:
 - [uet-cs-catalog.md](./references/uet-cs-catalog.md): danh mục mã học phần KHMT UET, giáo trình gốc và hình thức đề thi đặc trưng.
-- [content-schema.md](./references/content-schema.md): cấu trúc JSON chính xác (bao gồm `kind: "svg"` inline) và các quy tắc kiểm định bắt buộc.
+- [content-schema.md](./references/content-schema.md) & schema chuẩn hóa tại `content/schema/learn-alone.schema.json`: cấu trúc JSON chính xác (bao gồm `kind: "svg"` inline, `interactiveSpec`, `themeKey`, `isCombined`) và các quy tắc kiểm định bắt buộc.
 
 ---
 
@@ -71,7 +71,8 @@ Mọi bài học biên soạn mới hoặc viết lại **bắt buộc tuân th�
      - Hệ trục tọa độ, lưới & nhãn: `var(--svg-grid)`, `var(--svg-axis)`, `var(--svg-axis-arrow)`, `var(--svg-origin)`, `var(--svg-text)`, `var(--svg-text-muted)`.
      - Vector, đường cong, mặt phẳng, điểm nhấn: `var(--svg-u)`, `var(--svg-au)`, `var(--svg-v)`, `var(--svg-av)`, `var(--svg-plane-fill-a)`, `var(--svg-plane-stroke)`.
      - Chữ chú thích: font `Inter, system-ui, sans-serif` (công thức dùng `JetBrains Mono, monospace`).
-     - Hỗ trợ biểu đồ tương tác khi phù hợp qua `interactive: "eigen-r2"` (thanh trượt $\lambda$) hoặc `"dot-drag"` (kéo thả vector & thanh trượt góc $\theta$).
+     - **BẮT BUỘC dùng chuẩn tương tác tách dữ liệu `panels[].interactiveSpec`** cho mọi môn/chương mới (`mode: "slider-states"` hoặc `"toggle-states"`, `label`, `defaultIndex`, và mảng `states[] >= 2` gồm `{ label, value, badge?, caption?, svg }`) để UI tự render thanh trượt & nút chọn nhanh mà không cần viết thêm JS riêng cho từng bài. (Các legacy preset `eigen-r2`, `dot-drag` vẫn giữ tương thích).
+     - Tuyệt đối tuân thủ `content/schema/learn-alone.schema.json` (có thể gán `course.themeKey` trong `["indigo","cyan","emerald","amber","rose","violet"]` và `"isCombined": true` cho đề thi tổng hợp).
    - **Chống cắt chữ & lặp tiêu đề:**
      - **KHÔNG** đặt tiêu đề lặp lại bên trong SVG, **KHÔNG** ghi số trang tài liệu lên nhãn SVG.
      - Chừa lề an toàn tối thiểu `18px` quanh 4 cạnh `viewBox`, căn `text-anchor` chuẩn để **không bao giờ tràn khung hay cắt chữ**.

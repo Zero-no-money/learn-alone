@@ -33,7 +33,7 @@ def build_manifest(content_dir: Path) -> dict:
                 continue
 
             cid = meta.get("id") or cdir.name
-            lessons_out: list[dict] = []
+            lessons_raw: list[tuple[str, dict]] = []
             total_sections = 0
             lessons_dir = cdir / "lessons"
             if lessons_dir.is_dir():
@@ -48,17 +48,22 @@ def build_manifest(content_dir: Path) -> dict:
                         if isinstance(s, dict) and s.get("id")
                     ]
                     total_sections += len(secs)
-                    lessons_out.append(
+                    lid = ldata.get("id") or lf.stem
+                    lessons_raw.append((
+                        lid,
                         {
-                            "id": ldata.get("id") or lf.stem,
+                            "id": lid,
                             "title": ldata.get("title") or lf.stem,
                             "summary": ldata.get("summary") or "",
                             "estimatedMinutes": ldata.get("estimatedMinutes") or 20,
                             "sectionCount": len(secs),
                             "sections": secs,
                             "file": f"content/courses/{cdir.name}/lessons/{lf.name}",
-                        }
-                    )
+                        },
+                    ))
+            order_map = {lid: i for i, lid in enumerate(meta.get("lessonOrder") or []) if isinstance(lid, str)}
+            lessons_raw.sort(key=lambda pair: (order_map.get(pair[0], 10_000), pair[1]["file"]))
+            lessons_out = [item for _, item in lessons_raw]
 
             exams_out: list[dict] = []
             exams_dir = cdir / "exams"
@@ -79,6 +84,7 @@ def build_manifest(content_dir: Path) -> dict:
                         {
                             "id": edata.get("id") or ef.stem,
                             "title": edata.get("title") or ef.stem,
+                            "isCombined": bool(edata.get("isCombined", False)),
                             "durationMinutes": edata.get("durationMinutes") or 60,
                             "totalPoints": edata.get("totalPoints") or 10,
                             "examStyle": edata.get("examStyle") or "closed_book",
@@ -94,6 +100,7 @@ def build_manifest(content_dir: Path) -> dict:
                     "dirName": cdir.name,
                     "code": meta.get("code") or "",
                     "title": meta.get("title") or cid,
+                    "themeKey": meta.get("themeKey") or "",
                     "credits": meta.get("credits") or 0,
                     "semester": meta.get("semester") or "",
                     "description": meta.get("description") or "",

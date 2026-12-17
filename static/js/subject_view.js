@@ -117,6 +117,11 @@ export async function renderSubjectView(
                     </span>
                   </button>
                   <div class="chapter-group-actions">
+                    ${
+                      ch.pct >= 100
+                        ? `<span class="chapter-complete-stamp" aria-label="Đã hoàn thành chương">ĐÃ HOÀN THÀNH ★</span>`
+                        : ""
+                    }
                     <div class="progress-track chapter-mini-track" aria-hidden="true">
                       <div class="progress-fill" style="width:${ch.pct}%;background:${subject.theme.accent}"></div>
                     </div>

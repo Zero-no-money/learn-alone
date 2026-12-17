@@ -58,9 +58,15 @@ export function openNewPromptModal({
           : addSubjectVal;
       const chapName = addChapterName.trim() || "[TÊN CHƯƠNG MỚI, vd: Chương 7: Ma trận đối xứng & Dạng toàn phương]";
       return (
-        `Dùng skill uet-study-compiler biên soạn Môn [${subjName}] — [${chapName}] từ tài liệu đính kèm vào Learn Alone:\n` +
-        `1. Đồng thời tạo đầy đủ cả dữ liệu BÀI HỌC (cô đọng 4 khối, minh họa SVG Dark Lab dùng var(--svg-*), bảng đối chiếu nhanh 3 cột, ví dụ tương tác) LẪN ĐỀ LUYỆN (thang 10.0 chuẩn UET, có lời giải chi tiết & rubric) cho đúng chương này.\n` +
-        `2. Chạy build_static_manifest.py, validate_content.py, unittest rồi đồng bộ lên GitHub Pages.`
+        `Dùng skill uet-study-compiler biên soạn Môn [${subjName}] — [${chapName}] từ tài liệu đính kèm vào Learn Alone (tuân thủ 100% schema tại content/schema/learn-alone.schema.json, tuyệt đối không hardcode vào JS giao diện):\n` +
+        `1. Tạo \`course.json\` (có \`themeKey\`, \`coverageMap\`, \`lessonOrder\`) và các file \`lessons/*.json\` với đầy đủ 4 khối chuẩn cho mỗi mục:\n` +
+        `   - Định nghĩa & Công thức: viết chuẩn KaTeX (double-escape \\\\ trong JSON), tách chứng minh dài vào \`<details>\`, không viết tắt và không ghi số trang slide trong nội dung.\n` +
+        `   - Thuật toán giải nhanh: đánh số từng bước \`1. 2. 3.\` để UI tự dựng Timeline dọc.\n` +
+        `   - Ví dụ đặc trưng: kèm mức độ, gợi ý hướng đi và lời giải từng bước.\n` +
+        `   - Bẫy hay gặp: chỉ ra lỗi sai kinh điển để UI tự render thành thẻ giấy note + nút ghim Sổ lỗi sai.\n` +
+        `   - Bắt buộc có ít nhất 1 khối Minh họa trực quan tương tác dùng chuẩn \`diagrams[].panels[].interactiveSpec\` (\`mode: "slider-states"\` hoặc \`"toggle-states"\`, tối thiểu 2 trạng thái SVG Dark Lab dùng \`var(--svg-*)\` kèm thanh trượt/nút chọn phù hợp bài học), cộng \`comparisonTable\` 3 cột và \`activeRecall\`.\n` +
+        `2. Đồng thời tạo bộ ĐỀ LUYỆN chuẩn UET (\`exams/01-*-exam.json\`, \`courseId\` trùng khớp đúng chương, thang 10.0, đủ MCQ + Đúng/Sai + Tự luận có \`solutionMarkdown\` & \`rubric[]\` cộng đúng tổng điểm).\n` +
+        `3. Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`
       );
     }
 
@@ -72,10 +78,10 @@ export function openNewPromptModal({
       const cid = chap?.id || "";
       const extraNote = updNote.trim() ? `\n- Yêu cầu bổ sung / chỉnh sửa cụ thể: ${updNote.trim()}` : "";
       return (
-        `Dùng skill uet-study-compiler cập nhật lại Môn [${subjName}] — [${chapName}] (thư mục content/courses/${cid}/) từ tài liệu đính kèm vào Learn Alone:\n` +
-        `1. Giữ nguyên các id cũ (lesson.id, section.id, question.id) để bảo toàn tiến độ học và Sổ lỗi sai của sinh viên.\n` +
-        `2. Đồng thời cập nhật đầy đủ cả BÀI HỌC (chuẩn cô đọng, SVG var(--svg-*), bảng đối chiếu nhanh) LẪN ĐỀ LUYỆN (thang 10.0) của đúng chương này.${extraNote}\n` +
-        `3. Chạy build_static_manifest.py, validate_content.py, unittest rồi đồng bộ lên GitHub Pages.`
+        `Dùng skill uet-study-compiler cập nhật lại Môn [${subjName}] — [${chapName}] (thư mục content/courses/${cid}/) theo đúng schema content/schema/learn-alone.schema.json:\n` +
+        `1. Giữ nguyên toàn bộ id cũ (\`lesson.id\`, \`section.id\`, \`question.id\`) để bảo toàn tiến độ học, điểm thành thạo, highlight và Sổ lỗi sai.\n` +
+        `2. Cập nhật đầy đủ cả BÀI HỌC (4 khối: Định nghĩa & Công thức KaTeX double-escaped, Thuật toán các bước, Ví dụ đặc trưng, Bẫy hay gặp; ít nhất 1 panel tương tác chuẩn \`interactiveSpec\` với SVG Dark Lab \`var(--svg-*)\`; \`comparisonTable\` 3 cột; \`activeRecall\`) LẪN ĐỀ LUYỆN (\`exams/*.json\`, \`courseId: "${cid}"\`, thang 10.0, rubric khớp tổng điểm).${extraNote}\n` +
+        `3. Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`
       );
     }
 
@@ -86,15 +92,17 @@ export function openNewPromptModal({
     const chapLabels = chosenChaps.length
       ? chosenChaps.map((c) => `${c.chapterTitle} (${c.id})`).join("; ")
       : "[CHỌN ÍT NHẤT 1 CHƯƠNG]";
+    const targetCourseId = chosenChaps[0]?.id || subj?.firstCourseId || "[COURSE_ID]";
     const qCount = Math.max(4, Math.min(30, Number(combQuestionCount) || 10));
     const mistakeClause = combFocusMistakes
-      ? `\n- Ưu tiên phân bổ 50–70% câu hỏi đánh trúng các conceptTags đang có trong Sổ lỗi sai / điểm yếu.`
+      ? `\n- Ưu tiên phân bổ 50–70% câu hỏi đánh trúng các \`conceptTags\` đang có trong Sổ lỗi sai / điểm yếu.`
       : "";
     return (
-      `Dùng skill uet-study-compiler tạo 1 ĐỀ THI TỔNG HỢP mới (thang 10.0 chuẩn UET, gồm ${qCount} câu hỏi, kết hợp trắc nghiệm & tự luận/chứng minh có lời giải và rubric chi tiết) cho Môn [${subjName}] trong Learn Alone:\n` +
-      `- Gộp kiến thức từ các chương: ${chapLabels}.\n` +
-      `- Đặt \`"isCombined": true\` (hoặc id bắt đầu bằng \`tong-hop-\`) để đề tự động hiển thị vào mục "Luyện thi tổng hợp" và tab "Đề luyện" của môn.${mistakeClause}\n` +
-      `- Chạy build_static_manifest.py, validate_content.py, unittest rồi đồng bộ lên GitHub Pages.`
+      `Dùng skill uet-study-compiler tạo 1 ĐỀ THI TỔNG HỢP mới cho Môn [${subjName}] theo chuẩn Exam trong \`content/schema/learn-alone.schema.json\`:\n` +
+      `- Lưu trong \`content/courses/${targetCourseId}/exams/tong-hop-*.json\` với \`"courseId": "${targetCourseId}"\`, \`"isCombined": true\` (để tự động hiện vào mục "Luyện thi tổng hợp" trên Dashboard và tab "Đề luyện" của môn).\n` +
+      `- Gộp kiến thức từ các chương: ${chapLabels} (tổng ${qCount} câu hỏi, kết hợp trắc nghiệm, Đúng/Sai giải thích và tự luận chuẩn UET thang \`totalPoints: 10.0\`).\n` +
+      `- Mọi câu hỏi bắt buộc có \`solutionMarkdown\` chuẩn KaTeX (double-escape \\\\ trong JSON), \`relatedLessonId\`, \`relatedSectionId\`, \`conceptTags\`, và \`rubric[]\` có tổng điểm khớp chính xác \`question.points\`.${mistakeClause}\n` +
+      `- Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`
     );
   }
 

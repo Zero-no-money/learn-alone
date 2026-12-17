@@ -361,6 +361,11 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
                   <circle cx="190" cy="48" r="3" fill="rgba(255,255,255,0.55)"/>
                 </svg>
                 <span class="course-cover-pill">${subj.chapters.length} chương</span>
+                ${
+                  subj.pct >= 100
+                    ? `<span class="subject-complete-seal" aria-label="Hoàn thành toàn môn">HOÀN THÀNH ★</span>`
+                    : ""
+                }
               </div>
               <div class="course-card-body">
                 <div class="subject-title-plate">

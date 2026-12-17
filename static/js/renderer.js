@@ -775,9 +775,56 @@ export function enhanceAcademicDom(container) {
   // Scroll-triggered SVG stroke-dashoffset draw animations
   initSvgDrawAnimations(container);
 
-  // Interactive SVG controls (real-time λ range slider on ℝ² eigen diagram)
+  // Interactive SVG controls (schema-driven states, ℝ² eigen slider, and draggable dot-product)
+  initSchemaInteractiveDiagrams(container);
   initInteractiveEigenDiagrams(container);
   initDotProductDiagrams(container);
+}
+
+function initSchemaInteractiveDiagrams(container) {
+  container.querySelectorAll('.svg-subcard[data-interactive="schema-states"]').forEach((card) => {
+    if (card.dataset.schemaBound === "1") return;
+    card.dataset.schemaBound = "1";
+
+    let spec = null;
+    try {
+      spec = JSON.parse(card.dataset.schemaSpec || "null");
+    } catch {
+      spec = null;
+    }
+    if (!spec || !Array.isArray(spec.states) || !spec.states.length) return;
+
+    const slider = card.querySelector(".schema-state-slider");
+    const valEl = card.querySelector(".schema-state-val");
+    const capEl = card.querySelector(".schema-state-caption");
+    const badgeEl = card.querySelector(".svg-subcard-badge");
+    const canvasEl = card.querySelector(".svg-canvas");
+    const btns = Array.from(card.querySelectorAll(".schema-state-btn"));
+
+    const applyState = (rawIdx) => {
+      const idx = Math.max(0, Math.min(spec.states.length - 1, Number(rawIdx) || 0));
+      const st = spec.states[idx];
+      if (!st) return;
+      if (canvasEl && canvasEl.innerHTML !== st.svg) {
+        canvasEl.innerHTML = st.svg;
+        initSvgDrawAnimations(canvasEl);
+      }
+      if (valEl) valEl.textContent = String(st.value ?? st.label);
+      if (badgeEl && st.badge) badgeEl.textContent = st.badge;
+      if (capEl) {
+        capEl.textContent = st.caption || "";
+        capEl.classList.toggle("hidden", !st.caption);
+      }
+      if (slider && Number(slider.value) !== idx) slider.value = String(idx);
+      btns.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.stateIdx) === idx));
+    };
+
+    slider?.addEventListener("input", () => applyState(slider.value));
+    slider?.addEventListener("change", () => applyState(slider.value));
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => applyState(btn.dataset.stateIdx));
+    });
+  });
 }
 
 function enhanceKatexBoxes(container) {
@@ -1200,7 +1247,7 @@ export function openSvgLightbox(markupHtml, caption = "") {
   if (!lb || !svgStage) return;
   if (img) img.classList.add("hidden");
   svgStage.innerHTML = markupHtml;
-  svgStage.querySelectorAll(".eigen-slider-bar").forEach((bar) => bar.remove());
+  svgStage.querySelectorAll(".eigen-slider-bar, .schema-control-bar").forEach((bar) => bar.remove());
   svgStage.querySelectorAll(".svg-draw").forEach((el) => {
     el.style.strokeDashoffset = "0";
   });

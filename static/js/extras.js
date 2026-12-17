@@ -4,53 +4,57 @@
  * Pomodoro timer and the draggable dot-product SVG.
  */
 
-/* ---------- Subject colour themes ---------- */
+import { normalizeCourseThemeKey } from "./schema.js";
+
+/* ---------- Subject colour themes (100% deterministic / schema-driven) ---------- */
 const THEME_PALETTE = [
   {
+    key: "indigo",
     accent: "#4f46e5",
     rgb: "79, 70, 229",
-    label: "Đại số · Chương 5",
     mesh: "radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.72), transparent 55%), radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.65), transparent 55%), linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%)",
   },
   {
+    key: "cyan",
     accent: "#0891b2",
     rgb: "8, 145, 178",
-    label: "Đại số · Chương 6",
     mesh: "radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.7), transparent 55%), radial-gradient(circle at 85% 70%, rgba(99, 102, 241, 0.62), transparent 55%), linear-gradient(135deg, #0f172a 0%, #1d4ed8 48%, #06b6d4 100%)",
   },
   {
+    key: "emerald",
     accent: "#10b981",
     rgb: "16, 185, 129",
-    label: "Khoa học máy tính",
     mesh: "radial-gradient(circle at 18% 20%, rgba(52, 211, 153, 0.65), transparent 55%), radial-gradient(circle at 82% 80%, rgba(20, 184, 166, 0.6), transparent 55%), linear-gradient(135deg, #064e3b 0%, #059669 52%, #14b8a6 100%)",
   },
   {
+    key: "amber",
     accent: "#f59e0b",
     rgb: "245, 158, 11",
-    label: "Toán & Thuật toán",
     mesh: "radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.6), transparent 55%), linear-gradient(135deg, #451a03 0%, #b45309 50%, #f59e0b 100%)",
   },
   {
+    key: "rose",
     accent: "#f43f5e",
     rgb: "244, 63, 94",
-    label: "Hệ thống",
     mesh: "radial-gradient(circle at 20% 20%, rgba(251, 113, 133, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.58), transparent 55%), linear-gradient(135deg, #4c0519 0%, #be123c 50%, #f43f5e 100%)",
   },
   {
+    key: "violet",
     accent: "#a855f7",
     rgb: "168, 85, 247",
-    label: "Chuyên đề",
     mesh: "radial-gradient(circle at 20% 20%, rgba(192, 132, 252, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.6), transparent 55%), linear-gradient(135deg, #2e1065 0%, #6d28d9 50%, #a855f7 100%)",
   },
 ];
 
 export function getCourseTheme(course, index = 0) {
-  const id = String(course?.id || "").toLowerCase();
-  if (id.includes("ch6")) return THEME_PALETTE[1];
-  if (id.startsWith("mat")) return THEME_PALETTE[0];
-  if (id.startsWith("int")) return THEME_PALETTE[2];
+  const explicit = normalizeCourseThemeKey(course);
+  if (explicit) {
+    const found = THEME_PALETTE.find((t) => t.key === explicit);
+    if (found) return found;
+  }
+  const seed = String(course?.slug || course?.id || course?.title || "");
   let hash = 0;
-  for (const ch of id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  for (const ch of seed) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
   return THEME_PALETTE[(hash + index) % THEME_PALETTE.length];
 }
 
@@ -147,6 +151,74 @@ if (pomo.day !== dayKey()) {
 const pomoMounts = new Set();
 let pomoTimer = 0;
 let pomoDocClickBound = false;
+
+/* ---------- Focus Ambient Sound (Web Audio API, zero external files) ---------- */
+const FOCUS_SOUND_KEY = "la_focus_sound_v1";
+const VALID_SOUNDS = ["off", "rain", "warm"];
+let currentSoundMode = "off";
+try {
+  const saved = localStorage.getItem(FOCUS_SOUND_KEY) || "off";
+  if (VALID_SOUNDS.includes(saved)) currentSoundMode = saved;
+} catch {
+  currentSoundMode = "off";
+}
+let ambientAudio = null; // { ctx, source, gain }
+
+function stopAmbientAudio() {
+  if (!ambientAudio) return;
+  try {
+    ambientAudio.source?.stop?.();
+    ambientAudio.ctx?.close?.();
+  } catch {
+    // ignore cleanup errors
+  }
+  ambientAudio = null;
+}
+
+function setFocusSound(mode, userInitiated = false) {
+  const next = VALID_SOUNDS.includes(mode) ? mode : "off";
+  currentSoundMode = next;
+  try {
+    localStorage.setItem(FOCUS_SOUND_KEY, next);
+  } catch {
+    // ignore
+  }
+  stopAmbientAudio();
+  if (next !== "off" && userInitiated) {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) {
+        const ctx = new Ctx();
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const out = buffer.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufferSize; i += 1) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.04 * white) / 1.04;
+          out[i] = next === "rain" ? white * 0.14 + last * 0.9 : last * 1.4;
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = next === "rain" ? 1350 : 420;
+
+        const gain = ctx.createGain();
+        gain.gain.value = next === "rain" ? 0.065 : 0.085;
+
+        source.connect(filter).connect(gain).connect(ctx.destination);
+        source.start(0);
+        ambientAudio = { ctx, source, gain };
+      }
+    } catch {
+      // audio API unavailable or blocked
+    }
+  }
+  pomoMounts.forEach((m) => (m.isConnected ? m.__render?.(true) : pomoMounts.delete(m)));
+}
 
 function syncPomoTimer() {
   if (pomo.running && pomoMounts.size > 0) {
@@ -257,6 +329,14 @@ export function mountPomodoro(host, { position = "append" } = {}) {
         <button type="button" class="pomo-start btn btn-primary btn-sm">Bắt đầu</button>
         <button type="button" class="pomo-reset btn btn-secondary btn-sm">Đặt lại</button>
       </div>
+      <div class="pomo-sound-box">
+        <span class="pomo-sound-label">Âm thanh tập trung</span>
+        <div class="pomo-sound-row" role="group" aria-label="Chọn âm thanh tập trung">
+          <button type="button" class="pomo-sound-btn" data-sound="off">Tắt</button>
+          <button type="button" class="pomo-sound-btn" data-sound="rain">Mưa nhẹ</button>
+          <button type="button" class="pomo-sound-btn" data-sound="warm">Sóng ấm</button>
+        </div>
+      </div>
       <div class="pomo-sessions"></div>
     </div>`;
   position === "prepend" ? host.prepend(wrap) : host.appendChild(wrap);
@@ -268,15 +348,17 @@ export function mountPomodoro(host, { position = "append" } = {}) {
   const startEl = wrap.querySelector(".pomo-start");
   const sessionsEl = wrap.querySelector(".pomo-sessions");
   const modeBtns = wrap.querySelectorAll("[data-mode]");
+  const soundBtns = wrap.querySelectorAll("[data-sound]");
   let lastSnap = "";
 
-  wrap.__render = () => {
+  wrap.__render = (force = false) => {
     const rem = currentRemaining();
     const t = fmtClock(rem);
     const total = POMO_MODES[pomo.mode].minutes * 60 * 1000;
     const pct = Math.round((1 - rem / total) * 100);
-    const snap = `${t}|${pomo.running}|${pomo.mode}|${pomo.sessions}|${pct}`;
-    if (snap === lastSnap) return;
+    const activeSound = ambientAudio ? currentSoundMode : "off";
+    const snap = `${t}|${pomo.running}|${pomo.mode}|${pomo.sessions}|${pct}|${activeSound}`;
+    if (!force && snap === lastSnap) return;
     lastSnap = snap;
 
     timeEl.textContent = t;
@@ -285,6 +367,7 @@ export function mountPomodoro(host, { position = "append" } = {}) {
     btn.classList.toggle("is-running", pomo.running);
     btn.classList.toggle("is-rest", pomo.mode === "rest");
     modeBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.mode === pomo.mode));
+    soundBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.sound === activeSound));
     sessionsEl.textContent = `Hôm nay: ${pomo.sessions} phiên tập trung`;
     wrap.style.setProperty("--pomo-pct", `${pct}%`);
   };
@@ -308,6 +391,11 @@ export function mountPomodoro(host, { position = "append" } = {}) {
     b.addEventListener("click", () => {
       switchMode(b.dataset.mode);
       pomoTick();
+    })
+  );
+  soundBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      setFocusSound(b.dataset.sound, true);
     })
   );
 

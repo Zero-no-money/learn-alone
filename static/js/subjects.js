@@ -147,14 +147,8 @@ export function groupCoursesBySubject(courses = []) {
       subj.totalSections > 0 ? Math.min(100, Math.round((subj.completedSections / subj.totalSections) * 100)) : 0;
     subj.avgMinutesPerLesson =
       subj.lessonsWithTime > 0 ? Math.max(5, Math.round(subj.totalEstimatedMinutes / subj.lessonsWithTime)) : 20;
-    // Prefer a distinct vibrant cover theme per subject
-    if (subj.slug.includes("dai-so")) {
-      subj.theme = getCourseTheme({ id: "mat1093-ch5" }, 0);
-    } else if (subj.slug.includes("cau-truc") || subj.slug.includes("giai-thuat")) {
-      subj.theme = getCourseTheme({ id: "int2210" }, 2);
-    } else {
-      subj.theme = getCourseTheme({ id: subj.slug }, idx);
-    }
+    const explicitTheme = subj.chapters.find((c) => c.themeKey)?.themeKey || "";
+    subj.theme = getCourseTheme({ id: subj.firstCourseId, slug: subj.slug, title: subj.title, themeKey: explicitTheme }, idx);
     return subj;
   });
 
