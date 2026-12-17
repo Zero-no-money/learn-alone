@@ -11,6 +11,11 @@ const BACKUP_KEYS = [
   "uet_cram_mode",
   "la_default_cloze_v1",
   "uet_study_theme_v2",
+  "la_desk_goals_v1",
+  "la_text_highlights_v1",
+  "la_lesson_highlights_v1",
+  "la_focus_sound_v1",
+  "la_focus_sound_vol_v1",
 ];
 
 export function exportStudyData() {

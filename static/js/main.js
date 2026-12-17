@@ -7,7 +7,7 @@ import { renderMistakesView } from "./mistakes_view.js";
 import { initLightbox } from "./renderer.js";
 import { initFloatingScratchpad } from "./scratchpad.js";
 import { initGlobalSearchPalette } from "./search_palette.js";
-import { mountPomodoro, recordVisit } from "./extras.js";
+import { mountAmbientSound, mountPomodoro, recordVisit } from "./extras.js";
 import { initSettingsSystem } from "./settings_modal.js";
 import { renderSubjectView } from "./subject_view.js";
 
@@ -180,6 +180,7 @@ window.addEventListener("DOMContentLoaded", () => {
   initGlobalSearchPalette();
   initFloatingScratchpad();
   mountPomodoro(document.querySelector(".topnav"), { position: "prepend" });
+  mountAmbientSound(document.querySelector(".topnav"), { position: "after-pomo" });
   refreshMistakeBadge();
   route();
 });

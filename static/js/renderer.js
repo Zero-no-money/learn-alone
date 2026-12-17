@@ -6,7 +6,7 @@ import {
   matchExampleGenerator,
 } from "./example_generators.js";
 import { icon } from "./icons.js";
-import { initDotProductDiagrams } from "./extras.js";
+import { initDotProductDiagrams, mountMathLabToolbar } from "./extras.js";
 import { getDefaultCloze } from "./settings_modal.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
@@ -800,6 +800,13 @@ function initSchemaInteractiveDiagrams(container) {
     const badgeEl = card.querySelector(".svg-subcard-badge");
     const canvasEl = card.querySelector(".svg-canvas");
     const btns = Array.from(card.querySelectorAll(".schema-state-btn"));
+    let applyStateRef = () => {};
+
+    const labToolbar = mountMathLabToolbar(card, {
+      badgeText: `${spec.label} ${spec.states[spec.defaultIndex]?.value ?? ""}`,
+      resetLabel: "↺ Reset",
+      onReset: () => applyStateRef(spec.defaultIndex ?? 0),
+    });
 
     const applyState = (rawIdx) => {
       const idx = Math.max(0, Math.min(spec.states.length - 1, Number(rawIdx) || 0));
@@ -811,6 +818,7 @@ function initSchemaInteractiveDiagrams(container) {
       }
       if (valEl) valEl.textContent = String(st.value ?? st.label);
       if (badgeEl && st.badge) badgeEl.textContent = st.badge;
+      labToolbar.setBadge(`${spec.label} ${st.value ?? st.label}`, idx !== (spec.defaultIndex ?? 0));
       if (capEl) {
         capEl.textContent = st.caption || "";
         capEl.classList.toggle("hidden", !st.caption);
@@ -818,6 +826,7 @@ function initSchemaInteractiveDiagrams(container) {
       if (slider && Number(slider.value) !== idx) slider.value = String(idx);
       btns.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.stateIdx) === idx));
     };
+    applyStateRef = applyState;
 
     slider?.addEventListener("input", () => applyState(slider.value));
     slider?.addEventListener("change", () => applyState(slider.value));
@@ -1156,6 +1165,23 @@ function initInteractiveEigenDiagrams(container) {
       });
     };
 
+    const formatEigenBadge = (lam) => {
+      const mag = Math.abs(lam);
+      if (mag < 0.05) return "λ = 0.0 · Au = 0 · suy biến";
+      const dir = lam > 0 ? "cùng chiều" : "ngược chiều";
+      return `λ = ${lam.toFixed(1)} · ‖Au‖ = ${mag.toFixed(1)}‖u‖ · ${dir}`;
+    };
+
+    let triggerSliderRef = () => {};
+    const labToolbar = mountMathLabToolbar(card, {
+      badgeText: formatEigenBadge(targetLam),
+      resetLabel: "↺ Reset vector",
+      onReset: () => {
+        slider.value = "2";
+        triggerSliderRef();
+      },
+    });
+
     const onSliderChange = () => {
       const next = Number(slider.value);
       if (!Number.isFinite(next)) return;
@@ -1164,6 +1190,7 @@ function initInteractiveEigenDiagrams(container) {
       animStartTime = performance.now();
       if (valEl) valEl.textContent = targetLam.toFixed(1);
       syncPresets(targetLam);
+      labToolbar.setBadge(formatEigenBadge(targetLam), Math.abs(targetLam) < 0.05);
       if (reduced || Math.abs(targetLam - currentLam) < 0.001) {
         currentLam = targetLam;
         renderFrame(currentLam, targetLam);
@@ -1173,6 +1200,7 @@ function initInteractiveEigenDiagrams(container) {
         rafId = requestAnimationFrame(tick);
       }
     };
+    triggerSliderRef = onSliderChange;
 
     slider.addEventListener("input", onSliderChange);
     slider.addEventListener("change", onSliderChange);
@@ -1186,6 +1214,7 @@ function initInteractiveEigenDiagrams(container) {
     // Sync initial visual state
     if (valEl) valEl.textContent = targetLam.toFixed(1);
     syncPresets(targetLam);
+    labToolbar.setBadge(formatEigenBadge(targetLam), Math.abs(targetLam) < 0.05);
     renderFrame(currentLam, targetLam);
   });
 }

@@ -4,8 +4,8 @@ import {
   captureBookMorph,
   getLastVisit,
   getStreakInfo,
-  loadDeskStickyNote,
-  saveDeskStickyNote,
+  loadDeskGoals,
+  saveDeskGoals,
 } from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
@@ -187,7 +187,9 @@ async function buildHeroHtml(courses, subjects) {
   const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
   const streak = getStreakInfo();
 
-  const initialSticky = loadDeskStickyNote();
+  const initialGoals = loadDeskGoals();
+  const doneGoalsCount = initialGoals.filter((g) => g.done).length;
+  const initialStatusText = initialGoals.length ? `${doneGoalsCount}/${initialGoals.length} xong` : "Tự lưu";
 
   return `
     <section class="home-hero" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
@@ -258,13 +260,32 @@ async function buildHeroHtml(courses, subjects) {
           <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi 👏" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi!" : "Mở một bài để bắt đầu chuỗi"}</span>
         </div>
 
-        <div class="desk-sticky-note" aria-label="Ghi chú nhanh trên bàn học">
+        <div class="desk-sticky-note" aria-label="Checklist mục tiêu hôm nay trên bàn học">
           <span class="desk-sticky-tape" aria-hidden="true"></span>
           <div class="desk-sticky-head">
             <span class="desk-sticky-title">📌 Mục tiêu hôm nay</span>
-            <span id="desk-sticky-status" class="desk-sticky-status">Tự lưu</span>
+            <span id="desk-sticky-status" class="desk-sticky-status ${initialGoals.length ? "is-saved" : ""}">${escapeHtml(initialStatusText)}</span>
           </div>
-          <textarea id="desk-sticky-input" class="desk-sticky-input" rows="2" placeholder="Ghi nhanh mục tiêu (vd: Xong bài 4.6 + 1 đề)...">${escapeHtml(initialSticky)}</textarea>
+          <ul id="desk-goal-list" class="desk-goal-list" aria-live="polite">
+            ${
+              initialGoals.length
+                ? initialGoals
+                    .map(
+                      (g) => `
+                  <li class="desk-goal-item ${g.done ? "is-done" : ""}" data-goal-id="${escapeHtml(g.id)}">
+                    <button type="button" class="desk-goal-check" role="checkbox" aria-checked="${g.done ? "true" : "false"}" title="Đánh dấu hoàn thành"></button>
+                    <span class="desk-goal-text">${escapeHtml(g.text)}</span>
+                    <button type="button" class="desk-goal-del" aria-label="Xóa mục tiêu" title="Xóa mục tiêu">×</button>
+                  </li>`
+                    )
+                    .join("")
+                : `<li class="desk-goal-empty">Chưa có mục tiêu nào — nhập dòng mới bên dưới.</li>`
+            }
+          </ul>
+          <form id="desk-goal-form" class="desk-goal-form" autocomplete="off">
+            <input id="desk-goal-input" class="desk-goal-input" type="text" maxlength="120" placeholder="Thêm mục tiêu rồi nhấn Enter..." aria-label="Thêm mục tiêu hôm nay" />
+            <button type="submit" class="desk-goal-add-btn" aria-label="Thêm mục tiêu" title="Thêm mục tiêu">+</button>
+          </form>
         </div>
       </div>
     </section>`;
@@ -322,9 +343,10 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
                     : `#/subject/${encodeURIComponent(subj.slug)}`;
                   const dotCls = ch.pct >= 100 ? "is-done" : ch.pct > 0 ? "is-active" : "";
                   return `
-                    <a class="subject-chapter-row" href="${chapHref}">
+                    <a class="subject-chapter-row ${ch.pct >= 100 ? "is-chapter-done" : ""}" href="${chapHref}">
                       <span class="chap-dot ${dotCls}" aria-hidden="true"></span>
                       <span class="chap-name">${escapeHtml(ch.chapterTitle)}</span>
+                      ${ch.pct >= 100 ? `<span class="chap-done-stamp" aria-label="Hoàn thành chương">HOÀN THÀNH</span>` : ""}
                       <span class="chap-pct">${ch.pct}%</span>
                     </a>`;
                 })
@@ -509,27 +531,67 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
       });
     });
 
-    // Inline Desk Sticky Note auto-save
-    const stickyInput = root.querySelector("#desk-sticky-input");
+    // Inline Desk Sticky Note Interactive Checklist
+    const goalListEl = root.querySelector("#desk-goal-list");
+    const goalForm = root.querySelector("#desk-goal-form");
+    const goalInput = root.querySelector("#desk-goal-input");
     const stickyStatus = root.querySelector("#desk-sticky-status");
-    if (stickyInput) {
-      let saveTimer = 0;
-      const persistNote = () => {
-        saveDeskStickyNote(stickyInput.value);
+    if (goalListEl && goalForm && goalInput) {
+      let goals = loadDeskGoals();
+
+      const renderGoals = () => {
+        saveDeskGoals(goals);
         if (stickyStatus) {
-          stickyStatus.textContent = "Đã lưu ✓";
-          stickyStatus.classList.add("is-saved");
+          const doneCnt = goals.filter((g) => g.done).length;
+          stickyStatus.textContent = goals.length ? `${doneCnt}/${goals.length} xong` : "Tự lưu";
+          stickyStatus.classList.toggle("is-saved", goals.length > 0);
         }
+        goalListEl.innerHTML = goals.length
+          ? goals
+              .map(
+                (g) => `
+              <li class="desk-goal-item ${g.done ? "is-done" : ""}" data-goal-id="${escapeHtml(g.id)}">
+                <button type="button" class="desk-goal-check" role="checkbox" aria-checked="${g.done ? "true" : "false"}" title="Đánh dấu hoàn thành"></button>
+                <span class="desk-goal-text">${escapeHtml(g.text)}</span>
+                <button type="button" class="desk-goal-del" aria-label="Xóa mục tiêu" title="Xóa mục tiêu">×</button>
+              </li>`
+              )
+              .join("")
+          : `<li class="desk-goal-empty">Chưa có mục tiêu nào — nhập dòng mới bên dưới.</li>`;
       };
-      stickyInput.addEventListener("input", () => {
-        if (stickyStatus) {
-          stickyStatus.textContent = "Đang ghi...";
-          stickyStatus.classList.remove("is-saved");
-        }
-        window.clearTimeout(saveTimer);
-        saveTimer = window.setTimeout(persistNote, 240);
+
+      goalForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = goalInput.value.trim();
+        if (!text) return;
+        goals.push({ id: `g-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, text, done: false });
+        goalInput.value = "";
+        renderGoals();
       });
-      stickyInput.addEventListener("blur", persistNote);
+
+      goalListEl.addEventListener("click", (e) => {
+        const row = e.target.closest(".desk-goal-item[data-goal-id]");
+        if (!row) return;
+        const gid = row.dataset.goalId;
+        if (e.target.closest(".desk-goal-del")) {
+          goals = goals.filter((g) => g.id !== gid);
+          renderGoals();
+          return;
+        }
+        if (e.target.closest(".desk-goal-check") || e.target.closest(".desk-goal-text")) {
+          const item = goals.find((g) => g.id === gid);
+          if (!item) return;
+          item.done = !item.done;
+          saveDeskGoals(goals);
+          row.classList.toggle("is-done", item.done);
+          row.querySelector(".desk-goal-check")?.setAttribute("aria-checked", item.done ? "true" : "false");
+          if (stickyStatus) {
+            const doneCnt = goals.filter((g) => g.done).length;
+            stickyStatus.textContent = goals.length ? `${doneCnt}/${goals.length} xong` : "Tự lưu";
+            stickyStatus.classList.toggle("is-saved", goals.length > 0);
+          }
+        }
+      });
     }
 
     attachCardTiltSpotlight(root);

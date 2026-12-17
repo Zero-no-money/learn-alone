@@ -11,7 +11,8 @@ import {
   renderMermaidDiagrams,
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
-import { celebrate, mountPomodoro, touchStudyDay } from "./extras.js";
+import { celebrate, mountAmbientSound, mountPomodoro, touchStudyDay } from "./extras.js";
+import { initFloatingTextHighlighter } from "./highlighter.js";
 import { cleanLessonTitle, normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
 import { getSubjectForCourse } from "./subjects.js";
@@ -643,6 +644,13 @@ export async function renderLessonView(
     const sidebarToggleBtn = root.querySelector("#btn-toggle-sidebar");
     const cramBanner = root.querySelector("#cram-status-banner");
 
+    const cleanupFloatingHighlighter = initFloatingTextHighlighter({
+      root,
+      courseId,
+      lessonId: lesson.id,
+      showToast,
+    });
+
     // Generic Lesson Text Highlighter (schema-independent, persisted per courseId::lessonId)
     const HIGHLIGHT_STORAGE_KEY = "la_lesson_highlights_v1";
     const hlLessonKey = `${courseId}::${lesson.id}`;
@@ -691,7 +699,7 @@ export async function renderLessonView(
       hlBtn.setAttribute("aria-pressed", String(highlighterOn));
       workspace?.classList.toggle("highlighter-active", highlighterOn);
       if (highlighterOn) {
-        showToast("Đã bật bút dạ quang — bấm vào đoạn văn hoặc ý bất kỳ để tô sáng.");
+        showToast("Đã bật tô cả đoạn — hoặc bôi đen chữ bất kỳ để chọn 3 màu dạ quang.");
       }
     });
 
@@ -778,6 +786,7 @@ export async function renderLessonView(
     });
 
     mountPomodoro(root.querySelector(".lesson-topbar-right"), { position: "prepend" });
+    mountAmbientSound(root.querySelector(".lesson-topbar-right"), { position: "after-pomo" });
 
     // Sidebar lesson group accordion toggle
     root.querySelectorAll(".sb-group-toggle").forEach((btn) => {
@@ -1235,6 +1244,7 @@ export async function renderLessonView(
     window.addEventListener("uet:settingschange", handleSettingsChange);
 
     onCleanup?.(() => {
+      cleanupFloatingHighlighter?.();
       document.body.classList.remove("in-lesson-view");
       document.body.classList.remove("mobile-drawer-locked");
       if (sectionObserver) sectionObserver.disconnect();

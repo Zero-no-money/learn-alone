@@ -154,18 +154,40 @@ let pomoDocClickBound = false;
 
 /* ---------- Focus Ambient Sound (Web Audio API, zero external files) ---------- */
 const FOCUS_SOUND_KEY = "la_focus_sound_v1";
-const VALID_SOUNDS = ["off", "rain", "warm"];
+const FOCUS_VOL_KEY = "la_focus_sound_vol_v1";
+const VALID_SOUNDS = ["off", "rain", "brown", "paper"];
 let currentSoundMode = "off";
+let currentVolumePct = 55;
 try {
   const saved = localStorage.getItem(FOCUS_SOUND_KEY) || "off";
   if (VALID_SOUNDS.includes(saved)) currentSoundMode = saved;
+  const savedVol = Number(localStorage.getItem(FOCUS_VOL_KEY));
+  if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 100) {
+    currentVolumePct = Math.round(savedVol);
+  }
 } catch {
   currentSoundMode = "off";
 }
-let ambientAudio = null; // { ctx, source, gain }
+const SOUND_BASE_GAIN = { rain: 0.14, brown: 0.19, paper: 0.16 };
+const SOUND_META = {
+  off: { label: "Tắt" },
+  rain: { label: "Mưa nhẹ" },
+  brown: { label: "Brown Noise" },
+  paper: { label: "Lật giấy" },
+};
+let ambientAudio = null; // { ctx, source, gain, mode, paperTimer }
+const ambientMounts = new Set();
+
+function computeMasterGain(mode, volPct = currentVolumePct) {
+  const base = SOUND_BASE_GAIN[mode] || 0.14;
+  return base * Math.max(0, Math.min(1, volPct / 100));
+}
 
 function stopAmbientAudio() {
   if (!ambientAudio) return;
+  if (ambientAudio.paperTimer) {
+    window.clearTimeout(ambientAudio.paperTimer);
+  }
   try {
     ambientAudio.source?.stop?.();
     ambientAudio.ctx?.close?.();
@@ -173,6 +195,59 @@ function stopAmbientAudio() {
     // ignore cleanup errors
   }
   ambientAudio = null;
+}
+
+function syncAmbientMounts(force = false) {
+  ambientMounts.forEach((m) => (m.isConnected ? m.__render?.(force) : ambientMounts.delete(m)));
+}
+
+function setFocusVolume(pct) {
+  const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+  currentVolumePct = clamped;
+  try {
+    localStorage.setItem(FOCUS_VOL_KEY, String(clamped));
+  } catch {
+    // ignore
+  }
+  if (ambientAudio?.gain && ambientAudio?.ctx) {
+    try {
+      const target = computeMasterGain(ambientAudio.mode, clamped);
+      ambientAudio.gain.gain.setTargetAtTime(target, ambientAudio.ctx.currentTime, 0.04);
+    } catch {
+      ambientAudio.gain.gain.value = computeMasterGain(ambientAudio.mode, clamped);
+    }
+  }
+  syncAmbientMounts(true);
+}
+
+function triggerPaperRustle(ctx, masterGain) {
+  if (!ctx || ctx.state !== "running") return;
+  const dur = 0.24;
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i += 1) {
+    const t = i / len;
+    const env = Math.sin(Math.PI * t) * Math.pow(1 - t * 0.45, 1.3);
+    data[i] = (Math.random() * 2 - 1) * env;
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+
+  const bp = ctx.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.Q.value = 1.4;
+  bp.frequency.setValueAtTime(1100, ctx.currentTime);
+  bp.frequency.exponentialRampToValueAtTime(2500, ctx.currentTime + dur * 0.85);
+
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.001, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.65, ctx.currentTime + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+
+  src.connect(bp).connect(g).connect(masterGain);
+  src.start(ctx.currentTime);
+  src.stop(ctx.currentTime + dur + 0.02);
 }
 
 function setFocusSound(mode, userInitiated = false) {
@@ -195,8 +270,15 @@ function setFocusSound(mode, userInitiated = false) {
         let last = 0;
         for (let i = 0; i < bufferSize; i += 1) {
           const white = Math.random() * 2 - 1;
-          last = (last + 0.04 * white) / 1.04;
-          out[i] = next === "rain" ? white * 0.14 + last * 0.9 : last * 1.4;
+          last = (last + (next === "brown" ? 0.025 : 0.04) * white) / (next === "brown" ? 1.025 : 1.04);
+          if (next === "rain") {
+            out[i] = white * 0.16 + last * 0.85;
+          } else if (next === "brown") {
+            out[i] = last * 1.55;
+          } else {
+            // Subtle quiet study room floor underneath periodic paper turns
+            out[i] = last * 0.35;
+          }
         }
         const source = ctx.createBufferSource();
         source.buffer = buffer;
@@ -204,19 +286,36 @@ function setFocusSound(mode, userInitiated = false) {
 
         const filter = ctx.createBiquadFilter();
         filter.type = "lowpass";
-        filter.frequency.value = next === "rain" ? 1350 : 420;
+        filter.frequency.value = next === "rain" ? 1500 : next === "brown" ? 360 : 520;
 
         const gain = ctx.createGain();
-        gain.gain.value = next === "rain" ? 0.065 : 0.085;
+        gain.gain.value = computeMasterGain(next, currentVolumePct);
 
         source.connect(filter).connect(gain).connect(ctx.destination);
         source.start(0);
-        ambientAudio = { ctx, source, gain };
+
+        const engine = { ctx, source, gain, mode: next, paperTimer: 0 };
+        ambientAudio = engine;
+
+        if (next === "paper") {
+          triggerPaperRustle(ctx, gain);
+          const scheduleNext = () => {
+            if (ambientAudio !== engine) return;
+            const delay = 3600 + Math.random() * 3200;
+            engine.paperTimer = window.setTimeout(() => {
+              if (ambientAudio !== engine) return;
+              triggerPaperRustle(ctx, gain);
+              scheduleNext();
+            }, delay);
+          };
+          scheduleNext();
+        }
       }
     } catch {
       // audio API unavailable or blocked
     }
   }
+  syncAmbientMounts(true);
   pomoMounts.forEach((m) => (m.isConnected ? m.__render?.(true) : pomoMounts.delete(m)));
 }
 
@@ -233,6 +332,10 @@ function closeAllPomoPopovers() {
   pomoMounts.forEach((m) => {
     m.querySelector(".pomo-pop")?.classList.add("hidden");
     m.querySelector(".pomo-btn")?.setAttribute("aria-expanded", "false");
+  });
+  ambientMounts.forEach((m) => {
+    m.querySelector(".ambient-pop")?.classList.add("hidden");
+    m.querySelector(".ambient-btn")?.setAttribute("aria-expanded", "false");
   });
 }
 
@@ -329,14 +432,6 @@ export function mountPomodoro(host, { position = "append" } = {}) {
         <button type="button" class="pomo-start btn btn-primary btn-sm">Bắt đầu</button>
         <button type="button" class="pomo-reset btn btn-secondary btn-sm">Đặt lại</button>
       </div>
-      <div class="pomo-sound-box">
-        <span class="pomo-sound-label">Âm thanh tập trung</span>
-        <div class="pomo-sound-row" role="group" aria-label="Chọn âm thanh tập trung">
-          <button type="button" class="pomo-sound-btn" data-sound="off">Tắt</button>
-          <button type="button" class="pomo-sound-btn" data-sound="rain">Mưa nhẹ</button>
-          <button type="button" class="pomo-sound-btn" data-sound="warm">Sóng ấm</button>
-        </div>
-      </div>
       <div class="pomo-sessions"></div>
     </div>`;
   position === "prepend" ? host.prepend(wrap) : host.appendChild(wrap);
@@ -348,7 +443,6 @@ export function mountPomodoro(host, { position = "append" } = {}) {
   const startEl = wrap.querySelector(".pomo-start");
   const sessionsEl = wrap.querySelector(".pomo-sessions");
   const modeBtns = wrap.querySelectorAll("[data-mode]");
-  const soundBtns = wrap.querySelectorAll("[data-sound]");
   let lastSnap = "";
 
   wrap.__render = (force = false) => {
@@ -356,8 +450,7 @@ export function mountPomodoro(host, { position = "append" } = {}) {
     const t = fmtClock(rem);
     const total = POMO_MODES[pomo.mode].minutes * 60 * 1000;
     const pct = Math.round((1 - rem / total) * 100);
-    const activeSound = ambientAudio ? currentSoundMode : "off";
-    const snap = `${t}|${pomo.running}|${pomo.mode}|${pomo.sessions}|${pct}|${activeSound}`;
+    const snap = `${t}|${pomo.running}|${pomo.mode}|${pomo.sessions}|${pct}`;
     if (!force && snap === lastSnap) return;
     lastSnap = snap;
 
@@ -367,7 +460,6 @@ export function mountPomodoro(host, { position = "append" } = {}) {
     btn.classList.toggle("is-running", pomo.running);
     btn.classList.toggle("is-rest", pomo.mode === "rest");
     modeBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.mode === pomo.mode));
-    soundBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.sound === activeSound));
     sessionsEl.textContent = `Hôm nay: ${pomo.sessions} phiên tập trung`;
     wrap.style.setProperty("--pomo-pct", `${pct}%`);
   };
@@ -393,18 +485,140 @@ export function mountPomodoro(host, { position = "append" } = {}) {
       pomoTick();
     })
   );
-  soundBtns.forEach((b) =>
-    b.addEventListener("click", () => {
-      setFocusSound(b.dataset.sound, true);
-    })
-  );
 
   pomoMounts.add(wrap);
   wrap.__render();
   syncPomoTimer();
 }
 
-/* ---------- Draggable dot-product diagram ---------- */
+export function mountAmbientSound(host, { position = "prepend" } = {}) {
+  if (!host) return;
+  if (!pomoDocClickBound) {
+    pomoDocClickBound = true;
+    document.addEventListener("click", closeAllPomoPopovers);
+  }
+  const wrap = document.createElement("div");
+  wrap.className = "ambient-widget";
+  wrap.innerHTML = `
+    <button type="button" class="ambient-btn" aria-haspopup="true" aria-expanded="false" title="Âm thanh tập trung">
+      <span class="ambient-waves" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="ambient-btn-label">Âm thanh</span>
+    </button>
+    <div class="ambient-pop hidden" role="dialog" aria-label="Âm thanh tập trung">
+      <div class="ambient-pop-head">
+        <strong>Âm thanh tập trung</strong>
+        <span class="ambient-state-pill">Đang tắt</span>
+      </div>
+      <div class="ambient-mode-grid" role="group" aria-label="Chọn âm thanh nền">
+        <button type="button" class="ambient-mode-btn" data-sound="off">🔇 Tắt</button>
+        <button type="button" class="ambient-mode-btn" data-sound="rain">🌧️ Mưa nhẹ</button>
+        <button type="button" class="ambient-mode-btn" data-sound="brown">🌊 Brown Noise</button>
+        <button type="button" class="ambient-mode-btn" data-sound="paper">📄 Lật giấy</button>
+      </div>
+      <label class="ambient-vol-row">
+        <span>Âm lượng</span>
+        <input type="range" class="ambient-vol-slider" min="0" max="100" step="1" value="${currentVolumePct}" aria-label="Âm lượng âm thanh nền" />
+        <strong class="ambient-vol-val">${currentVolumePct}%</strong>
+      </label>
+    </div>`;
+
+  if (position === "after-pomo") {
+    const pomoEl = host.querySelector(".pomo-widget");
+    if (pomoEl) pomoEl.after(wrap);
+    else host.prepend(wrap);
+  } else if (position === "prepend") {
+    host.prepend(wrap);
+  } else {
+    host.appendChild(wrap);
+  }
+
+  const btn = wrap.querySelector(".ambient-btn");
+  const pop = wrap.querySelector(".ambient-pop");
+  const btnLabel = wrap.querySelector(".ambient-btn-label");
+  const statePill = wrap.querySelector(".ambient-state-pill");
+  const modeBtns = wrap.querySelectorAll(".ambient-mode-btn");
+  const volSlider = wrap.querySelector(".ambient-vol-slider");
+  const volVal = wrap.querySelector(".ambient-vol-val");
+
+  wrap.__render = () => {
+    const active = ambientAudio ? currentSoundMode : "off";
+    const isPlaying = active !== "off";
+    btn.classList.toggle("is-playing", isPlaying);
+    btnLabel.textContent = isPlaying ? SOUND_META[active]?.label || "Đang phát" : "Âm thanh";
+    statePill.textContent = isPlaying ? SOUND_META[active]?.label || "Đang phát" : "Đang tắt";
+    statePill.classList.toggle("is-on", isPlaying);
+    modeBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.sound === active));
+    if (volSlider && Number(volSlider.value) !== currentVolumePct) {
+      volSlider.value = String(currentVolumePct);
+    }
+    if (volVal) volVal.textContent = `${currentVolumePct}%`;
+  };
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const wasHidden = pop.classList.contains("hidden");
+    closeAllPomoPopovers();
+    if (wasHidden) {
+      pop.classList.remove("hidden");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  modeBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      setFocusSound(b.dataset.sound, true);
+    })
+  );
+  volSlider?.addEventListener("input", () => {
+    setFocusVolume(volSlider.value);
+  });
+
+  ambientMounts.add(wrap);
+  wrap.__render(true);
+}
+
+/* ---------- Interactive Math Lab Toolbar & Draggable dot-product diagram ---------- */
+export function mountMathLabToolbar(card, { badgeText = "", resetLabel = "↺ Reset vector", onReset } = {}) {
+  const titleBox = card?.querySelector(".svg-subcard-title");
+  if (!titleBox) return { setBadge() {} };
+
+  const old = titleBox.querySelector(".math-lab-toolbar");
+  if (old) old.remove();
+
+  const bar = document.createElement("div");
+  bar.className = "math-lab-toolbar";
+  bar.innerHTML = `
+    <span class="math-lab-badge"></span>
+    <div class="math-lab-actions">
+      <button type="button" class="math-lab-btn math-lab-labels-btn is-active" aria-pressed="true" title="Bật hoặc tắt hiển thị số đo góc & tọa độ">Số đo</button>
+      <button type="button" class="math-lab-btn math-lab-reset-btn" title="Khôi phục trạng thái ban đầu"></button>
+    </div>`;
+
+  const badgeEl = bar.querySelector(".math-lab-badge");
+  const labelsBtn = bar.querySelector(".math-lab-labels-btn");
+  const resetBtn = bar.querySelector(".math-lab-reset-btn");
+  badgeEl.textContent = badgeText;
+  resetBtn.textContent = resetLabel;
+
+  labelsBtn.addEventListener("click", () => {
+    const hidden = card.classList.toggle("lab-labels-hidden");
+    labelsBtn.classList.toggle("is-active", !hidden);
+    labelsBtn.setAttribute("aria-pressed", String(!hidden));
+  });
+
+  resetBtn.addEventListener("click", () => {
+    if (typeof onReset === "function") onReset();
+  });
+
+  titleBox.appendChild(bar);
+  return {
+    setBadge(text, isAccent = false) {
+      badgeEl.textContent = text;
+      badgeEl.classList.toggle("is-accent", Boolean(isAccent));
+    },
+  };
+}
+
 export function initDotProductDiagrams(container) {
   container.querySelectorAll('.svg-subcard[data-interactive="dot-drag"]').forEach((card) => {
     if (card.dataset.dotBound === "1") return;
@@ -412,7 +626,6 @@ export function initDotProductDiagrams(container) {
     if (!svg) return;
     card.dataset.dotBound = "1";
 
-    const NS = "http://www.w3.org/2000/svg";
     const W = 360;
     const H = 235;
     const OX = 180;
@@ -420,7 +633,9 @@ export function initDotProductDiagrams(container) {
     const S = 30; // px per unit
     const LIM_X = 5.4;
     const LIM_Y = 3.4;
-    const state = { u: [3, 1], v: [1, 2.5] };
+    const DEFAULT_U = [3, 1];
+    const DEFAULT_V = [1, 2.5];
+    const state = { u: [...DEFAULT_U], v: [...DEFAULT_V] };
 
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.removeAttribute("width");
@@ -432,15 +647,16 @@ export function initDotProductDiagrams(container) {
       <line x1="10" y1="${OY}" x2="${W - 10}" y2="${OY}" stroke="var(--svg-axis)"/>
       <line x1="${OX}" y1="10" x2="${OX}" y2="${H - 10}" stroke="var(--svg-axis)"/>
       <path class="dd-arc" fill="var(--svg-plane-fill-a)" stroke="var(--svg-plane-stroke)" stroke-width="1.2"/>
-      <line class="dd-proj" stroke="var(--svg-text-muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text class="dd-ang lab-annot" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="var(--svg-text)"></text>
+      <line class="dd-proj lab-annot" stroke="var(--svg-text-muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
       <line class="dd-u" stroke="var(--svg-u)" stroke-width="3" stroke-linecap="round"/>
       <line class="dd-v" stroke="var(--svg-v)" stroke-width="3" stroke-linecap="round"/>
       <circle cx="${OX}" cy="${OY}" r="3.2" fill="var(--svg-origin)"/>
       <circle class="dd-hu" r="9" fill="var(--svg-u)" fill-opacity="0.9" stroke="var(--svg-origin)" stroke-width="1.4" style="cursor:grab"/>
       <circle class="dd-hv" r="9" fill="var(--svg-v)" fill-opacity="0.9" stroke="var(--svg-origin)" stroke-width="1.4" style="cursor:grab"/>
-      <text class="dd-lu" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--svg-u)">u</text>
-      <text class="dd-lv" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="var(--svg-v)">v</text>
-      <text class="dd-readout" x="${W / 2}" y="${H - 12}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--svg-text)"></text>`;
+      <text class="dd-lu" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-u)">u</text>
+      <text class="dd-lv" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="var(--svg-v)">v</text>
+      <text class="dd-readout lab-annot" x="${W / 2}" y="${H - 12}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="var(--svg-text)"></text>`;
 
     const $ = (c) => svg.querySelector(c);
     const px = ([x, y]) => [OX + x * S, OY - y * S];
@@ -458,8 +674,19 @@ export function initDotProductDiagrams(container) {
     const slider = bar.querySelector(".dd-angle");
     const angleVal = bar.querySelector(".dd-angle-val");
 
+    const labToolbar = mountMathLabToolbar(card, {
+      badgeText: "u·v = 5.5 · θ = 50°",
+      resetLabel: "↺ Reset vector",
+      onReset: () => {
+        state.u = [...DEFAULT_U];
+        state.v = [...DEFAULT_V];
+        draw();
+      },
+    });
+
     const angleOf = (a) => Math.atan2(a[1], a[0]);
     const clampPt = (p) => [Math.max(-LIM_X, Math.min(LIM_X, p[0])), Math.max(-LIM_Y, Math.min(LIM_Y, p[1]))];
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
     function draw() {
       const [ux, uy] = px(state.u);
@@ -469,9 +696,11 @@ export function initDotProductDiagrams(container) {
       const dot = state.u[0] * state.v[0] + state.u[1] * state.v[1];
       const cos = lu && lv ? Math.max(-1, Math.min(1, dot / (lu * lv))) : 0;
       const deg = (Math.acos(cos) * 180) / Math.PI;
+      const showCoords = !card.classList.contains("lab-labels-hidden");
 
       ["u", "v"].forEach((k) => {
         const [x, y] = k === "u" ? [ux, uy] : [vx, vy];
+        const vec = state[k];
         const line = $(`.dd-${k}`);
         line.setAttribute("x1", OX);
         line.setAttribute("y1", OY);
@@ -481,8 +710,9 @@ export function initDotProductDiagrams(container) {
         h.setAttribute("cx", x);
         h.setAttribute("cy", y);
         const lab = $(`.dd-l${k}`);
-        lab.setAttribute("x", x + (x >= OX ? 13 : -20));
-        lab.setAttribute("y", y + (y <= OY ? -9 : 17));
+        lab.textContent = showCoords ? `${k}(${fmt(vec[0])}, ${fmt(vec[1])})` : k;
+        lab.setAttribute("x", clamp(x + (x >= OX ? 12 : -72), 14, W - 78));
+        lab.setAttribute("y", clamp(y + (y <= OY ? -10 : 18), 20, H - 24));
       });
 
       // angle arc
@@ -495,6 +725,13 @@ export function initDotProductDiagrams(container) {
       const p1 = [OX + r * Math.cos(a1), OY - r * Math.sin(a1)];
       const p2 = [OX + r * Math.cos(a2), OY - r * Math.sin(a2)];
       $(".dd-arc").setAttribute("d", `M ${OX} ${OY} L ${p1[0]} ${p1[1]} A ${r} ${r} 0 0 ${diff > 0 ? 0 : 1} ${p2[0]} ${p2[1]} Z`);
+      const midA = a1 + diff / 2;
+      const angLabel = $(".dd-ang");
+      if (angLabel) {
+        angLabel.textContent = `${Math.round(deg)}°`;
+        angLabel.setAttribute("x", (OX + (r + 14) * Math.cos(midA)).toFixed(1));
+        angLabel.setAttribute("y", (OY - (r + 14) * Math.sin(midA) + 4).toFixed(1));
+      }
 
       // projection of v on u
       const k = lu ? dot / (lu * lu) : 0;
@@ -509,8 +746,14 @@ export function initDotProductDiagrams(container) {
       $(".dd-readout").textContent = `u·v = ${fmt(dot)}   θ ≈ ${Math.round(deg)}°${perp ? "   ⟂ vuông góc!" : dot < 0 ? "   (góc tù)" : ""}`;
       $(".dd-readout").setAttribute("fill", perp ? "var(--svg-u)" : "var(--svg-text)");
       angleVal.textContent = `${Math.round(deg)}°`;
+      labToolbar.setBadge(`u·v = ${fmt(dot)} · θ = ${Math.round(deg)}° · ‖u‖ = ${fmt(lu)}${perp ? " · ⟂" : ""}`, perp);
       if (document.activeElement !== slider) slider.value = String(Math.round(deg / 5) * 5);
     }
+
+    card.querySelector(".math-lab-labels-btn")?.addEventListener("click", () => {
+      // Refresh u/v text between u(x,y) and bare u right after toggle runs
+      window.requestAnimationFrame(draw);
+    });
 
     function toUnits(evt) {
       const pt = svg.createSVGPoint();
@@ -622,8 +865,9 @@ export function attachCardTiltSpotlight(root) {
   });
 }
 
-/* ---------- Desk Sticky Note Persistence ---------- */
+/* ---------- Desk Sticky Note Checklist Persistence ---------- */
 const DESK_NOTE_KEY = "la_desk_sticky_note_v1";
+const DESK_GOALS_KEY = "la_desk_goals_v1";
 
 export function loadDeskStickyNote() {
   try {
@@ -636,6 +880,50 @@ export function loadDeskStickyNote() {
 export function saveDeskStickyNote(text) {
   try {
     localStorage.setItem(DESK_NOTE_KEY, String(text || ""));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function loadDeskGoals() {
+  try {
+    const raw = localStorage.getItem(DESK_GOALS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed
+          .filter((g) => g && typeof g.text === "string" && g.text.trim())
+          .map((g, i) => ({
+            id: String(g.id || `g-${Date.now()}-${i}`),
+            text: g.text.trim(),
+            done: Boolean(g.done),
+          }));
+      }
+    }
+    const legacy = localStorage.getItem(DESK_NOTE_KEY);
+    if (legacy && legacy.trim()) {
+      const migrated = legacy
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .map((text, idx) => ({ id: `g-mig-${idx}`, text, done: false }));
+      saveDeskGoals(migrated);
+      return migrated;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return [];
+}
+
+export function saveDeskGoals(goals) {
+  try {
+    const clean = Array.isArray(goals)
+      ? goals
+          .filter((g) => g && typeof g.text === "string" && g.text.trim())
+          .map((g) => ({ id: String(g.id), text: g.text.trim(), done: Boolean(g.done) }))
+      : [];
+    localStorage.setItem(DESK_GOALS_KEY, JSON.stringify(clean));
   } catch {
     // ignore storage errors
   }

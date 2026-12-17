@@ -102,7 +102,12 @@ export async function renderSubjectView(
               : `<div class="chapter-empty">Chương này chưa có bài học nào.</div>`;
 
             return `
-              <section class="chapter-group-card is-open" data-chapter-id="${escapeHtml(ch.id)}">
+              <section class="chapter-group-card is-open ${ch.pct >= 100 ? "is-chapter-done" : ""}" data-chapter-id="${escapeHtml(ch.id)}">
+                ${
+                  ch.pct >= 100
+                    ? `<div class="chapter-ink-stamp" aria-label="Đã hoàn thành chương"><span>HOÀN THÀNH ★</span></div>`
+                    : ""
+                }
                 <div class="chapter-group-head">
                   <button type="button" class="chapter-accordion-trigger" aria-expanded="true">
                     <span class="chapter-chev" aria-hidden="true">${icon("chevronDown")}</span>
@@ -112,11 +117,6 @@ export async function renderSubjectView(
                     </span>
                   </button>
                   <div class="chapter-group-actions">
-                    ${
-                      ch.pct >= 100
-                        ? `<span class="chapter-complete-stamp" aria-label="Đã hoàn thành chương">ĐÃ HOÀN THÀNH ★</span>`
-                        : ""
-                    }
                     <div class="progress-track chapter-mini-track" aria-hidden="true">
                       <div class="progress-fill" style="width:${ch.pct}%;background:${subject.theme.accent}"></div>
                     </div>
