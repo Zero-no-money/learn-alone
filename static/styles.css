@@ -595,9 +595,9 @@ a:hover {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgba(99, 102, 241, 0.16),
-    rgba(6, 182, 212, 0.065) 42%,
+    380px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(99, 102, 241, 0.21),
+    rgba(6, 182, 212, 0.09) 42%,
     transparent 72%
   );
   transition: opacity 0.32s var(--ease-out-expo);
