@@ -1,0 +1,119 @@
+{
+  "id": "05-average-value-mvt",
+  "courseId": "mat1041-gt1-ch6",
+  "title": "Bài 5: Giá trị trung bình của hàm số & Định lý Giá trị Trung bình cho Tích phân",
+  "summary": "",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Tính chính xác giá trị trung bình f_avg của hàm số liên tục trên đoạn [a, b] và giải thích ý nghĩa hình học.",
+    "Phát biểu, chứng minh (qua Định lý Lagrange và Định lý Cơ bản Tích phân) và tìm điểm c trong Định lý Giá trị Trung bình cho Tích phân.",
+    "Chứng minh thành thạo tính chất tổ hợp lồi của f_avg[a, b] khi tách đoạn [a, c] ∪ [c, b] và giới hạn lim_{t -> a+} f_avg[a, t] = f(a)."
+  ],
+  "sections": [
+    {
+      "id": "sec-6-5-average-mvt",
+      "title": "6.5. Giá trị trung bình, Định lý Giá trị Trung bình & Liên hệ Đạo hàm",
+      "conceptTags": ["average-value", "mvt-integrals", "ftc-connection"],
+      "blocks": [
+        {
+          "id": "b-6-5-avg-mvt-core",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Định nghĩa & Định lý: Giá trị trung bình $f_{\\text{avg}}$ và Định lý Giá trị Trung bình\n\n- **Bản chất:** Tổng quát hóa trung bình cộng rời rạc cho vô số giá trị liên tục trên đoạn $[a, b]$: với hàm dương, $f_{\\text{avg}}$ là chiều cao của hình chữ nhật có đáy $(b - a)$ và **cùng diện tích** với miền dưới đồ thị $y = f(x)$.\n- **Công thức Giá trị trung bình & Định lý Giá trị Trung bình cho Tích phân:**\n\n$$f_{\\text{avg}}[a, b] = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$$\n\n- **Định lý Giá trị Trung bình cho Tích phân:** Nếu $f$ **liên tục** trên đoạn đóng $[a, b]$, thì tồn tại ít nhất một số $c \\in [a, b]$ sao cho:\n\n$$f(c) = f_{\\text{avg}} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx \\qquad \\Longleftrightarrow \\qquad \\int_a^b f(x)\\,dx = f(c)(b - a)$$\n\n- **Điều kiện duy nhất $c$:** Nếu $f$ liên tục và **đơn điệu nghiêm ngặt** (tăng ngặt hoặc giảm ngặt) trên $[a, b]$, thì tồn tại **duy nhất** một điểm $c \\in (a, b)$ thỏa đẳng thức trên.\n\n<details>\n<summary>Xem chứng minh Định lý Giá trị Trung bình cho Tích phân (từ Lagrange & Định lý Cơ bản Tích phân)</summary>\n\n- **Bước 1:** Đặt $F(x) = \\int_a^x f(t)\\,dt$ với $x \\in [a, b]$. Theo Định lý Cơ bản Tích phân phần 1, vì $f$ liên tục trên $[a, b]$ nên $F$ liên tục trên $[a, b]$, khả vi trên $(a, b)$ và $F'(x) = f(x)$.\n- **Bước 2:** Áp dụng Định lý Giá trị Trung bình Lagrange cho hàm $F$ trên $[a, b]$: tồn tại $c \\in (a, b)$ sao cho:\n\n$$F'(c) = \\frac{F(b) - F(a)}{b - a} \\implies f(c) = \\frac{\\int_a^b f(t)\\,dt - 0}{b - a} = \\frac{1}{b - a}\\int_a^b f(t)\\,dt = f_{\\text{avg}}$$\n\n</details>\n\n- **Thuật toán giải nhanh (Tìm $f_{\\text{avg}}$ và $c$):**\n  1. Kiểm tra tính liên tục của $f(x)$ trên $[a, b]$ trước khi áp dụng định lý.\n  2. Tính $I = \\int_a^b f(x)\\,dx$ rồi chia cho độ dài đoạn $(b - a)$ để được $f_{\\text{avg}}$.\n  3. Giải phương trình $f(c) = f_{\\text{avg}}$ và **loại các nghiệm nằm ngoài đoạn $[a, b]$**.\n- **Ví dụ đặc trưng [Mức 1: Tìm $f_{\\text{avg}}$ và điểm $c$]:** Cho $f(x) = 1 + x^2$ trên đoạn $[-1, 2]$. Tính $f_{\\text{avg}}$ và tìm tất cả $c \\in [-1, 2]$ thỏa Định lý Giá trị Trung bình cho Tích phân.\n  - Giá trị trung bình:\n\n$$f_{\\text{avg}} = \\frac{1}{2 - (-1)}\\int_{-1}^2 (1 + x^2)\\,dx = \\frac{1}{3}\\left[x + \\frac{x^3}{3}\\right]_{-1}^2 = \\frac{1}{3}(3 + 3) = 2$$\n\n  - Giải $f(c) = 2 \\iff 1 + c^2 = 2 \\iff c = \\pm 1$. Cả hai giá trị $c = -1$ và $c = 1$ đều thuộc $[-1, 2]$.\n- **Bẫy hay gặp:** Quên chia cho $(b - a)$ khi tính $f_{\\text{avg}}$ (nếu đoạn là $[-1, 2]$ thì độ dài là $2 - (-1) = 3$, rất hay chia nhầm cho $2$!), hoặc quên kiểm tra điều kiện nghiệm $c$ có nằm trong $[a, b]$ không."
+        },
+        {
+          "id": "b-6-5-proofs-applications",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-stewart-ch6", "ref-mit1801-ch6"],
+          "markdown": "### Vận dụng chứng minh: Tổ hợp lồi theo đoạn con, Vận tốc trung bình & Giới hạn khi $t \\to a^+$\n\n- **Bản chất:** Vận tốc trung bình $\\frac{s(t_2) - s(t_1)}{t_2 - t_1}$ chính là giá trị trung bình của hàm vận tốc $v(t) = s'(t)$ trên $[t_1, t_2]$, còn giới hạn của $f_{\\text{avg}}[a, t]$ khi $t \\to a^+$ khôi phục đúng giá trị tức thời $f(a)$.\n- **3 đẳng thức chứng minh trọng tâm (thường ra tự luận UET):**\n  1. **Vận tốc trung bình trùng $v_{\\text{avg}}$:**\n\n$$v_{\\text{avg}} = \\frac{1}{t_2 - t_1}\\int_{t_1}^{t_2} v(t)\\,dt = \\frac{1}{t_2 - t_1}\\int_{t_1}^{t_2} s'(t)\\,dt = \\frac{s(t_2) - s(t_1)}{t_2 - t_1} = \\frac{\\Delta s}{\\Delta t}$$\n\n  2. **Công thức gộp hai đoạn kề nhau ($a < c < b$):**\n\n$$f_{\\text{avg}}[a, b] = \\frac{c - a}{b - a} f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a} f_{\\text{avg}}[c, b]$$\n\n  3. **Giới hạn giá trị trung bình tại đầu mút ($f$ liên tục):**\n\n$$\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = f(a)$$\n\n- **Ví dụ đặc trưng [Mức 3: Chứng minh trọn vẹn 2 câu lý thuyết kinh điển]:**\n  - **(a) Chứng minh đẳng thức tổ hợp lồi với $a < c < b$:** Theo tính chất cộng đoạn của tích phân xác định $\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$. Nhân và chia từng vế với độ dài tương ứng:\n\n$$f_{\\text{avg}}[a, b] = \\frac{1}{b - a}\\left[(c - a)\\cdot\\frac{1}{c - a}\\int_a^c f(x)\\,dx + (b - c)\\cdot\\frac{1}{b - c}\\int_c^b f(x)\\,dx\\right] = \\frac{c - a}{b - a} f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a} f_{\\text{avg}}[c, b]$$\n\n  - **(b) Chứng minh $\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = f(a)$ khi $f$ liên tục:**\n    - *Cách 1 (dùng Định lý Giá trị Trung bình cho Tích phân):* Với mọi $t > a$, tồn tại $c_t \\in [a, t]$ sao cho $f_{\\text{avg}}[a, t] = f(c_t)$. Khi $t \\to a^+$, theo Định lý kẹp $a \\le c_t \\le t \\implies c_t \\to a^+$. Vì $f$ liên tục nên $\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = \\lim_{t \\to a^+} f(c_t) = f(a)$.\n    - *Cách 2 (dùng Định lý Cơ bản Tích phân phần 1):* Đặt $g(t) = \\int_a^t f(x)\\,dx$. Khi đó $\\lim_{t \\to a^+} \\frac{1}{t - a}\\int_a^t f(x)\\,dx = \\lim_{t \\to a^+} \\frac{g(t) - g(a)}{t - a} = g'(a) = f(a)$.\n- **Bẫy hay gặp:** Khi chứng minh $\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = f(a)$ bằng quy tắc L'Hôpital hoặc Định lý kẹp nhưng **quên nêu giả thiết $f$ liên tục** tại $a$ để chuyển từ $\\lim f(c_t)$ sang $f(a)$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-6-5-average-value",
+          "title": "Minh họa Ý nghĩa Hình học f_avg & Hội tụ về f(a) khi thu hẹp đoạn",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Thu hẹp đoạn lấy trung bình cho f(x) = 1 + x²: f_avg[a, t] → f(a)",
+              "badge": "Hình chữ nhật đồng diện tích",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Chọn đoạn [a, b] =",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "[-1, 2]",
+                    "value": "f_avg = 2 (c = ±1)",
+                    "badge": "Diện tích = 2 × 3 = 6",
+                    "caption": "Trên [-1, 2], hình chữ nhật cao f_avg = 2 cắt đồ thị tại c = -1 và c = 1.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"122\" y1=\"24\" x2=\"122\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"64\" y=\"130\" width=\"174\" height=\"52\" fill=\"rgba(56,189,248,0.14)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><path d=\"M 64 130 Q 122 182 180 130 T 238 52 L 238 182 L 64 182 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 64 130 Q 122 182 180 130 T 238 52\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"64\" y1=\"130\" x2=\"260\" y2=\"130\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><circle cx=\"64\" cy=\"130\" r=\"3.8\" fill=\"var(--svg-au)\"/><circle cx=\"180\" cy=\"130\" r=\"3.8\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"64\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">-1</text><text x=\"180\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-au)\" text-anchor=\"middle\">c=1</text><text x=\"238\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">2</text><text x=\"272\" y=\"126\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\">f_avg = 2</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Diện tích hình chữ nhật đáy 3 cao 2 bằng đúng ∫₋₁² (1+x²) dx</text></g></svg>"
+                  },
+                  {
+                    "label": "[0, 1.5]",
+                    "value": "f_avg = 1.75 (c ≈ 0.87)",
+                    "badge": "Đoạn hẹp trên [0, 1.5]",
+                    "caption": "Thu hẹp về [0, 1.5]: trung bình f_avg = 1 + (1.5)²/3 = 1.75 tiến gần f(0) = 1.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"122\" y1=\"24\" x2=\"122\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"122\" y=\"136\" width=\"88\" height=\"46\" fill=\"rgba(56,189,248,0.16)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><path d=\"M 122 156 Q 166 152 210 98 L 210 182 L 122 182 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 64 130 Q 122 182 180 130 T 238 52\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/><line x1=\"122\" y1=\"136\" x2=\"240\" y2=\"136\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><circle cx=\"172\" cy=\"136\" r=\"3.8\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"122\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">0</text><text x=\"172\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-au)\" text-anchor=\"middle\">c≈0.87</text><text x=\"210\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">1.5</text><text x=\"246\" y=\"139\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\">f_avg = 1.75</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Điểm c luôn bị kẹp trong đoạn [0, t] nên tiến sát về a = 0</text></g></svg>"
+                  },
+                  {
+                    "label": "[0, 0.5]",
+                    "value": "f_avg = 13/12 ≈ 1.08",
+                    "badge": "Hội tụ về f(0) = 1",
+                    "caption": "Khi t → 0+, f_avg[0, t] = 1 + t²/3 tiến nhanh về f(0) = 1.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"122\" y1=\"24\" x2=\"122\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"122\" y=\"153\" width=\"30\" height=\"29\" fill=\"rgba(56,189,248,0.22)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><path d=\"M 64 130 Q 122 182 180 130 T 238 52\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/><line x1=\"122\" y1=\"153\" x2=\"216\" y2=\"153\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><circle cx=\"138\" cy=\"153\" r=\"3.8\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"122\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">0</text><text x=\"152\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">0.5</text><text x=\"222\" y=\"156\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\">f_avg ≈ 1.08 → f(0)=1</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">lim_{t→a+} f_avg[a, t] = f(a) khi hàm f liên tục</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Tổ hợp lồi trên [a, c] ∪ [c, b]: diện tích tổng = tổng diện tích 2 hình chữ nhật",
+              "badge": "a < c < b",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"54\" y1=\"24\" x2=\"54\" y2=\"204\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"84\" y=\"96\" width=\"104\" height=\"86\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\"/><rect x=\"188\" y=\"128\" width=\"96\" height=\"54\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><line x1=\"84\" y1=\"111\" x2=\"284\" y2=\"111\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><g class=\"svg-fade\"><text x=\"136\" y=\"86\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">f_avg[a, c]</text><text x=\"236\" y=\"120\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">f_avg[c, b]</text><text x=\"290\" y=\"114\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">f_avg[a,b]</text><text x=\"84\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"188\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">c</text><text x=\"284\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">b</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Trọng số độ dài: (c-a)/(b-a) và (b-c)/(b-a) có tổng bằng 1</text></g></svg>"
+            }
+          ],
+          "caption": "Hình chữ nhật đồng diện tích giúp đọc ngay bản chất Định lý Giá trị Trung bình cho Tích phân và công thức ghép đoạn."
+        }
+      ],
+      "examTips": [
+        "**Khi gặp câu chứng minh tổ hợp lồi $f_{\\text{avg}}[a, b]$:** Bắt đầu từ định nghĩa $\\frac{1}{b-a}\\int_a^b f(x)\\,dx$, tách $\\int_a^b = \\int_a^c + \\int_c^b$, rồi nhân-chia $(c-a)$ và $(b-c)$ tương ứng — chỉ $3$ dòng là trọn điểm."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-5-mvt-unique",
+          "question": "Nếu $f$ liên tục và **tăng ngặt** trên $[a, b]$, vì sao giá trị $c$ trong Định lý Giá trị Trung bình cho Tích phân là **duy nhất**?",
+          "hint": "Xét số nghiệm của phương trình $f(c) = f_{\\text{avg}}$ khi hàm số tăng ngặt.",
+          "answerMarkdown": "Theo Định lý Giá trị Trung bình cho Tích phân luôn tồn tại ít nhất một $c \\in [a, b]$ sao cho $f(c) = f_{\\text{avg}}$. Vì $f$ tăng ngặt ($x_1 < x_2 \\implies f(x_1) < f(x_2)$), phương trình $f(c) = f_{\\text{avg}}$ không thể có từ $2$ nghiệm phân biệt trở lên ⇒ $c$ là duy nhất."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Giá trị trung bình & Định lý Cơ bản Tích phân",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Giá trị trung bình $f_{\\text{avg}}[a, b]$**",
+        "$\\frac{1}{b-a}\\int_a^b f(x)\\,dx$, chiều cao hình chữ nhật đồng diện tích.",
+        "Nhớ chia đúng độ dài $(b - a)$ (nhất là khi $a < 0$)."
+      ],
+      [
+        "**Định lý Giá trị Trung bình (Tích phân)**",
+        "$f$ liên tục trên $[a, b] \\implies \\exists c \\in [a, b]: f(c) = f_{\\text{avg}}$.",
+        "Giải $f(c) = f_{\\text{avg}}$ và chỉ giữ các nghiệm thuộc $[a, b]$; duy nhất nếu $f$ đơn điệu."
+      ],
+      [
+        "**Liên hệ Định lý Cơ bản Tích phân**",
+        "$g(x) = \\int_a^x f(t)\\,dt \\implies g'(x) = f(x)$.",
+        "Dùng để chứng minh $\\lim_{t\\to a^+} f_{\\text{avg}}[a, t] = g'(a) = f(a)$."
+      ],
+      [
+        "**Tổ hợp lồi theo đoạn con**",
+        "$f_{\\text{avg}}[a,b] = \\frac{c-a}{b-a}f_{\\text{avg}}[a,c] + \\frac{b-c}{b-a}f_{\\text{avg}}[c,b]$.",
+        "Xuất hiện khi ghép hai khoảng liên tiếp $[a, c]$ và $[c, b]$ có tỷ lệ độ dài."
+      ]
+    ]
+  }
+}

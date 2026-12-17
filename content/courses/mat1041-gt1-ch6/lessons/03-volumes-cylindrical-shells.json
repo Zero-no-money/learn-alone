@@ -1,0 +1,139 @@
+{
+  "id": "03-volumes-cylindrical-shells",
+  "courseId": "mat1041-gt1-ch6",
+  "title": "Bài 3: Thể tích bằng phương pháp Vỏ hình trụ & Chọn phương pháp",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Thiết lập công thức Vỏ hình trụ khi quay quanh trục đứng (biến x) và trục ngang (biến y), kể cả trục quay dịch chuyển x = k.",
+    "Giải được các bài toán khó đối với vòng đệm như bậc ba y = 2x^2 - x^3 hay hàm mũ e^{-x^2} bằng vỏ trụ.",
+    "Biết lựa chọn nhanh giữa phương pháp Đĩa/Vòng đệm và phương pháp Vỏ hình trụ dựa trên hướng dải chữ nhật và trục quay."
+  ],
+  "sections": [
+    {
+      "id": "sec-6-3-shells",
+      "title": "6.3. Phương pháp Vỏ hình trụ quanh trục Oy, Ox & trục dịch chuyển",
+      "conceptTags": ["cylindrical-shells", "shifted-shell-axis", "revolution-volume"],
+      "blocks": [
+        {
+          "id": "b-6-3-shells-core",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Công thức Vỏ hình trụ: Chu vi × Chiều cao × Độ dày\n\n- **Bản chất:** Khi cắt một vỏ trụ mỏng bán kính trung bình $r$, chiều cao $h$, bề dày $\\Delta r$ và trải phẳng thành hộp chữ nhật dài $2\\pi r$, ta được $V_{\\text{vỏ}} = (2\\pi r)\\cdot h \\cdot \\Delta r$.\n- **Công thức cốt lõi:**\n  - **Quay quanh trục $Oy$** (hoặc trục đứng $x = k$, dùng biến $x$ trên $[a, b]$ với $0 \\le a < b$):\n\n$$V = \\int_a^b 2\\pi \\, x \\, f(x)\\,dx \\qquad \\text{Tổng quát quanh } x = k:\\quad V = \\int_a^b 2\\pi\\,|x - k|\\,\\big(y_{\\text{trên}} - y_{\\text{dưới}}\\big)\\,dx$$\n\n  - **Quay quanh trục $Ox$** (hoặc trục ngang $y = k$, dùng biến $y$ trên $[c, d]$):\n\n$$V = \\int_c^d 2\\pi \\, y \\, \\phi(y)\\,dy \\qquad \\text{Tổng quát quanh } y = k:\\quad V = \\int_c^d 2\\pi\\,|y - k|\\,\\big(x_{\\text{phải}} - x_{\\text{trái}}\\big)\\,dy$$\n\n<details>\n<summary>Xem dẫn xuất giải tích từ xấp xỉ vỏ trụ & trung điểm khoảng con</summary>\n\n- Xét hình trụ rỗng bán kính trong $r_1$, ngoài $r_2$, chiều cao $h$: $V = \\pi(r_2^2 - r_1^2)h = 2\\pi\\left(\\frac{r_1+r_2}{2}\\right)h(r_2 - r_1) = 2\\pi r\\,h\\,\\Delta r$.\n- Chia $[a, b]$ thành $n$ khoảng con $[x_{i-1}, x_i]$ có trung điểm $\\bar{x}_i$. Quay dải chữ nhật đứng quanh $Oy$ tạo ra vỏ thứ $i$ có $V_i = 2\\pi\\bar{x}_i f(\\bar{x}_i)\\Delta x$. Cho $n \\to \\infty$ thu được $\\int_a^b 2\\pi x f(x)\\,dx$.\n\n</details>\n\n- **Thuật toán giải nhanh (Vỏ trụ 4 bước):**\n  1. **Chọn biến khác tên trục quay:** Quay quanh trục đứng ($Oy$ hoặc $x = k$) ⇒ kẻ dải đứng **song song** trục quay ⇒ lấy tích phân theo $x$.\n  2. **Xác định bán kính vỏ $r(x)$:** Là khoảng cách từ dải đứng tới trục quay ($r = x$ nếu quay quanh $Oy$; $r = |x - k|$ nếu quay quanh $x = k$).\n  3. **Xác định chiều cao vỏ $h(x)$:** Bằng $y_{\\text{trên}} - y_{\\text{dưới}}$.\n  4. **Lắp công thức** $V = \\int_a^b 2\\pi\\,r(x)\\,h(x)\\,dx$ và tính tích phân.\n- **Ví dụ đặc trưng [Mức 1: Đa thức bậc ba không giải được ngược $x(y)$]:** Tìm thể tích khối thu được khi quay miền giới hạn bởi $y = 2x^2 - x^3$ và $y = 0$ quanh trục $Oy$.\n  - Giao điểm với $y = 0$: $x^2(2 - x) = 0 \\iff x = 0$ hoặc $x = 2$ (trên $[0, 2]$, $y \\ge 0$).\n  - Dùng Vỏ trụ theo $x \\in [0, 2]$: bán kính $r = x$, chiều cao $h = 2x^2 - x^3$:\n\n$$V = \\int_0^2 (2\\pi x)(2x^2 - x^3)\\,dx = 2\\pi \\int_0^2 (2x^3 - x^4)\\,dx = 2\\pi \\left[\\frac{x^4}{2} - \\frac{x^5}{5}\\right]_0^2 = \\frac{16\\pi}{5}$$\n\n- **Ví dụ đặc trưng [Mức 2: Vỏ trụ với hàm mũ & trục dịch chuyển $x = 2$]:**\n  - **(a) Quay miền dưới $y = e^{-x^2}$, $y = 0$ trên $[0, 1]$ quanh $Oy$:** Vỏ trụ cho ngay nguyên hàm sơ cấp (đặt $u = -x^2$):\n\n$$V = \\int_0^1 2\\pi x e^{-x^2}\\,dx = \\pi\\big[-e^{-x^2}\\big]_0^1 = \\pi\\left(1 - e^{-1}\\right)$$\n\n  - **(b) Quay miền $y = x - x^2$ và $y = 0$ ($x \\in [0, 1]$) quanh đường thẳng $x = 2$:** Trục $x = 2$ ở bên phải $[0, 1]$ ⇒ bán kính vỏ là $r = 2 - x$, chiều cao $h = x - x^2$:\n\n$$V = \\int_0^1 2\\pi (2 - x)(x - x^2)\\,dx = 2\\pi \\int_0^1 (x^3 - 3x^2 + 2x)\\,dx = 2\\pi \\left[\\frac{x^4}{4} - x^3 + x^2\\right]_0^1 = \\frac{\\pi}{2}$$\n\n- **Bẫy hay gặp:** Hai nhầm lẫn phổ biến nhất là viết hệ số $\\pi$ thay vì $2\\pi$ (chu vi hình tròn là $2\\pi r$, không phải $\\pi r$), và lấy bán kính sai dấu $x - 2$ khi miền nằm bên trái trục $x = 2$ làm thể tích bị âm."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-6-3-shells-unroll",
+          "title": "Minh họa Quét bán kính Vỏ trụ & Đối chiếu Đĩa/Vòng đệm vs Vỏ hình trụ",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Vỏ trụ cho y = 2x² - x³ quanh Oy: dải đứng tại bán kính x",
+              "badge": "V = 16π / 5",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Chọn bán kính vỏ x =",
+                "defaultIndex": 1,
+                "states": [
+                  {
+                    "label": "x = 0.5",
+                    "value": "r = 0.5, h = 0.375",
+                    "badge": "Vỏ hẹp gần tâm",
+                    "caption": "Chu vi 2π(0.5) = π nhỏ, chiều cao y = 2(0.25) - 0.125 = 0.375.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"24\" x2=\"96\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 96 182 Q 168 180 218 68 Q 254 128 286 182 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><rect x=\"134\" y=\"132\" width=\"10\" height=\"50\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"96\" y1=\"154\" x2=\"134\" y2=\"154\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><g class=\"svg-fade\"><text x=\"115\" y=\"146\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">r=0.5</text><text x=\"152\" y=\"158\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">h = 0.38</text><text x=\"96\" y=\"18\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Trục Oy</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Dải đứng song song Oy → V = ∫₀² 2πx(2x²-x³) dx</text></g></svg>"
+                  },
+                  {
+                    "label": "x = 1.33",
+                    "value": "r = 4/3, h_max ≈ 1.19",
+                    "badge": "Vỏ cao cực đại",
+                    "caption": "Tại x = 4/3, chiều cao vỏ đạt cực đại 32/27 ≈ 1.185.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"24\" x2=\"96\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 96 182 Q 168 180 218 68 Q 254 128 286 182 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><rect x=\"212\" y=\"70\" width=\"12\" height=\"112\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"96\" y1=\"118\" x2=\"212\" y2=\"118\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><g class=\"svg-fade\"><text x=\"154\" y=\"110\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">r = 1.33</text><text x=\"232\" y=\"122\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">h_max</text><text x=\"96\" y=\"18\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Trục Oy</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Trải phẳng thành hộp chữ nhật (2πr) × h × Δx</text></g></svg>"
+                  },
+                  {
+                    "label": "x = 1.75",
+                    "value": "r = 1.75, h = 0.77",
+                    "badge": "Vỏ rộng sát biên x = 2",
+                    "caption": "Chu vi 2π(1.75) lớn nhưng chiều cao h giảm dần về 0 tại x = 2.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"182\" x2=\"328\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"24\" x2=\"96\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 96 182 Q 168 180 218 68 Q 254 128 286 182 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><rect x=\"252\" y=\"122\" width=\"10\" height=\"60\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"96\" y1=\"150\" x2=\"252\" y2=\"150\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><g class=\"svg-fade\"><text x=\"174\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">r = 1.75</text><text x=\"270\" y=\"146\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">h=0.77</text><text x=\"286\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = 2</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tích phân toàn miền trên [0, 2] cho V = 16π/5</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Quy tắc vàng chọn phương pháp: Dải vuông góc vs Dải song song trục quay",
+              "badge": "V = 16π / 3 (cả 2 cách)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"24\" y1=\"178\" x2=\"332\" y2=\"178\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"118\" y1=\"24\" x2=\"118\" y2=\"200\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"66\" y1=\"24\" x2=\"66\" y2=\"200\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><path d=\"M 118 178 L 222 56 Q 174 146 118 178 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><rect x=\"176\" y=\"108\" width=\"11\" height=\"42\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><rect x=\"148\" y=\"88\" width=\"44\" height=\"10\" fill=\"rgba(52,211,153,0.22)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"66\" y=\"18\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Trục x = -1</text><text x=\"194\" y=\"132\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" font-weight=\"700\" fill=\"var(--svg-au)\">Song song → Vỏ trụ (dx)</text><text x=\"198\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" font-weight=\"700\" fill=\"var(--svg-v)\">Vuông góc → Vòng đệm (dy)</text><text x=\"180\" y=\"218\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Dải Δx song song trục x = -1 ⇒ Vỏ trụ; dải Δy vuông góc ⇒ Vòng đệm</text></g></svg>"
+            }
+          ],
+          "caption": "Dải mẫu song song trục quay sinh ra Vỏ trụ; dải mẫu vuông góc trục quay sinh ra Đĩa hoặc Vòng đệm."
+        }
+      ],
+      "examTips": [
+        "**Nhớ quy tắc hướng dải siêu nhanh:** Vẽ $1$ dải chữ nhật thuận lợi nhất cho việc viết biên hàm: nếu dải đó **song song** với trục quay ⇒ dùng **Vỏ trụ**; nếu dải đó **vuông góc** với trục quay ⇒ dùng **Đĩa/Vòng đệm**."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-3-shell-vs-washer",
+          "question": "Khi quay miền giới hạn bởi $y = 4x - x^2$ và $y = x$ quanh trục tung $Oy$, vì sao dùng Vỏ hình trụ (theo $x$) lại nhanh hơn nhiều so với Vòng đệm (theo $y$)?",
+          "hint": "Nếu giải $y = 4x - x^2$ theo biến $y$ sẽ xuất hiện hai nhánh căn thức $\\pm\\sqrt{4 - y}$ và phải tách miền tại $y = 3$.",
+          "answerMarkdown": "Theo biến $x \\in [0, 3]$, biên trên $4x - x^2$ và biên dưới $x$ rất gọn, chỉ cần $1$ tích phân Vỏ trụ $\\int_0^3 2\\pi x(3x - x^2)\\,dx = \\frac{27\\pi}{2}$. Nếu dùng Vòng đệm theo $y$, phải chia đôi đoạn $[0, 4]$ tại $y = 3$ vì trên $[3, 4]$ cả hai biên đều nằm trên hai nhánh của cùng parabol $x = 2 \\pm \\sqrt{4 - y}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-6-3-method-choice",
+      "title": "6.3b. Chiến lược lựa chọn giữa Đĩa/Vòng đệm và Vỏ hình trụ",
+      "conceptTags": ["disk-vs-shell", "axis-shift", "volume-strategy"],
+      "blocks": [
+        {
+          "id": "b-6-3-compare-two-ways",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Đối chiếu trực tiếp: Giải cùng một bài toán bằng Vỏ trụ và bằng Vòng đệm\n\n- **Bản chất:** Cả hai phương pháp luôn cho **cùng một đáp số thể tích**, sự khác biệt chỉ nằm ở độ gọn của biểu thức tích phân.\n- **3 tiêu chí chọn phương pháp trước khi đặt bút tính:**\n  1. Nếu đổi hàm từ $y(x)$ sang $x(y)$ gặp phương trình bậc $3$ trở lên hoặc không cô lập được biến (như $y = 2x^2 - x^3$, $y = e^{-x^2}$) ⇒ **bắt buộc giữ biến $x$** rồi chọn phương pháp ứng với dải $\\Delta x$.\n  2. Nếu dùng $1$ biến làm miền bị chẻ đôi (cần $2$ tích phân), hãy thử dải biến kia xem có gom về $1$ tích phân không.\n  3. Với $y = \\sqrt{x}$ quay quanh $Ox$: Đĩa $\\int_0^1 \\pi x\\,dx = \\frac{\\pi}{2}$ ngắn hơn Vỏ $\\int_0^1 2\\pi y(1 - y^2)\\,dy = \\frac{\\pi}{2}$.\n- **Ví dụ đặc trưng [Mức 2: Kiểm chứng 2 cách cho miền $y = x^2$ và $y = 2x$ quay quanh $x = -1$]:**\n  - Giao điểm: $x^2 = 2x \\iff x = 0$ (tức $y = 0$) hoặc $x = 2$ (tức $y = 4$).\n  - **Cách 1 — Vỏ hình trụ (biến $x \\in [0, 2]$, dải đứng song song $x = -1$):** Bán kính $r = x + 1$, chiều cao $h = 2x - x^2$:\n\n$$V = \\int_0^2 2\\pi(x + 1)(2x - x^2)\\,dx = 2\\pi \\int_0^2 (x^2 + 2x - x^3)\\,dx = 2\\pi\\left[\\frac{x^3}{3} + x^2 - \\frac{x^4}{4}\\right]_0^2 = \\frac{16\\pi}{3}$$\n\n  - **Cách 2 — Vòng đệm (biến $y \\in [0, 4]$, dải ngang vuông góc $x = -1$):** Biên phải $x = \\sqrt{y}$ cho $R_{\\text{ngoài}} = \\sqrt{y} + 1$, biên trái $x = \\frac{1}{2}y$ cho $r_{\\text{trong}} = \\frac{1}{2}y + 1$:\n\n$$V = \\pi \\int_0^4 \\left[(\\sqrt{y} + 1)^2 - \\left(\\frac{1}{2}y + 1\\right)^2\\right] dy = \\pi \\int_0^4 \\left(2\\sqrt{y} - \\frac{1}{4}y^2\\right) dy = \\pi\\left[\\frac{4}{3}y^{3/2} - \\frac{1}{12}y^3\\right]_0^4 = \\frac{16\\pi}{3}$$\n\n- **Bẫy hay gặp:** Lẫn lộn vai trò $x$ và $y$ khi viết bán kính của Vỏ trụ quanh trục ngang: quay quanh $Ox$ theo biến $y$ thì bán kính vỏ là $y$ chứ không phải $x$."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Mẹo tự kiểm tra đáp án tự luận:** Nếu làm xong bằng Vỏ trụ vẫn còn thời gian, nhẩm nhanh tích phân Vòng đệm ở 1 câu ngắn để đối chiếu — hai tích phân phải cho ra kết quả khớp tuyệt đối."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-3-select-method",
+          "question": "Cho miền giới hạn bởi $y = \\sqrt{5 + x^2}$, $y = 0$, $x = 0$, $x = 2$ quay quanh trục $Oy$. Chọn phương pháp Vỏ trụ hay Vòng đệm và viết biểu thức tích phân.",
+          "hint": "Dải đứng có chiều rộng $dx$ song song với trục $Oy$ và tích phân $x\\sqrt{5+x^2}$ đặt được $u = 5 + x^2$.",
+          "answerMarkdown": "Chọn **Vỏ hình trụ** theo $x \\in [0, 2]$ vì hàm có $\\sqrt{5 + x^2}$ và đổi $u = 5 + x^2$ cực đẹp: $V = \\int_0^2 2\\pi x \\sqrt{5 + x^2}\\,dx = \\frac{2\\pi}{3}(5 + x^2)^{3/2}\\Big|_0^2 = \\frac{2\\pi}{3}(27 - 5\\sqrt{5})$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Đĩa/Vòng đệm và Vỏ hình trụ",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Vỏ trụ quanh $Oy$ ($x = k$)**",
+        "$V = \\int_a^b 2\\pi\\,r(x)\\,h(x)\\,dx$, dải đứng $\\Delta x$ **song song** trục quay.",
+        "$r(x) = |x - k|$, $h(x) = y_{\\text{trên}} - y_{\\text{dưới}}$; ưu tiên khi giải ngược $x(y)$ khó."
+      ],
+      [
+        "**Vỏ trụ quanh $Ox$ ($y = k$)**",
+        "$V = \\int_c^d 2\\pi\\,r(y)\\,w(y)\\,dy$, dải ngang $\\Delta y$ **song song** trục quay.",
+        "$r(y) = |y - k|$, $w(y) = x_{\\text{phải}} - x_{\\text{trái}}$."
+      ],
+      [
+        "**Đĩa / Vòng đệm quanh $Ox$**",
+        "$V = \\pi\\int_a^b (R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2)\\,dx$, dải $\\Delta x$ **vuông góc** trục quay.",
+        "Biến tích phân trùng tên trục (quanh ngang dùng $x$, quanh dọc dùng $y$)."
+      ],
+      [
+        "**Quy tắc nhớ nhanh hướng dải**",
+        "Đĩa/Vòng đệm $\\perp$ trục quay; Vỏ trụ $\\parallel$ trục quay.",
+        "Viết $2\\pi r h\\,dx$ cho Vỏ trụ; viết $\\pi(R^2 - r^2)\\,dx$ cho Vòng đệm."
+      ]
+    ]
+  }
+}

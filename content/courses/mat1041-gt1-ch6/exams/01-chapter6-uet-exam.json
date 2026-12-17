@@ -1,0 +1,186 @@
+{
+  "id": "01-chapter6-uet-exam",
+  "courseId": "mat1041-gt1-ch6",
+  "title": "Đề luyện tập tổng hợp Chương 6 chuẩn UET — Giải tích 1 (Đề số 01)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề luyện tập chuẩn Giải tích 1 UET (90 phút, đề đóng, thang 10.0): bao phủ Diện tích hình phẳng, Thể tích theo lát cắt - đĩa - vòng đệm - vỏ trụ, Công cơ học (Hooke, kéo dây rò rỉ, bơm bể), Giá trị trung bình và Định lý Giá trị Trung bình cho Tích phân.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["area-between-curves"],
+      "relatedLessonId": "01-areas-between-curves",
+      "relatedSectionId": "sec-6-1-area-xy",
+      "promptMarkdown": "Diện tích miền phẳng giới hạn bởi parabol $y = x^2 - 4x$ và đường thẳng $y = 2x$ bằng:",
+      "options": [
+        { "id": "a", "text": "$18$" },
+        { "id": "b", "text": "$27$" },
+        { "id": "c", "text": "$36$" },
+        { "id": "d", "text": "$54$" }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "- Giải phương trình hoành độ giao điểm: $x^2 - 4x = 2x \\iff x(x - 6) = 0 \\iff x = 0$ hoặc $x = 6$.\n- Trên đoạn $[0, 6]$, $2x \\ge x^2 - 4x$, nên:\n$$A = \\int_0^6 \\big(2x - (x^2 - 4x)\\big)\\,dx = \\int_0^6 (6x - x^2)\\,dx = \\left[3x^2 - \\frac{x^3}{3}\\right]_0^6 = 108 - 72 = 36$$\n**Đáp án đúng: C.**",
+      "rubric": [
+        { "id": "q1-r1", "criterion": "Chọn đúng đáp án C (36)", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["cylindrical-shells", "revolution-volume"],
+      "relatedLessonId": "03-volumes-cylindrical-shells",
+      "relatedSectionId": "sec-6-3-shells",
+      "promptMarkdown": "Quay miền giới hạn bởi $y = e^{-x^2}$, $y = 0$, $x = 0$ và $x = 1$ quanh trục $Oy$. Thể tích khối tròn xoay thu được bằng:",
+      "options": [
+        { "id": "a", "text": "$\\pi\\left(1 - e^{-1}\\right)$" },
+        { "id": "b", "text": "$2\\pi\\left(1 - e^{-1}\\right)$" },
+        { "id": "c", "text": "$\\pi\\left(1 - e^{-2}\\right)$" },
+        { "id": "d", "text": "$\\frac{\\pi}{2}\\left(1 - e^{-1}\\right)$" }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Áp dụng phương pháp Vỏ hình trụ quanh trục $Oy$ trên $[0, 1]$:\n$$V = \\int_0^1 2\\pi x e^{-x^2}\\,dx = \\pi \\big[-e^{-x^2}\\big]_0^1 = \\pi\\left(1 - e^{-1}\\right)$$\n**Đáp án đúng: A.**",
+      "rubric": [
+        { "id": "q2-r1", "criterion": "Chọn đúng đáp án A", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["hookes-law", "mechanical-work"],
+      "relatedLessonId": "04-work-applications",
+      "relatedSectionId": "sec-6-4-work-hooke",
+      "promptMarkdown": "Cần một lực $40\\text{ N}$ để giữ một lò xo giãn từ chiều dài tự nhiên $10\\text{ cm}$ ra đến $15\\text{ cm}$. Công cần thiết để kéo lò xo từ $15\\text{ cm}$ ra đến $18\\text{ cm}$ là:",
+      "options": [
+        { "id": "a", "text": "$0.96\\text{ J}$" },
+        { "id": "b", "text": "$1.56\\text{ J}$" },
+        { "id": "c", "text": "$2.56\\text{ J}$" },
+        { "id": "d", "text": "$15.6\\text{ J}$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "- Độ giãn tại $15\\text{ cm}$ là $x_0 = 0.05\\text{ m} \\implies k = \\frac{40}{0.05} = 800\\text{ N/m}$.\n- Kéo từ $15\\text{ cm}$ ($x = 0.05\\text{ m}$) đến $18\\text{ cm}$ ($x = 0.08\\text{ m}$):\n$$W = \\int_{0.05}^{0.08} 800x\\,dx = 400\\big[(0.08)^2 - (0.05)^2\\big] = 1.56\\text{ J}$$\n**Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q3-r1", "criterion": "Chọn đúng đáp án B (1.56 J)", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["average-value"],
+      "relatedLessonId": "05-average-value-mvt",
+      "relatedSectionId": "sec-6-5-average-mvt",
+      "promptMarkdown": "Giá trị trung bình của hàm số $f(x) = 3x^2 - 2x + 1$ trên đoạn $[0, 2]$ bằng:",
+      "options": [
+        { "id": "a", "text": "$2$" },
+        { "id": "b", "text": "$3$" },
+        { "id": "c", "text": "$4$" },
+        { "id": "d", "text": "$6$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "$$f_{\\text{avg}} = \\frac{1}{2 - 0}\\int_0^2 (3x^2 - 2x + 1)\\,dx = \\frac{1}{2}\\big[x^3 - x^2 + x\\big]_0^2 = \\frac{1}{2}(8 - 4 + 2) = 3$$\n**Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q4-r1", "criterion": "Chọn đúng đáp án B (3)", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": ["washer-method", "shifted-axis-revolution"],
+      "relatedLessonId": "02-volumes-slicing-disk-washer",
+      "relatedSectionId": "sec-6-2-disk-washer",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích ngắn gọn:**\n\n*\"Khi quay miền phẳng giới hạn bởi $y = x$ và $y = x^2$ ($x \\in [0, 1]$) quanh đường thẳng $y = 2$, thể tích khối tròn xoay được cho bởi $V = \\pi \\int_0^1 \\big[(2 - x)^2 - (2 - x^2)^2\\big]\\,dx$.\"*",
+      "solutionMarkdown": "**SAI.**\n\n- Đường thẳng $y = 2$ nằm **phía trên** cả miền phẳng ($y \\le 1 < 2$). Trên $(0, 1)$, ta có $x^2 < x$, nghĩa là đường $y = x^2$ nằm **xa** trục quay $y = 2$ hơn đường $y = x$.\n- Do đó, bán kính ngoài phải là $R_{\\text{ngoài}} = 2 - x^2$ và bán kính trong là $r_{\\text{trong}} = 2 - x$. Công thức đúng là:\n$$V = \\pi \\int_0^1 \\big[(2 - x^2)^2 - (2 - x)^2\\big]\\,dx = \\frac{8\\pi}{15}$$\n*(Biểu thức trong đề viết ngược thứ tự làm ra giá trị âm $-\\frac{8\\pi}{15}$.)*",
+      "rubric": [
+        { "id": "q5-r1", "criterion": "Kết luận chính xác là SAI", "points": 0.25 },
+        { "id": "q5-r2", "criterion": "Chỉ ra đúng đường y = x^2 xa trục y = 2 hơn nên R_ngoài = 2 - x^2, r_trong = 2 - x", "points": 0.5 },
+        { "id": "q5-r3", "criterion": "Viết đúng biểu thức tích phân chuẩn và đáp số dương 8π/15", "points": 0.25 }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": ["area-between-curves", "horizontal-vs-vertical-strips"],
+      "relatedLessonId": "01-areas-between-curves",
+      "relatedSectionId": "sec-6-1-area-xy",
+      "promptMarkdown": "Tính diện tích của miền phẳng kín nằm phía trên parabol $y = x^2$ và bị chặn phía trên bởi hai đường thẳng $3y = 2x + 16$ và $y = -2x + 8$ (miền đi qua các giao điểm $(-2, 4)$, $(1, 6)$ và $(2, 4)$).",
+      "solutionMarkdown": "- **Bước 1 (Kiểm tra các biên trên từng khoảng theo $x$):**\n  - Đổi đường thẳng thứ nhất thành $y = \\frac{2}{3}x + \\frac{16}{3}$.\n  - Hai đường thẳng cắt nhau tại đỉnh trên $(1, 6)$, còn parabol $y = x^2$ cắt lần lượt hai đường thẳng tại $(-2, 4)$ và $(2, 4)$.\n  - Vì biên trên đổi tại $x = 1$, ta chia miền thành hai phần trên $[-2, 1]$ và $[1, 2]$.\n\n- **Bước 2 (Tính tích phân từng phần):**\n$$A_1 = \\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)dx = \\left[\\frac{x^2}{3} + \\frac{16}{3}x - \\frac{x^3}{3}\\right]_{-2}^{1} = \\frac{16}{3} - \\left(-\\frac{20}{3}\\right) = 12$$\n$$A_2 = \\int_{1}^{2} \\left(-2x + 8 - x^2\\right)dx = \\left[-x^2 + 8x - \\frac{x^3}{3}\\right]_{1}^{2} = \\frac{28}{3} - \\frac{20}{3} = \\frac{8}{3}$$\n\n- **Bước 3 (Kết luận):** Tổng diện tích là $A = A_1 + A_2 = 12 + \\frac{8}{3} = \\frac{44}{3}$.",
+      "rubric": [
+        { "id": "q6-r1", "criterion": "Chia đúng hai miền tại x = 1 và viết đúng biểu thức biên trên trừ biên dưới", "points": 0.5 },
+        { "id": "q6-r2", "criterion": "Tính đúng A₁ = 12 trên [-2, 1]", "points": 0.5 },
+        { "id": "q6-r3", "criterion": "Tính đúng A₂ = 8/3 trên [1, 2] và cộng ra tổng 44/3", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": ["cylindrical-shells", "disk-vs-shell"],
+      "relatedLessonId": "03-volumes-cylindrical-shells",
+      "relatedSectionId": "sec-6-3-shells",
+      "promptMarkdown": "Dùng **phương pháp vỏ hình trụ** để tính thể tích khối tròn xoay thu được khi quay miền giới hạn bởi parabol $y = 4x - x^2$ và đường thẳng $y = x$ quanh trục tung $Oy$.",
+      "solutionMarkdown": "- **Bước 1 (Tìm cận tích phân):** Giải phương trình hoành độ giao điểm $4x - x^2 = x \\iff x^2 - 3x = 0 \\iff x = 0$ hoặc $x = 3$.\n- Trên đoạn $[0, 3]$, $4x - x^2 \\ge x$.\n- **Bước 2 (Thiết lập công thức Vỏ hình trụ quanh $Oy$):** Với mỗi dải đứng tại hoành độ $x \\in [0, 3]$, vỏ trụ có bán kính $r = x$, chu vi $2\\pi x$, và chiều cao $h = (4x - x^2) - x = 3x - x^2$:\n$$V = \\int_0^3 2\\pi x (3x - x^2)\\,dx = 2\\pi \\int_0^3 (3x^2 - x^3)\\,dx$$\n- **Bước 3 (Tính tích phân):**\n$$V = 2\\pi \\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = 2\\pi \\left(27 - \\frac{81}{4}\\right) = 2\\pi \\cdot \\frac{27}{4} = \\frac{27\\pi}{2}$$",
+      "rubric": [
+        { "id": "q7-r1", "criterion": "Tìm đúng giao điểm x = 0 và x = 3", "points": 0.25 },
+        { "id": "q7-r2", "criterion": "Lập đúng tích phân vỏ trụ 2πx(3x - x^2) trên [0, 3]", "points": 0.5 },
+        { "id": "q7-r3", "criterion": "Tính nguyên hàm và kết luận chính xác V = 27π/2", "points": 0.75 }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": ["leaking-bucket-rocket", "cable-lifting-work", "mechanical-work"],
+      "relatedLessonId": "04-work-applications",
+      "relatedSectionId": "sec-6-4-cables-pumping",
+      "promptMarkdown": "Một gầu nước nặng $10\\text{ kg}$ bị rò rỉ được kéo từ mặt đất lên độ cao $12\\text{ m}$ với vận tốc không đổi nhờ một sợi dây thừng có khối lượng phân bố đều $0.8\\text{ kg/m}$. Ban đầu gầu chứa $36\\text{ kg}$ nước, nhưng nước rò rỉ với tốc độ không đổi theo độ cao và chảy hết đúng lúc gầu lên tới $12\\text{ m}$. Lấy $g = 9.8\\text{ m/s}^2$, tính tổng công cơ học đã thực hiện.",
+      "solutionMarkdown": "- Chọn trục tọa độ $y$ thẳng đứng hướng lên với $y = 0$ tại mặt đất ($0 \\le y \\le 12$).\n- **Bước 1 (Biểu diễn khối lượng các thành phần tại độ cao $y$):**\n  - Khối lượng vỏ gầu không đổi: $m_{\\text{gầu}} = 10\\text{ kg}$.\n  - Vì nước chảy hết đều trên quãng đường $12\\text{ m}$ (vận tốc kéo không đổi nên tốc độ rò rỉ đều theo thời gian tương đương đều theo độ cao $y$), khối lượng nước còn lại ở độ cao $y$ là:\n$$m_{\\text{nước}}(y) = 36\\left(1 - \\frac{y}{12}\\right) = 36 - 3y\\ (\\text{kg})$$\n  - Đoạn dây thừng chưa kéo qua điểm treo ở độ cao $y$ còn dài $(12 - y)\\text{ m}$, có khối lượng:\n$$m_{\\text{dây}}(y) = 0.8(12 - y) = 9.6 - 0.8y\\ (\\text{kg})$$\n- **Bước 2 (Tổng lực nâng tại độ cao $y$):**\n$$m(y) = 10 + (36 - 3y) + (9.6 - 0.8y) = 55.6 - 3.8y\\ (\\text{kg}) \\implies F(y) = 9.8(55.6 - 3.8y)\\ (\\text{N})$$\n- **Bước 3 (Tính công thực hiện):**\n$$W = \\int_0^{12} 9.8(55.6 - 3.8y)\\,dy = 9.8\\Big[55.6y - 1.9y^2\\Big]_0^{12} = 9.8(667.2 - 273.6) = 9.8 \\times 393.6 = 3857.28\\text{ J}$$",
+      "rubric": [
+        { "id": "q8-r1", "criterion": "Viết đúng khối lượng nước còn lại theo độ cao: 36 - 3y", "points": 0.5 },
+        { "id": "q8-r2", "criterion": "Tính đúng khối lượng đoạn dây còn treo: 0.8(12 - y)", "points": 0.5 },
+        { "id": "q8-r3", "criterion": "Thiết lập đúng hàm lực nâng F(y) = 9.8(55.6 - 3.8y)", "points": 0.5 },
+        { "id": "q8-r4", "criterion": "Tính đúng tích phân và đáp số 3857.28 J", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": ["average-value", "mvt-integrals", "ftc-connection"],
+      "relatedLessonId": "05-average-value-mvt",
+      "relatedSectionId": "sec-6-5-average-mvt",
+      "promptMarkdown": "Cho hàm số $f$ liên tục trên $[a, b]$ và ký hiệu giá trị trung bình của $f$ trên một đoạn $[u, v]$ là $f_{\\text{avg}}[u, v] = \\frac{1}{v - u}\\int_u^v f(x)\\,dx$. Chứng minh rằng:\n\n1. **(1.0 điểm)** Với mọi $a < c < b$, ta luôn có:\n$$f_{\\text{avg}}[a, b] = \\frac{c - a}{b - a} f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a} f_{\\text{avg}}[c, b]$$\n\n2. **(1.0 điểm)** Giới hạn bên phải $\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = f(a)$.",
+      "solutionMarkdown": "- **Ý 1 (Tổ hợp lồi trên hai đoạn con):** Theo tính chất cộng đoạn của tích phân xác định với $a < c < b$:\n$$\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$$\nTừ định nghĩa giá trị trung bình suy ra $\\int_a^c f(x)\\,dx = (c - a)f_{\\text{avg}}[a, c]$ và $\\int_c^b f(x)\\,dx = (b - c)f_{\\text{avg}}[c, b]$. Chia cả hai vế cho $(b - a) > 0$ thu được:\n$$f_{\\text{avg}}[a, b] = \\frac{1}{b - a}\\int_a^b f(x)\\,dx = \\frac{c - a}{b - a}f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a}f_{\\text{avg}}[c, b]$$\n\n- **Ý 2 (Giới hạn khi $t \\to a^+$):**\n  - Xét với mọi $t \\in (a, b]$. Vì $f$ liên tục trên đoạn đóng $[a, t]$, áp dụng Định lý Giá trị Trung bình cho Tích phân, tồn tại $c_t \\in [a, t]$ sao cho:\n$$f_{\\text{avg}}[a, t] = f(c_t)$$\n  - Khi $t \\to a^+$, từ bất đẳng thức $a \\le c_t \\le t$ và Định lý Kẹp suy ra $\\lim_{t \\to a^+} c_t = a$.\n  - Do $f$ liên tục tại $a$, ta có:\n$$\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = \\lim_{t \\to a^+} f(c_t) = f(a)$$",
+      "rubric": [
+        { "id": "q9-r1", "criterion": "Ý 1: Tách đúng tích phân tại c và thay tích phân bằng độ dài nhân f_avg", "points": 0.5 },
+        { "id": "q9-r2", "criterion": "Ý 1: Chia hai vế cho (b - a) suy ra đúng đẳng thức cần chứng minh", "points": 0.5 },
+        { "id": "q9-r3", "criterion": "Ý 2: Áp dụng Định lý Giá trị Trung bình cho Tích phân tìm được c_t ∈ [a, t] với f_avg[a,t] = f(c_t)", "points": 0.5 },
+        { "id": "q9-r4", "criterion": "Ý 2: Dùng Định lý Kẹp c_t → a+ kết hợp tính liên tục của f tại a để kết luận bằng f(a)", "points": 0.5 }
+      ]
+    }
+  ]
+}

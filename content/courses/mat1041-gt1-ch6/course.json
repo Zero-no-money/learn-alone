@@ -1,0 +1,162 @@
+{
+  "id": "mat1041-gt1-ch6",
+  "code": "MAT1041",
+  "title": "Giải tích 1 — Chương 6: Các ứng dụng của tích phân",
+  "themeKey": "emerald",
+  "credits": 4,
+  "semester": "",
+  "description": "",
+  "sourcePdfs": [
+    {
+      "filename": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pagesCount": 71,
+      "addedAt": "2026-12-18"
+    },
+    {
+      "filename": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pagesCount": 3,
+      "addedAt": "2026-12-18"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-stewart-ch6",
+      "title": "Calculus: Early Transcendentals (Chapter 6: Applications of Integration)",
+      "authorOrOrg": "James Stewart — Cengage Learning",
+      "url": "https://www.stewartcalculus.com/",
+      "note": "Giáo trình gốc cho toàn bộ nội dung diện tích giữa hai đường cong, thể tích theo lát cắt, vòng đệm, vỏ hình trụ, công cơ học và giá trị trung bình của hàm số."
+    },
+    {
+      "id": "ref-mit1801-ch6",
+      "title": "MIT 18.01SC Single Variable Calculus (Unit 3, Lectures 22–23: Volumes by Disks/Shells, Work & Average Value)",
+      "authorOrOrg": "Prof. David Jerison — MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "note": "Cách tiếp cận tổng Riemann qua lát cắt, vỏ trụ, bơm chất lỏng, Định luật Hooke và ý nghĩa hình học của giá trị trung bình."
+    },
+    {
+      "id": "ref-pauls-ch6",
+      "title": "Paul's Online Math Notes: Calculus I (Applications of Integrals)",
+      "authorOrOrg": "Prof. Paul Dawkins — Lamar University",
+      "url": "https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx",
+      "note": "Tổng hợp phương pháp dịch chuyển trục quay cho vòng đệm và vỏ hình trụ kèm bài toán kéo dây, bơm bể."
+    }
+  ],
+  "coverageMap": [
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 1–14",
+      "topic": "Diện tích miền nằm giữa hai đường cong theo biến x, dạng tham số, đổi dấu biên |f(x) - g(x)|, tích phân theo biến y và chia miền 3 đường cong",
+      "lessonId": "01-areas-between-curves",
+      "sectionId": "sec-6-1-area-xy"
+    },
+    {
+      "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pageRange": "tr. 1 (Câu 1–2)",
+      "topic": "Bài tập tính diện tích miền phẳng theo x hoặc y (đường thẳng, parabol, lượng giác, hàm mũ, phân thức)",
+      "lessonId": "01-areas-between-curves",
+      "sectionId": "sec-6-1-area-xy"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 15–17",
+      "topic": "Ứng dụng diện tích giữa hai đồ thị vận tốc (khoảng cách giữa hai xe bằng Quy tắc Điểm giữa) và đường cong sinh bệnh học",
+      "lessonId": "01-areas-between-curves",
+      "sectionId": "sec-6-1-area-applications"
+    },
+    {
+      "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pageRange": "tr. 1 (Câu 3)",
+      "topic": "Đọc và biện luận vị trí tương đối, khoảng cách giữa hai xe từ đồ thị vận tốc",
+      "lessonId": "01-areas-between-curves",
+      "sectionId": "sec-6-1-area-applications"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 18–29",
+      "topic": "Định nghĩa thể tích lát cắt A(x), phương pháp đĩa tròn quay quanh Ox/Oy, phương pháp vòng đệm và trục quay dịch chuyển (y = 2, x = -1)",
+      "lessonId": "02-volumes-slicing-disk-washer",
+      "sectionId": "sec-6-2-disk-washer"
+    },
+    {
+      "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pageRange": "tr. 2 (Câu 4)",
+      "topic": "Bài tập thể tích khối tròn xoay bằng đĩa tròn hoặc vòng đệm quanh trục Ox và trục Oy",
+      "lessonId": "02-volumes-slicing-disk-washer",
+      "sectionId": "sec-6-2-disk-washer"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 30–33",
+      "topic": "Thể tích vật thể không tròn xoay có thiết diện biết trước (đáy tròn thiết diện tam giác đều, hình chóp đáy vuông, hình nêm trụ tròn)",
+      "lessonId": "02-volumes-slicing-disk-washer",
+      "sectionId": "sec-6-2-known-cross-sections"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 34–43",
+      "topic": "Phương pháp vỏ hình trụ quay quanh trục đứng và trục ngang, áp dụng cho đường cong bậc ba, mũ và trục dịch chuyển x = 2",
+      "lessonId": "03-volumes-cylindrical-shells",
+      "sectionId": "sec-6-3-shells"
+    },
+    {
+      "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pageRange": "tr. 2 (Câu 5)",
+      "topic": "Bài tập dùng phương pháp vỏ hình trụ quay quanh trục Oy",
+      "lessonId": "03-volumes-cylindrical-shells",
+      "sectionId": "sec-6-3-shells"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 44–46",
+      "topic": "So sánh chiến lược chọn Đĩa/Vòng đệm hay Vỏ hình trụ (cùng miền quay quanh trục x = -1)",
+      "lessonId": "03-volumes-cylindrical-shells",
+      "sectionId": "sec-6-3-method-choice"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 47–52",
+      "topic": "Công cơ học lực không đổi, hệ đơn vị SI vs hệ Anh, công lực biến thiên W = ∫ f(x) dx và Định luật Hooke cho lò xo",
+      "lessonId": "04-work-applications",
+      "sectionId": "sec-6-4-work-hooke"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 53–56",
+      "topic": "Bài toán kéo dây cáp thẳng đứng (toàn phần và một đoạn) và bài toán bơm nước ra khỏi bể hình nón ngược",
+      "lessonId": "04-work-applications",
+      "sectionId": "sec-6-4-cables-pumping"
+    },
+    {
+      "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pageRange": "tr. 2 (Câu 6–11)",
+      "topic": "Bài tập nâng xích, tên lửa tiêu hao nhiên liệu, gầu nước rò rỉ kèm dây kéo, bơm bể bơi tròn và bể cá hộp chữ nhật",
+      "lessonId": "04-work-applications",
+      "sectionId": "sec-6-4-cables-pumping"
+    },
+    {
+      "pdfFile": "Chuong6_Ung_dung_tich_phan.pdf",
+      "pageRange": "tr. 57–71",
+      "topic": "Giá trị trung bình của hàm số, Định lý Giá trị Trung bình cho Tích phân, hệ quả liên hệ Định lý Cơ bản Tích phân và bảng ôn tập cuối chương",
+      "lessonId": "05-average-value-mvt",
+      "sectionId": "sec-6-5-average-mvt"
+    },
+    {
+      "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_6.pdf",
+      "pageRange": "tr. 3 (Câu 12–13)",
+      "topic": "Chứng minh đẳng thức tổ hợp lồi f_avg[a, b] và giới hạn lim_{t->a+} f_avg[a, t] = f(a)",
+      "lessonId": "05-average-value-mvt",
+      "sectionId": "sec-6-5-average-mvt"
+    }
+  ],
+  "lessonOrder": [
+    "01-areas-between-curves",
+    "02-volumes-slicing-disk-washer",
+    "03-volumes-cylindrical-shells",
+    "04-work-applications",
+    "05-average-value-mvt"
+  ],
+  "examIds": [
+    "01-chapter6-uet-exam"
+  ],
+  "defaultMode": "scannable"
+}

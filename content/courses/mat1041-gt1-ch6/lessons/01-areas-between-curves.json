@@ -1,0 +1,145 @@
+{
+  "id": "01-areas-between-curves",
+  "courseId": "mat1041-gt1-ch6",
+  "title": "Bài 1: Diện tích hình phẳng giữa hai đường cong",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Thiết lập chính xác tích phân tính diện tích miền phẳng giới hạn bởi hai hay nhiều đường cong theo biến x hoặc biến y.",
+    "Nhận biết khi nào hai đường cong đổi vị trí biên trên/dưới để tách cận hoặc dùng trị tuyệt đối |f(x) - g(x)|.",
+    "Vận dụng diện tích giữa hai đồ thị vận tốc để giải bài toán quãng đường chênh lệch và ước lượng bằng Quy tắc Điểm giữa."
+  ],
+  "sections": [
+    {
+      "id": "sec-6-1-area-xy",
+      "title": "6.1. Tích phân tính diện tích theo biến x, biến y & dạng tham số",
+      "conceptTags": ["area-between-curves", "horizontal-vs-vertical-strips", "parametric-area"],
+      "blocks": [
+        {
+          "id": "b-6-1-area-formula",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Công thức tổng quát: Diện tích theo biến $x$, biến $y$ & đường cong tham số\n\n- **Bản chất:** Chia miền phẳng thành vô số dải hình chữ nhật siêu mảnh có chiều rộng $\\Delta x$ (dải đứng) hoặc $\\Delta y$ (dải ngang) rồi lấy giới hạn tổng Riemann.\n- **Công thức cốt lõi (theo $x$ và theo $y$):**\n\n$$A = \\int_a^b \\big|f(x) - g(x)\\big|\\,dx = \\int_a^b \\big(y_{\\text{trên}} - y_{\\text{dưới}}\\big)\\,dx$$\n\n$$A = \\int_c^d \\big|x_R(y) - x_L(y)\\big|\\,dy = \\int_c^d \\big(x_{\\text{phải}} - x_{\\text{trái}}\\big)\\,dy$$\n\n- **Trường hợp biên cho ở dạng tham số** $x = \\varphi(t),\\ y = \\psi(t)$ với $a = \\varphi(t_1),\\ b = \\varphi(t_2)$ và $\\varphi, \\psi, \\varphi'$ liên tục trên $[t_1, t_2]$:\n\n$$A = \\int_a^b \\big|y(x)\\big|\\,dx = \\int_{t_1}^{t_2} \\big|\\psi(t)\\,\\varphi'(t)\\big|\\,dt$$\n\n<details>\n<summary>Xem dẫn xuất từ tổng Riemann & quy tắc đổi biến chọn trục</summary>\n\n- **Dẫn xuất tổng Riemann:** Chia $[a, b]$ thành $n$ đoạn rộng $\\Delta x$. Mỗi dải chữ nhật thứ $i$ cao $\\big|f(x_i^*) - g(x_i^*)\\big|$ nên tổng diện tích xấp xỉ $\\sum_{i=1}^n \\big|f(x_i^*) - g(x_i^*)\\big|\\Delta x$. Khi $n \\to \\infty$, giới hạn chính là tích phân xác định.\n- **Quy tắc chọn dải đứng hay dải ngang:** Nếu một đường biên dưới (hoặc trên) đổi công thức làm miền phải cắt thành nhiều tích phân theo $x$, nhưng mỗi đường ngang cắt biên trái và biên phải chỉ theo **một công thức duy nhất suốt từ $y=c$ đến $y=d$**, hãy tích phân theo $y$ để giảm xuống còn $1$ tích phân.\n\n</details>\n\n- **Thuật toán giải nhanh (4 bước chọn biến và tính diện tích):**\n  1. **Tìm toàn bộ giao điểm** giữa các đường cong bằng cách giải phương trình hoành độ (hoặc tung độ) giao điểm, sắp xếp cận tăng dần.\n  2. **Vẽ phác đồ thị và kẻ dải mẫu:** Nếu đường trên và đường dưới không đổi biểu thức ⇒ tích phân theo $x$; nếu biên trái $x_L(y)$ và biên phải $x_R(y)$ cố định ⇒ tích phân theo $y$.\n  3. **Tách cận khi cắt nhau bên trong khoảng:** Giải $f(x) = g(x)$ tìm nghiệm $c \\in (a, b)$ để bỏ dấu giá trị tuyệt đối trên từng khoảng con.\n  4. **Tính nguyên hàm và kiểm tra dấu:** Diện tích luôn là số dương; nếu tính ra số âm, bạn đã đặt nhầm biên trên trừ biên dưới (hoặc biên phải trừ biên trái).\n- **Ví dụ đặc trưng [Mức 1: Miền đổi vị trí trên/dưới]:** Tính diện tích miền giới hạn bởi $y = \\cos x$, $y = \\sin x$, $x = 0$ và $x = \\frac{\\pi}{2}$.\n  - Giao điểm trong $[0, \\frac{\\pi}{2}]$: $\\cos x = \\sin x \\iff x = \\frac{\\pi}{4}$.\n  - Trên $[0, \\frac{\\pi}{4}]$, $\\cos x \\ge \\sin x$; trên $[\\frac{\\pi}{4}, \\frac{\\pi}{2}]$, $\\sin x \\ge \\cos x$. Do tính đối xứng qua $x = \\frac{\\pi}{4}$:\n\n$$A = \\int_0^{\\pi/4} (\\cos x - \\sin x)\\,dx + \\int_{\\pi/4}^{\\pi/2} (\\sin x - \\cos x)\\,dx = 2\\big[\\sin x + \\cos x\\big]_0^{\\pi/4} = 2\\sqrt{2} - 2$$\n\n- **Ví dụ đặc trưng [Mức 2: Chọn biến y thay cho biến x]:** Tính diện tích miền giới hạn bởi đường thẳng $y = x - 1$ và parabol $y^2 = 2x + 6$.\n  - Đổi sang hàm theo $y$: biên phải $x_R(y) = y + 1$, biên trái $x_L(y) = \\frac{1}{2}y^2 - 3$.\n  - Tìm giao điểm theo $y$: $\\frac{1}{2}y^2 - 3 = y + 1 \\iff y^2 - 2y - 8 = 0 \\iff y = -2$ hoặc $y = 4$.\n\n$$A = \\int_{-2}^{4} \\left[(y + 1) - \\left(\\frac{1}{2}y^2 - 3\\right)\\right] dy = \\left[-\\frac{y^3}{6} + \\frac{y^2}{2} + 4y\\right]_{-2}^{4} = 18$$\n\n- **Bẫy hay gặp:** Quên kiểm tra xem hai đường cong có cắt nhau bên trong đoạn $[a, b]$ hay không rồi lấy $\\int_a^b [f(x) - g(x)]\\,dx$ trực tiếp, khiến phần diện tích âm và dương tự triệt tiêu lẫn nhau!"
+        },
+        {
+          "id": "b-6-1-three-curves",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-stewart-ch6", "ref-pauls-ch6"],
+          "markdown": "### Công cụ giải nhanh: Miền bao bởi ba đường cong trở lên\n\n- **Bản chất:** Khi miền phẳng được tạo bởi từ $3$ đường cong trở lên (như hai đường thẳng cắt một parabol hay đường hyperbol), biên trên hoặc biên dưới sẽ chuyển từ đường này sang đường khác tại điểm giao ở giữa.\n- **Thuật toán giải nhanh:**\n  1. Giải tất cả các cặp phương trình giao điểm để xác định đầy đủ các đỉnh của miền kín.\n  2. Chiếu các đỉnh xuống trục $Ox$ (hoặc $Oy$) để chia đoạn tích phân thành các khoảng con mà trên mỗi khoảng chỉ có đúng $1$ đường trên và $1$ đường dưới.\n  3. Cộng diện tích các miền con để được kết quả cuối cùng.\n- **Ví dụ đặc trưng [Mức 2: Miền tam giác cong giới hạn bởi 3 đường]:** Tính diện tích miền $S$ giới hạn bởi parabol $y = x^2$ và hai đường thẳng $3y = 2x + 16$, $y = -2x + 8$.\n  - Tìm các đỉnh giao điểm: $y=x^2$ cắt $y=\\frac{2}{3}x+\\frac{16}{3}$ tại $(-2, 4)$ (và loại $(8/3, 64/9)$ nằm ngoài); $y=x^2$ cắt $y=-2x+8$ tại $(2, 4)$; hai đường thẳng cắt nhau tại $(1, 6)$.\n  - Chia tại $x = 1$ vì biên trên đổi từ đường $3y = 2x + 16$ sang đường $y = -2x + 8$:\n\n$$A = \\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)dx + \\int_{1}^{2} \\left(-2x + 8 - x^2\\right)dx = 12 + \\frac{8}{3} = \\frac{44}{3}$$\n\n- **Bẫy hay gặp:** Giải phương trình giao điểm ra $2$ nghiệm rồi lấy bừa cả đoạn dài mà không vẽ hình kiểm tra xem tại mỗi đoạn con, đường nào mới thực sự đóng kín miền."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-6-1-area-strips",
+          "title": "Minh họa Chiến lược Dải ngang (Δy) vs Dải đứng (Δx) và Đổi vị trí biên",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "So sánh Δy (1 tích phân) vs Δx (2 tích phân) cho y = x - 1 và y² = 2x + 6",
+              "badge": "A = 18",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn hướng dải cắt:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Dải ngang (dy)",
+                    "value": "1 tích phân duy nhất",
+                    "badge": "Tối ưu: biến y",
+                    "caption": "Biên phải luôn là x = y + 1, biên trái luôn là x = y²/2 - 3 trên [-2, 4].",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"134\" x2=\"332\" y2=\"134\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"140\" y1=\"22\" x2=\"140\" y2=\"214\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 254 34 Q 56 134 254 198\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><line x1=\"74\" y1=\"194\" x2=\"272\" y2=\"28\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" class=\"svg-draw\"/><rect x=\"104\" y=\"84\" width=\"118\" height=\"14\" rx=\"2\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><circle cx=\"112\" cy=\"162\" r=\"3.8\" fill=\"var(--svg-au)\"/><circle cx=\"244\" cy=\"52\" r=\"3.8\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"164\" y=\"76\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">x_R - x_L = (y+1) - (y²/2-3)</text><text x=\"232\" y=\"95\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\">Δy</text><text x=\"256\" y=\"48\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\">(5, 4)</text><text x=\"74\" y=\"174\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\">(-1, -2)</text><text x=\"180\" y=\"222\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Dải ngang: chỉ cần 1 tích phân từ y = -2 đến y = 4</text></g></svg>"
+                  },
+                  {
+                    "label": "Dải đứng (dx)",
+                    "value": "Tách 2 miền A₁ + A₂",
+                    "badge": "Phải chia tại x = -1",
+                    "caption": "Biên dưới đổi từ -√(2x+6) trên [-3,-1] sang x-1 trên [-1,5].",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"134\" x2=\"332\" y2=\"134\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"140\" y1=\"22\" x2=\"140\" y2=\"214\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"112\" y1=\"42\" x2=\"112\" y2=\"198\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M 254 34 Q 56 134 254 198\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/><line x1=\"74\" y1=\"194\" x2=\"272\" y2=\"28\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><rect x=\"84\" y=\"106\" width=\"12\" height=\"56\" rx=\"1.5\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.3\"/><rect x=\"176\" y=\"72\" width=\"14\" height=\"64\" rx=\"1.5\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.3\"/><g class=\"svg-fade\"><text x=\"88\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\">A₁</text><text x=\"183\" y=\"62\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\">A₂</text><text x=\"108\" y=\"208\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-v)\" text-anchor=\"middle\">x = -1</text><text x=\"180\" y=\"222\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Dải đứng: A = A₁[-3,-1] + A₂[-1,5] dài hơn</text></g></svg>"
+                  },
+                  {
+                    "label": "3 đường cong",
+                    "value": "ln(2) (y = x, 1/x, x/4)",
+                    "badge": "Đổi biên tại x = 1",
+                    "caption": "Biên trên chuyển từ y = x sang y = 1/x tại (1, 1); hai cách cho cùng kết quả ln 2.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"184\" x2=\"328\" y2=\"184\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"56,184 156,74 266,138\" fill=\"var(--svg-plane-fill-a)\"/><line x1=\"56\" y1=\"184\" x2=\"198\" y2=\"28\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/><path d=\"M 118 34 Q 160 112 308 158\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><line x1=\"56\" y1=\"184\" x2=\"316\" y2=\"128\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/><line x1=\"156\" y1=\"74\" x2=\"156\" y2=\"184\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"156\" cy=\"74\" r=\"4\" fill=\"var(--svg-au)\"/><circle cx=\"266\" cy=\"138\" r=\"4\" fill=\"var(--svg-v)\"/><g class=\"svg-fade\"><text x=\"122\" y=\"148\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\">A₁</text><text x=\"202\" y=\"138\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\">A₂</text><text x=\"156\" y=\"60\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\" text-anchor=\"middle\">(1, 1)</text><text x=\"272\" y=\"126\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\">(2, 1/2)</text><text x=\"180\" y=\"222\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Giao điểm (0,0), (1,1), (2,1/2) → diện tích ln 2</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Miền cắt nhau đổi vai trò biên trên/dưới: A = ∫ |cos x - sin x| dx",
+              "badge": "A = 2√2 - 2",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"178\" x2=\"328\" y2=\"178\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"62\" y1=\"24\" x2=\"62\" y2=\"202\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 62 56 Q 124 68 180 118 L 180 118 Q 124 166 62 178 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 180 118 Q 238 68 298 56 L 298 178 Q 238 166 180 118 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 62 56 Q 124 68 180 118 T 298 178\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\" class=\"svg-draw\"/><path d=\"M 62 178 Q 124 166 180 118 T 298 56\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"180\" y1=\"42\" x2=\"180\" y2=\"184\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><circle cx=\"180\" cy=\"118\" r=\"4.2\" fill=\"var(--svg-v)\"/><g class=\"svg-fade\"><text x=\"108\" y=\"122\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">A₁</text><text x=\"252\" y=\"122\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">A₂</text><text x=\"180\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">x = π/4</text><text x=\"298\" y=\"196\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">π/2</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tách cận tại x = π/4 vì cos x và sin x đổi vị trí trên/dưới</text></g></svg>"
+            }
+          ],
+          "caption": "Trực quan chọn biến tích phân và tách cận khi biên trên/dưới đổi vai trò tại điểm giao."
+        }
+      ],
+      "examTips": [
+        "**Chuyển ngay sang biến $y$** nếu thấy đề cho parabol nằm ngang dạng $x = ay^2 + by + c$ hoặc nếu dùng biến $x$ phải tách thành $2$ tích phân có căn thức $\\pm\\sqrt{\\dots}$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-1-area-abs",
+          "question": "Vì sao khi tính diện tích giữa $y = x^3$ và $y = x$ trên $[-1, 1]$, nếu tính $\\int_{-1}^1 (x^3 - x)\\,dx$ trực tiếp lại ra $0$ thay vì diện tích thật?",
+          "hint": "Hai đường cong cắt nhau tại $x = 0$ ở giữa đoạn $[-1, 1]$ và đổi vai trò biên trên/biên dưới.",
+          "answerMarkdown": "Vì trên $[-1, 0]$ thì $x^3 \\ge x$ (hiệu dương), còn trên $[0, 1]$ thì $x^3 \\le x$ (hiệu âm) đối xứng nhau nên tích phân không trị tuyệt đối tự triệt tiêu bằng $0$. Diện tích thật phải là $\\int_{-1}^1 |x^3 - x|\\,dx = 2\\int_0^1 (x - x^3)\\,dx = \\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-6-1-area-applications",
+      "title": "6.1b. Ý nghĩa thực tế của diện tích giữa hai đồ thị & Quy tắc Điểm giữa",
+      "conceptTags": ["velocity-difference-area", "midpoint-rule", "net-change"],
+      "blocks": [
+        {
+          "id": "b-6-1-velocity-distance",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Ứng dụng: Diện tích giữa hai đường cong vận tốc & Quy tắc Điểm giữa\n\n- **Bản chất:** Tích phân hàm vận tốc $\\int_{t_1}^{t_2} v(t)\\,dt$ là độ dịch chuyển, nên diện tích nằm giữa hai đường cong vận tốc $v_A(t)$ và $v_B(t)$ biểu diễn **khoảng cách (độ chênh quãng đường)** giữa hai chuyển động trên $[t_1, t_2]$.\n- **Công thức cốt lõi (Khoảng cách & Quy tắc Điểm giữa $M_n$):**\n\n$$\\Delta s = s_A(T) - s_B(T) = \\int_0^T \\big[v_A(t) - v_B(t)\\big]\\,dt \\approx \\Delta t \\sum_{i=1}^n \\big[v_A(\\bar{t}_i) - v_B(\\bar{t}_i)\\big]$$\n\n- Với $n$ khoảng đều trên $[a, b]$: bề rộng $\\Delta t = \\frac{b - a}{n}$ và các điểm giữa $\\bar{t}_i = a + \\left(i - \\frac{1}{2}\\right)\\Delta t$.\n- **Thuật toán giải nhanh (Đọc đồ thị vận tốc hai xe A, B):**\n  1. **So sánh quãng đường:** Xe nào có diện tích dưới đồ thị $v(t)$ tính từ $t=0$ lớn hơn thì đang **đi trước** tại thời điểm xét.\n  2. **Tìm thời điểm hai xe đi ngang nhau (song song với nhau theo vị trí):** Xác định $t^*$ sao cho phần diện tích xe A vượt xe B bằng đúng phần diện tích xe B bù lại vượt xe A.\n  3. **Ước lượng bảng số bằng Quy tắc Điểm giữa:** Chọn $\\Delta t = \\frac{b-a}{n}$, đọc giá trị hiệu $v_A(\\bar{t}_i) - v_B(\\bar{t}_i)$ tại các điểm giữa $\\bar{t}_i$, cộng lại rồi nhân $\\Delta t$ (nhớ đổi đơn vị vận tốc đồng bộ với đơn vị thời gian!).\n- **Ví dụ đặc trưng [Mức 2: Khoảng cách hai xe qua bảng số liệu]:** Hai xe A, B xuất phát cùng lúc; trên $[0, 16]$ giây, hiệu vận tốc $(v_A - v_B)$ (tính bằng $\\text{ft/s}$) tại $t = 2, 6, 10, 14$ lần lượt là $13, 23, 28, 29$. Ước tính khoảng cách giữa hai xe sau $16$ giây với $n = 4$.\n  - Chia $n = 4$ khoảng đều trên $[0, 16]$ ⇒ $\\Delta t = \\frac{16 - 0}{4} = 4\\text{ s}$, các điểm giữa là $\\bar{t}_1=2,\\ \\bar{t}_2=6,\\ \\bar{t}_3=10,\\ \\bar{t}_4=14$.\n\n$$\\Delta s \\approx \\Delta t\\big[13 + 23 + 28 + 29\\big] = 4 \\times 93 = 372\\text{ ft}$$\n\n- **Bẫy hay gặp:** Quên đổi đơn vị vận tốc (ví dụ bảng cho $\\text{mi/h}$ nhưng thời gian $t$ lại tính bằng giây, khi đó $1\\text{ mi/h} = \\frac{5280}{3600}\\text{ ft/s}$), hoặc lấy nhầm giá trị tại **đầu mút** thay vì **điểm giữa** khi dùng Quy tắc Điểm giữa."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Phân biệt trên đồ thị $v(t)$:** Điểm giao của $v_A(t)$ và $v_B(t)$ là lúc **hai xe có cùng vận tốc** (chưa chắc gặp nhau); hai xe chỉ **ngang vị trí nhau** khi diện tích dưới $v_A$ bằng diện tích dưới $v_B$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-1-velocity-diff",
+          "question": "Hai xe xuất phát cùng lúc từ một vị trí với vận tốc $v_A(t) > v_B(t)$ trên $(0, 1)$ và $v_B(t) > v_A(t)$ trên $(1, 2)$. Tại $t = 1$, hai xe đã gặp lại nhau chưa?",
+          "hint": "Diện tích miền giữa $v_A$ và $v_B$ trên $[0, 1]$ chính là quãng đường xe A đang dẫn trước xe B.",
+          "answerMarkdown": "Chưa. Tại $t = 1$, hai xe chỉ mới **cùng vận tốc**, lúc này khoảng cách xe A dẫn trước xe B đạt **cực đại** đúng bằng $\\int_0^1 [v_A(t) - v_B(t)]\\,dt > 0$. Phải đến sau $t=1$, khi phần diện tích xe B chạy nhanh hơn bù đủ khoảng dẫn này thì hai xe mới gặp nhau."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Chiến lược tính diện tích hình phẳng",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Tích phân theo $x$**",
+        "$A = \\int_a^b (y_{\\text{trên}} - y_{\\text{dưới}})\\,dx$, cắt dải đứng $\\Delta x$.",
+        "Đường cong viết gọn dạng $y = f(x)$ và biên trên/dưới không đổi công thức trên $[a, b]$."
+      ],
+      [
+        "**Tích phân theo $y$**",
+        "$A = \\int_c^d (x_{\\text{phải}} - x_{\\text{trái}})\\,dy$, cắt dải ngang $\\Delta y$.",
+        "Parabol ngang $x = g(y)$ (ví dụ $y^2 = 2x + 6$), hoặc chia biến $x$ phải tách nhiều tích phân nhưng biến $y$ chỉ cần $1$ tích phân."
+      ],
+      [
+        "**Tích phân có $|f(x) - g(x)|$**",
+        "Hai đường cong cắt nhau bên trong $(a, b)$ làm đổi biên trên/dưới.",
+        "Giải $f(x) = g(x)$ tìm giao điểm trong $(a, b)$ rồi tách từng khoảng con dấu cố định."
+      ],
+      [
+        "**Đường cong tham số**",
+        "$A = \\int_{t_1}^{t_2} |\\psi(t)\\,\\varphi'(t)|\\,dt$ với $a=\\varphi(t_1),\\ b=\\varphi(t_2)$.",
+        "Biên cho bởi $x = \\varphi(t),\\ y = \\psi(t)$; đổi cả vi phân $dx = \\varphi'(t)\\,dt$ lẫn cận theo $t$."
+      ]
+    ]
+  }
+}

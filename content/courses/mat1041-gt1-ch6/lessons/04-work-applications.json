@@ -1,0 +1,145 @@
+{
+  "id": "04-work-applications",
+  "courseId": "mat1041-gt1-ch6",
+  "title": "Bài 4: Tính Công cơ học, Định luật Hooke, Kéo dây & Bơm chất lỏng",
+  "summary": "",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Phân biệt chuẩn xác đơn vị lực và khối lượng trong hệ SI (kg, N, J) so với hệ Anh (lb, ft, ft-lb).",
+    "Áp dụng Định luật Hooke f(x) = kx tính công kéo giãn/nén lò xo và công lực biến thiên tổng quát.",
+    "Thiết lập tích phân công cho bài toán kéo dây cáp/xích, vật thay đổi khối lượng (tên lửa, gầu nước rò rỉ) và bơm chất lỏng ra khỏi bể."
+  ],
+  "sections": [
+    {
+      "id": "sec-6-4-work-hooke",
+      "title": "6.4. Công cơ học, Hệ đơn vị & Định luật Hooke",
+      "conceptTags": ["mechanical-work", "hookes-law", "si-vs-imperial"],
+      "blocks": [
+        {
+          "id": "b-6-4-work-hooke-core",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Công thức cốt lõi: Công lực biến thiên & Định luật Hooke\n\n- **Bản chất:** Công bằng lực nhân quãng đường ($W = Fd$); khi lực $f(x)$ thay đổi theo vị trí $x$, ta cộng công vi phân $f(x_i^*)\\Delta x$ trên từng đoạn siêu nhỏ.\n- **Công thức cốt lõi & Quy đổi đơn vị:**\n\n$$W = \\int_a^b f(x)\\,dx \\qquad \\text{với Định luật Hooke: } f(x) = k\\,x$$\n\n- **Khác biệt đơn vị SI và hệ Anh (rất hay bẫy):**\n  - **Hệ SI:** Đề cho **khối lượng $m$ (kg)** ⇒ phải nhân gia tốc trọng trường $g = 9.8\\text{ m/s}^2$ để thành lực $F = m g$ (Newton), công có đơn vị **Joule ($\\text{J} = \\text{N}\\cdot\\text{m}$)**.\n  - **Hệ Anh:** Đề cho **trọng lượng $F$ (pound / $\\text{lb}$)** — đây **đã là lực** nên **KHÔNG nhân với $g$**; công có đơn vị **$\\text{ft-lb}$** ($1\\text{ ft-lb} \\approx 1.36\\text{ J}$).\n- **Thuật toán giải nhanh bài toán Lò xo (Định luật Hooke):**\n  1. **Quy về độ giãn $x$ so với chiều dài tự nhiên $L_0$:** Đặt $x = L - L_0$ (đổi $\\text{cm}$ sang $\\text{m}$ trước khi tích phân nếu tính ra Joule).\n  2. **Tìm hằng số lò xo $k$:** Từ lực giữ $F_0$ ở độ giãn $x_0$, giải $k = \\frac{F_0}{x_0}$ (hoặc từ công đã cho $W_0 = \\int_{x_1}^{x_2} kx\\,dx$).\n  3. **Lấy tích phân công dịch chuyển:** $W = \\int_{x_{\\text{đầu}}}^{x_{\\text{cuối}}} kx\\,dx = \\frac{1}{2}k(x_{\\text{cuối}}^2 - x_{\\text{đầu}}^2)$.\n- **Ví dụ đặc trưng [Mức 1: Công lò xo kéo tiếp từ vị trí đã giãn]:** Cần lực $40\\text{ N}$ để giữ một lò xo bị giãn từ chiều dài tự nhiên $10\\text{ cm}$ đến $15\\text{ cm}$. Tính công cần thiết để kéo lò xo từ $15\\text{ cm}$ đến $18\\text{ cm}$.\n  - Độ giãn khi lực bằng $40\\text{ N}$: $x_0 = 15 - 10 = 5\\text{ cm} = 0.05\\text{ m}$.\n  - Tìm $k$: $0.05\\,k = 40 \\implies k = \\frac{40}{0.05} = 800\\text{ N/m} \\implies f(x) = 800x$.\n  - Kéo từ $15\\text{ cm}$ ($x = 0.05\\text{ m}$) đến $18\\text{ cm}$ ($x = 0.08\\text{ m}$):\n\n$$W = \\int_{0.05}^{0.08} 800x\\,dx = 400\\Big[(0.08)^2 - (0.05)^2\\Big] = 1.56\\text{ J}$$\n\n- **Bẫy hay gặp:** Quên trừ chiều dài tự nhiên $L_0$ (đặt cận $0.15 \\to 0.18$ thay vì $0.05 \\to 0.08$), hoặc dùng đơn vị $\\text{cm}$ trực tiếp rồi ghi đáp số là Joule (sai lệch $100$ lần)!"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Kiểm tra đơn vị ngay ở dòng đầu tiên:** Nếu đề viết $\\text{kg}$ hoặc $\\text{kg/m}^3$ ⇒ nhớ nhân $g = 9.8$; nếu viết $\\text{lb}$ hoặc $\\text{lb/ft}^3$ ⇒ tuyệt đối **không** nhân thêm $g$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-4-units-hooke",
+          "question": "Một vật nặng $20\\text{ lb}$ được nhấc thẳng đứng lên cao $6\\text{ ft}$. Vì sao công là $20 \\times 6 = 120\\text{ ft-lb}$ mà không nhân thêm $9.8$ hay $32.2$?",
+          "hint": "Phân biệt khái niệm khối lượng (mass) trong hệ SI và trọng lượng (weight/force) trong hệ Anh.",
+          "answerMarkdown": "Vì trong hệ đo lường Anh, pound ($\\text{lb}$) đã là **đơn vị lực (trọng lượng)** sẵn có $F = 20\\text{ lb}$, chứ không phải khối lượng. Chỉ khi đề cho **khối lượng** theo kilôgam ($\\text{kg}$) mới phải đổi sang lực bằng $F = m g$."
+        }
+      ]
+    },
+    {
+      "id": "sec-6-4-cables-pumping",
+      "title": "6.4b. Kéo dây cáp, Vật đổi khối lượng & Bơm chất lỏng khỏi bể",
+      "conceptTags": ["cable-lifting-work", "leaking-bucket-rocket", "tank-pumping-work"],
+      "blocks": [
+        {
+          "id": "b-6-4-cables-rockets",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Công cụ giải: Kéo dây cáp, Tên lửa tiêu hao nhiên liệu & Gầu nước rò rỉ\n\n- **Bản chất:** Mọi phần tử của dây cáp ở độ sâu khác nhau phải di chuyển những quãng đường khác nhau, hoặc khối lượng vật thay đổi liên tục theo độ cao $y$, nên phải tích phân $(Lực\\text{ tại vị trí }y) \\times dy$ hoặc $(Trọng\\text{ lượng lát }\\Delta x) \\times (Quãng\\text{ đường nâng})$.\n- **3 mô hình tích phân chuẩn (chọn trục $x$ hướng xuống hoặc $y$ hướng lên rõ ràng):**\n  1. **Kéo dây cáp thẳng đứng dài $L$, mật độ $\\lambda$ (lực/độ dài):** Chia cáp thành lát $\\Delta x$ ở độ sâu $x$ tính từ đỉnh; mỗi lát nặng $\\lambda\\,\\Delta x$ và đi lên quãng đường $x$:\n     - Kéo toàn bộ cáp lên đỉnh: $W = \\int_0^L \\lambda\\,x\\,dx = \\frac{1}{2}\\lambda L^2$.\n     - Nếu chỉ kéo đoạn $a$ trên cùng lên đỉnh (phần dài $L - a$ phía dưới cùng đi lên đều đoạn $a$): $W = \\int_0^a \\lambda\\,x\\,dx + (L - a)\\lambda \\cdot a$.\n  2. **Nâng đầu xích từ mặt đất hoặc gập đôi xích treo trần:** Tính toán phần xích thực sự được nâng lên độ cao $x$: một sợi xích $L$ nằm trên mặt đất nâng $1$ đầu lên cao $h$ chỉ nâng đoạn dài $h$ (từ $0$ đến $h$, mỗi lát tại $x$ lên cao $x$, tức $\\int_0^h \\lambda\\,x\\,dx$). Một sợi xích dài $L$ treo trần nâng đầu dưới lên ngang đầu trên chỉ nâng nửa dưới $[L/2, L]$ đi quãng đường $2x - L$ (với $x$ từ trần xuống) hoặc tích phân trực tiếp từ điểm giữa đến đáy.\n  3. **Tên lửa / Gầu nước rò rỉ (khối lượng biến thiên theo độ cao $y$):** Biểu diễn tổng khối lượng $m(y)$ đang treo tại độ cao $y$ (gồm gầu + nước còn lại + đoạn dây treo chưa kéo hết), rồi tích phân lực theo vi phân độ dịch chuyển:\n\n$$W = \\int_0^H F(y)\\,dy = \\int_0^H m(y)\\,g\\,dy$$\n\n- **Ví dụ đặc trưng [Mức 2: Kéo cáp từng phần & Gầu nước rò rỉ kèm dây kéo]:**\n  - **(a) Sợi cáp nặng $200\\text{ lb}$ dài $100\\text{ ft}$ ($\\lambda = 2\\text{ lb/ft}$) treo từ đỉnh tòa nhà:**\n    - Kéo toàn bộ lên đỉnh: $W = \\int_0^{100} 2x\\,dx = 10\\,000\\text{ ft-lb}$.\n    - Chỉ kéo $20\\text{ ft}$ cáp lên đỉnh: $20\\text{ ft}$ trên cùng kéo lên tiêu tốn $W_1 = \\int_0^{20} 2x\\,dx = 400\\text{ ft-lb}$; $80\\text{ ft}$ cáp phía dưới nặng $160\\text{ lb}$ đều được nâng cùng đoạn $20\\text{ ft}$ nên $W_2 = 160 \\times 20 = 3200\\text{ ft-lb}$. Tổng $W = 3600\\text{ ft-lb}$.\n  - **(b) Gầu nước $10\\text{ kg}$ chứa ban đầu $36\\text{ kg}$ nước rò rỉ đều và chảy hết đúng lúc lên tới $12\\text{ m}$, kéo bằng dây nặng $0.8\\text{ kg/m}$:** Tại độ cao $y \\in [0, 12]$ tính từ mặt đất:\n    - Khối lượng nước còn lại: $36\\left(1 - \\frac{y}{12}\\right) = 36 - 3y$.\n    - Khối lượng đoạn dây còn lơ lửng: $0.8(12 - y) = 9.6 - 0.8y$.\n    - Tổng khối lượng kéo tại độ cao $y$: $m(y) = 10 + (36 - 3y) + (9.6 - 0.8y) = 55.6 - 3.8y$.\n\n$$W = \\int_0^{12} 9.8\\,(55.6 - 3.8y)\\,dy = 9.8\\Big[55.6y - 1.9y^2\\Big]_0^{12} = 9.8 \\times 393.6 = 3857.28\\text{ J}$$\n\n- **Bẫy hay gặp:** Trong bài kéo dây gập đôi treo trần hoặc bài gầu nước rò rỉ có dây kéo, quên tính khối lượng đoạn dây còn treo lơ lửng $0.8(12 - y)$ giảm dần khi gầu đi lên."
+        },
+        {
+          "id": "b-6-4-pumping-tanks",
+          "sourceType": "university_reference",
+          "referenceIds": ["ref-stewart-ch6", "ref-mit1801-ch6"],
+          "markdown": "### Thuật toán giải nhanh: Bơm chất lỏng ra khỏi bể (Trụ, Hộp, Nón ngược)\n\n- **Bản chất:** Cắt cột chất lỏng theo phương ngang thành các lát mỏng dày $\\Delta x$ (hay $\\Delta y$), tính trọng lượng từng lát rồi nhân với quãng đường lát đó phải được bơm lên tới mép xả.\n- **Công thức cốt lõi:**\n\n$$W = \\int_{a}^{b} \\gamma \\cdot A_{\\text{mặt cắt}}(x) \\cdot d_{\\text{nâng}}(x)\\,dx$$\n\n- Trong đó: với nước hệ SI, $\\gamma = \\rho g = 1000 \\times 9.8 = 9800\\text{ N/m}^3$; với nước hệ Anh, $\\gamma = 62.5\\text{ lb/ft}^3$.\n- **Thuật toán 4 bước giải mọi bài bơm bể:**\n  1. **Gắn trục tọa độ dọc phương thẳng đứng** (thường đặt $x = 0$ tại mép xả hướng xuống, khi đó $d_{\\text{nâng}}(x) = x$; hoặc đặt $y = 0$ tại đáy bể hướng lên, khi đó $d_{\\text{nâng}}(y) = H_{\\text{xả}} - y$).\n  2. **Tìm diện tích lát nước ngang $A(x)$:** Hình trụ tròn bán kính cố định $R$ cho $A = \\pi R^2$; hình hộp chữ nhật cho $A = l \\cdot w$; hình nón dùng tam giác đồng dạng tìm $r(x) \\implies A(x) = \\pi [r(x)]^2$.\n  3. **Xác định đúng cận tích phân $[a, b]$ là vùng CÓ NƯỚC cần bơm** (chú ý nếu bể chỉ đầy một phần hoặc chỉ bơm một nửa lượng nước!).\n  4. **Lắp công thức $\\int_a^b \\gamma\\,A(x)\\,d_{\\text{nâng}}(x)\\,dx$** và kiểm tra đơn vị ($\\text{J}$ hoặc $\\text{ft-lb}$).\n- **Ví dụ đặc trưng [Mức 3: Bơm bể hình nón ngược & Bể bơi trụ tròn]:**\n  - **(a) Bể hình nón tròn ngược cao $10\\text{ m}$, bán kính miệng $4\\text{ m}$, chứa nước cao $8\\text{ m}$ (mặt nước cách đỉnh $2\\text{ m}$). Bơm hết nước lên đỉnh bể:** Đặt $x$ hướng xuống từ miệng bể ($x=0$ ở miệng, đáy nhọn tại $x=10$). Nước nằm trong $x \\in [2, 10]$.\n    - Tam giác đồng dạng: $\\frac{r(x)}{10 - x} = \\frac{4}{10} \\implies r(x) = \\frac{2}{5}(10 - x)$.\n    - Diện tích lát tại độ sâu $x$: $A(x) = \\pi r^2 = \\frac{4\\pi}{25}(10 - x)^2$; quãng đường nâng lên miệng là $x$:\n\n$$W = \\int_2^{10} 9800 \\cdot \\frac{4\\pi}{25}(10 - x)^2 \\cdot x\\,dx = 1568\\pi \\int_2^{10} (100x - 20x^2 + x^3)\\,dx = 1568\\pi\\left(\\frac{2048}{3}\\right) \\approx 3.4 \\times 10^6\\text{ J}$$\n\n  - **(b) Bể bơi tròn đường kính $24\\text{ ft}$ ($R = 12\\text{ ft}$), thành cao $5\\text{ ft}$, mực nước sâu $4\\text{ ft}$ ($\\gamma = 62.5\\text{ lb/ft}^3$). Bơm toàn bộ ra mép bể:** Đặt $y$ hướng lên từ đáy ($y = 0$ ở đáy, mực nước $y \\in [0, 4]$, quãng đường nâng lên mép $5 - y$):\n\n$$W = \\int_0^4 62.5\\,(\\pi \\cdot 12^2)(5 - y)\\,dy = 9000\\pi \\left[5y - \\frac{y^2}{2}\\right]_0^4 = 108\\,000\\pi\\text{ ft-lb}$$\n\n- **Bẫy hay gặp:** Lấy cận tích phân theo **chiều cao thành bể** $[0, 5]$ hoặc $[0, 10]$ thay vì **vùng thực sự chứa nước** $[0, 4]$ hoặc $[2, 10]$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-6-4-cone-cable",
+          "title": "Minh họa Lát nước trong Bể nón ngược & Sơ đồ Kéo dây cáp",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Bơm nước bể nón ngược (H = 10 m, R = 4 m): lát nước ở độ sâu x",
+              "badge": "W ≈ 3.4 × 10⁶ J",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Chọn độ sâu lát nước x =",
+                "defaultIndex": 1,
+                "states": [
+                  {
+                    "label": "x = 3 m",
+                    "value": "r = 2.8 m, nâng 3 m",
+                    "badge": "Lát sát mặt nước",
+                    "caption": "Gần đỉnh nên quãng đường nâng nhỏ (3 m), nhưng bán kính r = 2.8 m khá lớn.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"198\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"92,34 252,34 172,198\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.9\"/><polygon points=\"108,67 236,67 172,198\" fill=\"var(--svg-plane-fill-a)\"/><ellipse cx=\"172\" cy=\"84\" rx=\"56\" ry=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"172\" y1=\"34\" x2=\"172\" y2=\"84\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><line x1=\"172\" y1=\"84\" x2=\"228\" y2=\"84\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"164\" y=\"60\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"end\">x = 3 m</text><text x=\"236\" y=\"88\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">r = 2.8 m</text><text x=\"50\" y=\"38\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">0 m</text><text x=\"50\" y=\"69\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-u)\" text-anchor=\"end\">2 m</text><text x=\"50\" y=\"198\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">10 m</text><text x=\"180\" y=\"220\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tỉ lệ đồng dạng: r/(10-x) = 4/10 ⇒ r = 0.4(10 - x)</text></g></svg>"
+                  },
+                  {
+                    "label": "x = 6 m",
+                    "value": "r = 1.6 m, nâng 6 m",
+                    "badge": "Lát giữa bể",
+                    "caption": "Tại độ sâu x = 6 m: bán kính r = 1.6 m, phải bơm lên quãng đường 6 m.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"198\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"92,34 252,34 172,198\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.9\"/><polygon points=\"108,67 236,67 172,198\" fill=\"var(--svg-plane-fill-a)\"/><ellipse cx=\"172\" cy=\"132\" rx=\"32\" ry=\"6.5\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"172\" y1=\"34\" x2=\"172\" y2=\"132\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><line x1=\"172\" y1=\"132\" x2=\"204\" y2=\"132\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"164\" y=\"100\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"end\">x = 6 m</text><text x=\"212\" y=\"135\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">r = 1.6 m</text><text x=\"50\" y=\"38\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">0 m</text><text x=\"50\" y=\"69\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-u)\" text-anchor=\"end\">2 m</text><text x=\"50\" y=\"198\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">10 m</text><text x=\"180\" y=\"220\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">dW = 9800 · πr² · x dx với nước nằm trong [2, 10]</text></g></svg>"
+                  },
+                  {
+                    "label": "x = 8.5 m",
+                    "value": "r = 0.6 m, nâng 8.5 m",
+                    "badge": "Lát gần đáy nhọn",
+                    "caption": "Gần đáy nhọn nên bán kính r nhỏ (0.6 m), nhưng quãng đường bơm dài (8.5 m).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"56\" y1=\"34\" x2=\"56\" y2=\"198\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"92,34 252,34 172,198\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.9\"/><polygon points=\"108,67 236,67 172,198\" fill=\"var(--svg-plane-fill-a)\"/><ellipse cx=\"172\" cy=\"173\" rx=\"12\" ry=\"4\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"172\" y1=\"34\" x2=\"172\" y2=\"173\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><line x1=\"172\" y1=\"173\" x2=\"184\" y2=\"173\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"164\" y=\"118\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"end\">x = 8.5 m</text><text x=\"194\" y=\"176\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">r = 0.6 m</text><text x=\"50\" y=\"38\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">0 m</text><text x=\"50\" y=\"69\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-u)\" text-anchor=\"end\">2 m</text><text x=\"50\" y=\"198\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">10 m</text><text x=\"180\" y=\"220\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tổng công W = ∫₂¹⁰ 1568π x(10-x)² dx ≈ 3.4 × 10⁶ J</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Sơ đồ trục hướng xuống kéo dây cáp: toàn phần vs một phần (20 ft)",
+              "badge": "dW = (λ Δx) · x",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"36\" y=\"38\" width=\"72\" height=\"148\" rx=\"4\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-border, var(--svg-axis))\" stroke-width=\"1.2\"/><line x1=\"72\" y1=\"38\" x2=\"72\" y2=\"186\" stroke=\"var(--svg-u)\" stroke-width=\"3\"/><rect x=\"65\" y=\"96\" width=\"14\" height=\"12\" rx=\"2\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><line x1=\"118\" y1=\"38\" x2=\"118\" y2=\"186\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"190\" y1=\"38\" x2=\"260\" y2=\"38\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"216\" y1=\"38\" x2=\"216\" y2=\"70\" stroke=\"var(--svg-au)\" stroke-width=\"3.2\"/><line x1=\"216\" y1=\"70\" x2=\"216\" y2=\"186\" stroke=\"var(--svg-v)\" stroke-width=\"3.2\"/><g class=\"svg-fade\"><text x=\"126\" y=\"42\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\">0</text><text x=\"126\" y=\"105\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" font-weight=\"700\" fill=\"var(--svg-au)\">x_i* (Δx)</text><text x=\"126\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.2\" fill=\"var(--svg-text-muted)\">100 ft</text><text x=\"226\" y=\"56\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" font-weight=\"700\" fill=\"var(--svg-au)\">0→20 ft: ∫ 2x dx</text><text x=\"226\" y=\"128\" font-family=\"JetBrains Mono, monospace\" font-size=\"9\" font-weight=\"700\" fill=\"var(--svg-v)\">80 ft dưới: × 20 ft</text><text x=\"180\" y=\"218\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đoạn 80 ft phía dưới không cuộn hết lên đỉnh mà đi đều 20 ft</text></g></svg>"
+            }
+          ],
+          "caption": "Mỗi lát nước hoặc đoạn cáp đều được tính công theo quy tắc: (Trọng lượng lát) × (Quãng đường lát đó đi lên)."
+        }
+      ],
+      "examTips": [
+        "**Bài toán bơm một nửa lượng nước:** Cận tích phân chỉ quét đúng nửa bể phía trên (nơi nước được hút đi trước), KHÔNG lấy cả chiều sâu bể rồi chia đôi kết quả vì nửa dưới sâu hơn tốn công bơm gấp bội!"
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-4-half-tank",
+          "question": "Một bể cá hình hộp chữ nhật dài $2\\text{ m}$, rộng $1\\text{ m}$, cao $1\\text{ m}$ chứa đầy nước ($\\rho = 1000\\text{ kg/m}^3$, $g = 9.8\\text{ m/s}^2$). Tính công cần thiết để bơm **một nửa** lượng nước ra mép trên của bể.",
+          "hint": "Nửa lượng nước đầu tiên được bơm đi nằm ở nửa trên từ độ sâu $x = 0$ đến $x = 0.5\\text{ m}$ tính từ miệng bể.",
+          "answerMarkdown": "Đặt $x$ hướng xuống từ miệng bể, phần nước bơm đi nằm trong $x \\in [0, 0.5]$. Mỗi lát dày $dx$ có thể tích $2 \\cdot 1 \\cdot dx = 2\\,dx$, nặng $9800 \\cdot 2\\,dx = 19\\,600\\,dx$ và đi lên quãng đường $x$. Vậy $W = \\int_0^{0.5} 19\\,600x\\,dx = 9800(0.5)^2 = 2450\\text{ J}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Các dạng bài tính Công cơ học",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Định luật Hooke (Lò xo)**",
+        "$f(x) = kx$, $x$ là **độ giãn/nén** so với chiều dài tự nhiên $L_0$.",
+        "$W = \\int_{x_1}^{x_2} kx\\,dx$; nhớ trừ $L_0$ và đổi $\\text{cm} \\to \\text{m}$."
+      ],
+      [
+        "**Hệ SI vs Hệ Anh**",
+        "SI dùng $\\text{kg} \\implies F = mg$; Anh dùng $\\text{lb}$ đã là lực.",
+        "Nhân $g = 9.8$ cho $\\text{kg}$ ra $\\text{J}$; giữ nguyên cho $\\text{lb}$ ra $\\text{ft-lb}$."
+      ],
+      [
+        "**Kéo dây cáp / Gầu rò rỉ**",
+        "Tích phân tổng lực theo độ cao nâng $y$ hoặc độ sâu $x$.",
+        "Gầu rò rỉ nhớ cộng cả khối lượng gầu + nước còn lại + phần dây còn treo."
+      ],
+      [
+        "**Bơm chất lỏng khỏi bể**",
+        "$W = \\int_{\\text{vùng nước}} \\gamma\\,A(x)\\,d_{\\text{nâng}}(x)\\,dx$.",
+        "Dùng $\\gamma = 9800\\text{ N/m}^3$ (SI) hoặc $62.5\\text{ lb/ft}^3$ (Anh); cận chỉ lấy phần nước được bơm."
+      ]
+    ]
+  }
+}

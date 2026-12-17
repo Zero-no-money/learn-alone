@@ -1,0 +1,139 @@
+{
+  "id": "02-volumes-slicing-disk-washer",
+  "courseId": "mat1041-gt1-ch6",
+  "title": "Bài 2: Thể tích vật thể theo lát cắt, Đĩa tròn & Vòng đệm",
+  "summary": "",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Tính thể tích khối tròn xoay bằng phương pháp đĩa tròn và vòng đệm quanh trục Ox, Oy hoặc trục song song y = k, x = k.",
+    "Xác định đúng bán kính ngoài R_ngoài và bán kính trong r_trong khi trục quay dịch chuyển ra khỏi trục tọa độ.",
+    "Thiết lập diện tích thiết diện A(x) cho các vật thể không tròn xoay có mặt cắt biết trước (hình vuông, tam giác đều, hình nêm)."
+  ],
+  "sections": [
+    {
+      "id": "sec-6-2-disk-washer",
+      "title": "6.2. Phương pháp lát cắt A(x), Đĩa tròn & Vòng đệm",
+      "conceptTags": ["disk-method", "washer-method", "shifted-axis-revolution"],
+      "blocks": [
+        {
+          "id": "b-6-2-disk-washer",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Công thức cốt lõi: Lát cắt ngang, Đĩa tròn & Vòng đệm\n\n- **Bản chất:** Cắt vật thể vuông góc với trục tọa độ để thu được lát cắt mỏng dày $dx$ (hoặc $dy$) có diện tích $A(x)$ (hoặc $A(y)$), rồi tích phân diện tích lát cắt.\n- **Công thức thể tích tổng quát & hai trường hợp tròn xoay:**\n\n$$V = \\int_a^b A(x)\\,dx \\qquad \\text{hoặc} \\qquad V = \\int_c^d A(y)\\,dy$$\n\n- **Phương pháp Đĩa tròn** (miền kín sát trục quay): mặt cắt là hình tròn bán kính $r(x) \\ge 0$:\n\n$$A(x) = \\pi \\big[r(x)\\big]^2 \\implies V = \\pi \\int_a^b \\big[r(x)\\big]^2\\,dx$$\n\n- **Phương pháp Vòng đệm** (miền hở có lỗ rỗng quanh trục quay): bán kính ngoài $R_{\\text{ngoài}}$ là khoảng cách từ trục quay tới biên **xa hơn**, bán kính trong $r_{\\text{trong}}$ tới biên **gần hơn**:\n\n$$A(x) = \\pi\\Big(R_{\\text{ngoài}}(x)^2 - r_{\\text{trong}}(x)^2\\Big) \\implies V = \\pi \\int_a^b \\Big(R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2\\Big)\\,dx$$\n\n- **Thuật toán giải nhanh (Vòng đệm với trục quay dịch chuyển $y = k$ hoặc $x = k$):**\n  1. **Chọn biến tích phân trùng tên trục quay:** Quay quanh $Ox$ hoặc $y = k$ ⇒ cắt vuông góc trục hoành ⇒ tích phân theo $x$; quay quanh $Oy$ hoặc $x = k$ ⇒ cắt vuông góc trục tung ⇒ tích phân theo $y$.\n  2. **Đo khoảng cách tới trục quay:** Từ trục quay $y = k$, vẽ mũi tên ra tới hai đường biên để viết biểu thức dương $R_{\\text{ngoài}} = |y_{\\text{xa}} - k|$ và $r_{\\text{trong}} = |y_{\\text{gần}} - k|$.\n  3. **Bình phương riêng rồi mới trừ:** Luôn tính $R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2$, tuyệt đối không viết $(R_{\\text{ngoài}} - r_{\\text{trong}})^2$.\n- **Ví dụ đặc trưng [Mức 1: Đĩa tròn quay quanh trục tung]:** Tìm thể tích khối thu được khi quay miền giới hạn bởi $y = x^3$, $y = 8$ và $x = 0$ quanh trục $Oy$.\n  - Quay quanh trục $Oy$ ⇒ dùng biến $y \\in [0, 8]$, đổi phương trình thành $x = y^{1/3}$. Bán kính đĩa là $r(y) = y^{1/3}$:\n\n$$V = \\int_0^8 \\pi\\big(y^{1/3}\\big)^2\\,dy = \\pi \\int_0^8 y^{2/3}\\,dy = \\pi \\left[\\frac{3}{5}y^{5/3}\\right]_0^8 = \\frac{96\\pi}{5}$$\n\n- **Ví dụ đặc trưng [Mức 2: Vòng đệm quanh trục dịch chuyển $y = 2$ và $x = -1$]:** Cho miền $R$ giới hạn bởi $y = x$ và $y = x^2$ (giao tại $x \\in [0, 1]$).\n  - **(a) Quay quanh trục $y = 2$:** Trục $y = 2$ nằm phía trên miền $R$, nên đường $y = x^2$ nằm **xa hơn** trục quay ($R_{\\text{ngoài}} = 2 - x^2$) và đường $y = x$ nằm **gần hơn** ($r_{\\text{trong}} = 2 - x$):\n\n$$V = \\pi \\int_0^1 \\Big[(2 - x^2)^2 - (2 - x)^2\\Big]\\,dx = \\pi \\int_0^1 (x^4 - 5x^2 + 4x)\\,dx = \\frac{8\\pi}{15}$$\n\n  - **(b) Quay quanh trục $x = -1$:** Dùng biến $y \\in [0, 1]$, các biên là $x = \\sqrt{y}$ (xa trục $x=-1$ hơn) và $x = y$ (gần hơn). Bán kính ngoài $R_{\\text{ngoài}} = 1 + \\sqrt{y}$, bán kính trong $r_{\\text{trong}} = 1 + y$:\n\n$$V = \\pi \\int_0^1 \\Big[(1 + \\sqrt{y})^2 - (1 + y)^2\\Big]\\,dy = \\pi \\int_0^1 (2\\sqrt{y} - y - y^2)\\,dy = \\frac{\\pi}{2}$$\n\n- **Bẫy hay gặp:** Hai lỗi kinh điển hay mất điểm oan nhất là viết nhầm $\\pi(R_{\\text{ngoài}} - r_{\\text{trong}})^2$ thay vì $\\pi(R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2)$, và đảo nhầm biên nào xa trục quay hơn khi trục quay nằm phía trên/bên trái miền (như $y = 2$)."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-6-2-washer-axes",
+          "title": "Minh họa Vòng đệm khi dịch chuyển trục quay và Thiết diện biết trước",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Vòng đệm cho miền y = x & y = x² theo 3 trục quay khác nhau",
+              "badge": "R_ngoài vs r_trong",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn trục quay:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Trục y = 0 (Ox)",
+                    "value": "V = 2π/15",
+                    "badge": "R = x, r = x²",
+                    "caption": "Trục Ox ở dưới: y = x xa trục hơn nên là bán kính ngoài.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"40\" y1=\"162\" x2=\"320\" y2=\"162\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"96\" y1=\"24\" x2=\"96\" y2=\"206\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 96 162 L 246 52 Q 176 142 96 162 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><line x1=\"182\" y1=\"99\" x2=\"182\" y2=\"162\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><line x1=\"174\" y1=\"132\" x2=\"174\" y2=\"162\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><circle cx=\"96\" cy=\"162\" r=\"3.5\" fill=\"var(--svg-origin)\"/><circle cx=\"246\" cy=\"52\" r=\"3.8\" fill=\"var(--svg-u)\"/><g class=\"svg-fade\"><text x=\"216\" y=\"132\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\">R = x</text><text x=\"166\" y=\"148\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"end\">r = x²</text><text x=\"254\" y=\"52\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-u)\">(1, 1)</text><text x=\"306\" y=\"154\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\" text-anchor=\"end\">Trục y=0</text><text x=\"180\" y=\"220\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">V = π ∫₀¹ (x² - x⁴) dx = 2π/15</text></g></svg>"
+                  },
+                  {
+                    "label": "Trục y = 2",
+                    "value": "V = 8π/15",
+                    "badge": "R = 2-x², r = 2-x",
+                    "caption": "Trục y = 2 ở trên: y = x² nằm xa trục hơn y = x nên R_ngoài = 2 - x².",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"40\" y1=\"178\" x2=\"320\" y2=\"178\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"22\" x2=\"96\" y2=\"200\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"40\" y1=\"48\" x2=\"320\" y2=\"48\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><path d=\"M 96 178 L 236 112 Q 168 168 96 178 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><line x1=\"182\" y1=\"48\" x2=\"182\" y2=\"156\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><line x1=\"172\" y1=\"48\" x2=\"172\" y2=\"142\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><g class=\"svg-fade\"><text x=\"308\" y=\"40\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"end\">Trục quay y = 2</text><text x=\"190\" y=\"100\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\">R = 2 - x²</text><text x=\"164\" y=\"92\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"end\">r = 2 - x</text><text x=\"180\" y=\"220\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">V = π ∫₀¹ [(2-x²)² - (2-x)²] dx = 8π/15</text></g></svg>"
+                  },
+                  {
+                    "label": "Trục x = -1",
+                    "value": "V = π/2",
+                    "badge": "R = 1+√y, r = 1+y",
+                    "caption": "Quay quanh trục đứng x = -1: cắt dải ngang theo y ∈ [0, 1].",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"176\" x2=\"324\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"166\" y1=\"22\" x2=\"166\" y2=\"202\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"22\" x2=\"96\" y2=\"202\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><path d=\"M 166 176 L 266 64 Q 204 146 166 176 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><line x1=\"96\" y1=\"116\" x2=\"234\" y2=\"116\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><line x1=\"96\" y1=\"106\" x2=\"216\" y2=\"106\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><g class=\"svg-fade\"><text x=\"96\" y=\"18\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">x = -1</text><text x=\"240\" y=\"122\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-au)\">R = 1 + √y</text><text x=\"222\" y=\"100\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" font-weight=\"700\" fill=\"var(--svg-v)\">r = 1 + y</text><text x=\"180\" y=\"220\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">V = π ∫₀¹ [(1+√y)² - (1+y)²] dy = π/2</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Vật thể có thiết diện biết trước: Đáy tròn x² + y² = 1, mặt cắt tam giác đều",
+              "badge": "V = 4√3 / 3",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><circle cx=\"104\" cy=\"112\" r=\"62\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><line x1=\"28\" y1=\"112\" x2=\"182\" y2=\"112\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"104\" y1=\"34\" x2=\"104\" y2=\"192\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"128\" y1=\"55\" x2=\"128\" y2=\"169\" stroke=\"var(--svg-au)\" stroke-width=\"3\" class=\"svg-draw\"/><polygon points=\"226,168 324,168 275,68\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><line x1=\"275\" y1=\"68\" x2=\"275\" y2=\"168\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\"/><g class=\"svg-fade\"><text x=\"136\" y=\"92\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"var(--svg-au)\">2y</text><text x=\"104\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Đáy y = √(1-x²)</text><text x=\"275\" y=\"186\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Cạnh s = 2√(1-x²)</text><text x=\"282\" y=\"126\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\">h = √3·y</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">A(x) = √3 (1 - x²) ⇒ V = ∫₋₁¹ √3 (1 - x²) dx = 4√3/3</text></g></svg>"
+            }
+          ],
+          "caption": "Xác định đúng khoảng cách từ trục quay và diện tích mặt cắt ngang A(x) quyết định toàn bộ bài toán."
+        }
+      ],
+      "examTips": [
+        "**Khi trục quay là đường thẳng $y = k$ hay $x = k$:** Luôn tính hai bán kính bằng công thức khoảng cách dương $|\\text{tọa độ biên} - k|$ trên hình vẽ trước khi lắp vào $\\pi(R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-2-washer",
+          "question": "Khi quay miền nằm giữa $y = \\sqrt{x}$ và $y = x^2$ quanh đường thẳng $y = -2$, đâu là bán kính ngoài $R_{\\text{ngoài}}$ và bán kính trong $r_{\\text{trong}}$ trên $[0, 1]$?",
+          "hint": "Trục quay $y = -2$ nằm phía dưới cả hai đường cong trên $[0, 1]$, trong đó $\\sqrt{x} \\ge x^2$.",
+          "answerMarkdown": "Vì $y = -2$ nằm ở dưới cùng nên đường ở cao hơn ($y = \\sqrt{x}$) xa trục quay hơn: $R_{\\text{ngoài}} = \\sqrt{x} - (-2) = \\sqrt{x} + 2$ và $r_{\\text{trong}} = x^2 + 2$."
+        }
+      ]
+    },
+    {
+      "id": "sec-6-2-known-cross-sections",
+      "title": "6.2b. Thể tích vật thể không tròn xoay có thiết diện biết trước",
+      "conceptTags": ["known-cross-sections", "pyramid-volume", "cylindrical-wedge"],
+      "blocks": [
+        {
+          "id": "b-6-2-sections",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
+          "markdown": "### Công cụ giải: Vật thể có mặt cắt hình vuông, tam giác đều & hình nêm\n\n- **Bản chất:** Không phải quay quanh trục, vật thể được dựng từ một miền đáy phẳng và mỗi lát cắt vuông góc với trục $Ox$ (hoặc $Oy$) có hình dạng hình học cố định (hình vuông, tam giác đều, nửa hình tròn, tam giác vuông).\n- **Các công thức diện tích lát cắt thường gặp** (với độ dài cạnh đáy lát cắt là $s(x) = y_{\\text{trên}} - y_{\\text{dưới}}$):\n  - **Hình vuông cạnh $s$:** $A(x) = s^2$.\n  - **Tam giác đều cạnh $s$:** $A(x) = \\frac{\\sqrt{3}}{4}s^2$.\n  - **Nửa hình tròn đường kính $s$:** $A(x) = \\frac{\\pi}{8}s^2$.\n- **Thuật toán giải nhanh:**\n  1. Đặt hệ trục tọa độ thuận tiện nhất dọc theo trục đối xứng hoặc cạnh đáy của khối.\n  2. Biểu diễn kích thước cạnh của thiết diện tại vị trí $x$ (dùng phương trình biên đáy hoặc tam giác đồng dạng).\n  3. Viết hàm diện tích $A(x)$ rồi lấy tích phân $V = \\int_a^b A(x)\\,dx$.\n- **Ví dụ đặc trưng [Mức 2: Hình chóp & Hình nêm trụ tròn]:**\n  - **(a) Hình chóp đáy vuông cạnh $L$, chiều cao $h$:** Đặt tâm đáy tại gốc và đỉnh trên trục $Oy$ tại độ cao $h$. Theo tam giác đồng dạng tại độ cao $y \\in [0, h]$: $\\frac{s}{L} = \\frac{h - y}{h} \\implies A(y) = \\frac{L^2}{h^2}(h - y)^2 \\implies V = \\int_0^h \\frac{L^2}{h^2}(h - y)^2\\,dy = \\frac{1}{3}L^2h$.\n  - **(b) Hình nêm cắt từ hình trụ bán kính $r = 4$** bởi mặt phẳng vuông góc trục trụ và mặt phẳng nghiêng $30^\\circ$ qua đường kính đáy: Đặt trục $Ox$ dọc đường kính giao tuyến ($x \\in [-4, 4]$). Thiết diện vuông góc $Ox$ là tam giác vuông $ABC$ có cạnh đáy $y = \\sqrt{16 - x^2}$ và chiều cao $|BC| = y\\tan 30^\\circ = \\frac{\\sqrt{16 - x^2}}{\\sqrt{3}}$.\n\n$$A(x) = \\frac{1}{2} y \\cdot \\frac{y}{\\sqrt{3}} = \\frac{16 - x^2}{2\\sqrt{3}} \\implies V = 2\\int_0^4 \\frac{16 - x^2}{2\\sqrt{3}}\\,dx = \\frac{128}{3\\sqrt{3}}$$\n\n- **Bẫy hay gặp:** Với đáy là đường tròn $x^2 + y^2 = r^2$, chỉ lấy cạnh của tam giác đều/hình vuông bằng $y = \\sqrt{r^2 - x^2}$ thay vì lấy toàn bộ dây cung $2y = 2\\sqrt{r^2 - x^2}$ (làm sai kết quả gấp $4$ lần!)."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Nhớ hệ số thiết diện vuông góc đáy $x^2 + y^2 = R^2$:** Dây cung toàn phần là $s = 2y$, nên với tam giác đều cạnh $2y$ ta có $A(x) = \\frac{\\sqrt{3}}{4}(2y)^2 = \\sqrt{3}y^2 = \\sqrt{3}(R^2 - x^2)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-6-2-cross-section",
+          "question": "Một khối rắn có đáy là hình tròn $x^2 + y^2 = 4$, mỗi mặt cắt vuông góc trục $Ox$ là một hình vuông. Thể tích khối rắn bằng bao nhiêu?",
+          "hint": "Độ dài cạnh hình vuông tại hoành độ $x$ là dây cung $s = 2y = 2\\sqrt{4 - x^2}$.",
+          "answerMarkdown": "Diện tích lát cắt là $A(x) = (2\\sqrt{4 - x^2})^2 = 4(4 - x^2)$ trên $[-2, 2]$. Khi đó $V = 2\\int_0^2 4(4 - x^2)\\,dx = 8\\left[4x - \\frac{x^3}{3}\\right]_0^2 = \\frac{128}{3}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Lát cắt, Đĩa tròn & Vòng đệm",
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "rows": [
+      [
+        "**Phương pháp Đĩa tròn**",
+        "$V = \\pi \\int_a^b [r(x)]^2\\,dx$ (miền áp sát trục quay).",
+        "Không có khoảng trống giữa miền và trục quay; lát cắt luôn vuông góc trục quay."
+      ],
+      [
+        "**Phương pháp Vòng đệm**",
+        "$V = \\pi \\int_a^b (R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2)\\,dx$.",
+        "Miền nằm lơ lửng không chạm hết vào trục quay; luôn đo khoảng cách tới hai biên."
+      ],
+      [
+        "**Trục quay dịch chuyển**",
+        "$R = |\\text{biên xa} - k|$, $r = |\\text{biên gần} - k|$.",
+        "Quay quanh $y = k$ dùng biến $x$; quay quanh $x = k$ dùng biến $y$."
+      ],
+      [
+        "**Thiết diện biết trước**",
+        "$V = \\int_a^b A(x)\\,dx$ với $A(x)$ là diện tích đa giác/nửa tròn.",
+        "Đáy cho trước, mặt cắt vuông góc một trục là hình vuông, tam giác đều, hoặc hình nêm."
+      ]
+    ]
+  }
+}
