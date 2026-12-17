@@ -1,7 +1,7 @@
 {
   "id": "03-coordinates-change-of-basis",
   "courseId": "mat1093-dstt-ch4",
-  "title": "Bài 3: Hệ tọa độ & Ma trận chuyển cơ sở (4.4 & 4.6)",
+  "title": "Bài 3: Hệ tọa độ & Ma trận chuyển cơ sở",
   "summary": "",
   "estimatedMinutes": 30,
   "objectives": [
@@ -120,7 +120,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Hệ tọa độ & Chuyển cơ sở (4.4 & 4.6)",
+    "title": "Bảng đối chiếu nhanh: Hệ tọa độ & Chuyển cơ sở",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

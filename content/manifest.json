@@ -145,7 +145,7 @@
       "lessons": [
         {
           "id": "01-vector-spaces-subspaces",
-          "title": "Bài 1: Không gian vector, Không gian con, Nul(A) - Col(A) - Row(A) & Ánh xạ tuyến tính (4.1 & 4.2)",
+          "title": "Bài 1: Không gian vector, Không gian con, Nul(A) - Col(A) - Row(A) & Ánh xạ tuyến tính",
           "summary": "",
           "estimatedMinutes": 35,
           "sectionCount": 2,
@@ -163,7 +163,7 @@
         },
         {
           "id": "02-independence-basis-dimension",
-          "title": "Bài 2: Độc lập tuyến tính, Cơ sở, Số chiều & Định lý Hạng - Số khuyết (4.3 & 4.5)",
+          "title": "Bài 2: Độc lập tuyến tính, Cơ sở, Số chiều & Định lý Hạng - Số khuyết",
           "summary": "",
           "estimatedMinutes": 35,
           "sectionCount": 2,
@@ -181,7 +181,7 @@
         },
         {
           "id": "03-coordinates-change-of-basis",
-          "title": "Bài 3: Hệ tọa độ & Ma trận chuyển cơ sở (4.4 & 4.6)",
+          "title": "Bài 3: Hệ tọa độ & Ma trận chuyển cơ sở",
           "summary": "",
           "estimatedMinutes": 30,
           "sectionCount": 2,
@@ -199,7 +199,7 @@
         },
         {
           "id": "04-digital-signal-processing",
-          "title": "Bài 4: Ứng dụng Xử lý tín hiệu số, Hệ LTI & Hạt nhân bộ lọc (4.7)",
+          "title": "Bài 4: Ứng dụng Xử lý tín hiệu số, Hệ LTI & Hạt nhân bộ lọc",
           "summary": "",
           "estimatedMinutes": 30,
           "sectionCount": 1,
@@ -381,7 +381,7 @@
       "lessons": [
         {
           "id": "01-eigenvalues-characteristic",
-          "title": "Bài 1: Giá trị riêng, Vector riêng, Phương trình đặc trưng & Đồng dạng (5.1 – 5.2)",
+          "title": "Bài 1: Giá trị riêng, Vector riêng, Phương trình đặc trưng & Đồng dạng",
           "summary": "",
           "estimatedMinutes": 35,
           "sectionCount": 2,
@@ -399,7 +399,7 @@
         },
         {
           "id": "02-diagonalization-linear-maps",
-          "title": "Bài 2: Chéo hóa ma trận, Ánh xạ tuyến tính & Chuyển cơ sở (5.3 – 5.4)",
+          "title": "Bài 2: Chéo hóa ma trận, Ánh xạ tuyến tính & Chuyển cơ sở",
           "summary": "Thành thạo điều kiện cần và đủ để chéo hóa A = PDP^-1, tính nhanh A^k, tìm ma trận của ánh xạ tuyến tính qua cặp cơ sở, công thức chuyển cơ sở A' = P^-1AP và dạng chuẩn Jordan.",
           "estimatedMinutes": 50,
           "sectionCount": 2,
@@ -417,7 +417,7 @@
         },
         {
           "id": "03-complex-eigenvalues",
-          "title": "Bài 3: Giá trị riêng phức, Phép quay ẩn & Mặt phẳng bất biến (5.5)",
+          "title": "Bài 3: Giá trị riêng phức, Phép quay ẩn & Mặt phẳng bất biến",
           "summary": "Tìm giá trị riêng & vector riêng phức trên C^n, tính chất liên hợp phức, phân tích ma trận thực 2x2 dạng A = PCP^-1 biểu diễn phép quay + co giãn, và chứng minh GVR của ma trận thực đối xứng.",
           "estimatedMinutes": 40,
           "sectionCount": 1,
@@ -431,7 +431,7 @@
         },
         {
           "id": "04-dynamical-systems-markov",
-          "title": "Bài 4: Hệ động lực rời rạc & Ứng dụng Chuỗi Markov (5.6 – 5.7)",
+          "title": "Bài 4: Hệ động lực rời rạc & Ứng dụng Chuỗi Markov",
           "summary": "Giải tường minh hệ x_{k+1} = Ax_k, phân loại điểm cân bằng hút/đẩy/yên ngựa, phân tích giá trị riêng trội trong sinh thái học, ma trận ngẫu nhiên, ma trận chính quy và vector trạng thái dừng chuỗi Markov.",
           "estimatedMinutes": 50,
           "sectionCount": 2,
@@ -603,7 +603,7 @@
       "lessons": [
         {
           "id": "01-inner-product-orthogonality",
-          "title": "Bài 1: Tích trong, Độ dài, Tính trực giao & Không gian tích trong (6.1 & 6.4)",
+          "title": "Bài 1: Tích trong, Độ dài, Tính trực giao & Không gian tích trong",
           "summary": "",
           "estimatedMinutes": 35,
           "sectionCount": 2,
@@ -621,7 +621,7 @@
         },
         {
           "id": "02-orthogonal-sets-projections",
-          "title": "Bài 2: Tập trực giao, Tập trực chuẩn & Hình chiếu trực giao (6.2 – 6.3)",
+          "title": "Bài 2: Tập trực giao, Tập trực chuẩn & Hình chiếu trực giao",
           "summary": "",
           "estimatedMinutes": 40,
           "sectionCount": 2,
@@ -639,7 +639,7 @@
         },
         {
           "id": "03-gram-schmidt-qr",
-          "title": "Bài 3: Quá trình trực chuẩn hóa Gram-Schmidt & Phân tích QR (6.5)",
+          "title": "Bài 3: Quá trình trực chuẩn hóa Gram-Schmidt & Phân tích QR",
           "summary": "",
           "estimatedMinutes": 35,
           "sectionCount": 1,
@@ -653,7 +653,7 @@
         },
         {
           "id": "04-least-squares-linear-models",
-          "title": "Bài 4: Bình phương nhỏ nhất & Mô hình tuyến tính trong Học máy (6.6 – 6.7)",
+          "title": "Bài 4: Bình phương nhỏ nhất & Mô hình tuyến tính trong Học máy",
           "summary": "",
           "estimatedMinutes": 40,
           "sectionCount": 2,

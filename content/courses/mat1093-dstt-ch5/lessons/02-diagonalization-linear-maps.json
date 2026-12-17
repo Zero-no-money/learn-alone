@@ -1,7 +1,7 @@
 {
   "id": "02-diagonalization-linear-maps",
   "courseId": "mat1093-dstt-ch5",
-  "title": "Bài 2: Chéo hóa ma trận, Ánh xạ tuyến tính & Chuyển cơ sở (5.3 – 5.4)",
+  "title": "Bài 2: Chéo hóa ma trận, Ánh xạ tuyến tính & Chuyển cơ sở",
   "summary": "Thành thạo điều kiện cần và đủ để chéo hóa A = PDP^-1, tính nhanh A^k, tìm ma trận của ánh xạ tuyến tính qua cặp cơ sở, công thức chuyển cơ sở A' = P^-1AP và dạng chuẩn Jordan.",
   "estimatedMinutes": 50,
   "objectives": [
@@ -89,7 +89,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Chéo hóa & Chuyển cơ sở (5.3 – 5.4)",
+    "title": "Bảng đối chiếu nhanh: Chéo hóa & Chuyển cơ sở",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
 import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { cleanLessonTitle } from "./schema.js";
 import { getSubjectForCourse } from "./subjects.js";
 
 const EXAM_DURATION_PRESETS = [45, 60, 90];
@@ -75,7 +76,7 @@ export async function renderExamListView(root, { courseId }) {
                   </span>
                 </div>
                 <div>
-                  <h2 class="course-title">${escapeHtml(e.title)}</h2>
+                  <h2 class="course-title">${escapeHtml(cleanLessonTitle(e.title))}</h2>
                 </div>
                 <div style="font-size:0.8rem;color:var(--text-muted);">
                   ${e.questionCount} câu · Nền tảng ${diff.foundation || 0} · Vận dụng ${diff.application || 0} · Nâng cao ${diff.advanced || 0}
@@ -368,7 +369,7 @@ export async function renderExamRoom(
           </div>
           <div class="page-header">
             <div>
-              <h1>${escapeHtml(exam.title)}</h1>
+              <h1>${escapeHtml(cleanLessonTitle(exam.title))}</h1>
               <p>${exam.examStyle === "open_book" ? "Đề mở (được dùng tài liệu giấy)" : "Đề đóng (không dùng tài liệu)"} · Thang ${exam.totalPoints} điểm</p>
             </div>
           </div>
@@ -578,7 +579,7 @@ export async function renderExamRoom(
         </div>
         <div class="page-header">
           <div>
-            <h1>${isDone ? "Kết quả bài thi" : "Chấm điểm theo biểu điểm UET"} — ${escapeHtml(exam.title)}</h1>
+            <h1>${isDone ? "Kết quả bài thi" : "Chấm điểm theo biểu điểm UET"} — ${escapeHtml(cleanLessonTitle(exam.title))}</h1>
           </div>
         </div>
 

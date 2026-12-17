@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
 import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { cleanLessonTitle } from "./schema.js";
 
 const STATUS_LABELS = {
   needs_review: { text: "Chưa khắc phục", cls: "tag-danger" },
@@ -43,7 +44,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
                         <span class="tag">${m.sourceType === "exam" ? "Đề thi" : "Active Recall"}</span>
                         ${(m.conceptTags || []).map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`).join("")}
                       </div>
-                      <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(m.title)}</h3>
+                      <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(cleanLessonTitle(m.title))}</h3>
                     </div>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                       ${

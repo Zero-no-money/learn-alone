@@ -1,7 +1,7 @@
 {
   "id": "04-digital-signal-processing",
   "courseId": "mat1093-dstt-ch4",
-  "title": "Bài 4: Ứng dụng Xử lý tín hiệu số, Hệ LTI & Hạt nhân bộ lọc (4.7)",
+  "title": "Bài 4: Ứng dụng Xử lý tín hiệu số, Hệ LTI & Hạt nhân bộ lọc",
   "summary": "",
   "estimatedMinutes": 30,
   "objectives": [
@@ -100,7 +100,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Xử lý tín hiệu số & Bộ lọc LTI (4.7)",
+    "title": "Bảng đối chiếu nhanh: Xử lý tín hiệu số & Bộ lọc LTI",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

@@ -1,7 +1,7 @@
 {
   "id": "03-gram-schmidt-qr",
   "courseId": "mat1093-dstt-ch6",
-  "title": "Bài 3: Quá trình trực chuẩn hóa Gram-Schmidt & Phân tích QR (6.5)",
+  "title": "Bài 3: Quá trình trực chuẩn hóa Gram-Schmidt & Phân tích QR",
   "summary": "",
   "estimatedMinutes": 35,
   "objectives": [
@@ -66,7 +66,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Quy trình Gram-Schmidt & Phân tích QR (6.5)",
+    "title": "Bảng đối chiếu nhanh: Quy trình Gram-Schmidt & Phân tích QR",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

@@ -66,3 +66,20 @@ export function normalizeCourseThemeKey(item) {
   const key = String(item?.themeKey || "").trim().toLowerCase();
   return THEME_KEYS.includes(key) ? key : "";
 }
+
+const TRAILING_SECTION_NUM_PAREN_RE =
+  /\s*\(\s*(?:(?:mục|phần|chương|bài|tiết|sec\.?|section)\s*)?\d+(?:\.\d+)*(?:\s*(?:[&,/–—\-+]|và)\s*(?:(?:mục|phần|chương|bài|tiết|sec\.?|section)\s*)?\d+(?:\.\d+)*)*\s*\)\s*$/i;
+
+/**
+ * Strip trailing parenthetical textbook section numbers such as "(6.1 & 6.4)" or "(Mục 2.1)"
+ * while keeping legitimate labels like "(Đề số 01)" or "(LTI)" intact.
+ * @param {string} title
+ * @returns {string}
+ */
+export function cleanLessonTitle(title) {
+  let cleaned = String(title || "").trim();
+  while (TRAILING_SECTION_NUM_PAREN_RE.test(cleaned)) {
+    cleaned = cleaned.replace(TRAILING_SECTION_NUM_PAREN_RE, "").trim();
+  }
+  return cleaned;
+}

@@ -1,7 +1,7 @@
 {
   "id": "01-vector-spaces-subspaces",
   "courseId": "mat1093-dstt-ch4",
-  "title": "Bài 1: Không gian vector, Không gian con, Nul(A) - Col(A) - Row(A) & Ánh xạ tuyến tính (4.1 & 4.2)",
+  "title": "Bài 1: Không gian vector, Không gian con, Nul(A) - Col(A) - Row(A) & Ánh xạ tuyến tính",
   "summary": "",
   "estimatedMinutes": 35,
   "objectives": [
@@ -120,7 +120,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Không gian vector, Không gian con & Ba không gian ma trận (4.1 & 4.2)",
+    "title": "Bảng đối chiếu nhanh: Không gian vector, Không gian con & Ba không gian ma trận",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

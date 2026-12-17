@@ -60,6 +60,7 @@ export function openNewPromptModal({
       return (
         `Dùng skill uet-study-compiler biên soạn Môn [${subjName}] — [${chapName}] từ tài liệu đính kèm vào Learn Alone (tuân thủ 100% schema tại content/schema/learn-alone.schema.json, tuyệt đối không hardcode vào JS giao diện):\n` +
         `1. Tạo \`course.json\` (có \`themeKey\`, \`coverageMap\`, \`lessonOrder\`) và các file \`lessons/*.json\` với đầy đủ 4 khối chuẩn cho mỗi mục:\n` +
+        `   - Tên bài học phải đặt ngắn gọn, tự nhiên; TUYỆT ĐỐI KHÔNG gắn kèm số mục giáo trình trong ngoặc đơn ở cuối tên bài (ví dụ cấm ghi kiểu (6.1 & 6.4) hay (2.1)). Áp dụng tương tự cho tiêu đề \`comparisonTable.title\`.\n` +
         `   - Định nghĩa & Công thức: viết chuẩn KaTeX (double-escape \\\\ trong JSON), tách chứng minh dài vào \`<details>\`, không viết tắt và không ghi số trang slide trong nội dung.\n` +
         `   - Thuật toán giải nhanh: đánh số từng bước \`1. 2. 3.\` để UI tự dựng Timeline dọc.\n` +
         `   - Ví dụ đặc trưng: kèm mức độ, gợi ý hướng đi và lời giải từng bước.\n` +
@@ -80,7 +81,7 @@ export function openNewPromptModal({
       return (
         `Dùng skill uet-study-compiler cập nhật lại Môn [${subjName}] — [${chapName}] (thư mục content/courses/${cid}/) theo đúng schema content/schema/learn-alone.schema.json:\n` +
         `1. Giữ nguyên toàn bộ id cũ (\`lesson.id\`, \`section.id\`, \`question.id\`) để bảo toàn tiến độ học, điểm thành thạo, highlight và Sổ lỗi sai.\n` +
-        `2. Cập nhật đầy đủ cả BÀI HỌC (4 khối: Định nghĩa & Công thức KaTeX double-escaped, Thuật toán các bước, Ví dụ đặc trưng, Bẫy hay gặp; ít nhất 1 panel tương tác chuẩn \`interactiveSpec\` với SVG Dark Lab \`var(--svg-*)\`; \`comparisonTable\` 3 cột; \`activeRecall\`) LẪN ĐỀ LUYỆN (\`exams/*.json\`, \`courseId: "${cid}"\`, thang 10.0, rubric khớp tổng điểm).${extraNote}\n` +
+        `2. Cập nhật đầy đủ cả BÀI HỌC (4 khối: Định nghĩa & Công thức KaTeX double-escaped, Thuật toán các bước, Ví dụ đặc trưng, Bẫy hay gặp; ít nhất 1 panel tương tác chuẩn \`interactiveSpec\` với SVG Dark Lab \`var(--svg-*)\`; \`comparisonTable\` 3 cột; \`activeRecall\`) LẪN ĐỀ LUYỆN (\`exams/*.json\`, \`courseId: "${cid}"\`, thang 10.0, rubric khớp tổng điểm). Tên bài học phải đặt ngắn gọn, tự nhiên; TUYỆT ĐỐI KHÔNG gắn kèm số mục giáo trình trong ngoặc đơn ở cuối tên bài (ví dụ cấm ghi kiểu (6.1 & 6.4) hay (2.1)).${extraNote}\n` +
         `3. Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`
       );
     }
@@ -99,7 +100,7 @@ export function openNewPromptModal({
       : "";
     return (
       `Dùng skill uet-study-compiler tạo 1 ĐỀ THI TỔNG HỢP mới cho Môn [${subjName}] theo chuẩn Exam trong \`content/schema/learn-alone.schema.json\`:\n` +
-      `- Lưu trong \`content/courses/${targetCourseId}/exams/tong-hop-*.json\` với \`"courseId": "${targetCourseId}"\`, \`"isCombined": true\` (để tự động hiện vào mục "Luyện thi tổng hợp" trên Dashboard và tab "Đề luyện" của môn).\n` +
+      `- Lưu trong \`content/courses/${targetCourseId}/exams/tong-hop-*.json\` với \`"courseId": "${targetCourseId}"\`, \`"isCombined": true\` (để tự động hiện vào mục "Luyện thi tổng hợp" trên Dashboard và tab "Đề luyện" của môn). Đặt tiêu đề ngắn gọn, tự nhiên; KHÔNG gắn kèm cụm số mục giáo trình trong ngoặc đơn ở cuối tiêu đề.\n` +
       `- Gộp kiến thức từ các chương: ${chapLabels} (tổng ${qCount} câu hỏi, kết hợp trắc nghiệm, Đúng/Sai giải thích và tự luận chuẩn UET thang \`totalPoints: 10.0\`).\n` +
       `- Mọi câu hỏi bắt buộc có \`solutionMarkdown\` chuẩn KaTeX (double-escape \\\\ trong JSON), \`relatedLessonId\`, \`relatedSectionId\`, \`conceptTags\`, và \`rubric[]\` có tổng điểm khớp chính xác \`question.points\`.${mistakeClause}\n` +
       `- Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`

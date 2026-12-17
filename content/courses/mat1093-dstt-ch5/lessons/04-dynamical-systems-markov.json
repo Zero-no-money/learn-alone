@@ -1,7 +1,7 @@
 {
   "id": "04-dynamical-systems-markov",
   "courseId": "mat1093-dstt-ch5",
-  "title": "Bài 4: Hệ động lực rời rạc & Ứng dụng Chuỗi Markov (5.6 – 5.7)",
+  "title": "Bài 4: Hệ động lực rời rạc & Ứng dụng Chuỗi Markov",
   "summary": "Giải tường minh hệ x_{k+1} = Ax_k, phân loại điểm cân bằng hút/đẩy/yên ngựa, phân tích giá trị riêng trội trong sinh thái học, ma trận ngẫu nhiên, ma trận chính quy và vector trạng thái dừng chuỗi Markov.",
   "estimatedMinutes": 50,
   "objectives": [
@@ -98,7 +98,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Hệ động lực & Chuỗi Markov (5.6 – 5.7)",
+    "title": "Bảng đối chiếu nhanh: Hệ động lực & Chuỗi Markov",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

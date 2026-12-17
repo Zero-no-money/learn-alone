@@ -1,7 +1,7 @@
 {
   "id": "01-inner-product-orthogonality",
   "courseId": "mat1093-dstt-ch6",
-  "title": "Bài 1: Tích trong, Độ dài, Tính trực giao & Không gian tích trong (6.1 & 6.4)",
+  "title": "Bài 1: Tích trong, Độ dài, Tính trực giao & Không gian tích trong",
   "summary": "",
   "estimatedMinutes": 35,
   "objectives": [
@@ -115,7 +115,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Tích trong & Tính trực giao (6.1 & 6.4)",
+    "title": "Bảng đối chiếu nhanh: Tích trong & Tính trực giao",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

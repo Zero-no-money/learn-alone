@@ -1,7 +1,7 @@
 {
   "id": "04-least-squares-linear-models",
   "courseId": "mat1093-dstt-ch6",
-  "title": "Bài 4: Bình phương nhỏ nhất & Mô hình tuyến tính trong Học máy (6.6 – 6.7)",
+  "title": "Bài 4: Bình phương nhỏ nhất & Mô hình tuyến tính trong Học máy",
   "summary": "",
   "estimatedMinutes": 40,
   "objectives": [
@@ -93,7 +93,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Bình phương nhỏ nhất & Mô hình tuyến tính (6.6 – 6.7)",
+    "title": "Bảng đối chiếu nhanh: Bình phương nhỏ nhất & Mô hình tuyến tính",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

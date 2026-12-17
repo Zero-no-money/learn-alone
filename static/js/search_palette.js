@@ -7,6 +7,7 @@
 import { api } from "./api.js";
 import { icon } from "./icons.js";
 import { escapeHtml } from "./renderer.js";
+import { cleanLessonTitle } from "./schema.js";
 
 let indexEntries = null;
 let indexPromise = null;
@@ -93,9 +94,7 @@ async function buildSearchIndex() {
 
       for (const lesson of lessons) {
         if (!lesson) continue;
-        const cleanLessonTitle = String(lesson.title || "")
-          .replace(/\s*\(\s*\d+(?:\.\d+)?(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*\)\s*$/g, "")
-          .trim();
+        const cleanedLessonTitle = cleanLessonTitle(lesson.title);
 
         for (const sec of lesson.sections || []) {
           const href = `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(lesson.id)}?section=${encodeURIComponent(sec.id)}`;
@@ -107,9 +106,9 @@ async function buildSearchIndex() {
           entries.push({
             kind: "section",
             title: prettifyInlineLatex(sec.title),
-            subtitle: `${courseTitle} · ${cleanLessonTitle}`,
+            subtitle: `${courseTitle} · ${cleanedLessonTitle}`,
             href,
-            keywords: normalizeVi(`${sec.title} ${tags} ${h3Matches.join(" ")} ${blockTexts} ${cleanLessonTitle} ${courseTitle}`),
+            keywords: normalizeVi(`${sec.title} ${tags} ${h3Matches.join(" ")} ${blockTexts} ${cleanedLessonTitle} ${courseTitle}`),
             snippet: h3Matches.length ? h3Matches.slice(0, 3).map(prettifyInlineLatex).join(" · ") : plainSnippet,
           });
 
@@ -137,7 +136,7 @@ async function buildSearchIndex() {
             entries.push({
               kind: "compare",
               title: concept,
-              subtitle: `Bảng đối chiếu · ${cleanLessonTitle}`,
+              subtitle: `Bảng đối chiếu · ${cleanedLessonTitle}`,
               href,
               keywords: normalizeVi(`${concept} ${details} doi chieu so sanh ${courseTitle}`),
               snippet: details.slice(0, 130),

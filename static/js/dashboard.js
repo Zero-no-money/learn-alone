@@ -10,13 +10,8 @@ import {
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
+import { cleanLessonTitle } from "./schema.js";
 import { groupCoursesBySubject } from "./subjects.js";
-
-function cleanLessonLabel(title) {
-  return String(title || "")
-    .replace(/\s*\(\s*\d+(?:\.\d+)?(?:\s*[–—&-]\s*\d+(?:\.\d+)?)?\s*\)\s*$/, "")
-    .trim();
-}
 
 function buildHeroVectorSvg() {
   return `
@@ -160,7 +155,7 @@ async function buildHeroHtml(courses, subjects) {
     href = `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(last.lessonId)}${last.sectionId ? `?section=${encodeURIComponent(last.sectionId)}` : ""}`;
     try {
       const data = await api.getLesson(course.id, last.lessonId);
-      lessonTitle = cleanLessonLabel(data?.lesson?.title);
+      lessonTitle = cleanLessonTitle(data?.lesson?.title);
     } catch {
       course = null;
     }
@@ -175,13 +170,13 @@ async function buildHeroHtml(courses, subjects) {
     if (course.firstLessonId) {
       try {
         const firstData = await api.getLesson(course.id, course.firstLessonId);
-        lessonTitle = cleanLessonLabel(firstData?.lesson?.title);
+        lessonTitle = cleanLessonTitle(firstData?.lesson?.title);
       } catch {
         lessonTitle = "";
       }
     }
     if (!lessonTitle) {
-      lessonTitle = cleanLessonLabel(course.lessons?.[0]?.title) || "Bài 1: Khởi động chương học";
+      lessonTitle = cleanLessonTitle(course.lessons?.[0]?.title) || "Bài 1: Khởi động chương học";
     }
   }
 

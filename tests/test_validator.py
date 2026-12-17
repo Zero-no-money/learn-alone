@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -387,6 +388,26 @@ class TestValidator(unittest.TestCase):
             _write_json(lfile, data)
             errors = validate_course_dir(course_dir)
             self.assertTrue(any("interactiveSpec" in e["path"] for e in errors))
+
+    def test_real_lessons_have_no_trailing_section_numbers(self):
+        courses_root = Path(__file__).resolve().parent.parent / "content" / "courses"
+        trailing_re = re.compile(
+            r"\s*\(\s*(?:(?:mục|phần|chương|bài|tiết|sec\.?|section)\s*)?\d+(?:\.\d+)*(?:\s*(?:[&,/–—\-+]|và)\s*(?:(?:mục|phần|chương|bài|tiết|sec\.?|section)\s*)?\d+(?:\.\d+)*)*\s*\)\s*$",
+            re.IGNORECASE,
+        )
+        for lesson_file in sorted(courses_root.glob("*/lessons/*.json")):
+            data = json.loads(lesson_file.read_text(encoding="utf-8"))
+            title = data.get("title", "")
+            self.assertIsNone(
+                trailing_re.search(title),
+                f"{lesson_file}: trailing section number in title: {title!r}",
+            )
+            comp = data.get("comparisonTable") or {}
+            if comp.get("title"):
+                self.assertIsNone(
+                    trailing_re.search(comp["title"]),
+                    f"{lesson_file}: trailing section number in comparisonTable.title: {comp['title']!r}",
+                )
 
 
 if __name__ == "__main__":

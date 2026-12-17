@@ -12,7 +12,7 @@ import {
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
 import { celebrate, mountPomodoro, touchStudyDay } from "./extras.js";
-import { normalizeInteractiveSpec } from "./schema.js";
+import { cleanLessonTitle, normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
 import { getSubjectForCourse } from "./subjects.js";
 
@@ -41,12 +41,6 @@ function saveMasteryMap(map) {
   } catch {
     // ignore storage quota errors
   }
-}
-
-function cleanTaskbarTitle(title) {
-  return String(title || "")
-    .replace(/\s*\(\s*\d+(?:\.\d+)?(?:\s*[–—-]\s*\d+(?:\.\d+)?)?\s*\)\s*$/g, "")
-    .trim();
 }
 
 export async function renderLessonView(
@@ -155,7 +149,7 @@ export async function renderLessonView(
                 ${icon("chevronRight")}
               </button>
               <a class="sb-group-link" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}">
-                ${escapeHtml(cleanTaskbarTitle(l.title))}
+                ${escapeHtml(cleanLessonTitle(l.title))}
               </a>
               <span class="sb-group-count" data-count-lid="${escapeHtml(l.id)}">${secsMastered}/${l.sectionCount}</span>
             </div>
@@ -439,9 +433,9 @@ export async function renderLessonView(
 
     const comparisonTableHtml =
       lesson.comparisonTable && Array.isArray(lesson.comparisonTable.rows) && lesson.comparisonTable.rows.length
-        ? `<section class="comparison-card" aria-label="${escapeHtml(lesson.comparisonTable.title || "Bảng đối chiếu nhanh")}">
+        ? `<section class="comparison-card" aria-label="${escapeHtml(cleanLessonTitle(lesson.comparisonTable.title) || "Bảng đối chiếu nhanh")}">
             <div class="comparison-header">
-              <div class="comparison-title">${icon("layers")} <span>${escapeHtml(lesson.comparisonTable.title || "Bảng đối chiếu nhanh")}</span></div>
+              <div class="comparison-title">${icon("layers")} <span>${escapeHtml(cleanLessonTitle(lesson.comparisonTable.title) || "Bảng đối chiếu nhanh")}</span></div>
               <span class="comparison-badge">Đối chiếu nhanh</span>
             </div>
             <div class="comparison-table-wrap">
@@ -505,7 +499,7 @@ export async function renderLessonView(
               prevLesson
                 ? `<a class="pager-card prev" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(prevLesson.id)}">
                      <span class="pager-kicker">← Bài trước</span>
-                     <span class="pager-title">${escapeHtml(cleanTaskbarTitle(prevLesson.title))}</span>
+                     <span class="pager-title">${escapeHtml(cleanLessonTitle(prevLesson.title))}</span>
                    </a>`
                 : `<div></div>`
             }
@@ -513,7 +507,7 @@ export async function renderLessonView(
               nextLesson
                 ? `<a class="pager-card next" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(nextLesson.id)}">
                      <span class="pager-kicker">Bài tiếp theo →</span>
-                     <span class="pager-title">${escapeHtml(cleanTaskbarTitle(nextLesson.title))}</span>
+                     <span class="pager-title">${escapeHtml(cleanLessonTitle(nextLesson.title))}</span>
                    </a>`
                 : `<div></div>`
             }
@@ -539,7 +533,7 @@ export async function renderLessonView(
                 ${icon("arrowLeft")} <span class="back-label-text">${escapeHtml(backTitle)}</span>
               </a>
               <span class="topbar-sep" aria-hidden="true">/</span>
-              <span class="lesson-topbar-title" title="${escapeHtml(cleanTaskbarTitle(lesson.title))}">${escapeHtml(cleanTaskbarTitle(lesson.title))}</span>
+              <span class="lesson-topbar-title" title="${escapeHtml(cleanLessonTitle(lesson.title))}">${escapeHtml(cleanLessonTitle(lesson.title))}</span>
             </div>
 
             <div class="lesson-topbar-right">
@@ -621,7 +615,7 @@ export async function renderLessonView(
 
               <div class="lesson-hero">
                 <div class="lesson-course-kicker">${escapeHtml(course.title)}</div>
-                <h1 class="lesson-header-title">${escapeHtml(cleanTaskbarTitle(lesson.title))}</h1>
+                <h1 class="lesson-header-title">${escapeHtml(cleanLessonTitle(lesson.title))}</h1>
               </div>
 
               ${objectivesHtml}

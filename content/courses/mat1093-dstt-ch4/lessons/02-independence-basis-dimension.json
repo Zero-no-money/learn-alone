@@ -1,7 +1,7 @@
 {
   "id": "02-independence-basis-dimension",
   "courseId": "mat1093-dstt-ch4",
-  "title": "Bài 2: Độc lập tuyến tính, Cơ sở, Số chiều & Định lý Hạng - Số khuyết (4.3 & 4.5)",
+  "title": "Bài 2: Độc lập tuyến tính, Cơ sở, Số chiều & Định lý Hạng - Số khuyết",
   "summary": "",
   "estimatedMinutes": 35,
   "objectives": [
@@ -120,7 +120,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Cơ sở, Số chiều & Định lý Hạng - Số khuyết (4.3 & 4.5)",
+    "title": "Bảng đối chiếu nhanh: Cơ sở, Số chiều & Định lý Hạng - Số khuyết",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

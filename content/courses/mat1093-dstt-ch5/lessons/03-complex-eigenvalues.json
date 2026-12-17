@@ -1,7 +1,7 @@
 {
   "id": "03-complex-eigenvalues",
   "courseId": "mat1093-dstt-ch5",
-  "title": "Bài 3: Giá trị riêng phức, Phép quay ẩn & Mặt phẳng bất biến (5.5)",
+  "title": "Bài 3: Giá trị riêng phức, Phép quay ẩn & Mặt phẳng bất biến",
   "summary": "Tìm giá trị riêng & vector riêng phức trên C^n, tính chất liên hợp phức, phân tích ma trận thực 2x2 dạng A = PCP^-1 biểu diễn phép quay + co giãn, và chứng minh GVR của ma trận thực đối xứng.",
   "estimatedMinutes": 40,
   "objectives": [
@@ -55,7 +55,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Trị riêng Thực vs. Phức & Phép quay (5.5)",
+    "title": "Bảng đối chiếu nhanh: Trị riêng Thực vs. Phức & Phép quay",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

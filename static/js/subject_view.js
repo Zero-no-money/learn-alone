@@ -11,13 +11,8 @@ import { playBookMorph } from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
+import { cleanLessonTitle } from "./schema.js";
 import { groupCoursesBySubject } from "./subjects.js";
-
-function cleanLessonName(title) {
-  return String(title || "")
-    .replace(/\s*\(\s*\d+(?:\.\d+)?(?:\s*[–—&-]\s*\d+(?:\.\d+)?)?\s*\)\s*$/, "")
-    .trim();
-}
 
 function gradeTagClass(letter) {
   if (!letter) return "tag";
@@ -92,7 +87,7 @@ export async function renderSubjectView(
                          href="#/course/${encodeURIComponent(ch.id)}/lesson/${encodeURIComponent(l.id)}">
                         <span class="chapter-lesson-icon">${icon(status === "completed" ? "checkCircle" : "book")}</span>
                         <div class="chapter-lesson-meta">
-                          <span class="chapter-lesson-title">${escapeHtml(cleanLessonName(l.title))}</span>
+                          <span class="chapter-lesson-title">${escapeHtml(cleanLessonTitle(l.title))}</span>
                           <span class="chapter-lesson-sub">${secTotal} mục · ~${l.estimatedMinutes || 25} phút</span>
                         </div>
                         <span class="lesson-status-pill status-${status}">
@@ -159,7 +154,7 @@ export async function renderSubjectView(
                 : ""
             }
           </div>
-          <h3 class="subject-exam-title">${escapeHtml(ex.title)}</h3>
+          <h3 class="subject-exam-title">${escapeHtml(cleanLessonTitle(ex.title))}</h3>
           <p class="subject-exam-meta">${ex.questionCount} câu · Nền tảng ${diff.foundation || 0} · Vận dụng ${diff.application || 0} · Nâng cao ${diff.advanced || 0}</p>
           <div class="subject-exam-foot">
             <a class="btn btn-primary btn-sm" href="#/course/${encodeURIComponent(ex.courseId)}/exam/${encodeURIComponent(ex.id)}">

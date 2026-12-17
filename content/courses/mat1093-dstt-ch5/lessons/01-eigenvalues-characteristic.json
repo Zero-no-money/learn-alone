@@ -1,7 +1,7 @@
 {
   "id": "01-eigenvalues-characteristic",
   "courseId": "mat1093-dstt-ch5",
-  "title": "Bài 1: Giá trị riêng, Vector riêng, Phương trình đặc trưng & Đồng dạng (5.1 – 5.2)",
+  "title": "Bài 1: Giá trị riêng, Vector riêng, Phương trình đặc trưng & Đồng dạng",
   "summary": "",
   "estimatedMinutes": 35,
   "objectives": [
@@ -101,7 +101,7 @@
     }
   ],
   "comparisonTable": {
-    "title": "Bảng đối chiếu nhanh: Phân biệt khái niệm dễ nhầm (5.1 – 5.2)",
+    "title": "Bảng đối chiếu nhanh: Phân biệt khái niệm dễ nhầm",
     "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [

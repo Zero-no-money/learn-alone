@@ -40,6 +40,7 @@ Mọi bài học biên soạn mới hoặc viết lại **bắt buộc tuân th�
    - Không viết đoạn văn xuôi dài quá 2 dòng. Tách mọi ý giải thích thành gạch đầu dòng ngắn gọn, **in đậm từ khóa chính** ngay đầu mỗi ý.
    - Dùng mũi tên logic (`→`, `⇒`, `⇔`) thay cho câu văn giải thích rườm rà.
    - **Tuyệt đối không dùng từ viết tắt chuyên môn khó hiểu** (như `GVR`, `VTR`, `ĐLTT`, `BT`, `tr.`...) — luôn viết rõ ràng đầy đủ: **giá trị riêng**, **vector riêng**, **độc lập tuyến tính**, **bài tập**...
+   - **Quy chuẩn đặt tên bài học (`lesson.title` & `comparisonTable.title`):** Tên bài học phải đặt ngắn gọn, tự nhiên; **TUYỆT ĐỐI KHÔNG** gắn kèm số mục giáo trình trong ngoặc đơn ở cuối tên bài (ví dụ cấm ghi kiểu `(6.1 & 6.4)`, `(Mục 2.1)` hay `(2.1)`).
 
 2. **Tách bạch Công thức và Chứng minh:**
    - Phần **Định nghĩa / Định lý** chỉ nêu: **Tên gọi** + **Công thức cốt lõi** (`$$...$$`) + **1 dòng giải thích trực giác** (bản chất hình học hoặc thực tế).
