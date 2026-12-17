@@ -33,8 +33,9 @@ class TestInstallPluginAndSampleCourse(unittest.TestCase):
 
     def test_bundled_sample_course_passes_validator(self):
         results = validate_all_courses(ROOT_DIR / "content" / "courses")
-        self.assertIn("int2210-dsa", results)
-        self.assertEqual(results["int2210-dsa"], [])
+        self.assertTrue(results)
+        for course_id, errors in results.items():
+            self.assertEqual(errors, [], f"Validation errors in {course_id}: {errors}")
 
 
 if __name__ == "__main__":
