@@ -89,8 +89,8 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
         </div>`
       : `<div class="empty-box">Chưa có môn học nào. Bấm <strong>Thêm tài liệu</strong> để lấy câu lệnh biên soạn.</div>`;
 
-    const promptCompile = `Dùng skill uet-study-compiler biên soạn Môn [TÊN MÔN, vd: Đại Số / Tư Duy Tính Toán] từ tài liệu đính kèm vào dự án uet-cs-study-hub (chuẩn cô đọng, có ví dụ đặc trưng, minh họa SVG nền tối và đề luyện tập thang 10).`;
-    const promptWeak = `Dùng skill uet-study-compiler đọc file data/weak-topics.json trong dự án uet-cs-study-hub và tạo 1 đề luyện tập thang 10 tập trung vào các lỗi mình hay sai.`;
+    const promptCompile = `Biên soạn Môn [TÊN MÔN, vd: Đại Số / Tư Duy Tính Toán] từ tài liệu đính kèm vào Learn Alone (chuẩn cô đọng, có ví dụ đặc trưng, bảng đối chiếu nhanh, minh họa SVG và đề luyện tập thang 10).`;
+    const promptWeak = `Tạo 1 đề luyện tập thang 10 trong Learn Alone tập trung vào các lỗi mình hay sai trong Sổ lỗi sai.`;
 
     root.innerHTML = `<div class="page-enter">
       <div class="page-header">
@@ -134,7 +134,8 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
       drawer?.classList.add("hidden");
     });
 
-    root.querySelector("#btn-refresh-courses")?.addEventListener("click", () => {
+    root.querySelector("#btn-refresh-courses")?.addEventListener("click", async () => {
+      await api.listCourses(true);
       showToast("Đã cập nhật danh sách môn học");
       renderDashboard(root, { showToast, refreshMistakeBadge });
     });

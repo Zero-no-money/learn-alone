@@ -176,10 +176,10 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
           const res = await api.exportWeakTopics(filters.courseId || null);
           try {
             await navigator.clipboard.writeText(res.prompt);
-            showToast("Đã xuất data/weak-topics.json và copy câu lệnh dán vào Antigravity!");
+            showToast("Đã sao chép yêu cầu ôn tập điểm yếu từ Learn Alone!");
           } catch {
-            showToast("Đã xuất data/weak-topics.json thành công!");
-            window.prompt("Copy câu lệnh này dán vào Antigravity:", res.prompt);
+            showToast("Đã tổng hợp danh sách điểm yếu thành công!");
+            window.prompt("Copy yêu cầu ôn tập điểm yếu này:", res.prompt);
           }
         } catch (e) {
           showToast(`Lỗi xuất điểm yếu: ${e.message}`);

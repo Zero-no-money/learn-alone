@@ -265,7 +265,7 @@ export async function renderLessonView(
             if (typeof d.assetPath !== "string" || !d.assetPath.trim()) {
               return `<div class="warning-banner">Thiếu đường dẫn ảnh cho "${escapeHtml(d.title || "")}".</div>`;
             }
-            const imgUrl = `/assets/${encodeURIComponent(courseId)}/${d.assetPath
+            const imgUrl = `./content/courses/${encodeURIComponent(courseId)}/assets/${d.assetPath
               .split("/")
               .map(encodeURIComponent)
               .join("/")}`;

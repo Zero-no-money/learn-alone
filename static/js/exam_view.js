@@ -643,7 +643,7 @@ export async function renderExamRoom(
         btn.disabled = true;
         btn.textContent = "Đang lưu...";
         const saveMistakes = Boolean(root.querySelector("#cb-save-mistakes")?.checked);
-        const usedSec = Math.max(0, totalSeconds - remainingSeconds);
+        const usedSec = Math.max(0, elapsedSeconds);
         try {
           const res = await api.submitExam({
             courseId,

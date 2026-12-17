@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "int2210-dsa",
+      "dirName": "int2210-dsa",
+      "code": "INT2210",
+      "title": "Cấu trúc dữ liệu và giải thuật",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-sedgewick",
+          "title": "Algorithms (4th Edition)",
+          "authorOrOrg": "Robert Sedgewick & Kevin Wayne (Princeton University)",
+          "url": "https://algs4.cs.princeton.edu/home/",
+          "note": "Giáo trình tham khảo chính thường dùng trong giảng dạy INT2210 tại UET."
+        },
+        {
+          "id": "ref-clrs",
+          "title": "Introduction to Algorithms (4th Edition, CLRS)",
+          "authorOrOrg": "Cormen, Leiserson, Rivest, Stein (MIT Press)",
+          "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+          "note": "Chuẩn mực về chứng minh tiệm cận, Master Theorem, BST và Dijkstra."
+        },
+        {
+          "id": "ref-mit6006",
+          "title": "MIT 6.006: Introduction to Algorithms",
+          "authorOrOrg": "MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+          "note": "Bài giảng và bài tập phân tích độ phức tạp, cây và đồ thị chuẩn đại học."
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "filename": "INT2210_UET_Sample_Slides.pdf",
+          "pagesCount": 42,
+          "addedAt": "2026-12-17"
+        }
+      ],
+      "coverageMap": [
+        {
+          "pdfFile": "INT2210_UET_Sample_Slides.pdf",
+          "pageRange": "tr. 1–11",
+          "topic": "Ký hiệu tiệm cận Big-O, Theta, Omega & Định lý Thợ (Master Theorem)",
+          "lessonId": "01-complexity-and-linear",
+          "sectionId": "sec-asymptotic"
+        },
+        {
+          "pdfFile": "INT2210_UET_Sample_Slides.pdf",
+          "pageRange": "tr. 12–21",
+          "topic": "Danh sách liên kết, Ngăn xếp (Stack), Hàng đợi (Queue) & Biểu thức hậu tố",
+          "lessonId": "01-complexity-and-linear",
+          "sectionId": "sec-linear-ds"
+        },
+        {
+          "pdfFile": "INT2210_UET_Sample_Slides.pdf",
+          "pageRange": "tr. 22–31",
+          "topic": "Cây tìm kiếm nhị phân (BST), duyệt cây và Binary Heap",
+          "lessonId": "02-trees-and-graphs",
+          "sectionId": "sec-bst-heap"
+        },
+        {
+          "pdfFile": "INT2210_UET_Sample_Slides.pdf",
+          "pageRange": "tr. 32–42",
+          "topic": "Biểu diễn đồ thị, BFS/DFS và thuật toán đường đi ngắn nhất Dijkstra",
+          "lessonId": "02-trees-and-graphs",
+          "sectionId": "sec-graphs-dijkstra"
+        }
+      ],
+      "lessonCount": 2,
+      "examCount": 1,
+      "sectionCount": 4,
+      "firstLessonId": "01-complexity-and-linear",
+      "lessons": [
+        {
+          "id": "01-complexity-and-linear",
+          "title": "Bài 1: Phân tích độ phức tạp & Cấu trúc tuyến tính",
+          "summary": "Nắm vững các ký hiệu tiệm cận Big-O/Theta/Omega, giải hệ thức truy hồi bằng Master Theorem và thao tác chuẩn trên Linked List, Stack, Queue.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-asymptotic",
+              "title": "1.1. Phân tích độ phức tạp & Định lý Thợ (Master Theorem)"
+            },
+            {
+              "id": "sec-linear-ds",
+              "title": "1.2. Danh sách liên kết, Stack & Queue"
+            }
+          ],
+          "file": "content/courses/int2210-dsa/lessons/01-complexity-and-linear.json"
+        },
+        {
+          "id": "02-trees-and-graphs",
+          "title": "Bài 2: Cây tìm kiếm nhị phân (BST), Heap & Đồ thị",
+          "summary": "Tính chất BST, thao tác chèn/xóa/duyệt cây, Binary Heap và thuật toán đường đi ngắn nhất Dijkstra.",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-bst-heap",
+              "title": "2.1. Cây tìm kiếm nhị phân (BST) & Binary Heap"
+            },
+            {
+              "id": "sec-graphs-dijkstra",
+              "title": "2.2. Đồ thị, BFS/DFS & Thuật toán Dijkstra"
+            }
+          ],
+          "file": "content/courses/int2210-dsa/lessons/02-trees-and-graphs.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-final-sample",
+          "title": "Đề thi cuối kỳ mẫu chuẩn UET — INT2210 (Đề số 01)",
+          "durationMinutes": 120,
+          "totalPoints": 10.0,
+          "examStyle": "open_book",
+          "questionCount": 9,
+          "difficultyBreakdown": {
+            "foundation": 2,
+            "application": 6,
+            "advanced": 1
+          },
+          "file": "content/courses/int2210-dsa/exams/01-final-sample.json"
+        }
+      ]
+    },
+    {
+      "id": "mat1093-dstt-ch5",
+      "dirName": "mat1093-dstt-ch5",
+      "code": "MAT1093",
+      "title": "Đại số tuyến tính — Chương 5: Giá trị riêng & Vector riêng",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-lay",
+          "title": "Linear Algebra and Its Applications (Chapter 5: Eigenvalues and Eigenvectors)",
+          "authorOrOrg": "David C. Lay, Steven R. Lay & Judi J. McDonald (Pearson)",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra-and-its-applications/P200000006266",
+          "note": "Giáo trình gốc mà bài giảng Chương 5 Đại số tuyến tính cho kỹ thuật (VNU-UET) bám sát trực tiếp."
+        },
+        {
+          "id": "ref-mit1806",
+          "title": "MIT 18.06: Linear Algebra (Lectures 21, 22, 24 — Eigenvalues, Diagonalization & Markov Matrices)",
+          "authorOrOrg": "Prof. Gilbert Strang — MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "Bài giảng chuẩn đại học hàng đầu thế giới về trực giác hình học, vết/định thức, chéo hóa và ma trận Markov."
+        },
+        {
+          "id": "ref-friedberg",
+          "title": "Linear Algebra (4th Edition, Section 5.2)",
+          "authorOrOrg": "Stephen H. Friedberg, Arnold J. Insel & Lawrence E. Spence",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra/P200000006278",
+          "note": "Nguồn chứng minh chuẩn cho Định lý 6 (bội hình học ≤ bội đại số và điều kiện chéo hóa), được trích dẫn trực tiếp trên Slide tr. 56."
+        },
+        {
+          "id": "ref-tolver",
+          "title": "An Introduction to Markov Chains (Lecture Notes)",
+          "authorOrOrg": "Anders Tolver — University of Copenhagen (2016)",
+          "url": "https://web.math.ku.dk/~tolver/markov/",
+          "note": "Tài liệu lý thuyết nền tảng cho Định lý 13 về chuỗi Markov chính quy và trạng thái dừng, trích dẫn trên Slide tr. 154."
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "filename": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pagesCount": 159,
+          "addedAt": "2026-12-17"
+        },
+        {
+          "filename": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pagesCount": 9,
+          "addedAt": "2026-12-17"
+        }
+      ],
+      "coverageMap": [
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 1–27",
+          "topic": "Mở đầu Cú đốm, 5.1 Giá trị riêng, Vector riêng, Không gian riêng, PageRank, Định lý 1 & Phương trình sai phân",
+          "lessonId": "01-eigenvalues-characteristic",
+          "sectionId": "sec-5-1-eigen"
+        },
+        {
+          "pdfFile": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pageRange": "tr. 1 (Mục 1: Câu 1–11)",
+          "topic": "Bài tập kiểm tra GVR/VTR, tìm đa thức đặc trưng, GVR của M^-1/M^2/M+I, Companion matrix, vết & định thức",
+          "lessonId": "01-eigenvalues-characteristic",
+          "sectionId": "sec-5-2-charpoly"
+        },
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 28–44",
+          "topic": "5.2 Phương trình đặc trưng, Bội đại số, Định lý 2–4, Ma trận tam giác, Ma trận đồng dạng & Ví dụ 5",
+          "lessonId": "01-eigenvalues-characteristic",
+          "sectionId": "sec-5-2-charpoly"
+        },
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 45–66",
+          "topic": "5.3 Chéo hóa ma trận A = PDP^-1, tính A^k, Định lý 5–7, Ví dụ 6–9 & tính A^2025",
+          "lessonId": "02-diagonalization-linear-maps",
+          "sectionId": "sec-5-3-diag"
+        },
+        {
+          "pdfFile": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pageRange": "tr. 2 (Mục 2: Câu 1–8)",
+          "topic": "Bài tập kiểm tra/chứng minh không chéo hóa được, bài tham số a & định lý đồng thời chéo hóa AB = BA",
+          "lessonId": "02-diagonalization-linear-maps",
+          "sectionId": "sec-5-3-diag"
+        },
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 67–85",
+          "topic": "5.4 Ánh xạ tuyến tính T(x)=λx, Định lý 8–10, Chuyển cơ sở A'=P^-1AP, Dạng chuẩn Jordan & mẹo [P | AP]",
+          "lessonId": "02-diagonalization-linear-maps",
+          "sectionId": "sec-5-4-linmap"
+        },
+        {
+          "pdfFile": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pageRange": "tr. 3–5 (Mục 3–4: Câu 1–8)",
+          "topic": "Bài tập chéo hóa ánh xạ tuyến tính, chuyển cơ sở B' sang B, không gian đa thức P2 & chứng minh đồng dạng cùng vết",
+          "lessonId": "02-diagonalization-linear-maps",
+          "sectionId": "sec-5-4-linmap"
+        },
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 86–107",
+          "topic": "5.5 Giá trị riêng phức, liên hợp phức, phân tích A = PCP^-1 (Định lý 11), góc quay φ, hệ số r & mặt phẳng bất biến",
+          "lessonId": "03-complex-eigenvalues",
+          "sectionId": "sec-5-5-complex"
+        },
+        {
+          "pdfFile": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pageRange": "tr. 6 (Mục 5: Câu 1–6)",
+          "topic": "Bài tập GVR phức trên C^2, góc quay/co giãn, chứng minh ma trận thực đối xứng chỉ có GVR thực & AP = PC",
+          "lessonId": "03-complex-eigenvalues",
+          "sectionId": "sec-5-5-complex"
+        },
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 108–137",
+          "topic": "5.6 Hệ động lực rời rạc, Kẻ săn mồi–Con mồi, Điểm hút/đẩy/yên ngựa, Đổi biến tách hệ, GVR phức & Cú đốm",
+          "lessonId": "04-dynamical-systems-markov",
+          "sectionId": "sec-5-6-dynamical"
+        },
+        {
+          "pdfFile": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pageRange": "tr. 7 (Mục 6: Câu 1–6)",
+          "topic": "Bài tập nghiệm x_k, phân loại hút/đẩy/yên ngựa, hướng hút/đẩy mạnh nhất & mô hình sinh thái",
+          "lessonId": "04-dynamical-systems-markov",
+          "sectionId": "sec-5-6-dynamical"
+        },
+        {
+          "pdfFile": "Slide_Chuong5_GiaTriRieng_VectorRieng_UET.pdf",
+          "pageRange": "tr. 138–159",
+          "topic": "5.7 Chuỗi Markov, Ma trận ngẫu nhiên, Định lý 12 (λ=1), Vector trạng thái dừng & Định lý 13 (Chính quy)",
+          "lessonId": "04-dynamical-systems-markov",
+          "sectionId": "sec-5-7-markov"
+        },
+        {
+          "pdfFile": "BaiTap_Chuong5_GiaTriRieng_VectorRieng.pdf",
+          "pageRange": "tr. 7–9 (Mục 6: Câu 7–14)",
+          "topic": "Bài tập chuỗi Markov (phát thanh, sinh viên ốm, thời tiết Edinburgh), kiểm tra chính quy & chứng minh SP=S, P^2 ngẫu nhiên",
+          "lessonId": "04-dynamical-systems-markov",
+          "sectionId": "sec-5-7-markov"
+        }
+      ],
+      "lessonCount": 4,
+      "examCount": 1,
+      "sectionCount": 7,
+      "firstLessonId": "01-eigenvalues-characteristic",
+      "lessons": [
+        {
+          "id": "01-eigenvalues-characteristic",
+          "title": "Bài 1: Giá trị riêng, Vector riêng, Phương trình đặc trưng & Đồng dạng (5.1 – 5.2)",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-1-eigen",
+              "title": "5.1. Giá trị riêng, Vector riêng, Không gian riêng & Ứng dụng PageRank"
+            },
+            {
+              "id": "sec-5-2-charpoly",
+              "title": "5.2. Phương trình đặc trưng, Bội đại số & Ma trận đồng dạng"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch5/lessons/01-eigenvalues-characteristic.json"
+        },
+        {
+          "id": "02-diagonalization-linear-maps",
+          "title": "Bài 2: Chéo hóa ma trận, Ánh xạ tuyến tính & Chuyển cơ sở (5.3 – 5.4)",
+          "summary": "Thành thạo điều kiện cần và đủ để chéo hóa A = PDP^-1, tính nhanh A^k, tìm ma trận của ánh xạ tuyến tính qua cặp cơ sở, công thức chuyển cơ sở A' = P^-1AP và dạng chuẩn Jordan.",
+          "estimatedMinutes": 50,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-3-diag",
+              "title": "5.3. Chéo hóa ma trận ($A = PDP^{-1}$) & Tính lũy thừa $A^k$"
+            },
+            {
+              "id": "sec-5-4-linmap",
+              "title": "5.4. Ma trận ánh xạ tuyến tính, Chuyển cơ sở & Dạng chuẩn Jordan"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch5/lessons/02-diagonalization-linear-maps.json"
+        },
+        {
+          "id": "03-complex-eigenvalues",
+          "title": "Bài 3: Giá trị riêng phức, Phép quay ẩn & Mặt phẳng bất biến (5.5)",
+          "summary": "Tìm giá trị riêng & vector riêng phức trên C^n, tính chất liên hợp phức, phân tích ma trận thực 2x2 dạng A = PCP^-1 biểu diễn phép quay + co giãn, và chứng minh GVR của ma trận thực đối xứng.",
+          "estimatedMinutes": 40,
+          "sectionCount": 1,
+          "sections": [
+            {
+              "id": "sec-5-5-complex",
+              "title": "5.5. Giá trị riêng phức, Định lý 11 ($A = PCP^{-1}$) & Ý nghĩa phép quay"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch5/lessons/03-complex-eigenvalues.json"
+        },
+        {
+          "id": "04-dynamical-systems-markov",
+          "title": "Bài 4: Hệ động lực rời rạc & Ứng dụng Chuỗi Markov (5.6 – 5.7)",
+          "summary": "Giải tường minh hệ x_{k+1} = Ax_k, phân loại điểm cân bằng hút/đẩy/yên ngựa, phân tích giá trị riêng trội trong sinh thái học, ma trận ngẫu nhiên, ma trận chính quy và vector trạng thái dừng chuỗi Markov.",
+          "estimatedMinutes": 50,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-6-dynamical",
+              "title": "5.6. Hệ động lực rời rạc ($\\mathbf{x}_{k+1} = A\\mathbf{x}_k$), Phân loại gốc tọa độ & Mô hình sinh thái"
+            },
+            {
+              "id": "sec-5-7-markov",
+              "title": "5.7. Chuỗi Markov, Ma trận ngẫu nhiên & Vector trạng thái dừng"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch5/lessons/04-dynamical-systems-markov.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter5-uet-exam",
+          "title": "Đề luyện tập tổng hợp Chương 5 chuẩn UET — MAT1093 (Đề số 01)",
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 8,
+          "difficultyBreakdown": {
+            "foundation": 2,
+            "application": 5,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1093-dstt-ch5/exams/01-chapter5-uet-exam.json"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

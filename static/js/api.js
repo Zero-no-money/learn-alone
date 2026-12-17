@@ -1,43 +1,379 @@
-async function requestJson(url, options = {}) {
-  const resp = await fetch(url, {
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-    ...options,
-  });
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
-    throw new Error(data.error || `HTTP ${resp.status}`);
+/**
+ * Learn Alone — 100% Static Client-Side Data & State Layer
+ * Loads course/lesson/exam JSON via relative "./content/..." paths (works seamlessly on GitHub Pages)
+ * and persists user progress, Active Recall, exam drafts, attempts, and mistakes in localStorage.
+ */
+
+const STATE_KEY = "learn_alone_state_v1";
+let manifestCache = null;
+
+function defaultState() {
+  return {
+    nextMistakeId: 1,
+    nextAttemptId: 1,
+    completedSections: {}, // { [courseId]: ["lessonId::sectionId", ...] }
+    activeRecallStates: {}, // { [courseId]: { ["lessonId::sectionId::recallId"]: status } }
+    examDrafts: {}, // { ["courseId::examId"]: { answers, flagged, remainingSeconds, updatedAt } }
+    attempts: [], // [{ id, courseId, examId, score10, letter, gpa4, earnedPoints, totalPoints, durationUsedSeconds, createdAt }]
+    mistakes: [], // [{ id, courseId, lessonId, sectionId, sourceType, sourceKey, title, promptMarkdown, solutionMarkdown, conceptTags, status, note, createdAt, updatedAt }]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STATE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...(parsed && typeof parsed === "object" ? parsed : {}) };
+  } catch {
+    return defaultState();
   }
-  return data;
+}
+
+function saveState(state) {
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage quota issues
+  }
+}
+
+function vnuGradeFromScore(score10) {
+  const safe = Number.isFinite(score10) ? Math.max(0, Math.min(10, score10)) : 0;
+  const s = Math.round(safe * 100) / 100;
+  if (s >= 9.0) return { score10: s, letter: "A+", gpa4: 4.0 };
+  if (s >= 8.5) return { score10: s, letter: "A", gpa4: 3.7 };
+  if (s >= 8.0) return { score10: s, letter: "B+", gpa4: 3.5 };
+  if (s >= 7.0) return { score10: s, letter: "B", gpa4: 3.0 };
+  if (s >= 6.5) return { score10: s, letter: "C+", gpa4: 2.5 };
+  if (s >= 5.5) return { score10: s, letter: "C", gpa4: 2.0 };
+  if (s >= 5.0) return { score10: s, letter: "D+", gpa4: 1.5 };
+  if (s >= 4.0) return { score10: s, letter: "D", gpa4: 1.0 };
+  return { score10: s, letter: "F", gpa4: 0.0 };
+}
+
+async function fetchJson(relativePath) {
+  const url = relativePath.startsWith("./") ? relativePath : `./${relativePath.replace(/^\/+/, "")}`;
+  const resp = await fetch(url, { cache: "no-cache" });
+  if (!resp.ok) {
+    throw new Error(`Không tải được ${url} (HTTP ${resp.status})`);
+  }
+  return resp.json();
+}
+
+async function getManifest(forceRefresh = false) {
+  if (!manifestCache || forceRefresh) {
+    manifestCache = await fetchJson("./content/manifest.json");
+  }
+  return manifestCache;
+}
+
+function buildCourseSummaryWithProgress(course, state) {
+  const completedList = Array.isArray(state.completedSections[course.id])
+    ? state.completedSections[course.id]
+    : [];
+  const activeSecKeys = new Set();
+  for (const l of course.lessons || []) {
+    for (const s of l.sections || []) {
+      activeSecKeys.add(`${l.id}::${s.id}`);
+    }
+  }
+  const completedActive = completedList.filter((k) => activeSecKeys.has(k));
+
+  const courseAttempts = (state.attempts || [])
+    .filter((a) => a.courseId === course.id)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const bestAttempt = courseAttempts.reduce(
+    (best, cur) => (!best || cur.score10 > best.score10 ? cur : best),
+    null
+  );
+  const openMistakesCount = (state.mistakes || []).filter(
+    (m) => m.courseId === course.id && m.status !== "mastered"
+  ).length;
+
+  return {
+    ...course,
+    completedActiveSectionsCount: completedActive.length,
+    attempts: courseAttempts,
+    progress: {
+      completedSections: completedList,
+      activeRecallStates: state.activeRecallStates[course.id] || {},
+      bestAttempt,
+      openMistakesCount,
+    },
+  };
+}
+
+function upsertMistake(state, item) {
+  const now = new Date().toISOString();
+  const existing = (state.mistakes || []).find(
+    (m) => m.courseId === item.courseId && m.sourceKey === item.sourceKey
+  );
+  if (existing) {
+    existing.title = item.title || existing.title;
+    existing.promptMarkdown = item.promptMarkdown || existing.promptMarkdown;
+    existing.solutionMarkdown = item.solutionMarkdown || existing.solutionMarkdown;
+    existing.conceptTags = item.conceptTags || existing.conceptTags;
+    if (item.note) existing.note = item.note;
+    if (existing.status === "mastered") existing.status = "needs_review";
+    existing.updatedAt = now;
+    return existing;
+  }
+  const created = {
+    id: state.nextMistakeId++,
+    courseId: item.courseId,
+    lessonId: item.lessonId || "",
+    sectionId: item.sectionId || "",
+    sourceType: item.sourceType || "active_recall",
+    sourceKey: item.sourceKey,
+    title: item.title || "Câu cần ôn lại",
+    promptMarkdown: item.promptMarkdown || "",
+    solutionMarkdown: item.solutionMarkdown || "",
+    conceptTags: Array.isArray(item.conceptTags) ? item.conceptTags : [],
+    status: "needs_review",
+    note: item.note || "",
+    createdAt: now,
+    updatedAt: now,
+  };
+  state.mistakes.unshift(created);
+  return created;
 }
 
 export const api = {
-  listCourses: () => requestJson("/api/courses"),
-  getCourse: (courseId) => requestJson(`/api/courses/${encodeURIComponent(courseId)}`),
-  getLesson: (courseId, lessonId) =>
-    requestJson(`/api/courses/${encodeURIComponent(courseId)}/lessons/${encodeURIComponent(lessonId)}`),
-  getExam: (courseId, examId) =>
-    requestJson(`/api/courses/${encodeURIComponent(courseId)}/exams/${encodeURIComponent(examId)}`),
-  setProgress: (payload) =>
-    requestJson("/api/progress", { method: "POST", body: JSON.stringify(payload) }),
-  recordActiveRecall: (payload) =>
-    requestJson("/api/active-recall", { method: "POST", body: JSON.stringify(payload) }),
-  saveExamDraft: (payload) =>
-    requestJson("/api/exams/draft", { method: "POST", body: JSON.stringify(payload) }),
-  submitExam: (payload) =>
-    requestJson("/api/exams/submit", { method: "POST", body: JSON.stringify(payload) }),
-  listMistakes: (params = {}) => {
-    const qs = new URLSearchParams();
-    Object.entries(params).forEach(([k, v]) => {
-      if (v) qs.set(k, v);
-    });
-    const suffix = qs.toString() ? `?${qs.toString()}` : "";
-    return requestJson(`/api/mistakes${suffix}`);
+  async listCourses(forceRefresh = false) {
+    const manifest = await getManifest(forceRefresh);
+    const state = loadState();
+    const courses = (manifest.courses || []).map((c) => buildCourseSummaryWithProgress(c, state));
+    return { courses, warnings: manifest.warnings || [] };
   },
-  updateMistake: (id, payload) =>
-    requestJson(`/api/mistakes/${id}`, { method: "PATCH", body: JSON.stringify(payload) }),
-  exportWeakTopics: (courseId = null) =>
-    requestJson("/api/weak-topics/export", {
-      method: "POST",
-      body: JSON.stringify(courseId ? { courseId } : {}),
-    }),
+
+  async getCourse(courseId) {
+    const manifest = await getManifest();
+    const course = (manifest.courses || []).find((c) => c.id === courseId);
+    if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
+    const state = loadState();
+    return buildCourseSummaryWithProgress(course, state);
+  },
+
+  async getLesson(courseId, lessonId) {
+    const manifest = await getManifest();
+    const course = (manifest.courses || []).find((c) => c.id === courseId);
+    if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
+    const lessonMeta = (course.lessons || []).find((l) => l.id === lessonId);
+    if (!lessonMeta) throw new Error(`Không tìm thấy bài học "${lessonId}"`);
+
+    const lesson = await fetchJson(lessonMeta.file);
+    const state = loadState();
+    return {
+      course: buildCourseSummaryWithProgress(course, state),
+      lesson,
+      progress: {
+        completedSections: state.completedSections[courseId] || [],
+        activeRecallStates: state.activeRecallStates[courseId] || {},
+      },
+    };
+  },
+
+  async getExam(courseId, examId) {
+    const manifest = await getManifest();
+    const course = (manifest.courses || []).find((c) => c.id === courseId);
+    if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
+    const examMeta = (course.exams || []).find((e) => e.id === examId);
+    if (!examMeta) throw new Error(`Không tìm thấy đề thi "${examId}"`);
+
+    const exam = await fetchJson(examMeta.file);
+    const state = loadState();
+    const draft = state.examDrafts[`${courseId}::${examId}`] || null;
+    return {
+      course: buildCourseSummaryWithProgress(course, state),
+      exam,
+      draft,
+    };
+  },
+
+  async setProgress({ courseId, lessonId, sectionId, completed }) {
+    const state = loadState();
+    const key = `${lessonId}::${sectionId}`;
+    const list = new Set(state.completedSections[courseId] || []);
+    if (completed) list.add(key);
+    else list.delete(key);
+    state.completedSections[courseId] = Array.from(list);
+    saveState(state);
+    return { ok: true, completedSections: state.completedSections[courseId] };
+  },
+
+  async recordActiveRecall({
+    courseId,
+    lessonId,
+    sectionId,
+    recallId,
+    status,
+    questionText,
+    answerMarkdown,
+    conceptTags,
+    note,
+  }) {
+    const state = loadState();
+    state.activeRecallStates[courseId] = state.activeRecallStates[courseId] || {};
+    state.activeRecallStates[courseId][`${lessonId}::${sectionId}::${recallId}`] = status;
+
+    if (status === "needs_review") {
+      upsertMistake(state, {
+        courseId,
+        lessonId,
+        sectionId,
+        sourceType: "active_recall",
+        sourceKey: `ar::${lessonId}::${sectionId}::${recallId}`,
+        title: (questionText || "Câu hỏi ôn tập").slice(0, 110),
+        promptMarkdown: questionText || "",
+        solutionMarkdown: answerMarkdown || "",
+        conceptTags: conceptTags || [],
+        note: note || "",
+      });
+    }
+    saveState(state);
+    return { ok: true };
+  },
+
+  async saveExamDraft({ courseId, examId, answers, flagged, remainingSeconds }) {
+    const state = loadState();
+    state.examDrafts[`${courseId}::${examId}`] = {
+      answers: answers || {},
+      flagged: Array.isArray(flagged) ? flagged : [],
+      remainingSeconds: typeof remainingSeconds === "number" ? remainingSeconds : null,
+      updatedAt: new Date().toISOString(),
+    };
+    saveState(state);
+    return { ok: true };
+  },
+
+  async submitExam({
+    courseId,
+    examId,
+    answers = {},
+    checkedRubricIds = {},
+    durationUsedSeconds = 0,
+    saveMistakes = true,
+    mistakeNotes = {},
+  }) {
+    const manifest = await getManifest();
+    const course = (manifest.courses || []).find((c) => c.id === courseId);
+    const examMeta = (course?.exams || []).find((e) => e.id === examId);
+    if (!examMeta) throw new Error(`Không tìm thấy đề thi "${examId}"`);
+    const exam = await fetchJson(examMeta.file);
+
+    const state = loadState();
+    let earned = 0;
+    let savedMistakesCount = 0;
+
+    for (const q of exam.questions || []) {
+      const maxPts = Number(q.points) || 0;
+      let qEarned = 0;
+      if (q.type === "mcq") {
+        if (answers[q.id] && answers[q.id] === q.correctOptionId) {
+          qEarned = maxPts;
+        }
+      } else {
+        const checkedSet = new Set(checkedRubricIds[q.id] || []);
+        for (const r of q.rubric || []) {
+          if (checkedSet.has(r.id)) qEarned += Number(r.points) || 0;
+        }
+        qEarned = Math.min(maxPts, Math.round(qEarned * 100) / 100);
+      }
+      earned += qEarned;
+
+      const isFull = qEarned >= maxPts - 1e-6;
+      if (saveMistakes && !isFull) {
+        upsertMistake(state, {
+          courseId,
+          lessonId: q.relatedLessonId || "",
+          sectionId: q.relatedSectionId || "",
+          sourceType: "exam",
+          sourceKey: `exam::${examId}::${q.id}`,
+          title: `Câu ${q.number} — ${exam.title}`,
+          promptMarkdown: q.promptMarkdown || "",
+          solutionMarkdown: q.solutionMarkdown || "",
+          conceptTags: q.conceptTags || [],
+          note: mistakeNotes[q.id] || "",
+        });
+        savedMistakesCount += 1;
+      }
+    }
+
+    const totalPts = Number(exam.totalPoints || 10);
+    const score10Raw = totalPts > 0 ? (earned / totalPts) * 10 : 0;
+    const vnu = vnuGradeFromScore(score10Raw);
+
+    const attempt = {
+      id: state.nextAttemptId++,
+      courseId,
+      examId,
+      earnedPoints: Math.round(earned * 100) / 100,
+      totalPoints: totalPts,
+      score10: vnu.score10,
+      letter: vnu.letter,
+      gpa4: vnu.gpa4,
+      durationUsedSeconds: Math.max(0, Math.floor(durationUsedSeconds || 0)),
+      createdAt: new Date().toISOString(),
+    };
+
+    state.attempts.unshift(attempt);
+    delete state.examDrafts[`${courseId}::${examId}`];
+    saveState(state);
+    return { attempt, savedMistakesCount };
+  },
+
+  async listMistakes(params = {}) {
+    const manifest = await getManifest();
+    const lessonKeys = new Set();
+    for (const c of manifest.courses || []) {
+      for (const l of c.lessons || []) {
+        lessonKeys.add(`${c.id}::${l.id}`);
+      }
+    }
+    const state = loadState();
+    let list = (state.mistakes || []).map((m) => ({
+      ...m,
+      lessonExists: Boolean(m.lessonId && lessonKeys.has(`${m.courseId}::${m.lessonId}`)),
+    }));
+    if (params.courseId) list = list.filter((m) => m.courseId === params.courseId);
+    if (params.status) list = list.filter((m) => m.status === params.status);
+    if (params.sourceType) list = list.filter((m) => m.sourceType === params.sourceType);
+    if (params.conceptTag) list = list.filter((m) => (m.conceptTags || []).includes(params.conceptTag));
+    return { mistakes: list };
+  },
+
+  async updateMistake(id, payload = {}) {
+    const state = loadState();
+    const item = (state.mistakes || []).find((m) => Number(m.id) === Number(id));
+    if (!item) throw new Error("Không tìm thấy mục lỗi sai.");
+    if (typeof payload.status === "string" && payload.status) item.status = payload.status;
+    if (typeof payload.note === "string") item.note = payload.note;
+    item.updatedAt = new Date().toISOString();
+    saveState(state);
+    return { mistake: item };
+  },
+
+  async exportWeakTopics(courseId = null) {
+    const state = loadState();
+    const open = (state.mistakes || []).filter(
+      (m) => m.status !== "mastered" && (!courseId || m.courseId === courseId)
+    );
+    const tagCounts = {};
+    for (const m of open) {
+      for (const t of m.conceptTags || []) {
+        tagCounts[t] = (tagCounts[t] || 0) + 1;
+      }
+    }
+    const topTags = Object.entries(tagCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([tag, count]) => `#${tag} (${count})`);
+
+    const prompt =
+      topTags.length > 0
+        ? `Hãy tạo cho tôi 1 đề luyện tập thang 10 trong Learn Alone tập trung vào các điểm yếu sau: ${topTags.join(", ")}.`
+        : "Hãy tạo cho tôi 1 đề luyện tập tổng hợp thang 10 trong Learn Alone để ôn tập lại toàn bộ kiến thức trọng tâm.";
+
+    return { weakTopics: open, topTags, prompt };
+  },
 };
