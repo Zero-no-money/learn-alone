@@ -5574,3 +5574,588 @@ body.mobile-drawer-locked {
   border-color: #c84b31;
   color: #faf8f5;
 }
+
+/* ==========================================================================
+   V5 Visual Enrichment: Ambient Math, 3D Hero Vector SVG, Tilt & Spotlight,
+   Theme Signature Details (Notebook Ribbon/Holes/Paperclip & HUD Crosshairs)
+   ========================================================================== */
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ambient Floating Math Symbols (Dark & Light modes only) */
+.bg-math-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+[data-theme="notebook"] .bg-math-ambient {
+  display: none;
+}
+.math-glyph {
+  position: absolute;
+  font-family: "KaTeX_Main", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 600;
+  user-select: none;
+  will-change: transform;
+  animation: la-math-drift 18s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .math-glyph {
+  color: #c7d2fe;
+  opacity: 0.042;
+}
+[data-theme="light"] .math-glyph {
+  color: #1e293b;
+  opacity: 0.045;
+}
+.math-glyph.g1 { top: 14%; left: 3.5%; font-size: 4.8rem; animation-duration: 19s; }
+.math-glyph.g2 { top: 24%; right: 4%; font-size: 4.2rem; animation-duration: 23s; animation-delay: -5s; }
+.math-glyph.g3 { top: 58%; left: 2.8%; font-size: 4.5rem; animation-duration: 21s; animation-delay: -9s; }
+.math-glyph.g4 { bottom: 16%; right: 5.5%; font-size: 4.6rem; animation-duration: 20s; animation-delay: -3s; }
+.math-glyph.g5 { top: 76%; left: 10%; font-size: 3.4rem; animation-duration: 25s; animation-delay: -11s; }
+.math-glyph.g6 { top: 42%; right: 2.5%; font-size: 3.6rem; animation-duration: 22s; animation-delay: -7s; }
+
+@keyframes la-math-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+  50% { transform: translate3d(6px, -12px, 0) rotate(3deg); }
+  100% { transform: translate3d(-5px, 8px, 0) rotate(-2deg); }
+}
+
+/* Cursor Spotlight & 3D Tilt */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+  transition:
+    transform 0.38s var(--ease-out-expo),
+    border-color 0.22s ease,
+    box-shadow 0.28s var(--ease-out-expo),
+    background 0.2s ease;
+}
+.tilt-card.is-tilting {
+  transition: transform 0.08s linear, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.card-spotlight-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.card-spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-rgb, 99, 102, 241), 0.18),
+    rgba(255, 255, 255, 0.06) 35%,
+    transparent 70%
+  );
+}
+[data-theme="light"] .card-spotlight {
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-rgb, 79, 70, 229), 0.10),
+    rgba(56, 189, 248, 0.05) 38%,
+    transparent 72%
+  );
+}
+[data-theme="notebook"] .card-spotlight {
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 75, 49, 0.07),
+    rgba(251, 191, 36, 0.05) 40%,
+    transparent 70%
+  );
+}
+.tilt-card:hover .card-spotlight {
+  opacity: 1;
+}
+
+/* Hero Split Layout + 3D Vector SVG */
+.hero-grid-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  align-items: center;
+  gap: 16px;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+.hero-vector-svg {
+  width: 168px;
+  height: 132px;
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(var(--accent-rgb, 79, 70, 229), 0.16));
+}
+.hero-vec-orbit {
+  transform-origin: 88px 76px;
+  animation: la-orbit-spin 22s linear infinite;
+}
+.hero-vec-au {
+  transform-origin: 88px 84px;
+  animation: la-vec-sweep 5.4s ease-in-out infinite alternate;
+}
+.hero-vec-v {
+  transform-origin: 88px 84px;
+  animation: la-vec-tilt 6.4s ease-in-out infinite alternate;
+}
+.hero-vec-u {
+  transform-origin: 88px 84px;
+  animation: la-vec-tilt 4.8s ease-in-out infinite alternate-reverse;
+}
+@keyframes la-orbit-spin {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(346deg); }
+}
+@keyframes la-vec-sweep {
+  0% { transform: rotate(-3deg) scale(0.98); }
+  100% { transform: rotate(4deg) scale(1.03); }
+}
+@keyframes la-vec-tilt {
+  0% { transform: rotate(2.5deg); }
+  100% { transform: rotate(-3deg); }
+}
+
+/* Shimmer Effect on Hero CTA */
+.hero-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: la-cta-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes la-cta-shimmer {
+  0%, 62% { left: -65%; opacity: 0; }
+  70% { opacity: 1; }
+  94%, 100% { left: 135%; opacity: 0; }
+}
+
+/* Technical HUD Crosshairs (+) on Hero (Dark & Light modes) */
+.hero-hud-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-hud-corners i {
+  position: absolute;
+  font-family: "JetBrains Mono", monospace;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent, var(--primary));
+  opacity: 0.48;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.hero-hud-corners .hud-tl { top: 7px; left: 9px; }
+.hero-hud-corners .hud-tr { top: 7px; right: 9px; }
+.hero-hud-corners .hud-bl { bottom: 7px; left: 9px; }
+.hero-hud-corners .hud-br { bottom: 7px; right: 9px; }
+.hero-continue:hover .hero-hud-corners i {
+  opacity: 0.9;
+  transform: scale(1.18);
+}
+[data-theme="notebook"] .hero-hud-corners {
+  display: none;
+}
+
+/* Notebook Mode: Brick-Red Bookmark Ribbon, Paperclip & Binder Punch Holes */
+.hero-bookmark-ribbon,
+.subject-paperclip {
+  display: none;
+}
+[data-theme="notebook"] .hero-continue {
+  overflow: visible;
+  padding-top: 22px;
+}
+[data-theme="notebook"] .hero-bookmark-ribbon {
+  display: block;
+  position: absolute;
+  top: -7px;
+  right: 26px;
+  width: 24px;
+  height: 36px;
+  background: linear-gradient(180deg, #d6553b 0%, #b53d24 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  filter: drop-shadow(0 3px 4px rgba(44, 42, 41, 0.24));
+  z-index: 4;
+  transition: transform 0.28s var(--ease-spring);
+}
+[data-theme="notebook"] .hero-bookmark-ribbon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 4px;
+  height: 7px;
+  background: #7f2412;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+[data-theme="notebook"] .hero-continue:hover .hero-bookmark-ribbon {
+  transform: translateY(3px);
+}
+
+[data-theme="notebook"] .subject-card {
+  overflow: visible;
+}
+[data-theme="notebook"] .subject-paperclip {
+  display: block;
+  position: absolute;
+  top: -13px;
+  right: 18px;
+  z-index: 5;
+  pointer-events: none;
+  transform: rotate(6deg);
+  transition: transform 0.28s var(--ease-spring);
+}
+[data-theme="notebook"] .subject-card:hover .subject-paperclip {
+  transform: rotate(-2deg) translateY(-2px);
+}
+
+/* Notebook Left Binder Punch Holes */
+[data-theme="notebook"] .app-shell,
+[data-theme="notebook"] .lesson-canvas-inner {
+  padding-left: 70px;
+}
+[data-theme="notebook"] .app-shell::before,
+[data-theme="notebook"] .lesson-canvas-inner::before {
+  left: 44px;
+}
+[data-theme="notebook"] .app-shell::after,
+[data-theme="notebook"] .lesson-canvas-inner::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 32px;
+  left: 14px;
+  width: 16px;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 8px 16px,
+    #efece6 5.5px,
+    #d2c9b8 6px,
+    #e8e2d5 7px,
+    transparent 7.5px
+  );
+  background-size: 16px 52px;
+  background-repeat: repeat-y;
+}
+@media (max-width: 720px) {
+  [data-theme="notebook"] .app-shell,
+  [data-theme="notebook"] .lesson-canvas-inner {
+    padding-left: 16px;
+  }
+  [data-theme="notebook"] .app-shell::after,
+  [data-theme="notebook"] .lesson-canvas-inner::after {
+    display: none;
+  }
+}
+
+/* Streak Flame Breathing & Interactive Day Tooltips */
+.streak-card {
+  position: relative;
+  overflow: visible;
+}
+.streak-flame.is-lit {
+  animation: la-flame-breathe 2.6s ease-in-out infinite;
+}
+.streak-flame.is-lit .flame-core {
+  transform-origin: 12px 19px;
+  animation: la-flame-core 1.8s ease-in-out infinite alternate;
+}
+@keyframes la-flame-breathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 7px rgba(251, 146, 60, 0.55));
+  }
+  50% {
+    transform: scale(1.08) rotate(-3deg);
+    filter: drop-shadow(0 0 13px rgba(249, 115, 22, 0.85));
+  }
+}
+@keyframes la-flame-core {
+  0% { transform: scaleY(0.92); opacity: 0.88; }
+  100% { transform: scaleY(1.1); opacity: 1; }
+}
+
+.streak-day {
+  position: relative;
+  cursor: pointer;
+  outline: none;
+}
+.streak-day i {
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+}
+.streak-day:hover i,
+.streak-day:focus-visible i {
+  transform: scale(1.16);
+}
+.streak-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 5px);
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #18181b;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 30;
+  transition: opacity 0.16s ease, transform 0.18s var(--ease-out-expo);
+}
+.streak-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #18181b;
+}
+.streak-day:first-child .streak-tooltip {
+  left: 0;
+  transform: translate(0, 5px);
+}
+.streak-day:first-child .streak-tooltip::after {
+  left: 11px;
+  transform: none;
+}
+.streak-day:last-child .streak-tooltip {
+  left: auto;
+  right: 0;
+  transform: translate(0, 5px);
+}
+.streak-day:last-child .streak-tooltip::after {
+  left: auto;
+  right: 11px;
+  transform: none;
+}
+.streak-day:hover .streak-tooltip,
+.streak-day:focus-visible .streak-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.streak-day:first-child:hover .streak-tooltip,
+.streak-day:first-child:focus-visible .streak-tooltip,
+.streak-day:last-child:hover .streak-tooltip,
+.streak-day:last-child:focus-visible .streak-tooltip {
+  transform: translate(0, 0);
+}
+[data-theme="light"] .streak-tooltip,
+[data-theme="notebook"] .streak-tooltip {
+  background: #2c2a29;
+  color: #faf8f5;
+  border-color: rgba(44, 42, 41, 0.15);
+}
+[data-theme="light"] .streak-tooltip::after,
+[data-theme="notebook"] .streak-tooltip::after {
+  border-top-color: #2c2a29;
+}
+
+/* Segmented Progress Bar + Duration Micro-Badge */
+.segmented-progress-track {
+  display: flex;
+  gap: 5px;
+  width: 100%;
+  height: 7px;
+  margin-top: 6px;
+}
+.segmented-bar-slot {
+  flex: 1;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.18);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.segmented-bar-slot:hover {
+  transform: scaleY(1.22);
+}
+.segmented-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, var(--primary));
+  box-shadow: 0 0 8px rgba(var(--accent-rgb, 79, 70, 229), 0.45);
+  transition: width 0.5s var(--ease-out-expo);
+}
+.meta-duration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-subtle, rgba(127, 127, 127, 0.1));
+  border: 1px solid var(--border);
+}
+.meta-duration-badge .ui-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--accent, var(--primary-bright));
+}
+
+/* Balanced Dashed "+ Thêm môn học mới" Card inside Course Grid */
+.add-subject-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 24px 20px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.add-subject-card:hover {
+  border-color: var(--primary-bright);
+  background: rgba(79, 70, 229, 0.05);
+  box-shadow: 0 12px 28px -12px rgba(79, 70, 229, 0.32);
+}
+[data-theme="notebook"] .add-subject-card {
+  border-color: #cfc6b6;
+  background: rgba(250, 248, 245, 0.65);
+}
+[data-theme="notebook"] .add-subject-card:hover {
+  border-color: #c84b31;
+  background: #fdfbf7;
+  box-shadow: 0 10px 24px -10px rgba(200, 75, 49, 0.18);
+}
+.add-subject-plus {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+  border: 1px solid rgba(79, 70, 229, 0.34);
+  box-shadow: 0 0 18px rgba(79, 70, 229, 0.25);
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+}
+.add-subject-card:hover .add-subject-plus {
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 0 24px rgba(79, 70, 229, 0.45);
+}
+[data-theme="notebook"] .add-subject-plus {
+  border-color: rgba(200, 75, 49, 0.32);
+  box-shadow: 0 0 14px rgba(200, 75, 49, 0.16);
+}
+.add-subject-title {
+  position: relative;
+  z-index: 2;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.add-subject-sub {
+  position: relative;
+  z-index: 2;
+  max-width: 24ch;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* Combined Exam Empty State with Trophy/Target SVG */
+.combined-empty-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+}
+.combined-empty-visual {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.combined-empty-svg {
+  width: 88px;
+  height: 76px;
+}
+.combined-empty-copy {
+  flex: 1;
+  min-width: 200px;
+}
+
+@media (max-width: 640px) {
+  .hero-grid-inner {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual {
+    display: none;
+  }
+  .combined-empty-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .math-glyph,
+  .hero-vec-orbit,
+  .hero-vec-au,
+  .hero-vec-v,
+  .hero-vec-u,
+  .hero-cta-shimmer::after,
+  .streak-flame.is-lit,
+  .streak-flame.is-lit .flame-core {
+    animation: none !important;
+  }
+}
+

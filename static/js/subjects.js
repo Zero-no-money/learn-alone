@@ -75,6 +75,8 @@ export function groupCoursesBySubject(courses = []) {
         totalExams: 0,
         totalSections: 0,
         completedSections: 0,
+        totalEstimatedMinutes: 0,
+        lessonsWithTime: 0,
         openMistakesCount: 0,
         bestAttempt: null,
         combinedExams: [],
@@ -99,6 +101,11 @@ export function groupCoursesBySubject(courses = []) {
     subj.totalSections += total;
     subj.completedSections += done;
     subj.openMistakesCount += openMistakes;
+    (course.lessons || []).forEach((lesson) => {
+      const mins = Number(lesson?.estimatedMinutes);
+      subj.totalEstimatedMinutes += Number.isFinite(mins) && mins > 0 ? mins : 25;
+      subj.lessonsWithTime += 1;
+    });
 
     if (prog.bestAttempt) {
       if (!subj.bestAttempt || prog.bestAttempt.score10 > subj.bestAttempt.score10) {
@@ -138,6 +145,8 @@ export function groupCoursesBySubject(courses = []) {
     subj.firstLessonId = firstWithLesson?.firstLessonId || null;
     subj.pct =
       subj.totalSections > 0 ? Math.min(100, Math.round((subj.completedSections / subj.totalSections) * 100)) : 0;
+    subj.avgMinutesPerLesson =
+      subj.lessonsWithTime > 0 ? Math.max(5, Math.round(subj.totalEstimatedMinutes / subj.lessonsWithTime)) : 20;
     // Prefer a distinct vibrant cover theme per subject
     if (subj.slug.includes("dai-so")) {
       subj.theme = getCourseTheme({ id: "mat1093-ch5" }, 0);

@@ -20,6 +20,7 @@ export function openNewPromptModal({
   courses = [],
   defaultTab = "add",
   defaultSubjectSlug = "",
+  defaultAddNewSubject = false,
   showToast,
 } = {}) {
   document.getElementById("la-new-modal")?.remove();
@@ -29,7 +30,7 @@ export function openNewPromptModal({
     subjects.find((s) => s.slug === defaultSubjectSlug) || subjects[0] || null;
 
   let activeTab = ["add", "update", "combined"].includes(defaultTab) ? defaultTab : "add";
-  let addSubjectVal = initialSubject ? initialSubject.title : "__new__";
+  let addSubjectVal = defaultAddNewSubject ? "__new__" : (initialSubject ? initialSubject.title : "__new__");
   let addNewSubjectName = "";
   let addChapterName = "";
 
@@ -319,6 +320,9 @@ export function openNewPromptModal({
 
   renderFormFields();
   syncPromptPreview();
+  if (defaultAddNewSubject && activeTab === "add") {
+    setTimeout(() => overlay.querySelector("#new-add-subject-custom")?.focus(), 40);
+  }
 
   overlay.querySelectorAll(".modal-seg-tab").forEach((tabBtn) => {
     tabBtn.addEventListener("click", () => {

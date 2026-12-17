@@ -94,7 +94,8 @@ export function getStreakInfo() {
   for (let i = 6; i >= 0; i -= 1) {
     const d = new Date();
     d.setDate(d.getDate() - i);
-    week.push({ label: labels[d.getDay()], done: days.has(dayKey(d)), today: i === 0 });
+    const dateLabel = `${d.getDate()}/${d.getMonth() + 1}`;
+    week.push({ label: labels[d.getDay()], dateLabel, done: days.has(dayKey(d)), today: i === 0 });
   }
   return { current, total: days.size, studiedToday: days.has(dayKey()), week };
 }
@@ -466,5 +467,52 @@ export function initDotProductDiagrams(container) {
     });
 
     draw();
+  });
+}
+
+/* ---------- 3D Tilt & Cursor Spotlight on Cards ---------- */
+export function attachCardTiltSpotlight(root) {
+  if (!root || typeof window === "undefined") return;
+  const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (!finePointer) return;
+
+  root.querySelectorAll(".tilt-card").forEach((card) => {
+    let rafId = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    const update = () => {
+      rafId = 0;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const px = Math.min(1, Math.max(0, (lastX - rect.left) / rect.width));
+      const py = Math.min(1, Math.max(0, (lastY - rect.top) / rect.height));
+      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      if (!reduceMotion) {
+        const rx = (0.5 - py) * 5.2; // subtle +-2.6deg
+        const ry = (px - 0.5) * 6.0; // subtle +-3.0deg
+        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      }
+    };
+
+    card.addEventListener("pointermove", (e) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      card.classList.add("is-tilting");
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    });
   });
 }
