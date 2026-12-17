@@ -13,54 +13,86 @@ function cleanLessonLabel(title) {
 
 function buildHeroVectorSvg() {
   return `
-    <svg class="hero-vector-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="la-hero-plane" x1="28" y1="24" x2="148" y2="112" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
-          <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.06"/>
-        </linearGradient>
-        <linearGradient id="la-hero-vec-a" x1="88" y1="84" x2="148" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="var(--accent)"/>
-          <stop offset="100%" stop-color="#38bdf8"/>
-        </linearGradient>
-      </defs>
-      <!-- Subtle orbital reference ring -->
-      <ellipse class="hero-vec-orbit" cx="88" cy="76" rx="58" ry="26" transform="rotate(-14 88 76)"
-               stroke="currentColor" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 4"/>
-      <!-- Translucent subspace plane -->
-      <polygon points="34,92 80,50 150,62 104,104" fill="url(#la-hero-plane)"
-               stroke="var(--accent)" stroke-opacity="0.42" stroke-width="1.1"/>
-      <!-- 3D Isometric Axes (x, y, z) -->
-      <line x1="88" y1="84" x2="88" y2="14" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.2"/>
-      <polygon points="88,10 85,17 91,17" fill="currentColor" fill-opacity="0.4"/>
-      <line x1="88" y1="84" x2="160" y2="96" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-      <polygon points="164,97 157,92.5 156,98.5" fill="currentColor" fill-opacity="0.36"/>
-      <line x1="88" y1="84" x2="26" y2="118" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-      <polygon points="22,120 30,119.5 27,114.2" fill="currentColor" fill-opacity="0.36"/>
-      <!-- Axis labels -->
-      <text x="93" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.52">z</text>
-      <text x="163" y="106" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.52">y</text>
-      <text x="18" y="129" font-family="JetBrains Mono, monospace" font-size="8.5" fill="currentColor" fill-opacity="0.52">x</text>
-      <!-- Vector v (amber) -->
-      <g class="hero-vec-v">
-        <line x1="88" y1="84" x2="48" y2="54" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round"/>
-        <polygon points="44,51 47.6,59 52.6,53.2" fill="#f59e0b"/>
-        <circle cx="44" cy="51" r="2.2" fill="#fde68a"/>
-      </g>
-      <!-- Transformed vector Au (emerald/cyan) -->
-      <g class="hero-vec-au">
-        <line x1="88" y1="84" x2="144" y2="39" stroke="url(#la-hero-vec-a)" stroke-width="2.5" stroke-linecap="round"/>
-        <polygon points="148,36 139.2,37.8 144,44.2" fill="#38bdf8"/>
-        <circle cx="148" cy="36" r="2.6" fill="#7dd3fc"/>
-      </g>
-      <!-- Vector u inside plane (emerald) -->
-      <g class="hero-vec-u">
-        <line x1="88" y1="84" x2="124" y2="75" stroke="#10b981" stroke-width="2.1" stroke-linecap="round"/>
-        <polygon points="129,74 120.5,72 122.4,79" fill="#10b981"/>
-      </g>
-      <!-- Origin -->
-      <circle cx="88" cy="84" r="3.6" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
-    </svg>`;
+    <div class="hero-vector-stage">
+      <svg class="hero-vector-svg" viewBox="0 0 230 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="la-hero-plane" x1="36" y1="36" x2="192" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#818cf8" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.08"/>
+          </linearGradient>
+          <linearGradient id="la-hero-vec-a" x1="112" y1="98" x2="184" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#a78bfa"/>
+            <stop offset="50%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="la-hero-vec-v" x1="112" y1="98" x2="52" y2="48" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fb923c"/>
+            <stop offset="100%" stop-color="#facc15"/>
+          </linearGradient>
+          <filter id="la-glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#22d3ee" flood-opacity="0.72"/>
+          </filter>
+          <filter id="la-glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#fb923c" flood-opacity="0.72"/>
+          </filter>
+          <filter id="la-glow-emerald" x="-40%" y="-40%" width="180%" height="180%">
+            <feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="#34d399" flood-opacity="0.65"/>
+          </filter>
+        </defs>
+        <!-- Ambient multi-color radial halos -->
+        <circle cx="164" cy="48" r="32" fill="#22d3ee" fill-opacity="0.14"/>
+        <circle cx="66" cy="56" r="24" fill="#f97316" fill-opacity="0.11"/>
+        <circle cx="114" cy="98" r="38" fill="#818cf8" fill-opacity="0.12"/>
+        <!-- Subtle orbital reference rings -->
+        <ellipse class="hero-vec-orbit" cx="112" cy="90" rx="76" ry="34" transform="rotate(-14 112 90)"
+                 stroke="currentColor" stroke-opacity="0.22" stroke-width="1.1" stroke-dasharray="4 4"/>
+        <ellipse cx="112" cy="90" rx="52" ry="22" transform="rotate(-14 112 90)"
+                 stroke="#22d3ee" stroke-opacity="0.24" stroke-width="0.9"/>
+        <!-- Isometric 3D base grid lines -->
+        <g stroke="currentColor" stroke-opacity="0.15" stroke-width="0.8">
+          <line x1="58" y1="112" x2="112" y2="68"/>
+          <line x1="90" y1="118" x2="144" y2="74"/>
+          <line x1="122" y1="124" x2="176" y2="80"/>
+          <line x1="52" y1="92" x2="148" y2="110"/>
+          <line x1="78" y1="74" x2="174" y2="92"/>
+        </g>
+        <!-- Translucent subspace eigenplane -->
+        <polygon points="40,108 102,58 190,74 128,124" fill="url(#la-hero-plane)"
+                 stroke="#38bdf8" stroke-opacity="0.58" stroke-width="1.35"/>
+        <!-- 3D Isometric Axes (x, y, z) -->
+        <line x1="112" y1="98" x2="112" y2="14" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.35"/>
+        <polygon points="112,9 108.5,17.5 115.5,17.5" fill="currentColor" fill-opacity="0.55"/>
+        <line x1="112" y1="98" x2="206" y2="114" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.35"/>
+        <polygon points="211,115 202.5,110 201.4,116.8" fill="currentColor" fill-opacity="0.48"/>
+        <line x1="112" y1="98" x2="32" y2="142" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.35"/>
+        <polygon points="27,145 36.2,143.6 32.8,137.4" fill="currentColor" fill-opacity="0.48"/>
+        <!-- Axis labels -->
+        <text x="118" y="18" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.68">z</text>
+        <text x="210" y="125" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.68">y</text>
+        <text x="21" y="154" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="currentColor" fill-opacity="0.68">x</text>
+        <!-- Vector v (amber/orange glow) -->
+        <g class="hero-vec-v" filter="url(#la-glow-amber)">
+          <line x1="112" y1="98" x2="54" y2="52" stroke="url(#la-hero-vec-v)" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="49,48 53.2,57.4 58.8,50.8" fill="#fb923c"/>
+          <circle cx="49" cy="48" r="3" fill="#fde68a"/>
+        </g>
+        <!-- Transformed vector Au (violet-cyan glow) -->
+        <g class="hero-vec-au" filter="url(#la-glow-cyan)">
+          <line x1="112" y1="98" x2="180" y2="41" stroke="url(#la-hero-vec-a)" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="186,36 175.8,38.4 181.4,45.6" fill="#22d3ee"/>
+          <circle cx="186" cy="36" r="3.4" fill="#a5f3fc"/>
+        </g>
+        <!-- Vector u inside plane (emerald glow) -->
+        <g class="hero-vec-u" filter="url(#la-glow-emerald)">
+          <line x1="112" y1="98" x2="156" y2="85" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="162,83 152.5,81.4 154.8,88.8" fill="#34d399"/>
+          <circle cx="162" cy="83" r="2.5" fill="#a7f3d0"/>
+        </g>
+        <!-- Origin -->
+        <circle cx="112" cy="98" r="4.4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
+      </svg>
+    </div>`;
 }
 
 function buildPaperclipSvg() {
@@ -249,6 +281,32 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
               .join("")
           : `<span class="segmented-bar-slot"><span class="segmented-bar-fill" style="width:${subj.pct}%"></span></span>`;
 
+        const visibleChapters = subj.chapters.slice(0, 4);
+        const hiddenCount = Math.max(0, subj.chapters.length - visibleChapters.length);
+        const chapterListHtml = subj.chapters.length
+          ? `<div class="subject-chapter-list" aria-label="Tóm tắt các chương">
+              ${visibleChapters
+                .map((ch) => {
+                  const chapHref = ch.firstLessonId
+                    ? `#/course/${encodeURIComponent(ch.id)}/lesson/${encodeURIComponent(ch.firstLessonId)}`
+                    : `#/subject/${encodeURIComponent(subj.slug)}`;
+                  const dotCls = ch.pct >= 100 ? "is-done" : ch.pct > 0 ? "is-active" : "";
+                  return `
+                    <a class="subject-chapter-row" href="${chapHref}">
+                      <span class="chap-dot ${dotCls}" aria-hidden="true"></span>
+                      <span class="chap-name">${escapeHtml(ch.chapterTitle)}</span>
+                      <span class="chap-pct">${ch.pct}%</span>
+                    </a>`;
+                })
+                .join("")}
+              ${
+                hiddenCount > 0
+                  ? `<div class="subject-chapter-more">+ ${hiddenCount} chương khác bên trong</div>`
+                  : ""
+              }
+            </div>`
+          : "";
+
         return `
           <article class="card course-card subject-card tilt-card" data-subject-href="${subjectHref}" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
             <span class="card-spotlight-wrap" aria-hidden="true"><span class="card-spotlight"></span></span>
@@ -267,18 +325,23 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
               <span class="course-cover-pill">${subj.chapters.length} chương</span>
             </div>
             <div class="course-card-body">
-              <h2 class="course-title">${escapeHtml(subj.title)}</h2>
+              <div class="subject-title-plate">
+                <span class="nb-label-kicker">Môn học</span>
+                <h2 class="course-title">${escapeHtml(subj.title)}</h2>
+              </div>
+
+              ${chapterListHtml}
 
               <div>
                 <div class="progress-meta">
-                  <span>Tiến độ theo chương (${subj.chapters.length} phần)</span>
+                  <span>Tiến độ (${subj.chapters.length} chương)</span>
                   <strong>${subj.completedSections}/${subj.totalSections} mục (${subj.pct}%)</strong>
                 </div>
                 <div class="segmented-progress-track" aria-label="Tiến độ từng chương">${segments}</div>
               </div>
 
               <div class="course-metrics">
-                <span style="font-size:0.78rem;color:var(--text-muted);">${subj.totalLessons} bài · ${subj.totalExams} đề</span>
+                <span class="subject-stat-text">${subj.totalLessons} bài · ${subj.totalExams} đề</span>
                 <span class="meta-duration-badge">${icon("clock")} ~${subj.avgMinutesPerLesson} phút/bài</span>
                 ${
                   subj.bestAttempt

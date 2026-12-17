@@ -495,6 +495,18 @@ export function attachCardTiltSpotlight(root) {
         const ry = (px - 0.5) * 6.0; // subtle +-3.0deg
         card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
         card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        if (card.classList.contains("hero-continue")) {
+          const hvRx = (0.5 - py) * 18;
+          const hvRy = (px - 0.5) * 24;
+          const hvRz = (px - 0.5) * 6;
+          const hvTx = (px - 0.5) * 10;
+          const hvTy = (py - 0.5) * 7;
+          card.style.setProperty("--hv-rx", `${hvRx.toFixed(2)}deg`);
+          card.style.setProperty("--hv-ry", `${hvRy.toFixed(2)}deg`);
+          card.style.setProperty("--hv-rz", `${hvRz.toFixed(2)}deg`);
+          card.style.setProperty("--hv-tx", `${hvTx.toFixed(1)}px`);
+          card.style.setProperty("--hv-ty", `${hvTy.toFixed(1)}px`);
+        }
       }
     };
 
@@ -513,6 +525,11 @@ export function attachCardTiltSpotlight(root) {
       card.classList.remove("is-tilting");
       card.style.removeProperty("--rx");
       card.style.removeProperty("--ry");
+      card.style.removeProperty("--hv-rx");
+      card.style.removeProperty("--hv-ry");
+      card.style.removeProperty("--hv-rz");
+      card.style.removeProperty("--hv-tx");
+      card.style.removeProperty("--hv-ty");
     });
   });
 }
