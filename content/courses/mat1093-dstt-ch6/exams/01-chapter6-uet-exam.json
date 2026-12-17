@@ -1,0 +1,170 @@
+{
+  "id": "01-chapter6-uet-exam",
+  "courseId": "mat1093-dstt-ch6",
+  "title": "Đề luyện tập tổng hợp Chương 6 chuẩn UET — Đại số tuyến tính (Đề số 01)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề luyện tập chuẩn Đại số tuyến tính UET (90 phút, đề đóng, thang 10.0): phủ trọn 7 phần Chương 6 (Không gian Euclid, Không gian tích trong, Tập trực giao/trực chuẩn, Hình chiếu trực giao, Gram-Schmidt, Phân tích QR, Bình phương nhỏ nhất & Hồi quy tuyến tính).",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["inner-product-space", "weighted-inner-product"],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space",
+      "promptMarkdown": "Trên $\\mathbb{R}^3$, biểu thức $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 3u_1v_1 + (2k - 6)u_2v_2 + u_3v_3$ là một tích trong khi và chỉ khi tham số thực $k$ thỏa mãn:",
+      "options": [
+        { "id": "a", "text": "$k \\ge 3$" },
+        { "id": "b", "text": "$k > 3$" },
+        { "id": "c", "text": "$k \\ne 3$" },
+        { "id": "d", "text": "$k > 0$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Biểu thức có dạng tích trong có trọng số $\\sum c_i u_i v_i$ với $c_1 = 3 > 0$, $c_2 = 2k - 6$, $c_3 = 1 > 0$. Theo Mệnh đề 2, nó là tích trong khi và chỉ khi mọi trọng số **dương chặt**: $2k - 6 > 0 \\iff k > 3$ (nếu $k = 3$ thì $\\mathbf{u} = (0, 1, 0)^T \\ne \\mathbf{0}$ có $\\langle \\mathbf{u}, \\mathbf{u} \\rangle = 0$, vi phạm tiên đề xác định dương). **Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q1-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["orthogonal-complement"],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid",
+      "promptMarkdown": "Cho ma trận thực $A$ cỡ $4 \\times 7$ có hạng $\\text{rank}(A) = 3$. Cặp số chiều $\\big(\\dim(\\text{Row } A)^\\perp,\\ \\dim(\\text{Col } A)^\\perp\\big)$ lần lượt bằng:",
+      "options": [
+        { "id": "a", "text": "$(1, 4)$" },
+        { "id": "b", "text": "$(4, 1)$" },
+        { "id": "c", "text": "$(3, 4)$" },
+        { "id": "d", "text": "$(4, 3)$" }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Theo Định lý 6 về 4 không gian con cơ bản:\n- $(\\text{Row } A)^\\perp = \\text{Nul } A \\le \\mathbb{R}^7 \\implies \\dim(\\text{Row } A)^\\perp = 7 - 3 = 4$.\n- $(\\text{Col } A)^\\perp = \\text{Nul } A^T \\le \\mathbb{R}^4 \\implies \\dim(\\text{Col } A)^\\perp = 4 - 3 = 1$.\n**Đáp án đúng: B.**",
+      "rubric": [
+        { "id": "q2-r1", "criterion": "Chọn đúng đáp án B", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": ["orthonormal-columns", "projection-matrix"],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-2-ortho-sets",
+      "promptMarkdown": "Cho ma trận thực $U$ cỡ $4 \\times 2$ có các cột tạo thành một tập **trực chuẩn** trong $\\mathbb{R}^4$. Khẳng định nào sau đây **SAI**?",
+      "options": [
+        { "id": "a", "text": "$U^T U = I_2$" },
+        { "id": "b", "text": "$\\|U\\mathbf{x}\\| = \\|\\mathbf{x}\\|$ với mọi $\\mathbf{x} \\in \\mathbb{R}^2$" },
+        { "id": "c", "text": "$U U^T = I_4$" },
+        { "id": "d", "text": "$U U^T \\mathbf{y}$ là hình chiếu trực giao của $\\mathbf{y} \\in \\mathbb{R}^4$ lên $\\text{Col } U$" }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Vì $U$ có cỡ $4 \\times 2$ với các cột trực chuẩn nên $U^TU = I_2$ (A đúng), bảo toàn độ dài $\\|U\\mathbf{x}\\| = \\|\\mathbf{x}\\|$ (B đúng), và $UU^T\\mathbf{y} = \\text{proj}_{\\text{Col } U}\\mathbf{y}$ (D đúng). Tuy nhiên $\\text{rank}(UU^T) \\le \\text{rank}(U) = 2 < 4 = \\text{rank}(I_4)$ nên $UU^T \\ne I_4$ (chỉ bằng $I$ khi $U$ là ma trận vuông). **Đáp án đúng (khẳng định SAI): C.**",
+      "rubric": [
+        { "id": "q3-r1", "criterion": "Chọn đúng đáp án C", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": ["general-linear-model", "design-matrix"],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models",
+      "promptMarkdown": "Trong các mô hình hồi quy với vector tham số cần ước lượng $(\\beta_0, \\beta_1, \\beta_2)$ dưới đây, mô hình nào **KHÔNG** phải là mô hình tuyến tính theo chuẩn bình phương nhỏ nhất?",
+      "options": [
+        { "id": "a", "text": "$y = \\beta_0 + \\beta_1 x + \\beta_2 x^2$" },
+        { "id": "b", "text": "$y = \\beta_0 + \\beta_1 \\cos x + \\beta_2 \\sin x$" },
+        { "id": "c", "text": "$y = \\beta_0 e^{-0.05x} + \\beta_1 e^{-0.2x}$" },
+        { "id": "d", "text": "$y = \\beta_0 + \\beta_1 e^{\\beta_2 x}$" }
+      ],
+      "correctOptionId": "d",
+      "solutionMarkdown": "Một mô hình là tuyến tính khi nó tuyến tính theo **các tham số $\\beta_j$** cần ước lượng. Ba mô hình (A), (B), (C) đều là tổ hợp tuyến tính của $\\beta_j$ với các hàm cơ sở đã biết theo $x$. Riêng mô hình (D) có tham số $\\beta_2$ nằm trên số mũ $e^{\\beta_2 x}$ nên **phi tuyến theo tham số**. **Đáp án đúng: D.**",
+      "rubric": [
+        { "id": "q4-r1", "criterion": "Chọn đúng đáp án D", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": ["least-squares", "unique-least-squares"],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích chặt chẽ:**\n\n*\"Nếu ma trận thực $A$ cỡ $m \\times n$ có các cột phụ thuộc tuyến tính thì bài toán bình phương nhỏ nhất đối với hệ $A\\mathbf{x} = \\mathbf{b}$ sẽ vô nghiệm với một số vector $\\mathbf{b} \\in \\mathbb{R}^m$.\"*",
+      "solutionMarkdown": "**SAI.**\n\n- Với **mọi** ma trận $A$ và **mọi** vector $\\mathbf{b} \\in \\mathbb{R}^m$, hình chiếu trực giao $\\hat{\\mathbf{b}} = \\text{proj}_{\\text{Col } A}\\mathbf{b}$ luôn tồn tại duy nhất và nằm trong $\\text{Col } A$.\n- Do $\\hat{\\mathbf{b}} \\in \\text{Col } A$, phương trình $A\\hat{\\mathbf{x}} = \\hat{\\mathbf{b}}$ (tương đương hệ chuẩn $A^T A \\hat{\\mathbf{x}} = A^T \\mathbf{b}$) **luôn có ít nhất một nghiệm**.\n- Khi các cột của $A$ phụ thuộc tuyến tính ($\\text{Nul } A \\ne \\{\\mathbf{0}\\}$), bài toán bình phương nhỏ nhất không vô nghiệm mà có **vô số nghiệm** $\\hat{\\mathbf{x}}$ (cùng tạo ra duy nhất một hình chiếu $\\hat{\\mathbf{b}} = A\\hat{\\mathbf{x}}$).",
+      "rubric": [
+        { "id": "q5-r1", "criterion": "Kết luận chính xác là SAI", "points": 0.25 },
+        { "id": "q5-r2", "criterion": "Giải thích đúng bài toán bình phương nhỏ nhất luôn có nghiệm vì proj_{Col A}(b) luôn thuộc Col A", "points": 0.5 },
+        { "id": "q5-r3", "criterion": "Chỉ rõ cột phụ thuộc tuyến tính dẫn đến vô số nghiệm x̂ (cùng cho một hình chiếu b̂ duy nhất)", "points": 0.25 }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": ["orthogonal-set", "orthogonal-decomposition", "best-approximation"],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections",
+      "promptMarkdown": "Trong không gian Euclid $\\mathbb{R}^4$ với tích trong chuẩn tắc, cho hai vector $\\mathbf{u}_1 = (1, 1, 1, 1)^T$, $\\mathbf{u}_2 = (1, -1, 1, -1)^T$, đặt $W = \\text{span}\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$, và cho vector $\\mathbf{y} = (5, 1, 3, -1)^T$.\n\n1. **(0.5 điểm)** Chứng minh $\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ là một cơ sở trực giao của $W$.\n2. **(1.0 điểm)** Tìm phân tích trực giao $\\mathbf{y} = \\hat{\\mathbf{y}} + \\mathbf{z}$ với $\\hat{\\mathbf{y}} \\in W$ và $\\mathbf{z} \\in W^\\perp$.\n3. **(0.5 điểm)** Tìm khoảng cách từ $\\mathbf{y}$ đến không gian con $W$ và nêu ý nghĩa hình học của $\\hat{\\mathbf{y}}$.",
+      "solutionMarkdown": "### 1. Chứng minh $\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ là cơ sở trực giao của $W$\n- Tính tích vô hướng: $\\mathbf{u}_1 \\cdot \\mathbf{u}_2 = 1(1) + 1(-1) + 1(1) + 1(-1) = 0 \\implies \\mathbf{u}_1 \\perp \\mathbf{u}_2$.\n- Vì $\\mathbf{u}_1, \\mathbf{u}_2$ đều khác $\\mathbf{0}$ và trực giao nhau ⇒ theo Định lý 7, $\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ độc lập tuyến tính; lại sinh ra $W$ nên là **cơ sở trực giao** của $W$.\n\n### 2. Tìm phân tích trực giao $\\mathbf{y} = \\hat{\\mathbf{y}} + \\mathbf{z}$\n- Tính các tích vô hướng:\n  $$\\mathbf{u}_1 \\cdot \\mathbf{u}_1 = 4, \\qquad \\mathbf{u}_2 \\cdot \\mathbf{u}_2 = 4$$\n  $$\\mathbf{y} \\cdot \\mathbf{u}_1 = 5 + 1 + 3 - 1 = 8, \\qquad \\mathbf{y} \\cdot \\mathbf{u}_2 = 5 - 1 + 3 + 1 = 8$$\n- Hình chiếu trực giao của $\\mathbf{y}$ lên $W$:\n  $$\\hat{\\mathbf{y}} = \\frac{\\mathbf{y}\\cdot\\mathbf{u}_1}{\\mathbf{u}_1\\cdot\\mathbf{u}_1}\\mathbf{u}_1 + \\frac{\\mathbf{y}\\cdot\\mathbf{u}_2}{\\mathbf{u}_2\\cdot\\mathbf{u}_2}\\mathbf{u}_2 = \\frac{8}{4}\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix} + \\frac{8}{4}\\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 0 \\\\ 4 \\\\ 0 \\end{bmatrix} \\in W$$\n- Thành phần vuông góc $\\mathbf{z} \\in W^\\perp$:\n  $$\\mathbf{z} = \\mathbf{y} - \\hat{\\mathbf{y}} = \\begin{bmatrix} 5 \\\\ 1 \\\\ 3 \\\\ -1 \\end{bmatrix} - \\begin{bmatrix} 4 \\\\ 0 \\\\ 4 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 1 \\\\ -1 \\\\ -1 \\end{bmatrix}$$\n  *(Kiểm tra: $\\mathbf{z}\\cdot\\mathbf{u}_1 = 1 + 1 - 1 - 1 = 0$ và $\\mathbf{z}\\cdot\\mathbf{u}_2 = 1 - 1 - 1 + 1 = 0$, hoàn toàn khớp!)*\n\n### 3. Khoảng cách từ $\\mathbf{y}$ đến $W$\n- Theo Định lý Xấp xỉ tốt nhất, $\\hat{\\mathbf{y}} = (4, 0, 4, 0)^T$ là **vector duy nhất trong $W$ gần $\\mathbf{y}$ nhất**, và khoảng cách từ $\\mathbf{y}$ đến $W$ là:\n  $$\\text{dist}(\\mathbf{y}, W) = \\|\\mathbf{y} - \\hat{\\mathbf{y}}\\| = \\|\\mathbf{z}\\| = \\sqrt{1^2 + 1^2 + (-1)^2 + (-1)^2} = \\sqrt{4} = 2$$",
+      "rubric": [
+        { "id": "q6-r1", "criterion": "Ý 1: Kiểm tra u₁·u₂ = 0, nêu khác 0 ⇒ ĐLTT theo Định lý 7 ⇒ cơ sở trực giao của W", "points": 0.5 },
+        { "id": "q6-r2", "criterion": "Ý 2: Tính đúng hình chiếu ŷ = (4, 0, 4, 0)ᵀ bằng công thức tổng hình chiếu trực giao", "points": 0.5 },
+        { "id": "q6-r3", "criterion": "Ý 2: Tính đúng thành phần vuông góc z = y - ŷ = (1, 1, -1, -1)ᵀ (và kiểm tra trực giao)", "points": 0.5 },
+        { "id": "q6-r4", "criterion": "Ý 3: Tính đúng dist(y, W) = ‖z‖ = 2 và nêu đúng ý nghĩa xấp xỉ tốt nhất của ŷ", "points": 0.5 }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.5,
+      "conceptTags": ["gram-schmidt", "qr-factorization", "qr-least-squares"],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr",
+      "promptMarkdown": "Cho ma trận $A = \\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 2 \\\\ 1 & 2 & -1 \\\\ 0 & -1 & 0 \\end{bmatrix}$ và vector $\\mathbf{b} = \\begin{bmatrix} 4 \\\\ 2 \\\\ 0 \\\\ -2 \\end{bmatrix}$.\n\n1. **(1.25 điểm)** Áp dụng quá trình Gram-Schmidt cho các cột của $A$ để tìm một cơ sở trực chuẩn của $\\text{Col } A$.\n2. **(0.5 điểm)** Tìm phân tích $A = QR$ (với $Q$ cỡ $4 \\times 3$ có cột trực chuẩn và $R$ cỡ $3 \\times 3$ tam giác trên có đường chéo chính dương).\n3. **(0.75 điểm)** Sử dụng phân tích $A = QR$ vừa tìm được, giải bài toán bình phương nhỏ nhất cho hệ $A\\mathbf{x} = \\mathbf{b}$ và tính sai số bình phương nhỏ nhất $\\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\|$.",
+      "solutionMarkdown": "### 1. Quá trình trực chuẩn hóa Gram-Schmidt cho các cột của $A$\nĐặt $\\mathbf{a}_1 = (1, 0, 1, 0)^T$, $\\mathbf{a}_2 = (2, 1, 2, -1)^T$, $\\mathbf{a}_3 = (1, 2, -1, 0)^T$.\n- **Bước 1:** $\\mathbf{w}_1 = \\mathbf{a}_1 = (1, 0, 1, 0)^T$, có $\\|\\mathbf{w}_1\\|^2 = 2$.\n- **Bước 2:** $\\mathbf{a}_2\\cdot\\mathbf{w}_1 = 2 + 0 + 2 + 0 = 4 \\implies$\n  $$\\mathbf{w}_2 = \\mathbf{a}_2 - \\frac{4}{2}\\mathbf{w}_1 = (2, 1, 2, -1)^T - (2, 0, 2, 0)^T = (0, 1, 0, -1)^T, \\qquad \\|\\mathbf{w}_2\\|^2 = 2$$\n- **Bước 3:** $\\mathbf{a}_3\\cdot\\mathbf{w}_1 = 1 - 1 = 0$, $\\mathbf{a}_3\\cdot\\mathbf{w}_2 = 2 - 0 = 2 \\implies$\n  $$\\mathbf{w}_3 = \\mathbf{a}_3 - 0 - \\frac{2}{2}\\mathbf{w}_2 = (1, 2, -1, 0)^T - (0, 1, 0, -1)^T = (1, 1, -1, 1)^T, \\qquad \\|\\mathbf{w}_3\\|^2 = 4$$\n- **Chuẩn hóa:** Cơ sở trực chuẩn của $\\text{Col } A$ là:\n  $$\\mathbf{u}_1 = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\qquad \\mathbf{u}_2 = \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\\\ -1 \\end{bmatrix}, \\qquad \\mathbf{u}_3 = \\frac{1}{2}\\begin{bmatrix} 1 \\\\ 1 \\\\ -1 \\\\ 1 \\end{bmatrix}$$\n\n### 2. Phân tích $A = QR$\n- Lập $Q = [\\mathbf{u}_1\\ \\mathbf{u}_2\\ \\mathbf{u}_3] = \\begin{bmatrix} 1/\\sqrt{2} & 0 & 1/2 \\\\ 0 & 1/\\sqrt{2} & 1/2 \\\\ 1/\\sqrt{2} & 0 & -1/2 \\\\ 0 & -1/\\sqrt{2} & 1/2 \\end{bmatrix}$.\n- Tính $R = Q^T A = \\begin{bmatrix} \\sqrt{2} & 2\\sqrt{2} & 0 \\\\ 0 & \\sqrt{2} & \\sqrt{2} \\\\ 0 & 0 & 2 \\end{bmatrix}$ *(tam giác trên, đường chéo chính $(\\sqrt{2}, \\sqrt{2}, 2) > 0$, khớp $QR = A$)*.\n\n### 3. Giải Bình phương nhỏ nhất bằng $R\\hat{\\mathbf{x}} = Q^T\\mathbf{b}$\n- Tính $Q^T\\mathbf{b} = \\begin{bmatrix} (4 + 0)/\\sqrt{2} \\\\ (2 - (-2))/\\sqrt{2} \\\\ (4 + 2 - 0 - 2)/2 \\end{bmatrix} = \\begin{bmatrix} 2\\sqrt{2} \\\\ 2\\sqrt{2} \\\\ 2 \\end{bmatrix}$.\n- Thế ngược hệ $R\\hat{\\mathbf{x}} = Q^T\\mathbf{b}$:\n  - Hàng 3: $2\\hat{x}_3 = 2 \\implies \\hat{x}_3 = 1$.\n  - Hàng 2: $\\sqrt{2}\\hat{x}_2 + \\sqrt{2}(1) = 2\\sqrt{2} \\implies \\hat{x}_2 = 1$.\n  - Hàng 1: $\\sqrt{2}\\hat{x}_1 + 2\\sqrt{2}(1) = 2\\sqrt{2} \\implies \\hat{x}_1 = 0$.\n  Vậy nghiệm bình phương nhỏ nhất duy nhất là $\\hat{\\mathbf{x}} = (0, 1, 1)^T$.\n- Tính sai số: $A\\hat{\\mathbf{x}} = \\mathbf{a}_2 + \\mathbf{a}_3 = (3, 3, 1, -1)^T \\implies \\mathbf{b} - A\\hat{\\mathbf{x}} = (1, -1, -1, -1)^T \\implies \\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\| = \\sqrt{1 + 1 + 1 + 1} = 2$.",
+      "rubric": [
+        { "id": "q7-r1", "criterion": "Ý 1: Tính đúng 3 vector trực giao w₁, w₂, w₃ theo Gram-Schmidt", "points": 0.75 },
+        { "id": "q7-r2", "criterion": "Ý 1: Chuẩn hóa đúng thành 3 vector trực chuẩn u₁, u₂, u₃", "points": 0.5 },
+        { "id": "q7-r3", "criterion": "Ý 2: Lập đúng ma trận Q và tính chính xác R = QᵀA (tam giác trên, đường chéo dương)", "points": 0.5 },
+        { "id": "q7-r4", "criterion": "Ý 3: Giải đúng R x̂ = Qᵀb ra x̂ = (0, 1, 1)ᵀ và tính đúng sai số ‖b - Ax̂‖ = 2", "points": 0.75 }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.5,
+      "conceptTags": ["linear-regression", "normal-equations", "unique-least-squares"],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models",
+      "promptMarkdown": "**Bài toán tổng hợp (Hồi quy tuyến tính & Chứng minh lý thuyết):**\n\n1. **(1.5 điểm)** Cho 4 điểm dữ liệu thực nghiệm $(0, 1),\\ (1, 3),\\ (2, 4),\\ (3, 4)$.\n   - (a) Lập ma trận thiết kế $X$, vector quan sát $\\mathbf{y}$ và tìm đường thẳng hồi quy bình phương nhỏ nhất $y = \\beta_0 + \\beta_1 x$.\n   - (b) Tính sai số bình phương nhỏ nhất $\\|\\mathbf{y} - X\\hat{\\boldsymbol{\\beta}}\\|$ và dự đoán giá trị $y$ tại $x = 4$.\n2. **(1.0 điểm)** Chứng minh rằng với mọi ma trận thực $A$ cỡ $m \\times n$, ta luôn có $\\text{Nul}(A^T A) = \\text{Nul}(A)$. Từ đó suy ra $\\text{rank}(A^T A) = \\text{rank}(A)$ và nêu điều kiện cần và đủ để $A^T A$ khả nghịch.",
+      "solutionMarkdown": "### 1. Đường thẳng hồi quy bình phương nhỏ nhất\n- **(a) Lập mô hình $\\mathbf{y} = X\\boldsymbol{\\beta} + \\boldsymbol{\\varepsilon}$:**\n  $$X = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & 2 \\\\ 1 & 3 \\end{bmatrix}, \\qquad \\boldsymbol{\\beta} = \\begin{bmatrix} \\beta_0 \\\\ \\beta_1 \\end{bmatrix}, \\qquad \\mathbf{y} = \\begin{bmatrix} 1 \\\\ 3 \\\\ 4 \\\\ 4 \\end{bmatrix}$$\n- Tính hệ phương trình chuẩn $X^T X \\hat{\\boldsymbol{\\beta}} = X^T \\mathbf{y}$:\n  $$X^T X = \\begin{bmatrix} 4 & 6 \\\\ 6 & 14 \\end{bmatrix}, \\qquad X^T \\mathbf{y} = \\begin{bmatrix} 1 + 3 + 4 + 4 \\\\ 0 + 3 + 8 + 12 \\end{bmatrix} = \\begin{bmatrix} 12 \\\\ 23 \\end{bmatrix}$$\n- Giải hệ $\\begin{cases} 4\\hat{\\beta}_0 + 6\\hat{\\beta}_1 = 12 \\\\ 6\\hat{\\beta}_0 + 14\\hat{\\beta}_1 = 23 \\end{cases}$:\n  Nhân phương trình (1) với $3$, phương trình (2) với $2$ rồi trừ: $(28 - 18)\\hat{\\beta}_1 = 46 - 36 \\implies 10\\hat{\\beta}_1 = 10 \\implies \\hat{\\beta}_1 = 1$.\n  Thế ngược lại: $4\\hat{\\beta}_0 + 6 = 12 \\implies \\hat{\\beta}_0 = 1.5$.\n  Vậy đường thẳng hồi quy là **$y = 1.5 + x$** *(kiểm tra trọng tâm: $\\bar{x} = 1.5,\\ \\bar{y} = 3 \\implies 1.5 + 1.5 = 3$, khớp!)*.\n- **(b) Sai số & Dự đoán:**\n  - Vector dự đoán $X\\hat{\\boldsymbol{\\beta}} = (1.5,\\ 2.5,\\ 3.5,\\ 4.5)^T \\implies$ phần dư $\\boldsymbol{\\varepsilon} = \\mathbf{y} - X\\hat{\\boldsymbol{\\beta}} = (-0.5,\\ 0.5,\\ 0.5,\\ -0.5)^T$.\n  - Sai số bình phương nhỏ nhất: $\\|\\boldsymbol{\\varepsilon}\\| = \\sqrt{0.25 + 0.25 + 0.25 + 0.25} = 1$.\n  - Dự đoán tại $x = 4$: $\\hat{y}(4) = 1.5 + 4 = 5.5$.\n\n### 2. Chứng minh $\\text{Nul}(A^T A) = \\text{Nul}(A)$ & Hệ quả\n- **Chiều $\\text{Nul}(A) \\subseteq \\text{Nul}(A^T A)$:** Với mọi $\\mathbf{x} \\in \\text{Nul}(A)$, ta có $A\\mathbf{x} = \\mathbf{0} \\implies A^T(A\\mathbf{x}) = A^T\\mathbf{0} = \\mathbf{0} \\implies \\mathbf{x} \\in \\text{Nul}(A^T A)$.\n- **Chiều $\\text{Nul}(A^T A) \\subseteq \\text{Nul}(A)$:** Với mọi $\\mathbf{x} \\in \\text{Nul}(A^T A)$, ta có $A^T A \\mathbf{x} = \\mathbf{0}$. Nhân trái hai vế với $\\mathbf{x}^T$:\n  $$\\mathbf{x}^T A^T A \\mathbf{x} = (A\\mathbf{x})^T(A\\mathbf{x}) = \\|A\\mathbf{x}\\|^2 = 0 \\implies A\\mathbf{x} = \\mathbf{0} \\implies \\mathbf{x} \\in \\text{Nul}(A)$$\n  Vậy $\\text{Nul}(A^T A) = \\text{Nul}(A)$.\n- **Hệ quả:** Do cả $A$ ($m \\times n$) và $A^T A$ ($n \\times n$) đều có $n$ cột, theo định lý hạng - số chiều:\n  $$\\text{rank}(A^T A) = n - \\dim\\text{Nul}(A^T A) = n - \\dim\\text{Nul}(A) = \\text{rank}(A)$$\n  Từ đó, ma trận vuông $A^T A$ cỡ $n \\times n$ khả nghịch $\\iff \\text{rank}(A^T A) = n \\iff \\text{rank}(A) = n \\iff$ **các cột của $A$ độc lập tuyến tính**. $\\blacksquare$",
+      "rubric": [
+        { "id": "q8-r1", "criterion": "Ý 1a: Lập đúng ma trận thiết kế X, hệ chuẩn XᵀX β = Xᵀy và giải đúng y = 1.5 + x", "points": 1.0 },
+        { "id": "q8-r2", "criterion": "Ý 1b: Tính đúng sai số ‖y - Xβ̂‖ = 1 và dự đoán ŷ(4) = 5.5", "points": 0.5 },
+        { "id": "q8-r3", "criterion": "Ý 2: Chứng minh chặt chẽ 2 chiều Nul(AᵀA) = Nul(A) bằng cách nhân trái xᵀ ra ‖Ax‖² = 0", "points": 0.5 },
+        { "id": "q8-r4", "criterion": "Ý 2: Suy ra đúng rank(AᵀA) = rank(A) và điều kiện khả nghịch là các cột của A độc lập tuyến tính", "points": 0.5 }
+      ]
+    }
+  ]
+}

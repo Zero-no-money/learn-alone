@@ -23,8 +23,35 @@ function normalizeVi(str) {
     .toLowerCase();
 }
 
+function prettifyInlineLatex(str) {
+  return String(str || "")
+    .replace(/\$([^$]+)\$/g, (_, inner) =>
+      inner
+        .replace(/\\mathbb\{R\}/g, "ℝ")
+        .replace(/\\mathbb\{P\}/g, "ℙ")
+        .replace(/\\mathbb\{C\}/g, "ℂ")
+        .replace(/\\perp/g, "⊥")
+        .replace(/\\lambda/g, "λ")
+        .replace(/\\beta/g, "β")
+        .replace(/\\varepsilon/g, "ε")
+        .replace(/\\times/g, "×")
+        .replace(/\\cdot/g, "·")
+        .replace(/\\text\{([^}]*)\}/g, "$1")
+        .replace(/\\mathbf\{([^}]*)\}/g, "$1")
+        .replace(/\\hat\{([^}]*)\}/g, "$1̂")
+        .replace(/\^n\b/g, "ⁿ")
+        .replace(/\^2\b/g, "²")
+        .replace(/\^3\b/g, "³")
+        .replace(/\^T\b/g, "ᵀ")
+        .replace(/_\{?(\d+)\}?/g, "$1")
+        .replace(/[{}]/g, "")
+    )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function stripMarkdownNoise(md) {
-  return String(md || "")
+  return prettifyInlineLatex(md)
     .replace(/\$\$[\s\S]*?\$\$/g, " ")
     .replace(/\\(mathbf|text|mathbb|begin|end|left|right|cdot|times|implies|iff|ne|le|ge)\b/g, " ")
     .replace(/[{}$\\*`#_]/g, " ")
@@ -79,22 +106,22 @@ async function buildSearchIndex() {
 
           entries.push({
             kind: "section",
-            title: sec.title,
+            title: prettifyInlineLatex(sec.title),
             subtitle: `${courseTitle} · ${cleanLessonTitle}`,
             href,
             keywords: normalizeVi(`${sec.title} ${tags} ${h3Matches.join(" ")} ${blockTexts} ${cleanLessonTitle} ${courseTitle}`),
-            snippet: h3Matches.length ? h3Matches.slice(0, 3).join(" · ") : plainSnippet,
+            snippet: h3Matches.length ? h3Matches.slice(0, 3).map(prettifyInlineLatex).join(" · ") : plainSnippet,
           });
 
           // Index individual H3 concepts/theorems inside the section for pinpoint discovery
           for (const h3 of h3Matches) {
             entries.push({
               kind: "topic",
-              title: h3,
-              subtitle: `${sec.title} · ${courseTitle}`,
+              title: prettifyInlineLatex(h3),
+              subtitle: `${prettifyInlineLatex(sec.title)} · ${courseTitle}`,
               href,
               keywords: normalizeVi(`${h3} ${sec.title} ${tags} ${courseTitle}`),
-              snippet: `Mục ${sec.title}`,
+              snippet: `Mục ${prettifyInlineLatex(sec.title)}`,
             });
           }
         }

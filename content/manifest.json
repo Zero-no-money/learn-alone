@@ -361,6 +361,226 @@
           "file": "content/courses/mat1093-dstt-ch5/exams/01-chapter5-uet-exam.json"
         }
       ]
+    },
+    {
+      "id": "mat1093-dstt-ch6",
+      "dirName": "mat1093-dstt-ch6",
+      "code": "MAT1093",
+      "title": "Đại số tuyến tính — Chương 6: Tính trực giao & Bình phương nhỏ nhất",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-lay-ch6",
+          "title": "Linear Algebra and Its Applications (Chapter 6: Orthogonality and Least Squares)",
+          "authorOrOrg": "David C. Lay, Steven R. Lay & Judi J. McDonald (Pearson)",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra-and-its-applications/P200000006266",
+          "note": "Giáo trình nền tảng cho toàn bộ hệ thống định nghĩa, định lý và ứng dụng Chương 6 Đại số tuyến tính cho kỹ thuật."
+        },
+        {
+          "id": "ref-mit1806-ch6",
+          "title": "MIT 18.06: Linear Algebra (Lectures 14–17: Orthogonal Vectors, Projections, Least Squares & Gram-Schmidt)",
+          "authorOrOrg": "Prof. Gilbert Strang — MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "Trực giác hình học về 4 không gian con cơ bản, ma trận chiếu trực giao, phân tích QR và hồi quy tuyến tính."
+        },
+        {
+          "id": "ref-friedberg-ch6",
+          "title": "Linear Algebra (4th Edition, Chapter 6: Inner Product Spaces)",
+          "authorOrOrg": "Stephen H. Friedberg, Arnold J. Insel & Lawrence E. Spence",
+          "url": "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra/P200000006278",
+          "note": "Tài liệu chuẩn mực về không gian tích trong tổng quát, bất đẳng thức Cauchy-Schwarz và trực chuẩn hóa trên không gian đa thức/hàm liên tục."
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "filename": "LAchapter6-2025-full.pdf",
+          "pagesCount": 181,
+          "addedAt": "2026-12-17"
+        },
+        {
+          "filename": "chapter6-exercises.pdf",
+          "pagesCount": 10,
+          "addedAt": "2026-12-17"
+        }
+      ],
+      "coverageMap": [
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 1–39",
+          "topic": "6.1 Tích trong chuẩn tắc, Độ dài, Vector đơn vị, Khoảng cách, Cauchy-Schwarz, BĐT tam giác, Góc, Pythagoras, Phần bù trực giao & 4 không gian con cơ bản",
+          "lessonId": "01-inner-product-orthogonality",
+          "sectionId": "sec-6-1-euclid"
+        },
+        {
+          "pdfFile": "chapter6-exercises.pdf",
+          "pageRange": "tr. 1–2 (Mục 1: Câu 1–10)",
+          "topic": "Bài tập không gian Euclid R^n: tích vô hướng, chuẩn hóa, góc, trực giao, tìm cơ sở W^⊥ & chứng minh phần bù trực giao",
+          "lessonId": "01-inner-product-orthogonality",
+          "sectionId": "sec-6-1-euclid"
+        },
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 94–108",
+          "topic": "6.4 Không gian tích trong tổng quát: 4 tiên đề, tích trong có trọng số dương trên R^n & ma trận, tích trong trên P_n và C[a, b]",
+          "lessonId": "01-inner-product-orthogonality",
+          "sectionId": "sec-6-4-inner-space"
+        },
+        {
+          "pdfFile": "chapter6-exercises.pdf",
+          "pageRange": "tr. 2–4 (Mục 2: Câu 1–9)",
+          "topic": "Bài tập kiểm tra tiên đề tích trong, tìm tham số trọng số dương, độ dài & góc trong P_n và C[a, b]",
+          "lessonId": "01-inner-product-orthogonality",
+          "sectionId": "sec-6-4-inner-space"
+        },
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 40–69",
+          "topic": "6.2 Tập trực giao, Định lý ĐLTT, Tọa độ trong cơ sở trực giao, Chiếu lên đường thẳng, Tập trực chuẩn, Ma trận có cột trực chuẩn (U^T U = I) & Ma trận trực giao",
+          "lessonId": "02-orthogonal-sets-projections",
+          "sectionId": "sec-6-2-ortho-sets"
+        },
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 70–93",
+          "topic": "6.3 Phân tích trực giao duy nhất, Định lý Xấp xỉ tốt nhất, Khoảng cách đến không gian con W, Công thức UU^T y & Ứng dụng AI nhận dạng họa tiết",
+          "lessonId": "02-orthogonal-sets-projections",
+          "sectionId": "sec-6-3-projections"
+        },
+        {
+          "pdfFile": "chapter6-exercises.pdf",
+          "pageRange": "tr. 4–6 (Mục 3: Câu 1–12)",
+          "topic": "Bài tập tập trực giao/trực chuẩn, tọa độ, chiếu trực giao lên đường thẳng/mặt phẳng, khoảng cách & ma trận trực giao",
+          "lessonId": "02-orthogonal-sets-projections",
+          "sectionId": "sec-6-3-projections"
+        },
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 109–129",
+          "topic": "6.5 Quá trình trực giao hóa & trực chuẩn hóa Gram-Schmidt (Euclid, không gian nghiệm, đa thức Legendre) & Phân tích A = QR",
+          "lessonId": "03-gram-schmidt-qr",
+          "sectionId": "sec-6-5-gs-qr"
+        },
+        {
+          "pdfFile": "chapter6-exercises.pdf",
+          "pageRange": "tr. 6–7 (Mục 4: Câu 1–8)",
+          "topic": "Bài tập trực chuẩn hóa Gram-Schmidt trên R^n, không gian nghiệm, P_2 và phân tích ma trận A = QR",
+          "lessonId": "03-gram-schmidt-qr",
+          "sectionId": "sec-6-5-gs-qr"
+        },
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 130–152",
+          "topic": "6.6 Bài toán Bình phương nhỏ nhất, Hệ phương trình chuẩn A^T A x = A^T b, Tiêu chuẩn nghiệm duy nhất, Sai số & Giải bằng QR",
+          "lessonId": "04-least-squares-linear-models",
+          "sectionId": "sec-6-6-least-squares"
+        },
+        {
+          "pdfFile": "LAchapter6-2025-full.pdf",
+          "pageRange": "tr. 153–181",
+          "topic": "6.7 Học máy & Mô hình tuyến tính y = Xβ + ε: đường thẳng hồi quy, sai lệch trung bình, parabol, lượng giác, hàm mũ, hồi quy nhiều biến",
+          "lessonId": "04-least-squares-linear-models",
+          "sectionId": "sec-6-7-linear-models"
+        },
+        {
+          "pdfFile": "chapter6-exercises.pdf",
+          "pageRange": "tr. 8–10 (Mục 5: Câu 1–16)",
+          "topic": "Bài tập bình phương nhỏ nhất, đường thẳng/parabol hồi quy, chứng minh Nul(A)=Nul(A^T A) & đẳng thức phương sai SS(T) = SS(R) + SS(E)",
+          "lessonId": "04-least-squares-linear-models",
+          "sectionId": "sec-6-7-linear-models"
+        }
+      ],
+      "lessonCount": 4,
+      "examCount": 1,
+      "sectionCount": 7,
+      "firstLessonId": "01-inner-product-orthogonality",
+      "lessons": [
+        {
+          "id": "01-inner-product-orthogonality",
+          "title": "Bài 1: Tích trong, Độ dài, Tính trực giao & Không gian tích trong (6.1 & 6.4)",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-6-1-euclid",
+              "title": "6.1. Không gian Euclid ℝⁿ: Độ dài, Góc, Trực giao & Phần bù trực giao"
+            },
+            {
+              "id": "sec-6-4-inner-space",
+              "title": "6.4. Không gian tích trong tổng quát (ℝⁿ có trọng số, Ma trận, Đa thức & Hàm liên tục)"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch6/lessons/01-inner-product-orthogonality.json"
+        },
+        {
+          "id": "02-orthogonal-sets-projections",
+          "title": "Bài 2: Tập trực giao, Tập trực chuẩn & Hình chiếu trực giao (6.2 – 6.3)",
+          "summary": "",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-6-2-ortho-sets",
+              "title": "6.2. Tập trực giao, Cơ sở trực chuẩn & Ma trận trực giao"
+            },
+            {
+              "id": "sec-6-3-projections",
+              "title": "6.3. Hình chiếu trực giao lên không gian con W, Xấp xỉ tốt nhất & Nhận dạng họa tiết"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch6/lessons/02-orthogonal-sets-projections.json"
+        },
+        {
+          "id": "03-gram-schmidt-qr",
+          "title": "Bài 3: Quá trình trực chuẩn hóa Gram-Schmidt & Phân tích QR (6.5)",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 1,
+          "sections": [
+            {
+              "id": "sec-6-5-gs-qr",
+              "title": "6.5. Quá trình Gram-Schmidt & Phân tích ma trận A = QR"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch6/lessons/03-gram-schmidt-qr.json"
+        },
+        {
+          "id": "04-least-squares-linear-models",
+          "title": "Bài 4: Bình phương nhỏ nhất & Mô hình tuyến tính trong Học máy (6.6 – 6.7)",
+          "summary": "",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-6-6-least-squares",
+              "title": "6.6. Bài toán Bình phương nhỏ nhất, Hệ phương trình chuẩn & Giải bằng QR"
+            },
+            {
+              "id": "sec-6-7-linear-models",
+              "title": "6.7. Học máy & Các mô hình tuyến tính (Đường thẳng hồi quy, Đa thức, Nhiều biến & Phương sai)"
+            }
+          ],
+          "file": "content/courses/mat1093-dstt-ch6/lessons/04-least-squares-linear-models.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter6-uet-exam",
+          "title": "Đề luyện tập tổng hợp Chương 6 chuẩn UET — Đại số tuyến tính (Đề số 01)",
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 8,
+          "difficultyBreakdown": {
+            "foundation": 3,
+            "application": 4,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1093-dstt-ch6/exams/01-chapter6-uet-exam.json"
+        }
+      ]
     }
   ],
   "warnings": []

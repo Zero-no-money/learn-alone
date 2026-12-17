@@ -348,18 +348,155 @@ const GENERATORS = {
       };
     },
   },
+  ch6_weighted_inner: {
+    hint: "Tích trong có trọng số $\\sum c_i u_i v_i$ trên $\\mathbb{R}^3$ hợp lệ khi và chỉ khi mọi trọng số $c_i > 0$. Sau đó tính $\\|\\mathbf{u}\\| = \\sqrt{\\langle \\mathbf{u}, \\mathbf{u} \\rangle}$.",
+    generate() {
+      const c1 = pick([1, 2, 3]);
+      const c3 = pick([2, 3, 4, 5]);
+      const shift = pick([1, 2, 3, 4]);
+      const kVal = shift + pick([2, 3, 4]);
+      const c2 = kVal - shift;
+      const u = [pick([1, -1, 2]), pick([1, -2, 2]), pick([1, -1])];
+      const normSq = c1 * u[0] * u[0] + c2 * u[1] * u[1] + c3 * u[2] * u[2];
+      return {
+        promptMd: `Cho biểu thức $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = ${c1}u_1v_1 + (k - ${shift})u_2v_2 + ${c3}u_3v_3$ trên $\\mathbb{R}^3$. Tìm điều kiện của $k$ để đây là một tích trong, và tính $\\|\\mathbf{u}\\|^2$ khi $k = ${kVal},\\ \\mathbf{u} = (${u[0]}, ${u[1]}, ${u[2]})^T$.`,
+        hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: `Tính giá trị ‖u‖² khi k = ${kVal}:`,
+          placeholder: "vd: 19",
+          accepted: [String(normSq)],
+          answerDisplay: `k > ${shift}, ‖u‖² = ${normSq} (‖u‖ = √${normSq})`,
+        },
+        solutionStepsMd: [
+          `Điều kiện trọng số dương: $k - ${shift} > 0 \\iff k > ${shift}$.`,
+          `Với $k = ${kVal}$ (trọng số $c_2 = ${c2}$): $\\|\\mathbf{u}\\|^2 = ${c1}(${u[0]})^2 + ${c2}(${u[1]})^2 + ${c3}(${u[2]})^2 = ${normSq} \\implies \\|\\mathbf{u}\\| = \\sqrt{${normSq}}$.`,
+        ],
+      };
+    },
+  },
+
+  ch6_orth_proj_line: {
+    hint: "Tính hệ số chiếu $k = \\frac{\\mathbf{y}\\cdot\\mathbf{u}}{\\mathbf{u}\\cdot\\mathbf{u}}$, suy ra $\\hat{\\mathbf{y}} = k\\mathbf{u}$ và $\\mathbf{z} = \\mathbf{y} - \\hat{\\mathbf{y}}$ (kiểm tra $\\mathbf{z}\\cdot\\mathbf{u} = 0$).",
+    generate() {
+      const u = pick([[2, 1], [3, 1], [1, 2], [4, 2], [2, -1]]);
+      const perp = [-u[1], u[0]];
+      const k = pick([1, 2, 3, -1, -2]);
+      const t = pick([1, -1, 2]);
+      const yhat = [k * u[0], k * u[1]];
+      const z = [t * perp[0], t * perp[1]];
+      const y = [yhat[0] + z[0], yhat[1] + z[1]];
+      const uu = u[0] * u[0] + u[1] * u[1];
+      const yu = y[0] * u[0] + y[1] * u[1];
+      const distSq = z[0] * z[0] + z[1] * z[1];
+      return {
+        promptMd: `Cho $\\mathbf{y} = (${y[0]}, ${y[1]})^T$ và $\\mathbf{u} = (${u[0]}, ${u[1]})^T$. Tìm hình chiếu trực giao $\\hat{\\mathbf{y}}$ lên $L = \\text{Span}\\{\\mathbf{u}\\}$, thành phần vuông góc $\\mathbf{z} = \\mathbf{y} - \\hat{\\mathbf{y}}$ và khoảng cách $\\text{dist}(\\mathbf{y}, L)$.`,
+        hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập tọa độ hình chiếu ŷ = (a, b):",
+          placeholder: "vd: 8, 4",
+          accepted: [`${yhat[0]},${yhat[1]}`, `(${yhat[0]},${yhat[1]})`, `${yhat[0]} ${yhat[1]}`],
+          answerDisplay: `ŷ = (${yhat[0]}, ${yhat[1]})ᵀ, z = (${z[0]}, ${z[1]})ᵀ, dist = √${distSq}`,
+        },
+        solutionStepsMd: [
+          `Tính $\\mathbf{y}\\cdot\\mathbf{u} = ${yu}$ và $\\mathbf{u}\\cdot\\mathbf{u} = ${uu} \\implies k = \\frac{${yu}}{${uu}} = ${k}$.`,
+          `Hình chiếu: $\\hat{\\mathbf{y}} = ${k}(${u[0]}, ${u[1]})^T = (${yhat[0]}, ${yhat[1]})^T$; thành phần vuông góc: $\\mathbf{z} = (${z[0]}, ${z[1]})^T$.`,
+          `Khoảng cách: $\\text{dist}(\\mathbf{y}, L) = \\|\\mathbf{z}\\| = \\sqrt{${distSq}}$.`,
+        ],
+      };
+    },
+  },
+
+  ch6_gram_schmidt_2: {
+    hint: "Giữ $\\mathbf{w}_1 = \\mathbf{v}_1$, sau đó trừ đi hình chiếu lên $\\mathbf{w}_1$: $\\mathbf{w}_2 = \\mathbf{v}_2 - \\frac{\\mathbf{v}_2\\cdot\\mathbf{w}_1}{\\mathbf{w}_1\\cdot\\mathbf{w}_1}\\mathbf{w}_1$.",
+    generate() {
+      const bases = [
+        { w1: [1, 1, 1], w2: [0, -1, 1], c: pick([1, 2, -1]) },
+        { w1: [1, 0, 1], w2: [1, 1, -1], c: pick([1, 2, -2]) },
+        { w1: [1, -1, 0], w2: [1, 1, 1], c: pick([1, 2, -1]) },
+        { w1: [1, 1, 0], w2: [1, -1, 2], c: pick([1, -1, 2]) },
+      ];
+      const { w1, w2, c } = pick(bases);
+      const v2 = [w2[0] + c * w1[0], w2[1] + c * w1[1], w2[2] + c * w1[2]];
+      const w1Sq = w1[0] * w1[0] + w1[1] * w1[1] + w1[2] * w1[2];
+      const dot = v2[0] * w1[0] + v2[1] * w1[1] + v2[2] * w1[2];
+      return {
+        promptMd: `Áp dụng Gram-Schmidt cho hai vector $\\mathbf{v}_1 = (${w1.join(", ")})^T$ và $\\mathbf{v}_2 = (${v2.join(", ")})^T$ trong $\\mathbb{R}^3$. Tìm vector trực giao $\\mathbf{w}_2$.`,
+        hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập tọa độ w₂ = (a, b, c):",
+          placeholder: "vd: 0, -1, 1",
+          accepted: [w2.join(","), `(${w2.join(",")})`, w2.join(" ")],
+          answerDisplay: `w₂ = (${w2.join(", ")})ᵀ`,
+        },
+        solutionStepsMd: [
+          `Chọn $\\mathbf{w}_1 = \\mathbf{v}_1 = (${w1.join(", ")})^T$ có $\\|\\mathbf{w}_1\\|^2 = ${w1Sq}$ và $\\mathbf{v}_2\\cdot\\mathbf{w}_1 = ${dot}$.`,
+          `Tính $\\mathbf{w}_2 = \\mathbf{v}_2 - \\frac{${dot}}{${w1Sq}}\\mathbf{w}_1 = (${v2.join(", ")})^T - (${c})(${w1.join(", ")})^T = (${w2.join(", ")})^T$ (kiểm tra $\\mathbf{w}_2\\cdot\\mathbf{w}_1 = 0$).`,
+        ],
+      };
+    },
+  },
+
+  ch6_regression_centered: {
+    hint: "Vì $\\sum x_i = 0$ nên hai cột của ma trận thiết kế $X$ trực giao ⇒ $\\hat{\\beta}_0 = \\frac{\\sum y_i}{n}$ và $\\hat{\\beta}_1 = \\frac{\\sum x_i y_i}{\\sum x_i^2}$.",
+    generate() {
+      const xs = [-3, -1, 1, 3]; // sum x = 0, sum x^2 = 20
+      const b0 = pick([2, 3, 4, 5]);
+      const b1 = pick([0.5, 1, 1.5, -0.5, -1]);
+      // Choose zero-sum residual orthogonal to both [1,1,1,1] and [-3,-1,1,3]: e = [1, -3, 3, -1] * 0.5
+      const e = [1, -3, 3, -1];
+      const ys = xs.map((x, idx) => b0 + b1 * x + e[idx] * 0.5);
+      const sumY = ys.reduce((a, b) => a + b, 0);
+      const sumXY = xs.reduce((acc, x, idx) => acc + x * ys[idx], 0);
+      const pts = xs.map((x, idx) => `(${x}, ${ys[idx]})`).join(",\\ ");
+      const b1FracMap = { "0.5": "1/2", "-0.5": "-1/2", "1.5": "3/2" };
+      const b1Frac = b1FracMap[String(b1)];
+      const accepted = [`${b0},${b1}`, `(${b0},${b1})`, `${b0} ${b1}`];
+      if (b1Frac) {
+        accepted.push(`${b0},${b1Frac}`, `(${b0},${b1Frac})`, `${b0} ${b1Frac}`);
+      }
+      return {
+        promptMd: `Tìm đường thẳng hồi quy bình phương nhỏ nhất $y = \\beta_0 + \\beta_1 x$ khớp với $4$ điểm dữ liệu $${pts}$.`,
+        hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập cặp hệ số (β̂₀, β̂₁):",
+          placeholder: "vd: 3, 1",
+          accepted,
+          answerDisplay: `y = ${b0} ${b1 >= 0 ? "+" : "-"} ${Math.abs(b1)}x`,
+        },
+        solutionStepsMd: [
+          `Vì $\\sum x_i = 0$ và $\\sum x_i^2 = 20$ nên $X^T X = \\begin{bmatrix} 4 & 0 \\\\ 0 & 20 \\end{bmatrix}$ là ma trận đường chéo.`,
+          `Tính $X^T\\mathbf{y} = \\begin{bmatrix} ${sumY} \\\\ ${sumXY} \\end{bmatrix} \\implies \\hat{\\beta}_0 = \\frac{${sumY}}{4} = ${b0},\\ \\hat{\\beta}_1 = \\frac{${sumXY}}{20} = ${b1}$.`,
+          `Phương trình đường thẳng hồi quy: **$y = ${b0} ${b1 >= 0 ? "+" : "-"} ${Math.abs(b1)}x$**.`,
+        ],
+      };
+    },
+  },
 };
 
 export function matchExampleGenerator(topicTitle, promptText = "") {
-  const combined = `${topicTitle || ""} ${promptText || ""}`.toLowerCase();
+  const title = (topicTitle || "").toLowerCase();
+  const combined = `${title} ${(promptText || "").toLowerCase()}`;
+
+  // Chapter 5 specific generators (strictly scoped so they never leak into other chapters)
   if (/(ánh xạ đa thức|p\(a\)|không khả nghịch.*a\^)/.test(combined)) return "poly_eigenvalue";
   if (/(pagerank|trang web)/.test(combined)) return "pagerank_2node";
-  if (/(định lý 1|sai phân|x_k = a\^k)/.test(combined)) return "difference_equation";
-  if (/(định nghĩa 1|kiểm tra.*vector riêng)/.test(combined)) return "check_eigenvector";
-  if (/(tam giác|định lý 3)/.test(combined)) return "triangular_matrix";
-  if (/(đồng dạng|định lý 4)/.test(combined)) return "similarity_counterexample";
+  if (/(sai phân|x_k = a\^k)/.test(combined)) return "difference_equation";
+  if (/(giá trị riêng.*vector riêng.*không gian riêng|kiểm tra.*vector riêng)/.test(combined)) return "check_eigenvector";
+  if (/(ma trận tam giác)/.test(combined)) return "triangular_matrix";
+  if (/(ma trận đồng dạng|đồng dạng.*định lý 4)/.test(combined)) return "similarity_counterexample";
   if (/(vết|trace|đồng hành|phép thử 3 giây)/.test(combined)) return "trace_det_companion";
-  if (/(phương trình đặc trưng|định lý 2)/.test(combined)) return "charpoly_2x2";
+  if (/(phương trình đặc trưng)/.test(combined)) return "charpoly_2x2";
+
+  // Chapter 6 specific generators
+  if (/(không gian tích trong tổng quát|tìm tham số trọng số)/.test(combined)) return "ch6_weighted_inner";
+  if (/(hình chiếu trực giao lên đường thẳng|chiếu trực giao lên đường thẳng)/.test(combined)) return "ch6_orth_proj_line";
+  if (/(quá trình trực giao hóa & trực chuẩn hóa gram-schmidt|gram-schmidt trên)/.test(combined)) return "ch6_gram_schmidt_2";
+  if (/(đường thẳng hồi quy|đường thẳng bình phương nhỏ nhất)/.test(combined)) return "ch6_regression_centered";
+
   return null;
 }
 
@@ -441,6 +578,34 @@ export function getInitialQuickCheck(generatorKey) {
       accepted: ["6,5,4", "(6,5,4)", "6 5 4"],
       answerDisplay: "(a, b, c) = (6, 5, 4)",
     },
+    ch6_weighted_inner: {
+      type: "text",
+      prompt: "Tính giá trị ‖u‖² khi k = 4, u = (1, -2, 1)ᵀ:",
+      placeholder: "vd: 19",
+      accepted: ["19"],
+      answerDisplay: "k > 1, ‖u‖² = 19 (‖u‖ = √19)",
+    },
+    ch6_orth_proj_line: {
+      type: "text",
+      prompt: "Nhập tọa độ hình chiếu trực giao ŷ = (a, b):",
+      placeholder: "vd: 8, 4",
+      accepted: ["8,4", "(8,4)", "8 4"],
+      answerDisplay: "ŷ = (8, 4)ᵀ, z = (-1, 2)ᵀ, dist = √5",
+    },
+    ch6_gram_schmidt_2: {
+      type: "text",
+      prompt: "Nhập tọa độ vector trực giao thứ hai w₂ = (a, b, c):",
+      placeholder: "vd: 0, -1, 1",
+      accepted: ["0,-1,1", "(0,-1,1)", "0 -1 1"],
+      answerDisplay: "w₂ = (0, -1, 1)ᵀ",
+    },
+    ch6_regression_centered: {
+      type: "text",
+      prompt: "Nhập cặp hệ số hồi quy (β̂₀, β̂₁):",
+      placeholder: "vd: 3, 0.7",
+      accepted: ["3,0.7", "(3,0.7)", "3 0.7", "3,7/10"],
+      answerDisplay: "y = 3 + 0.7x",
+    },
   };
   return (generatorKey && defaults[generatorKey]) || null;
 }
@@ -455,6 +620,23 @@ function normalizeQuickText(str) {
     .replace(/\s+/g, " ");
 }
 
+function parseNumToken(tok) {
+  const clean = tok.trim();
+  if (/^[+-]?\d+(?:\.\d+)?$/.test(clean)) return Number(clean);
+  const m = clean.match(/^([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)$/);
+  if (m && Number(m[2]) !== 0) return Number(m[1]) / Number(m[2]);
+  return null;
+}
+
+function parseNumericTuple(str) {
+  const inner = String(str || "").trim().replace(/^[([]|[)\]]$/g, "");
+  if (!inner) return null;
+  const parts = inner.includes(",") ? inner.split(",") : inner.split(/\s+/);
+  const nums = parts.map(parseNumToken);
+  if (!nums.length || nums.some((n) => n === null || !Number.isFinite(n))) return null;
+  return nums;
+}
+
 export function evaluateQuickAnswer(spec, rawInput) {
   if (!spec) return { ok: false };
   if (spec.type === "mcq") {
@@ -465,6 +647,22 @@ export function evaluateQuickAnswer(spec, rawInput) {
   const stripped = norm.replace(/^[([]|[)\]]$/g, "").replace(/\s+/g, "");
   const accepted = (spec.accepted || []).map((a) => normalizeQuickText(a));
   const acceptedCompact = accepted.map((a) => a.replace(/^[([]|[)\]]$/g, "").replace(/\s+/g, ""));
-  const ok = accepted.includes(norm) || acceptedCompact.includes(stripped);
-  return { ok };
+  if (accepted.includes(norm) || acceptedCompact.includes(stripped)) {
+    return { ok: true };
+  }
+  // Numeric tuple equivalence (e.g. "2, 1/2" matches "2, 0.5" or "2 0.5")
+  const userTuple = parseNumericTuple(norm);
+  if (userTuple) {
+    for (const acc of accepted) {
+      const accTuple = parseNumericTuple(acc);
+      if (
+        accTuple &&
+        accTuple.length === userTuple.length &&
+        accTuple.every((v, i) => Math.abs(v - userTuple[i]) < 1e-6)
+      ) {
+        return { ok: true };
+      }
+    }
+  }
+  return { ok: false };
 }
