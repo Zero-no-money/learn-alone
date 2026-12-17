@@ -246,6 +246,12 @@ export async function renderLessonView(
                                    <input type="range" class="eigen-lambda-slider" min="-2" max="3" step="0.5" value="2" aria-label="Hệ số trị riêng lambda" />
                                    <span class="eigen-slider-bound">3</span>
                                  </div>
+                                 <div class="eigen-preset-bar" role="group" aria-label="Chọn nhanh giá trị λ">
+                                   <button type="button" class="eigen-preset-btn" data-lam="-1">λ = -1</button>
+                                   <button type="button" class="eigen-preset-btn" data-lam="0">λ = 0</button>
+                                   <button type="button" class="eigen-preset-btn" data-lam="1">λ = 1</button>
+                                   <button type="button" class="eigen-preset-btn is-active" data-lam="2">λ = 2</button>
+                                 </div>
                                </div>`
                             : "";
                         return `
@@ -563,7 +569,7 @@ export async function renderLessonView(
           </aside>
 
           <main class="lesson-canvas page-enter">
-            <div class="lesson-canvas-inner">
+            <div class="lesson-canvas-inner lesson-canvas-animate">
               <div id="cram-status-banner" class="cram-status-banner ${cramMode ? "" : "hidden"}">
                 <span><strong>Learn Only đang bật:</strong> Đang ẩn lời giải chi tiết của Ví dụ và khung Minh họa hình học — tập trung vào Công thức cốt lõi, Thuật toán giải và Bẫy hay gặp.</span>
                 <button id="btn-exit-cram" class="btn btn-ghost btn-xs" type="button">Tắt</button>

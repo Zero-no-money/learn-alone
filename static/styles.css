@@ -6557,5 +6557,486 @@ body:not(.in-lesson-view) .app-shell {
   }
 }
 
+/* ==========================================================================
+   V7 Subject Workspace, Lesson Detail Hierarchy, Visual Lab (#0B0F19) &
+   Theme-Synced Left Sidebar (Dark, Light, Notebook)
+   ========================================================================== */
+
+/* 1. Subject Workspace (#/subject/<slug>) — Prominent Banner, Quick Filters & Collapsible Chapters */
+.subject-hero-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 24px;
+  border-radius: 14px;
+}
+[data-theme="dark"] .subject-hero-banner {
+  background:
+    radial-gradient(90% 130% at 0% 0%, rgba(var(--accent-rgb, 79, 70, 229), 0.24), transparent 60%),
+    radial-gradient(70% 100% at 100% 100%, rgba(6, 182, 212, 0.14), transparent 62%),
+    #14151a;
+  border-color: rgba(129, 140, 248, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px -16px rgba(79, 70, 229, 0.45);
+}
+[data-theme="light"] .subject-hero-banner {
+  background:
+    radial-gradient(85% 130% at 0% 0%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(60% 90% at 100% 100%, rgba(168, 85, 247, 0.10), transparent 60%),
+    #ffffff;
+  border-color: rgba(99, 102, 241, 0.25);
+  box-shadow: 0 10px 26px -14px rgba(79, 70, 229, 0.20);
+}
+[data-theme="notebook"] .subject-hero-banner {
+  background-color: #1e3a5f;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(135deg, #244672 0%, #1e3a5f 58%, #162c49 100%);
+  border: 1px solid #132743;
+  border-left: 8px solid #0f2038;
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 28px -14px rgba(15, 28, 48, 0.5);
+}
+[data-theme="notebook"] .subject-hero-banner .subject-hero-kicker {
+  color: #fde68a;
+}
+[data-theme="notebook"] .subject-hero-banner .subject-hero-title,
+[data-theme="notebook"] .subject-hero-banner .subject-hero-pct {
+  color: #faf6ec;
+}
+[data-theme="notebook"] .subject-hero-banner .progress-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+[data-theme="notebook"] .subject-hero-banner .progress-fill {
+  background: #f59e0b !important;
+}
+[data-theme="notebook"] .subject-hero-banner .btn-primary {
+  background: #faf6ec;
+  color: #1e3a5f;
+  border-color: #e6dcc8;
+  font-weight: 700;
+}
+[data-theme="notebook"] .subject-hero-banner .btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #faf6ec;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.subject-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.subject-toolbar-row .subject-tabs {
+  margin-bottom: 0;
+}
+.subject-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.subject-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.subject-filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+.subject-filter-pill.is-active {
+  background: var(--primary-soft);
+  border-color: rgba(var(--accent-rgb, 79, 70, 229), 0.48);
+  color: var(--primary-bright);
+}
+[data-theme="notebook"] .subject-filter-pill.is-active {
+  background: rgba(200, 75, 49, 0.12);
+  border-color: rgba(200, 75, 49, 0.45);
+  color: #b53f27;
+}
+.subject-filter-pill .filter-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.s-unstarted,
+.status-unstarted .status-dot {
+  background: var(--text-muted);
+  opacity: 0.6;
+}
+.status-dot.s-in_progress,
+.status-in_progress .status-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+}
+.status-dot.s-completed,
+.status-completed .status-dot {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.55);
+}
+
+/* Smooth Collapsible Chapter Accordion */
+.chapter-group-card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.chapter-group-card:not(.is-open) .chapter-group-head {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom-color: transparent;
+}
+.chapter-accordion-trigger {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chapter-chev {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform 0.26s var(--ease-out-expo), background 0.16s ease;
+}
+.chapter-group-card:not(.is-open) .chapter-chev {
+  transform: rotate(-90deg);
+}
+.chapter-accordion-trigger:hover .chapter-chev {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+.chapter-head-text {
+  display: block;
+  min-width: 0;
+}
+.chapter-group-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.chapter-exam-quick-btn {
+  white-space: nowrap;
+}
+.chapter-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.3s var(--ease-out-expo), opacity 0.22s ease;
+}
+.chapter-group-card:not(.is-open) .chapter-collapse {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+.chapter-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.lesson-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.lesson-status-pill.status-in_progress {
+  border-color: rgba(245, 158, 11, 0.36);
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning-text);
+}
+.lesson-status-pill.status-completed {
+  border-color: rgba(16, 185, 129, 0.36);
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--success-bright);
+}
+@media (max-width: 600px) {
+  .lesson-status-pill {
+    display: none;
+  }
+}
+
+/* 2. Lesson Detail Header Reading Progress Line Directly Under Header */
+body.in-lesson-view .reading-progress-track {
+  top: 57px;
+  height: 2.5px;
+  z-index: 60;
+}
+[data-theme="notebook"] body.in-lesson-view .reading-progress-bar {
+  background: linear-gradient(90deg, #c84b31, #e06b4f);
+  box-shadow: 0 0 8px rgba(200, 75, 49, 0.45);
+}
+
+/* Smooth Lesson Canvas Entrance Motion */
+.lesson-canvas-animate {
+  animation: la-lesson-enter 0.34s var(--ease-out-expo) both;
+}
+@keyframes la-lesson-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3. Lesson Detail 4-Block Hierarchy Upgrades */
+/* Block 1: Định nghĩa & Công thức */
+.block-core {
+  border-left: 4.5px solid #4f46e5;
+}
+[data-theme="notebook"] .block-core {
+  border-left: 4.5px solid #c84b31;
+  background: #fdfbf7;
+}
+[data-theme="notebook"] .block-core .callout-icon-badge {
+  background: rgba(200, 75, 49, 0.11);
+  border-color: rgba(200, 75, 49, 0.28);
+  color: #b53f27;
+}
+.block-core .katex-box {
+  box-shadow:
+    inset 0 1px 0 rgba(129, 140, 248, 0.14),
+    0 6px 18px -10px rgba(79, 70, 229, 0.28);
+}
+[data-theme="light"] .block-core .katex-box {
+  background: #f5f7ff;
+  border-color: rgba(79, 70, 229, 0.24);
+  box-shadow: 0 4px 14px -8px rgba(79, 70, 229, 0.16);
+}
+[data-theme="notebook"] .block-core .katex-box {
+  background: #f4efe4;
+  border-color: #d9d0be;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 12px -8px rgba(44, 42, 41, 0.16);
+}
+.block-core .katex-box .katex-display,
+.block-core .katex-box::after {
+  transition: opacity 0.28s ease, backdrop-filter 0.28s ease, transform 0.28s var(--ease-out-expo);
+}
+
+/* Block 2: Thuật toán giải nhanh — Vertical Connected Timeline */
+.block-algo .algo-pipeline {
+  position: relative;
+  gap: 12px;
+}
+.block-algo .algo-step {
+  position: relative;
+  padding: 11px 14px;
+}
+.block-algo .algo-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 38px;
+  bottom: -14px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.62), rgba(16, 185, 129, 0.16));
+  pointer-events: none;
+}
+[data-theme="notebook"] .block-algo {
+  border-left-color: #2f7d5b;
+}
+[data-theme="notebook"] .block-algo .algo-step-badge {
+  background: linear-gradient(135deg, #2f7d5b, #236146);
+  box-shadow: 0 2px 8px rgba(47, 125, 91, 0.3);
+}
+[data-theme="notebook"] .block-algo .algo-step:not(:last-child)::after {
+  background: linear-gradient(180deg, rgba(47, 125, 91, 0.55), rgba(47, 125, 91, 0.15));
+}
+
+/* Block 4: Bẫy hay gặp — Standard Amber + Notebook Tilted Sticky Note with Washi Tape */
+.block-warning .katex {
+  padding: 0 0.24em;
+  margin: 0 0.04em;
+}
+[data-theme="notebook"] .block-warning {
+  position: relative;
+  margin-top: 22px;
+  padding-top: 20px;
+  background: linear-gradient(175deg, #fef9c3 0%, #fef08a 100%);
+  border: 1px solid #e5cf75;
+  border-left: 1px solid #e5cf75;
+  border-radius: 4px 10px 8px 6px;
+  color: #422006;
+  overflow: visible;
+  transform: rotate(-0.65deg);
+  box-shadow:
+    0 12px 24px -14px rgba(44, 42, 41, 0.34),
+    0 3px 8px rgba(44, 42, 41, 0.08);
+  transition: transform 0.26s var(--ease-out-expo), box-shadow 0.26s ease;
+}
+[data-theme="notebook"] .block-warning:hover {
+  transform: rotate(0deg) translateY(-1px);
+  box-shadow:
+    0 16px 30px -14px rgba(44, 42, 41, 0.38),
+    0 4px 10px rgba(44, 42, 41, 0.1);
+}
+[data-theme="notebook"] .block-warning::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.8deg);
+  width: 96px;
+  height: 21px;
+  background: rgba(255, 250, 232, 0.72);
+  border-left: 1px dashed rgba(180, 140, 75, 0.42);
+  border-right: 1px dashed rgba(180, 140, 75, 0.42);
+  box-shadow: 0 2px 5px rgba(44, 42, 41, 0.12);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+/* 4. Interactive Visual Lab (#0B0F19) & Quick λ Presets */
+.svg-subcard {
+  background:
+    radial-gradient(80% 70% at 50% 45%, rgba(56, 189, 248, 0.07), transparent 72%),
+    #0b0f19;
+  border-color: #1e293b;
+  --svg-card-bg: #0b0f19;
+  --svg-grid: rgba(148, 163, 184, 0.14);
+  --svg-axis: rgba(148, 163, 184, 0.44);
+  --svg-axis-arrow: rgba(226, 232, 240, 0.75);
+}
+.svg-subcard .svg-canvas svg line.svg-draw,
+.svg-subcard .svg-canvas svg .eigen-au-line,
+.svg-subcard .svg-canvas svg .eigen-au-head {
+  filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+}
+.eigen-preset-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.eigen-preset-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+.eigen-preset-btn:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #f8fafc;
+  transform: translateY(-1px);
+}
+.eigen-preset-btn.is-active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.42);
+}
+
+/* 5. Theme-Synced Left Sidebar */
+[data-theme="dark"] .lesson-sidebar {
+  background: rgba(14, 16, 22, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme="light"] .lesson-sidebar {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right-color: rgba(99, 102, 241, 0.14);
+}
+[data-theme="notebook"] .lesson-sidebar {
+  position: sticky;
+  background: #f5f0e6;
+  border-right: 1px solid #dfd7c6;
+  padding-left: 24px;
+}
+[data-theme="notebook"] .lesson-sidebar::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 7px;
+  width: 14px;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 7px 14px,
+    #efece6 4.8px,
+    #cec3af 5.3px,
+    #eae4d7 6.2px,
+    transparent 6.7px
+  );
+  background-size: 14px 46px;
+  background-repeat: repeat-y;
+}
+[data-theme="notebook"] .lesson-sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 25px;
+  width: 1px;
+  background: rgba(200, 75, 49, 0.34);
+  pointer-events: none;
+}
+[data-theme="notebook"] .sb-group.current > .sb-group-header,
+[data-theme="notebook"] .sb-subitem.active {
+  background: rgba(200, 75, 49, 0.11);
+}
+[data-theme="notebook"] .sb-group.current > .sb-group-header::before,
+[data-theme="notebook"] .sb-subitem.active::before {
+  background: #c84b31;
+}
+@media (max-width: 960px) {
+  [data-theme="notebook"] .lesson-sidebar {
+    position: fixed;
+  }
+}
+
+
 
 

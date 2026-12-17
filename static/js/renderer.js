@@ -1101,6 +1101,14 @@ function initInteractiveEigenDiagrams(container) {
       rafId = requestAnimationFrame(tick);
     };
 
+    const presetBtns = Array.from(card.querySelectorAll(".eigen-preset-btn"));
+    const syncPresets = (lam) => {
+      presetBtns.forEach((btn) => {
+        const val = Number(btn.dataset.lam);
+        btn.classList.toggle("is-active", Number.isFinite(val) && Math.abs(val - lam) < 0.01);
+      });
+    };
+
     const onSliderChange = () => {
       const next = Number(slider.value);
       if (!Number.isFinite(next)) return;
@@ -1108,6 +1116,7 @@ function initInteractiveEigenDiagrams(container) {
       targetLam = next;
       animStartTime = performance.now();
       if (valEl) valEl.textContent = targetLam.toFixed(1);
+      syncPresets(targetLam);
       if (reduced || Math.abs(targetLam - currentLam) < 0.001) {
         currentLam = targetLam;
         renderFrame(currentLam, targetLam);
@@ -1120,9 +1129,16 @@ function initInteractiveEigenDiagrams(container) {
 
     slider.addEventListener("input", onSliderChange);
     slider.addEventListener("change", onSliderChange);
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        slider.value = String(btn.dataset.lam ?? "2");
+        onSliderChange();
+      });
+    });
 
     // Sync initial visual state
     if (valEl) valEl.textContent = targetLam.toFixed(1);
+    syncPresets(targetLam);
     renderFrame(currentLam, targetLam);
   });
 }
