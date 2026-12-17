@@ -790,234 +790,226 @@ a:hover {
 }
 
 /* ==========================================================================
-   LESSON VIEWER — Collapsible Sidebar + Sliding Active Bar + Smooth Accordion
+   LESSON VIEWER — Floating Top Glass Taskbar + Full-Width Reading Canvas
    ========================================================================== */
-.lesson-shell {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 30px;
-  align-items: start;
-  transition: grid-template-columns 0.28s var(--ease-out-expo), gap 0.28s var(--ease-out-expo);
+.lesson-page {
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.lesson-shell.sidebar-collapsed {
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 18px;
-}
-
-.sidebar-wrap {
+/* Sticky Top Taskbar (Linear / Raycast Command Bar Style) */
+.lesson-taskbar {
   position: sticky;
-  top: 74px;
-  max-height: calc(100vh - 94px);
-  display: flex;
-  flex-direction: column;
+  top: 66px;
+  z-index: 35;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  background: rgba(14, 14, 18, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 14px 36px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+[data-theme="light"] .lesson-taskbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(9, 9, 11, 0.09);
+  box-shadow: 0 8px 24px rgba(9, 9, 11, 0.08);
 }
 
-.sidebar-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px;
-  overflow-y: auto;
-  max-height: calc(100vh - 94px);
-  box-shadow: var(--shadow-xs);
-}
-
-.sidebar-collapsed .sidebar-panel {
-  display: none;
-}
-
-.sidebar-rail-btn {
-  display: none;
-}
-.sidebar-collapsed .sidebar-rail-btn {
-  display: inline-flex;
-  width: 40px;
-  height: 40px;
-}
-
-.sidebar-top {
+.taskbar-primary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 12px;
+  padding: 8px 14px;
+  min-height: 48px;
 }
 
-.sidebar-tabs {
-  display: flex;
-  gap: 2px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 3px;
+.taskbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
   border-radius: 8px;
-  flex: 1;
-}
-.sidebar-tab {
-  flex: 1;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.77rem;
+  font-size: 0.79rem;
   font-weight: 600;
-  padding: 5px 8px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.18s var(--ease-out-expo), color 0.18s var(--ease-out-expo);
-}
-.sidebar-tab:hover {
   color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
-.sidebar-tab.active {
-  background: var(--surface-elevated);
+.taskbar-back:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
   color: var(--text);
-  box-shadow: var(--shadow-xs);
+}
+[data-theme="light"] .taskbar-back {
+  background: rgba(9, 9, 11, 0.04);
 }
 
-/* Sliding Active Indicator Track */
-.sidebar-nav-list {
+.taskbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* Horizontal Scrollable Chapter/Lesson Tabs + Sliding Active Underline */
+.taskbar-lessons {
   position: relative;
-  padding-left: 8px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+.taskbar-lessons::-webkit-scrollbar {
+  display: none;
 }
 
-.sidebar-active-pill {
+.taskbar-active-bar {
   position: absolute;
   left: 0;
-  top: 0;
-  width: 3px;
-  height: 24px;
+  bottom: 0;
+  height: 2px;
+  width: 40px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #818cf8 0%, #22d3ee 100%);
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.85), 0 0 4px rgba(34, 211, 238, 0.65);
+  background: linear-gradient(90deg, #818cf8 0%, #22d3ee 100%);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.9), 0 0 4px rgba(34, 211, 238, 0.75);
   pointer-events: none;
   opacity: 0;
   transition:
-    transform 0.3s var(--ease-out-expo),
-    height 0.3s var(--ease-out-expo),
+    transform 0.32s var(--ease-out-expo),
+    width 0.32s var(--ease-out-expo),
     opacity 0.2s ease;
-  will-change: transform, height;
+  will-change: transform, width;
 }
-.sidebar-active-pill.visible {
+.taskbar-active-bar.visible {
   opacity: 1;
 }
 
-/* Collapsible Chapter / Lesson Accordion with Smooth Height Transition */
-.nav-group {
-  border-radius: var(--radius-sm);
-  margin-bottom: 4px;
-}
-
-.nav-group-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 7px 8px;
-  border-radius: var(--radius-sm);
-  transition: background 0.16s ease;
-}
-.nav-group-header:hover {
-  background: rgba(255, 255, 255, 0.04);
-}
-[data-theme="light"] .nav-group-header:hover {
-  background: rgba(9, 9, 11, 0.04);
-}
-.nav-group.current > .nav-group-header {
-  background: var(--primary-soft);
-}
-
-.nav-group-toggle {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  padding: 2px;
-  margin-top: 1px;
-  cursor: pointer;
+.taskbar-lesson-tab {
   display: inline-flex;
-  border-radius: 4px;
-  transition: color 0.16s ease, transform 0.24s var(--ease-out-expo);
-}
-.nav-group-toggle:hover {
-  color: var(--text);
-}
-.nav-group-toggle .ui-icon {
-  transition: transform 0.24s var(--ease-out-expo);
-  transform: rotate(90deg);
-}
-.nav-group.collapsed .nav-group-toggle .ui-icon {
-  transform: rotate(0deg);
-}
-
-.nav-group-link {
-  flex: 1;
-  color: var(--text-secondary);
-  font-size: 0.83rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-decoration: none !important;
-  transition: color 0.15s ease;
-}
-.nav-group-link:hover {
-  color: var(--text);
-}
-.nav-group.current .nav-group-link {
-  color: var(--text);
-}
-
-.nav-group-count {
-  font-size: 0.7rem;
-  font-family: "JetBrains Mono", monospace;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  font-weight: 500;
   color: var(--text-muted);
   white-space: nowrap;
-  margin-top: 2px;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.taskbar-lesson-tab:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+}
+[data-theme="light"] .taskbar-lesson-tab:hover {
+  background: rgba(9, 9, 11, 0.05);
+}
+.taskbar-lesson-tab.active {
+  background: var(--primary-soft);
+  color: var(--text);
+  font-weight: 600;
 }
 
-/* Smooth CSS Grid 0fr <-> 1fr Height Transition */
-.nav-sublist-collapse {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition:
-    grid-template-rows 0.28s var(--ease-out-expo),
-    opacity 0.22s ease;
-}
-.nav-group.collapsed > .nav-sublist-collapse {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-.nav-sublist-inner {
+.taskbar-lesson-label {
+  max-width: 190px;
   overflow: hidden;
-}
-.nav-sublist {
-  padding: 3px 0 6px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  text-overflow: ellipsis;
 }
 
-.nav-sublink {
+.taskbar-lesson-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.taskbar-lesson-tab.active .taskbar-lesson-count {
+  color: var(--primary-bright);
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.taskbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Second Slim Strip: Section Quick-Jump Pills */
+.taskbar-secondary {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 0.79rem;
+  padding: 7px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(9, 9, 11, 0.42);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.taskbar-secondary::-webkit-scrollbar {
+  display: none;
+}
+[data-theme="light"] .taskbar-secondary {
+  border-top-color: rgba(9, 9, 11, 0.07);
+  background: rgba(244, 244, 245, 0.6);
+}
+
+.taskbar-sec-heading {
+  font-size: 0.71rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  line-height: 1.35;
-  text-decoration: none !important;
-  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.nav-sublink:hover {
-  background: rgba(255, 255, 255, 0.04);
+
+.taskbar-sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.77rem;
+  font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none !important;
+  transition:
+    background 0.18s var(--ease-out-expo),
+    border-color 0.18s var(--ease-out-expo),
+    color 0.18s var(--ease-out-expo);
 }
-[data-theme="light"] .nav-sublink:hover {
+.taskbar-sec-pill:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+[data-theme="light"] .taskbar-sec-pill {
   background: rgba(9, 9, 11, 0.04);
 }
-.nav-sublink.active {
-  background: rgba(99, 102, 241, 0.1);
+.taskbar-sec-pill.active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(129, 140, 248, 0.36);
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .status-dot {
@@ -1033,87 +1025,75 @@ a:hover {
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
 }
 
-/* Coverage Map Accordion */
-.cov-group {
-  margin-bottom: 8px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--bg);
-}
-.cov-group > summary {
-  padding: 8px 10px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--surface-elevated);
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.cov-list {
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.cov-row {
-  display: block;
-  padding: 6px 8px;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  text-decoration: none !important;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.cov-row:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-}
-.cov-pages {
-  display: inline-block;
-  font-size: 0.69rem;
-  font-family: "JetBrains Mono", monospace;
-  color: var(--primary-bright);
-  margin-right: 5px;
-}
-
 /* ==========================================================================
-   Lesson Main Column (Balanced Measure, Airy Cards, Zero Overflow)
+   Full-Width Lesson Reading Canvas (Airy, High-Clarity Expression)
    ========================================================================== */
 .lesson-main {
   min-width: 0;
-  max-width: 860px;
   width: 100%;
-  margin: 0 auto;
 }
 
-.lesson-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 16px;
+.lesson-hero {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
+}
+
+.lesson-course-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-bright);
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
 }
 
 .lesson-header-title {
   margin: 0;
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 1.78rem;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
   color: var(--text);
 }
-.lesson-header-summary {
-  margin: 6px 0 0;
+
+/* Bottom Prev / Next Lesson Pager */
+.lesson-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--glass-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  text-decoration: none !important;
+  transition: border-color 0.2s var(--ease-out-expo), transform 0.2s var(--ease-out-expo), background 0.2s ease;
+}
+.pager-card:hover {
+  border-color: rgba(129, 140, 248, 0.42);
+  transform: translateY(-2px);
+}
+.pager-card.next {
+  text-align: right;
+  align-items: flex-end;
+}
+.pager-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  font-size: 0.91rem;
-  max-width: 68ch;
+}
+.pager-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 /* Quiet Collapsible Details */
@@ -1152,14 +1132,16 @@ a:hover {
   color: var(--text-secondary);
 }
 
-/* Section Card */
+/* Section Card (Wider, Roomier, Glassmorphic) */
 .section-card {
-  background: var(--surface);
+  background: var(--glass-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 26px 30px;
-  margin-bottom: 22px;
-  scroll-margin-top: 78px;
+  padding: 30px 36px;
+  margin-bottom: 26px;
+  scroll-margin-top: 176px;
   box-shadow: var(--shadow-xs);
   min-width: 0;
   max-width: 100%;
@@ -1176,7 +1158,7 @@ a:hover {
 }
 .section-header h2 {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.28rem;
   font-weight: 700;
   line-height: 1.35;
   color: var(--text);
@@ -1400,12 +1382,12 @@ a:hover {
   border-radius: 12px;
   border: 1px solid var(--border);
   border-left-width: 3px;
-  padding: 16px 20px;
-  margin: 14px 0 18px;
+  padding: 18px 22px;
+  margin: 16px 0 20px;
   min-width: 0;
   max-width: 100%;
-  backdrop-filter: blur(6px);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.22s var(--ease-out-expo), background 0.22s ease;
 }
 .callout-card:first-child {
   margin-top: 2px;
@@ -1525,8 +1507,8 @@ a:hover {
    Academic Markdown & KaTeX Formula Box (#18181B, No Overflow)
    ========================================================================== */
 .md-body {
-  font-size: 0.95rem;
-  line-height: 1.75;
+  font-size: 0.97rem;
+  line-height: 1.78;
   color: var(--text-secondary);
   min-width: 0;
   max-width: 100%;
@@ -2329,20 +2311,30 @@ a:hover {
 }
 
 @media (max-width: 960px) {
-  .lesson-shell,
-  .lesson-shell.sidebar-collapsed {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .lesson-taskbar {
+    top: 62px;
+    border-radius: 12px;
   }
-  .sidebar-wrap {
-    position: static;
-    max-height: none;
+  .taskbar-primary {
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .sidebar-panel {
-    max-height: none;
+  .taskbar-divider {
+    display: none;
+  }
+  .taskbar-lessons {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .taskbar-actions {
+    margin-left: auto;
   }
   .section-card {
     padding: 20px 18px;
+    scroll-margin-top: 210px;
+  }
+  .lesson-pager {
+    grid-template-columns: 1fr;
   }
   .grading-split {
     grid-template-columns: 1fr;
