@@ -98,7 +98,7 @@
     "rows": [
       [
         "**Tập trực giao**",
-        "$\\mathbf{u}_i \\cdot \\mathbf{u}_j = 0\\ (i \\ne j)$; độ dài $\\|\\mathbf{u}_i\\|$ tùy ý (nhưng khác $0$ để ĐLTT).",
+        "$\\mathbf{u}_i \\cdot \\mathbf{u}_j = 0\\ (i \\ne j)$; độ dài $\\|\\mathbf{u}_i\\|$ tùy ý (nhưng khác $0$ để độc lập tuyến tính).",
         "Tính tọa độ $c_j = \\frac{\\mathbf{y}\\cdot\\mathbf{u}_j}{\\mathbf{u}_j\\cdot\\mathbf{u}_j}$ (bắt buộc chia cho bình phương độ dài)."
       ],
       [

@@ -7,9 +7,9 @@ description: >-
   or to generate targeted weak-topic exams from data/weak-topics.json.
 ---
 
-# UET CS Study Compiler
+# UET CS Study Compiler (Learn Alone)
 
-Biên soạn tài liệu học phần Khoa học Máy tính (Trường Đại học Công nghệ – ĐHQGHN / VNU-UET) thành gói học liệu chuẩn hóa theo chuẩn **"CÔ ĐỌNG TỐI ĐA — SCANNABLE"** cho ứng dụng **UET CS Study Hub** (`C:\Users\Acer\.gemini\antigravity\scratch\uet-cs-study-hub\content\courses\<courseId>\`).
+Biên soạn tài liệu học phần Khoa học Máy tính (Trường Đại học Công nghệ – ĐHQGHN / VNU-UET) thành gói học liệu chuẩn hóa theo chuẩn **"CÔ ĐỌNG TỐI ĐA — SCANNABLE"** cho ứng dụng **Learn Alone** (`C:\Users\Acer\.gemini\antigravity\scratch\uet-cs-study-hub\content\courses\<courseId>\`, web tĩnh GitHub Pages: `https://zero-no-money.github.io/learn-alone/`).
 
 Trước khi ghi file, luôn đọc nhanh 2 tài liệu tham chiếu đi kèm:
 - [uet-cs-catalog.md](./references/uet-cs-catalog.md): danh mục mã học phần KHMT UET, giáo trình gốc và hình thức đề thi đặc trưng.
@@ -57,26 +57,35 @@ Mọi bài học biên soạn mới hoặc viết lại **bắt buộc tuân th�
 
 3. **Cấu trúc cố định cho mỗi mục nhỏ (`### ...`) — BẮT BUỘC có Ví dụ đặc trưng & KHÔNG dùng emoji làm gạch đầu dòng:**
    - **Bản chất:** 1 câu ngắn gọn giải thích khái niệm/định lý này dùng để làm gì.
-   - **Công thức / Thuật toán:** Khối toán học `$$...$$` hoặc quy trình giải từng bước (`Bước 1 → Bước 2 → Bước 3`).
-   - **Ví dụ đặc trưng:** 1 (hoặc vài) ví dụ số liệu cụ thể, giải ngắn gọn 2–3 bước ngay bên dưới để sinh viên hiểu ngay cách dùng công thức/định lý.
+   - **Công thức cốt lõi / Thuật toán giải nhanh:** Khối toán học `$$...$$` hoặc quy trình giải từng bước đánh số (`1. ...`, `2. ...`, `3. ...`).
+   - **Ví dụ đặc trưng `[Mức 1/2/3: ...]`:** 1 (hoặc vài) ví dụ số liệu cụ thể, giải ngắn gọn 2–3 bước ngay bên dưới để sinh viên hiểu ngay cách dùng công thức/định lý.
    - **Bẫy hay gặp:** 1–2 gạch đầu dòng chỉ đúng lỗi sinh viên hay mắc khi làm bài.
 
 4. **An toàn cú pháp LaTeX trong JSON:**
    - Mọi lệnh LaTeX bắt đầu bằng `\t`, `\b`, `\f`, `\r`, `\n` (`\\times`, `\\to`, `\\text`, `\\theta`, `\\begin`, `\\mathbf`, `\\frac`, `\\right`, `\\mathbb`, `\\ne`) **bắt buộc phải thoát dấu gạch chéo kép (`\\\\`)** trong JSON để không bị biến thành ký tự điều khiển Tab/Backspace/FormFeed.
 
-5. **Quy chuẩn Minh họa Trực quan (`diagrams[]`) — BẮT BUỘC SVG Dark-Mode đồng bộ (Brilliant.org × Linear):**
-   - **Tuyệt đối KHÔNG dùng ảnh nền trắng (`#FFFFFF`)** đặt trên giao diện Dark Mode.
-   - Ưu tiên dùng **`kind: "svg"` (Inline SVG)** với `panels[]` (chia 2 cột đối chiếu trực quan) hoặc `svg` đơn, nền `transparent` hoặc `#0D0D10`.
-   - **Bảng màu SVG bắt buộc:**
-     - Hệ trục tọa độ & lưới: nét mảnh `1px`, màu `rgba(255, 255, 255, 0.15)`.
-     - Vector, đường cong, mặt phẳng, điểm nhấn: dùng Neon dịu mắt có độ tương phản cao trên nền tối: Cyan `#38BDF8`, Emerald `#34D399`, Amber `#FBBF24`, Violet `#A78BFA`, Rose `#FB7185`.
-     - Chữ chú thích: font `Inter, system-ui, sans-serif` (công thức dùng `JetBrains Mono, monospace`), màu `#E4E4E7` / `#A1A1AA`.
+5. **Quy chuẩn Minh họa Trực quan (`diagrams[]`) — BẮT BUỘC SVG đồng bộ Sáng/Tối (`var(--svg-*)`):**
+   - **Tuyệt đối KHÔNG dùng ảnh nền trắng (`#FFFFFF`)** hoặc hardcode mã màu chỉ hợp Dark Mode.
+   - Ưu tiên dùng **`kind: "svg"` (Inline SVG)** với `panels[]` (chia 2 cột đối chiếu trực quan) hoặc `svg` đơn, nền trong suốt để thẻ `.svg-subcard` tự động đồng bộ nền Sáng/Tối (`#13151a` ở Dark Mode, `#f1f5f9` ở Light Mode).
+   - **Bảng màu biến CSS SVG bắt buộc:**
+     - Hệ trục tọa độ, lưới & nhãn: `var(--svg-grid)`, `var(--svg-axis)`, `var(--svg-axis-arrow)`, `var(--svg-origin)`, `var(--svg-text)`, `var(--svg-text-muted)`.
+     - Vector, đường cong, mặt phẳng, điểm nhấn: `var(--svg-u)`, `var(--svg-au)`, `var(--svg-v)`, `var(--svg-av)`, `var(--svg-plane-fill-a)`, `var(--svg-plane-stroke)`.
+     - Chữ chú thích: font `Inter, system-ui, sans-serif` (công thức dùng `JetBrains Mono, monospace`).
+     - Hỗ trợ biểu đồ tương tác khi phù hợp qua `interactive: "eigen-r2"` (thanh trượt $\lambda$) hoặc `"dot-drag"` (kéo thả vector & thanh trượt góc $\theta$).
    - **Chống cắt chữ & lặp tiêu đề:**
      - **KHÔNG** đặt tiêu đề lặp lại bên trong SVG, **KHÔNG** ghi số trang tài liệu lên nhãn SVG.
      - Chừa lề an toàn tối thiểu `18px` quanh 4 cạnh `viewBox`, căn `text-anchor` chuẩn để **không bao giờ tràn khung hay cắt chữ**.
    - **Hiệu ứng vẽ nét:** Gắn `class="svg-draw"` cho các đường vector / đường cong chính và `class="svg-fade"` cho đầu mũi tên/nhãn.
 
 6. Mỗi mục có `examTips[]` ngắn gọn (1–2 dòng/mẹo) và **1–2 câu `activeRecall[]`** kiểm tra hiểu bản chất.
+
+7. **Bảng đối chiếu nhanh (`comparisonTable`) ở cuối mỗi bài học:**
+   - Bắt buộc có 3 cột cố định: `["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"]`.
+   - Tổng hợp 4–5 cặp khái niệm dễ nhầm trong bài học để sinh viên ôn nhanh và tìm kiếm tức thời qua `Ctrl+K`.
+
+8. **Tương tác Ví dụ đặc trưng (tùy chọn nâng cao trong `static/js/example_generators.js`):**
+   - Với các ví dụ tính toán cốt lõi, bổ sung bộ sinh bài toán cùng dạng (`GENERATORS`) + `quickCheck` để hỗ trợ nút **`🔄 Đổi số luyện thêm`** và **`Kiểm tra nhanh đáp án`**.
+   - Regex trong `matchExampleGenerator()` phải khoanh vùng chặt theo tiêu đề/ngữ cảnh môn, tuyệt đối không để mẫu của chương này lọt sang chương khác.
 
 ### Bước 4: Biên soạn Đề luyện tập chuẩn UET (Thang điểm 10.0)
 1. Đặt hình thức đề sát môn học tại UET (`durationMinutes`: 60/75/90/120, `examStyle`: `"open_book"` hoặc `"closed_book"`, `totalPoints`: `10.0`).
@@ -88,10 +97,12 @@ Mọi bài học biên soạn mới hoặc viết lại **bắt buộc tuân th�
    - `relatedLessonId` & `relatedSectionId` trỏ về đúng mục lý thuyết.
 5. **Chế độ sinh đề ôn lỗi sai:** Khi sinh viên yêu cầu ôn điểm yếu, đọc `C:\Users\Acer\.gemini\antigravity\scratch\uet-cs-study-hub\data\weak-topics.json`, tạo đề mới tập trung **70–80% số điểm vào các `conceptTags` có lỗi tồn**.
 
-### Bước 5: Kiểm định bắt buộc trước khi bàn giao
-Chạy lệnh sau tại thư mục dự án:
+### Bước 5: Kiểm định & Đồng bộ GitHub Pages trước khi bàn giao
+Chạy tuần tự các lệnh sau tại thư mục dự án (`C:\Users\Acer\.gemini\antigravity\scratch\uet-cs-study-hub`):
 ```powershell
+python scripts/build_static_manifest.py
 python scripts/validate_content.py
+python -m unittest discover -s tests
 ```
-- Chỉ báo hoàn tất khi lệnh thoát mã `0` và in `[OK]` cho môn vừa biên soạn.
-- Nhắc sinh viên bấm **"Làm mới"** trên Dashboard của UET CS Study Hub để xem ngay bài học và đề thi mới.
+- Chỉ báo hoàn tất khi `build_static_manifest.py` cập nhật xong `content/manifest.json`, `validate_content.py` in `[OK]` cho toàn bộ các môn và bộ unit test đạt `OK`.
+- Commit và đẩy lên nhánh `main` (`git push origin main`) để trang web tĩnh **Learn Alone** (`https://zero-no-money.github.io/learn-alone/`) tự động cập nhật bản mới nhất.

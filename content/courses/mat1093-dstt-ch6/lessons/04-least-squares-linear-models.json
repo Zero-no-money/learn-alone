@@ -98,12 +98,12 @@
     "rows": [
       [
         "**Hệ chuẩn ($A^TA\\hat{\\mathbf{x}} = A^T\\mathbf{b}$)**",
-        "Luôn có nghiệm; duy nhất $\\iff$ cột của $A$ ĐLTT ($A^TA$ khả nghịch).",
+        "Luôn có nghiệm; duy nhất $\\iff$ cột của $A$ độc lập tuyến tính ($A^TA$ khả nghịch).",
         "Dùng khi bài toán cho trực tiếp $A, \\mathbf{b}$ cỡ nhỏ hoặc lập từ ma trận thiết kế $X$."
       ],
       [
         "**Giải nhanh bằng $A = QR$**",
-        "Yêu cầu $A$ có cột ĐLTT và đã có $A = QR$; ổn định số học cao nhất.",
+        "Yêu cầu $A$ có cột độc lập tuyến tính và đã có $A = QR$; ổn định số học cao nhất.",
         "Tính $Q^T\\mathbf{b}$ rồi thế ngược hệ tam giác trên **$R\\hat{\\mathbf{x}} = Q^T\\mathbf{b}$** (nhanh hơn lập $A^TA$)."
       ],
       [
