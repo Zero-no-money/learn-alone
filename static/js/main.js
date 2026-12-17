@@ -5,6 +5,8 @@ import { icon } from "./icons.js";
 import { renderLessonView } from "./lesson_view.js";
 import { renderMistakesView } from "./mistakes_view.js";
 import { initLightbox } from "./renderer.js";
+import { initFloatingScratchpad } from "./scratchpad.js";
+import { initGlobalSearchPalette } from "./search_palette.js";
 
 let currentCleanup = null;
 let progressCleanup = null;
@@ -171,6 +173,8 @@ window.addEventListener("hashchange", route);
 window.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initLightbox();
+  initGlobalSearchPalette();
+  initFloatingScratchpad();
   refreshMistakeBadge();
   route();
 });

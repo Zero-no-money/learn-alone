@@ -103,6 +103,13 @@ const GENERATORS = {
       return {
         promptMd: `Cho $A = ${formatMatrix2x2(A)}$ và hai vector $\\mathbf{u} = ${formatVec2(u)},\\ \\mathbf{v} = ${formatVec2(w)}$. Kiểm tra xem $\\mathbf{u}, \\mathbf{v}$ có phải vector riêng của $A$ không.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "u là vector riêng ứng với giá trị riêng λ bằng bao nhiêu?",
+          placeholder: "vd: -4",
+          accepted: [String(l1), `lambda=${l1}`, `λ=${l1}`],
+          answerDisplay: `λ = ${l1} (v không phải vector riêng)`,
+        },
         solutionStepsMd: [
           `Tính $A\\mathbf{u} = ${formatMatrix2x2(A)}${formatVec2(u)} = ${formatVec2(Au)} = ${l1}${formatVec2(u)} = ${l1}\\mathbf{u} \\implies \\mathbf{u}$ **là vector riêng** ứng với giá trị riêng $\\lambda = ${l1}$.`,
           `Tính $A\\mathbf{v} = ${formatMatrix2x2(A)}${formatVec2(w)} = ${formatVec2(Aw)} \\ne \\lambda${formatVec2(w)} \\implies \\mathbf{v}$ **không phải** vector riêng (bị xoay lệch phương).`,
@@ -126,6 +133,13 @@ const GENERATORS = {
       return {
         promptMd: `Biết $A$ có hai giá trị riêng $\\lambda_1 = ${l1}$ (vector riêng $\\mathbf{u} = (1, 1)^T$) và $\\lambda_2 = ${l2}$ (vector riêng $\\mathbf{v} = (1, -1)^T$). Cho $\\mathbf{x}_0 = (${x0[0]}, ${x0[1]})^T$, hãy tìm công thức tổng quát $\\mathbf{x}_k = A^k\\mathbf{x}_0$.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập cặp hệ số (c₁, c₂) thỏa mãn x₀ = c₁u + c₂v:",
+          placeholder: "vd: 3, 2",
+          accepted: [`${c1},${c2}`, `(${c1},${c2})`, `${c1} ${c2}`],
+          answerDisplay: `c₁ = ${c1}, c₂ = ${c2}`,
+        },
         solutionStepsMd: [
           `Vì $\\lambda_1 = ${l1} \\ne \\lambda_2 = ${l2}$ ⇒ theo Định lý 1, $\\{\\mathbf{u}, \\mathbf{v}\\}$ độc lập tuyến tính (tạo cơ sở của $\\mathbb{R}^2$).`,
           `Giải $c_1(1, 1)^T + c_2(1, -1)^T = (${x0[0]}, ${x0[1]})^T \\implies c_1 = ${c1},\\ c_2 = ${c2}$.`,
@@ -155,6 +169,13 @@ const GENERATORS = {
       return {
         promptMd: `Xét mạng 2 trang web: Trang 1 trỏ sang Trang 2 ($100\\%$), Trang 2 trỏ về Trang 1 ($${v.qPct}\\%$) và tự trỏ chính nó ($${v.sPct}\\%$). Tìm vector thứ hạng ổn định $\\mathbf{p}$.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập vector p = (p₁, p₂) hoặc phân số p₁:",
+          placeholder: "vd: 1/3, 2/3 hoặc 1/3",
+          accepted: [p1Frac, `${p1Frac},${p2Frac}`, `(${p1Frac},${p2Frac})`, `${p1Frac} ${p2Frac}`],
+          answerDisplay: `p = (${p1Frac}, ${p2Frac})ᵀ`,
+        },
         solutionStepsMd: [
           `Lập ma trận chuyển theo cột (tổng mỗi cột bằng $1$): $A = \\begin{bmatrix} 0 & ${v.qStr} \\\\ 1 & ${v.sStr} \\end{bmatrix}$.`,
           `Giải $(A - I)\\mathbf{p} = \\mathbf{0} \\implies -p_1 + ${v.qStr}p_2 = 0 \\implies p_1 = \\frac{${v.num}}{${v.den}}p_2$.`,
@@ -178,6 +199,13 @@ const GENERATORS = {
         return {
           promptMd: `Biết ma trận $A$ có một giá trị riêng $\\lambda = ${lam}$. Chứng minh ma trận $B = ${polyA}$ không khả nghịch.`,
           hintMd: this.hint,
+          quickCheck: {
+            type: "text",
+            prompt: `Tính giá trị riêng p(${lam}) của ma trận B:`,
+            placeholder: "Nhập số...",
+            accepted: ["0"],
+            answerDisplay: `p(${lam}) = 0 ⇒ det(B) = 0`,
+          },
           solutionStepsMd: [
             `Áp dụng quy tắc ánh xạ đa thức với $p(t) = ${polyT}$: $B = p(A)$ có giá trị riêng là $p(${lam}) = ${evalStr} = 0$.`,
             `Vì $B$ có giá trị riêng bằng $0 \\implies \\det(B) = 0 \\implies B$ **không khả nghịch**.`,
@@ -193,6 +221,13 @@ const GENERATORS = {
       return {
         promptMd: `Biết ma trận $A$ có một giá trị riêng $\\lambda = ${lam}$. Chứng minh ma trận $B = ${polyA}$ không khả nghịch.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: `Tính giá trị riêng p(${lam}) của ma trận B:`,
+          placeholder: "Nhập số...",
+          accepted: ["0"],
+          answerDisplay: `p(${lam}) = 0 ⇒ det(B) = 0`,
+        },
         solutionStepsMd: [
           `Áp dụng quy tắc ánh xạ đa thức với $p(t) = ${polyT}$: $B = p(A)$ có giá trị riêng là $p(${lam}) = ${evalStr} = 0$.`,
           `Vì $B$ có giá trị riêng bằng $0 \\implies \\det(B) = 0 \\implies B$ **không khả nghịch**.`,
@@ -215,6 +250,13 @@ const GENERATORS = {
       return {
         promptMd: `Cho ma trận $A = ${formatMatrix2x2(A)}$. Tìm tất cả giá trị riêng của $A$ và một cơ sở của không gian riêng $E_{${l1}}(A)$.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập hai giá trị riêng λ₁, λ₂ của ma trận A:",
+          placeholder: "vd: 3, -7",
+          accepted: [`${l1},${l2}`, `${l2},${l1}`, `${l1} ${l2}`, `${l2} ${l1}`],
+          answerDisplay: `λ₁ = ${l1}, λ₂ = ${l2}`,
+        },
         solutionStepsMd: [
           `Lập đa thức đặc trưng: $\\chi_A(\\lambda) = \\det(\\lambda I - A) = ${polyExpanded} = ${factorBinomial(l1)}${factorBinomial(l2)} = 0 \\implies \\lambda_1 = ${l1},\\ \\lambda_2 = ${l2}$.`,
           `Với $\\lambda_1 = ${l1}$, giải hệ $(${l1}I - A)\\mathbf{x} = ${formatMatrix2x2(M)}\\mathbf{x} = \\mathbf{0} \\implies E_{${l1}}(A) = \\text{span}\\{(${v1[0]}, ${v1[1]})^T\\}$.`,
@@ -239,6 +281,13 @@ const GENERATORS = {
       return {
         promptMd: `Xác định tất cả giá trị riêng và bội đại số của ma trận $T = ${mat}$.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập các giá trị riêng phân biệt của T:",
+          placeholder: "vd: 3, -1",
+          accepted: [`${d1},${d2}`, `${d2},${d1}`, `${d1} ${d2}`, `${d2} ${d1}`],
+          answerDisplay: `λ₁ = ${d1} (bội 2), λ₂ = ${d2} (bội 1)`,
+        },
         solutionStepsMd: [
           `$T$ là ma trận **${kindLabel}** ⇒ các phần tử trên đường chéo chính là $${diagList}$.`,
           `Kết luận: $\\lambda_1 = ${d1}$ (bội đại số $2$) và $\\lambda_2 = ${d2}$ (bội đại số $1$).`,
@@ -257,6 +306,13 @@ const GENERATORS = {
       return {
         promptMd: `Xét hai ma trận $A = ${formatMatrix2x2(A)}$ và $B = ${formatMatrix2x2(B)}$. Chúng có cùng đa thức đặc trưng không và có đồng dạng không?`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "mcq",
+          prompt: "Kết luận nhanh: A và B có đồng dạng không?",
+          options: ["Có đồng dạng", "Không đồng dạng"],
+          correctOption: "Không đồng dạng",
+          answerDisplay: `Không đồng dạng (vì B = ${c}I)`,
+        },
         solutionStepsMd: [
           `Cả hai đều là ma trận tam giác nên cùng có đa thức đặc trưng $\\chi(\\lambda) = ${factorBinomial(c)}^2$.`,
           `Tuy nhiên $B = ${c}I$, nên với mọi ma trận khả nghịch $P$ ta luôn có $P^{-1}BP = P^{-1}(${c}I)P = ${c}I \\ne A$ ⇒ **không đồng dạng**.`,
@@ -278,6 +334,13 @@ const GENERATORS = {
       return {
         promptMd: `Kiểm tra nhanh cặp nghiệm $\\lambda_1 = ${l1},\\ \\lambda_2 = ${l2}$ của $A = ${formatMatrix2x2(A)}$ và lập ma trận đồng hành bậc 3 có $\\chi(\\lambda) = ${chiComp}$.`,
         hintMd: this.hint,
+        quickCheck: {
+          type: "text",
+          prompt: "Nhập hàng cuối (a, b, c) của ma trận đồng hành:",
+          placeholder: "vd: 6, 5, 4",
+          accepted: [`${a},${b},${c}`, `(${a},${b},${c})`, `${a} ${b} ${c}`],
+          answerDisplay: `(a, b, c) = (${a}, ${b}, ${c})`,
+        },
         solutionStepsMd: [
           `Phép thử 3 giây: $\\text{tr}(A) = ${A[0][0]} + (${A[1][1]}) = ${tr} = ${l1} + (${l2})$ và $\\det(A) = ${det} = ${l1} \\times (${l2})$ ⇒ **khớp tuyệt đối**.`,
           `So sánh $\\lambda^3 - c\\lambda^2 - b\\lambda - a$ với $${chiComp}$ ⇒ điền hàng cuối ma trận đồng hành là $(a, b, c) = (${a}, ${b}, ${c})$.`,
@@ -318,4 +381,90 @@ export function generateExampleVariant(generatorKey, previousPrompt = "") {
     result = gen.generate();
   }
   return result;
+}
+
+export function getInitialQuickCheck(generatorKey) {
+  const defaults = {
+    check_eigenvector: {
+      type: "text",
+      prompt: "u là vector riêng ứng với giá trị riêng λ bằng bao nhiêu?",
+      placeholder: "vd: -4",
+      accepted: ["-4", "lambda=-4", "λ=-4"],
+      answerDisplay: "λ = -4 (v không phải vector riêng)",
+    },
+    difference_equation: {
+      type: "text",
+      prompt: "Nhập cặp hệ số (c₁, c₂) thỏa mãn x₀ = c₁u + c₂v:",
+      placeholder: "vd: 3, 2",
+      accepted: ["3,2", "(3,2)", "3 2"],
+      answerDisplay: "c₁ = 3, c₂ = 2",
+    },
+    pagerank_2node: {
+      type: "text",
+      prompt: "Nhập vector p = (p₁, p₂) hoặc phân số p₁:",
+      placeholder: "vd: 1/3, 2/3 hoặc 1/3",
+      accepted: ["1/3", "1/3,2/3", "(1/3,2/3)", "1/3 2/3"],
+      answerDisplay: "p = (1/3, 2/3)ᵀ",
+    },
+    poly_eigenvalue: {
+      type: "text",
+      prompt: "Tính giá trị riêng p(2) của ma trận B:",
+      placeholder: "Nhập số...",
+      accepted: ["0"],
+      answerDisplay: "p(2) = 0 ⇒ det(B) = 0",
+    },
+    charpoly_2x2: {
+      type: "text",
+      prompt: "Nhập hai giá trị riêng λ₁, λ₂ của ma trận A:",
+      placeholder: "vd: 3, -7",
+      accepted: ["3,-7", "-7,3", "3 -7", "-7 3"],
+      answerDisplay: "λ₁ = 3, λ₂ = -7",
+    },
+    triangular_matrix: {
+      type: "text",
+      prompt: "Nhập các giá trị riêng phân biệt của T:",
+      placeholder: "vd: 3, -1",
+      accepted: ["3,-1", "-1,3", "3 -1", "-1 3"],
+      answerDisplay: "λ₁ = 3 (bội 2), λ₂ = -1 (bội 1)",
+    },
+    similarity_counterexample: {
+      type: "mcq",
+      prompt: "Kết luận nhanh: A và B có đồng dạng không?",
+      options: ["Có đồng dạng", "Không đồng dạng"],
+      correctOption: "Không đồng dạng",
+      answerDisplay: "Không đồng dạng (vì B = 2I)",
+    },
+    trace_det_companion: {
+      type: "text",
+      prompt: "Nhập hàng cuối (a, b, c) của ma trận đồng hành:",
+      placeholder: "vd: 6, 5, 4",
+      accepted: ["6,5,4", "(6,5,4)", "6 5 4"],
+      answerDisplay: "(a, b, c) = (6, 5, 4)",
+    },
+  };
+  return (generatorKey && defaults[generatorKey]) || null;
+}
+
+function normalizeQuickText(str) {
+  return String(str || "")
+    .trim()
+    .toLowerCase()
+    .replace(/−/g, "-")
+    .replace(/;/g, ",")
+    .replace(/\s*,\s*/g, ",")
+    .replace(/\s+/g, " ");
+}
+
+export function evaluateQuickAnswer(spec, rawInput) {
+  if (!spec) return { ok: false };
+  if (spec.type === "mcq") {
+    return { ok: String(rawInput || "").trim() === spec.correctOption };
+  }
+  const norm = normalizeQuickText(rawInput);
+  if (!norm) return { ok: false, empty: true };
+  const stripped = norm.replace(/^[([]|[)\]]$/g, "").replace(/\s+/g, "");
+  const accepted = (spec.accepted || []).map((a) => normalizeQuickText(a));
+  const acceptedCompact = accepted.map((a) => a.replace(/^[([]|[)\]]$/g, "").replace(/\s+/g, ""));
+  const ok = accepted.includes(norm) || acceptedCompact.includes(stripped);
+  return { ok };
 }

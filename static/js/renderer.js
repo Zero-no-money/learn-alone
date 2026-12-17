@@ -1,6 +1,8 @@
 import {
+  evaluateQuickAnswer,
   generateExampleVariant,
   getHintForExample,
+  getInitialQuickCheck,
   matchExampleGenerator,
 } from "./example_generators.js";
 import { icon } from "./icons.js";
@@ -144,6 +146,32 @@ function buildAlgoBlock(li) {
   return card;
 }
 
+function renderQuickCheckMarkup(qc) {
+  if (!qc) return "";
+  if (qc.type === "mcq") {
+    return `
+      <div class="qc-label">Kiểm tra nhanh đáp án của bạn: <span class="qc-prompt">${escapeHtml(qc.prompt || "")}</span></div>
+      <div class="qc-mcq-row">
+        ${(qc.options || [])
+          .map(
+            (opt) =>
+              `<button type="button" class="qc-mcq-btn" data-qc-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`
+          )
+          .join("")}
+      </div>
+      <div class="qc-feedback" aria-live="polite"></div>
+    `;
+  }
+  return `
+    <div class="qc-label">Kiểm tra nhanh đáp án của bạn: <span class="qc-prompt">${escapeHtml(qc.prompt || "")}</span></div>
+    <div class="qc-input-row">
+      <input type="text" class="qc-input" placeholder="${escapeHtml(qc.placeholder || "Nhập đáp án ngắn...")}" autocomplete="off" />
+      <button type="button" class="btn btn-secondary btn-xs qc-check-btn">Kiểm tra</button>
+    </div>
+    <div class="qc-feedback" aria-live="polite"></div>
+  `;
+}
+
 function buildExampleBlock(li, leadStrong, topicTitle = "") {
   const rawLabel = leadStrong?.textContent || "";
   const badgeMatch = rawLabel.match(/\[([^\]]+)\]/);
@@ -180,12 +208,16 @@ function buildExampleBlock(li, leadStrong, topicTitle = "") {
 
   const generatorKey = matchExampleGenerator(topicTitle, promptEl.textContent || "");
   const hintMd = getHintForExample(generatorKey, topicTitle);
+  const initialQc = getInitialQuickCheck(generatorKey);
 
   const card = document.createElement("div");
   card.className = "study-block block-example";
   if (generatorKey) {
     card.dataset.generatorKey = generatorKey;
     card.dataset.variantCount = "1";
+  }
+  if (initialQc) {
+    card.dataset.quickCheck = JSON.stringify(initialQc);
   }
 
   const header = document.createElement("div");
@@ -205,6 +237,14 @@ function buildExampleBlock(li, leadStrong, topicTitle = "") {
   `;
   card.appendChild(header);
   card.appendChild(promptEl);
+
+  // Quick Answer Check box (right above Hint & Solution buttons)
+  const qcWrap = document.createElement("div");
+  qcWrap.className = `example-quickcheck${initialQc ? "" : " hidden"}`;
+  if (initialQc) {
+    qcWrap.innerHTML = renderQuickCheckMarkup(initialQc);
+  }
+  card.appendChild(qcWrap);
 
   // Progressive Disclosure Controls (Hint + Detailed Solution — both hidden by default!)
   const actions = document.createElement("div");
@@ -493,6 +533,60 @@ function transformAcademicBlocks(container) {
       setSolOpen(!card.classList.contains("is-sol-open"));
     });
 
+    const bindQuickCheck = () => {
+      const qcWrap = card.querySelector(".example-quickcheck");
+      if (!qcWrap || !card.dataset.quickCheck) return;
+      let spec = null;
+      try {
+        spec = JSON.parse(card.dataset.quickCheck);
+      } catch {
+        return;
+      }
+      const feedbackEl = qcWrap.querySelector(".qc-feedback");
+      const showFeedback = (ok, empty = false) => {
+        if (!feedbackEl) return;
+        feedbackEl.classList.remove("is-ok", "is-err");
+        if (empty) {
+          feedbackEl.textContent = "Hãy nhập đáp án trước khi kiểm tra.";
+          feedbackEl.classList.add("is-err");
+          return;
+        }
+        if (ok) {
+          feedbackEl.textContent = `✅ Chính xác! ${spec.answerDisplay ? `(${spec.answerDisplay})` : ""}`;
+          feedbackEl.classList.add("is-ok");
+        } else {
+          feedbackEl.textContent = "❌ Chưa khớp — thử nháp lại hoặc bấm 💡 Xem gợi ý hướng đi bên dưới.";
+          feedbackEl.classList.add("is-err");
+        }
+      };
+
+      const checkInput = () => {
+        const inp = qcWrap.querySelector(".qc-input");
+        const res = evaluateQuickAnswer(spec, inp?.value || "");
+        showFeedback(res.ok, res.empty);
+      };
+
+      qcWrap.querySelector(".qc-check-btn")?.addEventListener("click", checkInput);
+      qcWrap.querySelector(".qc-input")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          checkInput();
+        }
+      });
+      qcWrap.querySelectorAll(".qc-mcq-btn").forEach((mbtn) => {
+        mbtn.addEventListener("click", () => {
+          const val = mbtn.dataset.qcOpt || "";
+          const res = evaluateQuickAnswer(spec, val);
+          qcWrap.querySelectorAll(".qc-mcq-btn").forEach((b) => {
+            b.classList.remove("is-picked-ok", "is-picked-err");
+          });
+          mbtn.classList.add(res.ok ? "is-picked-ok" : "is-picked-err");
+          showFeedback(res.ok);
+        });
+      });
+    };
+    bindQuickCheck();
+
     regenBtn?.addEventListener("click", () => {
       const genKey = card.dataset.generatorKey;
       if (!genKey) return;
@@ -506,6 +600,7 @@ function transformAcademicBlocks(container) {
       const promptEl = card.querySelector(".example-prompt");
       const hintTextEl = card.querySelector(".example-hint-text");
       const solContentEl = card.querySelector(".example-solution-content");
+      const qcWrap = card.querySelector(".example-quickcheck");
 
       if (promptEl) {
         promptEl.innerHTML = renderMarkdownHtml(variant.promptMd);
@@ -516,6 +611,18 @@ function transformAcademicBlocks(container) {
       if (solContentEl) {
         const listMd = (variant.solutionStepsMd || []).map((s) => `- ${s}`).join("\n");
         solContentEl.innerHTML = renderMarkdownHtml(listMd);
+      }
+      if (qcWrap) {
+        if (variant.quickCheck) {
+          card.dataset.quickCheck = JSON.stringify(variant.quickCheck);
+          qcWrap.innerHTML = renderQuickCheckMarkup(variant.quickCheck);
+          qcWrap.classList.remove("hidden");
+          bindQuickCheck();
+        } else {
+          delete card.dataset.quickCheck;
+          qcWrap.innerHTML = "";
+          qcWrap.classList.add("hidden");
+        }
       }
 
       // Reset Progressive Disclosure so student solves the new numbers fresh
@@ -624,6 +731,9 @@ export function enhanceAcademicDom(container) {
   // Wrap display formulas in framed KaTeX box with hover Copy LaTeX button
   enhanceKatexBoxes(container);
 
+  // Add Formula Cloze/Blur mode ("👁️ Che công thức") on Core Formula cards
+  initFormulaClozeControls(container);
+
   // Highlight.js + copy buttons on code blocks
   container.querySelectorAll("pre code").forEach((codeEl) => {
     if (window.hljs && typeof window.hljs.highlightElement === "function") {
@@ -699,6 +809,51 @@ function enhanceKatexBoxes(container) {
       });
       box.appendChild(btn);
     }
+  });
+}
+
+function initFormulaClozeControls(container) {
+  container.querySelectorAll(".block-core").forEach((coreCard) => {
+    if (coreCard.dataset.clozeBound === "1") return;
+    const formulaBoxes = coreCard.querySelectorAll(".katex-box");
+    if (!formulaBoxes.length) return;
+    coreCard.dataset.clozeBound = "1";
+
+    const header = coreCard.querySelector(":scope > .study-block-header");
+    if (!header) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-formula-cloze";
+    btn.setAttribute("aria-pressed", "false");
+    btn.title = "Làm mờ công thức để tự nhẩm lại, di chuột hoặc bấm vào công thức để hiện rõ";
+    btn.innerHTML = `<span>👁️ Che công thức</span>`;
+
+    // Replace static tag or place beside it cleanly
+    const rightGroup = document.createElement("div");
+    rightGroup.className = "core-header-right";
+    const oldTag = header.querySelector(".study-block-tag");
+    if (oldTag) rightGroup.appendChild(oldTag);
+    rightGroup.appendChild(btn);
+    header.appendChild(rightGroup);
+
+    btn.addEventListener("click", () => {
+      const enabled = coreCard.classList.toggle("formula-cloze-on");
+      btn.classList.toggle("is-active", enabled);
+      btn.setAttribute("aria-pressed", String(enabled));
+      btn.innerHTML = enabled ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+      if (!enabled) {
+        formulaBoxes.forEach((b) => b.classList.remove("cloze-revealed"));
+      }
+    });
+
+    formulaBoxes.forEach((box) => {
+      box.addEventListener("click", (e) => {
+        if (!coreCard.classList.contains("formula-cloze-on")) return;
+        if (e.target.closest(".copy-latex-btn")) return;
+        box.classList.toggle("cloze-revealed");
+      });
+    });
   });
 }
 

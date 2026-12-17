@@ -56,7 +56,7 @@
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Trị riêng Thực vs. Phức & Phép quay (5.5)",
-    "columns": ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"],
+    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
     "rows": [
       [
         "**Trị riêng thực ($\\lambda \\in \\mathbb{R}$)**",

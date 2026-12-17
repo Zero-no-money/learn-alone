@@ -1,4 +1,5 @@
 import { api } from "./api.js";
+import { exportStudyData, importStudyDataFromFile } from "./backup.js";
 import { icon } from "./icons.js";
 import {
   enhanceAcademicDom,
@@ -8,6 +9,7 @@ import {
   renderMarkdownHtml,
   renderMermaidDiagrams,
 } from "./renderer.js";
+import { isSearchPaletteOpen } from "./search_palette.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
 const MASTERY_CYCLE = ["none", "urgent", "okay", "mastered"];
@@ -58,6 +60,8 @@ export async function renderLessonView(
   try {
     const data = await api.getLesson(courseId, lessonId);
     const { course, lesson, progress } = data;
+    const { mistakes: courseMistakes = [] } = await api.listMistakes({ courseId }).catch(() => ({ mistakes: [] }));
+    let openCourseMistakesCount = courseMistakes.filter((m) => m.status !== "mastered").length;
     const completedSet = new Set(progress.completedSections || []);
     const recallStates = { ...(progress.activeRecallStates || {}) };
     const refsById = Object.fromEntries((course.references || []).map((r) => [r.id, r]));
@@ -488,6 +492,10 @@ export async function renderLessonView(
             </div>
 
             <div class="lesson-topbar-right">
+              <button type="button" class="search-trigger-btn lesson-search-btn" data-open-search="1" title="Tìm kiếm nhanh (Ctrl+K)">
+                ${icon("search")} <span class="search-btn-text">Tìm kiếm</span> <kbd>Ctrl K</kbd>
+              </button>
+
               <label class="cram-switch ${cramMode ? "is-on" : ""}" for="cram-mode-toggle" title="Ẩn lời giải ví dụ & hình minh họa để tập trung vào công thức cốt lõi, thuật toán và bẫy hay gặp">
                 <input type="checkbox" id="cram-mode-toggle" role="switch" ${cramMode ? "checked" : ""} />
                 <span class="cram-switch-track" aria-hidden="true"><span class="cram-switch-thumb"></span></span>
@@ -528,17 +536,31 @@ export async function renderLessonView(
                 <div class="sb-mastery-track" id="sb-mastery-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${initialMasteryStats.pct}">
                   <div class="sb-mastery-fill" id="sb-mastery-fill" style="width:${initialMasteryStats.pct}%"></div>
                 </div>
-                <div class="sb-mastery-legend" title="Bấm chấm tròn cạnh mỗi mục con để xoay vòng trạng thái">
-                  <span><i class="m-dot m-none"></i>Chưa</span>
-                  <span><i class="m-dot m-urgent"></i>Gấp</span>
-                  <span><i class="m-dot m-okay"></i>Ổn</span>
-                  <span><i class="m-dot m-mastered"></i>Vững</span>
+                <div class="sb-mastery-legend" role="group" aria-label="Lọc bài học theo mức độ thành thạo" title="Bấm vào mức độ để lọc nhanh danh sách bài học">
+                  <button type="button" class="sb-filter-chip" data-filter-state="none"><i class="m-dot m-none"></i>Chưa</button>
+                  <button type="button" class="sb-filter-chip" data-filter-state="urgent"><i class="m-dot m-urgent"></i>Gấp</button>
+                  <button type="button" class="sb-filter-chip" data-filter-state="okay"><i class="m-dot m-okay"></i>Ổn</button>
+                  <button type="button" class="sb-filter-chip" data-filter-state="mastered"><i class="m-dot m-mastered"></i>Vững</button>
                 </div>
               </div>
               <a class="sb-mistakes-btn" href="#/mistakes?courseId=${encodeURIComponent(courseId)}" title="Mở Sổ lỗi sai của môn học">
-                ${icon("alertCircle")} <span>Sổ lỗi sai</span>
+                <span class="sb-mistakes-btn-left">${icon("alertCircle")} <span>Sổ lỗi sai</span></span>
+                <span id="sb-mistakes-badge" class="sb-mistakes-badge ${openCourseMistakesCount > 0 ? "" : "hidden"}">${openCourseMistakesCount}</span>
               </a>
               <div class="sb-list">${sidebarLessonsHtml}</div>
+              <div id="sb-filter-empty" class="sb-filter-empty hidden">
+                <span>Không có mục nào ở mức này.</span>
+                <button type="button" id="sb-filter-reset" class="sb-filter-reset">Hiện tất cả</button>
+              </div>
+              <div class="sb-backup-bar">
+                <button type="button" id="btn-export-backup" class="sb-backup-btn" title="Tải về file JSON sao lưu toàn bộ tiến độ & Sổ lỗi sai">
+                  ${icon("download")} <span>Xuất dữ liệu học</span>
+                </button>
+                <button type="button" id="btn-import-backup" class="sb-backup-btn" title="Khôi phục tiến độ từ file JSON đã sao lưu">
+                  ${icon("upload")} <span>Khôi phục dữ liệu</span>
+                </button>
+                <input type="file" id="input-import-backup" accept=".json,application/json" class="hidden" />
+              </div>
             </div>
           </aside>
 
@@ -559,6 +581,13 @@ export async function renderLessonView(
               ${comparisonTableHtml}
               ${refsFooterHtml}
               ${pagerHtml}
+              <div class="kbd-shortcuts-footer" aria-label="Phím tắt học tập">
+                <span><kbd>H</kbd> Gợi ý</span>
+                <span><kbd>S</kbd> Lời giải</span>
+                <span><kbd>R</kbd> Đổi số luyện thêm</span>
+                <span><kbd>←</kbd> <kbd>→</kbd> Chuyển mục</span>
+                <span><kbd>Ctrl</kbd>+<kbd>K</kbd> Tìm kiếm</span>
+              </div>
             </div>
           </main>
         </div>
@@ -745,6 +774,81 @@ export async function renderLessonView(
       setTimeout(() => btn.classList.remove("just-cycled"), 320);
     };
 
+    // Smart Mastery Filter on Sidebar (click Chưa / Gấp / Ổn / Vững)
+    let activeMasteryFilter = "";
+    const applySidebarMasteryFilter = () => {
+      root.querySelectorAll(".sb-filter-chip").forEach((chip) => {
+        chip.classList.toggle("is-active", chip.dataset.filterState === activeMasteryFilter);
+      });
+
+      let visibleItems = 0;
+      root.querySelectorAll(".sb-group").forEach((group) => {
+        const lid = group.dataset.groupLid || "";
+        const items = Array.from(group.querySelectorAll(".sb-subitem"));
+        let groupVisible = 0;
+        items.forEach((item) => {
+          const dot = item.querySelector(".mastery-dot-btn");
+          const sid = dot?.dataset.secId || "";
+          const state = getMastery(lid, sid);
+          const show = !activeMasteryFilter || state === activeMasteryFilter;
+          item.classList.toggle("hidden", !show);
+          if (show) {
+            groupVisible += 1;
+            visibleItems += 1;
+          }
+        });
+        group.classList.toggle("hidden", Boolean(activeMasteryFilter && groupVisible === 0));
+        if (activeMasteryFilter && groupVisible > 0) {
+          group.classList.remove("collapsed");
+        } else if (!activeMasteryFilter) {
+          group.classList.toggle("collapsed", !expandedLessons.has(lid));
+        }
+      });
+
+      const emptyEl = root.querySelector("#sb-filter-empty");
+      if (emptyEl) emptyEl.classList.toggle("hidden", !activeMasteryFilter || visibleItems > 0);
+    };
+
+    root.querySelectorAll(".sb-filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const st = chip.dataset.filterState || "";
+        activeMasteryFilter = activeMasteryFilter === st ? "" : st;
+        applySidebarMasteryFilter();
+      });
+    });
+    root.querySelector("#sb-filter-reset")?.addEventListener("click", () => {
+      activeMasteryFilter = "";
+      applySidebarMasteryFilter();
+    });
+
+    // Backup & Restore buttons at bottom of Sidebar
+    const importInput = root.querySelector("#input-import-backup");
+    root.querySelector("#btn-export-backup")?.addEventListener("click", () => {
+      try {
+        exportStudyData();
+        showToast("Đã tải về bản sao lưu tiến độ học (.json)!");
+      } catch (err) {
+        showToast(`Lỗi xuất dữ liệu: ${err.message}`);
+      }
+    });
+    root.querySelector("#btn-import-backup")?.addEventListener("click", () => {
+      importInput?.click();
+    });
+    importInput?.addEventListener("change", async () => {
+      const file = importInput.files?.[0];
+      if (!file) return;
+      try {
+        const count = await importStudyDataFromFile(file);
+        showToast(`Đã khôi phục thành công (${count} nhóm dữ liệu)! Đang tải lại...`);
+        await refreshMistakeBadge();
+        setTimeout(() => window.location.reload(), 450);
+      } catch (err) {
+        showToast(`Lỗi khôi phục: ${err.message}`);
+      } finally {
+        importInput.value = "";
+      }
+    });
+
     // Click mastery dot to cycle: Xám (none) -> Đỏ (urgent) -> Vàng (okay) -> Xanh lá (mastered)
     root.querySelectorAll(".mastery-dot-btn").forEach((dotBtn) => {
       dotBtn.addEventListener("click", (e) => {
@@ -759,6 +863,7 @@ export async function renderLessonView(
         saveMasteryMap(masteryMap);
         applyMasteryStateToDot(dotBtn, nextState);
         refreshMasteryProgressUi(lid);
+        if (activeMasteryFilter) applySidebarMasteryFilter();
       });
     });
 
@@ -866,6 +971,20 @@ export async function renderLessonView(
       });
     });
 
+    const refreshSidebarMistakeCount = async () => {
+      try {
+        const { mistakes = [] } = await api.listMistakes({ courseId });
+        openCourseMistakesCount = mistakes.filter((m) => m.status !== "mastered").length;
+        const badgeEl = root.querySelector("#sb-mistakes-badge");
+        if (badgeEl) {
+          badgeEl.textContent = String(openCourseMistakesCount);
+          badgeEl.classList.toggle("hidden", openCourseMistakesCount === 0);
+        }
+      } catch {
+        // ignore
+      }
+    };
+
     // Listen for "+ Ghim vào Sổ lỗi sai" from Warning Callout Cards (localStorage + backend Sổ lỗi sai sync)
     const handlePinTrap = async (ev) => {
       const { key, title, body, sectionId, pinned } = ev.detail || {};
@@ -885,6 +1004,7 @@ export async function renderLessonView(
             note: "Ghim từ khung Bẫy hay gặp trong bài học",
           });
           await refreshMistakeBadge();
+          await refreshSidebarMistakeCount();
         } catch {
           // localStorage state is already saved; ignore offline API sync errors
         }
@@ -938,6 +1058,7 @@ export async function renderLessonView(
                   : `<span class="tag tag-danger">${icon("alertCircle")} Đã lưu lỗi sai</span>`;
             }
             await refreshMistakeBadge();
+            await refreshSidebarMistakeCount();
             showToast(
               status === "needs_review"
                 ? "Đã lưu vào Sổ lỗi sai & cập nhật weak-topics.json"
@@ -951,6 +1072,72 @@ export async function renderLessonView(
         });
       });
     });
+
+    // Keyboard Shortcuts during study: H (Hint), S (Solution), R (Regenerate), ArrowLeft/ArrowRight (Prev/Next section)
+    const findFocusedExampleCard = () => {
+      const cards = Array.from(root.querySelectorAll(".block-example"));
+      if (!cards.length) return null;
+      const targetY = window.innerHeight * 0.4;
+      let best = cards[0];
+      let bestDist = Infinity;
+      for (const c of cards) {
+        const rect = c.getBoundingClientRect();
+        const mid = (rect.top + rect.bottom) / 2;
+        const dist = Math.abs(mid - targetY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = c;
+        }
+      }
+      return best;
+    };
+
+    const handleStudyShortcuts = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isSearchPaletteOpen()) return;
+      const lb = document.getElementById("lightbox");
+      if (lb && !lb.classList.contains("hidden")) return;
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key === "h" || key === "s" || key === "r") {
+        const card = findFocusedExampleCard();
+        if (!card) return;
+        const selector =
+          key === "h" ? ".btn-example-hint" : key === "s" ? ".btn-example-sol" : ".btn-regen-example";
+        const btn = card.querySelector(selector);
+        if (btn) {
+          e.preventDefault();
+          btn.click();
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        return;
+      }
+
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const secs = lesson.sections || [];
+        if (!secs.length) return;
+        const curIdx = Math.max(0, secs.findIndex((s) => s.id === activeSectionId));
+        const delta = e.key === "ArrowRight" ? 1 : -1;
+        const nextIdx = curIdx + delta;
+        if (nextIdx >= 0 && nextIdx < secs.length) {
+          e.preventDefault();
+          const nextSec = secs[nextIdx];
+          setActiveSublink(nextSec.id);
+          document.getElementById(`sec-${nextSec.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (delta > 0 && nextLesson) {
+          e.preventDefault();
+          window.location.hash = `#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(nextLesson.id)}`;
+        } else if (delta < 0 && prevLesson) {
+          e.preventDefault();
+          window.location.hash = `#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(prevLesson.id)}`;
+        }
+      }
+    };
+    window.addEventListener("keydown", handleStudyShortcuts);
 
     const handleThemeChange = () => {
       syncLessonThemeBtn();
@@ -967,6 +1154,7 @@ export async function renderLessonView(
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("resize", handleViewportResize);
       window.removeEventListener("keydown", handleDrawerKeydown);
+      window.removeEventListener("keydown", handleStudyShortcuts);
       window.removeEventListener("uet:pintrap", handlePinTrap);
       window.removeEventListener("uet:themechange", handleThemeChange);
     });
