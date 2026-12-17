@@ -1339,16 +1339,165 @@ body.in-lesson-view .app-shell {
   color: #7e22ce;
 }
 
+.example-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-regen-example {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+.btn-regen-example:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(59, 130, 246, 0.55);
+}
+.btn-regen-example:active {
+  transform: scale(0.97);
+}
+[data-theme="light"] .btn-regen-example {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1d4ed8;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+[data-theme="light"] .btn-regen-example:hover {
+  background: #dbeafe;
+}
+
+@keyframes regenSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.regen-icon {
+  display: inline-block;
+  line-height: 1;
+}
+.regen-icon.spinning {
+  animation: regenSpin 0.45s var(--ease-out-expo);
+}
+
+@keyframes exampleRefresh {
+  from { opacity: 0.45; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.block-example.example-refreshed .example-prompt {
+  animation: exampleRefresh 0.32s var(--ease-out-expo);
+}
+
 .example-prompt {
   font-size: 0.94rem;
-  line-height: 1.7;
+  line-height: 1.72;
   color: var(--text);
 }
-.example-solution-collapse {
+.example-prompt > p:first-child { margin-top: 0; }
+.example-prompt > p:last-child { margin-bottom: 0; }
+
+/* Progressive Disclosure Controls */
+.example-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-example-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(15, 23, 42, 0.45);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.btn-example-action:hover {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: var(--text);
+}
+.block-example.is-hint-open .btn-example-hint,
+.block-example.is-sol-open .btn-example-sol {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #93c5fd;
+}
+[data-theme="light"] .btn-example-action {
+  background: #ffffff;
+  color: #1e3a8a;
+  border-color: rgba(59, 130, 246, 0.3);
+}
+[data-theme="light"] .btn-example-action:hover,
+[data-theme="light"] .block-example.is-hint-open .btn-example-hint,
+[data-theme="light"] .block-example.is-sol-open .btn-example-sol {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Smooth 1-line Hint Drawer (Collapsed by default) */
+.example-hint-collapse {
   display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s var(--ease-out-expo), opacity 0.22s ease;
+}
+.block-example.is-hint-open .example-hint-collapse {
   grid-template-rows: 1fr;
   opacity: 1;
-  transition: grid-template-rows 0.32s var(--ease-out-expo), opacity 0.24s ease;
+}
+.example-hint-inner {
+  overflow: hidden;
+  min-width: 0;
+}
+.example-hint-box {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.24);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+[data-theme="light"] .example-hint-box {
+  background: rgba(255, 251, 235, 0.9);
+  color: #78350f;
+}
+.example-hint-label {
+  font-weight: 700;
+  color: var(--warning-text);
+  margin-right: 6px;
+}
+
+/* Smooth Detailed Solution Drawer (Collapsed by default!) */
+.example-solution-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s var(--ease-out-expo), opacity 0.26s ease;
+}
+.block-example.is-sol-open .example-solution-collapse {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 .example-solution-inner {
   overflow: hidden;
@@ -1436,8 +1585,11 @@ body.in-lesson-view .app-shell {
    ⚡ CRAM MODE ("Chế độ Trước giờ G") — Hide Example Solutions & Diagrams
    ========================================================================== */
 .lesson-workspace.cram-mode .example-solution-collapse {
-  grid-template-rows: 0fr;
-  opacity: 0;
+  grid-template-rows: 0fr !important;
+  opacity: 0 !important;
+}
+.lesson-workspace.cram-mode .btn-example-sol {
+  display: none;
 }
 .lesson-workspace.cram-mode .cram-hidden-note {
   display: block;

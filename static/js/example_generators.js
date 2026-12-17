@@ -1,0 +1,321 @@
+// Verified Infinite Practice Problem Generators for Active Recall Examples
+// Guarantees exact integer/rational math and valid LaTeX for every generated instance.
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function pickDistinct(arr, count) {
+  const pool = [...arr];
+  const out = [];
+  while (out.length < count && pool.length) {
+    const idx = Math.floor(Math.random() * pool.length);
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  return out;
+}
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x || 1;
+}
+
+function signedTerm(coeff, symbol, isFirst = false) {
+  if (coeff === 0) return "";
+  const absC = Math.abs(coeff);
+  const sign = coeff < 0 ? (isFirst ? "-" : " - ") : isFirst ? "" : " + ";
+  if (!symbol) return `${sign}${absC}`;
+  if (absC === 1) return `${sign}${symbol}`;
+  return `${sign}${absC}${symbol}`;
+}
+
+function factorBinomial(l) {
+  if (l === 0) return "\\lambda";
+  if (l > 0) return `(\\lambda - ${l})`;
+  return `(\\lambda + ${Math.abs(l)})`;
+}
+
+function formatMatrix2x2(m) {
+  return `\\begin{bmatrix} ${m[0][0]} & ${m[0][1]} \\\\ ${m[1][0]} & ${m[1][1]} \\end{bmatrix}`;
+}
+
+function formatVec2(v) {
+  return `\\begin{bmatrix} ${v[0]} \\\\ ${v[1]} \\end{bmatrix}`;
+}
+
+// Construct exact integer 2x2 matrix A = P * diag(l1, l2) * P^{-1} using unimodular P (det P = ±1)
+function buildExactEigenMatrix2x2() {
+  const unimodularPairs = [
+    [[1, 1], [1, 2]],
+    [[1, 2], [1, 1]],
+    [[2, 1], [1, 1]],
+    [[1, 1], [-1, 0]],
+    [[1, 3], [1, 2]],
+    [[2, 3], [1, 2]],
+    [[1, -1], [2, -1]],
+    [[3, 1], [2, 1]],
+  ];
+  const P = pick(unimodularPairs);
+  const detP = P[0][0] * P[1][1] - P[0][1] * P[1][0]; // +1 or -1
+  const Pinv = [
+    [P[1][1] / detP, -P[0][1] / detP],
+    [-P[1][0] / detP, P[0][0] / detP],
+  ];
+  const [l1, l2] = pickDistinct([-5, -4, -3, -2, -1, 2, 3, 4, 5], 2);
+  // A = P * diag(l1, l2) * Pinv
+  const PD = [
+    [P[0][0] * l1, P[0][1] * l2],
+    [P[1][0] * l1, P[1][1] * l2],
+  ];
+  const A = [
+    [PD[0][0] * Pinv[0][0] + PD[0][1] * Pinv[1][0], PD[0][0] * Pinv[0][1] + PD[0][1] * Pinv[1][1]],
+    [PD[1][0] * Pinv[0][0] + PD[1][1] * Pinv[1][0], PD[1][0] * Pinv[0][1] + PD[1][1] * Pinv[1][1]],
+  ];
+  const v1 = [P[0][0], P[1][0]];
+  const v2 = [P[0][1], P[1][1]];
+  return { A, l1, l2, v1, v2 };
+}
+
+function matVec2(A, v) {
+  return [A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1]];
+}
+
+const GENERATORS = {
+  check_eigenvector: {
+    hint: "Nhân trực tiếp ma trận $A$ với từng vector rồi kiểm tra xem $A\\mathbf{x}$ có tỉ lệ với $\\mathbf{x}$ không (không cần lập đa thức đặc trưng).",
+    generate() {
+      const { A, l1, v1, v2 } = buildExactEigenMatrix2x2();
+      const scale = pick([1, 2, -1]);
+      const u = [v1[0] * scale, v1[1] * scale];
+      const Au = matVec2(A, u);
+      const w = [v1[0] + v2[0], v1[1] + v2[1]];
+      const Aw = matVec2(A, w);
+      return {
+        promptMd: `Cho $A = ${formatMatrix2x2(A)}$ và hai vector $\\mathbf{u} = ${formatVec2(u)},\\ \\mathbf{v} = ${formatVec2(w)}$. Kiểm tra xem $\\mathbf{u}, \\mathbf{v}$ có phải vector riêng của $A$ không.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Tính $A\\mathbf{u} = ${formatMatrix2x2(A)}${formatVec2(u)} = ${formatVec2(Au)} = ${l1}${formatVec2(u)} = ${l1}\\mathbf{u} \\implies \\mathbf{u}$ **là vector riêng** ứng với giá trị riêng $\\lambda = ${l1}$.`,
+          `Tính $A\\mathbf{v} = ${formatMatrix2x2(A)}${formatVec2(w)} = ${formatVec2(Aw)} \\ne \\lambda${formatVec2(w)} \\implies \\mathbf{v}$ **không phải** vector riêng (bị xoay lệch phương).`,
+        ],
+      };
+    },
+  },
+
+  difference_equation: {
+    hint: "Dùng Định lý 1 để khẳng định $\\{\\mathbf{u}, \\mathbf{v}\\}$ độc lập tuyến tính, giải $\\mathbf{x}_0 = c_1\\mathbf{u} + c_2\\mathbf{v}$ rồi nhân thêm $\\lambda_1^k$ và $\\lambda_2^k$.",
+    generate() {
+      const [l1, l2] = pickDistinct([-3, -2, 2, 3, 4, 5], 2);
+      const u = [1, 1];
+      const v = [1, -1];
+      const c1 = pick([-4, -3, -2, 2, 3, 4, 5]);
+      const c2 = pick([-3, -2, -1, 1, 2, 3, 4]);
+      const x0 = [c1 * u[0] + c2 * v[0], c1 * u[1] + c2 * v[1]];
+      const l1Pow = l1 < 0 ? `(${l1})^k` : `${l1}^k`;
+      const l2Pow = l2 < 0 ? `(${l2})^k` : `${l2}^k`;
+      const term2 = c2 >= 0 ? `+ ${c2} \\cdot ${l2Pow}\\mathbf{v}` : `- ${Math.abs(c2)} \\cdot ${l2Pow}\\mathbf{v}`;
+      return {
+        promptMd: `Biết $A$ có hai giá trị riêng $\\lambda_1 = ${l1}$ (vector riêng $\\mathbf{u} = (1, 1)^T$) và $\\lambda_2 = ${l2}$ (vector riêng $\\mathbf{v} = (1, -1)^T$). Cho $\\mathbf{x}_0 = (${x0[0]}, ${x0[1]})^T$, hãy tìm công thức tổng quát $\\mathbf{x}_k = A^k\\mathbf{x}_0$.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Vì $\\lambda_1 = ${l1} \\ne \\lambda_2 = ${l2}$ ⇒ theo Định lý 1, $\\{\\mathbf{u}, \\mathbf{v}\\}$ độc lập tuyến tính (tạo cơ sở của $\\mathbb{R}^2$).`,
+          `Giải $c_1(1, 1)^T + c_2(1, -1)^T = (${x0[0]}, ${x0[1]})^T \\implies c_1 = ${c1},\\ c_2 = ${c2}$.`,
+          `Áp dụng công thức nghiệm sai phân: $\\mathbf{x}_k = ${c1} \\cdot ${l1Pow}\\mathbf{u} ${term2}$.`,
+        ],
+      };
+    },
+  },
+
+  pagerank_2node: {
+    hint: "Lập ma trận chuyển theo cột (tổng mỗi cột bằng $1$), giải hệ $(A - I)\\mathbf{p} = \\mathbf{0}$ ứng với $\\lambda = 1$ rồi chuẩn hóa $p_1 + p_2 = 1$.",
+    generate() {
+      const variants = [
+        { qStr: "0.2", qPct: 20, sStr: "0.8", sPct: 80, num: 1, den: 5 },
+        { qStr: "0.25", qPct: 25, sStr: "0.75", sPct: 75, num: 1, den: 4 },
+        { qStr: "0.4", qPct: 40, sStr: "0.6", sPct: 60, num: 2, den: 5 },
+        { qStr: "0.5", qPct: 50, sStr: "0.5", sPct: 50, num: 1, den: 2 },
+        { qStr: "0.6", qPct: 60, sStr: "0.4", sPct: 40, num: 3, den: 5 },
+        { qStr: "0.8", qPct: 80, sStr: "0.2", sPct: 20, num: 4, den: 5 },
+      ];
+      const v = pick(variants);
+      const sumDen = v.num + v.den;
+      const g1 = gcd(v.num, sumDen);
+      const g2 = gcd(v.den, sumDen);
+      const p1Frac = `${v.num / g1}/${sumDen / g1}`;
+      const p2Frac = `${v.den / g2}/${sumDen / g2}`;
+      return {
+        promptMd: `Xét mạng 2 trang web: Trang 1 trỏ sang Trang 2 ($100\\%$), Trang 2 trỏ về Trang 1 ($${v.qPct}\\%$) và tự trỏ chính nó ($${v.sPct}\\%$). Tìm vector thứ hạng ổn định $\\mathbf{p}$.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Lập ma trận chuyển theo cột (tổng mỗi cột bằng $1$): $A = \\begin{bmatrix} 0 & ${v.qStr} \\\\ 1 & ${v.sStr} \\end{bmatrix}$.`,
+          `Giải $(A - I)\\mathbf{p} = \\mathbf{0} \\implies -p_1 + ${v.qStr}p_2 = 0 \\implies p_1 = \\frac{${v.num}}{${v.den}}p_2$.`,
+          `Chuẩn hóa $p_1 + p_2 = 1 \\implies \\frac{${sumDen}}{${v.den}}p_2 = 1 \\implies \\mathbf{p} = (${p1Frac},\\ ${p2Frac})^T$.`,
+        ],
+      };
+    },
+  },
+
+  poly_eigenvalue: {
+    hint: "Dùng quy tắc ánh xạ đa thức giá trị riêng $p(\\lambda)$: thay trực tiếp $\\lambda$ vào biểu thức đa thức của ma trận và kiểm tra $p(\\lambda) = 0$.",
+    generate() {
+      const useCubic = Math.random() < 0.5;
+      if (useCubic) {
+        const lam = pick([-2, -1, 2, 3]);
+        const b = pick([-3, -2, -1, 1, 2, 3]);
+        const c = -(lam * lam * lam + b * lam);
+        const polyA = `A^3${signedTerm(b, "A")}${signedTerm(c, "I")}`;
+        const polyT = `t^3${signedTerm(b, "t")}${signedTerm(c, "")}`;
+        const evalStr = `${lam < 0 ? `(${lam})^3` : `${lam}^3`}${signedTerm(b, `\\cdot ${lam < 0 ? `(${lam})` : lam}`)}${signedTerm(c, "")}`;
+        return {
+          promptMd: `Biết ma trận $A$ có một giá trị riêng $\\lambda = ${lam}$. Chứng minh ma trận $B = ${polyA}$ không khả nghịch.`,
+          hintMd: this.hint,
+          solutionStepsMd: [
+            `Áp dụng quy tắc ánh xạ đa thức với $p(t) = ${polyT}$: $B = p(A)$ có giá trị riêng là $p(${lam}) = ${evalStr} = 0$.`,
+            `Vì $B$ có giá trị riêng bằng $0 \\implies \\det(B) = 0 \\implies B$ **không khả nghịch**.`,
+          ],
+        };
+      }
+      const lam = pick([-3, -2, -1, 2, 3, 4]);
+      const b = pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+      const c = -(lam * lam + b * lam);
+      const polyA = `A^2${signedTerm(b, "A")}${signedTerm(c, "I")}`;
+      const polyT = `t^2${signedTerm(b, "t")}${signedTerm(c, "")}`;
+      const evalStr = `${lam < 0 ? `(${lam})^2` : `${lam}^2`}${signedTerm(b, `\\cdot ${lam < 0 ? `(${lam})` : lam}`)}${signedTerm(c, "")}`;
+      return {
+        promptMd: `Biết ma trận $A$ có một giá trị riêng $\\lambda = ${lam}$. Chứng minh ma trận $B = ${polyA}$ không khả nghịch.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Áp dụng quy tắc ánh xạ đa thức với $p(t) = ${polyT}$: $B = p(A)$ có giá trị riêng là $p(${lam}) = ${evalStr} = 0$.`,
+          `Vì $B$ có giá trị riêng bằng $0 \\implies \\det(B) = 0 \\implies B$ **không khả nghịch**.`,
+        ],
+      };
+    },
+  },
+
+  charpoly_2x2: {
+    hint: "Lập phương trình đặc trưng $\\chi_A(\\lambda) = \\det(\\lambda I - A) = 0$ để tìm $\\lambda_1, \\lambda_2$, rồi thay $\\lambda_1$ vào giải hệ thuần nhất $(\\lambda_1 I - A)\\mathbf{x} = \\mathbf{0}$.",
+    generate() {
+      const { A, l1, l2, v1 } = buildExactEigenMatrix2x2();
+      const tr = l1 + l2;
+      const det = l1 * l2;
+      const polyExpanded = `\\lambda^2${signedTerm(-tr, "\\lambda")}${signedTerm(det, "")}`;
+      const M = [
+        [l1 - A[0][0], -A[0][1]],
+        [-A[1][0], l1 - A[1][1]],
+      ];
+      return {
+        promptMd: `Cho ma trận $A = ${formatMatrix2x2(A)}$. Tìm tất cả giá trị riêng của $A$ và một cơ sở của không gian riêng $E_{${l1}}(A)$.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Lập đa thức đặc trưng: $\\chi_A(\\lambda) = \\det(\\lambda I - A) = ${polyExpanded} = ${factorBinomial(l1)}${factorBinomial(l2)} = 0 \\implies \\lambda_1 = ${l1},\\ \\lambda_2 = ${l2}$.`,
+          `Với $\\lambda_1 = ${l1}$, giải hệ $(${l1}I - A)\\mathbf{x} = ${formatMatrix2x2(M)}\\mathbf{x} = \\mathbf{0} \\implies E_{${l1}}(A) = \\text{span}\\{(${v1[0]}, ${v1[1]})^T\\}$.`,
+        ],
+      };
+    },
+  },
+
+  triangular_matrix: {
+    hint: "Kiểm tra cấu trúc ma trận tam giác trên/dưới rồi đọc trực tiếp các phần tử trên đường chéo chính theo Định lý 3.",
+    generate() {
+      const [d1, d2] = pickDistinct([-4, -3, -2, -1, 1, 2, 3, 4, 5, 6], 2);
+      const isUpper = Math.random() < 0.65;
+      const u12 = randInt(-6, 6) || 3;
+      const u13 = randInt(-6, 6) || -2;
+      const u23 = randInt(-6, 6) || 4;
+      const mat = isUpper
+        ? `\\begin{bmatrix} ${d1} & ${u12} & ${u13} \\\\ 0 & ${d1} & ${u23} \\\\ 0 & 0 & ${d2} \\end{bmatrix}`
+        : `\\begin{bmatrix} ${d1} & 0 & 0 \\\\ ${u12} & ${d2} & 0 \\\\ ${u13} & ${u23} & ${d1} \\end{bmatrix}`;
+      const kindLabel = isUpper ? "tam giác trên" : "tam giác dưới";
+      const diagList = isUpper ? `${d1},\\ ${d1},\\ ${d2}` : `${d1},\\ ${d2},\\ ${d1}`;
+      return {
+        promptMd: `Xác định tất cả giá trị riêng và bội đại số của ma trận $T = ${mat}$.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `$T$ là ma trận **${kindLabel}** ⇒ các phần tử trên đường chéo chính là $${diagList}$.`,
+          `Kết luận: $\\lambda_1 = ${d1}$ (bội đại số $2$) và $\\lambda_2 = ${d2}$ (bội đại số $1$).`,
+        ],
+      };
+    },
+  },
+
+  similarity_counterexample: {
+    hint: "Nhận xét $B = cI$ nên $P^{-1}BP = cI$ với mọi ma trận khả nghịch $P$ — từ đó bác bỏ khả năng đồng dạng.",
+    generate() {
+      const c = pick([-5, -3, -2, 2, 3, 4, 5]);
+      const k = pick([-3, -2, -1, 1, 2, 3, 4]);
+      const A = [[c, k], [0, c]];
+      const B = [[c, 0], [0, c]];
+      return {
+        promptMd: `Xét hai ma trận $A = ${formatMatrix2x2(A)}$ và $B = ${formatMatrix2x2(B)}$. Chúng có cùng đa thức đặc trưng không và có đồng dạng không?`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Cả hai đều là ma trận tam giác nên cùng có đa thức đặc trưng $\\chi(\\lambda) = ${factorBinomial(c)}^2$.`,
+          `Tuy nhiên $B = ${c}I$, nên với mọi ma trận khả nghịch $P$ ta luôn có $P^{-1}BP = P^{-1}(${c}I)P = ${c}I \\ne A$ ⇒ **không đồng dạng**.`,
+        ],
+      };
+    },
+  },
+
+  trace_det_companion: {
+    hint: "Dùng Vieta cho ma trận: $\\text{tr}(A) = \\sum \\lambda_i$, $\\det(A) = \\prod \\lambda_i$; với ma trận đồng hành, hàng cuối $(a, b, c)$ ứng với $\\chi(\\lambda) = \\lambda^3 - c\\lambda^2 - b\\lambda - a$.",
+    generate() {
+      const { A, l1, l2 } = buildExactEigenMatrix2x2();
+      const tr = l1 + l2;
+      const det = l1 * l2;
+      const a = pick([-5, -3, -2, 2, 3, 4, 6]);
+      const b = pick([-6, -4, -1, 2, 3, 5]);
+      const c = pick([-4, -2, 1, 3, 4, 5]);
+      const chiComp = `\\lambda^3${signedTerm(-c, "\\lambda^2")}${signedTerm(-b, "\\lambda")}${signedTerm(-a, "")}`;
+      return {
+        promptMd: `Kiểm tra nhanh cặp nghiệm $\\lambda_1 = ${l1},\\ \\lambda_2 = ${l2}$ của $A = ${formatMatrix2x2(A)}$ và lập ma trận đồng hành bậc 3 có $\\chi(\\lambda) = ${chiComp}$.`,
+        hintMd: this.hint,
+        solutionStepsMd: [
+          `Phép thử 3 giây: $\\text{tr}(A) = ${A[0][0]} + (${A[1][1]}) = ${tr} = ${l1} + (${l2})$ và $\\det(A) = ${det} = ${l1} \\times (${l2})$ ⇒ **khớp tuyệt đối**.`,
+          `So sánh $\\lambda^3 - c\\lambda^2 - b\\lambda - a$ với $${chiComp}$ ⇒ điền hàng cuối ma trận đồng hành là $(a, b, c) = (${a}, ${b}, ${c})$.`,
+        ],
+      };
+    },
+  },
+};
+
+export function matchExampleGenerator(topicTitle, promptText = "") {
+  const combined = `${topicTitle || ""} ${promptText || ""}`.toLowerCase();
+  if (/(ánh xạ đa thức|p\(a\)|không khả nghịch.*a\^)/.test(combined)) return "poly_eigenvalue";
+  if (/(pagerank|trang web)/.test(combined)) return "pagerank_2node";
+  if (/(định lý 1|sai phân|x_k = a\^k)/.test(combined)) return "difference_equation";
+  if (/(định nghĩa 1|kiểm tra.*vector riêng)/.test(combined)) return "check_eigenvector";
+  if (/(tam giác|định lý 3)/.test(combined)) return "triangular_matrix";
+  if (/(đồng dạng|định lý 4)/.test(combined)) return "similarity_counterexample";
+  if (/(vết|trace|đồng hành|phép thử 3 giây)/.test(combined)) return "trace_det_companion";
+  if (/(phương trình đặc trưng|định lý 2)/.test(combined)) return "charpoly_2x2";
+  return null;
+}
+
+export function getHintForExample(generatorKey, topicTitle = "") {
+  if (generatorKey && GENERATORS[generatorKey]) {
+    return GENERATORS[generatorKey].hint;
+  }
+  const cleanTitle = String(topicTitle || "").trim();
+  return cleanTitle
+    ? `Áp dụng trực tiếp định nghĩa, công thức cốt lõi và các bước trong mục "${cleanTitle}".`
+    : "Áp dụng trực tiếp công thức cốt lõi và quy trình giải ở hai khối phía trên.";
+}
+
+export function generateExampleVariant(generatorKey, previousPrompt = "") {
+  const gen = GENERATORS[generatorKey];
+  if (!gen) return null;
+  let result = gen.generate();
+  for (let tries = 0; tries < 5 && result.promptMd === previousPrompt; tries += 1) {
+    result = gen.generate();
+  }
+  return result;
+}

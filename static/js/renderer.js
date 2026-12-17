@@ -1,3 +1,8 @@
+import {
+  generateExampleVariant,
+  getHintForExample,
+  matchExampleGenerator,
+} from "./example_generators.js";
 import { icon } from "./icons.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
@@ -139,7 +144,7 @@ function buildAlgoBlock(li) {
   return card;
 }
 
-function buildExampleBlock(li, leadStrong) {
+function buildExampleBlock(li, leadStrong, topicTitle = "") {
   const rawLabel = leadStrong?.textContent || "";
   const badgeMatch = rawLabel.match(/\[([^\]]+)\]/);
   const diffLabel = badgeMatch ? badgeMatch[1].trim() : "Mức 1: Vận dụng cơ bản";
@@ -148,17 +153,6 @@ function buildExampleBlock(li, leadStrong) {
     : /mức\s*2/i.test(diffLabel)
     ? "diff-l2"
     : "diff-l1";
-
-  const card = document.createElement("div");
-  card.className = "study-block block-example";
-
-  const header = document.createElement("div");
-  header.className = "study-block-header";
-  header.innerHTML = `
-    <span class="study-block-title">${icon("terminal")} <span>Ví dụ đặc trưng</span></span>
-    <span class="diff-badge ${levelClass}">${escapeHtml(diffLabel)}</span>
-  `;
-  card.appendChild(header);
 
   // Remove the lead <strong> label itself so the prompt reads cleanly inside the Example Callout
   if (leadStrong) {
@@ -184,8 +178,65 @@ function buildExampleBlock(li, leadStrong) {
     }
   });
 
+  const generatorKey = matchExampleGenerator(topicTitle, promptEl.textContent || "");
+  const hintMd = getHintForExample(generatorKey, topicTitle);
+
+  const card = document.createElement("div");
+  card.className = "study-block block-example";
+  if (generatorKey) {
+    card.dataset.generatorKey = generatorKey;
+    card.dataset.variantCount = "1";
+  }
+
+  const header = document.createElement("div");
+  header.className = "study-block-header";
+  header.innerHTML = `
+    <span class="study-block-title">${icon("terminal")} <span>Ví dụ đặc trưng</span></span>
+    <div class="example-header-right">
+      <span class="diff-badge ${levelClass}">${escapeHtml(diffLabel)}</span>
+      ${
+        generatorKey
+          ? `<button type="button" class="btn-regen-example" title="Sinh bài toán cùng dạng với số liệu mới">
+               <span class="regen-icon">🔄</span> <span>Đổi số luyện thêm</span>
+             </button>`
+          : ""
+      }
+    </div>
+  `;
+  card.appendChild(header);
   card.appendChild(promptEl);
 
+  // Progressive Disclosure Controls (Hint + Detailed Solution — both hidden by default!)
+  const actions = document.createElement("div");
+  actions.className = "example-actions";
+  actions.innerHTML = `
+    <button type="button" class="btn-example-action btn-example-hint" aria-expanded="false">
+      💡 Xem gợi ý hướng đi
+    </button>
+    ${
+      nestedSolution
+        ? `<button type="button" class="btn-example-action btn-example-sol" aria-expanded="false">
+             📝 Xem lời giải chi tiết
+           </button>`
+        : ""
+    }
+  `;
+  card.appendChild(actions);
+
+  // Collapsible 1-line Hint Drawer (hidden by default)
+  const hintCollapse = document.createElement("div");
+  hintCollapse.className = "example-hint-collapse";
+  hintCollapse.innerHTML = `
+    <div class="example-hint-inner">
+      <div class="example-hint-box">
+        <span class="example-hint-label">Gợi ý hướng đi:</span>
+        <span class="example-hint-text">${renderMarkdownHtml(hintMd).replace(/^<p>|<\/p>\s*$/g, "")}</span>
+      </div>
+    </div>
+  `;
+  card.appendChild(hintCollapse);
+
+  // Collapsible Detailed Solution Drawer (hidden by default; animated smoothly on toggle)
   if (nestedSolution) {
     const solWrap = document.createElement("div");
     solWrap.className = "example-solution-wrap";
@@ -201,7 +252,11 @@ function buildExampleBlock(li, leadStrong) {
     solLabel.className = "example-solution-label";
     solLabel.textContent = "Lời giải chi tiết";
     solBody.appendChild(solLabel);
-    solBody.appendChild(nestedSolution);
+
+    const solContent = document.createElement("div");
+    solContent.className = "example-solution-content";
+    solContent.appendChild(nestedSolution);
+    solBody.appendChild(solContent);
 
     solInner.appendChild(solBody);
     solCollapse.appendChild(solInner);
@@ -328,7 +383,7 @@ function transformAcademicBlocks(container) {
               }
             }
             if (/^ví dụ/.test(leadTxt)) {
-              exampleCards.push(buildExampleBlock(li, lead));
+              exampleCards.push(buildExampleBlock(li, lead, topicTitleText));
               return;
             }
             if (/^(bẫy hay gặp|lưu ý tránh nhầm|chú ý quan trọng)/.test(leadTxt)) {
@@ -403,6 +458,100 @@ function transformAcademicBlocks(container) {
     mdEl.innerHTML = "";
     mdEl.appendChild(frag);
     mdEl.dataset.calloutsDone = "1";
+  });
+
+  // Bind Active Recall Progressive Disclosure & Infinite Practice buttons on Example Callouts
+  container.querySelectorAll(".block-example").forEach((card) => {
+    if (card.dataset.exampleBound === "1") return;
+    card.dataset.exampleBound = "1";
+
+    const hintBtn = card.querySelector(".btn-example-hint");
+    const solBtn = card.querySelector(".btn-example-sol");
+    const regenBtn = card.querySelector(".btn-regen-example");
+
+    const setHintOpen = (open) => {
+      card.classList.toggle("is-hint-open", open);
+      if (hintBtn) {
+        hintBtn.setAttribute("aria-expanded", String(open));
+        hintBtn.textContent = open ? "💡 Ẩn gợi ý" : "💡 Xem gợi ý hướng đi";
+      }
+    };
+
+    const setSolOpen = (open) => {
+      card.classList.toggle("is-sol-open", open);
+      if (solBtn) {
+        solBtn.setAttribute("aria-expanded", String(open));
+        solBtn.textContent = open ? "📝 Ẩn lời giải chi tiết" : "📝 Xem lời giải chi tiết";
+      }
+    };
+
+    hintBtn?.addEventListener("click", () => {
+      setHintOpen(!card.classList.contains("is-hint-open"));
+    });
+
+    solBtn?.addEventListener("click", () => {
+      setSolOpen(!card.classList.contains("is-sol-open"));
+    });
+
+    regenBtn?.addEventListener("click", () => {
+      const genKey = card.dataset.generatorKey;
+      if (!genKey) return;
+      const variant = generateExampleVariant(genKey, card.dataset.lastPromptMd || "");
+      if (!variant) return;
+
+      card.dataset.lastPromptMd = variant.promptMd;
+      const nextCount = (Number(card.dataset.variantCount) || 1) + 1;
+      card.dataset.variantCount = String(nextCount);
+
+      const promptEl = card.querySelector(".example-prompt");
+      const hintTextEl = card.querySelector(".example-hint-text");
+      const solContentEl = card.querySelector(".example-solution-content");
+
+      if (promptEl) {
+        promptEl.innerHTML = renderMarkdownHtml(variant.promptMd);
+      }
+      if (hintTextEl) {
+        hintTextEl.innerHTML = renderMarkdownHtml(variant.hintMd).replace(/^<p>|<\/p>\s*$/g, "");
+      }
+      if (solContentEl) {
+        const listMd = (variant.solutionStepsMd || []).map((s) => `- ${s}`).join("\n");
+        solContentEl.innerHTML = renderMarkdownHtml(listMd);
+      }
+
+      // Reset Progressive Disclosure so student solves the new numbers fresh
+      setHintOpen(false);
+      setSolOpen(false);
+
+      // Re-render KaTeX inside the regenerated Example Card
+      if (typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(card, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        } catch {
+          // ignore KaTeX error
+        }
+      }
+      enhanceKatexBoxes(card);
+
+      // Visual refresh pulse + spin feedback
+      card.classList.remove("example-refreshed");
+      void card.offsetWidth;
+      card.classList.add("example-refreshed");
+      setTimeout(() => card.classList.remove("example-refreshed"), 420);
+
+      const regenIcon = regenBtn.querySelector(".regen-icon");
+      if (regenIcon) {
+        regenIcon.classList.remove("spinning");
+        void regenIcon.offsetWidth;
+        regenIcon.classList.add("spinning");
+        setTimeout(() => regenIcon.classList.remove("spinning"), 450);
+      }
+    });
   });
 
   // Bind "+ Ghim vào Sổ lỗi sai" buttons

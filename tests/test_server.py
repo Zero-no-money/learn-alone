@@ -202,6 +202,7 @@ class TestServer(unittest.TestCase):
                 ("/static/js/lesson_view.js", "text/javascript"),
                 ("/static/js/exam_view.js", "text/javascript"),
                 ("/static/js/mistakes_view.js", "text/javascript"),
+                ("/static/js/example_generators.js", "text/javascript"),
                 ("/static/js/renderer.js", "text/javascript"),
             ):
                 with request.urlopen(f"{base}{path}") as resp:
