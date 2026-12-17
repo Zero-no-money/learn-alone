@@ -7037,6 +7037,165 @@ body.in-lesson-view .reading-progress-track {
   }
 }
 
+/* ==========================================================================
+   V7.1 Notebook Theme Full Color-Sync & Spacing Polish
+   ========================================================================== */
+
+/* 1. Eliminate Indigo/Purple Leaks on Hero Card in Notebook Mode */
+[data-theme="notebook"] .home-hero {
+  --accent: #c84b31;
+  --accent-rgb: 200, 75, 49;
+}
+[data-theme="notebook"] .hero-continue {
+  background: linear-gradient(135deg, #fdfbf7 0%, #f8f3e9 100%);
+  border: 1px solid #dfd6c5;
+  border-left: 4px solid #c84b31;
+  box-shadow: 0 3px 10px rgba(44, 42, 41, 0.06);
+}
+[data-theme="notebook"] .hero-continue:hover {
+  border-color: #cfc4b0;
+  border-left-color: #b53f27;
+  box-shadow: 0 12px 26px -12px rgba(44, 42, 41, 0.18);
+}
+[data-theme="notebook"] .hero-eyebrow {
+  color: #c84b31;
+}
+[data-theme="notebook"] .hero-cta {
+  background: #c84b31;
+  color: #faf8f5;
+  box-shadow: 0 4px 12px -4px rgba(200, 75, 49, 0.42);
+}
+[data-theme="notebook"] .hero-continue:hover .hero-cta {
+  background: #b53f27;
+}
+[data-theme="notebook"] .hero-progress-fill {
+  background: #c84b31;
+  box-shadow: none;
+}
+[data-theme="notebook"] .hero-vector-svg {
+  filter: drop-shadow(0 3px 6px rgba(44, 42, 41, 0.14));
+}
+[data-theme="notebook"] .hero-vector-svg polygon[fill*="la-hero-plane"] {
+  stroke: #1e3a5f;
+  stroke-opacity: 0.45;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-au line {
+  stroke: #1e3a5f;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-au polygon {
+  fill: #1e3a5f;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-au circle {
+  fill: #c84b31;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-v line {
+  stroke: #c84b31;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-v polygon,
+[data-theme="notebook"] .hero-vector-svg .hero-vec-v circle {
+  fill: #c84b31;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-u line {
+  stroke: #2f7d5b;
+}
+[data-theme="notebook"] .hero-vector-svg .hero-vec-u polygon,
+[data-theme="notebook"] .hero-vector-svg .hero-vec-u circle {
+  fill: #2f7d5b;
+}
+
+/* 2. Paperclip Clearance & Crisp Dashed "+ Thêm môn học mới" Card */
+[data-theme="notebook"] .dashboard-section-header {
+  margin-bottom: 20px;
+}
+[data-theme="notebook"] .subject-paperclip {
+  top: -10px;
+  right: 16px;
+}
+[data-theme="notebook"] .add-subject-card {
+  border: 1.5px dashed #b5aa96;
+  background: rgba(253, 251, 247, 0.88);
+  color: #2c2a29;
+}
+[data-theme="notebook"] .add-subject-card:hover {
+  border-color: #c84b31;
+  background: #fdfbf7;
+  box-shadow: 0 12px 26px -12px rgba(200, 75, 49, 0.22);
+}
+[data-theme="notebook"] .add-subject-plus {
+  background: rgba(200, 75, 49, 0.11);
+  color: #c84b31;
+  border-color: rgba(200, 75, 49, 0.34);
+  box-shadow: 0 0 14px rgba(200, 75, 49, 0.16);
+}
+[data-theme="notebook"] .add-subject-card:hover .add-subject-plus {
+  box-shadow: 0 0 22px rgba(200, 75, 49, 0.34);
+}
+
+/* 3. Topbar, Buttons, Tabs, Empty State & Lesson Editorial Sync in Notebook Mode */
+[data-theme="notebook"] .topbar,
+[data-theme="notebook"] .lesson-topbar {
+  background: rgba(239, 236, 230, 0.92);
+  border-bottom-color: #dcd4c5;
+}
+[data-theme="notebook"] .btn-new-action {
+  box-shadow: 0 4px 12px -4px rgba(44, 42, 41, 0.28);
+}
+[data-theme="notebook"] .btn-gradient {
+  background: linear-gradient(135deg, #c84b31 0%, #a23720 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 12px -4px rgba(200, 75, 49, 0.36);
+}
+[data-theme="notebook"] .btn-gradient:hover:not(:disabled) {
+  box-shadow: 0 7px 18px -4px rgba(200, 75, 49, 0.45);
+}
+[data-theme="notebook"] .subject-tab-btn.is-active {
+  background: #c84b31;
+  color: #faf8f5;
+  box-shadow: 0 3px 10px -2px rgba(200, 75, 49, 0.32);
+}
+[data-theme="notebook"] .combined-empty-card {
+  background: rgba(253, 251, 247, 0.92);
+  border: 1.5px dashed #bdb29e;
+}
+[data-theme="notebook"] .chapter-lesson-row {
+  background: #fdfbf7;
+  border-color: #e6e1d6;
+}
+[data-theme="notebook"] .chapter-lesson-row:hover {
+  border-color: #c84b31;
+  background: #faf6ec;
+}
+[data-theme="notebook"] .block-example {
+  background: #f3f5f8;
+  border-color: #d6dde8;
+  border-left: 4px solid #1e3a5f;
+}
+[data-theme="notebook"] .block-example .study-block-title,
+[data-theme="notebook"] .btn-regen-example,
+[data-theme="notebook"] .btn-example-action {
+  color: #1e3a5f;
+}
+[data-theme="notebook"] .block-example.is-hint-open .btn-example-hint,
+[data-theme="notebook"] .block-example.is-sol-open .btn-example-sol {
+  border-color: rgba(30, 58, 95, 0.42);
+  background: rgba(30, 58, 95, 0.08);
+}
+[data-theme="notebook"] .sb-mastery-box {
+  background: #faf8f5;
+  border-color: #e0d9c8;
+}
+[data-theme="notebook"] .sb-mastery-fill {
+  background: linear-gradient(90deg, #2f7d5b, #3d9a72);
+}
+[data-theme="notebook"] .sb-mistakes-btn {
+  background: #faf8f5;
+  border-color: #e0d9c8;
+}
+[data-theme="notebook"] .sb-mistakes-btn:hover {
+  border-color: #c84b31;
+}
+
+
 
 
 
