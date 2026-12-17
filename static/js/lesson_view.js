@@ -153,17 +153,31 @@ export async function renderLessonView(
               const innerMarkup = panels
                 ? `<div class="svg-subgrid cols-${Math.min(3, panels.length)}">
                     ${panels
-                      .map(
-                        (p) => `
-                        <div class="svg-subcard">
+                      .map((p) => {
+                        const sliderHtml =
+                          p.interactive === "eigen-r2"
+                            ? `<div class="eigen-slider-bar">
+                                 <span class="eigen-slider-label">Hệ số trị riêng λ = <strong class="eigen-lambda-val">2.0</strong></span>
+                                 <div class="eigen-slider-control">
+                                   <span class="eigen-slider-bound">-2</span>
+                                   <input type="range" class="eigen-lambda-slider" min="-2" max="3" step="0.5" value="2" aria-label="Hệ số trị riêng lambda" />
+                                   <span class="eigen-slider-bound">3</span>
+                                 </div>
+                               </div>`
+                            : "";
+                        return `
+                        <div class="svg-subcard"${p.interactive ? ` data-interactive="${escapeHtml(p.interactive)}"` : ""}>
                           <div class="svg-subcard-title">
-                            <span>${escapeHtml(p.title || "")}</span>
-                            ${p.badge ? `<span class="svg-subcard-badge">${escapeHtml(p.badge)}</span>` : ""}
+                            <div class="svg-subcard-title-row">
+                              <span>${escapeHtml(p.title || "")}</span>
+                              ${p.badge ? `<span class="svg-subcard-badge">${escapeHtml(p.badge)}</span>` : ""}
+                            </div>
+                            ${sliderHtml}
                           </div>
                           <div class="svg-canvas">${p.svg || ""}</div>
                         </div>
-                      `
-                      )
+                      `;
+                      })
                       .join("")}
                   </div>`
                 : `<div class="svg-subcard">

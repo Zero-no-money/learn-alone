@@ -661,6 +661,9 @@ export function enhanceAcademicDom(container) {
 
   // Scroll-triggered SVG stroke-dashoffset draw animations
   initSvgDrawAnimations(container);
+
+  // Interactive SVG controls (real-time λ range slider on ℝ² eigen diagram)
+  initInteractiveEigenDiagrams(container);
 }
 
 function enhanceKatexBoxes(container) {
@@ -785,12 +788,164 @@ function initSvgDrawAnimations(container) {
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.05 }
       );
       obs.observe(card);
+      setTimeout(() => card.classList.add("svg-animated"), 250);
     } else {
       card.classList.add("svg-animated");
     }
+  });
+}
+
+function initInteractiveEigenDiagrams(container) {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const OX = 150;
+  const OY = 140;
+  const DX = 52;
+  const DY = -26;
+  const BASE_LEN = Math.hypot(DX, DY);
+  const UX = DX / BASE_LEN;
+  const UY = DY / BASE_LEN;
+  const PX = -UY;
+  const PY = UX;
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmtLambda = (val) => {
+    const rounded = Math.round(val * 10) / 10;
+    if (Math.abs(rounded) < 0.01) return "0";
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  };
+
+  container.querySelectorAll('.svg-subcard[data-interactive="eigen-r2"]').forEach((card) => {
+    const slider = card.querySelector(".eigen-lambda-slider");
+    if (!slider || slider.dataset.eigenBound === "1") return;
+    slider.dataset.eigenBound = "1";
+
+    const valEl = card.querySelector(".eigen-lambda-val");
+    const auLine = card.querySelector(".eigen-au-line");
+    const auHead = card.querySelector(".eigen-au-head");
+    const auZero = card.querySelector(".eigen-au-zero");
+    const auLabel = card.querySelector(".eigen-au-label");
+    const auSub = card.querySelector(".eigen-au-sublabel");
+    if (!auLine || !auHead || !auLabel) return;
+
+    let currentLam = Number(slider.value);
+    if (!Number.isFinite(currentLam)) currentLam = 2;
+    let startLam = currentLam;
+    let targetLam = currentLam;
+    let animStartTime = 0;
+    const ANIM_DURATION_MS = 180;
+    let rafId = 0;
+
+    const renderFrame = (lam, labelLam) => {
+      const tx = OX + lam * DX;
+      const ty = OY + lam * DY;
+      const mag = Math.abs(lam);
+
+      auLine.setAttribute("x2", tx.toFixed(2));
+      auLine.setAttribute("y2", ty.toFixed(2));
+
+      if (mag < 0.08) {
+        auHead.style.display = "none";
+        if (auZero) auZero.setAttribute("opacity", "1");
+      } else {
+        auHead.style.display = "";
+        if (auZero) auZero.setAttribute("opacity", "0");
+        const sign = lam >= 0 ? 1 : -1;
+        const dirX = UX * sign;
+        const dirY = UY * sign;
+        const headLen = Math.min(10.5, mag * BASE_LEN * 0.55);
+        const headHalfW = headLen * 0.44;
+        const tipX = tx + dirX * 2.2;
+        const tipY = ty + dirY * 2.2;
+        const baseX = tipX - dirX * headLen;
+        const baseY = tipY - dirY * headLen;
+        const w1x = baseX - PX * headHalfW;
+        const w1y = baseY - PY * headHalfW;
+        const w2x = baseX + PX * headHalfW;
+        const w2y = baseY + PY * headHalfW;
+        auHead.setAttribute(
+          "points",
+          `${tipX.toFixed(1)},${tipY.toFixed(1)} ${w1x.toFixed(1)},${w1y.toFixed(1)} ${w2x.toFixed(1)},${w2y.toFixed(1)}`
+        );
+      }
+
+      const displayLam = labelLam;
+      const absDisplay = Math.abs(displayLam);
+      if (absDisplay < 0.05) {
+        auLabel.textContent = "Au = 0";
+        auLabel.setAttribute("x", "98");
+        auLabel.setAttribute("y", "120");
+        if (auSub) {
+          auSub.textContent = "(vector không)";
+          auSub.setAttribute("x", "98");
+          auSub.setAttribute("y", "133");
+        }
+      } else if (displayLam > 0) {
+        const lx = clamp(tx + (displayLam <= 1.1 ? 26 : 6), 66, 294);
+        const ly = clamp(ty - 24, 34, 118);
+        auLabel.textContent = `Au = ${fmtLambda(displayLam)}u`;
+        auLabel.setAttribute("x", lx.toFixed(1));
+        auLabel.setAttribute("y", ly.toFixed(1));
+        if (auSub) {
+          auSub.textContent = "(cùng phương)";
+          auSub.setAttribute("x", lx.toFixed(1));
+          auSub.setAttribute("y", (ly + 13).toFixed(1));
+        }
+      } else {
+        const lx = clamp(tx + 24, 72, 118);
+        const ly = Math.min(208, ty + 20);
+        auLabel.textContent = `Au = ${fmtLambda(displayLam)}u`;
+        auLabel.setAttribute("x", lx.toFixed(1));
+        auLabel.setAttribute("y", ly.toFixed(1));
+        if (auSub) {
+          auSub.textContent = "(ngược chiều, cùng phương)";
+          auSub.setAttribute("x", clamp(lx + 10, 86, 130).toFixed(1));
+          auSub.setAttribute("y", (ly + 13).toFixed(1));
+        }
+      }
+    };
+
+    const tick = (now) => {
+      const elapsed = Math.max(0, now - animStartTime);
+      const t = Math.min(1, elapsed / ANIM_DURATION_MS);
+      // Smooth cubic-out easing — always completes in 180ms regardless of frame rate
+      const eased = 1 - Math.pow(1 - t, 3);
+      currentLam = startLam + (targetLam - startLam) * eased;
+      renderFrame(currentLam, targetLam);
+      if (t >= 1) {
+        currentLam = targetLam;
+        renderFrame(currentLam, targetLam);
+        rafId = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const onSliderChange = () => {
+      const next = Number(slider.value);
+      if (!Number.isFinite(next)) return;
+      startLam = currentLam;
+      targetLam = next;
+      animStartTime = performance.now();
+      if (valEl) valEl.textContent = targetLam.toFixed(1);
+      if (reduced || Math.abs(targetLam - currentLam) < 0.001) {
+        currentLam = targetLam;
+        renderFrame(currentLam, targetLam);
+        return;
+      }
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    slider.addEventListener("input", onSliderChange);
+    slider.addEventListener("change", onSliderChange);
+
+    // Sync initial visual state
+    if (valEl) valEl.textContent = targetLam.toFixed(1);
+    renderFrame(currentLam, targetLam);
   });
 }
 
@@ -851,6 +1006,7 @@ export function openSvgLightbox(markupHtml, caption = "") {
   if (!lb || !svgStage) return;
   if (img) img.classList.add("hidden");
   svgStage.innerHTML = markupHtml;
+  svgStage.querySelectorAll(".eigen-slider-bar").forEach((bar) => bar.remove());
   svgStage.querySelectorAll(".svg-draw").forEach((el) => {
     el.style.strokeDashoffset = "0";
   });

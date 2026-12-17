@@ -47,6 +47,23 @@
   --callout-tip-accent: #f59e0b;
   --callout-concept-accent: #71717a;
 
+  /* Harmonized SVG Diagram Tokens (Dark Mode — soft charcoal, not harsh pitch black) */
+  --svg-card-bg: #13151a;
+  --svg-card-border: rgba(255, 255, 255, 0.09);
+  --svg-grid: rgba(255, 255, 255, 0.065);
+  --svg-axis: rgba(255, 255, 255, 0.25);
+  --svg-axis-arrow: rgba(255, 255, 255, 0.36);
+  --svg-text: #e4e4e7;
+  --svg-text-muted: #94a3b8;
+  --svg-origin: #f4f4f5;
+  --svg-u: #34d399;
+  --svg-au: #38bdf8;
+  --svg-v: #fbbf24;
+  --svg-av: #a78bfa;
+  --svg-plane-fill-a: rgba(52, 211, 153, 0.18);
+  --svg-plane-fill-b: rgba(56, 189, 248, 0.08);
+  --svg-plane-stroke: rgba(52, 211, 153, 0.58);
+
   --radius-sm: 6px;
   --radius: 10px;
   --radius-lg: 12px;
@@ -95,6 +112,23 @@
   --callout-ex-accent: #0d9488;
   --callout-tip-accent: #d97706;
   --callout-concept-accent: #71717a;
+
+  /* Harmonized SVG Diagram Tokens (Light Mode — soft Slate-100, crisp vectors) */
+  --svg-card-bg: #f1f5f9;
+  --svg-card-border: #cbd5e1;
+  --svg-grid: rgba(15, 23, 42, 0.075);
+  --svg-axis: rgba(15, 23, 42, 0.32);
+  --svg-axis-arrow: rgba(15, 23, 42, 0.48);
+  --svg-text: #0f172a;
+  --svg-text-muted: #475569;
+  --svg-origin: #0f172a;
+  --svg-u: #059669;
+  --svg-au: #2563eb;
+  --svg-v: #d97706;
+  --svg-av: #7c3aed;
+  --svg-plane-fill-a: rgba(5, 150, 105, 0.16);
+  --svg-plane-fill-b: rgba(37, 99, 235, 0.09);
+  --svg-plane-stroke: rgba(5, 150, 105, 0.65);
 
   --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
   --shadow-sm: 0 4px 14px rgba(9, 9, 11, 0.07);
@@ -1914,29 +1948,106 @@ body.in-lesson-view .app-shell {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .svg-subcard {
-  background: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 8px;
-  padding: 12px;
+  background: var(--svg-card-bg);
+  border: 1px solid var(--svg-card-border);
+  border-radius: 10px;
+  padding: 13px 14px 12px;
   overflow: hidden;
   min-width: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 .svg-subcard-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.svg-subcard-title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.77rem;
+  font-size: 0.79rem;
   font-weight: 600;
-  color: #e4e4e7;
-  margin-bottom: 8px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text);
 }
 .svg-subcard-badge {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  color: #a1a1aa;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+/* Interactive Eigenvalue λ Range Slider inside SVG Sub-card Header */
+.eigen-slider-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.eigen-slider-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.eigen-lambda-val {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--svg-au);
+  font-weight: 700;
+}
+.eigen-slider-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 120px;
+  max-width: 190px;
+}
+.eigen-slider-bound {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+.eigen-lambda-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+.eigen-lambda-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--svg-au);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.eigen-lambda-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+.eigen-lambda-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--svg-au);
+  border: 2px solid var(--surface);
+  cursor: pointer;
 }
 .svg-canvas {
   width: 100%;
@@ -1948,21 +2059,14 @@ body.in-lesson-view .app-shell {
   display: block;
 }
 
-/* Scroll-triggered SVG stroke-dashoffset draw animations */
+/* Scroll-triggered SVG stroke-dashoffset draw animations (labels & arrowheads always legible) */
 .diagram-card .svg-fade {
-  opacity: 0;
-  transition: opacity 0.4s ease 0.35s;
+  opacity: 1;
 }
-.diagram-card.svg-animated .svg-draw {
-  stroke-dashoffset: 0 !important;
-  transition: stroke-dashoffset 0.8s var(--ease-out-expo);
-}
+.diagram-card.svg-animated .svg-draw,
 .diagram-card.svg-animated .svg-draw-delayed {
   stroke-dashoffset: 0 !important;
-  transition: stroke-dashoffset 0.8s var(--ease-out-expo) 0.2s;
-}
-.diagram-card.svg-animated .svg-fade {
-  opacity: 1;
+  transition: stroke-dashoffset 0.35s var(--ease-out-expo);
 }
 
 .diagram-footer {
