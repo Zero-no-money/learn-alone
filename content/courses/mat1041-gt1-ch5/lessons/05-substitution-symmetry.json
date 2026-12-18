@@ -1,0 +1,150 @@
+{
+  "id": "05-substitution-symmetry",
+  "courseId": "mat1041-gt1-ch5",
+  "title": "Bài 5: Quy tắc Đổi biến và Tính đối xứng của Tích phân",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Nhận diện nhanh cụm vi phân u = g(x) và du = g'(x)dx để áp dụng Quy tắc Đổi biến cho tích phân bất định.",
+    "Thành thạo đổi biến khử căn thức và đổi biến lượng giác cơ bản theo tính lẻ đối với sin x, cos x.",
+    "Thực hiện đúng Quy tắc Đổi biến có cận, tận dụng tính đối xứng chẵn/lẻ trên [-a, a] và phép thế u = a + b - x."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-5-u-substitution",
+      "title": "Quy tắc Đổi biến bất định và Nhận diện vi phân",
+      "conceptTags": [
+        "u-substitution",
+        "chain-rule-reverse",
+        "radical-substitution"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-5-usub",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong5_Tich_phan_UET.pdf",
+          "markdown": "### Quy tắc Đổi biến cho Tích phân bất định\n\n- **Bản chất:** Là phiên bản ngược của **Quy tắc đạo hàm hàm hợp (Chain Rule)**. Nếu nhận ra trong biểu thức có hàm con $u = g(x)$ đi kèm đạo hàm $g'(x)\\,dx$, ta gói toàn bộ thành một biến mới $u$ đơn giản hơn.\n- **Công thức cốt lõi:** Với $u = g(x)$ khả vi và $F$ là nguyên hàm của $f$:\n\n$$\\int f\\big(g(x)\\big)\\,g'(x)\\,dx = \\int f(u)\\,du = F\\big(g(x)\\big) + C$$\n\n<details>\n<summary>Xem chứng minh Quy tắc Đổi biến từ Quy tắc dây chuyền</summary>\n\nCho $F' = f$ và $g$ khả vi sao cho $g(x)$ nằm trong miền xác định của $f$. Theo quy tắc đạo hàm hàm hợp:\n$$\\frac{d}{dx}F\\big(g(x)\\big) = F'\\big(g(x)\\big)\\,g'(x) = f\\big(g(x)\\big)\\,g'(x)$$\nDo đó $F(g(x))$ chính là một nguyên hàm của $f(g(x))g'(x)$, suy ra $\\int f(g(x))g'(x)\\,dx = F(g(x)) + C$.\nKhi áp dụng vào tích phân xác định trên $[a, b]$ với $g \\in C^1([a, b])$, theo Newton–Leibniz:\n$$\\int_a^b f\\big(g(x)\\big)g'(x)\\,dx = F\\big(g(b)\\big) - F\\big(g(a)\\big) = \\int_{g(a)}^{g(b)} f(u)\\,du$$\n(Không đòi hỏi hàm $g$ đơn điệu trên $[a, b]$!)\n\n</details>\n\n- **Thuật toán giải nhanh (3 kỹ thuật đổi biến hay gặp):**\n  1. **Nhận diện $u$ và $du$:** Tìm biểu thức nằm bên trong hàm mũ, căn, lượng giác hoặc logarit đặt làm $u = g(x)$, tính $du = g'(x)\\,dx$ và tách các phần thừa theo $u$ (ví dụ $x^3\\,dx = x^2\\cdot (x\\,dx) = \\frac{(u-1)}{2}du$ khi đặt $u = 1+x^2$).\n  2. **Khử căn bậc $n$ dạng $\\sqrt[n]{ax + b}$:** Đặt thẳng $t = \\sqrt[n]{ax+b} \\implies x = \\frac{t^n - b}{a}$ để biến tích phân về đa thức hoặc phân thức hữu tỉ theo $t$.\n  3. **Hàm hữu tỉ theo $\\sin x, \\cos x$:** Nếu biểu thức **lẻ theo $\\sin x$** ($R(-\\sin x, \\cos x) = -R(\\sin x, \\cos x)$) $\\implies$ đặt $t = \\cos x$; **lẻ theo $\\cos x$** $\\implies$ đặt $t = \\sin x$; **chẵn khi đổi đồng thời $(\\sin x, \\cos x) \\to (-\\sin x, -\\cos x)$** $\\implies$ đặt $t = \\tan x$.\n- **Ví dụ đặc trưng [Mức 2: Đổi biến kết hợp biểu diễn phần thừa]:** Tính $I = \\int x^3\\sqrt{1 + x^2}\\,dx$.\n  - Đặt $u = 1 + x^2 \\implies x^2 = u - 1$ và $du = 2x\\,dx \\implies x\\,dx = \\frac{du}{2}$:\n\n$$I = \\int (u - 1)\\sqrt{u}\\cdot\\frac{du}{2} = \\frac{1}{2}\\int \\big(u^{3/2} - u^{1/2}\\big)\\,du = \\frac{1}{5}(1+x^2)^{5/2} - \\frac{1}{3}(1+x^2)^{3/2} + C$$\n\n- **Ví dụ đặc trưng [Mức 2: Nguyên hàm $\\tan x$ & hàm $\\frac{1}{\\sin x\\cos x}$]:**\n  - $\\int \\tan x\\,dx = \\int \\frac{\\sin x}{\\cos x}\\,dx \\xrightarrow{u = \\cos x} -\\ln|\\cos x| + C = \\ln|\\sec x| + C$.\n  - Với $\\int \\frac{dx}{\\sin x\\cos x}$, vì thay $(-\\sin x)(-\\cos x)$ không đổi dấu nên đặt $t = \\tan x$ ($dt = \\frac{dx}{\\cos^2 x}$):\n\n$$\\int \\frac{dx}{\\sin x\\cos x} = \\int \\frac{dx / \\cos^2 x}{\\tan x} = \\int \\frac{dt}{t} = \\ln|\\tan x| + C$$\n\n- **Bẫy hay gặp:** Đổi biến cho tích phân bất định rồi **quên trả kết quả về biến $x$ ban đầu**; hoặc khi đặt $t = \\sqrt{1 - x}$ viết nhầm thành $x = t^2 - 1$ thay vì dấu đúng là $x = 1 - t^2$ ($\\implies dx = -2t\\,dt$)!"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Phản xạ $\\frac{f'(x)}{f(x)}$ và $f'(x)e^{f(x)}$:** Luôn quét mắt xem trên tử có phải đạo hàm của mẫu hay không: $\\int \\frac{g'(x)}{g(x)}dx = \\ln|g(x)| + C$ (áp dụng ngay cho $\\int\\tan x\\,dx$, $\\int\\cot x\\,dx$, $\\int\\frac{e^x}{1+e^x}dx$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-5-root",
+          "question": "Với $I = \\int \\frac{x}{\\sqrt[4]{x + 2}}\\,dx$, nên đặt $t = \\sqrt[4]{x + 2}$ như thế nào và kết quả ra sao?",
+          "hint": "Từ $t = (x+2)^{1/4}$, rút $x = t^4 - 2$ và $dx = 4t^3\\,dt$.",
+          "answerMarkdown": "Đặt $t = \\sqrt[4]{x+2} \\implies x = t^4 - 2,\\ dx = 4t^3\\,dt$. Khi đó $I = \\int \\frac{t^4 - 2}{t}\\cdot 4t^3\\,dt = 4\\int (t^6 - 2t^2)\\,dt = \\frac{4}{7}(x+2)^{7/4} - \\frac{8}{3}(x+2)^{3/4} + C$."
+        }
+      ]
+    },
+    {
+      "id": "sec-5-5-definite-sub-symmetry",
+      "title": "Đổi biến có cận, Hàm chẵn/lẻ trên [-a, a] và Đối xứng cận",
+      "conceptTags": [
+        "definite-substitution",
+        "even-odd-symmetry",
+        "symmetry-pi-x"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-5-defsub-sym",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Buoi5_Tich_phan_slide.pdf",
+          "referenceIds": [
+            "ref-stewart-ch5",
+            "ref-mit1801-ch5"
+          ],
+          "markdown": "### Đổi biến trong Tích phân xác định và Tính đối xứng\n\n- **Bản chất:** Khi đổi biến trong tích phân xác định, bắt buộc đổi cả hai cận từ $x \\in [a, b]$ sang $u \\in [g(a), g(b)]$ rồi tính thẳng theo $u$ mà không cần trả biến; trên đoạn đối xứng $[-a, a]$, hàm lẻ triệt tiêu bằng $0$ còn hàm chẵn nhân đôi từ $[0, a]$.\n- **Công thức cốt lõi (Đổi biến có cận, Chẵn/Lẻ & Phép thế đảo cận $u = a + b - x$):**\n\n$$\\int_a^b f\\big(g(x)\\big)\\,g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du$$\n\n$$\\text{Hàm chẵn }f(-x)=f(x):\\ \\int_{-a}^a f(x)\\,dx = 2\\int_0^a f(x)\\,dx, \\qquad \\text{Hàm lẻ }f(-x)=-f(x):\\ \\int_{-a}^a f(x)\\,dx = 0$$\n\n$$\\text{Phép thế đảo cận }u = a + b - x:\\quad \\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx$$\n\n<details>\n<summary>Xem chứng minh tính đối xứng trên đoạn [-a, a]</summary>\n\nTách $\\int_{-a}^a f(x)\\,dx = \\int_{-a}^0 f(x)\\,dx + \\int_0^a f(x)\\,dx$. Trong tích phân đầu, đặt $u = -x \\implies du = -dx$ ($x = -a \\to u = a$, $x = 0 \\to u = 0$):\n$$\\int_{-a}^0 f(x)\\,dx = \\int_a^0 f(-u)(-du) = \\int_0^a f(-u)\\,du$$\nSuy ra $\\int_{-a}^a f(x)\\,dx = \\int_0^a [f(-x) + f(x)]\\,dx$: nếu $f(-x) = f(x)$ thì bằng $2\\int_0^a f(x)\\,dx$; nếu $f(-x) = -f(x)$ thì bằng $0$.\n\n</details>\n\n- **Thuật toán giải nhanh:**\n  1. **Gặp cận đối xứng $[-a, a]$:** Kiểm tra ngay hàm lấy tích phân có phải hàm lẻ hay tổng các hàm lẻ/chẵn hay không (nhớ kiểm tra hàm **liên tục** trên $[-a, a]$, như $\\tan x$ liên tục trên $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$).\n  2. **Đổi biến xác định:** Tính cặp cận mới $u(a)$ và $u(b)$, viết thẳng cận mới vào vị trí cũ $u(a)$ ở dưới, $u(b)$ ở trên (dù $u(a) > u(b)$ cũng giữ đúng thứ tự).\n  3. **Gặp $x f(\\sin x)$ trên $[0, \\pi]$ hoặc $x^a(1-x)^b$ trên $[0, 1]$:** Đặt $u = \\pi - x$ (hoặc $u = 1 - x$) để giữ nguyên biểu thức $\\sin x$, khử $x$ bằng cộng $I + I = 2I$.\n- **Ví dụ đặc trưng [Mức 1: Đổi biến có cận cho $\\frac{\\ln x}{x}$]:** Tính $\\int_1^{e^2} \\frac{\\ln x}{x}\\,dx$.\n  - Đặt $u = \\ln x \\implies du = \\frac{dx}{x}$; khi $x = 1 \\to u = 0$, khi $x = e^2 \\to u = 2$:\n\n$$\\int_1^{e^2} \\frac{\\ln x}{x}\\,dx = \\int_0^2 u\\,du = \\left[\\frac{u^2}{2}\\right]_0^2 = 2$$\n\n- **Ví dụ đặc trưng [Mức 2: Đổi biến đối xứng $u = \\pi - x$]:** Chứng minh $\\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$ và áp dụng tính $I = \\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx$.\n  - Đặt $u = \\pi - x \\implies dx = -du$ và $\\sin u = \\sin(\\pi - x) = \\sin x$:\n\n$$I_0 = \\int_0^\\pi x f(\\sin x)\\,dx = \\int_0^\\pi (\\pi - u)f(\\sin u)\\,du = \\pi\\int_0^\\pi f(\\sin x)\\,dx - I_0 \\implies I_0 = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$$\n\n  - Áp dụng với $f(\\sin x) = \\frac{\\sin x}{1 + \\cos^2 x} = \\frac{\\sin x}{2 - \\sin^2 x}$ rồi đặt $t = \\cos x$:\n\n$$I = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin x\\,dx}{1 + \\cos^2 x} = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{dt}{1 + t^2} = \\frac{\\pi}{2}\\Big[\\arctan t\\Big]_{-1}^1 = \\frac{\\pi}{2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi^2}{4}$$\n\n- **Bẫy hay gặp:** Quên đổi hai cận mà vẫn giữ cận cũ $[a, b]$ khi đã chuyển sang biến $u$; hoặc kết luận $\\int_{-\\pi}^{\\pi} \\tan x\\,dx = 0$ (sai vì $\\tan x$ gián đoạn vô hạn tại $\\pm \\frac{\\pi}{2} \\in (-\\pi, \\pi)$)!"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-5-5-symmetry",
+          "title": "Minh họa Tính đối xứng Hàm chẵn/lẻ, Đổi cận u = g(x) và Phép thế u = π - x",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Đối xứng trên [-a, a] và Quy tắc đổi hai cận",
+              "badge": "Đối xứng & Đổi cận",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn cơ chế tích phân:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Hàm chẵn",
+                    "value": "2 ∫₀ᵃ f(x) dx",
+                    "badge": "f(-x) = f(x)",
+                    "caption": "Hai nửa [-a, 0] và [0, a] đối xứng qua trục Oy nên có diện tích bằng nhau.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"168\" x2=\"326\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"180\" y1=\"22\" x2=\"180\" y2=\"192\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 66 72 Q 124 128 180 96 Q 236 128 294 72 L 294 168 L 66 168 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 66 72 Q 124 128 180 96 Q 236 128 294 72\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"66\" y=\"186\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">-a</text><text x=\"180\" y=\"186\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">0</text><text x=\"294\" y=\"186\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"122\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">A</text><text x=\"238\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">A</text><text x=\"180\" y=\"52\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Hàm chẵn: ∫₋ₐᵃ f(x) dx = 2 ∫₀ᵃ f(x) dx</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đồ thị đối xứng qua trục Oy nên hai phần diện tích bằng nhau và cộng dồn</text></g></svg>"
+                  },
+                  {
+                    "label": "Hàm lẻ",
+                    "value": "Bằng 0",
+                    "badge": "f(-x) = -f(x)",
+                    "caption": "Phần diện tích âm và dương đối xứng qua gốc O tự triệt tiêu hoàn toàn.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"118\" x2=\"326\" y2=\"118\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"180\" y1=\"22\" x2=\"180\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 66 118 Q 110 184 180 118 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 180 118 Q 250 52 294 118 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 66 118 Q 110 184 180 118 Q 250 52 294 118\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"66\" y=\"106\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">-a</text><text x=\"294\" y=\"136\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"122\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">-A</text><text x=\"238\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">+A</text><text x=\"180\" y=\"38\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Hàm lẻ: ∫₋ₐᵃ f(x) dx = 0</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đồ thị đối xứng qua gốc O nên phần âm và dương triệt tiêu nhau hoàn toàn</text></g></svg>"
+                  },
+                  {
+                    "label": "Đổi biến có cận",
+                    "value": "[a, b] → [g(a), g(b)]",
+                    "badge": "Không cần trả biến",
+                    "caption": "Tính giá trị trực tiếp ở biến u với cặp cận mới g(a) và g(b).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"28\" y=\"32\" width=\"136\" height=\"72\" rx=\"9\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.7\"/><rect x=\"196\" y=\"32\" width=\"136\" height=\"72\" rx=\"9\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.7\"/><line x1=\"164\" y1=\"68\" x2=\"196\" y2=\"68\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><rect x=\"44\" y=\"128\" width=\"272\" height=\"58\" rx=\"9\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"96\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Biến x ∈ [a, b]</text><text x=\"96\" y=\"82\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">∫ₐᵇ f(g(x)) g\\'(x) dx</text><text x=\"264\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Biến u ∈ [g(a), g(b)]</text><text x=\"264\" y=\"82\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">∫_(g(a))^(g(b)) f(u) du</text><text x=\"180\" y=\"154\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Ví dụ: x ∈ [1, 2], u = 2 - 3x ⇒ u ∈ [-1, -4]</text><text x=\"180\" y=\"174\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Giữ nguyên thứ tự trên/dưới theo ánh xạ g(a), g(b) (không cần trả biến x)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đổi biến trong tích phân xác định bắt buộc đổi đồng thời cả hai cận</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Phép thế đối xứng u = π - x trên đoạn [0, π]",
+              "badge": "Khử nhân tử x",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"172\" x2=\"324\" y2=\"172\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"64\" y1=\"24\" x2=\"64\" y2=\"192\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 64 172 Q 178 36 292 172 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 64 172 Q 178 36 292 172\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"178\" y1=\"42\" x2=\"178\" y2=\"172\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><g class=\"svg-fade\"><text x=\"64\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">0</text><text x=\"178\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">π/2</text><text x=\"292\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">π</text><text x=\"178\" y=\"132\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">u = π - x bảo toàn sin(π - x) = sin x</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Khử thừa số x trước f(sin x): ∫₀^π x f(sin x) dx = (π/2) ∫₀^π f(sin x) dx</text></g></svg>"
+            }
+          ],
+          "caption": "Nhận diện nhanh tính đối xứng giúp giải trong vài giây nhiều tích phân phức tạp như ∫_{-π/3}^{π/3} x⁴ sin x dx (= 0) hay ∫₀^π x f(sin x) dx."
+        }
+      ],
+      "examTips": [
+        "**Hai công thức đối xứng hay xuất hiện ở câu tự luận phân loại:** (1) $\\int_0^{\\pi/2} f(\\sin x)\\,dx = \\int_0^{\\pi/2} f(\\cos x)\\,dx$ (đặt $u = \\frac{\\pi}{2} - x$); (2) $\\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$ (đặt $u = \\pi - x$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-5-odd",
+          "question": "Tính nhanh giá trị của $\\int_{-\\pi/4}^{\\pi/4} \\big(x^3 + x^4\\tan x\\big)\\,dx$.",
+          "hint": "Kiểm tra tính chẵn/lẻ và tính liên tục của hàm số trên $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$.",
+          "answerMarkdown": "Bằng **$0$**. Trên $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$, hàm $\\tan x$ liên tục và lẻ, $x^4$ chẵn $\\implies x^4\\tan x$ là hàm lẻ; $x^3$ cũng là hàm lẻ. Tổng hai hàm lẻ là hàm lẻ liên tục trên đoạn đối xứng nên tích phân bằng $0$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Các phép đổi biến và đối xứng hay dùng",
+    "columns": [
+      "Dấu hiệu nhận biết",
+      "Phép thế / Quy tắc xử lý",
+      "Điểm phải kiểm tra để không mất điểm"
+    ],
+    "rows": [
+      [
+        "**Chứa $f(g(x))g'(x)$**",
+        "Đặt $u = g(x) \\implies du = g'(x)\\,dx$.",
+        "Đổi luôn hai cận $g(a), g(b)$ nếu là tích phân xác định; trả về $x$ nếu bất định."
+      ],
+      [
+        "**Cận đối xứng $[-a, a]$**",
+        "Tách phần chẵn ($2\\int_0^a$) và phần lẻ ($0$).",
+        "Hàm phải **liên tục** trên toàn bộ $[-a, a]$ (không được chứa tiệm cận đứng)."
+      ],
+      [
+        "**Đoạn $[0, \\pi]$ hoặc $[0, \\frac{\\pi}{2}]$ có $\\sin, \\cos$**",
+        "Đặt $u = \\pi - x$ hoặc $u = \\frac{\\pi}{2} - x$.",
+        "Cộng tích phân ban đầu $I$ với biểu thức sau khi đổi biến để khử $x$ ở tử."
+      ]
+    ]
+  }
+}

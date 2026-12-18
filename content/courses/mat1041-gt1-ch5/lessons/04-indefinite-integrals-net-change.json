@@ -1,0 +1,142 @@
+{
+  "id": "04-indefinite-integrals-net-change",
+  "courseId": "mat1041-gt1-ch5",
+  "title": "Bài 4: Tích phân bất định và Định lý Biến thiên Ròng",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phân biệt rạch ròi giữa tích phân bất định (họ hàm F(x) + C) và tích phân xác định (một số).",
+    "Thuộc và vận dụng bảng nguyên hàm cơ bản chuẩn đại học kèm kỹ năng rút gọn đại số trước khi tích phân.",
+    "Áp dụng Định lý Biến thiên Ròng phân biệt Độ dịch chuyển và Tổng quãng đường trong bài toán chuyển động."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-4-indefinite-table",
+      "title": "Họ nguyên hàm, Bảng nguyên hàm cơ bản và Kỹ thuật rút gọn",
+      "conceptTags": [
+        "indefinite-integral",
+        "antiderivative-table",
+        "algebraic-simplification"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-4-indef-table",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Buoi5_Tich_phan_slide.pdf",
+          "markdown": "### Tích phân bất định và Bảng nguyên hàm cơ bản\n\n- **Bản chất:** Ký hiệu $\\int f(x)\\,dx = F(x) + C$ biểu thị **cả một họ hàm số** có chung đạo hàm $F'(x) = f(x)$ sai khác nhau hằng số $C$, hoàn toàn khác với $\\int_a^b f(x)\\,dx$ là một con số cụ thể.\n- **Công thức cốt lõi (Bảng nguyên hàm chuẩn cần nhớ):**\n\n$$\\int k\\,dx = kx + C, \\qquad \\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\ne -1), \\qquad \\int \\frac{1}{x}\\,dx = \\ln|x| + C$$\n\n$$\\int e^x\\,dx = e^x + C, \\qquad \\int a^x\\,dx = \\frac{a^x}{\\ln a} + C \\quad (a > 0, a \\ne 1)$$\n\n$$\\int \\sin x\\,dx = -\\cos x + C, \\qquad \\int \\cos x\\,dx = \\sin x + C$$\n\n$$\\int \\sec^2 x\\,dx = \\tan x + C, \\qquad \\int \\csc^2 x\\,dx = -\\cot x + C$$\n\n$$\\int \\sec x\\tan x\\,dx = \\sec x + C, \\qquad \\int \\csc x\\cot x\\,dx = -\\csc x + C$$\n\n$$\\int \\sinh x\\,dx = \\cosh x + C, \\qquad \\int \\cosh x\\,dx = \\sinh x + C$$\n\n$$\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\left(\\frac{x}{a}\\right) + C, \\qquad \\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\arcsin\\left(\\frac{x}{a}\\right) + C \\quad (a > 0)$$\n\n- **Thuật toán giải nhanh (3 bước xử lý biểu thức sơ cấp):**\n  1. **Rút gọn đại số trước khi lấy nguyên hàm:** Vì không có công thức tích phân cho tích $\\int f g$ hay thương $\\int \\frac{f}{g}$, hãy nhân bung tích đa thức hoặc chia từng số hạng ở tử cho đơn thức mẫu $t^k$.\n  2. **Đổi về lũy thừa $x^\\alpha$:** Viết $\\sqrt{x} = x^{1/2}$, $\\frac{1}{x^3} = x^{-3}$ để áp dụng một công thức chung $\\frac{x^{\\alpha+1}}{\\alpha+1}$.\n  3. **Kiểm tra ngược bằng đạo hàm:** Nhẩm nhanh $F'(x)$ để soát dấu (đặc biệt $\\int \\sin x$, $\\int \\csc^2 x$, $\\int \\sec x\\tan x$).\n- **Ví dụ đặc trưng [Mức 1: Chia tử cho mẫu trước khi tính]:** Tính $I = \\int_1^4 \\frac{2t^2 + t^2\\sqrt{t} - 1}{t^2}\\,dt$.\n  - Chia từng số hạng trên tử cho $t^2$ ($t \\in [1, 4]$):\n\n$$I = \\int_1^4 \\big(2 + t^{1/2} - t^{-2}\\big)\\,dt = \\left[2t + \\frac{2}{3}t^{3/2} + \\frac{1}{t}\\right]_1^4 = \\left(8 + \\frac{16}{3} + \\frac{1}{4}\\right) - \\left(2 + \\frac{2}{3} + 1\\right) = \\frac{119}{12}$$\n\n- **Ví dụ đặc trưng [Mức 1: Đưa phân thức lượng giác về dạng chuẩn]:** Tính $\\int \\frac{\\cos\\theta}{\\sin^2\\theta}\\,d\\theta = \\int \\csc\\theta\\cot\\theta\\,d\\theta = -\\csc\\theta + C$.\n- **Bẫy hay gặp:** Nhầm dấu $\\int \\sec x\\tan x\\,dx$ thành $-\\sec x + C$ (đạo hàm của $\\sec x = \\frac{1}{\\cos x}$ là $+\\frac{\\sin x}{\\cos^2 x} = +\\sec x\\tan x$), quên giá trị tuyệt đối trong $\\ln|x|$, hoặc quên hệ số $\\frac{1}{a}$ trong $\\frac{1}{a}\\arctan\\frac{x}{a}$."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Phân biệt dấu đạo hàm và nguyên hàm hàm lượng giác:** Hàm bắt đầu bằng chữ **c** ($\\cos x, \\cot x, \\csc x$) khi lấy **đạo hàm** có dấu trừ ($-\\sin x, -\\csc^2 x, -\\csc x\\cot x$), nên chiều ngược lại **nguyên hàm** ra chúng cũng mang dấu trừ!"
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-4-simplify",
+          "question": "Làm thế nào tính nhanh $\\int \\frac{x^2 + \\sqrt{x}}{x}\\,dx$ mà không cần phương pháp đặc biệt?",
+          "hint": "Tách thành tổng hai lũy thừa bằng cách chia từng số hạng ở tử cho $x$.",
+          "answerMarkdown": "Chia tử cho $x$: $\\int \\left(x + x^{-1/2}\\right)dx = \\frac{x^2}{2} + 2\\sqrt{x} + C$ ($x > 0$)."
+        }
+      ]
+    },
+    {
+      "id": "sec-5-4-net-change-kinematics",
+      "title": "Định lý Biến thiên Ròng: Độ dịch chuyển và Tổng quãng đường",
+      "conceptTags": [
+        "net-change",
+        "displacement",
+        "total-distance"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-4-net-change",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong5_Tich_phan_UET.pdf",
+          "referenceIds": [
+            "ref-stewart-ch5"
+          ],
+          "markdown": "### Định lý Biến thiên Ròng và Bài toán Chuyển động\n\n- **Bản chất:** Tích phân xác định của tốc độ thay đổi $Q'(t)$ trên $[a, b]$ cho ra **lượng biến thiên ròng** của đại lượng $Q$ (giá trị cuối = giá trị đầu + tổng biến thiên). Trong chuyển động thẳng, tích phân vận tốc $v(t)$ cho **độ dịch chuyển**, còn tích phân tốc độ $|v(t)|$ cho **tổng quãng đường**.\n- **Công thức cốt lõi (Biến thiên Ròng & Chuyển động thẳng):**\n\n$$\\text{Biến thiên ròng: }\\quad \\int_a^b Q'(t)\\,dt = Q(b) - Q(a) \\quad \\Longleftrightarrow \\quad Q(b) = Q(a) + \\int_a^b Q'(t)\\,dt$$\n\n$$\\text{Độ dịch chuyển: }\\quad s(t_2) - s(t_1) = \\int_{t_1}^{t_2} v(t)\\,dt, \\qquad \\text{Quãng đường đi được: }\\quad d = \\int_{t_1}^{t_2} |v(t)|\\,dt$$\n\n- **Thuật toán giải nhanh (3 bước giải bài toán Độ dịch chuyển và Quãng đường):**\n  1. **Tính độ dịch chuyển ròng:** Tích phân trực tiếp $\\int_{t_1}^{t_2} v(t)\\,dt$ (không cần xét dấu).\n  2. **Tìm thời điểm vật đảo chiều chuyển động:** Giải $v(t) = 0$ tìm các nghiệm $t_k \\in (t_1, t_2)$ nơi vận tốc đổi dấu.\n  3. **Tách cận tính tổng quãng đường:** Tách $\\int_{t_1}^{t_2} |v(t)|\\,dt$ qua từng khoảng $v(t) \\ge 0$ hoặc $v(t) \\le 0$ để phá trị tuyệt đối và cộng trị tuyệt đối từng đoạn.\n- **Ví dụ đặc trưng [Mức 2: Vận tốc đổi dấu $v(t) = t^2 - t - 6$ trên $[1, 5]$]:**\n  - **Độ dịch chuyển:**\n\n$$\\int_1^5 (t^2 - t - 6)\\,dt = \\left[\\frac{t^3}{3} - \\frac{t^2}{2} - 6t\\right]_1^5 = \\left(\\frac{125}{3} - \\frac{25}{2} - 30\\right) - \\left(\\frac{1}{3} - \\frac{1}{2} - 6\\right) = \\frac{16}{3}\\text{ m}$$\n\n  - **Tổng quãng đường:** Giải $v(t) = (t - 3)(t + 2) = 0 \\implies t = 3 \\in (1, 5)$. Trên $[1, 3]$ thì $v(t) \\le 0$; trên $[3, 5]$ thì $v(t) \\ge 0$:\n\n$$d = -\\int_1^3 (t^2 - t - 6)\\,dt + \\int_3^5 (t^2 - t - 6)\\,dt = -\\left(-\\frac{22}{3}\\right) + \\frac{38}{3} = \\frac{60}{3} = 20\\text{ m}$$\n\n- **Ví dụ đặc trưng [Mức 2: Bài toán phanh xe thực tế]:** Một xe đang chạy với vận tốc $v(0) = 28\\text{ m/s}$ ($100\\text{ km/h}$) phát hiện vật cản cách $40\\text{ m}$, phanh với gia tốc cực đại $a(t) = -8\\text{ m/s}^2$. Xe có chạm vật cản không?\n  - $v(t) = 28 + \\int_0^t (-8)\\,du = 28 - 8t$. Xe dừng khi $v(t) = 0 \\iff t = 3.5\\text{ s}$.\n  - Quãng đường phanh: $x(3.5) = \\int_0^{3.5} (28 - 8t)\\,dt = \\big[28t - 4t^2\\big]_0^{3.5} = 98 - 49 = 49\\text{ m} > 40\\text{ m}$ $\\implies$ **Có va chạm (cần cảnh báo)**.\n- **Bẫy hay gặp:** Lấy trực tiếp $\\int_{t_1}^{t_2} v(t)\\,dt$ làm quãng đường đi được khi $v(t)$ đổi dấu (làm quãng đường đi tiến và đi lùi tự triệt tiêu nhau), hoặc quên cộng thêm giá trị ban đầu $Q(a)$ khi đề hỏi lượng nước/vị trí cuối $Q(b)$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-5-4-kinematics",
+          "title": "Minh họa Phân biệt Độ dịch chuyển với Quãng đường và Bài toán Phanh xe",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "So sánh ∫ v(t) dt (Dịch chuyển) và ∫ |v(t)| dt (Quãng đường)",
+              "badge": "Biến thiên Ròng",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn đại lượng cần tính:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Độ dịch chuyển",
+                    "value": "A₁ - A₂ + A₃",
+                    "badge": "Vị trí cuối - đầu",
+                    "caption": "Giai đoạn chạy lùi (v < 0) trừ bớt vào tọa độ dịch chuyển chung.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"118\" x2=\"328\" y2=\"118\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"58\" y1=\"22\" x2=\"58\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 74 118 C 94 34 134 34 168 118 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 168 118 C 194 184 242 184 268 118 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 268 118 Q 286 78 300 72 L 300 118 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 74 118 C 94 34 134 34 168 118 C 194 184 242 184 268 118 Q 286 78 300 72\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"120\" y=\"88\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">+A₁</text><text x=\"218\" y=\"148\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">-A₂</text><text x=\"288\" y=\"106\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">+A₃</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Độ dịch chuyển ròng = ∫ v(t) dt = A₁ - A₂ + A₃ (lấy cả dấu âm của vận tốc)</text></g></svg>"
+                  },
+                  {
+                    "label": "Tổng quãng đường",
+                    "value": "A₁ + A₂ + A₃",
+                    "badge": "Lật |v(t)| ≥ 0",
+                    "caption": "Giải v(t) = 0 để tách cận và cộng cả phần quãng đường chạy ngược chiều.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"164\" x2=\"328\" y2=\"164\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"58\" y1=\"22\" x2=\"58\" y2=\"192\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 74 164 C 94 80 134 80 168 164 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 168 164 C 194 98 242 98 268 164 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 268 164 Q 286 124 300 118 L 300 164 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 74 164 C 94 80 134 80 168 164 C 194 98 242 98 268 164 Q 286 124 300 118\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"120\" y=\"136\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">+A₁</text><text x=\"218\" y=\"140\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">+A₂</text><text x=\"288\" y=\"152\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">+A₃</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tổng quãng đường = ∫ |v(t)| dt = A₁ + A₂ + A₃ (lật phần âm lên dương)</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Mô phỏng quãng đường phanh từ a = -8 m/s² và v₀ = 28 m/s",
+              "badge": "49 m > 40 m",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"172\" x2=\"326\" y2=\"172\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"22\" x2=\"60\" y2=\"192\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"60,172 60,44 264,172\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"44\" x2=\"264\" y2=\"172\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/><line x1=\"216\" y1=\"36\" x2=\"216\" y2=\"172\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><g class=\"svg-fade\"><text x=\"48\" y=\"48\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-u)\" text-anchor=\"end\">28</text><text x=\"264\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-u)\" text-anchor=\"middle\">3.5 s</text><text x=\"132\" y=\"136\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">x = 49 m &gt; 40 m</text><text x=\"242\" y=\"46\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\">vật cản 40m</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Xe đi thêm ∫₀³·⁵ (28 - 8t) dt = 49 m nên cần cảnh báo phanh khẩn cấp</text></g></svg>"
+            }
+          ],
+          "caption": "Độ dịch chuyển phụ thuộc chiều âm/dương của vận tốc còn quãng đường luôn không âm bằng tổng diện tích hình phẳng giữa |v(t)| và trục t."
+        }
+      ],
+      "examTips": [
+        "**Từ khóa phân biệt trong đề thi:** 'Độ dịch chuyển / Vị trí cuối' $\\to \\int v(t)\\,dt$; 'Tổng quãng đường / Tổng lượng chạy' $\\to \\int |v(t)|\\,dt$ (bắt buộc giải $v(t) = 0$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-4-water",
+          "question": "Một bể đang chứa sẵn $500\\text{ lít}$ nước. Nước chảy vào bể với tốc độ $r(t) = 20 - 2t\\text{ (lít/phút)}$. Hỏi sau $15$ phút đầu lượng nước **ròng chảy thêm** là bao nhiêu và lúc đó trong bể có bao nhiêu nước?",
+          "hint": "Chú ý bể đã có $Q(0) = 500\\text{ lít}$ và tốc độ $r(t)$ đổi dấu tại $t = 10$ phút (tức từ phút $10$ đến $15$ nước rút ra).",
+          "answerMarkdown": "Lượng biến thiên ròng trên $[0, 15]$ là $\\int_0^{15}(20 - 2t)\\,dt = [20t - t^2]_0^{15} = 300 - 225 = +75\\text{ lít}$. Vì $Q(0) = 500$, lượng nước lúc $t = 15$ là $Q(15) = 500 + 75 = 575\\text{ lít}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Tích phân bất định, Xác định và Biến thiên Ròng",
+    "columns": [
+      "Khái niệm",
+      "Biểu thức & Bản chất",
+      "Ứng dụng thực tế tiêu biểu"
+    ],
+    "rows": [
+      [
+        "**Tích phân bất định**",
+        "$\\int f(x)\\,dx = F(x) + C$ (một họ hàm số).",
+        "Tìm hàm vận tốc $v(t)$ từ gia tốc $a(t)$ hoặc nguyên hàm tổng quát."
+      ],
+      [
+        "**Tích phân xác định**",
+        "$\\int_a^b f(x)\\,dx = F(b) - F(a)$ (một số thực).",
+        "Tính diện tích có dấu và độ dịch chuyển $\\int_{t_1}^{t_2} v(t)\\,dt$."
+      ],
+      [
+        "**Quãng đường / Tổng lượng**",
+        "$\\int_{t_1}^{t_2} |v(t)|\\,dt$ (tách cận tại nghiệm $v(t) = 0$).",
+        "Tổng quãng đường vật đi được bất kể có đảo chiều chuyển động."
+      ]
+    ]
+  }
+}

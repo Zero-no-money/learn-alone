@@ -1,0 +1,149 @@
+{
+  "id": "02-properties-bounds-geometry",
+  "courseId": "mat1041-gt1-ch5",
+  "title": "Bài 2: Tính chất, Ước lượng và Diễn giải hình học của Tích phân",
+  "summary": "",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Vận dụng thành thạo tính tuyến tính, quy ước đảo cận và tính chất cộng tích phân trên hai khoảng liền kề.",
+    "Diễn giải tích phân xác định như diện tích có dấu và tính nhanh bằng hình học cơ bản (tam giác, hình thang, hình tròn).",
+    "Sử dụng bất đẳng thức so sánh và chặn cực trị m(b-a) <= int <= M(b-a) để ước lượng các hàm không có nguyên hàm sơ cấp."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-2-linearity-geometry",
+      "title": "Tính chất đại số và Diễn giải Diện tích có dấu",
+      "conceptTags": [
+        "integral-properties",
+        "signed-area",
+        "geometric-integral"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-2-lin-geom",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong5_Tich_phan_UET.pdf",
+          "markdown": "### Tính tuyến tính, Cộng khoảng liền kề và Diện tích có dấu\n\n- **Bản chất:** Tích phân xác định là phép toán tuyến tính bảo toàn phép cộng trên hai đoạn liền kề, và về mặt hình học nó đo **diện tích thuần (có dấu)**: phần phía trên trục hoành mang dấu $+$, phần phía dưới trục hoành mang dấu $-$.\n- **Công thức cốt lõi:**\n\n$$\\int_a^b \\big[\\alpha f(x) + \\beta g(x)\\big]\\,dx = \\alpha\\int_a^b f(x)\\,dx + \\beta\\int_a^b g(x)\\,dx, \\qquad \\int_a^b c\\,dx = c(b - a)$$\n\n$$\\int_a^b f(x)\\,dx = -\\int_b^a f(x)\\,dx, \\qquad \\int_a^a f(x)\\,dx = 0, \\qquad \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx = \\int_a^b f(x)\\,dx$$\n\n$$\\text{Diện tích thuần (có dấu): }\\quad \\int_a^b f(x)\\,dx = A_{\\text{trên }Ox} - A_{\\text{dưới }Ox}$$\n\n- **Thuật toán giải nhanh (Tính tích phân bằng hình học hoặc phá trị tuyệt đối):**\n  1. **Tách trị tuyệt đối:** Giải phương trình bên trong dấu $|g(x)| = 0$ để tìm các điểm đổi dấu $c \\in (a, b)$, tách $\\int_a^b = \\int_a^c + \\int_c^b$ và bỏ trị tuyệt đối đúng dấu trên từng đoạn con.\n  2. **Nhận diện hình tròn $\\sqrt{r^2 - x^2}$:** Biểu thức $y = \\sqrt{r^2 - x^2}$ là nửa trên đường tròn tâm $O(0, 0)$ bán kính $r$; tùy cận $[0, r]$ hay $[-r, r]$ mà lấy ngay diện tích $\\frac{\\pi r^2}{4}$ hay $\\frac{\\pi r^2}{2}$.\n  3. **Nhận diện hàm bậc nhất $ax + b$:** Diện tích là hình thang hoặc hai tam giác trên và dưới trục $Ox$, tính $A_{\\text{trên}} - A_{\\text{dưới}}$ nhanh không cần tìm nguyên hàm.\n- **Ví dụ đặc trưng [Mức 1: Diện tích hình tròn & Diện tích có dấu]:**\n  - $\\int_0^1 \\sqrt{1 - x^2}\\,dx = \\frac{1}{4}\\pi(1^2) = \\frac{\\pi}{4}$ (một phần tư hình tròn đơn vị).\n  - $\\int_0^3 (x - 1)\\,dx$: Đường $y = x - 1$ cắt $Ox$ tại $x = 1$; tam giác dưới trên $[0, 1]$ có diện tích $A_2 = \\frac{1}{2}(1)(1) = \\frac{1}{2}$, tam giác trên trên $[1, 3]$ có diện tích $A_1 = \\frac{1}{2}(2)(2) = 2 \\implies \\int_0^3 (x-1)\\,dx = 2 - \\frac{1}{2} = \\frac{3}{2}$.\n- **Ví dụ đặc trưng [Mức 2: Phá trị tuyệt đối]:** Tính $\\int_0^3 |3x - 5|\\,dx$.\n  - Giải $3x - 5 = 0 \\iff x = \\frac{5}{3} \\in (0, 3)$. Trên $[0, \\frac{5}{3}]$ thì $3x - 5 \\le 0$; trên $[\\frac{5}{3}, 3]$ thì $3x - 5 \\ge 0$:\n\n$$\\int_0^3 |3x - 5|\\,dx = \\int_0^{5/3} -(3x - 5)\\,dx + \\int_{5/3}^3 (3x - 5)\\,dx = \\frac{25}{6} + \\frac{16}{6} = \\frac{41}{6}$$\n\n- **Bẫy hay gặp:** Nhầm lẫn $\\int_{-r}^r \\sqrt{r^2 - x^2}\\,dx$ là cả hình tròn $\\pi r^2$ (thực chất hàm $y = +\\sqrt{r^2 - x^2} \\ge 0$ chỉ là **nửa hình tròn** $\\frac{1}{2}\\pi r^2$!), hoặc quên tách cận tại điểm đổi dấu của $|ax + b|$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-5-2-geometry",
+          "title": "Minh họa Diện tích có dấu, Hình học và Bất đẳng thức Chặn Min–Max",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Ba diễn giải hình học cốt lõi của ∫ₐᵇ f(x) dx",
+              "badge": "Trực quan hóa",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn dạng bài minh họa:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Diện tích có dấu",
+                    "value": "A₁ - A₂ = 3/2",
+                    "badge": "y = x - 1 trên [0,3]",
+                    "caption": "Phần dưới trục Ox bị trừ vào kết quả của tích phân xác định.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"126\" x2=\"328\" y2=\"126\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"60\" y1=\"22\" x2=\"60\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"60,126 60,162 108,126\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><polygon points=\"108,126 264,126 264,44\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"162\" x2=\"264\" y2=\"44\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"108\" cy=\"126\" r=\"3.6\" fill=\"var(--svg-v)\"/><g class=\"svg-fade\"><text x=\"82\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\">-A₂</text><text x=\"206\" y=\"102\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\">+A₁</text><text x=\"108\" y=\"114\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">x = 1</text><text x=\"264\" y=\"142\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">3</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">∫₀³ (x - 1) dx = A₁ - A₂ = 2 - 1/2 = 3/2 (diện tích thuần)</text></g></svg>"
+                  },
+                  {
+                    "label": "1/4 Đường tròn",
+                    "value": "π/4",
+                    "badge": "y = √(1 - x²)",
+                    "caption": "Dùng diện tích hình quạt 1/4 đường tròn bán kính r = 1.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"40\" y1=\"172\" x2=\"316\" y2=\"172\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"88\" y1=\"22\" x2=\"88\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 88 52 A 120 120 0 0 1 208 172 L 88 172 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><circle cx=\"88\" cy=\"52\" r=\"3.6\" fill=\"var(--svg-au)\"/><circle cx=\"208\" cy=\"172\" r=\"3.6\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"148\" y=\"128\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">π r² / 4 = π / 4</text><text x=\"72\" y=\"56\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\">1</text><text x=\"208\" y=\"188\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">1</text><text x=\"242\" y=\"76\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" fill=\"var(--svg-u)\">y = √(1 - x²)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tính ngay ∫₀¹ √(1 - x²) dx bằng diện tích hình quạt 1/4 đường tròn bán kính 1</text></g></svg>"
+                  },
+                  {
+                    "label": "Chặn Min–Max",
+                    "value": "e⁻¹ ≤ I ≤ 1",
+                    "badge": "y = e^(-x²) trên [0,1]",
+                    "caption": "Kẹp diện tích cong giữa hình chữ nhật nội tiếp m(b-a) và ngoại tiếp M(b-a).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"176\" x2=\"324\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"78\" y1=\"22\" x2=\"78\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"78\" y=\"48\" width=\"180\" height=\"128\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\"/><rect x=\"78\" y=\"128\" width=\"180\" height=\"48\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.4\"/><path d=\"M 78 48 Q 168 62 258 128 L 258 176 L 78 176 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 78 48 Q 168 62 258 128\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"64\" y=\"52\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"end\">M=1</text><text x=\"64\" y=\"132\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"end\">1/e</text><text x=\"258\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">1</text><text x=\"168\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">e⁻¹ ≤ ∫₀¹ e^(-x²) dx ≤ 1</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Chặn tích phân bằng hai hình chữ nhật đáy (b - a), cao min m và max M</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Tính chất cộng khoảng liền kề trên [a, c] và [c, b]",
+              "badge": "∫ₐᶜ + ∫ᶜᵇ = ∫ₐᵇ",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"32\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"22\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 74 86 Q 154 44 218 76 L 218 176 L 74 176 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 218 76 Q 260 98 296 86 L 296 176 L 218 176 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 74 86 Q 154 44 218 76 T 296 86\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"218\" y1=\"76\" x2=\"218\" y2=\"176\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><g class=\"svg-fade\"><text x=\"74\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"218\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\">c</text><text x=\"296\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">b</text><text x=\"146\" y=\"132\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">∫ₐᶜ f</text><text x=\"257\" y=\"132\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">∫ᶜᵇ f</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tính cộng khoảng liền kề: ∫ₐᶜ f(x) dx + ∫ᶜᵇ f(x) dx = ∫ₐᵇ f(x) dx</text></g></svg>"
+            }
+          ],
+          "caption": "Hiểu bản chất diện tích có dấu giúp kiểm tra dấu kết quả và giải ngay nhiều tích phân có căn bậc hai hay trị tuyệt đối."
+        }
+      ],
+      "examTips": [
+        "**Tính chất cộng khoảng mở rộng với thứ tự bất kỳ:** Đẳng thức $\\int_a^b f = \\int_a^c f + \\int_c^b f$ luôn đúng bất chấp điểm $c$ có nằm giữa $a$ và $b$ hay không (miễn cả ba tích phân đều tồn tại), nhờ quy ước đảo cận $\\int_b^a f = -\\int_a^b f$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-2-circle",
+          "question": "Không cần tìm nguyên hàm, hãy tính $\\int_{-3}^0 \\big(1 + \\sqrt{9 - x^2}\\big)\\,dx$ bằng hình học.",
+          "hint": "Tách thành tổng hai tích phân: hàm hằng $1$ và một phần tư đường tròn bán kính $r = 3$.",
+          "answerMarkdown": "Tách $\\int_{-3}^0 1\\,dx + \\int_{-3}^0 \\sqrt{9 - x^2}\\,dx$. Phần thứ nhất bằng $1\\cdot(0 - (-3)) = 3$; phần thứ hai là diện tích một phần tư đường tròn bán kính $3$ ở góc phần tư thứ II bằng $\\frac{9\\pi}{4}$. Tổng bằng $3 + \\frac{9\\pi}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-5-2-comparison-midpoint",
+      "title": "Tính chất So sánh tích phân và Quy tắc Trung điểm",
+      "conceptTags": [
+        "comparison-bounds",
+        "midpoint-rule",
+        "monotonicity"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-2-comp-mid",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong5_Tich_phan_UET.pdf",
+          "referenceIds": [
+            "ref-stewart-ch5"
+          ],
+          "markdown": "### Bất đẳng thức So sánh, Chặn Min–Max và Quy tắc Trung điểm\n\n- **Bản chất:** Tích phân là phép lấy tổng nên **bảo toàn chiều bất đẳng thức**: hàm lớn hơn luôn có tích phân lớn hơn trên cùng một đoạn $[a, b]$ ($a \\le b$). Ngược lại, đạo hàm đo tốc độ thay đổi cục bộ nên không bảo toàn bất đẳng thức này.\n- **Công thức cốt lõi (Tính chất so sánh & Chặn cực trị):** Với mọi $x \\in [a, b]$ ($a \\le b$):\n\n$$f(x) \\ge 0 \\implies \\int_a^b f(x)\\,dx \\ge 0, \\qquad f(x) \\ge g(x) \\implies \\int_a^b f(x)\\,dx \\ge \\int_a^b g(x)\\,dx$$\n\n$$m \\le f(x) \\le M \\implies m(b - a) \\le \\int_a^b f(x)\\,dx \\le M(b - a)$$\n\n<details>\n<summary>Vì sao bất đẳng thức đúng cho Tích phân nhưng sai cho Đạo hàm?</summary>\n\n- **Chiều tích phân:** Trong tổng Riemann, với mọi bước chia dương $\\Delta x_i > 0$, bất đẳng thức $m \\le f(\\xi_i) \\le M \\implies m\\Delta x_i \\le f(\\xi_i)\\Delta x_i \\le M\\Delta x_i$. Cộng mọi số hạng và lấy giới hạn bảo toàn bất đẳng thức $\\implies m(b-a) \\le \\int_a^b f \\le M(b-a)$.\n- **Phản ví dụ cho đạo hàm:** Xét $f(x) = 2 - x$ và $g(x) = 0$ trên $[0, 1]$. Rõ ràng $f(x) \\ge g(x)$ tại mọi điểm trong $[0, 1]$, nhưng $f'(x) = -1 < 0 = g'(x)$ vì $f$ đang giảm trong khi giá trị của nó vẫn nằm phía trên $g$.\n\n</details>\n\n- **Thuật toán giải nhanh (3 bước ước lượng tích phân không có nguyên hàm sơ cấp):**\n  1. **Kiểm tra thứ tự cận $a \\le b$:** Đảm bảo cận dưới nhỏ hơn hoặc bằng cận trên để nhân $(b - a) \\ge 0$ không bị đảo chiều.\n  2. **Tìm $m = \\min_{[a,b]} f(x)$ và $M = \\max_{[a,b]} f(x)$:** Kiểm tra đạo hàm $f'(x)$ tìm tính đơn điệu hoặc các điểm cực trị bên trong $(a, b)$ cùng hai đầu mút $a, b$.\n  3. **Nhân với chiều dài đoạn $(b - a)$:** Viết $m(b-a) \\le \\int_a^b f(x)\\,dx \\le M(b-a)$.\n- **Ví dụ đặc trưng [Mức 2: Chặn $\\int_0^1 e^{-x^2}\\,dx$ bằng min và max]:**\n  - Hàm $f(x) = e^{-x^2}$ giảm ngặt trên $[0, 1]$ (vì $x^2$ tăng $\\implies -x^2$ giảm), do đó trên $[0, 1]$:\n\n$$m = f(1) = e^{-1} \\le e^{-x^2} \\le f(0) = 1 = M \\implies e^{-1}(1 - 0) \\le \\int_0^1 e^{-x^2}\\,dx \\le 1(1 - 0)$$\n\n- **Ví dụ đặc trưng [Mức 1: Xấp xỉ $\\int_1^2 \\frac{dx}{x}$ bằng Quy tắc Trung điểm $n = 4$]:**\n  - Với $[1, 2]$, $n = 4 \\implies \\Delta x = \\frac{1}{4}$, các trung điểm là $\\frac{9}{8}, \\frac{11}{8}, \\frac{13}{8}, \\frac{15}{8}$:\n\n$$\\int_1^2 \\frac{dx}{x} \\approx M_4 = \\frac{1}{4}\\left(\\frac{8}{9} + \\frac{8}{11} + \\frac{8}{13} + \\frac{8}{15}\\right) \\approx 0.6912 \\quad (\\text{rất gần }\\ln 2 \\approx 0.6931)$$\n\n- **Bẫy hay gặp:** Áp dụng bất đẳng thức so sánh khi cận dưới lớn hơn cận trên (ví dụ $\\int_2^1 f\\,dx$ có $b - a < 0$ làm **đảo chiều** bất đẳng thức!), hoặc áp dụng máy móc $f \\ge g \\implies f' \\ge g'$ trong câu trắc nghiệm Đúng/Sai."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Dạng bài chứng minh bất đẳng thức tích phân (chặn tinh tế hơn min–max):** Khi chặn $\\int_0^1 \\sqrt{1 + x^3}\\,dx$, ngoài dùng min–max $[1, \\sqrt{2}]$, ta có thể so trực tiếp $1 \\le 1 + x^3 \\le 1 + x^2 + \\frac{x^4}{4}$ hoặc $\\sqrt{1+x^3} \\le \\sqrt{1+x}$ trên $[0, 1]$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-2-deriv-trap",
+          "question": "Nếu $f(x) \\ge g(x)$ với mọi $x \\in [0, 1]$, khẳng định $\\int_0^1 f(x)\\,dx \\ge \\int_0^1 g(x)\\,dx$ và $f'(x) \\ge g'(x)$ cái nào đúng, cái nào sai?",
+          "hint": "Tích phân so sánh diện tích, còn đạo hàm so sánh độ dốc tiếp tuyến.",
+          "answerMarkdown": "$\\int_0^1 f(x)\\,dx \\ge \\int_0^1 g(x)\\,dx$ là **ĐÚNG**; còn $f'(x) \\ge g'(x)$ là **SAI** (ví dụ $f(x) = 3 - x \\ge 0 = g(x)$ trên $[0, 1]$ nhưng $f'(x) = -1 < 0 = g'(x)$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: So sánh Tính chất Tích phân và Đạo hàm",
+    "columns": [
+      "Tính chất",
+      "Tích phân xác định ∫ₐᵇ",
+      "Đạo hàm f'(x)"
+    ],
+    "rows": [
+      [
+        "**Tính tuyến tính**",
+        "Bảo toàn tổ hợp tuyến tính $\\alpha f + \\beta g$.",
+        "Bảo toàn tổ hợp tuyến tính $\\alpha f + \\beta g$."
+      ],
+      [
+        "**Bảo toàn thứ tự $f \\ge g$ trên $[a, b]$**",
+        "**Đúng** (khi $a \\le b$): $\\int_a^b f \\ge \\int_a^b g$.",
+        "**Sai**: $f$ nằm trên $g$ vẫn có thể đi xuống ($f' < g'$)."
+      ],
+      [
+        "**Đổi dấu cận trên dưới**",
+        "Đảo cận đổi dấu: $\\int_b^a f = -\\int_a^b f$.",
+        "Không có cận cố định (đo tốc độ tức thời tại $x$)."
+      ]
+    ]
+  }
+}

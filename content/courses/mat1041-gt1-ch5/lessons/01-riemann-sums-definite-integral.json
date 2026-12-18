@@ -1,0 +1,158 @@
+{
+  "id": "01-riemann-sums-definite-integral",
+  "courseId": "mat1041-gt1-ch5",
+  "title": "Bài 1: Bài toán diện tích, Tổng Riemann và Tích phân xác định",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Thiết lập được các tổng xấp xỉ mút trái L_n, mút phải R_n và trung điểm M_n cho diện tích và quãng đường từ bảng số.",
+    "Hiểu định nghĩa tích phân xác định qua giới hạn tổng Riemann và điều kiện đủ khả tích.",
+    "Chuyển đổi qua lại giữa giới hạn tổng lũy thừa/Riemann và tích phân xác định trên đoạn [a, b]."
+  ],
+  "sections": [
+    {
+      "id": "sec-5-1-riemann-area",
+      "title": "Xấp xỉ diện tích, Tổng Riemann và Ước lượng quãng đường",
+      "conceptTags": [
+        "area-problem",
+        "riemann-sum",
+        "left-right-sums"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-1-riemann",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong5_Tich_phan_UET.pdf",
+          "markdown": "### Tổng Riemann, Tổng mút trái, Mút phải và Trung điểm\n\n- **Bản chất:** Chia đoạn $[a, b]$ thành $n$ khoảng con có bề rộng $\\Delta x = \\frac{b-a}{n}$ rồi xấp xỉ diện tích cong (hoặc quãng đường đi được) bằng tổng diện tích $n$ hình chữ nhật mảnh ghép lại.\n- **Công thức cốt lõi (Các dạng tổng Riemann trên $[a, b]$):**\n\n$$R_n = \\sum_{i=1}^n f(x_i)\\Delta x, \\qquad L_n = \\sum_{i=1}^n f(x_{i-1})\\Delta x, \\qquad M_n = \\sum_{i=1}^n f(\\bar{x}_i)\\Delta x$$\n\n$$\\text{Tổng quát: }\\quad S_P = \\sum_{i=1}^n f(x_i^*)\\Delta x_i \\qquad \\big(x_i^* \\in [x_{i-1}, x_i]\\big)$$\n\n- Trong đó $x_i = a + i\\Delta x$ là các điểm chia, $\\bar{x}_i = \\frac{x_{i-1} + x_i}{2}$ là trung điểm khoảng thứ $i$.\n- Khi hàm số $f$ (hoặc vận tốc $v(t)$) **tăng đơn điệu** trên $[a, b]$: $L_n \\le \\text{Giá trị thực} \\le R_n$. Khi $f$ **giảm đơn điệu**: $R_n \\le \\text{Giá trị thực} \\le L_n$.\n- **Thuật toán giải nhanh (3 bước ước lượng từ công thức hoặc bảng số liệu):**\n  1. **Xác định bước chia $\\Delta x$:** Tính $\\Delta x = \\frac{b - a}{n}$ (hoặc lấy khoảng thời gian $\\Delta t$ giữa hai lần đo liên tiếp).\n  2. **Chọn đúng bộ điểm lấy mẫu:** $L_n$ lấy $n$ giá trị đầu tiên (bỏ giá trị cuối $x_n$); $R_n$ lấy $n$ giá trị cuối cùng (bỏ giá trị đầu $x_0$); $M_n$ lấy tại trung điểm mỗi khoảng con.\n  3. **Nhân và kết luận chặn:** Tổng hợp $L_n, R_n$, kiểm tra tính đơn điệu để xác định đâu là **chặn dưới**, đâu là **chặn trên**.\n- **Ví dụ đặc trưng [Mức 1: Xấp xỉ $y = x^2$ trên $[0, 1]$ với $n = 4$]:** Chia $\\Delta x = \\frac{1}{4}$, các điểm chia $0, \\frac{1}{4}, \\frac{1}{2}, \\frac{3}{4}, 1$.\n\n$$R_4 = \\frac{1}{4}\\left[\\left(\\frac{1}{4}\\right)^2 + \\left(\\frac{1}{2}\\right)^2 + \\left(\\frac{3}{4}\\right)^2 + 1^2\\right] = \\frac{15}{32} = 0.46875$$\n\n$$L_4 = \\frac{1}{4}\\left[0^2 + \\left(\\frac{1}{4}\\right)^2 + \\left(\\frac{1}{2}\\right)^2 + \\left(\\frac{3}{4}\\right)^2\\right] = \\frac{7}{32} = 0.21875 \\implies 0.21875 < S < 0.46875$$\n\n- **Ví dụ đặc trưng [Mức 2: Ước lượng quãng đường từ bảng vận tốc]:** Đo tốc độ ($\\text{ft/s}$) cách đều $\\Delta t = 5\\text{ s}$ trong $30\\text{ s}$ thu được dãy giá trị $26, 32, 37, 44, 48, 47, 43$.\n  - Chặn dưới theo mút trái trước khi vận tốc giảm và mút phải lúc giảm được tổng quát qua hai tổng $L_6$ và $R_6$:\n\n$$L_6 = 5(26 + 32 + 37 + 44 + 48 + 47) = 1170\\text{ ft}, \\qquad R_6 = 5(32 + 37 + 44 + 48 + 47 + 43) = 1255\\text{ ft}$$\n\n- **Bẫy hay gặp:** Lấy nhầm cả $n + 1$ giá trị bảng số thay vì đúng $n$ khoảng con (tổng mút trái bỏ phần tử cuối, tổng mút phải bỏ phần tử đầu), hoặc quên đổi đơn vị thời gian khi bảng cho vận tốc theo $\\text{dặm/giờ}$ nhưng $\\Delta t$ tính bằng $\\text{giây}$."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-5-1-riemann",
+          "title": "Minh họa Xấp xỉ Hình chữ nhật và Tiêu chuẩn Darboux cho Tổng Riemann",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Hội tụ tổng Riemann dưới đường cong y = x² trên [0, 1]",
+              "badge": "S = 1/3",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Chọn cách lấy mẫu trên [0, 1]:",
+                "unit": "",
+                "defaultIndex": 2,
+                "states": [
+                  {
+                    "label": "L₄ (Mút trái)",
+                    "value": "0.21875",
+                    "badge": "Chặn dưới",
+                    "caption": "Hàm tăng nên mút trái luôn nằm hoàn toàn bên dưới đường cong.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"176\" x2=\"326\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"22\" x2=\"60\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"60\" y=\"176\" width=\"60\" height=\"0\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.4\"/><rect x=\"120\" y=\"168\" width=\"60\" height=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.4\"/><rect x=\"180\" y=\"142\" width=\"60\" height=\"34\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.4\"/><rect x=\"240\" y=\"99\" width=\"60\" height=\"77\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.4\"/><path d=\"M 60 176 Q 180 156 300 40\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"300\" cy=\"40\" r=\"3.8\" fill=\"var(--svg-u)\"/><g class=\"svg-fade\"><text x=\"300\" y=\"28\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-u)\" text-anchor=\"middle\">(1, 1)</text><text x=\"158\" y=\"64\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">L₄ = 0.21875 &lt; S</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tổng mút trái trên [0, 1] của y = x² (hàm tăng nên cho ước lượng dưới)</text></g></svg>"
+                  },
+                  {
+                    "label": "R₄ (Mút phải)",
+                    "value": "0.46875",
+                    "badge": "Chặn trên",
+                    "caption": "Hàm tăng nên mút phải phủ vượt ra ngoài diện tích thực.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"176\" x2=\"326\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"22\" x2=\"60\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"60\" y=\"168\" width=\"60\" height=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><rect x=\"120\" y=\"142\" width=\"60\" height=\"34\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><rect x=\"180\" y=\"99\" width=\"60\" height=\"77\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><rect x=\"240\" y=\"40\" width=\"60\" height=\"136\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><path d=\"M 60 176 Q 180 156 300 40\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"300\" cy=\"40\" r=\"3.8\" fill=\"var(--svg-u)\"/><g class=\"svg-fade\"><text x=\"150\" y=\"64\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">R₄ = 0.46875 &gt; S</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tổng mút phải trên [0, 1] của y = x² (hàm tăng nên cho ước lượng trên)</text></g></svg>"
+                  },
+                  {
+                    "label": "M₄ (Trung điểm)",
+                    "value": "0.328125",
+                    "badge": "Gần 1/3 nhất",
+                    "caption": "Phần thừa và phần thiếu ở mỗi hình chữ nhật gần như tự triệt tiêu.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"176\" x2=\"326\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"22\" x2=\"60\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"60\" y=\"174\" width=\"60\" height=\"2\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><rect x=\"120\" y=\"157\" width=\"60\" height=\"19\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><rect x=\"180\" y=\"123\" width=\"60\" height=\"53\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><rect x=\"240\" y=\"72\" width=\"60\" height=\"104\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.4\"/><path d=\"M 60 176 Q 180 156 300 40\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"90\" cy=\"174\" r=\"3\" fill=\"var(--svg-au)\"/><circle cx=\"150\" cy=\"157\" r=\"3\" fill=\"var(--svg-au)\"/><circle cx=\"210\" cy=\"123\" r=\"3\" fill=\"var(--svg-au)\"/><circle cx=\"270\" cy=\"72\" r=\"3\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"150\" y=\"64\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">M₄ = 0.328125 ≈ 1/3</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tổng trung điểm bù trừ sai số thừa và thiếu trên từng khoảng con</text></g></svg>"
+                  },
+                  {
+                    "label": "n → ∞ (Đúng)",
+                    "value": "1/3 ≈ 0.3333",
+                    "badge": "Tích phân xác định",
+                    "caption": "Khi bề rộng lát cắt về 0, Lₙ và Rₙ cùng hội tụ về đúng 1/3.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"176\" x2=\"326\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"60\" y1=\"22\" x2=\"60\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 60 176 Q 180 156 300 40 L 300 176 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 60 176 Q 180 156 300 40\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/><circle cx=\"300\" cy=\"40\" r=\"4\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"186\" y=\"76\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">lim Lₙ = lim Rₙ = ∫₀¹ x² dx = 1/3</text><text x=\"300\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">1</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Khi n → ∞ (bước chia → 0), mọi tổng Riemann đều hội tụ về diện tích chính xác</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Tổng trên U(P) và Tổng dưới L(P) trong Tiêu chuẩn Darboux",
+              "badge": "Khả tích Riemann",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"32\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"76\" y=\"58\" width=\"56\" height=\"118\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><rect x=\"132\" y=\"88\" width=\"56\" height=\"88\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><rect x=\"188\" y=\"42\" width=\"56\" height=\"134\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><rect x=\"244\" y=\"66\" width=\"56\" height=\"110\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><rect x=\"76\" y=\"102\" width=\"56\" height=\"74\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.3\"/><rect x=\"132\" y=\"114\" width=\"56\" height=\"62\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.3\"/><rect x=\"188\" y=\"92\" width=\"56\" height=\"84\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.3\"/><rect x=\"244\" y=\"108\" width=\"56\" height=\"68\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.3\"/><path d=\"M 76 58 Q 124 128 172 104 T 244 42 Q 272 78 300 108\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"180\" y=\"28\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">L(P) ≤ ∑ f(xᵢ*)Δxᵢ ≤ U(P)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Hàm khả tích khi hiệu giữa Tổng trên U(P) và Tổng dưới L(P) tiến về 0</text></g></svg>"
+            }
+          ],
+          "caption": "Khi số khoảng chia tăng lên vô hạn, sai số giữa tổng dưới L(P) và tổng trên U(P) triệt tiêu về 0 đối với hàm liên tục hoặc có hữu hạn bước nhảy."
+        }
+      ],
+      "examTips": [
+        "**Quy tắc 1 giây nhận biết chặn trên/chặn dưới:** Vẽ mũi tên hàm $f(x)$ đi lên ($\\nearrow$) hay đi xuống ($\\searrow$). Nếu đi lên $\\implies L_n$ thấp hơn, $R_n$ cao hơn; nếu đi xuống $\\implies R_n$ thấp hơn, $L_n$ cao hơn."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-1-monotone",
+          "question": "Cho hàm $f(x) = e^{-2x}$ trên $[0, 1]$. Giữa $L_4$ và $R_4$, tổng nào cho ước lượng lớn hơn diện tích thật dưới đường cong?",
+          "hint": "Kiểm tra tính tăng hay giảm của hàm $e^{-2x}$ trên $[0, 1]$.",
+          "answerMarkdown": "Vì $f(x) = e^{-2x}$ là hàm **giảm** ngặt trên $[0, 1]$, giá trị tại mút trái $x_{i-1}$ luôn lớn hơn giá trị tại mọi điểm trong khoảng $[x_{i-1}, x_i]$. Do đó **$L_4$ cho ước lượng trên** (lớn hơn diện tích thật), còn $R_4$ cho ước lượng dưới."
+        }
+      ]
+    },
+    {
+      "id": "sec-5-1-definite-riemann-limit",
+      "title": "Định nghĩa Tích phân xác định, Điều kiện khả tích và Giới hạn tổng",
+      "conceptTags": [
+        "definite-integral",
+        "integrability",
+        "power-sums"
+      ],
+      "blocks": [
+        {
+          "id": "b-5-1-definite-limit",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Chuong5_Tich_phan_UET.pdf",
+          "referenceIds": [
+            "ref-stewart-ch5",
+            "ref-ndtri-ch5"
+          ],
+          "markdown": "### Định nghĩa Tích phân Riemann và Các tổng lũy thừa\n\n- **Bản chất:** Tích phân xác định $\\int_a^b f(x)\\,dx$ là **một con số** xác định bởi giới hạn duy nhất của tổng Riemann khi độ mịn phân hoạch $\\|P\\| = \\max \\Delta x_i \\to 0$, độc lập với cách chọn điểm mẫu $x_i^*$.\n- **Công thức cốt lõi (Định nghĩa & Công thức mút phải):**\n\n$$\\int_a^b f(x)\\,dx = \\lim_{\\|P\\|\\to 0}\\sum_{i=1}^n f(x_i^*)\\Delta x_i = \\lim_{n\\to\\infty}\\sum_{i=1}^n f(a + i\\Delta x)\\Delta x \\qquad \\Big(\\Delta x = \\frac{b-a}{n}\\Big)$$\n\n- **Điều kiện đủ khả tích:** Nếu $f$ **liên tục** trên $[a, b]$, hoặc bị chặn và chỉ có **hữu hạn điểm gián đoạn loại nhảy**, thì $f$ khả tích trên $[a, b]$.\n- **Các tổng lũy thừa dùng để tính trực tiếp giới hạn:**\n\n$$\\sum_{i=1}^n i = \\frac{n(n+1)}{2}, \\qquad \\sum_{i=1}^n i^2 = \\frac{n(n+1)(2n+1)}{6}, \\qquad \\sum_{i=1}^n i^3 = \\left[\\frac{n(n+1)}{2}\\right]^2$$\n\n<details>\n<summary>Xem chứng minh điều kiện đủ khả tích theo tiêu chuẩn Darboux</summary>\n\nVới hàm bị chặn $f$ và phân hoạch $P$, đặt $m_i = \\inf_{[x_{i-1}, x_i]} f$, $M_i = \\sup_{[x_{i-1}, x_i]} f$, lập tổng dưới $L(P) = \\sum m_i\\Delta x_i$ và tổng trên $U(P) = \\sum M_i\\Delta x_i$. Tiêu chuẩn Darboux khẳng định $f$ khả tích khi và chỉ khi với mọi $\\varepsilon > 0$ tồn tại $P$ sao cho $U(P) - L(P) < \\varepsilon$.\n1. **Khi $f$ liên tục trên $[a, b]$:** Hàm liên tục trên đoạn đóng thì **liên tục đều**, nên với $\\varepsilon > 0$ tồn tại $\\delta > 0$ để $|s - t| < \\delta \\implies |f(s)-f(t)| < \\frac{\\varepsilon}{2(b-a)}$. Chọn $P$ có $\\Delta x_i < \\delta \\implies U(P) - L(P) \\le \\frac{\\varepsilon}{2} < \\varepsilon$.\n2. **Khi $f$ có hữu hạn điểm gián đoạn loại nhảy:** Dùng hữu hạn khoảng mở có tổng độ dài dưới $\\frac{\\varepsilon}{4(B+1)}$ (với $|f| \\le B$) bao phủ các điểm nhảy để phần đóng góp nhỏ hơn $\\frac{\\varepsilon}{2}$; trên hữu hạn đoạn đóng liên tục còn lại chọn bước chia đủ mịn sao cho phần đóng góp nhỏ hơn $\\frac{\\varepsilon}{2}$. Tổng hợp được $U(P) - L(P) < \\varepsilon$.\n\n</details>\n\n- **Thuật toán giải nhanh (Chuyển giới hạn tổng thành tích phân xác định):**\n  1. **Tách bước chia $\\Delta x = \\frac{L}{n}$:** Quan sát nhân tử $\\frac{L}{n}$ đứng ngoài dấu tổng để suy ra độ dài đoạn lấy tích phân $b - a = L$.\n  2. **Nhận diện $x_i = a + i\\frac{L}{n}$:** Thay toàn bộ cụm $(a + i\\frac{L}{n})$ (hoặc $\\frac{i L}{n}$ nếu chọn $a = 0$) thành biến $x$ để đọc ra hàm $f(x)$ và cặp cận $[a, b]$.\n  3. **Kiểm tra hai cách viết tương đương:** Ví dụ $\\frac{2}{n}\\cdot \\frac{1}{1 + 2i/n}$ có thể viết thành $\\int_0^2 \\frac{dx}{1+x}$ (chọn $a=0, x_i = \\frac{2i}{n}$) hoặc $\\int_1^3 \\frac{dx}{x}$ (chọn $a=1, x_i = 1 + \\frac{2i}{n}$).\n- **Ví dụ đặc trưng [Mức 2: Tính $\\int_0^3 (x^3 - 6x)\\,dx$ bằng định nghĩa tổng Riemann]:**\n  - Chọn $a = 0, b = 3 \\implies \\Delta x = \\frac{3}{n}$ và $x_i = \\frac{3i}{n}$.\n\n$$\\int_0^3 (x^3 - 6x)\\,dx = \\lim_{n\\to\\infty}\\frac{3}{n}\\sum_{i=1}^n \\left[\\left(\\frac{3i}{n}\\right)^3 - 6\\left(\\frac{3i}{n}\\right)\\right] = \\lim_{n\\to\\infty}\\left[\\frac{81}{n^4}\\left(\\frac{n(n+1)}{2}\\right)^2 - \\frac{54}{n^2}\\cdot\\frac{n(n+1)}{2}\\right] = \\frac{81}{4} - 27 = -\\frac{27}{4}$$\n\n- **Ví dụ đặc trưng [Mức 1: Viết giới hạn dưới dạng tích phân]:** Biểu diễn $\\lim_{n\\to\\infty}\\frac{3}{n}\\sum_{i=1}^n e^{1 + 3i/n}$ thành tích phân xác định.\n  - Chọn $\\Delta x = \\frac{3}{n}$ và $x_i = 1 + \\frac{3i}{n}$ ($i=0 \\to a = 1$, $i=n \\to b = 4$), thu được $\\int_1^4 e^x\\,dx$.\n- **Bẫy hay gặp:** Quên thay $\\Delta x = \\frac{b-a}{n}$ khi tính trực tiếp tổng Riemann (nhất là lúc $b - a \\ne 1$, chẳng hạn $\\Delta x = \\frac{3}{n}$ phải nhân thêm $\\frac{3}{n}$ ra ngoài tổng chứ không phải $\\frac{1}{n}$), hoặc ngộ nhận tổng Riemann luôn dương."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Hai câu trắc nghiệm hay ra nhất ở phần này:** (1) Đổi $\\lim_{n\\to\\infty}\\sum f(a + \\frac{k i}{n})\\frac{k}{n}$ thành $\\int_a^{a+k} f(x)\\,dx$; (2) Tách $\\sum (x_i^3 + x_i\\sin x_i)\\Delta x_i$ trên $[0, \\pi]$ thành $\\int_0^\\pi (x^3 + x\\sin x)\\,dx$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-5-1-limit-int",
+          "question": "Giới hạn $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{3}{n}\\sqrt{1 + \\frac{3i}{n}}$ biểu diễn tích phân xác định nào trên đoạn $[0, 3]$ và trên đoạn $[1, 4]$?",
+          "hint": "Thử hai lựa chọn $x_i = \\frac{3i}{n}$ (trên $[0,3]$) và $x_i = 1 + \\frac{3i}{n}$ (trên $[1,4]$).",
+          "answerMarkdown": "Bằng hai tích phân cho cùng giá trị: $\\int_0^3 \\sqrt{1 + x}\\,dx$ (với $a = 0, x_i = \\frac{3i}{n}$) hoặc $\\int_1^4 \\sqrt{x}\\,dx$ (với $a = 1, x_i = 1 + \\frac{3i}{n}$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Các loại tổng xấp xỉ tích phân",
+    "columns": [
+      "Ký hiệu",
+      "Điểm lấy mẫu trên [xᵢ₋₁, xᵢ]",
+      "So sánh với tích phân (f tăng / f giảm)"
+    ],
+    "rows": [
+      [
+        "**Tổng mút trái $L_n$**",
+        "Đầu mút trái $x_{i-1} = a + (i-1)\\Delta x$.",
+        "Hàm tăng: $L_n \\le \\int_a^b f$; Hàm giảm: $L_n \\ge \\int_a^b f$."
+      ],
+      [
+        "**Tổng mút phải $R_n$**",
+        "Đầu mút phải $x_i = a + i\\Delta x$.",
+        "Hàm tăng: $R_n \\ge \\int_a^b f$; Hàm giảm: $R_n \\le \\int_a^b f$."
+      ],
+      [
+        "**Tổng trung điểm $M_n$**",
+        "Trung điểm $\\bar{x}_i = \\frac{x_{i-1} + x_i}{2}$.",
+        "Thường sát giá trị tích phân nhất vì bù trừ sai số trên từng đoạn con."
+      ]
+    ]
+  }
+}

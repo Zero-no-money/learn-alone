@@ -1,0 +1,231 @@
+{
+  "subjectId": "giai-tich-1",
+  "chapterId": "mat1041-gt1-ch5",
+  "exercises": [
+    {
+      "id": "gt1-ch5-ex1",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 1: Chặn trên và chặn dưới quãng đường vận động viên trong 3 giây đầu",
+      "problem": "Tốc độ của một vận động viên tăng đều trong ba giây đầu tiên của một cuộc đua. Tốc độ của cô ấy trong các khoảng thời gian nửa giây được đưa ra trong bảng sau:\n\n| $t\\text{ (s)}$ | $0$ | $0.5$ | $1.0$ | $1.5$ | $2.0$ | $2.5$ | $3.0$ |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| $v\\text{ (ft/s)}$ | $0$ | $6.2$ | $10.8$ | $14.9$ | $18.1$ | $19.4$ | $20.2$ |\n\nTìm các chặn trên và dưới cho khoảng cách mà cô ấy đã di chuyển trong ba giây này.",
+      "hint": "Vì tốc độ tăng đều trên $[0, 3]$, tổng mút trái $L_6$ cho **chặn dưới** và tổng mút phải $R_6$ cho **chặn trên**, với độ dài mỗi khoảng thời gian $\\Delta t = 0.5\\text{ s}$.",
+      "solution": "**Bước 1 (Xác định bước chia và tính đơn điệu):**\n- Chia đoạn $[0, 3]$ thành $n = 6$ khoảng đều nhau có độ dài $\\Delta t = 0.5\\text{ s}$.\n- Do $v(t)$ tăng đều nên trên mỗi khoảng con $[t_{i-1}, t_i]$, vận tốc nhỏ nhất tại $t_{i-1}$ (mút trái) và lớn nhất tại $t_i$ (mút phải).\n\n**Bước 2 (Tính chặn dưới bằng tổng mút trái $L_6$):**\n$$L_6 = \\Delta t\\big[v(0) + v(0.5) + v(1.0) + v(1.5) + v(2.0) + v(2.5)\\big]$$\n$$L_6 = 0.5 \\times (0 + 6.2 + 10.8 + 14.9 + 18.1 + 19.4) = 0.5 \\times 69.4 = 34.7\\text{ ft}$$\n\n**Bước 3 (Tính chặn trên bằng tổng mút phải $R_6$):**\n$$R_6 = \\Delta t\\big[v(0.5) + v(1.0) + v(1.5) + v(2.0) + v(2.5) + v(3.0)\\big]$$\n$$R_6 = 0.5 \\times (6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2) = 0.5 \\times 89.6 = 44.8\\text{ ft}$$\n\n**Kết luận:** Quãng đường vận động viên di chuyển trong $3$ giây đầu nằm giữa **$34.7\\text{ ft}$** và **$44.8\\text{ ft}$**.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "left-right-sums",
+        "riemann-sum",
+        "total-distance"
+      ],
+      "relatedLessonId": "01-riemann-sums-definite-integral",
+      "relatedSectionId": "sec-5-1-riemann-area"
+    },
+    {
+      "id": "gt1-ch5-ex2",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 2: Ước tính quãng đường xe đang phanh từ đồ thị vận tốc",
+      "problem": "Đồ thị vận tốc $v(t)$ (đơn vị $\\text{ft/s}$) của một chiếc xe đang phanh từ $t = 0$ đến $t = 6$ giây được cho trên lưới tọa độ với các điểm đọc tại mỗi giây lần lượt xấp xỉ: $v(0) \\approx 54$, $v(1) \\approx 43$, $v(2) \\approx 33$, $v(3) \\approx 24$, $v(4) \\approx 16$, $v(5) \\approx 9$, $v(6) \\approx 4$. Sử dụng đồ thị này để ước tính khoảng cách mà chiếc xe di chuyển trong khi phanh.",
+      "hint": "Vì đường cong $v(t)$ đi xuống (hàm giảm) trên $[0, 6]$ với $\\Delta t = 1\\text{ s}$, hãy tính tổng mút trái $L_6$ (chặn trên), tổng mút phải $R_6$ (chặn dưới), và lấy trung bình cộng (Quy tắc Hình thang $T_6$) làm giá trị ước lượng chính.",
+      "solution": "**Bước 1 (Chia khoảng và đọc giá trị tại các nút $t = 0, 1, 2, 3, 4, 5, 6$):**\n- Chọn $n = 6$ khoảng đều nhau trên $[0, 6]$ có $\\Delta t = 1\\text{ s}$.\n- Đọc giá trị từ đồ thị giảm ngặt $v(t)$:\n  $v(0) \\approx 54$, $v(1) \\approx 43$, $v(2) \\approx 33$, $v(3) \\approx 24$, $v(4) \\approx 16$, $v(5) \\approx 9$, $v(6) \\approx 4\\text{ (ft/s)}$.\n\n**Bước 2 (Tính chặn trên $L_6$ và chặn dưới $R_6$):**\n- Vì $v(t)$ **giảm** trên $[0, 6]$, mút trái cho ước lượng trên và mút phải cho ước lượng dưới:\n$$L_6 = 1 \\times (54 + 43 + 33 + 24 + 16 + 9) = 179\\text{ ft}$$\n$$R_6 = 1 \\times (43 + 33 + 24 + 16 + 9 + 4) = 129\\text{ ft}$$\n\n**Bước 3 (Ước lượng quãng đường theo trung bình $L_6$ và $R_6$):**\n$$d \\approx \\frac{L_6 + R_6}{2} = \\frac{179 + 129}{2} = 154\\text{ ft}$$\n\n**Kết luận:** Quãng đường xe di chuyển trong $6$ giây phanh nằm trong khoảng $[129, 179]\\text{ ft}$, ước lượng tốt khoảng **$154\\text{ ft}$** (hoặc $150\\text{–}155\\text{ ft}$ tùy sai số đọc lưới đồ thị).",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "riemann-sum",
+        "area-problem",
+        "total-distance"
+      ],
+      "relatedLessonId": "01-riemann-sums-definite-integral",
+      "relatedSectionId": "sec-5-1-riemann-area"
+    },
+    {
+      "id": "gt1-ch5-ex3",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 3: Xác định miền có diện tích bằng giới hạn tổng Riemann (a–d)",
+      "problem": "Xác định một miền phẳng có diện tích bằng với mỗi giới hạn sau:\n\n- **(a)** $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{1}{n}\\left(\\frac{i}{n}\\right)^3$\n- **(b)** $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{2}{n}\\cdot \\frac{1}{1 + (2i/n)}$\n- **(c)** $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{3}{n}\\sqrt{1 + \\frac{3i}{n}}$\n- **(d)** $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{\\pi}{4n}\\tan\\left(\\frac{i\\pi}{4n}\\right)$",
+      "hint": "Nhận diện bề rộng khoảng chia $\\Delta x = \\frac{b-a}{n}$ và điểm mút phải $x_i = a + i\\Delta x$ trong mỗi tổng $\\lim_{n\\to\\infty}\\sum f(x_i)\\Delta x = \\int_a^b f(x)\\,dx$.",
+      "solution": "**(a)** Chọn $\\Delta x = \\frac{1}{n}$ và $x_i = \\frac{i}{n}$ trên $[0, 1]$:\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{1}{n}\\left(\\frac{i}{n}\\right)^3 = \\int_0^1 x^3\\,dx.$$\nMiền cần tìm nằm dưới đường cong $y = x^3$, phía trên trục $Ox$, từ $x = 0$ đến $x = 1$.\n\n**(b)** Chọn $\\Delta x = \\frac{2}{n}$ và $x_i = \\frac{2i}{n}$ trên $[0, 2]$ (hoặc $x_i = 1 + \\frac{2i}{n}$ trên $[1, 3]$):\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{2}{n}\\cdot \\frac{1}{1 + 2i/n} = \\int_0^2 \\frac{1}{1 + x}\\,dx = \\int_1^3 \\frac{1}{x}\\,dx.$$\nMiền nằm dưới đường cong $y = \\frac{1}{1+x}$ trên đoạn $[0, 2]$ (tương đương miền dưới $y = \\frac{1}{x}$ trên đoạn $[1, 3]$).\n\n**(c)** Chọn $\\Delta x = \\frac{3}{n}$ và $x_i = \\frac{3i}{n}$ trên $[0, 3]$ (hoặc $x_i = 1 + \\frac{3i}{n}$ trên $[1, 4]$):\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{3}{n}\\sqrt{1 + \\frac{3i}{n}} = \\int_0^3 \\sqrt{1 + x}\\,dx = \\int_1^4 \\sqrt{x}\\,dx.$$\nMiền nằm dưới đường cong $y = \\sqrt{1 + x}$ trên $[0, 3]$ (hoặc dưới $y = \\sqrt{x}$ trên $[1, 4]$).\n\n**(d)** Chọn $\\Delta x = \\frac{\\pi}{4n}$ và $x_i = \\frac{i\\pi}{4n}$ trên $[0, \\frac{\\pi}{4}]$:\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{\\pi}{4n}\\tan\\left(\\frac{i\\pi}{4n}\\right) = \\int_0^{\\pi/4}\\tan x\\,dx.$$\nMiền nằm dưới đồ thị $y = \\tan x$, phía trên trục $Ox$, từ $x = 0$ đến $x = \\frac{\\pi}{4}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "riemann-sum",
+        "definite-integral"
+      ],
+      "relatedLessonId": "01-riemann-sums-definite-integral",
+      "relatedSectionId": "sec-5-1-definite-riemann-limit"
+    },
+    {
+      "id": "gt1-ch5-ex4",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 4: Tính tích phân xác định qua diện tích hình học & trị tuyệt đối (a–f)",
+      "problem": "Tính các tích phân sau:\n\n- **(a)** $\\int_{-2}^5 (10 - 5x)\\,dx$\n- **(b)** $\\int_{-1}^3 (2x - 1)\\,dx$\n- **(c)** $\\int_{-4}^3 \\frac{1}{2}|x|\\,dx$\n- **(d)** $\\int_0^1 |2x - 1|\\,dx$\n- **(e)** $\\int_{-3}^0 \\big(1 + \\sqrt{9 - x^2}\\big)\\,dx$\n- **(f)** $\\int_{-4}^4 \\big(2x - \\sqrt{16 - x^2}\\big)\\,dx$",
+      "hint": "Có thể tính nhanh bằng diện tích hình học (tam giác, hình chữ nhật, phần tư/nửa hình tròn) hoặc tách cận tại điểm biểu thức trong trị tuyệt đối bằng $0$.",
+      "solution": "**(a)** Diện tích có dấu hoặc nguyên hàm trên $[-2, 5]$:\n$$\\int_{-2}^5 (10 - 5x)\\,dx = \\left[10x - \\frac{5}{2}x^2\\right]_{-2}^5 = \\left(50 - \\frac{125}{2}\\right) - \\left(-20 - 10\\right) = -\\frac{25}{2} + 30 = \\frac{35}{2}.$$\n\n**(b)** Trên $[-1, 3]$:\n$$\\int_{-1}^3 (2x - 1)\\,dx = \\Big[x^2 - x\\Big]_{-1}^3 = (9 - 3) - (1 + 1) = 4.$$\n\n**(c)** Tách tại $x = 0$ (nơi $|x|$ đổi dấu):\n$$\\int_{-4}^3 \\frac{1}{2}|x|\\,dx = \\frac{1}{2}\\left(\\int_{-4}^0 (-x)\\,dx + \\int_0^3 x\\,dx\\right) = \\frac{1}{2}\\left(\\frac{16}{2} + \\frac{9}{2}\\right) = \\frac{25}{4}.$$\n\n**(d)** Giải $2x - 1 = 0 \\iff x = \\frac{1}{2} \\in (0, 1)$, tách hai đoạn:\n$$\\int_0^1 |2x - 1|\\,dx = \\int_0^{1/2} (1 - 2x)\\,dx + \\int_{1/2}^1 (2x - 1)\\,dx = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}.$$\n\n**(e)** Tách hàm hằng $1$ và $1/4$ đường tròn $y = \\sqrt{9 - x^2}$ ($r = 3$, phần tư II):\n$$\\int_{-3}^0 1\\,dx + \\int_{-3}^0 \\sqrt{9 - x^2}\\,dx = 3 + \\frac{1}{4}\\pi(3^2) = 3 + \\frac{9\\pi}{4}.$$\n\n**(f)** Trên $[-4, 4]$, hàm $2x$ là hàm lẻ nên $\\int_{-4}^4 2x\\,dx = 0$; phần $\\int_{-4}^4 \\sqrt{16 - x^2}\\,dx$ là nửa hình tròn bán kính $r = 4$ có diện tích $\\frac{1}{2}\\pi(4^2) = 8\\pi$:\n$$\\int_{-4}^4 \\big(2x - \\sqrt{16 - x^2}\\big)\\,dx = 0 - 8\\pi = -8\\pi.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "signed-area",
+        "geometric-integral",
+        "even-odd-symmetry"
+      ],
+      "relatedLessonId": "02-properties-bounds-geometry",
+      "relatedSectionId": "sec-5-2-linearity-geometry"
+    },
+    {
+      "id": "gt1-ch5-ex5",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 5: Tích phân hàm cho bởi hai biểu thức tách tại x = 3",
+      "problem": "Tính tích phân $\\int_0^5 f(x)\\,dx$ với:\n$$f(x) = \\begin{cases} 3 & \\text{nếu } x < 3, \\\\ x & \\text{nếu } x \\ge 3. \\end{cases}$$",
+      "hint": "Dùng tính chất cộng tích phân trên hai khoảng liền kề để tách tại điểm chuyển công thức $x = 3$: $\\int_0^5 f(x)\\,dx = \\int_0^3 f(x)\\,dx + \\int_3^5 f(x)\\,dx$.",
+      "solution": "**Bước 1 (Tách tích phân tại điểm đổi công thức $x = 3$):**\n$$\\int_0^5 f(x)\\,dx = \\int_0^3 f(x)\\,dx + \\int_3^5 f(x)\\,dx = \\int_0^3 3\\,dx + \\int_3^5 x\\,dx$$\n\n**Bước 2 (Tính từng tích phân con):**\n- $\\int_0^3 3\\,dx = 3 \\times (3 - 0) = 9$.\n- $\\int_3^5 x\\,dx = \\left[\\frac{x^2}{2}\\right]_3^5 = \\frac{25}{2} - \\frac{9}{2} = 8$.\n\n**Đáp số:** $\\int_0^5 f(x)\\,dx = 9 + 8 = 17$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "integral-properties",
+        "newton-leibniz"
+      ],
+      "relatedLessonId": "02-properties-bounds-geometry",
+      "relatedSectionId": "sec-5-2-linearity-geometry"
+    },
+    {
+      "id": "gt1-ch5-ex6",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 6: Tính đạo hàm của hàm tích lũy bằng Định lý Cơ bản Phần 1 (a–h)",
+      "problem": "Tính đạo hàm của các hàm số sau:\n\n- **(a)** $g(x) = \\int_0^x \\sqrt{t + t^3}\\,dt$\n- **(b)** $g(x) = \\int_1^x \\ln(1 + t^2)\\,dt$\n- **(c)** $g(w) = \\int_0^w \\sin(1 + t^3)\\,dt$\n- **(d)** $h(u) = \\int_0^u \\frac{\\sqrt{t}}{t + 1}\\,dt$\n- **(e)** $F(x) = \\int_x^0 \\sqrt{1 + \\sec t}\\,dt$\n- **(f)** $A(w) = \\int_w^{-1} e^{t + t^2}\\,dt$\n- **(g)** $h(x) = \\int_1^{e^x} \\ln t\\,dt$\n- **(h)** $h(x) = \\int_1^{\\sqrt{x}} \\frac{z^2}{z^4 + 1}\\,dz$",
+      "hint": "Áp dụng $\\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)$. Ở (e), (f) nhớ đổi dấu khi đảo cận biến lên trên; ở (g), (h) nhân thêm đạo hàm của cận trên theo quy tắc dây chuyền.",
+      "solution": "**(a)** $g'(x) = \\sqrt{x + x^3}$.\n\n**(b)** $g'(x) = \\ln(1 + x^2)$.\n\n**(c)** $g'(w) = \\sin(1 + w^3)$.\n\n**(d)** $h'(u) = \\frac{\\sqrt{u}}{u + 1}$ ($u > 0$).\n\n**(e)** Đảo cận $F(x) = -\\int_0^x \\sqrt{1 + \\sec t}\\,dt \\implies F'(x) = -\\sqrt{1 + \\sec x}$.\n\n**(f)** Đảo cận $A(w) = -\\int_{-1}^w e^{t + t^2}\\,dt \\implies A'(w) = -e^{w + w^2}$.\n\n**(g)** Áp dụng quy tắc dây chuyền với $u = e^x$ ($u' = e^x$):\n$$h'(x) = \\ln(e^x)\\cdot(e^x)' = x e^x.$$\n\n**(h)** Áp dụng quy tắc dây chuyền với $u = \\sqrt{x}$ ($u' = \\frac{1}{2\\sqrt{x}}$, $x > 0$):\n$$h'(x) = \\frac{(\\sqrt{x})^2}{(\\sqrt{x})^4 + 1}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{x}{x^2 + 1}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{\\sqrt{x}}{2(x^2 + 1)}.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "ftc1",
+        "variable-limits"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc1-variable-limits"
+    },
+    {
+      "id": "gt1-ch5-ex7",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 7: Tính tích phân xác định bằng công thức Newton–Leibniz (a–p)",
+      "problem": "Tính các tích phân xác định sau:\n\n- **(a)** $\\int_1^3 (x^2 + 2x - 4)\\,dx$\n- **(b)** $\\int_{-1}^1 x^{100}\\,dx$\n- **(c)** $\\int_0^2 \\left(\\frac{4}{5}t^3 - \\frac{3}{4}t^2 + \\frac{2}{5}t\\right)dt$\n- **(d)** $\\int_0^1 (1 - 8v^3 + 16v^7)\\,dv$\n- **(e)** $\\int_1^9 \\sqrt{x}\\,dx$\n- **(f)** $\\int_1^8 x^{-2/3}\\,dx$\n- **(g)** $\\int_0^4 (t^2 + t^{3/2})\\,dt$\n- **(h)** $\\int_1^3 \\left(\\frac{1}{z^2} + \\frac{1}{z^3}\\right)dz$\n- **(i)** $\\int_{\\pi/2}^0 \\cos\\theta\\,d\\theta$\n- **(j)** $\\int_{-5}^5 e^x\\,dx$\n- **(k)** $\\int_0^1 (u + 2)(u - 3)\\,du$\n- **(l)** $\\int_0^4 (4 - t)\\sqrt{t}\\,dt$\n- **(m)** $\\int_1^4 \\frac{2 + x^2}{\\sqrt{x}}\\,dx$\n- **(n)** $\\int_{-1}^2 (3u - 2)(u + 1)\\,du$\n- **(o)** $\\int_1^3 \\left(2x + \\frac{1}{x}\\right)dx$\n- **(p)** $\\int_5^5 \\sqrt{t^2 + \\sin t}\\,dt$",
+      "hint": "Khai triển các tích (k, n) và chia từng số hạng cho $\\sqrt{x}$ ở (l, m) về dạng lũy thừa $x^\\alpha$ rồi dùng công thức Newton–Leibniz. Ở câu (p), hai cận trùng nhau $a = b = 5$.",
+      "solution": "**(a)** $\\left[\\frac{x^3}{3} + x^2 - 4x\\right]_1^3 = (9 + 9 - 12) - \\left(\\frac{1}{3} + 1 - 4\\right) = 6 - \\left(-\\frac{8}{3}\\right) = \\frac{26}{3}$.\n\n**(b)** $\\left[\\frac{x^{101}}{101}\\right]_{-1}^1 = \\frac{1}{101} - \\left(-\\frac{1}{101}\\right) = \\frac{2}{101}$.\n\n**(c)** $\\left[\\frac{1}{5}t^4 - \\frac{1}{4}t^3 + \\frac{1}{5}t^2\\right]_0^2 = \\frac{16}{5} - 2 + \\frac{4}{5} = 2$.\n\n**(d)** $\\Big[v - 2v^4 + 2v^8\\Big]_0^1 = 1 - 2 + 2 = 1$.\n\n**(e)** $\\left[\\frac{2}{3}x^{3/2}\\right]_1^9 = \\frac{2}{3}(27 - 1) = \\frac{52}{3}$.\n\n**(f)** $\\Big[3x^{1/3}\\Big]_1^8 = 3(2 - 1) = 3$.\n\n**(g)** $\\left[\\frac{t^3}{3} + \\frac{2}{5}t^{5/2}\\right]_0^4 = \\frac{64}{3} + \\frac{64}{5} = \\frac{512}{15}$.\n\n**(h)** $\\left[-\\frac{1}{z} - \\frac{1}{2z^2}\\right]_1^3 = \\left(-\\frac{1}{3} - \\frac{1}{18}\\right) - \\left(-1 - \\frac{1}{2}\\right) = -\\frac{7}{18} + \\frac{3}{2} = \\frac{10}{9}$.\n\n**(i)** $\\Big[\\sin\\theta\\Big]_{\\pi/2}^0 = \\sin 0 - \\sin\\left(\\frac{\\pi}{2}\\right) = -1$.\n\n**(j)** $\\Big[e^x\\Big]_{-5}^5 = e^5 - e^{-5}$.\n\n**(k)** Khai triển $(u+2)(u-3) = u^2 - u - 6$:\n$$\\left[\\frac{u^3}{3} - \\frac{u^2}{2} - 6u\\right]_0^1 = \\frac{1}{3} - \\frac{1}{2} - 6 = -\\frac{37}{6}.$$\n\n**(l)** Khai triển $(4 - t)\\sqrt{t} = 4t^{1/2} - t^{3/2}$:\n$$\\left[\\frac{8}{3}t^{3/2} - \\frac{2}{5}t^{5/2}\\right]_0^4 = \\frac{64}{3} - \\frac{64}{5} = \\frac{128}{15}.$$\n\n**(m)** Chia từng số hạng cho $\\sqrt{x}$: $2x^{-1/2} + x^{3/2}$:\n$$\\left[4\\sqrt{x} + \\frac{2}{5}x^{5/2}\\right]_1^4 = \\left(8 + \\frac{64}{5}\\right) - \\left(4 + \\frac{2}{5}\\right) = 4 + \\frac{62}{5} = \\frac{82}{5}.$$\n\n**(n)** Khai triển $(3u-2)(u+1) = 3u^2 + u - 2$:\n$$\\left[u^3 + \\frac{u^2}{2} - 2u\\right]_{-1}^2 = (8 + 2 - 4) - \\left(-1 + \\frac{1}{2} + 2\\right) = 6 - \\frac{3}{2} = \\frac{9}{2}.$$\n\n**(o)** $\\Big[x^2 + \\ln|x|\\Big]_1^3 = (9 + \\ln 3) - (1 + 0) = 8 + \\ln 3$.\n\n**(p)** Hai cận bằng nhau $a = b = 5 \\implies \\int_5^5 \\sqrt{t^2 + \\sin t}\\,dt = 0$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "newton-leibniz",
+        "algebraic-simplification"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc2-newton-leibniz"
+    },
+    {
+      "id": "gt1-ch5-ex8",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 8: Phân tích lỗi sai vi phạm điều kiện Newton–Leibniz (a–d)",
+      "problem": "Có gì sai trong các phương trình sau?\n\n- **(a)** $\\int_{-2}^1 x^{-4}\\,dx = \\left.\\frac{x^{-3}}{-3}\\right|_{-2}^1 = -\\frac{3}{8}$\n- **(b)** $\\int_{-1}^2 \\frac{4}{x^3}\\,dx = \\left.-\\frac{2}{x^2}\\right|_{-1}^2 = \\frac{3}{2}$\n- **(c)** $\\int_{\\pi/3}^\\pi \\sec\\theta\\tan\\theta\\,d\\theta = \\left.\\sec\\theta\\right|_{\\pi/3}^\\pi = -3$\n- **(d)** $\\int_0^\\pi \\sec^2 x\\,dx = \\left.\\tan x\\right|_0^\\pi = 0$",
+      "hint": "Công thức Newton–Leibniz chỉ áp dụng khi hàm dưới dấu tích phân **liên tục** trên toàn bộ đoạn lấy tích phân. Kiểm tra xem bên trong mỗi đoạn có điểm làm mẫu số bằng $0$ hay không!",
+      "solution": "Tất cả 4 phương trình đều **SAI** vì đã áp dụng thẳng công thức Newton–Leibniz qua một **điểm gián đoạn vô hạn (tiệm cận đứng)** nằm bên trong đoạn lấy tích phân:\n\n- **(a)** Hàm $f(x) = x^{-4} = \\frac{1}{x^4}$ không xác định và tiến ra $+\\infty$ tại **$x = 0 \\in (-2, 1)$**. Hơn nữa $x^{-4} > 0$ không thể cho tích phân bằng $-\\frac{3}{8} < 0$; tích phân suy rộng thực chất phân kỳ ra $+\\infty$.\n- **(b)** Hàm $f(x) = \\frac{4}{x^3}$ có gián đoạn vô hạn tại **$x = 0 \\in (-1, 2)$**; cả hai tích phân suy rộng $\\int_{-1}^0$ và $\\int_0^2$ đều phân kỳ.\n- **(c)** Hàm $\\sec\\theta\\tan\\theta = \\frac{\\sin\\theta}{\\cos^2\\theta}$ không xác định và gián đoạn vô hạn tại **$\\theta = \\frac{\\pi}{2} \\in (\\frac{\\pi}{3}, \\pi)$** (vì $\\cos\\frac{\\pi}{2} = 0$).\n- **(d)** Hàm $\\sec^2 x = \\frac{1}{\\cos^2 x}$ có tiệm cận đứng tại **$x = \\frac{\\pi}{2} \\in (0, \\pi)$** (và $\\sec^2 x \\ge 1 > 0$ không thể có tích phân bằng $0$; tích phân này phân kỳ ra $+\\infty$).",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "discontinuity-trap",
+        "newton-leibniz"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc2-newton-leibniz"
+    },
+    {
+      "id": "gt1-ch5-ex9",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 9: Đạo hàm của tích phân khi cả hai cận chứa biến (a–e)",
+      "problem": "Tìm đạo hàm của hàm số đã cho:\n\n- **(a)** $g(x) = \\int_{2x}^{3x} \\frac{u^2 - 1}{u^2 + 1}\\,du$\n- **(b)** $g(x) = \\int_{1 - 2x}^{1 + 2x} t\\sin t\\,dt$\n- **(c)** $F(x) = \\int_x^{x^2} e^{t^2}\\,dt$\n- **(d)** $F(x) = \\int_{\\sqrt{x}}^{2x} \\arctan t\\,dt$\n- **(e)** $y = \\int_{\\cos x}^{\\sin x} \\ln(1 + 2v)\\,dv$",
+      "hint": "Tách tại một hằng số $c$ nằm trong miền liên tục: $\\int_{h(x)}^{g(x)} f(t)\\,dt = \\int_c^{g(x)} f(t)\\,dt - \\int_c^{h(x)} f(t)\\,dt$, suy ra đạo hàm bằng $f(g(x))g'(x) - f(h(x))h'(x)$.",
+      "solution": "**(a)** Tách $\\int_{2x}^{3x} = \\int_0^{3x} - \\int_0^{2x}$, với $f(u) = \\frac{u^2-1}{u^2+1}$:\n$$g'(x) = \\frac{(3x)^2 - 1}{(3x)^2 + 1}\\cdot 3 - \\frac{(2x)^2 - 1}{(2x)^2 + 1}\\cdot 2 = \\frac{27x^2 - 3}{9x^2 + 1} - \\frac{8x^2 - 2}{4x^2 + 1}.$$\n\n**(b)** Đặt $g(x) = \\int_0^{1+2x} t\\sin t\\,dt - \\int_0^{1-2x} t\\sin t\\,dt$:\n$$g'(x) = (1+2x)\\sin(1+2x)\\cdot 2 - (1-2x)\\sin(1-2x)\\cdot(-2) = 2(1+2x)\\sin(1+2x) + 2(1-2x)\\sin(1-2x).$$\n\n**(c)** Với $h(x) = x$, $g(x) = x^2$:\n$$F'(x) = e^{(x^2)^2}\\cdot 2x - e^{x^2}\\cdot 1 = 2x e^{x^4} - e^{x^2}.$$\n\n**(d)** Với $x > 0$, $h(x) = \\sqrt{x} \\implies h'(x) = \\frac{1}{2\\sqrt{x}}$ và $g(x) = 2x \\implies g'(x) = 2$:\n$$F'(x) = 2\\arctan(2x) - \\frac{\\arctan(\\sqrt{x})}{2\\sqrt{x}}.$$\n\n**(e)** Trên miền có $1 + 2\\sin x > 0$ và $1 + 2\\cos x > 0$:\n$$y' = \\ln(1 + 2\\sin x)\\cdot(\\sin x)' - \\ln(1 + 2\\cos x)\\cdot(\\cos x)' = \\cos x\\ln(1 + 2\\sin x) + \\sin x\\ln(1 + 2\\cos x).$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "ftc1",
+        "variable-limits"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc1-variable-limits"
+    },
+    {
+      "id": "gt1-ch5-ex10",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 10: Tính tích phân xác định bằng Đổi biến & Đối xứng (a–p)",
+      "problem": "Tính các tích phân sau:\n\n- **(a)** $\\int_0^1 \\cos\\left(\\frac{\\pi t}{2}\\right)dt$\n- **(b)** $\\int_0^1 (3t - 1)^{50}\\,dt$\n- **(c)** $\\int_0^1 \\sqrt[3]{1 + 7x}\\,dx$\n- **(d)** $\\int_{\\pi/3}^{2\\pi/3} \\csc^2\\left(\\frac{1}{2}t\\right)dt$\n- **(e)** $\\int_0^{\\pi/6} \\frac{\\sin t}{\\cos^2 t}\\,dt$\n- **(f)** $\\int_1^4 \\frac{\\sqrt{2 + \\sqrt{x}}}{\\sqrt{x}}\\,dx$\n- **(g)** $\\int_1^2 \\frac{e^{1/x}}{x^2}\\,dx$\n- **(h)** $\\int_0^1 \\frac{e^x}{1 + e^{2x}}\\,dx$\n- **(i)** $\\int_{-\\pi/4}^{\\pi/4} \\big(x^3 + x^4\\tan x\\big)\\,dx$\n- **(j)** $\\int_0^{\\pi/2} \\cos x\\sin(\\sin x)\\,dx$\n- **(k)** $\\int_0^{13} \\frac{dx}{\\sqrt[3]{(1 + 2x)^2}}$\n- **(l)** $\\int_0^a x\\sqrt{a^2 - x^2}\\,dx$ ($a > 0$)\n- **(m)** $\\int_0^a x\\sqrt{x^2 + a^2}\\,dx$ ($a > 0$)\n- **(n)** $\\int_{-\\pi/3}^{\\pi/3} x^4\\sin x\\,dx$\n- **(o)** $\\int_1^2 x\\sqrt{x - 1}\\,dx$\n- **(p)** $\\int_0^4 \\frac{x}{\\sqrt{1 + 2x}}\\,dx$",
+      "hint": "Mọi câu trên đều giải gọn bằng đổi biến $u = g(x)$ (nhớ đổi cả hai cận) hoặc kiểm tra tính lẻ trên đoạn đối xứng $[-a, a]$ ở câu (i) và (n). Với câu (o), (p), đặt $u = x - 1$ hoặc $u = \\sqrt{1 + 2x}$ để khử căn.",
+      "solution": "**(a)** Đặt $u = \\frac{\\pi t}{2}$ ($0 \\to \\frac{\\pi}{2}$): $\\frac{2}{\\pi}\\int_0^{\\pi/2}\\cos u\\,du = \\frac{2}{\\pi}$.\n\n**(b)** Đặt $u = 3t - 1$ ($t=0 \\to -1$, $t=1 \\to 2$):\n$$\\frac{1}{3}\\int_{-1}^2 u^{50}\\,du = \\frac{2^{51} - (-1)^{51}}{153} = \\frac{2^{51} + 1}{153}.$$\n\n**(c)** Đặt $u = 1 + 7x$ ($1 \\to 8$):\n$$\\frac{1}{7}\\int_1^8 u^{1/3}\\,du = \\frac{1}{7}\\cdot\\frac{3}{4}\\big[u^{4/3}\\big]_1^8 = \\frac{3}{28}(16 - 1) = \\frac{45}{28}.$$\n\n**(d)** Đặt $u = \\frac{t}{2}$ ($\\frac{\\pi}{6} \\to \\frac{\\pi}{3}$):\n$$2\\int_{\\pi/6}^{\\pi/3}\\csc^2 u\\,du = 2\\Big[-\\cot u\\Big]_{\\pi/6}^{\\pi/3} = 2\\left(\\sqrt{3} - \\frac{1}{\\sqrt{3}}\\right) = \\frac{4}{\\sqrt{3}}.$$\n\n**(e)** Đặt $u = \\cos t$ ($1 \\to \\frac{\\sqrt{3}}{2}$):\n$$\\int_{\\sqrt{3}/2}^1 \\frac{du}{u^2} = \\left[-\\frac{1}{u}\\right]_{\\sqrt{3}/2}^1 = \\frac{2}{\\sqrt{3}} - 1.$$\n\n**(f)** Đặt $u = 2 + \\sqrt{x} \\implies du = \\frac{dx}{2\\sqrt{x}}$ ($x=1 \\to u=3$, $x=4 \\to u=4$):\n$$2\\int_3^4 \\sqrt{u}\\,du = \\frac{4}{3}\\big(4^{3/2} - 3^{3/2}\\big) = \\frac{4}{3}(8 - 3\\sqrt{3}).$$\n\n**(g)** Đặt $u = \\frac{1}{x} \\implies du = -\\frac{dx}{x^2}$ ($1 \\to \\frac{1}{2}$):\n$$\\int_{1/2}^1 e^u\\,du = e - \\sqrt{e}.$$\n\n**(h)** Đặt $u = e^x \\implies du = e^x\\,dx$ ($1 \\to e$):\n$$\\int_1^e \\frac{du}{1 + u^2} = \\arctan e - \\frac{\\pi}{4}.$$\n\n**(i)** Hàm $f(x) = x^3 + x^4\\tan x$ liên tục và lẻ trên $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$ $\\implies \\int_{-\\pi/4}^{\\pi/4} f(x)\\,dx = 0$.\n\n**(j)** Đặt $u = \\sin x$ ($0 \\to 1$):\n$$\\int_0^1 \\sin u\\,du = \\Big[-\\cos u\\Big]_0^1 = 1 - \\cos 1.$$\n\n**(k)** Đặt $u = 1 + 2x$ ($1 \\to 27$):\n$$\\frac{1}{2}\\int_1^{27} u^{-2/3}\\,du = \\frac{3}{2}\\big[u^{1/3}\\big]_1^{27} = \\frac{3}{2}(3 - 1) = 3.$$\n\n**(l)** Đặt $u = a^2 - x^2$ ($a^2 \\to 0$):\n$$\\frac{1}{2}\\int_0^{a^2}\\sqrt{u}\\,du = \\frac{1}{3}\\big[u^{3/2}\\big]_0^{a^2} = \\frac{a^3}{3}.$$\n\n**(m)** Đặt $u = x^2 + a^2$ ($a^2 \\to 2a^2$):\n$$\\frac{1}{2}\\int_{a^2}^{2a^2}\\sqrt{u}\\,du = \\frac{1}{3}\\big((2a^2)^{3/2} - a^3\\big) = \\frac{2\\sqrt{2} - 1}{3}a^3.$$\n\n**(n)** Hàm $x^4\\sin x$ liên tục và lẻ trên $[-\\frac{\\pi}{3}, \\frac{\\pi}{3}]$ $\\implies \\int_{-\\pi/3}^{\\pi/3} x^4\\sin x\\,dx = 0$.\n\n**(o)** Đặt $u = x - 1 \\implies x = u + 1$ ($0 \\to 1$):\n$$\\int_0^1 (u+1)\\sqrt{u}\\,du = \\left[\\frac{2}{5}u^{5/2} + \\frac{2}{3}u^{3/2}\\right]_0^1 = \\frac{2}{5} + \\frac{2}{3} = \\frac{16}{15}.$$\n\n**(p)** Đặt $u = \\sqrt{1 + 2x} \\implies x = \\frac{u^2 - 1}{2},\\ dx = u\\,du$ ($x=0 \\to u=1$; $x=4 \\to u=3$):\n$$\\int_1^3 \\frac{u^2 - 1}{2 u}\\cdot u\\,du = \\frac{1}{2}\\left[\\frac{u^3}{3} - u\\right]_1^3 = \\frac{1}{2}\\left(6 - \\left(-\\frac{2}{3}\\right)\\right) = \\frac{10}{3}.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "definite-substitution",
+        "even-odd-symmetry",
+        "radical-substitution"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry"
+    },
+    {
+      "id": "gt1-ch5-ex11",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 11: Chứng minh tính đối xứng Beta ∫₀¹ xᵃ(1-x)ᵇ dx = ∫₀¹ xᵇ(1-x)ᵃ dx",
+      "problem": "Nếu $a$ và $b$ là các số dương, chứng minh rằng:\n$$\\int_0^1 x^a(1 - x)^b\\,dx = \\int_0^1 x^b(1 - x)^a\\,dx.$$",
+      "hint": "Thực hiện phép đổi biến $u = 1 - x$ và đổi hai cận tích phân từ $[0, 1]$ sang $[1, 0]$.",
+      "solution": "**Bước 1 (Đặt biến mới $u = 1 - x$):**\n- Từ $u = 1 - x \\implies x = 1 - u$ và $dx = -du$.\n- Đổi cận: khi $x = 0 \\to u = 1$; khi $x = 1 \\to u = 0$.\n\n**Bước 2 (Thay vào tích phân và đảo cận):**\n$$\\int_0^1 x^a(1 - x)^b\\,dx = \\int_1^0 (1 - u)^a u^b(-du) = \\int_0^1 u^b(1 - u)^a\\,du$$\n\n**Bước 3 (Đổi lại tên biến câm $u \\to x$):**\n$$\\int_0^1 u^b(1 - u)^a\\,du = \\int_0^1 x^b(1 - x)^a\\,dx \\quad (\\text{điều phải chứng minh}).$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "definite-substitution",
+        "symmetry-pi-x"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry"
+    },
+    {
+      "id": "gt1-ch5-ex12",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 12: Chứng minh phép thế u = π - x và tính ∫₀^π (x sin x)/(1 + cos² x) dx",
+      "problem": "Nếu $f$ liên tục trên $[0, \\pi]$, hãy dùng phép đổi biến $u = \\pi - x$ để chứng minh rằng:\n$$\\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx.$$\nSau đó áp dụng tính tích phân:\n$$\\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx.$$",
+      "hint": "Đặt $u = \\pi - x$ rồi dùng $\\sin(\\pi - u) = \\sin u$; tách tích phân thành $\\pi\\int - I$ rồi chuyển vế. Ở phần sau, viết $1 + \\cos^2 x = 2 - \\sin^2 x$ (là hàm của $\\sin x$) rồi đặt $t = \\cos x$.",
+      "solution": "**Phần 1 (Chứng minh đẳng thức đối xứng):**\n- Ký hiệu $K = \\int_0^\\pi x f(\\sin x)\\,dx$. Đặt $u = \\pi - x \\implies x = \\pi - u,\\ dx = -du$ ($x=0 \\to u=\\pi$, $x=\\pi \\to u=0$):\n$$K = \\int_\\pi^0 (\\pi - u)f\\big(\\sin(\\pi - u)\\big)(-du) = \\int_0^\\pi (\\pi - u)f(\\sin u)\\,du = \\pi\\int_0^\\pi f(\\sin x)\\,dx - K$$\n- Chuyển $-K$ sang vế trái: $2K = \\pi\\int_0^\\pi f(\\sin x)\\,dx \\implies K = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$.\n\n**Phần 2 (Tính tích phân áp dụng):**\n- Vì $1 + \\cos^2 x = 2 - \\sin^2 x$ chỉ phụ thuộc vào $\\sin x$, áp dụng đẳng thức vừa chứng minh:\n$$I = \\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin x}{1 + \\cos^2 x}\\,dx$$\n- Đặt $t = \\cos x \\implies dt = -\\sin x\\,dx$ ($x=0 \\to t=1$, $x=\\pi \\to t=-1$):\n$$I = \\frac{\\pi}{2}\\int_1^{-1} \\frac{-dt}{1 + t^2} = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{dt}{1 + t^2} = \\frac{\\pi}{2}\\Big[\\arctan t\\Big]_{-1}^1 = \\frac{\\pi}{2}\\left(\\frac{\\pi}{4} - \\left(-\\frac{\\pi}{4}\\right)\\right) = \\frac{\\pi^2}{4}.$$",
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "definite-substitution",
+        "symmetry-pi-x"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry"
+    },
+    {
+      "id": "gt1-ch5-ex13",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch5",
+      "title": "Câu 13: Chứng minh tính đối xứng trên [0, π/2] và tính ∫₀^(π/2) cos² x dx (a–b)",
+      "problem": "- **(a)** Nếu $f$ liên tục trên $[0, 1]$, chứng minh rằng:\n$$\\int_0^{\\pi/2} f(\\cos x)\\,dx = \\int_0^{\\pi/2} f(\\sin x)\\,dx.$$\n- **(b)** Dùng phần (a) để tính $\\int_0^{\\pi/2} \\cos^2 x\\,dx$ và $\\int_0^{\\pi/2} \\sin^2 x\\,dx$.",
+      "hint": "Ở (a), đặt $u = \\frac{\\pi}{2} - x$ và dùng $\\cos(\\frac{\\pi}{2} - u) = \\sin u$. Ở (b), cộng hai tích phân bằng nhau rồi sử dụng $\\cos^2 x + \\sin^2 x = 1$.",
+      "solution": "**(a)** Đặt $u = \\frac{\\pi}{2} - x \\implies x = \\frac{\\pi}{2} - u$ và $dx = -du$.\n- Đổi cận: $x = 0 \\to u = \\frac{\\pi}{2}$; $x = \\frac{\\pi}{2} \\to u = 0$.\n- Sử dụng $\\cos\\left(\\frac{\\pi}{2} - u\\right) = \\sin u$:\n$$\\int_0^{\\pi/2} f(\\cos x)\\,dx = \\int_{\\pi/2}^0 f\\left(\\cos\\left(\\frac{\\pi}{2} - u\\right)\\right)(-du) = \\int_0^{\\pi/2} f(\\sin u)\\,du = \\int_0^{\\pi/2} f(\\sin x)\\,dx.$$\n\n**(b)** Áp dụng phần (a) với $f(t) = t^2$:\n$$I = \\int_0^{\\pi/2} \\cos^2 x\\,dx = \\int_0^{\\pi/2} \\sin^2 x\\,dx$$\nCộng hai biểu thức lại:\n$$2I = \\int_0^{\\pi/2} (\\cos^2 x + \\sin^2 x)\\,dx = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}.$$\nVậy $\\int_0^{\\pi/2} \\cos^2 x\\,dx = \\int_0^{\\pi/2} \\sin^2 x\\,dx = \\frac{\\pi}{4}$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "definite-substitution",
+        "even-odd-symmetry"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry"
+    }
+  ]
+}

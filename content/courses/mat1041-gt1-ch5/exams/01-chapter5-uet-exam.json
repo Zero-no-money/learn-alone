@@ -1,0 +1,395 @@
+{
+  "id": "01-chapter5-uet-exam",
+  "courseId": "mat1041-gt1-ch5",
+  "title": "Đề luyện tập tổng hợp Chương 5 chuẩn UET — Giải tích 1 (Đề số 01)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề luyện tập chuẩn Giải tích 1 UET (90 phút, đề đóng, thang 10.0): bao phủ Tổng Riemann, Tính chất & Diện tích hình học, Định lý Cơ bản Phần 1 & 2, Biến thiên Ròng (Độ dịch chuyển/Quãng đường) và Quy tắc Đổi biến - Đối xứng.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "riemann-sum",
+        "definite-integral"
+      ],
+      "relatedLessonId": "01-riemann-sums-definite-integral",
+      "relatedSectionId": "sec-5-1-definite-riemann-limit",
+      "promptMarkdown": "Giới hạn $L = \\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{3}{n}\\sqrt{1 + \\frac{3i}{n}}$ bằng tích phân xác định nào sau đây?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\int_0^1 \\sqrt{1 + 3x}\\,dx$"
+        },
+        {
+          "id": "b",
+          "text": "$\\int_0^3 \\sqrt{1 + x}\\,dx$"
+        },
+        {
+          "id": "c",
+          "text": "$\\int_1^3 \\sqrt{x}\\,dx$"
+        },
+        {
+          "id": "d",
+          "text": "$3\\int_1^4 \\sqrt{x}\\,dx$"
+        }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Chọn $a = 0, b = 3 \\implies \\Delta x = \\frac{3}{n}$ và $x_i = \\frac{3i}{n}$. Khi đó $\\sum_{i=1}^n \\sqrt{1 + x_i}\\,\\Delta x \\to \\int_0^3 \\sqrt{1 + x}\\,dx$ (cũng bằng $\\int_1^4 \\sqrt{x}\\,dx$, không có thừa số $3$ bên ngoài).\n**Đáp án đúng: B.**",
+      "rubric": [
+        {
+          "id": "q1-r1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "geometric-integral",
+        "signed-area"
+      ],
+      "relatedLessonId": "02-properties-bounds-geometry",
+      "relatedSectionId": "sec-5-2-linearity-geometry",
+      "promptMarkdown": "Giá trị của tích phân $I = \\int_{-3}^0 \\big(1 + \\sqrt{9 - x^2}\\big)\\,dx$ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$3 + \\frac{9\\pi}{4}$"
+        },
+        {
+          "id": "b",
+          "text": "$3 + \\frac{9\\pi}{2}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{9\\pi}{4}$"
+        },
+        {
+          "id": "d",
+          "text": "$3 + 9\\pi$"
+        }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Tách $I = \\int_{-3}^0 1\\,dx + \\int_{-3}^0 \\sqrt{9 - x^2}\\,dx$. Phần đầu bằng $3$; phần sau là diện tích $1/4$ hình tròn bán kính $r = 3$ bằng $\\frac{1}{4}\\pi(3^2) = \\frac{9\\pi}{4}$.\n**Đáp án đúng: A.**",
+      "rubric": [
+        {
+          "id": "q2-r1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "ftc1",
+        "variable-limits"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc1-variable-limits",
+      "promptMarkdown": "Cho hàm số $g(x) = \\int_1^{x^3} \\sqrt{1 + t^2}\\,dt$. Đạo hàm $g'(x)$ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sqrt{1 + x^6}$"
+        },
+        {
+          "id": "b",
+          "text": "$3x^2\\sqrt{1 + x^2}$"
+        },
+        {
+          "id": "c",
+          "text": "$3x^2\\sqrt{1 + x^6}$"
+        },
+        {
+          "id": "d",
+          "text": "$6x\\sqrt{1 + x^6}$"
+        }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Theo Định lý Cơ bản Phần 1 kết hợp quy tắc dây chuyền với $u(x) = x^3$:\n$$g'(x) = \\sqrt{1 + (x^3)^2}\\cdot\\frac{d}{dx}(x^3) = 3x^2\\sqrt{1 + x^6}$$\n**Đáp án đúng: C.**",
+      "rubric": [
+        {
+          "id": "q3-r1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "ftc1"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc1-variable-limits",
+      "promptMarkdown": "Giá trị của $\\frac{d}{dx}\\int_0^{99} \\sin(x^2)\\,dx$ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\sin(x^2)$"
+        },
+        {
+          "id": "b",
+          "text": "$2x\\sin(x^2)$"
+        },
+        {
+          "id": "c",
+          "text": "$2x\\cos(x^2)$"
+        },
+        {
+          "id": "d",
+          "text": "$0$"
+        }
+      ],
+      "correctOptionId": "d",
+      "solutionMarkdown": "Hai cận tích phân $0$ và $99$ đều là hằng số, nên $\\int_0^{99}\\sin(x^2)\\,dx$ là một hằng số thực; đạo hàm của hằng số bằng $0$.\n**Đáp án đúng: D.**",
+      "rubric": [
+        {
+          "id": "q4-r1",
+          "criterion": "Chọn đúng đáp án D (0)",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "definite-substitution"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry",
+      "promptMarkdown": "Giá trị của tích phân $\\int_1^2 \\frac{e^{1/x}}{x^2}\\,dx$ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$e - \\sqrt{e}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\sqrt{e} - e$"
+        },
+        {
+          "id": "c",
+          "text": "$e^2 - e$"
+        },
+        {
+          "id": "d",
+          "text": "$e - 1$"
+        }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Đặt $u = \\frac{1}{x} \\implies du = -\\frac{dx}{x^2}$. Đổi cận: $x = 1 \\to u = 1$, $x = 2 \\to u = \\frac{1}{2}$:\n$$\\int_1^{1/2} (-e^u)\\,du = \\int_{1/2}^1 e^u\\,du = e - e^{1/2} = e - \\sqrt{e}$$\n**Đáp án đúng: A.**",
+      "rubric": [
+        {
+          "id": "q5-r1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "even-odd-symmetry"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry",
+      "promptMarkdown": "Giá trị của tích phân $J = \\int_{-\\pi/4}^{\\pi/4} \\big(x^3 + x^4\\tan x + 2\\big)\\,dx$ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$0$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{\\pi}{2}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\pi$"
+        },
+        {
+          "id": "d",
+          "text": "$2\\pi$"
+        }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Trên đoạn đối xứng $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$, hàm $x^3 + x^4\\tan x$ liên tục và lẻ nên tích phân phần này bằng $0$; chỉ còn lại $\\int_{-\\pi/4}^{\\pi/4} 2\\,dx = 2\\cdot\\frac{\\pi}{2} = \\pi$.\n**Đáp án đúng: C.**",
+      "rubric": [
+        {
+          "id": "q6-r1",
+          "criterion": "Chọn đúng đáp án C (π)",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "discontinuity-trap",
+        "newton-leibniz"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc2-newton-leibniz",
+      "promptMarkdown": "**Đúng hay Sai và giải thích:** Phép tính tích phân xác định $\\int_{-1}^2 \\frac{4}{x^3}\\,dx = \\left[-\\frac{2}{x^2}\\right]_{-1}^2 = -\\frac{1}{2} - (-2) = \\frac{3}{2}$.",
+      "solutionMarkdown": "**Kết luận: SAI.**\n\n1. Định lý Cơ bản Phần 2 (công thức Newton–Leibniz) yêu cầu hàm dưới dấu tích phân phải **liên tục** trên toàn bộ đoạn $[-1, 2]$.\n2. Hàm $f(x) = \\frac{4}{x^3}$ có **gián đoạn vô hạn** (tiệm cận đứng) tại $x = 0 \\in (-1, 2)$ nên không bị chặn và không khả tích Riemann trên $[-1, 2]$.\n3. Khi tách thành hai tích phân suy rộng $\\int_{-1}^0 \\frac{4}{x^3}\\,dx + \\int_0^2 \\frac{4}{x^3}\\,dx$, cả hai đều phân kỳ nên tích phân đã cho không bằng $\\frac{3}{2}$.",
+      "rubric": [
+        {
+          "id": "q7-r1",
+          "criterion": "Kết luận chính xác là SAI",
+          "points": 0.3
+        },
+        {
+          "id": "q7-r2",
+          "criterion": "Chỉ ra x = 0 ∈ (-1, 2) là điểm gián đoạn vô hạn vi phạm điều kiện Newton–Leibniz",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "comparison-bounds"
+      ],
+      "relatedLessonId": "02-properties-bounds-geometry",
+      "relatedSectionId": "sec-5-2-comparison-midpoint",
+      "promptMarkdown": "**Đúng hay Sai và giải thích:** Nếu hai hàm khả vi thỏa $f(x) \\ge g(x)$ với mọi $x \\in [a, b]$ thì ngoài $\\int_a^b f(x)\\,dx \\ge \\int_a^b g(x)\\,dx$, ta còn suy ra $f'(x) \\ge g'(x)$ với mọi $x \\in (a, b)$.",
+      "solutionMarkdown": "**Kết luận: SAI.**\n\n1. Tính chất $f(x) \\ge g(x) \\implies \\int_a^b f \\ge \\int_a^b g$ (khi $a \\le b$) là đúng vì tích phân cộng dồn diện tích.\n2. Tuy nhiên bất đẳng thức giá trị **không suy ra** bất đẳng thức đạo hàm, vì đạo hàm biểu thị tốc độ tăng/giảm cục bộ.\n3. **Phản ví dụ:** Trên $[0, 1]$, chọn $f(x) = 2 - x$ và $g(x) = 0$. Khi đó $f(x) \\ge 1 > 0 = g(x)$ trên $[0, 1]$, nhưng $f'(x) = -1 < 0 = g'(x)$.",
+      "rubric": [
+        {
+          "id": "q8-r1",
+          "criterion": "Kết luận chính xác là SAI",
+          "points": 0.3
+        },
+        {
+          "id": "q8-r2",
+          "criterion": "Giải thích bản chất tốc độ biến thiên của đạo hàm và nêu được phản ví dụ hợp lệ",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "ftc1",
+        "variable-limits",
+        "comparison-bounds"
+      ],
+      "relatedLessonId": "03-fundamental-theorem-calculus",
+      "relatedSectionId": "sec-5-3-ftc1-variable-limits",
+      "promptMarkdown": "**(Tự luận 1.5 điểm):**\n- **(a)** Tính đạo hàm của hàm số $F(x) = \\int_{x}^{x^2} e^{t^2}\\,dt$.\n- **(b)** Không cần tìm nguyên hàm, hãy chứng minh $e^{-1} \\le \\int_0^1 e^{-x^2}\\,dx \\le 1$.",
+      "solutionMarkdown": "**(a) Tính $F'(x)$:**\n- Tách tích phân qua điểm hằng $c = 0$: $F(x) = \\int_0^{x^2} e^{t^2}\\,dt - \\int_0^x e^{t^2}\\,dt$.\n- Áp dụng Định lý Cơ bản Phần 1 cùng quy tắc dây chuyền:\n$$F'(x) = e^{(x^2)^2}\\cdot(x^2)' - e^{x^2}\\cdot 1 = 2x e^{x^4} - e^{x^2}.$$\n\n**(b) Chứng minh ước lượng:**\n- Xét $f(x) = e^{-x^2}$ trên $[0, 1]$. Vì $x^2$ tăng trên $[0, 1]$ nên $-x^2$ giảm, do đó $f(x)$ đạt giá trị nhỏ nhất tại $x = 1$ ($m = e^{-1}$) và giá trị lớn nhất tại $x = 0$ ($M = 1$).\n- Áp dụng tính chất chặn cực trị trên $[0, 1]$:\n$$m(1 - 0) \\le \\int_0^1 e^{-x^2}\\,dx \\le M(1 - 0) \\implies e^{-1} \\le \\int_0^1 e^{-x^2}\\,dx \\le 1.$$",
+      "rubric": [
+        {
+          "id": "q9-r1",
+          "criterion": "Tách hai cận biến qua hằng số c và áp dụng FTC1 đúng: 2xe^(x⁴) - e^(x²)",
+          "points": 0.8
+        },
+        {
+          "id": "q9-r2",
+          "criterion": "Tìm đúng min = e⁻¹ và max = 1 của e^(-x²) trên [0, 1] và suy ra bất đẳng thức",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": [
+        "net-change",
+        "displacement",
+        "total-distance"
+      ],
+      "relatedLessonId": "04-indefinite-integrals-net-change",
+      "relatedSectionId": "sec-5-4-net-change-kinematics",
+      "promptMarkdown": "**(Tự luận 2.0 điểm):** Một chất điểm chuyển động thẳng với vận tốc $v(t) = t^2 - t - 6$ ($\\text{m/s}$) trong khoảng thời gian từ $t = 1\\text{ s}$ đến $t = 5\\text{ s}$.\n- **(a)** Tính độ dịch chuyển ròng của chất điểm trên $[1, 5]$.\n- **(b)** Tính tổng quãng đường chất điểm đã đi được trong khoảng thời gian đó.",
+      "solutionMarkdown": "**(a) Độ dịch chuyển ròng trên $[1, 5]$:**\n$$\\Delta s = \\int_1^5 (t^2 - t - 6)\\,dt = \\left[\\frac{t^3}{3} - \\frac{t^2}{2} - 6t\\right]_1^5 = \\left(\\frac{125}{3} - \\frac{25}{2} - 30\\right) - \\left(\\frac{1}{3} - \\frac{1}{2} - 6\\right) = \\frac{16}{3}\\text{ m}.$$\n\n**(b) Tổng quãng đường đi được:**\n- Giải $v(t) = t^2 - t - 6 = (t - 3)(t + 2) = 0 \\implies t = 3 \\in (1, 5)$ ($t = -2$ loại).\n- Xét dấu: $v(t) \\le 0$ trên $[1, 3]$ và $v(t) \\ge 0$ trên $[3, 5]$.\n- Tách tích phân:\n$$d = \\int_1^5 |v(t)|\\,dt = -\\int_1^3 (t^2 - t - 6)\\,dt + \\int_3^5 (t^2 - t - 6)\\,dt$$\n- Tính từng phần:\n$$\\int_1^3 (t^2 - t - 6)\\,dt = \\left(9 - \\frac{9}{2} - 18\\right) - \\left(\\frac{1}{3} - \\frac{1}{2} - 6\\right) = -\\frac{22}{3}$$\n$$\\int_3^5 (t^2 - t - 6)\\,dt = \\frac{16}{3} - \\left(-\\frac{22}{3}\\right) = \\frac{38}{3}$$\n- Vậy tổng quãng đường là $d = \\frac{22}{3} + \\frac{38}{3} = \\frac{60}{3} = 20\\text{ m}$.",
+      "rubric": [
+        {
+          "id": "q10-r1",
+          "criterion": "Tính đúng độ dịch chuyển ròng bằng 16/3 m",
+          "points": 0.7
+        },
+        {
+          "id": "q10-r2",
+          "criterion": "Giải v(t) = 0 tìm nghiệm t = 3 và tách đúng hai tích phân theo dấu",
+          "points": 0.6
+        },
+        {
+          "id": "q10-r3",
+          "criterion": "Tính chính xác tổng quãng đường bằng 20 m",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 1.5,
+      "conceptTags": [
+        "definite-substitution",
+        "symmetry-pi-x"
+      ],
+      "relatedLessonId": "05-substitution-symmetry",
+      "relatedSectionId": "sec-5-5-definite-sub-symmetry",
+      "promptMarkdown": "**(Tự luận 1.5 điểm):** Sử dụng phép đổi biến $u = \\pi - x$, chứng minh đồng nhất thức sau với mọi hàm $f$ liên tục trên $[0, 1]$ rồi áp dụng tính tích phân $I$:\n$$\\int_0^\\pi x f(\\sin x)\\,dx = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx \\qquad \\Longrightarrow \\qquad I = \\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx$$",
+      "solutionMarkdown": "**Phần 1 (Chứng minh đẳng thức đối xứng):**\n- Đặt $u = \\pi - x \\implies dx = -du$. Khi $x = 0 \\to u = \\pi$; $x = \\pi \\to u = 0$, và $\\sin(\\pi - u) = \\sin u$:\n$$K = \\int_0^\\pi x f(\\sin x)\\,dx = \\int_\\pi^0 (\\pi - u)f(\\sin u)(-du) = \\int_0^\\pi (\\pi - u)f(\\sin u)\\,du = \\pi\\int_0^\\pi f(\\sin x)\\,dx - K$$\n- Chuyển vế: $2K = \\pi\\int_0^\\pi f(\\sin x)\\,dx \\implies K = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$.\n\n**Phần 2 (Tính $I$):**\n- Viết $\\frac{\\sin x}{1 + \\cos^2 x} = \\frac{\\sin x}{2 - \\sin^2 x}$, áp dụng kết quả trên:\n$$I = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin x}{1 + \\cos^2 x}\\,dx$$\n- Đặt $t = \\cos x \\implies dt = -\\sin x\\,dx$ ($x = 0 \\to t = 1$; $x = \\pi \\to t = -1$):\n$$I = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{dt}{1 + t^2} = \\frac{\\pi}{2}\\Big[\\arctan t\\Big]_{-1}^1 = \\frac{\\pi}{2}\\left(\\frac{\\pi}{4} - \\left(-\\frac{\\pi}{4}\\right)\\right) = \\frac{\\pi^2}{4}.$$",
+      "rubric": [
+        {
+          "id": "q11-r1",
+          "criterion": "Đổi biến u = π - x đúng cận và sử dụng sin(π-u) = sin u chứng minh K = (π/2)∫ f(sin x)dx",
+          "points": 0.7
+        },
+        {
+          "id": "q11-r2",
+          "criterion": "Đổi biến t = cos x và tính đúng I = π²/4",
+          "points": 0.8
+        }
+      ]
+    }
+  ]
+}

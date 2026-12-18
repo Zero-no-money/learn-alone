@@ -2,6 +2,265 @@
   "version": 1,
   "courses": [
     {
+      "id": "mat1041-gt1-ch5",
+      "dirName": "mat1041-gt1-ch5",
+      "code": "MAT1041",
+      "title": "Giải tích 1 — Chương 5: Tích phân",
+      "themeKey": "emerald",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-stewart-ch5",
+          "title": "Calculus: Early Transcendentals (Chapter 5: Integrals)",
+          "authorOrOrg": "James Stewart — Cengage Learning",
+          "url": "https://www.stewartcalculus.com/",
+          "note": "Giáo trình gốc cho bài toán diện tích, tổng Riemann, Định lý Cơ bản của Giải tích, Định lý Biến thiên Ròng và Quy tắc Đổi biến."
+        },
+        {
+          "id": "ref-mit1801-ch5",
+          "title": "MIT 18.01SC Single Variable Calculus (Unit 3: Integration)",
+          "authorOrOrg": "Prof. David Jerison — MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+          "note": "Hệ thống định nghĩa tích phân xác định qua tổng Riemann, hai phần Định lý Cơ bản và phép đổi biến có cận."
+        },
+        {
+          "id": "ref-ndtri-ch5",
+          "title": "Toán học cao cấp Tập 2 — Phép tính giải tích một biến số",
+          "authorOrOrg": "GS. Nguyễn Đình Trí (Chủ biên) — NXB Giáo dục",
+          "url": "https://nxbgd.vn/",
+          "note": "Tài liệu chuẩn đại học Việt Nam cho tiêu chuẩn khả tích Darboux, công thức Newton–Leibniz và tính chất đối xứng."
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "filename": "Chuong5_Tich_phan_UET.pdf",
+          "pagesCount": 88,
+          "addedAt": "2026-12-18"
+        },
+        {
+          "filename": "Buoi5_Tich_phan_slide.pdf",
+          "pagesCount": 81,
+          "addedAt": "2026-12-18"
+        },
+        {
+          "filename": "Phieu_bai_tap_Giai_Tich_1_Buoi_5.pdf",
+          "pagesCount": 5,
+          "addedAt": "2026-12-18"
+        }
+      ],
+      "coverageMap": [
+        {
+          "pdfFile": "Chuong5_Tich_phan_UET.pdf",
+          "pageRange": "tr. 1–10, 35–62, 84–88",
+          "topic": "Bài toán diện tích, tổng trái/phải/trung điểm, tổng Riemann, tiêu chuẩn Darboux và điều kiện khả tích",
+          "lessonId": "01-riemann-sums-definite-integral",
+          "sectionId": "sec-5-1-riemann-area"
+        },
+        {
+          "pdfFile": "Buoi5_Tich_phan_slide.pdf",
+          "pageRange": "tr. 1–15, 19–22",
+          "topic": "Xấp xỉ diện tích hình phẳng, tổng mút phải ∫₀³ (x³-6x) dx, biểu diễn giới hạn tổng và quy tắc trung điểm",
+          "lessonId": "01-riemann-sums-definite-integral",
+          "sectionId": "sec-5-1-definite-riemann-limit"
+        },
+        {
+          "pdfFile": "Chuong5_Tich_phan_UET.pdf",
+          "pageRange": "tr. 12–19, 63–68",
+          "topic": "Tính tuyến tính, cộng khoảng, diện tích có dấu, diễn giải hình học và chặn tích phân bằng min–max",
+          "lessonId": "02-properties-bounds-geometry",
+          "sectionId": "sec-5-2-linearity-geometry"
+        },
+        {
+          "pdfFile": "Buoi5_Tich_phan_slide.pdf",
+          "pageRange": "tr. 17–18, 64",
+          "topic": "Tính chất so sánh tích phân, phân biệt với đạo hàm và tách trị tuyệt đối ∫₀³ |3x-5| dx",
+          "lessonId": "02-properties-bounds-geometry",
+          "sectionId": "sec-5-2-comparison-midpoint"
+        },
+        {
+          "pdfFile": "Chuong5_Tich_phan_UET.pdf",
+          "pageRange": "tr. 20–26, 69–74",
+          "topic": "Định lý Cơ bản Phần 1 & 2, hàm Fresnel, đạo hàm cận biến và cảnh báo gián đoạn trong đoạn",
+          "lessonId": "03-fundamental-theorem-calculus",
+          "sectionId": "sec-5-3-ftc1-variable-limits"
+        },
+        {
+          "pdfFile": "Buoi5_Tich_phan_slide.pdf",
+          "pageRange": "tr. 23–32, 69–74",
+          "topic": "Đạo hàm tích phân có cận hằng/hàm hợp và công thức Newton–Leibniz",
+          "lessonId": "03-fundamental-theorem-calculus",
+          "sectionId": "sec-5-3-ftc2-newton-leibniz"
+        },
+        {
+          "pdfFile": "Chuong5_Tich_phan_UET.pdf",
+          "pageRange": "tr. 27–29, 75–77",
+          "topic": "Họ nguyên hàm, bảng nguyên hàm cơ bản, Định lý Biến thiên Ròng, độ dịch chuyển và quãng đường",
+          "lessonId": "04-indefinite-integrals-net-change",
+          "sectionId": "sec-5-4-indefinite-table"
+        },
+        {
+          "pdfFile": "Buoi5_Tich_phan_slide.pdf",
+          "pageRange": "tr. 16, 33, 43–44, 48, 67",
+          "topic": "Bảng nguyên hàm đầy đủ (gồm hàm hyperbolic và lượng giác ngược) và bài toán phanh xe thực tế",
+          "lessonId": "04-indefinite-integrals-net-change",
+          "sectionId": "sec-5-4-net-change-kinematics"
+        },
+        {
+          "pdfFile": "Chuong5_Tich_phan_UET.pdf",
+          "pageRange": "tr. 30–34, 78–82",
+          "topic": "Quy tắc đổi biến bất định/xác định, đổi biến căn thức và tính đối xứng hàm chẵn/lẻ",
+          "lessonId": "05-substitution-symmetry",
+          "sectionId": "sec-5-5-u-substitution"
+        },
+        {
+          "pdfFile": "Buoi5_Tich_phan_slide.pdf",
+          "pageRange": "tr. 34–41, 45–68, 77–81",
+          "topic": "Đổi biến có cận, tách hữu tỉ lượng giác theo tính chẵn/lẻ và chứng minh đổi biến đối xứng u = 1 - x",
+          "lessonId": "05-substitution-symmetry",
+          "sectionId": "sec-5-5-definite-sub-symmetry"
+        },
+        {
+          "pdfFile": "Phieu_bai_tap_Giai_Tich_1_Buoi_5.pdf",
+          "pageRange": "tr. 1–5 (Câu 1–13)",
+          "topic": "Toàn bộ 13 bài tập thực hành buổi 5 đã tách riêng và giải chi tiết trong kho Bài tập",
+          "lessonId": "01-riemann-sums-definite-integral",
+          "sectionId": "sec-5-1-riemann-area"
+        }
+      ],
+      "lessonCount": 5,
+      "examCount": 1,
+      "exerciseCount": 13,
+      "exerciseIds": [
+        "gt1-ch5-ex1",
+        "gt1-ch5-ex2",
+        "gt1-ch5-ex3",
+        "gt1-ch5-ex4",
+        "gt1-ch5-ex5",
+        "gt1-ch5-ex6",
+        "gt1-ch5-ex7",
+        "gt1-ch5-ex8",
+        "gt1-ch5-ex9",
+        "gt1-ch5-ex10",
+        "gt1-ch5-ex11",
+        "gt1-ch5-ex12",
+        "gt1-ch5-ex13"
+      ],
+      "exercisesFile": "content/courses/mat1041-gt1-ch5/exercises.json",
+      "sectionCount": 10,
+      "firstLessonId": "01-riemann-sums-definite-integral",
+      "lessons": [
+        {
+          "id": "01-riemann-sums-definite-integral",
+          "title": "Bài 1: Bài toán diện tích, Tổng Riemann và Tích phân xác định",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-1-riemann-area",
+              "title": "Xấp xỉ diện tích, Tổng Riemann và Ước lượng quãng đường"
+            },
+            {
+              "id": "sec-5-1-definite-riemann-limit",
+              "title": "Định nghĩa Tích phân xác định, Điều kiện khả tích và Giới hạn tổng"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch5/lessons/01-riemann-sums-definite-integral.json"
+        },
+        {
+          "id": "02-properties-bounds-geometry",
+          "title": "Bài 2: Tính chất, Ước lượng và Diễn giải hình học của Tích phân",
+          "summary": "",
+          "estimatedMinutes": 30,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-2-linearity-geometry",
+              "title": "Tính chất đại số và Diễn giải Diện tích có dấu"
+            },
+            {
+              "id": "sec-5-2-comparison-midpoint",
+              "title": "Tính chất So sánh tích phân và Quy tắc Trung điểm"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch5/lessons/02-properties-bounds-geometry.json"
+        },
+        {
+          "id": "03-fundamental-theorem-calculus",
+          "title": "Bài 3: Định lý Cơ bản của Giải tích và Công thức Newton–Leibniz",
+          "summary": "",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-3-ftc1-variable-limits",
+              "title": "Định lý Cơ bản Phần 1 và Đạo hàm tích phân có cận biến"
+            },
+            {
+              "id": "sec-5-3-ftc2-newton-leibniz",
+              "title": "Định lý Cơ bản Phần 2 (Newton–Leibniz) và Điều kiện liên tục"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch5/lessons/03-fundamental-theorem-calculus.json"
+        },
+        {
+          "id": "04-indefinite-integrals-net-change",
+          "title": "Bài 4: Tích phân bất định và Định lý Biến thiên Ròng",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-4-indefinite-table",
+              "title": "Họ nguyên hàm, Bảng nguyên hàm cơ bản và Kỹ thuật rút gọn"
+            },
+            {
+              "id": "sec-5-4-net-change-kinematics",
+              "title": "Định lý Biến thiên Ròng: Độ dịch chuyển và Tổng quãng đường"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch5/lessons/04-indefinite-integrals-net-change.json"
+        },
+        {
+          "id": "05-substitution-symmetry",
+          "title": "Bài 5: Quy tắc Đổi biến và Tính đối xứng của Tích phân",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-5-5-u-substitution",
+              "title": "Quy tắc Đổi biến bất định và Nhận diện vi phân"
+            },
+            {
+              "id": "sec-5-5-definite-sub-symmetry",
+              "title": "Đổi biến có cận, Hàm chẵn/lẻ trên [-a, a] và Đối xứng cận"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch5/lessons/05-substitution-symmetry.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter5-uet-exam",
+          "title": "Đề luyện tập tổng hợp Chương 5 chuẩn UET — Giải tích 1 (Đề số 01)",
+          "isCombined": false,
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 11,
+          "difficultyBreakdown": {
+            "foundation": 5,
+            "application": 5,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1041-gt1-ch5/exams/01-chapter5-uet-exam.json"
+        }
+      ]
+    },
+    {
       "id": "mat1041-gt1-ch6",
       "dirName": "mat1041-gt1-ch6",
       "code": "MAT1041",
