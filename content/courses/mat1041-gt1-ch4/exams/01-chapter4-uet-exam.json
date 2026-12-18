@@ -1,0 +1,393 @@
+{
+  "id": "01-chapter4-uet-exam",
+  "courseId": "mat1041-gt1-ch4",
+  "title": "Đề thi thử UET — Giải tích 1 Chương 4 (Các ứng dụng của đạo hàm)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề thi chuẩn cấu trúc Đại học Công nghệ (UET): 6 câu trắc nghiệm kiến thức nền tảng (3.0 điểm), 2 câu Đúng/Sai kèm giải thích phản ví dụ (2.0 điểm), và 3 câu tự luận tổng hợp về Định lý Giá trị Trung bình, L'Hospital - Tối ưu hóa, và Newton - Động học (5.0 điểm).",
+  "questions": [
+    {
+      "id": "q1-ch4-crit",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Điểm tới hạn",
+        "Phương pháp khoảng đóng"
+      ],
+      "relatedLessonId": "01-extrema-closed-interval",
+      "relatedSectionId": "sec-4-1-closed-interval",
+      "promptMarkdown": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $f(x) = x + \\frac{1}{x}$ trên đoạn đóng $[0.2, 4]$.",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$\\max = 5.2$ tại $x = 0.2$; $\\min = 2$ tại $x = 1$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\max = 4.25$ tại $x = 4$; $\\min = 2$ tại $x = 1$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\max = 5.2$ tại $x = 0.2$; $\\min = 0$ tại $x = 0$"
+        },
+        {
+          "id": "D",
+          "markdown": "$\\max = 2$ tại $x = 1$; $\\min = 4.25$ tại $x = 4$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Đạo hàm $f'(x) = 1 - \\frac{1}{x^2} = 0 \\Rightarrow x = 1 \\in (0.2, 4)$ ($x = -1$ và $x = 0$ nằm ngoài miền $[0.2, 4]$). So sánh: $f(0.2) = 0.2 + 5 = 5.2$, $f(1) = 2$, $f(4) = 4.25$. Vậy $\\max = 5.2$ và $\\min = 2$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5,
+          "id": "r1-1"
+        }
+      ]
+    },
+    {
+      "id": "q2-ch4-mvt",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Định lý Lagrange",
+        "Chặn hiệu hàm số"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange",
+      "promptMarkdown": "Cho $f$ liên tục trên $[2, 7]$, khả vi trên $(2, 7)$ và $2 \\le f'(x) \\le 4$ với mọi $x \\in (2, 7)$. Biết $f(2) = -1$, khoảng giá trị nhỏ nhất chứa chắc chắn $f(7)$ là:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$[10, 20]$"
+        },
+        {
+          "id": "B",
+          "markdown": "$[9, 19]$"
+        },
+        {
+          "id": "C",
+          "markdown": "$[13, 27]$"
+        },
+        {
+          "id": "D",
+          "markdown": "$[1, 3]$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Theo Định lý Lagrange trên $[2, 7]$, tồn tại $c \\in (2, 7)$ để $f(7) - f(2) = 5f'(c) \\in [10, 20]$. Vì $f(2) = -1$, suy ra $9 \\le f(7) \\le 19$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5,
+          "id": "r2-1"
+        }
+      ]
+    },
+    {
+      "id": "q3-ch4-inflection",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Lồi lõm",
+        "Điểm uốn"
+      ],
+      "relatedLessonId": "03-curve-sketching-concavity",
+      "relatedSectionId": "sec-4-3-monotonicity-concavity",
+      "promptMarkdown": "Tìm hoành độ các điểm uốn của đồ thị hàm số $f(x) = \\ln(x^2 + 5)$.",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$x = 0$"
+        },
+        {
+          "id": "B",
+          "markdown": "$x = \\pm 5$"
+        },
+        {
+          "id": "C",
+          "markdown": "$x = \\pm \\sqrt{5}$"
+        },
+        {
+          "id": "D",
+          "markdown": "Không có điểm uốn"
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionMarkdown": "Tính $f'(x) = \\frac{2x}{x^2+5}$ và $f''(x) = \\frac{2(x^2+5) - 2x(2x)}{(x^2+5)^2} = \\frac{10 - 2x^2}{(x^2+5)^2}$. Đạo hàm bậc hai đổi dấu tại hai nghiệm $x = \\pm\\sqrt{5}$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5,
+          "id": "r3-1"
+        }
+      ]
+    },
+    {
+      "id": "q4-ch4-lhospital-cond",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Quy tắc L'Hospital",
+        "Điều kiện áp dụng"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-lhospital-quotients",
+      "promptMarkdown": "Giới hạn $I = \\lim_{x \\to 0^+} \\frac{\\arctan(2x)}{\\ln x}$ có giá trị bằng bao nhiêu?",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$0$ (không áp dụng L'Hospital vì dạng $0/(-\\infty)$)"
+        },
+        {
+          "id": "B",
+          "markdown": "$2$ (áp dụng L'Hospital một lần)"
+        },
+        {
+          "id": "C",
+          "markdown": "$-\\infty$"
+        },
+        {
+          "id": "D",
+          "markdown": "Không tồn tại"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Khi $x \\to 0^+$, tử $\\arctan(2x) \\to 0$ còn mẫu $\\ln x \\to -\\infty$, do đó biểu thức có dạng $0 / (-\\infty) = 0$ (không phải dạng bất định $0/0$ hay $\\infty/\\infty$, cấm áp dụng L'Hospital).",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5,
+          "id": "r4-1"
+        }
+      ]
+    },
+    {
+      "id": "q5-ch4-power-limit",
+      "number": 5,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Dạng 1^∞",
+        "Logarit hóa"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-products-powers",
+      "promptMarkdown": "Tính giới hạn $\\lim_{x \\to 0} (\\cos x)^{1/x^2}$.",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$1$"
+        },
+        {
+          "id": "B",
+          "markdown": "$e^{-1/2}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$e^{1/2}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$-\\frac{1}{2}$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Đặt $y = (\\cos x)^{1/x^2} \\Rightarrow \\ln y = \\frac{\\ln(\\cos x)}{x^2}$ (dạng $0/0$). Dùng L'Hospital lần 1: $\\lim_{x\\to 0} \\frac{-\\tan x}{2x} = -\\frac{1}{2}$. Hoàn trả mũ: $e^{-1/2}$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5,
+          "id": "r5-1"
+        }
+      ]
+    },
+    {
+      "id": "q6-ch4-antideriv",
+      "number": 6,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Nguyên hàm",
+        "Giá trị ban đầu"
+      ],
+      "relatedLessonId": "06-antiderivatives-kinematics",
+      "relatedSectionId": "sec-4-7-antiderivatives-table",
+      "promptMarkdown": "Cho $f'(x) = 8x^3 + \\frac{1}{x}$ với $x > 0$ và $f(1) = -3$. Giá trị của $f(e)$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$2e^4 - 4$"
+        },
+        {
+          "id": "B",
+          "markdown": "$2e^4 - 5$"
+        },
+        {
+          "id": "C",
+          "markdown": "$2e^4 - 6$"
+        },
+        {
+          "id": "D",
+          "markdown": "$24e^2 + e^{-1} - 27$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Với $x > 0$, $f(x) = 2x^4 + \\ln x + C$. Từ $f(1) = 2 + 0 + C = -3 \\Rightarrow C = -5$. Do đó $f(e) = 2e^4 + \\ln e - 5 = 2e^4 - 4$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5,
+          "id": "r6-1"
+        }
+      ]
+    },
+    {
+      "id": "q7-ch4-tf-fermat-rolle",
+      "number": 7,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Định lý Fermat",
+        "Độ cong và Điểm uốn"
+      ],
+      "relatedLessonId": "03-curve-sketching-concavity",
+      "relatedSectionId": "sec-4-3-monotonicity-concavity",
+      "promptMarkdown": "Xét tính Đúng hoặc Sai và giải thích ngắn gọn (nêu phản ví dụ nếu Sai):\n*(a)* Nếu $f'(c) = 0$ thì hàm số $f$ chắc chắn đạt cực đại hoặc cực tiểu địa phương tại $c$.\n*(b)* Nếu $f''(c) = 0$ và $f$ khả vi hai lần gần $c$ thì $(c, f(c))$ chắc chắn là một điểm uốn của đồ thị $f$.",
+      "solutionMarkdown": "- **(a) SAI.** $f'(c) = 0$ chỉ là điều kiện cần (theo Định lý Fermat khi $f$ khả vi), không phải điều kiện đủ. Phản ví dụ: $f(x) = x^3$ có $f'(0) = 0$ nhưng $f'(x) = 3x^2 \\ge 0$ không đổi dấu nên không có cực trị tại $0$.\n- **(b) SAI.** Điều kiện đủ để có điểm uốn là $f''$ phải **đổi dấu** qua $c$ (đồ thị đổi chiều lõm lên/lõm xuống). Phản ví dụ: $f(x) = x^4$ có $f''(0) = 0$ nhưng $f''(x) = 12x^2 \\ge 0$ giữ nguyên dấu dương hai bên $0$ nên $(0, 0)$ là điểm cực tiểu, không phải điểm uốn.",
+      "rubric": [
+        {
+          "criterion": "Khẳng định đúng ý (a) SAI và đưa phản ví dụ đúng (như x³)",
+          "points": 0.5,
+          "id": "r7-1"
+        },
+        {
+          "criterion": "Khẳng định đúng ý (b) SAI và đưa phản ví dụ đúng (như x⁴)",
+          "points": 0.5,
+          "id": "r7-2"
+        }
+      ]
+    },
+    {
+      "id": "q8-ch4-tf-mvt-lhop",
+      "number": 8,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Hằng số trên khoảng",
+        "L'Hospital phản chiều"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-cauchy-consequences",
+      "promptMarkdown": "Xét tính Đúng hoặc Sai và giải thích ngắn gọn (nêu phản ví dụ nếu Sai):\n*(a)* Nếu một hàm số $f$ thỏa $f'(x) = 0$ với mọi $x \\ne 0$, thì $f$ chắc chắn là hàm hằng trên toàn bộ $\\mathbb{R} \\setminus \\{0\\}$.\n*(b)* Nếu $\\lim_{x \\to \\infty} \\frac{f'(x)}{g'(x)}$ không tồn tại (khi $f/g$ có dạng $\\infty/\\infty$), thì $\\lim_{x \\to \\infty} \\frac{f(x)}{g(x)}$ cũng không tồn tại.",
+      "solutionMarkdown": "- **(a) SAI.** Định lý \"đạo hàm bằng $0$ kéo theo hàm hằng\" chỉ áp dụng trên **một khoảng liên thông**. Miền $\\mathbb{R} \\setminus \\{0\\} = (-\\infty, 0) \\cup (0, +\\infty)$ gồm hai khoảng rời nhau nên hằng số có thể khác nhau. Phản ví dụ: $f(x) = \\operatorname{sgn}(x) = \\frac{x}{|x|}$ có $f'(x) = 0$ với mọi $x \\ne 0$ nhưng nhận hai giá trị $-1$ và $1$.\n- **(b) SAI.** Quy tắc L'Hospital là suy luận một chiều từ $\\lim (f'/g')$ về $\\lim (f/g)$. Phản ví dụ: $\\lim_{x \\to \\infty} \\frac{x + \\sin x}{x} = 1$, nhưng tỉ số đạo hàm $1 + \\cos x$ dao động không có giới hạn.",
+      "rubric": [
+        {
+          "criterion": "Kết luận (a) SAI, chỉ rõ miền không liên thông và phản ví dụ đúng",
+          "points": 0.5,
+          "id": "r8-1"
+        },
+        {
+          "criterion": "Kết luận (b) SAI, chỉ rõ L'Hospital một chiều và phản ví dụ đúng",
+          "points": 0.5,
+          "id": "r8-2"
+        }
+      ]
+    },
+    {
+      "id": "q9-ch4-essay-mvt",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Định lý Rolle",
+        "Định lý Lagrange",
+        "Điểm bất động"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange",
+      "promptMarkdown": "Một số $a$ được gọi là **điểm bất động** của hàm số $f$ nếu $f(a) = a$.\n1. *(0.75 điểm)* Giả sử $f$ khả vi trên $\\mathbb{R}$ và $f'(x) \\ne 1$ với mọi $x \\in \\mathbb{R}$. Chứng minh rằng $f$ có **tối đa một** điểm bất động.\n2. *(0.75 điểm)* Sử dụng Định lý Lagrange chứng minh bất đẳng thức $\\sin x < x$ với mọi $x \\in (0, 2\\pi)$.",
+      "solutionMarkdown": "1. Giả sử phản chứng $f$ có ít nhất hai điểm bất động phân biệt $a < b$, tức $f(a) = a$ và $f(b) = b$.\n   Vì $f$ khả vi trên $\\mathbb{R}$, $f$ liên tục trên $[a, b]$ và khả vi trên $(a, b)$. Đặt $h(x) = f(x) - x$, ta có $h(a) = h(b) = 0$.\n   Theo Định lý Rolle trên $[a, b]$, tồn tại $c \\in (a, b)$ sao cho $h'(c) = 0 \\Leftrightarrow f'(c) - 1 = 0 \\Leftrightarrow f'(c) = 1$, trái với giả thiết $f'(x) \\ne 1$ với mọi $x$. Vậy $f$ có tối đa một điểm bất động.\n2. Xét hai trường hợp trên $(0, 2\\pi)$:\n   - Nếu $x \\in (0, 1]$: Áp dụng Định lý Lagrange cho $g(t) = \\sin t$ trên đoạn $[0, x]$, tồn tại $c \\in (0, x)$ sao cho $\\frac{\\sin x - \\sin 0}{x - 0} = \\cos c \\Rightarrow \\sin x = x\\cos c$. Vì $c \\in (0, 1] \\subset (0, \\pi)$, ta có $\\cos c < 1$, kết hợp $x > 0$ suy ra $\\sin x < x$.\n   - Nếu $x \\in (1, 2\\pi)$: Ta luôn có $\\sin x \\le 1 < x$.\n   Gộp hai trường hợp, $\\sin x < x$ với mọi $x \\in (0, 2\\pi)$.",
+      "rubric": [
+        {
+          "criterion": "Lập luận phản chứng hai điểm bất động và gọi đúng Định lý Rolle/Lagrange",
+          "points": 0.75,
+          "id": "r9-1"
+        },
+        {
+          "criterion": "Áp dụng Lagrange trên [0, x] cho (0, 1] và đánh giá sin x <= 1 < x cho (1, 2π)",
+          "points": 0.75,
+          "id": "r9-2"
+        }
+      ]
+    },
+    {
+      "id": "q10-ch4-essay-lhop-opt",
+      "number": 10,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": [
+        "Dạng ∞-∞",
+        "Tối ưu hóa hình học"
+      ],
+      "relatedLessonId": "05-optimization-newton-method",
+      "relatedSectionId": "sec-4-5-optimization-models",
+      "promptMarkdown": "1. *(1.0 điểm)* Tính giới hạn: $L = \\lim_{x \\to \\infty} \\left[x - x^2\\ln\\left(\\frac{1 + x}{x}\\right)\\right]$.\n2. *(1.0 điểm)* Một người nông dân có $1200\\text{ ft}$ hàng rào để rào một cánh đồng hình thang dọc theo bờ sông thẳng (không cần rào dọc bờ sông). Hai cạnh vuông góc với bờ sông có độ dài là $x$ và $3x$ (như một cạnh song song gấp ba lần cạnh còn lại). Hãy tìm diện tích lớn nhất có thể rào được.",
+      "solutionMarkdown": "1. Đặt $t = \\frac{1}{x}$. Khi $x \\to +\\infty$ thì $t \\to 0^+$ và $x = \\frac{1}{t}$:\n\n$$L = \\lim_{t \\to 0^+} \\left[\\frac{1}{t} - \\frac{\\ln(1+t)}{t^2}\\right] = \\lim_{t \\to 0^+} \\frac{t - \\ln(1+t)}{t^2}$$\n\n   Biểu thức có dạng $\\frac{0}{0}$. Áp dụng Quy tắc L'Hospital:\n\n$$L = \\lim_{t \\to 0^+} \\frac{1 - \\frac{1}{1+t}}{2t} = \\lim_{t \\to 0^+} \\frac{t}{2t(1+t)} = \\lim_{t \\to 0^+} \\frac{1}{2(1+t)} = \\frac{1}{2}$$\n\n2. Gọi độ dài cạnh đáy (vuông góc với hai cạnh song song) là $y$. Tổng độ dài hàng rào cho 3 cạnh là $3x + x + y = 1200 \\Rightarrow y = 1200 - 4x$.\n   Điều kiện kích thước dương: $x > 0$ và $1200 - 4x > 0 \\Rightarrow x \\in (0, 300)$.\n   Diện tích hình thang:\n\n$$A(x) = \\frac{(x + 3x)}{2}y = 2x(1200 - 4x) = 2400x - 8x^2$$\n\n   Đạo hàm: $A'(x) = 2400 - 16x = 0 \\Leftrightarrow x = 150 \\in (0, 300)$.\n   Vì $A''(x) = -16 < 0$ với mọi $x \\in (0, 300)$, diện tích đạt cực đại tuyệt đối tại $x = 150\\text{ ft}$:\n\n$$A_{\\max} = 2(150)(1200 - 600) = 180\\,000\\text{ ft}^2$$",
+      "rubric": [
+        {
+          "criterion": "Đặt t = 1/x đưa về phân thức 0/0 và tính đúng L = 1/2 bằng L'Hospital",
+          "points": 1.0,
+          "id": "r10-1"
+        },
+        {
+          "criterion": "Thiết lập đúng hàm diện tích A(x) = 2x(1200 - 4x), chứng minh cực đại và ra 180 000 ft²",
+          "points": 1.0,
+          "id": "r10-2"
+        }
+      ]
+    },
+    {
+      "id": "q11-ch4-essay-newton-ivp",
+      "number": 11,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Phương pháp Newton",
+        "Động học chuyển động"
+      ],
+      "relatedLessonId": "06-antiderivatives-kinematics",
+      "relatedSectionId": "sec-4-7-ivp-motion",
+      "promptMarkdown": "1. *(0.75 điểm)* Sử dụng Phương pháp Newton với $x_1 = 1$ tìm giá trị xấp xỉ $x_3$ (làm tròn 4 chữ số thập phân) cho nghiệm của phương trình $x^5 = x^2 + 1$.\n2. *(0.75 điểm)* Một hạt chuyển động thẳng với gia tốc $a(t) = t^2 - 4t + 6$, vị trí ban đầu $s(0) = 0$ và $s(1) = 20$. Tìm phương trình vị trí $s(t)$ của hạt.",
+      "solutionMarkdown": "1. Đặt $f(x) = x^5 - x^2 - 1 \\Rightarrow f'(x) = 5x^4 - 2x$.\n   - Với $x_1 = 1$: $f(1) = -1$, $f'(1) = 3 \\Rightarrow x_2 = 1 - \\frac{-1}{3} = \\frac{4}{3}$.\n   - Với $x_2 = \\frac{4}{3}$: $f(4/3) = \\frac{1024}{243} - \\frac{16}{9} - 1 = \\frac{349}{243}$, $f'(4/3) = 5\\cdot\\frac{256}{81} - \\frac{8}{3} = \\frac{1064}{81}$.\n\n$$x_3 = \\frac{4}{3} - \\frac{349/243}{1064/81} = \\frac{4}{3} - \\frac{349}{3192} = \\frac{3907}{3192} \\approx 1.2240$$\n\n2. Lấy nguyên hàm của $a(t) = t^2 - 4t + 6$:\n\n$$v(t) = \\frac{t^3}{3} - 2t^2 + 6t + C_1$$\n\n   Lấy nguyên hàm tiếp lần nữa thu được vị trí:\n\n$$s(t) = \\frac{t^4}{12} - \\frac{2}{3}t^3 + 3t^2 + C_1 t + C_2$$\n\n   Thay $s(0) = 0 \\Rightarrow C_2 = 0$. Thay $s(1) = 20$:\n\n$$\\frac{1}{12} - \\frac{2}{3} + 3 + C_1 = 20 \\iff \\frac{29}{12} + C_1 = 20 \\iff C_1 = \\frac{211}{12}$$\n\n   Vậy $s(t) = \\frac{t^4}{12} - \\frac{2}{3}t^3 + 3t^2 + \\frac{211}{12}t$.",
+      "rubric": [
+        {
+          "criterion": "Tính đúng x_2 = 4/3 và x_3 ≈ 1.2240 theo đúng công thức Newton",
+          "points": 0.75,
+          "id": "r11-1"
+        },
+        {
+          "criterion": "Nguyên hàm đúng hai lần từ a(t) và giải đúng C_2 = 0, C_1 = 211/12",
+          "points": 0.75,
+          "id": "r11-2"
+        }
+      ]
+    }
+  ]
+}

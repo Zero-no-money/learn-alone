@@ -1,0 +1,246 @@
+{
+  "id": "01-extrema-closed-interval",
+  "courseId": "mat1041-gt1-ch4",
+  "title": "Bài 1: Cực trị hàm số, Định lý Fermat và Phương pháp khoảng đóng",
+  "summary": "Phân biệt cực trị tuyệt đối và cực trị địa phương, nắm vững Định lý Fermat về điểm tới hạn và quy trình tìm giá trị lớn nhất, nhỏ nhất trên đoạn đóng.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phân biệt chính xác cực trị toàn cục trên miền xác định với cực trị địa phương trong lân cận mở.",
+    "Tìm đầy đủ mọi điểm tới hạn: bao gồm cả nghiệm của f'(c) = 0 lẫn điểm làm f'(c) không tồn tại.",
+    "Áp dụng thuần thục Phương pháp khoảng đóng để tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm liên tục trên [a, b]."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-1-extrema-fermat",
+      "title": "Cực trị địa phương, Định lý Fermat và Điểm tới hạn",
+      "conceptTags": [
+        "Cực trị tuyệt đối",
+        "Cực trị địa phương",
+        "Định lý Fermat",
+        "Điểm tới hạn"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-fermat",
+          "type": "definition",
+          "title": "Định nghĩa & Định lý Fermat",
+          "markdown": "- **Giá trị lớn nhất / nhỏ nhất toàn cục:** $f(c)$ là giá trị lớn nhất (cực đại tuyệt đối) trên $D$ nếu $f(c) \\ge f(x)$ với mọi $x \\in D$; là giá trị nhỏ nhất (cực tiểu tuyệt đối) nếu $f(c) \\le f(x)$ với mọi $x \\in D$.\n- **Cực trị địa phương:** $f(c)$ là cực đại (hoặc cực tiểu) địa phương nếu bất đẳng thức $f(c) \\ge f(x)$ (hoặc $f(c) \\le f(x)$) đúng trên **một khoảng mở** chứa $c$.\n- **Điểm tới hạn (Critical number):** Số $c$ thuộc **miền xác định** $D$ của $f$ sao cho $f'(c) = 0$ **hoặc** $f'(c)$ không tồn tại.\n- **Định lý Fermat:** Nếu $f$ đạt cực đại hoặc cực tiểu địa phương tại $c$ và $f'(c)$ tồn tại, thì bắt buộc:\n\n$$f'(c) = 0$$\n\n<details><summary>Xem chứng minh Định lý Fermat</summary>\n\nGiả sử $f$ đạt cực đại địa phương tại $c$ và $f'(c)$ tồn tại. Với $|h|$ đủ nhỏ, ta có $f(c+h) - f(c) \\le 0$.\n- Khi $h > 0$: $\\frac{f(c+h) - f(c)}{h} \\le 0 \\Rightarrow f'_+(c) = \\lim_{h \\to 0^+} \\frac{f(c+h)-f(c)}{h} \\le 0$.\n- Khi $h < 0$: chia hai vế cho $h < 0$ đổi chiều bất đẳng thức nên $\\frac{f(c+h) - f(c)}{h} \\ge 0 \\Rightarrow f'_-(c) \\ge 0$.\nVì $f'(c)$ tồn tại nên $f'_+(c) = f'_-(c) = f'(c)$, suy ra $0 \\le f'(c) \\le 0 \\Rightarrow f'(c) = 0$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-crit",
+          "type": "algorithm",
+          "title": "Thuật toán tìm tập điểm tới hạn",
+          "markdown": "1. Xác định rõ **miền xác định** $D$ của hàm số $f(x)$ trước khi tính đạo hàm.\n2. Tính đạo hàm $f'(x)$ và rút gọn thành dạng phân thức tích/thương hoàn chỉnh.\n3. Giải phương trình $f'(x) = 0$ (tử số bằng $0$) và tìm các điểm làm $f'(x)$ không xác định (mẫu số của $f'(x)$ bằng $0$ hoặc điểm chuyển nhánh).\n4. **Lọc nghiệm:** Chỉ giữ lại các giá trị $c$ thực sự thuộc miền xác định $D$ của $f(x)$ ban đầu.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-crit",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nhận biết điểm tới hạn đủ hai loại\n\nTìm tất cả điểm tới hạn của hàm số $f(x) = x^{3/5}(4 - x)$ trên $\\mathbb{R}$.\n\n💡 **Gợi ý hướng đi:** Đừng nhân tung vội; dùng quy tắc tích rồi quy đồng về một phân thức có $x^{2/5}$ ở mẫu số.\n\n📝 **Lời giải chi tiết:**\n- Miền xác định của $f$ là toàn bộ $\\mathbb{R}$ (vì căn bậc $5$ xác định với mọi số thực).\n- Tính đạo hàm:\n\n$$f'(x) = \\frac{3}{5}x^{-2/5}(4 - x) + x^{3/5}(-1) = \\frac{3(4 - x) - 5x}{5x^{2/5}} = \\frac{12 - 8x}{5x^{2/5}}$$\n\n- Điểm làm $f'(x) = 0$: $12 - 8x = 0 \\Leftrightarrow x = \\frac{3}{2}$.\n- Điểm làm $f'(x)$ không tồn tại: $5x^{2/5} = 0 \\Leftrightarrow x = 0$. Vì $0 \\in \\mathbb{R}$ nên $x = 0$ là điểm tới hạn hợp lệ.\n- **Kết luận:** Tập điểm tới hạn là $x = 0$ và $x = \\frac{3}{2}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-fermat",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên điểm không khả vi:** Chỉ giải $f'(x) = 0$ mà bỏ sót điểm làm mẫu của $f'(x)$ bằng $0$ (như $t = 0$ ở hàm $t - \\sqrt[3]{t}$ hay điểm góc $|x|$).\n- **Nhận nhầm điểm ngoài miền xác định:** Với $f(x) = x + \\frac{1}{x}$, $f'(x) = 1 - \\frac{1}{x^2}$ không xác định tại $x = 0$, nhưng $0 \\notin D_f$ nên $x = 0$ **không** phải điểm tới hạn.\n- **Ngộ nhận chiều đảo Fermat:** Thấy $f'(0) = 0$ của $f(x) = x^3$ rồi kết luận $x = 0$ có cực trị là sai hoàn toàn.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-fermat-critical",
+          "title": "Hình học Định lý Fermat và các dạng Điểm tới hạn",
+          "panels": [
+            {
+              "id": "panel-fermat",
+              "title": "Phân biệt điểm cực trị, điểm gãy và điểm dừng không cực trị",
+              "caption": "Kéo thanh trượt để quan sát tiếp tuyến tại các loại điểm tới hạn khác nhau.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"36\" y1=\"185\" x2=\"330\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"205\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <text x=\"322\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"11\">x</text>\n        <text x=\"53\" y=\"34\" fill=\"var(--svg-text-muted)\" font-size=\"11\">y</text>\n        <path d=\"M 85 165 Q 190 25 295 165\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"125\" y1=\"95\" x2=\"255\" y2=\"95\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"190\" y1=\"95\" x2=\"190\" y2=\"185\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n        <circle cx=\"190\" cy=\"95\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"184\" y=\"200\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">c</text>\n        <text x=\"140\" y=\"82\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Tiếp tuyến ngang: f'(c) = 0</text>\n        <text x=\"30\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khả vi tại cực trị địa phương → bắt buộc f'(c) = 0 (Định lý Fermat)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Loại điểm tới hạn",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Cực trị trơn",
+                    "value": "f'(c)=0",
+                    "badge": "Tiếp tuyến ngang",
+                    "caption": "Hàm khả vi đạt cực đại tại c nên f'(c) = 0.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"36\" y1=\"185\" x2=\"330\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"205\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <text x=\"322\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"11\">x</text>\n        <text x=\"53\" y=\"34\" fill=\"var(--svg-text-muted)\" font-size=\"11\">y</text>\n        <path d=\"M 85 165 Q 190 25 295 165\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"125\" y1=\"95\" x2=\"255\" y2=\"95\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"190\" y1=\"95\" x2=\"190\" y2=\"185\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n        <circle cx=\"190\" cy=\"95\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"184\" y=\"200\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">c</text>\n        <text x=\"140\" y=\"82\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Tiếp tuyến ngang: f'(c) = 0</text>\n        <text x=\"30\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khả vi tại cực trị địa phương → bắt buộc f'(c) = 0 (Định lý Fermat)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Điểm gãy góc",
+                    "value": "Không khả vi",
+                    "badge": "f'(c) không tồn tại",
+                    "caption": "Cực tiểu tại đỉnh nhọn vẫn là điểm tới hạn dù f'(c) không tồn tại.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"36\" y1=\"185\" x2=\"330\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"205\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 95 70 L 190 155 L 285 70\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"190\" y1=\"155\" x2=\"190\" y2=\"185\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n        <circle cx=\"190\" cy=\"155\" r=\"5\" fill=\"var(--svg-v)\"/>\n        <text x=\"184\" y=\"200\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">c</text>\n        <text x=\"122\" y=\"142\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">Điểm gãy: f'(c) không tồn tại</text>\n        <text x=\"30\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Cực tiểu vẫn đạt tại c dù f'(c) không xác định (vẫn là điểm tới hạn)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Điểm yên ngựa",
+                    "value": "f'(0)=0",
+                    "badge": "Không cực trị",
+                    "caption": "Đồ thị f(x)=x³ có tiếp tuyến ngang tại 0 nhưng không đổi dấu f'.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"36\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"190\" y1=\"200\" x2=\"190\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 95 180 C 145 170 155 120 190 120 C 225 120 235 70 285 60\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"125\" y1=\"120\" x2=\"255\" y2=\"120\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <circle cx=\"190\" cy=\"120\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"120\" y=\"103\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f'(0) = 0 nhưng KHÔNG có cực trị</text>\n        <text x=\"30\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Ví dụ f(x) = x³: Đạo hàm bằng 0 chỉ là điều kiện CẦN, không đủ</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Đọc kỹ đề: hỏi 'giá trị cực đại' là trả lời tung độ f(c), còn hỏi 'đạt cực trị tại đâu' mới trả lời hoành độ c.",
+        "Không bao giờ dùng cực trị địa phương tại đầu mút của một khoảng đóng theo định nghĩa khoảng mở."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-1-1",
+          "question": "Tại sao $x = 0$ là điểm tới hạn của $f(x) = |x|$ nhưng không phải của $g(x) = \\frac{1}{x}$?",
+          "answerMarkdown": "Vì $0$ thuộc miền xác định của $f(x)=|x|$ (và $f'(0)$ không tồn tại), trong khi $0$ **không** thuộc miền xác định của $g(x)=1/x$."
+        },
+        {
+          "id": "ar-4-1-2",
+          "question": "Cho ví dụ hàm có $f'(0)=0$ nhưng không đạt cực trị địa phương tại $0$.",
+          "answerMarkdown": "Hàm $f(x)=x^3$ có $f'(0)=0$, nhưng $f'(x)=3x^2 \\ge 0$ nên hàm đồng biến trên toàn $\\mathbb{R}$, không đổi chiều tại $0$."
+        }
+      ]
+    },
+    {
+      "id": "sec-4-1-closed-interval",
+      "title": "Định lý Giá trị Cực trị và Phương pháp Khoảng đóng",
+      "conceptTags": [
+        "Định lý Giá trị Cực trị",
+        "Phương pháp khoảng đóng",
+        "Cực trị toàn cục"
+      ],
+      "blocks": [
+        {
+          "id": "b2-thm-evt",
+          "type": "theorem",
+          "title": "Định lý Giá trị Cực trị (EVT) & Công thức khoảng đóng",
+          "markdown": "- **Định lý Giá trị Cực trị (Extreme Value Theorem):** Nếu $f$ **liên tục** trên một **đoạn đóng** $[a, b]$, thì $f$ chắc chắn đạt cả giá trị lớn nhất toàn cục $M = f(c_1)$ lẫn giá trị nhỏ nhất toàn cục $m = f(c_2)$ tại ít nhất hai điểm $c_1, c_2 \\in [a, b]$.\n- **Công thức so sánh tập ứng cử viên:**\n\n$$\\max_{[a,b]} f = \\max\\Big(\\{f(a), f(b)\\} \\cup \\{f(c) : c \\in (a,b) \\text{ là điểm tới hạn}\\}\\Big)$$\n\n$$\\min_{[a,b]} f = \\min\\Big(\\{f(a), f(b)\\} \\cup \\{f(c) : c \\in (a,b) \\text{ là điểm tới hạn}\\}\\Big)$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-closed",
+          "type": "algorithm",
+          "title": "Thuật toán Phương pháp Khoảng đóng trên [a, b]",
+          "markdown": "1. **Kiểm tra điều kiện:** Xác nhận $f$ liên tục trên toàn bộ đoạn $[a, b]$.\n2. **Tìm ứng cử viên nội bộ:** Tìm mọi điểm tới hạn $c$ thỏa $f'(c)=0$ hoặc $f'(c)$ không tồn tại, và **lọc lấy những điểm nằm trong khoảng mở $(a, b)$**.\n3. **Tính giá trị hàm $f$:** Tính lần lượt $f(c)$ tại các điểm tới hạn đã lọc ở Bước 2, cùng với hai giá trị ở đầu mút $f(a)$ và $f(b)$.\n4. **Kết luận:** Giá trị lớn nhất trong bảng là GTLN toàn cục; giá trị nhỏ nhất trong bảng là GTNN toàn cục.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-closed",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Điểm tới hạn cả hai loại trên đoạn đóng\n\nTìm giá trị lớn nhất và nhỏ nhất toàn cục của $f(t) = t - \\sqrt[3]{t}$ trên đoạn $[-1, 4]$.\n\n💡 **Gợi ý hướng đi:** Viết $\\sqrt[3]{t} = t^{1/3}$ để tính đạo hàm, lưu ý mẫu số $t^{2/3}$ triệt tiêu tại $t=0 \\in [-1, 4]$ và đừng quên lọc dấu nghiệm trong $(-1, 4)$.\n\n📝 **Lời giải chi tiết:**\n- Hàm $f(t) = t - t^{1/3}$ liên tục trên đoạn đóng $[-1, 4]$.\n- Đạo hàm:\n\n$$f'(t) = 1 - \\frac{1}{3}t^{-2/3} = \\frac{3t^{2/3} - 1}{3t^{2/3}}$$\n\n- Điểm tới hạn bên trong $(-1, 4)$:\n  + $f'(t)$ không tồn tại tại $t = 0 \\in (-1, 4)$.\n  + $f'(t) = 0 \\Leftrightarrow t^{2/3} = \\frac{1}{3} \\Leftrightarrow t = \\pm \\frac{1}{3\\sqrt{3}} \\approx \\pm 0.1925$, cả hai đều thuộc $(-1, 4)$.\n- So sánh giá trị $f(t)$ tại các ứng cử viên:\n  + Đầu mút: $f(-1) = -1 - (-1) = 0$; $f(4) = 4 - \\sqrt[3]{4} \\approx 2.4126$.\n  + Điểm tới hạn: $f(0) = 0$; $f\\!\\left(-\\frac{1}{3\\sqrt{3}}\\right) = \\frac{2}{3\\sqrt{3}} \\approx 0.3849$; $f\\!\\left(\\frac{1}{3\\sqrt{3}}\\right) = -\\frac{2}{3\\sqrt{3}} \\approx -0.3849$.\n- **Kết luận:** GTLN trên $[-1, 4]$ là $4 - \\sqrt[3]{4}$ (tại $t = 4$) và GTNN là $-\\frac{2}{3\\sqrt{3}}$ (tại $t = \\frac{1}{3\\sqrt{3}}$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-closed",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên tính hai đầu mút $f(a), f(b)$:** Nếu hàm đơn điệu trên $[a, b]$ hoặc cực đại rơi vào biên như $f(4)$ ở trên, bỏ đầu mút sẽ mất đáp án.\n- **Lấy nhầm điểm tới hạn ngoài $[a, b]$:** Giải $f'(x) = 0$ ra nghiệm nằm ngoài đoạn đang xét (ví dụ $x=-1 \\notin [0, 3]$) mà vẫn đưa vào bảng so sánh là sai ngay.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-closed-interval",
+          "title": "Phương pháp Khoảng đóng trên [a, b]",
+          "panels": [
+            {
+              "id": "panel-evt-cases",
+              "title": "So sánh ứng cử viên điểm tới hạn và hai đầu mút",
+              "caption": "Chọn tình huống để thấy vị trí đạt GTLN và GTNN toàn cục.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"182\" x2=\"330\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"182\" x2=\"80\" y2=\"135\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"290\" y1=\"182\" x2=\"290\" y2=\"115\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <path d=\"M 80 135 C 115 65 155 48 185 88 C 215 130 250 150 290 115\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <circle cx=\"80\" cy=\"135\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"148\" cy=\"64\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"242\" cy=\"137\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"290\" cy=\"115\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <text x=\"75\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"11\">a</text>\n        <text x=\"142\" y=\"198\" fill=\"var(--svg-au)\" font-size=\"11\">c₁</text>\n        <text x=\"236\" y=\"198\" fill=\"var(--svg-au)\" font-size=\"11\">c₂</text>\n        <text x=\"285\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"11\">b</text>\n        <text x=\"115\" y=\"50\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Max tại c₁</text>\n        <text x=\"215\" y=\"156\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Min tại c₂</text>\n        <text x=\"26\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Trường hợp 1: Cả GTLN và GTNN đều đạt tại điểm tới hạn bên trong (a, b)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Tình huống trên [a, b]",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Đạt trong (a, b)",
+                    "value": "c₁, c₂",
+                    "badge": "Cực trị nội bộ",
+                    "caption": "Cả GTLN và GTNN đều xuất hiện tại các điểm tới hạn bên trong.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"182\" x2=\"330\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"182\" x2=\"80\" y2=\"135\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"290\" y1=\"182\" x2=\"290\" y2=\"115\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <path d=\"M 80 135 C 115 65 155 48 185 88 C 215 130 250 150 290 115\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <circle cx=\"80\" cy=\"135\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"148\" cy=\"64\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"242\" cy=\"137\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"290\" cy=\"115\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <text x=\"75\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"11\">a</text>\n        <text x=\"142\" y=\"198\" fill=\"var(--svg-au)\" font-size=\"11\">c₁</text>\n        <text x=\"236\" y=\"198\" fill=\"var(--svg-au)\" font-size=\"11\">c₂</text>\n        <text x=\"285\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"11\">b</text>\n        <text x=\"115\" y=\"50\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Max tại c₁</text>\n        <text x=\"215\" y=\"156\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Min tại c₂</text>\n        <text x=\"26\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Trường hợp 1: Cả GTLN và GTNN đều đạt tại điểm tới hạn bên trong (a, b)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Đạt tại hai đầu mút",
+                    "value": "a và b",
+                    "badge": "Đơn điệu trên đoạn",
+                    "caption": "Khi không có điểm tới hạn bên trong, cực trị nằm ở hai biên.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"182\" x2=\"330\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 80 160 C 130 140 220 95 290 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <circle cx=\"80\" cy=\"160\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"290\" cy=\"48\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"75\" y=\"198\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">a</text>\n        <text x=\"285\" y=\"198\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">b</text>\n        <text x=\"90\" y=\"150\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Min = f(a)</text>\n        <text x=\"218\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Max = f(b)</text>\n        <text x=\"26\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Trường hợp 2: Hàm đơn điệu trên [a, b] → cực trị toàn cục rơi vào hai đầu mút</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Kết hợp biên + nội",
+                    "value": "c và b",
+                    "badge": "So sánh toàn bộ",
+                    "caption": "GTNN tại điểm tới hạn c, nhưng GTLN lại vượt lên ở biên phải b.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"182\" x2=\"330\" y2=\"182\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 80 115 Q 150 175 215 110 T 290 46\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <circle cx=\"80\" cy=\"115\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"150\" cy=\"145\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"290\" cy=\"46\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"125\" y=\"166\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Min toàn cục tại c</text>\n        <text x=\"210\" y=\"44\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Max toàn cục tại b</text>\n        <text x=\"26\" y=\"218\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Luôn so sánh TẤT CẢ giá trị tại điểm tới hạn lẫn hai đầu mút f(a), f(b)</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi đạo hàm có căn bậc lẻ x^(1/3) hay x^(2/3), nghiệm x^(2/3) = k có CẢ hai dấu cộng và trừ: x = ±k^(3/2).",
+        "Luôn trình bày bảng liệt kê rõ f(a), f(b) và từng f(c_i) trước khi chốt Max và Min."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-1-3",
+          "question": "Hai điều kiện nào của Định lý Giá trị Cực trị bị vi phạm thì hàm có thể không có GTLN hoặc GTNN?",
+          "answerMarkdown": "1) Hàm **không liên tục** tại một điểm trong đoạn (ví dụ gián đoạn nhảy), hoặc 2) Miền xét là **khoảng mở $(a, b)$** hay vô hạn thay vì đoạn đóng $[a, b]$."
+        },
+        {
+          "id": "ar-4-1-4",
+          "question": "Tìm nhanh GTLN, GTNN của $f(x) = \\frac{e^x}{1+x^2}$ trên $[0, 3]$.",
+          "answerMarkdown": "Vì $f'(x)=\\frac{e^x(x-1)^2}{(1+x^2)^2} \\ge 0$ trên $[0, 3]$, hàm luôn đồng biến nên $\\min = f(0)=1$ và $\\max = f(3) = \\frac{e^3}{10}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "So sánh Cực trị Địa phương, Toàn cục và Điểm tới hạn",
+    "columns": [
+      "Khái niệm",
+      "Bản chất hình học / Định nghĩa",
+      "Cách tìm & Kiểm tra nhanh"
+    ],
+    "rows": [
+      [
+        "Điểm tới hạn c",
+        "Điểm thuộc miền xác định mà tiếp tuyến nằm ngang hoặc gãy/đứng",
+        "Giải f'(c) = 0 hoặc tìm chỗ f'(c) không tồn tại, rồi lọc c ∈ D_f"
+      ],
+      [
+        "Cực trị địa phương",
+        "Đỉnh lồi hoặc đáy lõm cục bộ trong một khoảng mở (c-δ, c+δ)",
+        "Tìm điểm tới hạn và xét dấu đổi chiều của f' hoặc dùng f''(c)"
+      ],
+      [
+        "Cực trị toàn cục trên [a, b]",
+        "Điểm cao nhất và thấp nhất trên toàn bộ đoạn đóng đang xét",
+        "Tính và so sánh trực tiếp f(a), f(b) với các f(c) khi c ∈ (a, b)"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "id": "02-mean-value-theorems",
+  "courseId": "mat1041-gt1-ch4",
+  "title": "Bài 2: Các Định lý Giá trị Trung bình Rolle, Lagrange và Cauchy",
+  "summary": "Nắm chắc bộ ba định lý nền tảng của phép tính vi phân: Rolle, Lagrange (MVT) và Cauchy, cùng các hệ quả chứng minh bất đẳng thức, ước lượng hiệu và số nghiệm phương trình.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phát biểu chính xác hai điều kiện cốt lõi (liên tục trên [a, b], khả vi trên (a, b)) của Rolle, Lagrange và Cauchy.",
+    "Ứng dụng Định lý Lagrange để chặn giá trị f(b) - f(a) và chứng minh bất đẳng thức hàm số.",
+    "Kết hợp Định lý Giá trị Trung gian (IVT) với Định lý Rolle để chứng minh phương trình có duy nhất nghiệm."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-2-rolle-lagrange",
+      "title": "Định lý Rolle và Định lý Giá trị Trung bình Lagrange",
+      "conceptTags": [
+        "Định lý Rolle",
+        "Định lý Lagrange",
+        "MVT",
+        "Tính duy nhất nghiệm"
+      ],
+      "blocks": [
+        {
+          "id": "b1-thm-rolle-mvt",
+          "type": "theorem",
+          "title": "Định lý Rolle & Định lý Lagrange (MVT)",
+          "markdown": "- **Định lý Rolle:** Nếu $f$ (1) liên tục trên $[a, b]$, (2) khả vi trên $(a, b)$ và (3) $f(a) = f(b)$, thì tồn tại ít nhất một điểm $c \\in (a, b)$ sao cho:\n\n$$f'(c) = 0$$\n\n- **Định lý Giá trị Trung bình Lagrange:** Nếu $f$ (1) liên tục trên $[a, b]$ và (2) khả vi trên $(a, b)$, thì tồn tại ít nhất một điểm $c \\in (a, b)$ sao cho:\n\n$$f'(c) = \\frac{f(b) - f(a)}{b - a} \\quad \\Longleftrightarrow \\quad f(b) - f(a) = f'(c)(b - a)$$\n\n- **Ý nghĩa trực quan:** Có ít nhất một thời điểm mà vận tốc tức thời bằng đúng vận tốc trung bình cả chặng đường (tiếp tuyến song song với cát tuyến nối $A(a, f(a))$ và $B(b, f(b))$).\n\n<details><summary>Xem chứng minh Định lý Lagrange từ Định lý Rolle</summary>\n\nXét hàm hiệu theo phương thẳng đứng giữa $f(x)$ và đường thẳng cát tuyến nối $(a, f(a))$ với $(b, f(b))$:\n\n$$h(x) = f(x) - f(a) - \\frac{f(b) - f(a)}{b - a}(x - a)$$\n\nHàm $h$ liên tục trên $[a, b]$, khả vi trên $(a, b)$ và thỏa $h(a) = 0 = h(b)$. Theo Định lý Rolle, tồn tại $c \\in (a, b)$ sao cho $h'(c) = 0$, tức là $f'(c) - \\frac{f(b)-f(a)}{b-a} = 0$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-mvt",
+          "type": "algorithm",
+          "title": "Thuật toán ứng dụng Lagrange và Rolle trong bài tập",
+          "markdown": "1. **Dạng chặn hiệu $f(b) - f(a)$:** Kiểm tra tính liên tục trên $[a, b]$, khả vi trên $(a, b)$, viết $f(b) - f(a) = f'(c)(b - a)$ rồi thay cận của $f'(c)$.\n2. **Dạng chứng minh bất đẳng thức ($A < B$ hoặc $\\sin x < x$):** Đưa về hiệu $h(x) = f(x) - g(x)$, kiểm tra $h(a) = 0$, rồi áp dụng Lagrange trên $[a, x]$ để suy dấu từ $h'(c)$.\n3. **Dạng chứng minh có đúng 1 nghiệm:** Bước 1 dùng Định lý Giá trị Trung gian (IVT) chứng minh **có ít nhất 1 nghiệm**; Bước 2 giả sử có $2$ nghiệm $a < b$ và dùng Rolle suy ra $f'(c) = 0$ để dẫn tới **mâu thuẫn**.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-mvt",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Chứng minh tính duy nhất nghiệm và chặn hàm\n\n1. Chứng minh phương trình $x^3 + e^x = 0$ có đúng một nghiệm thực.\n2. Cho $f$ khả vi khắp nơi với $3 \\le f'(x) \\le 5$ với mọi $x$. Chứng minh $18 \\le f(8) - f(2) \\le 30$.\n\n💡 **Gợi ý hướng đi:** Ý (1) kết hợp IVT và phản chứng qua Rolle; ý (2) áp dụng thẳng Lagrange trên $[2, 8]$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Đặt $g(x) = x^3 + e^x$. Hàm $g$ liên tục trên $\\mathbb{R}$. Ta có $g(-1) = -1 + e^{-1} < 0$ và $g(0) = 1 > 0$, theo Định lý Giá trị Trung gian tồn tại ít nhất một nghiệm $r \\in (-1, 0)$. Giả sử có hai nghiệm phân biệt $a < b$ thì $g(a) = g(b) = 0$. Theo Định lý Rolle trên $[a, b]$, tồn tại $c \\in (a, b)$ sao cho $g'(c) = 0$. Tuy nhiên $g'(x) = 3x^2 + e^x > 0$ với mọi $x \\in \\mathbb{R}$ (vô lý). Vậy phương trình có duy nhất một nghiệm.\n- **Ý 2:** Vì $f$ khả vi trên $\\mathbb{R}$ nên $f$ liên tục trên $[2, 8]$ và khả vi trên $(2, 8)$. Theo Lagrange, tồn tại $c \\in (2, 8)$ sao cho $f(8) - f(2) = f'(c)(8 - 2) = 6f'(c)$. Vì $3 \\le f'(c) \\le 5$, nhân cả ba vế với $6 > 0$ thu được $18 \\le f(8) - f(2) \\le 30$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-mvt",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên kiểm tra hai điều kiện giả thiết:** Không nói câu \"$f$ liên tục trên $[a, b]$ và khả vi trên $(a, b)$\" là bị trừ điểm lập luận, đặc biệt khi hàm bị gián đoạn hoặc có điểm gãy như $f(x) = |x|$ trên $[-1, 1]$.\n- **Chỉ dùng Rolle mà quên IVT:** Dùng Rolle chứng minh $f'(x) \\ne 0$ chỉ mới cho thấy có **tối đa 1 nghiệm**, chưa đủ kết luận có đúng 1 nghiệm (có thể vô nghiệm nếu thiếu bước IVT).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-rolle-lagrange",
+          "title": "Hình học Định lý Rolle và Định lý Lagrange",
+          "panels": [
+            {
+              "id": "panel-mvt-compare",
+              "title": "Từ tiếp tuyến nằm ngang (Rolle) đến cát tuyến song song (Lagrange)",
+              "caption": "Chuyển đổi trạng thái để đối chiếu Rolle, Lagrange và trường hợp mất khả vi.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"328\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 162 C 135 130 205 62 295 72\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"75\" y1=\"162\" x2=\"295\" y2=\"72\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"115\" y1=\"114\" x2=\"245\" y2=\"61\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <circle cx=\"75\" cy=\"162\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"295\" cy=\"72\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"176\" cy=\"89\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"148\" y=\"68\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Tiếp tuyến // Cát tuyến AB</text>\n        <text x=\"200\" y=\"135\" fill=\"var(--svg-v)\" font-size=\"10.5\">Hệ số góc = [f(b)-f(a)]/(b-a)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Lagrange (MVT): Tồn tại c ∈ (a, b) với tốc độ tức thời = tốc độ trung bình</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Định lý minh họa",
+                "defaultIndex": 1,
+                "states": [
+                  {
+                    "label": "Định lý Rolle",
+                    "value": "f'(c)=0",
+                    "badge": "f(a)=f(b)",
+                    "caption": "Trường hợp đặc biệt của Lagrange khi hai đầu mút ngang nhau.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"328\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"145\" x2=\"290\" y2=\"145\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"4 4\"/>\n        <path d=\"M 80 145 Q 185 35 290 145\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"125\" y1=\"90\" x2=\"245\" y2=\"90\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"80\" cy=\"145\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"290\" cy=\"145\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"185\" cy=\"90\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"58\" y=\"138\" fill=\"var(--svg-v)\" font-size=\"11\">f(a)</text>\n        <text x=\"295\" y=\"138\" fill=\"var(--svg-v)\" font-size=\"11\">f(b)=f(a)</text>\n        <text x=\"155\" y=\"78\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f'(c) = 0</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Định lý Rolle: f(a) = f(b) → tồn tại c ∈ (a, b) có tiếp tuyến nằm ngang</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Định lý Lagrange",
+                    "value": "Tiếp tuyến // AB",
+                    "badge": "Dạng tổng quát",
+                    "caption": "Có ít nhất một điểm c có tiếp tuyến song song dây cung nối hai đầu mút.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"328\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 162 C 135 130 205 62 295 72\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"75\" y1=\"162\" x2=\"295\" y2=\"72\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"115\" y1=\"114\" x2=\"245\" y2=\"61\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <circle cx=\"75\" cy=\"162\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"295\" cy=\"72\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"176\" cy=\"89\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"148\" y=\"68\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Tiếp tuyến // Cát tuyến AB</text>\n        <text x=\"200\" y=\"135\" fill=\"var(--svg-v)\" font-size=\"10.5\">Hệ số góc = [f(b)-f(a)]/(b-a)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Lagrange (MVT): Tồn tại c ∈ (a, b) với tốc độ tức thời = tốc độ trung bình</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Mất khả vi tại góc",
+                    "value": "Thất bại",
+                    "badge": "Thiếu điều kiện",
+                    "caption": "Đồ thị có đỉnh nhọn tại c khiến kết luận f'(c)=0 không xảy ra.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"328\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 155 L 185 65 L 285 155\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"85\" y1=\"155\" x2=\"285\" y2=\"155\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/>\n        <circle cx=\"185\" cy=\"65\" r=\"5\" fill=\"var(--svg-v)\"/>\n        <text x=\"118\" y=\"54\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">f(a)=f(b) nhưng KHÔNG khả vi tại 0!</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Phản ví dụ: f'(x) = ±0.9 ≠ 0 khắp nơi (trừ x=0) → vi phạm giả thiết khả vi</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp đề cho bất đẳng thức của f'(x) và hỏi hiệu f(b) - f(a) → 99% dùng Định lý Lagrange.",
+        "Gặp đề hỏi chứng minh phương trình chỉ có một nghiệm → nhớ hai pha: IVT (tồn tại ≥ 1) + Rolle/đạo hàm đơn điệu ngặt (tối đa 1)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-2-1",
+          "question": "Với $f(x) = 1 - x^{2/3}$ trên $[-1, 1]$, ta có $f(-1) = f(1) = 0$ nhưng tại sao không có $c \\in (-1, 1)$ nào thỏa $f'(c) = 0$?",
+          "answerMarkdown": "Vì $f'(x) = -\\frac{2}{3}x^{-1/3}$ **không tồn tại tại $x = 0 \\in (-1, 1)$**, tức hàm không khả vi trên toàn khoảng mở $(-1, 1)$ nên Định lý Rolle không áp dụng được."
+        },
+        {
+          "id": "ar-4-2-2",
+          "question": "Một chiếc xe đi hết quãng đường $120\\text{ km}$ trong đúng $1.5$ giờ. Vì sao chắc chắn có lúc đồng hồ tốc độ chỉ $80\\text{ km/h}$?",
+          "answerMarkdown": "Hàm vị trí $s(t)$ liên tục và khả vi theo thời gian; theo Lagrange, tồn tại $t_0$ có vận tốc tức thời $v(t_0) = s'(t_0) = \\frac{120}{1.5} = 80\\text{ km/h}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-4-2-cauchy-consequences",
+      "title": "Định lý Cauchy và các Hệ quả của Định lý Giá trị Trung bình",
+      "conceptTags": [
+        "Định lý Cauchy",
+        "Hệ quả Lagrange",
+        "Hàm hằng",
+        "Sai khác hằng số"
+      ],
+      "blocks": [
+        {
+          "id": "b2-thm-cauchy",
+          "type": "theorem",
+          "title": "Định lý Cauchy & Hai Hệ quả trọng yếu",
+          "markdown": "- **Định lý Giá trị Trung bình Cauchy:** Nếu $f, g$ liên tục trên $[a, b]$, khả vi trên $(a, b)$ và $g'(x) \\ne 0$ với mọi $x \\in (a, b)$, thì tồn tại $c \\in (a, b)$ sao cho:\n\n$$\\frac{f'(c)}{g'(c)} = \\frac{f(b) - f(a)}{g(b) - g(a)}$$\n\n- **Hệ quả 1 (Dấu hiệu hàm hằng):** Nếu $f'(x) = 0$ với mọi $x \\in (a, b)$ thì $f(x) = C$ (hằng số) trên $(a, b)$.\n- **Hệ quả 2 (Cùng đạo hàm):** Nếu $f'(x) = g'(x)$ với mọi $x \\in (a, b)$ thì tồn tại hằng số $C$ sao cho $f(x) = g(x) + C$ trên khoảng $(a, b)$.\n\n<details><summary>Xem chứng minh Hệ quả 1 và Định lý Cauchy</summary>\n\nVới Hệ quả 1: Lấy $x_1 < x_2$ bất kỳ thuộc $(a, b)$, Lagrange cho $f(x_2) - f(x_1) = f'(c)(x_2 - x_1) = 0 \\Rightarrow f(x_2) = f(x_1)$.\nVới Cauchy: Trước hết $g(b) \\ne g(a)$ vì nếu bằng thì theo Rolle có $c$ làm $g'(c)=0$ (vô lý). Đặt $H(x) = f(x) - f(a) - \\frac{f(b)-f(a)}{g(b)-g(a)}[g(x) - g(a)]$ rồi áp dụng Rolle cho $H$ trên $[a, b]$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-cauchy",
+          "type": "algorithm",
+          "title": "Thuật toán dùng Hệ quả chứng minh đồng nhất thức",
+          "markdown": "1. Đặt hiệu $h(x) = \\text{Vế trái}(x) - \\text{Vế phải}(x)$ trên **từng khoảng liên thông** của miền xác định.\n2. Tính $h'(x)$ và rút gọn để chứng minh $h'(x) \\equiv 0$ trên khoảng đang xét.\n3. Kết luận $h(x) = C$ trên khoảng đó; thay một điểm $x_0$ đặc biệt trong khoảng để tính hằng số $C$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-cauchy",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Chứng minh đồng nhất thức theo từng khoảng xác định\n\nChứng minh rằng $\\arctan x + \\arctan\\left(\\frac{1}{x}\\right) = \\begin{cases} \\frac{\\pi}{2} & \\text{nếu } x > 0 \\\\ -\\frac{\\pi}{2} & \\text{nếu } x < 0 \\end{cases}$.\n\n💡 **Gợi ý hướng đi:** Tính đạo hàm của tổng trên từng khoảng $(0, +\\infty)$ và $(-\\infty, 0)$, tuyệt đối không gộp chung hằng số $C$ qua điểm gián đoạn $x = 0$.\n\n📝 **Lời giải chi tiết:**\n- Đặt $h(x) = \\arctan x + \\arctan\\left(\\frac{1}{x}\\right)$ xác định trên $(-\\infty, 0) \\cup (0, +\\infty)$.\n- Với $x \\ne 0$:\n\n$$h'(x) = \\frac{1}{1+x^2} + \\frac{1}{1 + (1/x)^2}\\cdot\\left(-\\frac{1}{x^2}\\right) = \\frac{1}{1+x^2} - \\frac{1}{x^2+1} = 0$$\n\n- Trên khoảng $(0, +\\infty)$: $h(x) = C_1$. Thay $x = 1 > 0$: $C_1 = \\arctan(1) + \\arctan(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4} = \\frac{\\pi}{2}$.\n- Trên khoảng $(-\\infty, 0)$: $h(x) = C_2$. Thay $x = -1 < 0$: $C_2 = \\arctan(-1) + \\arctan(-1) = -\\frac{\\pi}{4} - \\frac{\\pi}{4} = -\\frac{\\pi}{2}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-cauchy",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Áp dụng $f'(x)=0 \\Rightarrow f(x)=C$ trên miền rời rạc:** Nếu miền có hai khoảng tách rời như $(-\\infty, 0) \\cup (0, +\\infty)$ thì $C$ có thể mang hai giá trị khác nhau hoàn toàn trên mỗi khoảng (như $\\pm \\pi/2$ hoặc hàm dấu).\n- **Nhầm dạng phân thức trong Cauchy:** Viết $\\frac{f'(c)}{g'(c)} = \\frac{f'(b) - f'(a)}{g'(b) - g'(a)}$ là sai; vế phải phải là hiệu của **hàm gốc** $f$ và $g$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-cauchy-corollary",
+          "title": "Định lý Cauchy và Hệ quả sai khác hằng số",
+          "panels": [
+            {
+              "id": "panel-cauchy",
+              "title": "Độ dốc tham số Cauchy và hai đồ thị tịnh tiến đứng",
+              "caption": "Chọn chế độ để xem ý nghĩa tham số của Cauchy và hệ quả đạo hàm bằng nhau.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"185\" x2=\"325\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"195\" x2=\"55\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 160 C 120 110 225 55 290 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"85\" y1=\"160\" x2=\"290\" y2=\"65\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"110\" y1=\"114\" x2=\"238\" y2=\"55\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"164\" cy=\"89\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"275\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">g(t)</text>\n        <text x=\"30\" y=\"36\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">f(t)</text>\n        <text x=\"120\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f'(c)/g'(c) = [f(b)-f(a)]/[g(b)-g(a)]</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Định lý Cauchy: Minh họa trên đường cong tham số (g(t), f(t))</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Nội dung",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Lagrange mở rộng (Cauchy)",
+                    "value": "f'(c)/g'(c)",
+                    "badge": "Nền tảng L'Hospital",
+                    "caption": "Đường cong tham số (g(t), f(t)) có tiếp tuyến song song dây cung nối A, B.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"185\" x2=\"325\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"195\" x2=\"55\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 160 C 120 110 225 55 290 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"85\" y1=\"160\" x2=\"290\" y2=\"65\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"110\" y1=\"114\" x2=\"238\" y2=\"55\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"164\" cy=\"89\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"275\" y=\"198\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">g(t)</text>\n        <text x=\"30\" y=\"36\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">f(t)</text>\n        <text x=\"120\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f'(c)/g'(c) = [f(b)-f(a)]/[g(b)-g(a)]</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Định lý Cauchy: Minh họa trên đường cong tham số (g(t), f(t))</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Cùng đạo hàm ⇒ + C",
+                    "value": "f - g = C",
+                    "badge": "Trên một khoảng",
+                    "caption": "Nếu hai hàm cùng đạo hàm trên một khoảng thì đồ thị chỉ lệch theo phương dọc.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"175\" x2=\"325\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 130 C 130 95 220 75 290 60\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 75 95 C 130 60 220 40 290 25\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <line x1=\"180\" y1=\"48\" x2=\"180\" y2=\"83\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/>\n        <text x=\"190\" y=\"70\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">+ C (hằng số)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Hệ quả trên khoảng liên thông: f'(x) = g'(x) ⇒ f(x) = g(x) + C</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi chứng minh hằng đẳng thức lượng giác ngược (arcsin, arccos, arctan) bằng đạo hàm, luôn xét riêng từng khoảng liên thông.",
+        "Định lý Cauchy chính là công cụ toán học đứng sau phép chứng minh Quy tắc L'Hospital ở bài sau."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-2-3",
+          "question": "Tại sao $h'(x) = 0$ với mọi $x \\ne 0$ của hàm $h(x) = \\frac{x}{|x|}$ không suy ra được $h(x)$ chỉ nhận một hằng số duy nhất?",
+          "answerMarkdown": "Vì tập xác định $\\mathbb{R} \\setminus \\{0\\} = (-\\infty, 0) \\cup (0, +\\infty)$ không phải một khoảng liên thông; $h(x) = -1$ trên $( -\\infty, 0)$ và $h(x) = 1$ trên $(0, +\\infty)$."
+        },
+        {
+          "id": "ar-4-2-4",
+          "question": "Trong Định lý Cauchy, giả thiết $g'(x) \\ne 0$ trên $(a, b)$ giúp đảm bảo điều gì ở mẫu số vế phải?",
+          "answerMarkdown": "Đảm bảo $g(b) - g(a) \\ne 0$ (vì theo Rolle, nếu $g(b)=g(a)$ thì phải có $c$ khiến $g'(c)=0$) và mẫu $g'(c)$ ở vế trái khác $0$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "So sánh Bộ ba Định lý Giá trị Trung bình",
+    "columns": [
+      "Định lý",
+      "Giả thiết bổ sung ngoài liên tục & khả vi",
+      "Kết luận & Vai trò chính"
+    ],
+    "rows": [
+      [
+        "Định lý Rolle",
+        "f(a) = f(b)",
+        "Tồn tại c ∈ (a, b) với f'(c) = 0; dùng chặn tối đa số nghiệm"
+      ],
+      [
+        "Định lý Lagrange",
+        "Không cần điều kiện thêm ngoài [a, b] và (a, b)",
+        "f(b) - f(a) = f'(c)(b - a); dùng ước lượng sai số, bất đẳng thức"
+      ],
+      [
+        "Định lý Cauchy",
+        "g'(x) ≠ 0 với mọi x ∈ (a, b)",
+        "f'(c)/g'(c) = [f(b)-f(a)]/[g(b)-g(a)]; nền tảng Quy tắc L'Hospital"
+      ]
+    ]
+  }
+}

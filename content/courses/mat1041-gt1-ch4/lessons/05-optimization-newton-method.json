@@ -1,0 +1,232 @@
+{
+  "id": "05-optimization-newton-method",
+  "courseId": "mat1041-gt1-ch4",
+  "title": "Bài 5: Bài toán Tối ưu hóa và Phương pháp Newton",
+  "summary": "Chuyển bài toán thực tế có ràng buộc hình học/kinh tế về tìm cực trị toàn cục hàm một biến, và sử dụng thuật toán lặp tiếp tuyến Newton tìm xấp xỉ nghiệm phương trình.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Thiết lập chính xác hàm mục tiêu một biến và miền ràng buộc vật lý hợp lý cho bài toán tối ưu hóa.",
+    "Dùng Tiêu chuẩn đạo hàm bậc nhất toàn cục hoặc bậc hai khẳng định cực trị vừa tìm chính là GTLN/GTNN tuyệt đối trên miền mở.",
+    "Thực hiện chính xác từng bước lặp Newton x_{n+1} = x_n - f(x_n)/f'(x_n) và nhận biết trường hợp phương pháp thất bại."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-5-optimization-models",
+      "title": "Mô hình hóa và Tiêu chuẩn Tối ưu hóa Toàn cục",
+      "conceptTags": [
+        "Tối ưu hóa",
+        "Hàm mục tiêu",
+        "Phương trình ràng buộc",
+        "Tiêu chuẩn đạo hàm bậc nhất tuyệt đối"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-opt",
+          "type": "theorem",
+          "title": "Nguyên tắc khử biến & Tiêu chuẩn cực trị tuyệt đối bậc nhất",
+          "markdown": "- **Mô hình tổng quát:** Mọi bài toán tối ưu hóa thực tế gồm một **Hàm mục tiêu** $Q$ (diện tích, thể tích, chi phí, quãng đường...) và một hoặc nhiều **Phương trình ràng buộc** (chu vi cố định, thể tích cho trước, định lý Pythagore...).\n- **Tiêu chuẩn đạo hàm bậc nhất cho cực trị tuyệt đối (khi miền là khoảng mở $(a, b)$ hoặc $(0, +\\infty)$):** Giả sử $c$ là điểm tới hạn duy nhất của hàm liên tục $f$ trên khoảng $I$:\n  + Nếu $f'(x) > 0$ với mọi $x < c$ và $f'(x) < 0$ với mọi $x > c$, thì $f(c)$ là **GTLN tuyệt đối** trên toàn khoảng $I$.\n  + Nếu $f'(x) < 0$ với mọi $x < c$ và $f'(x) > 0$ với mọi $x > c$, thì $f(c)$ là **GTNN tuyệt đối** trên toàn khoảng $I$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-opt",
+          "type": "algorithm",
+          "title": "Thuật toán 6 bước giải bài toán Tối ưu hóa",
+          "markdown": "1. **Đọc & Vẽ hình:** Đặt tên biến rõ ràng (kèm đơn vị) cho đại lượng cần tối ưu $Q$ và các kích thước liên quan.\n2. **Viết biểu thức $Q$:** Biểu diễn đại lượng cần cực đại/cực tiểu theo các biến đã đặt.\n3. **Khử biến bằng ràng buộc:** Dùng điều kiện cố định của đề bài biểu diễn các biến phụ theo $1$ biến độc lập $x$, thu được $Q = f(x)$.\n4. **Xác định miền hợp lệ của $x$:** Từ các điều kiện hình học ($x > 0$, cạnh dương...).\n5. **Tìm điểm tới hạn:** Giải $f'(x) = 0$ trong miền hợp lệ.\n6. **Chứng minh cực trị tuyệt đối & Trả lời đúng câu hỏi đề:** Dùng Phương pháp khoảng đóng (nếu miền $[a, b]$) hoặc Tiêu chuẩn bậc 1 tuyệt đối / dấu $f''$ (nếu miền mở) để khẳng định Max/Min, rồi tính đại lượng đề hỏi.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-opt",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Tối ưu hình trụ có thể tích cố định\n\nMột lon hình trụ tròn xoay đóng kín hai nắp cần chứa thể tích cố định $V = 1\\text{ lít} = 1000\\text{ cm}^3$. Tìm bán kính $r$ và chiều cao $h$ để tổng diện tích kim loại làm vỏ là nhỏ nhất.\n\n💡 **Gợi ý hướng đi:** Viết tổng diện tích $S = 2\\pi r^2 + 2\\pi rh$, dùng $V = \\pi r^2 h$ để rút $h = \\frac{V}{\\pi r^2}$ thế vào $S$.\n\n📝 **Lời giải chi tiết:**\n- Gọi bán kính đáy là $r > 0$ và chiều cao là $h > 0$. Thể tích cố định cho ràng buộc $\\pi r^2 h = V \\Rightarrow h = \\frac{V}{\\pi r^2}$.\n- Hàm mục tiêu diện tích toàn phần theo $r \\in (0, +\\infty)$:\n\n$$S(r) = 2\\pi r^2 + 2\\pi r \\left(\\frac{V}{\\pi r^2}\\right) = 2\\pi r^2 + \\frac{2V}{r}$$\n\n- Tìm điểm tới hạn:\n\n$$S'(r) = 4\\pi r - \\frac{2V}{r^2} = 0 \\iff 4\\pi r^3 = 2V \\iff r = \\sqrt[3]{\\frac{V}{2\\pi}} = \\sqrt[3]{\\frac{500}{\\pi}} \\approx 5.419\\text{ cm}$$\n\n- Chứng minh GTNN tuyệt đối: Với $r \\in (0, r_0)$ thì $S'(r) < 0$, và với $r \\in (r_0, +\\infty)$ thì $S'(r) > 0$ (hoặc $S''(r) = 4\\pi + \\frac{4V}{r^3} > 0$ với mọi $r > 0$). Do đó $S(r_0)$ là GTNN tuyệt đối.\n- Suy ra chiều cao tương ứng: $h = \\frac{V}{\\pi r^2} = \\frac{2\\pi r^3}{\\pi r^2} = 2r \\approx 10.839\\text{ cm}$ (chiều cao bằng đường kính đáy).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-opt",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên chứng minh nghiệm vừa tìm thực sự là Max/Min toàn cục:** Chỉ dừng ở bước giải $f'(x) = 0$ mà không kiểm tra dấu $f'(x)$ hay $f''(x)$ sẽ mất điểm phần khẳng định cực trị.\n- **Nhầm lẫn số nắp hoặc cạnh không rào:** Lon mở nắp chỉ có $1$ đáy ($\\pi r^2$) thay vì $2$ đáy ($2\\pi r^2$); rào sát bờ sông không rào cạnh giáp sông.\n- **Giải nhầm căn bậc ba thành căn bậc hai:** Trong bài lon trụ, $4\\pi r - \\frac{2V}{r^2} = 0$ dẫn tới $r^3 = \\frac{V}{2\\pi}$ nên $r = \\sqrt[3]{\\frac{V}{2\\pi}}$ (căn bậc ba!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-optimization-models",
+          "title": "Mô hình hóa bài toán Tối ưu hóa bằng Ràng buộc",
+          "panels": [
+            {
+              "id": "panel-opt",
+              "title": "Biến đổi bài toán hình học 2 biến thành hàm 1 biến",
+              "caption": "Chọn mô hình để quan sát biến mục tiêu và phương trình ràng buộc.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <path d=\"M 30 58 Q 180 38 330 62 L 330 30 L 30 30 Z\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-opacity=\"0.6\"/>\n        <text x=\"155\" y=\"47\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Bờ sông (không rào)</text>\n        <rect x=\"85\" y=\"54\" width=\"190\" height=\"110\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\"/>\n        <text x=\"64\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x</text>\n        <text x=\"282\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x</text>\n        <text x=\"155\" y=\"180\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y = L - 2x</text>\n        <text x=\"115\" y=\"114\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"700\">Max A(x) tại x = L/4</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Ràng buộc chu vi 2x + y = L khử y giúp hàm diện tích A(x) chỉ còn 1 biến</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Mô hình",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Rào đất ven sông",
+                    "value": "A(x)=x(L-2x)",
+                    "badge": "Tối ưu diện tích",
+                    "caption": "Một cạnh giáp sông không rào nên phương trình chu vi là 2x + y = L.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <path d=\"M 30 58 Q 180 38 330 62 L 330 30 L 30 30 Z\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-opacity=\"0.6\"/>\n        <text x=\"155\" y=\"47\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Bờ sông (không rào)</text>\n        <rect x=\"85\" y=\"54\" width=\"190\" height=\"110\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\"/>\n        <text x=\"64\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x</text>\n        <text x=\"282\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x</text>\n        <text x=\"155\" y=\"180\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y = L - 2x</text>\n        <text x=\"115\" y=\"114\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"700\">Max A(x) tại x = L/4</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Ràng buộc chu vi 2x + y = L khử y giúp hàm diện tích A(x) chỉ còn 1 biến</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Lon trụ đóng kín",
+                    "value": "r = ∛(V/2π)",
+                    "badge": "Tối ưu vật liệu",
+                    "caption": "Giữ nguyên thể tích V để rút gọn h theo r vào công thức diện tích toàn phần.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <ellipse cx=\"180\" cy=\"65\" rx=\"58\" ry=\"16\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <path d=\"M 122 65 L 122 155 A 58 16 0 0 0 238 155 L 238 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <line x1=\"180\" y1=\"65\" x2=\"238\" y2=\"65\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <text x=\"204\" y=\"60\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">r</text>\n        <text x=\"98\" y=\"115\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">h = V/(πr²)</text>\n        <text x=\"48\" y=\"193\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">S'(r)=0 ⇔ 4πr - 2V/r² = 0 ⇒ r = ∛(V / 2π) ⇒ h = 2r</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Lon trụ tối ưu diện tích vỏ có chiều cao bằng đường kính (h = 2r)</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Nếu hàm mục tiêu là khoảng cách d = √g(x) (với g(x) ≥ 0), ta có thể tối ưu hóa trực tiếp hàm bình phương g(x) cho gọn phép đạo hàm.",
+        "Khi bài toán đặt biến ở góc θ (như khung gỗ, ống dẫn qua góc hành lang), nhớ kiểm tra giới hạn θ ∈ (0, π/2)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-5-1",
+          "question": "Tại sao một điểm tới hạn duy nhất $c$ với $f''(c) < 0$ trên khoảng mở $(a, b)$ chắc chắn cho GTLN tuyệt đối?",
+          "answerMarkdown": "Không nhất thiết đúng nếu $f''$ đổi dấu xa $c$, NHƯNG nếu $f''(x) < 0$ trên **toàn bộ $(a, b)$** hoặc $f'(x)$ chỉ dương bên trái $c$ và âm bên phải $c$ khắp $(a, b)$ thì $f(c)$ là GTLN tuyệt đối."
+        },
+        {
+          "id": "ar-4-5-2",
+          "question": "Với tổng $1200\\text{ ft}$ rào chắn 3 cạnh hình thang vuông dọc sông (hai cạnh vuông góc lần lượt là $x$ và $3x$), diện tích lớn nhất đạt khi nào?",
+          "answerMarkdown": "Cạnh đáy là $y = 1200 - 4x$, diện tích $A(x) = \\frac{x+3x}{2}y = 2x(1200-4x)$. Đạo hàm $A'(x) = 2400 - 16x = 0 \\Rightarrow x = 150\\text{ ft}$, cho $\\max A = 180\\,000\\text{ ft}^2$."
+        }
+      ]
+    },
+    {
+      "id": "sec-4-6-newton-method",
+      "title": "Phương pháp Newton tìm nghiệm xấp xỉ phương trình",
+      "conceptTags": [
+        "Phương pháp Newton",
+        "Xấp xỉ tiếp tuyến",
+        "Hội tụ lặp"
+      ],
+      "blocks": [
+        {
+          "id": "b2-def-newton",
+          "type": "definition",
+          "title": "Công thức truy hồi Newton",
+          "markdown": "- **Ý tưởng hình học:** Thay đường cong $y = f(x)$ bằng **tiếp tuyến** tại $(x_n, f(x_n))$, rồi lấy hoành độ giao điểm của tiếp tuyến này với trục hoành làm xấp xỉ tốt hơn $x_{n+1}$ cho nghiệm của $f(x) = 0$.\n- **Công thức lặp Newton:** Nếu $f'(x_n) \\ne 0$, thì:\n\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$\n\n<details><summary>Xem cách suy ra công thức từ phương trình tiếp tuyến</summary>\n\nPhương trình tiếp tuyến của đồ thị $y = f(x)$ tại điểm $(x_n, f(x_n))$ là:\n\n$$y - f(x_n) = f'(x_n)(x - x_n)$$\n\nCho đường thẳng này cắt trục hoành ($y = 0$, $x = x_{n+1}$) ta có $-f(x_n) = f'(x_n)(x_{n+1} - x_n)$. Chia hai vế cho $f'(x_n) \\ne 0$ thu được $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-newton",
+          "type": "algorithm",
+          "title": "Thuật toán thực hiện k bước lặp Newton",
+          "markdown": "1. **Đưa về dạng chuẩn $f(x) = 0$:** Chuyển toàn bộ vế phải sang vế trái (ví dụ $x^5 = x^2 + 1 \\Rightarrow f(x) = x^5 - x^2 - 1 = 0$).\n2. **Tính đúng $f'(x)$** (kiểm tra kỹ từng dấu hạng tử) và chọn hoặc nhận giá trị khởi đầu $x_1$.\n3. **Tính từng bước $x_2, x_3, \\dots$:** Ở mỗi bước, giữ ít nhất $6$ chữ số thập phân (hoặc phân số chính xác) cho giá trị trung gian để tránh sai số làm tròn tích lũy.\n4. **Dừng thuật toán:** Dừng khi đạt đủ số bước đề yêu cầu (ví dụ tìm $x_3$) hoặc khi $|x_{n+1} - x_n|$ nhỏ hơn sai số quy định (như $10^{-4}$ hoặc $10^{-6}$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-newton",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Thực hiện 2 lần lặp tìm xấp xỉ $x_3$ chính xác 4 chữ số thập phân\n\nSử dụng Phương pháp Newton với $x_1 = -1$ để tìm $x_3$ cho phương trình $2x^3 - 3x^2 + 2 = 0$.\n\n💡 **Gợi ý hướng đi:** Giữ giá trị phân số ở $x_2$ để thay vào $x_3$ chính xác tuyệt đối, rồi mới chia ra số thập phân cuối cùng.\n\n📝 **Lời giải chi tiết:**\n- Đặt $f(x) = 2x^3 - 3x^2 + 2 \\Rightarrow f'(x) = 6x^2 - 6x$.\n- **Từ $x_1 = -1$ tính $x_2$:**\n  + $f(-1) = 2(-1) - 3(1) + 2 = -3$; $f'(-1) = 6(1) - 6(-1) = 12$.\n\n$$x_2 = -1 - \\frac{-3}{12} = -1 + \\frac{1}{4} = -\\frac{3}{4} = -0.75$$\n\n- **Từ $x_2 = -3/4$ tính $x_3$:**\n  + $f(-3/4) = 2\\left(-\\frac{27}{64}\\right) - 3\\left(\\frac{9}{16}\\right) + 2 = -\\frac{17}{32} = -0.53125$.\n  + $f'(-3/4) = 6\\left(\\frac{9}{16}\\right) - 6\\left(-\\frac{3}{4}\\right) = \\frac{63}{8} = 7.875$.\n\n$$x_3 = -\\frac{3}{4} - \\frac{-17/32}{63/8} = -\\frac{3}{4} + \\frac{17}{252} = -\\frac{43}{63} \\approx -0.6825$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-newton",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên đạo hàm cả hạng tử tự do hay hạng tử $-x$:** Với $f(x) = \\cos x - x$, đạo hàm đúng là $f'(x) = -\\sin x - 1$ (rất dễ gõ nhầm mất số $-1$).\n- **Làm tròn quá sớm ở $x_2$:** Làm tròn $x_2$ còn $2$ chữ số rồi mới tính $x_3$ làm sai lệch chữ số thứ $3, 4$ của $x_3$.\n- **Chọn $x_1$ tại hoặc gần nơi $f'(x_1) \\approx 0$:** Tiếp tuyến nằm ngang khiến $x_2$ bắn ra rất xa hoặc phương pháp phân kỳ/dao động chu kỳ $2$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-newton-iteration",
+          "title": "Hội tụ hình học của Phương pháp Newton",
+          "panels": [
+            {
+              "id": "panel-newton",
+              "title": "Chuyển tiếp tuyến qua các bước lặp x₁ → x₂ → x₃",
+              "caption": "Kéo thanh trượt để theo dõi giao điểm tiếp tuyến tiến sát nghiệm thực r.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"168\" x2=\"325\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 182 Q 190 155 290 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"270\" y1=\"64\" x2=\"270\" y2=\"168\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"270\" y1=\"64\" x2=\"188\" y2=\"168\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"270\" cy=\"168\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"188\" cy=\"168\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"145\" cy=\"168\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <text x=\"264\" y=\"184\" fill=\"var(--svg-v)\" font-size=\"11\">x₁</text>\n        <text x=\"182\" y=\"184\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x₂</text>\n        <text x=\"139\" y=\"184\" fill=\"var(--svg-u)\" font-size=\"11\">r</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Bước 1: Kẻ tiếp tuyến tại (x₁, f(x₁)) cắt trục hoành tại nghiệm xấp xỉ x₂</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Bước lặp Newton",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Bước x₁ → x₂",
+                    "value": "Lần lặp 1",
+                    "badge": "Giao tiếp tuyến 1",
+                    "caption": "Thay đường cong bằng tiếp tuyến tại x₁ để nhảy về x₂ gần r hơn.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"168\" x2=\"325\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 182 Q 190 155 290 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"270\" y1=\"64\" x2=\"270\" y2=\"168\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"270\" y1=\"64\" x2=\"188\" y2=\"168\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"270\" cy=\"168\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"188\" cy=\"168\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"145\" cy=\"168\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <text x=\"264\" y=\"184\" fill=\"var(--svg-v)\" font-size=\"11\">x₁</text>\n        <text x=\"182\" y=\"184\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x₂</text>\n        <text x=\"139\" y=\"184\" fill=\"var(--svg-u)\" font-size=\"11\">r</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Bước 1: Kẻ tiếp tuyến tại (x₁, f(x₁)) cắt trục hoành tại nghiệm xấp xỉ x₂</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Bước x₂ → x₃",
+                    "value": "Lần lặp 2",
+                    "badge": "Áp sát nghiệm",
+                    "caption": "Số chữ số đúng thường tăng gấp đôi sau mỗi bước gần nghiệm đơn.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"168\" x2=\"325\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 182 Q 190 155 290 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"188\" y1=\"138\" x2=\"188\" y2=\"168\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"188\" y1=\"138\" x2=\"152\" y2=\"168\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <circle cx=\"188\" cy=\"168\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"152\" cy=\"168\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"145\" cy=\"168\" r=\"3.5\" fill=\"var(--svg-u)\"/>\n        <text x=\"184\" y=\"184\" fill=\"var(--svg-v)\" font-size=\"11\">x₂</text>\n        <text x=\"148\" y=\"184\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x₃ ≈ r</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Bước 2: Lặp x_{n+1} = x_n - f(x_n)/f'(x_n) hội tụ bậc hai rất nhanh về nghiệm r</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Ghi rõ cả công thức f'(x) trước khi thay số để nếu lỡ bấm máy nhầm vẫn giữ trọn điểm phương pháp.",
+        "Chú ý cách đánh chỉ số trong bài tập: nếu đề bắt đầu từ x_1 thì x_3 là kết quả sau HAI lần áp dụng công thức (x_1 → x_2 → x_3)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-6-1",
+          "question": "Khi nào Phương pháp Newton thất bại ngay tại bước đầu tiên?",
+          "answerMarkdown": "Khi chọn giá trị ban đầu $x_1$ đúng ngay cực trị địa phương làm $f'(x_1) = 0$ (tiếp tuyến song song trục hoành, phép chia cho $0$ bất khả thi)."
+        },
+        {
+          "id": "ar-4-6-2",
+          "question": "Tính một bước Newton tìm $x_2$ cho $\\cos x = x$ xuất phát từ $x_1 = 1$.",
+          "answerMarkdown": "Đặt $f(x) = \\cos x - x$, $f'(x) = -\\sin x - 1$. Khi đó $x_2 = 1 - \\frac{\\cos 1 - 1}{-\\sin 1 - 1} = 1 + \\frac{\\cos 1 - 1}{\\sin 1 + 1} \\approx 0.75036$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "So sánh Phương pháp Tối ưu hóa và Phương pháp Newton",
+    "columns": [
+      "Chủ đề",
+      "Công cụ toán học cốt lõi",
+      "Điều kiện thành công & Sai lầm hay gặp"
+    ],
+    "rows": [
+      [
+        "Tối ưu hóa thực tế",
+        "Hàm mục tiêu f(x) + ràng buộc khử biến + giải f'(x) = 0",
+        "Bắt buộc chứng minh nghiệm là Max/Min tuyệt đối trên miền hợp lệ"
+      ],
+      [
+        "Phương pháp Newton",
+        "Lặp x_{n+1} = x_n - f(x_n)/f'(x_n) từ đường tiếp tuyến",
+        "f'(x_n) phải khác 0 và không làm tròn trung gian quá sớm"
+      ],
+      [
+        "Kiểm tra nghiệm bằng xấp xỉ",
+        "Kẹp dấu IVT trên [a, b] rồi thu hẹp bằng Newton",
+        "Kiểm tra lại f(x_3) đủ gần 0 để phát hiện lỗi tính đạo hàm sai dấu"
+      ]
+    ]
+  }
+}

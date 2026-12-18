@@ -1,0 +1,233 @@
+{
+  "id": "06-antiderivatives-kinematics",
+  "courseId": "mat1041-gt1-ch4",
+  "title": "Bài 6: Nguyên hàm và Bài toán Chuyển động từ Gia tốc",
+  "summary": "Khôi phục hàm gốc từ đạo hàm thông qua họ nguyên hàm tổng quát, chốt hằng số tích phân bằng điều kiện ban đầu và giải trọn vẹn các bài toán chuyển động thẳng.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Ghi nhớ và vận dụng chính xác bảng công thức nguyên hàm cơ bản (lũy thừa, 1/x, mũ, lượng giác, lượng giác ngược).",
+    "Giải bài toán Giá trị ban đầu (IVP) bậc 1, bậc 2, bậc 3 để xác định duy nhất từng hằng số C_1, C_2, C_3.",
+    "Thiết lập chính xác vận tốc v(t) và vị trí s(t) từ gia tốc a(t), bao gồm cả gia tốc cho theo từng khoảng thời gian."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-7-antiderivatives-table",
+      "title": "Định nghĩa Nguyên hàm, Bảng công thức và Cốt lõi họ nghiệm",
+      "conceptTags": [
+        "Nguyên hàm",
+        "Họ nguyên hàm F(x)+C",
+        "Bảng công thức nguyên hàm"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-anti",
+          "type": "definition",
+          "title": "Định nghĩa & Bảng nguyên hàm cơ bản cần thuộc",
+          "markdown": "- **Định nghĩa:** Hàm $F$ gọi là một **nguyên hàm** của $f$ trên khoảng $I$ nếu $F'(x) = f(x)$ với mọi $x \\in I$.\n- **Định lý họ nguyên hàm:** Nếu $F$ là một nguyên hàm của $f$ trên khoảng $I$, thì **mọi** nguyên hàm của $f$ trên $I$ đều có dạng $F(x) + C$ với $C \\in \\mathbb{R}$ là hằng số tùy ý.\n- **Bảng nguyên hàm chuẩn dùng cho Chương 4:**\n  + $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\ne -1)$; riêng $\\int \\frac{1}{x}\\,dx = \\ln|x| + C$.\n  + $\\int e^x\\,dx = e^x + C$; $\\quad \\int e^{kx}\\,dx = \\frac{1}{k}e^{kx} + C$.\n  + $\\int \\cos x\\,dx = \\sin x + C$; $\\quad \\int \\sin x\\,dx = -\\cos x + C$.\n  + $\\int \\sec^2 x\\,dx = \\tan x + C$; $\\quad \\int \\csc^2 x\\,dx = -\\cot x + C$.\n  + $\\int \\sec x\\tan x\\,dx = \\sec x + C$; $\\quad \\int \\frac{1}{\\sqrt{1-x^2}}\\,dx = \\arcsin x + C$; $\\quad \\int \\frac{1}{1+x^2}\\,dx = \\arctan x + C$.\n\n<details><summary>Xem chứng minh mọi nguyên hàm đều có dạng F(x) + C</summary>\n\nGiả sử $G$ là một nguyên hàm bất kỳ khác của $f$ trên khoảng $I$. Khi đó $G'(x) = f(x) = F'(x)$ với mọi $x \\in I$. Theo Hệ quả 2 của Định lý Giá trị Trung bình Lagrange trên khoảng $I$, bắt buộc tồn tại hằng số $C$ sao cho $G(x) = F(x) + C$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-anti",
+          "type": "algorithm",
+          "title": "Thuật toán tìm họ nguyên hàm bậc cao",
+          "markdown": "1. **Biến đổi sơ cấp về tổng lũy thừa/hàm cơ bản:** Nhân phân phối tích, chia từng số hạng cho mẫu đơn thức (như $\\frac{x^2 + \\sqrt{x}}{x} = x + x^{-1/2}$), chuyển căn thức sang số mũ hữu tỷ.\n2. **Tích phân từng cấp từ bậc cao xuống:** Nếu biết $f''(x)$ thì tìm $f'(x)$ kèm hằng số $+C_1$, sau đó lấy nguyên hàm lần nữa đối với $C_1$ thành $C_1 x + C_2$.\n3. **Kiểm tra ngược bằng phép đạo hàm:** Đạo hàm kết quả cuối cùng xem có quay lại đúng hàm ban đầu hay không.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-anti",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Tìm hàm từ đạo hàm bậc ba và điều kiện đầu\n\n1. Tìm hàm tổng quát $f(t)$ biết $f'''(t) = \\sqrt{t} - 2\\cos t$.\n2. Tìm $g(x)$ biết $g'(x) = 8x^3 + \\frac{1}{x}$ ($x > 0$) và $g(1) = -3$.\n\n💡 **Gợi ý hướng đi:** Ở (1), viết $\\sqrt{t} = t^{1/2}$ và nhớ nguyên hàm của hằng số $C_1$ qua hai lần tiếp theo sẽ sinh đa thức bậc hai $C_1\\frac{t^2}{2} + C_2 t + C_3$ (hoặc đặt lại tên hằng số $A t^2 + B t + D$).\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Viết $f'''(t) = t^{1/2} - 2\\cos t$. Lấy nguyên hàm lần lượt:\n  + $f''(t) = \\frac{2}{3}t^{3/2} - 2\\sin t + A_1$\n  + $f'(t) = \\frac{4}{15}t^{5/2} + 2\\cos t + A_1 t + A_2$\n  + $f(t) = \\frac{8}{105}t^{7/2} + 2\\sin t + C_1 t^2 + C_2 t + C_3$ (với $C_1 = \\frac{A_1}{2}, C_2 = A_2$).\n- **Ý 2:** Vì $x > 0$, $|x| = x$, ta có:\n\n$$g(x) = 2x^4 + \\ln x + C$$\n\n  Thay $g(1) = -3$: $2(1)^4 + \\ln 1 + C = -3 \\Rightarrow C = -5$. Vậy $g(x) = 2x^4 + \\ln x - 5$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-anti",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm dấu $\\sin x$ và $\\cos x$:** Nhớ quy tắc đạo hàm $(\\cos x)' = -\\sin x$ nên nguyên hàm của $\\sin x$ mới mang dấu trừ: $\\int \\sin x\\,dx = -\\cos x + C$, còn $\\int \\cos x\\,dx = +\\sin x + C$.\n- **Quên trị tuyệt đối của $\\ln|x|$:** Khi chưa cho $x > 0$, nguyên hàm của $\\frac{1}{x}$ là $\\ln|x| + C$ (và trên miền rời rạc $\\mathbb{R} \\setminus \\{0\\}$ hằng số $C$ có thể khác nhau ở hai nhánh).\n- **Lấy nguyên hàm riêng từng nhân tử trong tích:** Tuyệt đối không viết $\\int f\\cdot g = \\int f \\cdot \\int g$; phải nhân tung thành tổng trước.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-antiderivative-family",
+          "title": "Họ nguyên hàm F(x) + C và bài toán giá trị ban đầu",
+          "panels": [
+            {
+              "id": "panel-anti",
+              "title": "Tịnh tiến đứng theo hằng số C và cố định nghiệm riêng",
+              "caption": "Chuyển trạng thái để thấy cách điều kiện đầu chốt hằng số C.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"140\" x2=\"325\" y2=\"140\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"195\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 80 185 Q 180 140 280 95\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/>\n        <path d=\"M 80 145 Q 180 100 280 55\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <path d=\"M 80 105 Q 180 60 280 15\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"1.9\" stroke-dasharray=\"4 3\"/>\n        <text x=\"285\" y=\"18\" fill=\"var(--svg-v)\" font-size=\"10.5\">C = +2</text>\n        <text x=\"285\" y=\"58\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">C = 0</text>\n        <text x=\"285\" y=\"98\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">C = -2</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Họ nguyên hàm F(x) + C gồm vô số đường cong cùng độ dốc f(x) tại mỗi x</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Trạng thái nghiệm",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Họ vô số đường F(x)+C",
+                    "value": "C tùy ý",
+                    "badge": "Nguyên hàm tổng quát",
+                    "caption": "Mọi đường trong họ đều có cùng đạo hàm f(x) tại cùng hoành độ x.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"140\" x2=\"325\" y2=\"140\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"195\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 80 185 Q 180 140 280 95\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/>\n        <path d=\"M 80 145 Q 180 100 280 55\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <path d=\"M 80 105 Q 180 60 280 15\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"1.9\" stroke-dasharray=\"4 3\"/>\n        <text x=\"285\" y=\"18\" fill=\"var(--svg-v)\" font-size=\"10.5\">C = +2</text>\n        <text x=\"285\" y=\"58\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">C = 0</text>\n        <text x=\"285\" y=\"98\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">C = -2</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Họ nguyên hàm F(x) + C gồm vô số đường cong cùng độ dốc f(x) tại mỗi x</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Chốt C bằng (x₀, y₀)",
+                    "value": "F(x₀)=y₀",
+                    "badge": "Giá trị ban đầu",
+                    "caption": "Thay (x₀, y₀) lọc ra đúng một đường cong duy nhất đi qua điểm đó.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"140\" x2=\"325\" y2=\"140\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"195\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 80 185 Q 180 140 280 95\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.4\" opacity=\"0.4\"/>\n        <path d=\"M 80 145 Q 180 100 280 55\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"3\" class=\"svg-draw\"/>\n        <circle cx=\"180\" cy=\"100\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"190\" y=\"98\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"700\">Đi qua (x₀, y₀) ⇒ Chốt duy nhất C</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Điều kiện ban đầu F(x₀) = y₀ chọn đúng 1 đường cong duy nhất từ cả họ</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp dạng f''(t) kèm hai điều kiện biên s(0) và s(π), đừng quên ghi đủ + C_1 t + C_2 trước khi thay giá trị tìm hằng số.",
+        "Với tích phân chứa 1/x^2 hay 1/√x, luôn đổi sang lũy thừa âm x^{-2}, x^{-1/2}; chỉ duy nhất x^{-1} mới ra ln|x|."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-7-1",
+          "question": "Tìm nguyên hàm của $f(x) = 6\\sqrt{x} - \\frac{1}{x^2} + 3\\sin x$.",
+          "answerMarkdown": "$F(x) = 4x^{3/2} + \\frac{1}{x} - 3\\cos x + C$."
+        },
+        {
+          "id": "ar-4-7-2",
+          "question": "Đạo hàm của $-\\cos x$ là gì? Kiểm tra lại nhanh để tránh nhầm dấu nguyên hàm $\\sin x$.",
+          "answerMarkdown": "$(-\\cos x)' = -(-\\sin x) = +\\sin x$, đúng bằng hàm dưới dấu nguyên hàm!"
+        }
+      ]
+    },
+    {
+      "id": "sec-4-7-ivp-motion",
+      "title": "Bài toán Giá trị Ban đầu và Động học Chuyển động thẳng",
+      "conceptTags": [
+        "Bài toán giá trị ban đầu",
+        "Chuyển động thẳng",
+        "Gia tốc",
+        "Vận tốc",
+        "Rơi tự do"
+      ],
+      "blocks": [
+        {
+          "id": "b2-def-motion",
+          "type": "definition",
+          "title": "Liên hệ Gia tốc - Vận tốc - Vị trí trong Động học",
+          "markdown": "- **Mối quan hệ vi phân / nguyên hàm:** Với $s(t)$ là vị trí, $v(t)$ là vận tốc tức thời và $a(t)$ là gia tốc theo thời gian $t$:\n\n$$v(t) = s'(t) \\Longleftrightarrow s(t) = \\int v(t)\\,dt \\qquad\\text{và}\\qquad a(t) = v'(t) \\Longleftrightarrow v(t) = \\int a(t)\\,dt$$\n\n- **Hệ quả chuyển động rơi tự do gần mặt đất:** Khi chọn trục thẳng đứng hướng lên và bỏ qua lực cản không khí, $a(t) = -g$ (với $g \\approx 9.8\\text{ m/s}^2$ hoặc $32\\text{ ft/s}^2$) dẫn đến $v(t) = -gt + v_0$ và $s(t) = -\\frac{1}{2}gt^2 + v_0 t + s_0$.\n- **Chú ý chuyển động cho theo từng giai đoạn:** Vận tốc $v(t)$ và vị trí $s(t)$ phải **liên tục** tại thời điểm chuyển đoạn $t = T_0$, tức $v_{\\text{sau}}(T_0) = v_{\\text{trước}}(T_0)$ và $s_{\\text{sau}}(T_0) = s_{\\text{trước}}(T_0)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-motion",
+          "type": "algorithm",
+          "title": "Thuật toán giải bài toán Chuyển động từ gia tốc",
+          "markdown": "1. **Đồng nhất hệ đơn vị ngay từ đầu:** Quy đổi vận tốc về cùng đơn vị của gia tốc và độ dài (ví dụ $50\\text{ mi/h} = \\frac{50 \\times 5280}{3600} = \\frac{220}{3}\\text{ ft/s}$).\n2. **Bước $a(t) \\to v(t)$:** Lấy nguyên hàm của $a(t)$ để được $v(t)$ chứa $C_1$. Dùng điều kiện $v(t_0)$ để chốt $C_1$ (nếu đề không cho $v(t_0)$ mà cho hai giá trị vị trí $s(t_1), s(t_2)$ thì giữ $C_1$ sang bước sau).\n3. **Bước $v(t) \\to s(t)$:** Lấy nguyên hàm của $v(t)$ để được $s(t)$ chứa thêm $C_2$. Thay hai điều kiện vị trí để lập hệ phương trình tìm $C_1, C_2$.\n4. **Trả lời câu hỏi vật lý:** Dừng hẳn khi $v(t) = 0$; chạm đất khi $s(t) = 0$; nếu chuyển giai đoạn, lấy trạng thái cuối đoạn 1 làm điều kiện đầu đoạn 2.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-motion",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Gia tốc hai giai đoạn + Bảo toàn tính liên tục\n\nMột hạt mưa hình thành ở độ cao $500\\text{ m}$ với vận tốc đầu hướng xuống $v(0) = 10\\text{ m/s}$ và gia tốc hướng xuống:\n\n$$a(t) = \\begin{cases} 9 - 0.9t & \\text{nếu } 0 \\le t \\le 10 \\\\ 0 & \\text{nếu } t > 10 \\end{cases}$$\n\nHỏi mất bao lâu hạt mưa chạm đất?\n\n💡 **Gợi ý hướng đi:** Chọn trục tọa độ chiều dương hướng **xuống** xuất phát từ mây ($s(0) = 0$, chạm đất khi $s(T) = 500$). Tính $v(10)$ và $s(10)$ trước rồi giải tiếp đoạn $t > 10$.\n\n📝 **Lời giải chi tiết:**\n- **Giai đoạn 1 ($0 \\le t \\le 10$):**\n  + Lấy nguyên hàm $a(t)$: $v(t) = 9t - 0.45t^2 + C_1$. Do $v(0) = 10 \\Rightarrow C_1 = 10$.\n  + Vận tốc cuối đoạn 1: $v(10) = 9(10) - 0.45(100) + 10 = 55\\text{ m/s}$.\n  + Quãng đường rơi trong $10\\text{ s}$ đầu (với $s(0) = 0$):\n\n$$s(t) = 10t + 4.5t^2 - 0.15t^3 \\implies s(10) = 100 + 450 - 150 = 400\\text{ m}$$\n\n- **Giai đoạn 2 ($t > 10$):** Vì $a(t) = 0$, vận tốc giữ nguyên hằng số $v(t) = v(10) = 55\\text{ m/s}$.\n  + Quãng đường còn lại cần rơi: $500 - 400 = 100\\text{ m}$.\n  + Thời gian rơi nốt: $\\Delta t = \\frac{100}{55} = \\frac{20}{11}\\text{ s}$.\n- **Tổng thời gian chạm đất:** $T = 10 + \\frac{20}{11} = \\frac{130}{11} \\approx 11.82\\text{ giây}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-motion",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên đổi đơn vị mi/h sang ft/s (hoặc km/h sang m/s):** Dùng thẳng $50\\text{ mi/h}$ chung với gia tốc $-22\\text{ ft/s}^2$ sẽ lệch hệ số $\\frac{5280}{3600} = \\frac{22}{15}$.\n- **Nhầm dấu chiều dương:** Nếu chọn chiều dương hướng lên, vận tốc đi xuống và gia tốc hãm đều mang dấu âm; không được tự ý đổi dấu giữa bài.\n- **Lấy thiếu hằng số tích phân khi chuyển giai đoạn:** Ở đoạn $t > 10$, quãng đường không phải là $55t$ mà phải tính từ mốc $(10, s(10))$, tức $s(t) = 400 + 55(t - 10)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-kinematics-ivp",
+          "title": "Khôi phục Chuyển động từ Gia tốc qua 2 lần Nguyên hàm",
+          "panels": [
+            {
+              "id": "panel-kin",
+              "title": "Từ a(t) suy ra v(t), s(t) và quỹ đạo rơi tự do",
+              "caption": "Chọn chế độ để xem quy trình tổng quát và bài toán rơi tự do.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"35\" y=\"45\" width=\"84\" height=\"52\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/>\n        <text x=\"58\" y=\"75\" fill=\"var(--svg-v)\" font-size=\"12\" font-weight=\"700\">a(t)</text>\n        <path d=\"M 122 71 L 154 71\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <rect x=\"158\" y=\"45\" width=\"84\" height=\"52\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/>\n        <text x=\"180\" y=\"75\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">v(t)</text>\n        <path d=\"M 245 71 L 265 71\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <rect x=\"268\" y=\"45\" width=\"60\" height=\"52\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/>\n        <text x=\"285\" y=\"75\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">s(t)</text>\n        <text x=\"48\" y=\"132\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Bước 1: Nguyên hàm a(t) + thế v(t₀) ⇒ tìm C₁</text>\n        <text x=\"48\" y=\"158\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Bước 2: Nguyên hàm v(t) + thế s(t₀) ⇒ tìm C₂</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Chuỗi khôi phục động học: Gia tốc → Vận tốc → Vị trí (cần 2 điều kiện)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chế độ động học",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Chuỗi a(t) → v(t) → s(t)",
+                    "value": "2 hằng số C₁, C₂",
+                    "badge": "Động học tổng quát",
+                    "caption": "Mỗi bước lấy nguyên hàm phát sinh 1 hằng số tích phân mới.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"35\" y=\"45\" width=\"84\" height=\"52\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/>\n        <text x=\"58\" y=\"75\" fill=\"var(--svg-v)\" font-size=\"12\" font-weight=\"700\">a(t)</text>\n        <path d=\"M 122 71 L 154 71\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <rect x=\"158\" y=\"45\" width=\"84\" height=\"52\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/>\n        <text x=\"180\" y=\"75\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">v(t)</text>\n        <path d=\"M 245 71 L 265 71\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <rect x=\"268\" y=\"45\" width=\"60\" height=\"52\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/>\n        <text x=\"285\" y=\"75\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">s(t)</text>\n        <text x=\"48\" y=\"132\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Bước 1: Nguyên hàm a(t) + thế v(t₀) ⇒ tìm C₁</text>\n        <text x=\"48\" y=\"158\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Bước 2: Nguyên hàm v(t) + thế s(t₀) ⇒ tìm C₂</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Chuỗi khôi phục động học: Gia tốc → Vận tốc → Vị trí (cần 2 điều kiện)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Rơi tự do trục thẳng đứng",
+                    "value": "a(t) = -g",
+                    "badge": "Quy ước dấu g",
+                    "caption": "Chọn chiều dương hướng lên thì a(t) = -9.8 m/s² hoặc -32 ft/s².",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"325\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 180 Q 180 20 285 180\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <circle cx=\"180\" cy=\"100\" r=\"5\" fill=\"var(--svg-au)\"/>\n        <text x=\"150\" y=\"88\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Đỉnh: v(t) = 0</text>\n        <text x=\"85\" y=\"164\" fill=\"var(--svg-v)\" font-size=\"11\">s(t) = -½gt² + v₀t + s₀</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khi chọn chiều dương hướng lên trên: gia tốc trọng trường là a(t) = -g</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi đề cho s(0) và s(1) (hai mốc vị trí mà không cho v(0)), hãy giải v(t) theo ẩn C_1, tích phân tiếp thành s(t) chứa C_1 t + C_2 rồi thay hai điều kiện s.",
+        "Luôn kiểm tra hợp lý vật lý: phanh xe thì thời gian dừng phải dương và quãng đường dừng dương."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-7-3",
+          "question": "Một chiếc xe chạy $50\\text{ mi/h}$ (tức $\\frac{220}{3}\\text{ ft/s}$) phanh gấp với gia tốc chậm dần $22\\text{ ft/s}^2$. Xe chạy thêm bao xa trước khi dừng?",
+          "answerMarkdown": "Ta có $v(t) = \\frac{220}{3} - 22t$. Xe dừng khi $v(t)=0 \\Rightarrow t = \\frac{10}{3}\\text{ s}$. Quãng đường là $s\\left(\\frac{10}{3}\\right) = \\frac{220}{3}\\cdot\\frac{10}{3} - 11\\left(\\frac{10}{3}\\right)^2 = \\frac{1100}{9} \\approx 122.22\\text{ ft}$."
+        },
+        {
+          "id": "ar-4-7-4",
+          "question": "Cho $a(t) = \\sin t - \\cos t$ với $s(0)=0, s(\\pi)=6$. Tìm $s(t)$ như thế nào?",
+          "answerMarkdown": "Từ $v(t) = -\\cos t - \\sin t + C_1$ tích phân tiếp ra $s(t) = -\\sin t + \\cos t + C_1 t + C_2$. Dùng $s(0)=0 \\Rightarrow C_2=-1$, rồi $s(\\pi)=6 \\Rightarrow -1 + \\pi C_1 - 1 = 6 \\Rightarrow C_1 = \\frac{8}{\\pi}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu Vi phân và Nguyên hàm trong Động học",
+    "columns": [
+      "Đại lượng",
+      "Chiều Vi phân (xuôi)",
+      "Chiều Nguyên hàm & Chốt hằng số"
+    ],
+    "rows": [
+      [
+        "Vị trí s(t)",
+        "Hàm gốc đo tọa độ vật",
+        "Nguyên hàm của v(t); chốt C₂ từ mốc vị trí s(t₀)"
+      ],
+      [
+        "Vận tốc v(t)",
+        "v(t) = s'(t) — độ dốc đồ thị vị trí",
+        "Nguyên hàm của a(t); chốt C₁ từ vận tốc đầu v(t₀) hoặc mốc s(t₁)"
+      ],
+      [
+        "Gia tốc a(t)",
+        "a(t) = v'(t) = s''(t) — độ cong của s(t)",
+        "Cho trước (hằng số -g, hàm t, hoặc hàm từng mảnh)"
+      ]
+    ]
+  }
+}

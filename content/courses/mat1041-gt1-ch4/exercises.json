@@ -1,0 +1,389 @@
+{
+  "subjectId": "giai-tich-1",
+  "chapterId": "mat1041-gt1-ch4",
+  "exercises": [
+    {
+      "id": "gt1-ch4-ex1",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 1: Tìm cực trị toàn cục trên đoạn đóng cho trước (13 ý a–m)",
+      "problem": "Tìm cực trị toàn cục của các hàm số trên các khoảng đóng cho trước:\n- **(a)** $f(x) = 12 + 4x - x^2$, $[0, 5]$\n- **(b)** $f(x) = 5 + 54x - 2x^3$, $[0, 4]$\n- **(c)** $f(x) = 2x^3 - 3x^2 - 12x + 1$, $[-2, 3]$\n- **(d)** $f(x) = x^3 - 6x^2 + 5$, $[-3, 5]$\n- **(e)** $f(x) = 3x^4 - 4x^3 - 12x^2 + 1$, $[-2, 3]$\n- **(f)** $f(t) = (t^2 - 4)^3$, $[-2, 3]$\n- **(g)** $f(x) = x + \\frac{1}{x}$, $[0.2, 4]$\n- **(h)** $f(x) = \\frac{x}{x^2 - x + 1}$, $[0, 3]$\n- **(i)** $f(t) = t - \\sqrt[3]{t}$, $[-1, 4]$\n- **(j)** $f(x) = \\frac{e^x}{1 + x^2}$, $[0, 3]$\n- **(k)** $f(t) = 2\\cos t + \\sin 2t$, $[0, \\pi/2]$\n- **(l)** $f(\\theta) = 1 + \\cos^2\\theta$, $[\\pi/4, \\pi]$\n- **(m)** $f(x) = x^{-2}\\ln x$, $\\left[\\frac{1}{2}, 4\\right]$",
+      "hint": "Với mỗi hàm liên tục trên đoạn $[a, b]$, tìm tất cả điểm tới hạn $c \\in (a, b)$ (cả $f'(c)=0$ lẫn $f'(c)$ không tồn tại như ý (i)) rồi so sánh $f(c)$ với hai đầu mút $f(a), f(b)$.",
+      "solution": "- **(a)** $f'(x) = 4 - 2x = 0 \\Rightarrow x = 2 \\in (0, 5)$. Có $f(0) = 12, f(2) = 16, f(5) = 7$.\n  $\\implies \\max = 16$ tại $x=2$, $\\min = 7$ tại $x=5$.\n- **(b)** $f'(x) = 54 - 6x^2 = 0 \\Rightarrow x = 3 \\in (0, 4)$ ($-3 \\notin [0,4]$). Có $f(0) = 5, f(3) = 113, f(4) = 93$.\n  $\\implies \\max = 113$ tại $x=3$, $\\min = 5$ tại $x=0$.\n- **(c)** $f'(x) = 6(x^2 - x - 2) = 0 \\Rightarrow x = -1, 2 \\in (-2, 3)$. Có $f(-2) = -3, f(-1) = 8, f(2) = -19, f(3) = -8$.\n  $\\implies \\max = 8$ tại $x=-1$, $\\min = -19$ tại $x=2$.\n- **(d)** $f'(x) = 3x(x - 4) = 0 \\Rightarrow x = 0, 4 \\in (-3, 5)$. Có $f(-3) = -76, f(0) = 5, f(4) = -27, f(5) = -20$.\n  $\\implies \\max = 5$ tại $x=0$, $\\min = -76$ tại $x=-3$.\n- **(e)** $f'(x) = 12x(x^2 - x - 2) = 0 \\Rightarrow x = -1, 0, 2 \\in (-2, 3)$. Có $f(-2) = 33, f(-1) = -4, f(0) = 1, f(2) = -31, f(3) = 28$.\n  $\\implies \\max = 33$ tại $x=-2$, $\\min = -31$ tại $x=2$.\n- **(f)** $f'(t) = 6t(t^2 - 4)^2 = 0 \\Rightarrow t = 0 \\in (-2, 3)$ (còn $\\pm 2$ là biên hoặc ngoài khoảng mở). Có $f(-2) = 0, f(0) = -64, f(3) = 125$.\n  $\\implies \\max = 125$ tại $t=3$, $\\min = -64$ tại $t=0$.\n- **(g)** $f'(x) = 1 - x^{-2} = 0 \\Rightarrow x = 1 \\in (0.2, 4)$. Có $f(0.2) = 5.2, f(1) = 2, f(4) = 4.25$.\n  $\\implies \\max = 5.2$ tại $x=0.2$, $\\min = 2$ tại $x=1$.\n- **(h)** $f'(x) = \\frac{1 - x^2}{(x^2 - x + 1)^2} = 0 \\Rightarrow x = 1 \\in (0, 3)$. Có $f(0) = 0, f(1) = 1, f(3) = \\frac{3}{7}$.\n  $\\implies \\max = 1$ tại $x=1$, $\\min = 0$ tại $x=0$.\n- **(i)** $f'(t) = 1 - \\frac{1}{3}t^{-2/3}$. Điểm tới hạn trong $(-1, 4)$ là $t = 0$ (không khả vi) và $t = \\pm 3^{-3/2}$. Có $f(-1) = 0, f(-3^{-3/2}) = \\frac{2}{3\\sqrt{3}}, f(0) = 0, f(3^{-3/2}) = -\\frac{2}{3\\sqrt{3}}, f(4) = 4 - \\sqrt[3]{4} \\approx 2.4126$.\n  $\\implies \\max = 4 - \\sqrt[3]{4}$ tại $t=4$, $\\min = -\\frac{2}{3\\sqrt{3}}$ tại $t = \\frac{1}{3\\sqrt{3}}$.\n- **(j)** $f'(x) = \\frac{e^x(1+x^2) - 2xe^x}{(1+x^2)^2} = \\frac{e^x(x-1)^2}{(1+x^2)^2} \\ge 0$ trên $[0, 3]$ (dừng tại $x=1$ nhưng không đổi dấu, luôn tăng). Có $f(0) = 1, f(3) = \\frac{e^3}{10}$.\n  $\\implies \\max = \\frac{e^3}{10}$ tại $x=3$, $\\min = 1$ tại $x=0$.\n- **(k)** $f'(t) = -2\\sin t + 2\\cos 2t = -2\\sin t + 2(1 - 2\\sin^2 t) = -2(2\\sin t - 1)(\\sin t + 1) = 0$. Trên $(0, \\pi/2)$ có $\\sin t = \\frac{1}{2} \\Rightarrow t = \\frac{\\pi}{6}$. Có $f(0) = 2, f(\\pi/6) = \\frac{3\\sqrt{3}}{2} \\approx 2.598, f(\\pi/2) = 0$.\n  $\\implies \\max = \\frac{3\\sqrt{3}}{2}$ tại $t = \\frac{\\pi}{6}$, $\\min = 0$ tại $t = \\frac{\\pi}{2}$.\n- **(l)** $f'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta = 0 \\Rightarrow \\theta = \\frac{\\pi}{2} \\in (\\pi/4, \\pi)$. Có $f(\\pi/4) = 1.5, f(\\pi/2) = 1, f(\\pi) = 2$.\n  $\\implies \\max = 2$ tại $\\theta=\\pi$, $\\min = 1$ tại $\\theta=\\frac{\\pi}{2}$.\n- **(m)** $f'(x) = \\frac{1 - 2\\ln x}{x^3} = 0 \\Rightarrow \\ln x = \\frac{1}{2} \\Rightarrow x = \\sqrt{e} \\in (1/2, 4)$. Có $f(1/2) = -4\\ln 2 \\approx -2.7726$, $f(\\sqrt{e}) = \\frac{1}{2e} \\approx 0.1839$, $f(4) = \\frac{\\ln 4}{16} \\approx 0.0866$.\n  $\\implies \\max = \\frac{1}{2e}$ tại $x=\\sqrt{e}$, $\\min = -4\\ln 2$ tại $x=\\frac{1}{2}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Cực trị toàn cục",
+        "Phương pháp khoảng đóng",
+        "Điểm tới hạn"
+      ],
+      "relatedLessonId": "01-extrema-closed-interval",
+      "relatedSectionId": "sec-4-1-closed-interval"
+    },
+    {
+      "id": "gt1-ch4-ex2",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 2: Ước lượng hiệu f(8) - f(2) bằng Định lý Lagrange",
+      "problem": "Giả sử rằng $3 \\le f'(x) \\le 5$ với mọi giá trị của $x$. Chứng minh rằng $18 \\le f(8) - f(2) \\le 30$.",
+      "hint": "Áp dụng Định lý Giá trị Trung bình Lagrange cho $f$ trên đoạn $[2, 8]$.",
+      "solution": "1. Vì $f'(x)$ tồn tại với mọi $x \\in \\mathbb{R}$, hàm $f$ liên tục trên $[2, 8]$ và khả vi trên $(2, 8)$.\n2. Theo Định lý Lagrange, tồn tại ít nhất một điểm $c \\in (2, 8)$ sao cho:\n\n$$f(8) - f(2) = f'(c)(8 - 2) = 6f'(c)$$\n\n3. Do giả thiết $3 \\le f'(c) \\le 5$, nhân cả ba vế cho $6 > 0$ ta được:\n\n$$18 \\le 6f'(c) \\le 30 \\implies 18 \\le f(8) - f(2) \\le 30$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Định lý Lagrange",
+        "MVT"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange"
+    },
+    {
+      "id": "gt1-ch4-ex3",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 3: Kiểm tra sự tồn tại của hàm thỏa f(0)=-1, f(2)=4 và f'(x)<=2",
+      "problem": "Có tồn tại một hàm số $f$ nào thỏa mãn $f(0) = -1$, $f(2) = 4$, và $f'(x) \\le 2$ với mọi $x$ hay không?",
+      "hint": "Giả sử hàm $f$ như vậy tồn tại rồi tính hệ số góc cát tuyến $\\frac{f(2)-f(0)}{2-0}$.",
+      "solution": "**Câu trả lời: KHÔNG tồn tại.**\n\n1. Nếu tồn tại hàm $f$ khả vi khắp nơi (vì $f'(x)$ xác định với mọi $x$) thì $f$ liên tục trên $[0, 2]$ và khả vi trên $(0, 2)$.\n2. Theo Định lý Lagrange, phải tồn tại $c \\in (0, 2)$ sao cho:\n\n$$f'(c) = \\frac{f(2) - f(0)}{2 - 0} = \\frac{4 - (-1)}{2} = \\frac{5}{2} = 2.5$$\n\n3. Điều này mâu thuẫn với giả thiết $f'(x) \\le 2$ với mọi $x$. Vậy không thể tồn tại hàm $f$ nào như vậy.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Định lý Lagrange",
+        "Phản chứng"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange"
+    },
+    {
+      "id": "gt1-ch4-ex4",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 4: Chứng minh bất đẳng thức hàm f(b) < g(b) từ f'(x) < g'(x)",
+      "problem": "Giả sử rằng $f$ và $g$ liên tục trên $[a, b]$ và khả vi trên $(a, b)$. Giả sử thêm rằng $f(a) = g(a)$ và $f'(x) < g'(x)$ với mọi $a < x < b$. Hãy chứng minh rằng $f(b) < g(b)$.",
+      "hint": "Đặt $h(x) = f(x) - g(x)$ và áp dụng Định lý Giá trị Trung bình Lagrange cho $h$ trên $[a, b]$.",
+      "solution": "1. Đặt $h(x) = f(x) - g(x)$. Vì $f, g$ liên tục trên $[a, b]$ và khả vi trên $(a, b)$ nên $h$ cũng liên tục trên $[a, b]$ và khả vi trên $(a, b)$.\n2. Theo Định lý Lagrange trên $[a, b]$, tồn tại $c \\in (a, b)$ sao cho:\n\n$$h(b) - h(a) = h'(c)(b - a) = [f'(c) - g'(c)](b - a)$$\n\n3. Từ giả thiết $f(a) = g(a) \\Rightarrow h(a) = 0$; đồng thời $f'(c) < g'(c) \\Rightarrow f'(c) - g'(c) < 0$ và $b - a > 0$.\n4. Suy ra $h(b) < 0 \\Leftrightarrow f(b) - g(b) < 0 \\Leftrightarrow f(b) < g(b)$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Định lý Lagrange",
+        "Hàm phụ h = f - g"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange"
+    },
+    {
+      "id": "gt1-ch4-ex5",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 5: Chứng minh bất đẳng thức sin x < x trên (0, 2π)",
+      "problem": "Chứng minh rằng $\\sin x < x$ nếu $0 < x < 2\\pi$.",
+      "hint": "Tách làm hai khoảng $(0, 1]$ (dùng Lagrange cho $\\sin t$ trên $[0, x]$) và $(1, 2\\pi)$ (dùng $\\sin x \\le 1$).",
+      "solution": "1. Với $x \\in (0, 1]$: Áp dụng Định lý Lagrange cho $f(t) = \\sin t$ trên $[0, x]$, tồn tại $c \\in (0, x)$ sao cho:\n\n$$\\frac{\\sin x - \\sin 0}{x - 0} = \\cos c \\implies \\sin x = x\\cos c$$\n\n   Vì $0 < c < x \\le 1 < \\pi$, ta có $\\cos c < 1$. Nhân hai vế với $x > 0$ thu được $\\sin x < x$.\n2. Với $x \\in (1, 2\\pi)$: Vì $\\sin x \\le 1$ với mọi $x \\in \\mathbb{R}$, suy ra $\\sin x \\le 1 < x$.\n3. Kết hợp cả hai trường hợp, $\\sin x < x$ với mọi $0 < x < 2\\pi$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Định lý Lagrange",
+        "Bất đẳng thức lượng giác"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange"
+    },
+    {
+      "id": "gt1-ch4-ex6",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 6: Chứng minh hàm có tối đa một điểm bất động khi f'(x) ≠ 1",
+      "problem": "Một số $a$ được gọi là điểm bất động của hàm $f$ nếu $f(a) = a$. Chứng minh rằng nếu $f'(x) \\ne 1$ với mọi số thực $x$ thì $f$ có tối đa một điểm bất động.",
+      "hint": "Giả sử có hai điểm bất động phân biệt $a < b$ rồi áp dụng Định lý Rolle cho $h(x) = f(x) - x$ (hoặc Lagrange cho $f$).",
+      "solution": "1. Giả sử phản chứng $f$ có ít nhất hai điểm bất động phân biệt $a$ và $b$ ($a < b$), tức $f(a) = a$ và $f(b) = b$.\n2. Vì $f'(x)$ tồn tại với mọi $x \\in \\mathbb{R}$, hàm $f$ liên tục trên $[a, b]$ và khả vi trên $(a, b)$.\n3. Theo Định lý Lagrange cho $f$ trên $[a, b]$, tồn tại $c \\in (a, b)$ sao cho:\n\n$$f'(c) = \\frac{f(b) - f(a)}{b - a} = \\frac{b - a}{b - a} = 1$$\n\n4. Điều này mâu thuẫn với giả thiết $f'(x) \\ne 1$ với mọi $x$. Do đó $f$ chỉ có tối đa một điểm bất động.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Định lý Rolle",
+        "Điểm bất động",
+        "Phản chứng"
+      ],
+      "relatedLessonId": "02-mean-value-theorems",
+      "relatedSectionId": "sec-4-2-rolle-lagrange"
+    },
+    {
+      "id": "gt1-ch4-ex7",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 7: Tìm khoảng đơn điệu và cực trị địa phương (8 ý a–h)",
+      "problem": "Tìm các khoảng mà trên đó $f$ đồng biến hoặc nghịch biến, và tìm các giá trị cực đại, cực tiểu địa phương của $f$:\n- **(a)** $f(x) = 2x^3 - 15x^2 + 24x - 5$\n- **(b)** $f(x) = x^3 - 6x^2 - 135x$\n- **(c)** $f(x) = 6x^4 - 16x^3 + 1$\n- **(d)** $f(x) = x^{2/3}(x - 3)$\n- **(e)** $f(x) = \\frac{x^2 - 24}{x - 5}$\n- **(f)** $f(x) = x + \\frac{4}{x^2}$\n- **(g)** $f(x) = \\sin x + \\cos x$, $0 \\le x \\le 2\\pi$\n- **(h)** $f(x) = x^4 e^{-x}$",
+      "hint": "Tính $f'(x)$, tìm cả nghiệm $f'(x) = 0$ lẫn điểm làm $f'$ không xác định thuộc miền $D_f$, rồi xét dấu $f'(x)$ trên từng khoảng liên thông.",
+      "solution": "- **(a)** $f'(x) = 6(x-1)(x-4)$. Đồng biến trên $(-\\infty, 1)$ và $(4, +\\infty)$; nghịch biến trên $(1, 4)$. CĐ địa phương $f(1) = 6$; CT địa phương $f(4) = -21$.\n- **(b)** $f'(x) = 3(x^2 - 4x - 45) = 3(x+5)(x-9)$. Đồng biến trên $(-\\infty, -5)$ và $(9, +\\infty)$; nghịch biến trên $(-5, 9)$. CĐ địa phương $f(-5) = 400$; CT địa phương $f(9) = -972$.\n- **(c)** $f'(x) = 24x^2(x - 2)$. Nghịch biến trên $(-\\infty, 0)$ và $(0, 2)$ (tức toàn $(-\\infty, 2)$); đồng biến trên $(2, +\\infty)$. $x=0$ không đổi dấu; CT địa phương $f(2) = -31$, không có CĐ địa phương.\n- **(d)** $f'(x) = \\frac{5x - 6}{3x^{1/3}}$. Đồng biến trên $(-\\infty, 0)$ và $(6/5, +\\infty)$; nghịch biến trên $(0, 6/5)$. CĐ địa phương $f(0) = 0$; CT địa phương $f(6/5) = -\\frac{9}{5}(6/5)^{2/3}$.\n- **(e)** $D = \\mathbb{R} \\setminus \\{5\\}$, $f'(x) = \\frac{(x-4)(x-6)}{(x-5)^2}$. Đồng biến trên $(-\\infty, 4)$ và $(6, +\\infty)$; nghịch biến trên $(4, 5)$ và $(5, 6)$. CĐ địa phương $f(4) = 8$; CT địa phương $f(6) = 12$.\n- **(f)** $D = \\mathbb{R} \\setminus \\{0\\}$, $f'(x) = 1 - \\frac{8}{x^3} = \\frac{x^3 - 8}{x^3}$. Đồng biến trên $(-\\infty, 0)$ và $(2, +\\infty)$; nghịch biến trên $(0, 2)$. CT địa phương $f(2) = 3$, không có CĐ địa phương.\n- **(g)** $f'(x) = \\cos x - \\sin x = 0 \\Leftrightarrow x = \\frac{\\pi}{4}, \\frac{5\\pi}{4}$ trên $[0, 2\\pi]$. Đồng biến trên $(0, \\pi/4)$ và $(5\\pi/4, 2\\pi)$; nghịch biến trên $(\\pi/4, 5\\pi/4)$. CĐ địa phương $f(\\pi/4) = \\sqrt{2}$; CT địa phương $f(5\\pi/4) = -\\sqrt{2}$.\n- **(h)** $f'(x) = x^3(4 - x)e^{-x}$. Đồng biến trên $(0, 4)$; nghịch biến trên $(-\\infty, 0)$ và $(4, +\\infty)$. CT địa phương $f(0) = 0$; CĐ địa phương $f(4) = 256 e^{-4}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Đơn điệu",
+        "Cực trị địa phương",
+        "Bảng xét dấu f'"
+      ],
+      "relatedLessonId": "03-curve-sketching-concavity",
+      "relatedSectionId": "sec-4-3-monotonicity-concavity"
+    },
+    {
+      "id": "gt1-ch4-ex8",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 8: Tìm khoảng lồi, lõm và điểm uốn (6 ý a–f)",
+      "problem": "Tìm các khoảng mà trên đó $f$ là lồi hoặc lõm, và tìm các điểm uốn của $f$:\n- **(a)** $f(x) = x^3 - 3x^2 - 9x + 4$\n- **(b)** $f(x) = 2x^3 - 9x^2 + 12x - 3$\n- **(c)** $f(x) = \\sin^2 x - \\cos 2x$, $0 \\le x \\le \\pi$\n- **(d)** $f(x) = \\ln(2 + \\sin x)$, $0 \\le x \\le 2\\pi$\n- **(e)** $f(x) = \\ln(x^2 + 5)$\n- **(f)** $f(x) = \\frac{e^x}{e^x + 2}$",
+      "hint": "Tính $f''(x)$, xét dấu $f''(x)$ (lõm lên / hàm lồi khi $f'' > 0$; lõm xuống / hàm lõm khi $f'' < 0$). Điểm uốn xuất hiện đúng tại nơi $f''$ đổi dấu.",
+      "solution": "- **(a)** $f''(x) = 6x - 6$. Lõm xuống ($f'' < 0$, hàm lõm) trên $(-\\infty, 1)$; lõm lên ($f'' > 0$, hàm lồi) trên $(1, +\\infty)$. Điểm uốn: $(1, -7)$.\n- **(b)** $f''(x) = 12x - 18$. Lõm xuống ($f'' < 0$) trên $(-\\infty, 3/2)$; lõm lên ($f'' > 0$) trên $(3/2, +\\infty)$. Điểm uốn: $\\left(\\frac{3}{2}, \\frac{3}{2}\\right)$.\n- **(c)** Rút gọn $f(x) = \\frac{1-\\cos 2x}{2} - \\cos 2x = \\frac{1}{2} - \\frac{3}{2}\\cos 2x \\Rightarrow f'(x) = 3\\sin 2x \\Rightarrow f''(x) = 6\\cos 2x$. Trên $[0, \\pi]$: lõm lên ($f'' > 0$) trên $(0, \\pi/4)$ và $(3\\pi/4, \\pi)$; lõm xuống ($f'' < 0$) trên $(\\pi/4, 3\\pi/4)$. Điểm uốn: $\\left(\\frac{\\pi}{4}, \\frac{1}{2}\\right)$ và $\\left(\\frac{3\\pi}{4}, \\frac{1}{2}\\right)$.\n- **(d)** $f'(x) = \\frac{\\cos x}{2 + \\sin x} \\Rightarrow f''(x) = \\frac{-\\sin x(2+\\sin x) - \\cos^2 x}{(2+\\sin x)^2} = \\frac{-(2\\sin x + 1)}{(2+\\sin x)^2}$. Trên $[0, 2\\pi]$: $f''(x) = 0 \\Leftrightarrow \\sin x = -\\frac{1}{2} \\Leftrightarrow x = \\frac{7\\pi}{6}, \\frac{11\\pi}{6}$. Lõm xuống ($f'' < 0$) trên $(0, 7\\pi/6)$ và $(11\\pi/6, 2\\pi)$; lõm lên ($f'' > 0$) trên $(7\\pi/6, 11\\pi/6)$. Điểm uốn: $\\left(\\frac{7\\pi}{6}, \\ln\\frac{3}{2}\\right)$ và $\\left(\\frac{11\\pi}{6}, \\ln\\frac{3}{2}\\right)$.\n- **(e)** $f''(x) = \\frac{10 - 2x^2}{(x^2+5)^2}$. Lõm lên ($f'' > 0$) trên $(-\\sqrt{5}, \\sqrt{5})$; lõm xuống ($f'' < 0$) trên $(-\\infty, -\\sqrt{5})$ và $(\\sqrt{5}, +\\infty)$. Điểm uốn: $(-\\sqrt{5}, \\ln 10)$ và $(\\sqrt{5}, \\ln 10)$.\n- **(f)** $f''(x) = \\frac{2e^x(2 - e^x)}{(e^x+2)^3}$. Lõm lên ($f'' > 0$) trên $(-\\infty, \\ln 2)$; lõm xuống ($f'' < 0$) trên $(\\ln 2, +\\infty)$. Điểm uốn: $\\left(\\ln 2, \\frac{1}{2}\\right)$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Lõm lên f''>0",
+        "Lõm xuống f''<0",
+        "Điểm uốn"
+      ],
+      "relatedLessonId": "03-curve-sketching-concavity",
+      "relatedSectionId": "sec-4-3-monotonicity-concavity"
+    },
+    {
+      "id": "gt1-ch4-ex9",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 9: Diễn giải phát biểu của Homer Simpson bằng dấu f' và f''",
+      "problem": "Trong một tập của chương trình truyền hình The Simpsons, Homer đọc từ một tờ báo và thông báo: *'Đây là tin tốt! Điểm SAT đang giảm với tốc độ chậm hơn.'* Diễn giải phát biểu của Homer dưới dạng một hàm số và các đạo hàm bậc nhất và bậc hai của nó.",
+      "hint": "Gọi $S(t)$ là điểm SAT theo thời gian $t$. 'Đang giảm' nói về dấu của $S'(t)$, còn 'giảm chậm dần' nói về độ biến thiên của $S'(t)$ tức dấu của $S''(t)$.",
+      "solution": "1. Gọi $S(t)$ là điểm SAT trung bình theo thời gian $t$.\n2. Cụm **\"Điểm SAT đang giảm\"** tương ứng với đạo hàm bậc nhất âm:\n\n$$S'(t) < 0$$\n\n3. Cụm **\"với tốc độ chậm hơn\"** nghĩa là độ lớn $|S'(t)| = -S'(t)$ đang giảm dần, tức $S'(t)$ (dù vẫn âm) đang tiến dần lên phía $0$ nên $S'(t)$ đang **tăng**. Do đó đạo hàm bậc hai dương:\n\n$$S''(t) > 0 \\quad (\\text{đồ thị } S(t) \\text{ lõm lên})$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Ý nghĩa đạo hàm bậc 1 và bậc 2",
+        "Độ cong"
+      ],
+      "relatedLessonId": "03-curve-sketching-concavity",
+      "relatedSectionId": "sec-4-3-monotonicity-concavity"
+    },
+    {
+      "id": "gt1-ch4-ex10",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 10: Phác thảo đồ thị mực cà phê trong cốc uốn cong và ý nghĩa điểm uốn",
+      "problem": "Cà phê đang được rót vào một chiếc cốc có đáy phình nhẹ, thắt eo ở phần thân giữa rồi loe rộng ra gần miệng cốc, với một tốc độ không đổi (được đo bằng thể tích theo đơn vị thời gian). Hãy mô tả/phác thảo hình dạng đồ thị khái quát về độ sâu của cà phê trong cốc theo hàm của thời gian. Điểm uốn có ý nghĩa gì?",
+      "hint": "Áp dụng liên hệ tốc độ $\\frac{dh}{dt} = \\frac{dV/dt}{A(h)}$ với $A(h)$ là diện tích tiết diện ngang tại độ cao $h$ và $\\frac{dV}{dt} = c > 0$ không đổi.",
+      "solution": "1. Gọi $h(t)$ là độ sâu cà phê, $A(h)$ là diện tích mặt thoáng ở độ cao $h$. Vì rót đều nên $\\frac{dV}{dt} = c > 0$ không đổi, ta có:\n\n$$\\frac{dh}{dt} = \\frac{c}{A(h)} > 0 \\implies h(t) \\text{ luôn đồng biến}$$\n\n2. **Diễn biến độ cong theo hình dáng cốc:**\n   - Phần gần đáy cốc phình rộng dần ($A(h)$ tăng): $\\frac{dh}{dt}$ giảm $\\implies h''(t) < 0$ (đồ thị **lõm xuống**, mực nước dâng chậm lại).\n   - Từ chỗ phình to nhất tới phần eo thắt hẹp nhất ($A(h)$ giảm): $\\frac{dh}{dt}$ tăng $\\implies h''(t) > 0$ (đồ thị **lõm lên**, mực nước dâng nhanh lên).\n   - Từ phần eo thắt lên miệng cốc loe rộng ra ($A(h)$ tăng trở lại): $\\frac{dh}{dt}$ giảm $\\implies h''(t) < 0$ (đồ thị **lõm xuống**).\n3. **Ý nghĩa điểm uốn:** Mỗi điểm uốn ứng với thời điểm mực cà phê đạt đúng vị trí tiết diện rộng nhất hoặc hẹp nhất (cực trị của bề rộng lòng cốc), tương ứng với lúc tốc độ dâng mực nước đạt cực tiểu hoặc cực đại.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Điểm uốn",
+        "Tốc độ biến thiên liên kết"
+      ],
+      "relatedLessonId": "03-curve-sketching-concavity",
+      "relatedSectionId": "sec-4-3-monotonicity-concavity"
+    },
+    {
+      "id": "gt1-ch4-ex11",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 11: Dùng Quy tắc L'Hospital cho 26 giới hạn dạng cơ bản (a–z)",
+      "problem": "Dùng quy tắc L'Hospital để tính các giới hạn sau. Giải thích nếu không áp dụng được quy tắc L'Hospital:\n- **(a)** $\\lim_{x \\to \\infty} \\frac{\\sqrt{x}}{1 + e^x}$\n- **(b)** $\\lim_{x \\to \\infty} \\frac{x + x^2}{1 - 2x^2}$\n- **(c)** $\\lim_{x \\to 0^+} \\frac{\\ln x}{x}$\n- **(d)** $\\lim_{x \\to \\infty} \\frac{\\ln\\sqrt{x}}{x^2}$\n- **(e)** $\\lim_{x \\to 3} \\frac{\\ln(x/3)}{3 - x}$\n- **(f)** $\\lim_{t \\to 0} \\frac{8^t - 5^t}{t}$\n- **(g)** $\\lim_{x \\to 0} \\frac{\\sqrt{1 + 2x} - \\sqrt{1 - 4x}}{x}$\n- **(h)** $\\lim_{u \\to \\infty} \\frac{e^{u/10}}{u^3}$\n- **(i)** $\\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2}{e^x - x - 1}$\n- **(j)** $\\lim_{x \\to 0} \\frac{\\sinh x - x}{x^3}$\n- **(k)** $\\lim_{x \\to 0} \\frac{\\tanh x}{\\tan x}$\n- **(l)** $\\lim_{x \\to 0} \\frac{x - \\sin x}{x - \\tan x}$\n- **(m)** $\\lim_{x \\to 0} \\frac{\\sin^{-1} x}{x}$\n- **(n)** $\\lim_{x \\to \\infty} \\frac{(\\ln x)^2}{x}$\n- **(o)** $\\lim_{x \\to 0} \\frac{x3^x}{3^x - 1}$\n- **(p)** $\\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2\\cos x}{x\\sin x}$\n- **(q)** $\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{\\cos x + e^x - 1}$\n- **(r)** $\\lim_{x \\to 1} \\frac{x\\sin(x - 1)}{2x^2 - x - 1}$\n- **(s)** $\\lim_{x \\to 0^+} \\frac{\\arctan 2x}{\\ln x}$\n- **(t)** $\\lim_{x \\to 0} \\frac{x^2\\sin x}{\\sin x - x}$\n- **(u)** $\\lim_{x \\to 1} \\frac{x^a - 1}{x^b - 1}$ ($b \\ne 0$)\n- **(v)** $\\lim_{x \\to \\infty} \\frac{e^{-x}}{\\frac{\\pi}{2} - \\tan^{-1} x}$\n- **(w)** $\\lim_{x \\to 0} \\frac{\\cos x - 1 + \\frac{1}{2}x^2}{x^4}$\n- **(x)** $\\lim_{x \\to 0} \\frac{x - \\sin x}{x\\sin(x^2)}$\n- **(y)** $\\lim_{x \\to \\infty} x\\sin\\left(\\frac{\\pi}{x}\\right)$\n- **(z)** $\\lim_{x \\to \\infty} \\sqrt{x}e^{-x/2}$",
+      "hint": "Luôn kiểm tra dạng $0/0$ hay $\\infty/\\infty$ trước; đặc biệt cảnh giác các câu (c), (s) không phải dạng bất định và một số câu cần biến đổi tích $0 \\cdot \\infty$ thành thương ở (y), (z).",
+      "solution": "- **(a)** Dạng $\\frac{\\infty}{\\infty}$: $\\lim_{x\\to\\infty}\\frac{\\frac{1}{2\\sqrt{x}}}{e^x} = \\lim_{x\\to\\infty}\\frac{1}{2\\sqrt{x}e^x} = 0$.\n- **(b)** Dạng $\\frac{\\infty}{-\\infty}$: L'Hospital $2$ lần $\\lim_{x\\to\\infty}\\frac{1+2x}{-4x} = \\lim_{x\\to\\infty}\\frac{2}{-4} = -\\frac{1}{2}$.\n- **(c)** **Không áp dụng được L'Hospital** vì khi $x \\to 0^+$ biểu thức có dạng $\\frac{-\\infty}{0^+}$. Kết quả trực tiếp là $-\\infty$.\n- **(d)** Viết $\\frac{\\frac{1}{2}\\ln x}{x^2}$ (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{1/(2x)}{2x} = \\lim_{x\\to\\infty}\\frac{1}{4x^2} = 0$.\n- **(e)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 3}\\frac{1/x}{-1} = -\\frac{1}{3}$.\n- **(f)** Dạng $\\frac{0}{0}$: $\\lim_{t\\to 0}\\frac{8^t\\ln 8 - 5^t\\ln 5}{1} = \\ln 8 - \\ln 5 = \\ln\\left(\\frac{8}{5}\\right)$.\n- **(g)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\left(\\frac{1}{\\sqrt{1+2x}} + \\frac{2}{\\sqrt{1-4x}}\\right) = 1 + 2 = 3$.\n- **(h)** Dạng $\\frac{\\infty}{\\infty}$, L'Hospital $3$ lần: $\\lim_{u\\to\\infty}\\frac{\\frac{1}{1000}e^{u/10}}{6} = +\\infty$.\n- **(i)** Dạng $\\frac{0}{0}$, L'Hospital $2$ lần: $\\lim_{x\\to 0}\\frac{e^x - e^{-x}}{e^x - 1} = \\lim_{x\\to 0}\\frac{e^x + e^{-x}}{e^x} = 2$.\n- **(j)** Dạng $\\frac{0}{0}$, L'Hospital $3$ lần: $\\lim_{x\\to 0}\\frac{\\cosh x - 1}{3x^2} = \\lim_{x\\to 0}\\frac{\\sinh x}{6x} = \\lim_{x\\to 0}\\frac{\\cosh x}{6} = \\frac{1}{6}$.\n- **(k)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{\\operatorname{sech}^2 x}{\\sec^2 x} = \\frac{1}{1} = 1$.\n- **(l)** Dạng $\\frac{0}{0}$, L'Hospital $3$ lần: $\\lim_{x\\to 0}\\frac{1-\\cos x}{1-\\sec^2 x} = \\lim_{x\\to 0}\\frac{\\sin x}{-2\\sec^2 x\\tan x} = \\lim_{x\\to 0}\\frac{\\cos^3 x}{-2} = -\\frac{1}{2}$ (hoặc đạo hàm $3$ lần cho $\\frac{1}{-2} = -\\frac{1}{2}$).\n- **(m)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{1/\\sqrt{1-x^2}}{1} = 1$.\n- **(n)** Dạng $\\frac{\\infty}{\\infty}$, L'Hospital $2$ lần: $\\lim_{x\\to\\infty}\\frac{2\\ln x/x}{1} = \\lim_{x\\to\\infty}\\frac{2}{x} = 0$.\n- **(o)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{3^x + x3^x\\ln 3}{3^x\\ln 3} = \\frac{1}{\\ln 3}$.\n- **(p)** Dạng $\\frac{0}{0}$, L'Hospital $2$ lần: $\\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} = \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{4}{2} = 2$.\n- **(q)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{1/(1+x)}{-\\sin x + e^x} = \\frac{1}{1} = 1$.\n- **(r)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 1}\\frac{\\sin(x-1) + x\\cos(x-1)}{4x - 1} = \\frac{1}{3}$.\n- **(s)** **Không áp dụng được L'Hospital** vì khi $x \\to 0^+$ tử $\\to 0$ và mẫu $\\to -\\infty$ (dạng $\\frac{0}{-\\infty}$). Giới hạn bằng $0$.\n- **(t)** Dạng $\\frac{0}{0}$: rút gọn $x^2\\sin x$: đạo hàm $3$ lần:\n  Lần 1: $\\frac{2x\\sin x + x^2\\cos x}{\\cos x - 1}$ ($\\frac{0}{0}$); Lần 2: $\\frac{2\\sin x + 4x\\cos x - x^2\\sin x}{-\\sin x}$ ($\\frac{0}{0}$); Lần 3: $\\frac{6\\cos x - 6x\\sin x - x^2\\cos x}{-\\cos x} \\to -6$.\n- **(u)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to 1}\\frac{ax^{a-1}}{bx^{b-1}} = \\frac{a}{b}$.\n- **(v)** Dạng $\\frac{0}{0}$: $\\lim_{x\\to\\infty}\\frac{-e^{-x}}{-1/(1+x^2)} = \\lim_{x\\to\\infty}\\frac{1+x^2}{e^x} = \\lim_{x\\to\\infty}\\frac{2x}{e^x} = \\lim_{x\\to\\infty}\\frac{2}{e^x} = 0$.\n- **(w)** Dạng $\\frac{0}{0}$, L'Hospital $4$ lần:\n  $\\lim_{x\\to 0}\\frac{-\\sin x + x}{4x^3} = \\lim_{x\\to 0}\\frac{-\\cos x + 1}{12x^2} = \\lim_{x\\to 0}\\frac{\\sin x}{24x} = \\frac{1}{24}$.\n- **(x)** Dạng $\\frac{0}{0}$: Lần 1: $\\lim_{x\\to 0}\\frac{1-\\cos x}{\\sin(x^2)+2x^2\\cos(x^2)}$; Lần 2: $\\frac{\\sin x}{2x\\cos(x^2)+4x\\cos(x^2)-4x^3\\sin(x^2)} = \\lim_{x\\to 0}\\frac{\\sin x}{6x\\cos(x^2)-4x^3\\sin(x^2)} = \\frac{1}{6}$.\n- **(y)** Đưa $0 \\cdot \\infty$ về $\\frac{\\sin(\\pi/x)}{1/x}$ (dạng $\\frac{0}{0}$): $\\lim_{x\\to\\infty}\\frac{\\cos(\\pi/x)\\cdot(-\\pi/x^2)}{-1/x^2} = \\pi$.\n- **(z)** Viết $\\frac{\\sqrt{x}}{e^{x/2}}$ (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{\\frac{1}{2\\sqrt{x}}}{\\frac{1}{2}e^{x/2}} = \\lim_{x\\to\\infty}\\frac{1}{\\sqrt{x}e^{x/2}} = 0$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Quy tắc L'Hospital",
+        "Dạng 0/0",
+        "Dạng ∞/∞"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-lhospital-quotients"
+    },
+    {
+      "id": "gt1-ch4-ex12",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 12: Dùng Quy tắc L'Hospital cho 26 giới hạn dạng tích, hiệu và mũ (a–z)",
+      "problem": "Dùng quy tắc L'Hospital để tính các giới hạn sau. Giải thích nếu không áp dụng được quy tắc L'Hospital:\n- **(a)** $\\lim_{x \\to 0} \\sin 5x \\csc 3x$\n- **(b)** $\\lim_{x \\to -\\infty} x\\ln\\left(1 - \\frac{1}{x}\\right)$\n- **(c)** $\\lim_{x \\to \\infty} x^3 e^{-x^2}$\n- **(d)** $\\lim_{x \\to \\infty} x^{3/2}\\sin\\left(\\frac{1}{x}\\right)$\n- **(e)** $\\lim_{x \\to 1^+} \\ln x \\tan\\left(\\frac{\\pi x}{2}\\right)$\n- **(f)** $\\lim_{x \\to (\\pi/2)^-} \\cos x \\sec 5x$\n- **(g)** $\\lim_{x \\to 1} \\left(\\frac{x}{x - 1} - \\frac{1}{\\ln x}\\right)$\n- **(h)** $\\lim_{x \\to 0} (\\csc x - \\cot x)$\n- **(i)** $\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\frac{1}{e^x - 1}\\right)$\n- **(j)** $\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\frac{1}{\\tan^{-1} x}\\right)$\n- **(k)** $\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\frac{1}{\\tan x}\\right)$\n- **(l)** $\\lim_{x \\to \\infty} (x - \\ln x)$\n- **(m)** $\\lim_{x \\to 0^+} x^{\\sqrt{x}}$\n- **(n)** $\\lim_{x \\to 0^+} (\\tan 2x)^x$\n- **(o)** $\\lim_{x \\to 0} (1 - 2x)^{1/x}$\n- **(p)** $\\lim_{x \\to \\infty} \\left(1 + \\frac{a}{x}\\right)^{bx}$\n- **(q)** $\\lim_{x \\to 1^+} x^{1/(1 - x)}$\n- **(r)** $\\lim_{x \\to \\infty} (e^x + 10x)^{1/x}$\n- **(s)** $\\lim_{x \\to \\infty} x^{1/x}$\n- **(t)** $\\lim_{x \\to \\infty} xe^{-x}$\n- **(u)** $\\lim_{x \\to 0^+} (4x + 1)^{\\cot x}$\n- **(v)** $\\lim_{x \\to 0^+} (1 - \\cos x)^{\\sin x}$\n- **(w)** $\\lim_{x \\to 0^+} (1 + \\sin 3x)^{1/x}$\n- **(x)** $\\lim_{x \\to 0} (\\cos x)^{1/x^2}$\n- **(y)** $\\lim_{x \\to 0^+} \\frac{x^x - 1}{\\ln x + x - 1}$\n- **(z)** $\\lim_{x \\to \\infty} \\left(\\frac{2x - 3}{2x + 5}\\right)^{2x + 1}$",
+      "hint": "Nhóm (a)–(f) chuyển $0\\cdot\\infty$ về thương; (g)–(l) quy đồng từ $\\infty-\\infty$; (m)–(x) và (z) dùng $\\ln y = g\\ln f$ và hoàn trả $e^L$; kiểm tra cẩn thận điều kiện dạng bất định ở câu (y)!",
+      "solution": "- **(a)** $\\lim_{x\\to 0}\\frac{\\sin 5x}{\\sin 3x} = \\lim_{x\\to 0}\\frac{5\\cos 5x}{3\\cos 3x} = \\frac{5}{3}$.\n- **(b)** $\\lim_{x\\to -\\infty}\\frac{\\ln(1 - 1/x)}{1/x} = \\lim_{x\\to -\\infty}\\frac{\\frac{1/x^2}{1-1/x}}{-1/x^2} = \\lim_{x\\to -\\infty}\\frac{-1}{1 - 1/x} = -1$.\n- **(c)** $\\lim_{x\\to\\infty}\\frac{x^3}{e^{x^2}} = \\lim_{x\\to\\infty}\\frac{3x^2}{2xe^{x^2}} = \\lim_{x\\to\\infty}\\frac{3}{2e^{x^2}} = 0$.\n- **(d)** Viết $\\frac{\\sin(1/x)}{x^{-3/2}}$ (dạng $\\frac{0}{0}$): $\\lim_{x\\to\\infty}\\frac{\\cos(1/x)(-x^{-2})}{-\\frac{3}{2}x^{-5/2}} = \\lim_{x\\to\\infty}\\frac{2}{3}\\sqrt{x}\\cos(1/x) = +\\infty$.\n- **(e)** $\\lim_{x\\to 1^+}\\frac{\\ln x}{\\cot(\\pi x/2)} = \\lim_{x\\to 1^+}\\frac{1/x}{-\\frac{\\pi}{2}\\csc^2(\\pi x/2)} = -\\frac{2}{\\pi}$.\n- **(f)** Viết $\\frac{\\cos x}{\\cos 5x}$ (dạng $\\frac{0}{0}$ khi $x \\to (\\pi/2)^-$): $\\lim_{x\\to(\\pi/2)^-}\\frac{-\\sin x}{-5\\sin 5x} = \\frac{1}{5\\sin(5\\pi/2)} = \\frac{1}{5}$.\n- **(g)** $\\lim_{x\\to 1}\\frac{x\\ln x - x + 1}{(x-1)\\ln x} = \\lim_{x\\to 1}\\frac{x\\ln x}{x\\ln x + x - 1} = \\lim_{x\\to 1}\\frac{\\ln x + 1}{\\ln x + 2} = \\frac{1}{2}$.\n- **(h)** $\\lim_{x\\to 0}\\frac{1 - \\cos x}{\\sin x} = \\lim_{x\\to 0}\\frac{\\sin x}{\\cos x} = 0$.\n- **(i)** $\\lim_{x\\to 0^+}\\frac{e^x - 1 - x}{x(e^x - 1)} = \\lim_{x\\to 0^+}\\frac{e^x - 1}{e^x - 1 + xe^x} = \\lim_{x\\to 0^+}\\frac{e^x}{2e^x + xe^x} = \\frac{1}{2}$.\n- **(j)** $\\lim_{x\\to 0^+}\\frac{\\arctan x - x}{x\\arctan x} = \\lim_{x\\to 0^+}\\frac{\\frac{1}{1+x^2}-1}{\\arctan x + \\frac{x}{1+x^2}} = \\lim_{x\\to 0^+}\\frac{-x^2}{(1+x^2)\\arctan x + x} = \\lim_{x\\to 0^+}\\frac{-2x}{2x\\arctan x + 2} = 0$.\n- **(k)** $\\lim_{x\\to 0^+}\\frac{\\tan x - x}{x\\tan x} = \\lim_{x\\to 0^+}\\frac{\\sec^2 x - 1}{\\tan x + x\\sec^2 x} = \\lim_{x\\to 0^+}\\frac{2\\sec^2 x\\tan x}{2\\sec^2 x + 2x\\sec^2 x\\tan x} = 0$.\n- **(l)** Đặt $x$ làm nhân tử chung: $\\lim_{x\\to\\infty} x\\left(1 - \\frac{\\ln x}{x}\\right)$. Dùng L'Hospital cho $\\frac{\\ln x}{x} \\to \\lim \\frac{1/x}{1} = 0$, nên kết quả bằng $+\\infty(1 - 0) = +\\infty$ (không dùng L'Hospital trực tiếp cho hiệu mà tách nhân tử).\n- **(m)** $\\ln y = \\frac{\\ln x}{x^{-1/2}} \\xrightarrow{\\text{L'H}} -2\\sqrt{x} \\to 0 \\implies e^0 = 1$.\n- **(n)** $\\ln y = \\frac{\\ln(\\tan 2x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{2\\sec^2 2x/\\tan 2x}{-1/x^2} = \\frac{-2x^2}{\\sin 2x\\cos 2x} \\to 0 \\implies e^0 = 1$.\n- **(o)** $\\ln y = \\frac{\\ln(1-2x)}{x} \\xrightarrow{\\text{L'H}} -2 \\implies e^{-2}$.\n- **(p)** $\\ln y = \\frac{b\\ln(1+a/x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{b(-a/x^2)/(1+a/x)}{-1/x^2} \\to ab \\implies e^{ab}$.\n- **(q)** $\\ln y = \\frac{\\ln x}{1 - x} \\xrightarrow{\\text{L'H}} -1 \\implies e^{-1}$.\n- **(r)** $\\ln y = \\frac{\\ln(e^x + 10x)}{x} \\xrightarrow{\\text{L'H}} \\frac{e^x + 10}{e^x + 10x} = \\frac{1 + 10e^{-x}}{1 + 10xe^{-x}} \\to 1 \\implies e^1 = e$.\n- **(s)** $\\ln y = \\frac{\\ln x}{x} \\xrightarrow{\\text{L'H}} \\frac{1}{x} \\to 0 \\implies e^0 = 1$.\n- **(t)** Viết $\\frac{x}{e^x}$ ($\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{1}{e^x} = 0$.\n- **(u)** $\\ln y = \\frac{\\ln(4x+1)}{\\tan x} \\xrightarrow{\\text{L'H}} \\frac{4/(4x+1)}{\\sec^2 x} \\to 4 \\implies e^4$.\n- **(v)** $\\ln y = \\frac{\\ln(1-\\cos x)}{\\csc x} \\xrightarrow{\\text{L'H}} \\frac{\\sin x/(1-\\cos x)}{-\\csc x\\cot x} = -\\frac{\\sin^3 x}{\\cos x(1-\\cos x)} = -\\frac{\\sin x(1+\\cos x)}{\\cos x} \\to 0 \\implies e^0 = 1$.\n- **(w)** $\\ln y = \\frac{\\ln(1+\\sin 3x)}{x} \\xrightarrow{\\text{L'H}} \\frac{3\\cos 3x}{1+\\sin 3x} \\to 3 \\implies e^3$.\n- **(x)** $\\ln y = \\frac{\\ln(\\cos x)}{x^2} \\xrightarrow{\\text{L'H}} \\frac{-\\tan x}{2x} \\to -\\frac{1}{2} \\implies e^{-1/2}$.\n- **(y)** **Không áp dụng được L'Hospital** vì khi $x \\to 0^+$ ta có $x^x \\to 1 \\Rightarrow$ tử $\\to 0$, trong khi $\\ln x \\to -\\infty \\Rightarrow$ mẫu $\\to -\\infty$. Biểu thức có dạng $\\frac{0}{-\\infty}$, giới hạn trực tiếp bằng $0$.\n- **(z)** $\\ln y = (2x+1)\\ln\\left(\\frac{2x-3}{2x+5}\\right) = \\frac{\\ln(2x-3)-\\ln(2x+5)}{1/(2x+1)}$. Áp dụng L'Hospital:\n  $\\lim_{x\\to\\infty}\\frac{\\frac{2}{2x-3}-\\frac{2}{2x+5}}{-2/(2x+1)^2} = \\lim_{x\\to\\infty}\\frac{-8(2x+1)^2}{(2x-3)(2x+5)} = -8 \\implies \\text{kết quả bằng } e^{-8}$.",
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "7 dạng bất định",
+        "Dạng 0·∞",
+        "Dạng ∞-∞",
+        "Dạng 0^0, 1^∞, ∞^0"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-products-powers"
+    },
+    {
+      "id": "gt1-ch4-ex13",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 13: Chứng minh công thức ghép lãi liên tục A = A₀ e^(rt)",
+      "problem": "Nếu một số tiền ban đầu $A_0$ được đầu tư với lãi suất $r$ mỗi năm và được ghép lãi $n$ lần mỗi năm, thì giá trị khoản đầu tư sau $t$ năm là $A = A_0\\left(1 + \\frac{r}{n}\\right)^{nt}$. Sử dụng quy tắc L'Hospital để chứng minh rằng khi $n \\to \\infty$ (ghép lãi liên tục), số tiền sau $t$ năm là $A = A_0 e^{rt}$.",
+      "hint": "Đặt $y = \\left(1 + \\frac{r}{n}\\right)^{nt}$, lấy $\\ln y$ rồi chuyển thành phân số $\\frac{t\\ln(1+r/n)}{1/n}$ để dùng L'Hospital theo biến $n \\to \\infty$.",
+      "solution": "1. Xét phần lũy thừa $y(n) = \\left(1 + \\frac{r}{n}\\right)^{nt}$ khi $n \\to \\infty$ (dạng $1^\\infty$).\n2. Lấy logarit tự nhiên hai vế:\n\n$$\\ln y = nt\\ln\\left(1 + \\frac{r}{n}\\right) = \\frac{t\\ln(1 + r/n)}{1/n}$$\n\n3. Khi $n \\to \\infty$, biểu thức trên có dạng $\\frac{0}{0}$. Áp dụng L'Hospital theo biến $n$:\n\n$$\\lim_{n \\to \\infty} \\ln y = \\lim_{n \\to \\infty} \\frac{t \\cdot \\frac{-r/n^2}{1 + r/n}}{-1/n^2} = \\lim_{n \\to \\infty} \\frac{rt}{1 + r/n} = rt$$\n\n4. Hoàn trả mũ hóa: $\\lim_{n \\to \\infty} y(n) = e^{rt}$, suy ra $\\lim_{n \\to \\infty} A = A_0 e^{rt}$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Dạng 1^∞",
+        "Ghép lãi liên tục"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-products-powers"
+    },
+    {
+      "id": "gt1-ch4-ex14",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 14: Tính giới hạn dạng ∞ − ∞ chứa logarit tại vô cực",
+      "problem": "Tính $\\lim_{x \\to \\infty}\\left[x - x^2\\ln\\left(\\frac{1 + x}{x}\\right)\\right]$.",
+      "hint": "Đặt $t = \\frac{1}{x} \\to 0^+$ rồi quy đồng mẫu $t^2$ để đưa về dạng $\\frac{0}{0}$.",
+      "solution": "1. Đặt $t = \\frac{1}{x}$. Khi $x \\to +\\infty$ thì $t \\to 0^+$, và $\\frac{1+x}{x} = 1 + t$:\n\n$$L = \\lim_{t \\to 0^+} \\left[\\frac{1}{t} - \\frac{\\ln(1+t)}{t^2}\\right] = \\lim_{t \\to 0^+} \\frac{t - \\ln(1+t)}{t^2}$$\n\n2. Tử và mẫu cùng tiến về $0$ nên áp dụng Quy tắc L'Hospital:\n\n$$L = \\lim_{t \\to 0^+} \\frac{1 - \\frac{1}{1+t}}{2t} = \\lim_{t \\to 0^+} \\frac{t}{2t(1+t)} = \\lim_{t \\to 0^+} \\frac{1}{2(1+t)} = \\frac{1}{2}$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Dạng ∞-∞",
+        "Đặt ẩn phụ t = 1/x"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-products-powers"
+    },
+    {
+      "id": "gt1-ch4-ex15",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 15: Chứng minh dạng 0^∞ không bất định (lim [f(x)]^g(x) = 0)",
+      "problem": "Giả sử $f$ là một hàm dương. Nếu $\\lim_{x \\to a} f(x) = 0$ và $\\lim_{x \\to a} g(x) = \\infty$, hãy chứng minh rằng $\\lim_{x \\to a} [f(x)]^{g(x)} = 0$.",
+      "hint": "Viết $[f(x)]^{g(x)} = e^{g(x)\\ln f(x)}$ và xét giới hạn của số mũ $g(x)\\ln f(x)$.",
+      "solution": "1. Vì $f(x) > 0$, ta viết được $[f(x)]^{g(x)} = e^{g(x)\\ln f(x)}$.\n2. Khi $x \\to a$, vì $f(x) \\to 0^+$ nên $\\ln f(x) \\to -\\infty$.\n3. Kết hợp với $g(x) \\to +\\infty$, tích $g(x)\\ln f(x)$ có dạng $(+\\infty)\\cdot(-\\infty)$ nên:\n\n$$\\lim_{x \\to a} g(x)\\ln f(x) = -\\infty$$\n\n4. Do hàm $u \\mapsto e^u$ liên tục và $\\lim_{u \\to -\\infty} e^u = 0$, suy ra:\n\n$$\\lim_{x \\to a} [f(x)]^{g(x)} = \\lim_{u \\to -\\infty} e^u = 0$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Không bất định",
+        "Dạng 0^∞"
+      ],
+      "relatedLessonId": "04-lhospital-indeterminate-forms",
+      "relatedSectionId": "sec-4-4-products-powers"
+    },
+    {
+      "id": "gt1-ch4-ex16",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 16: Tối ưu hóa diện tích rào hình thang dọc bờ sông",
+      "problem": "Một người nông dân có $1200\\text{ ft}$ hàng rào để rào kín một cánh đồng hình thang vuông dọc theo một con sông thẳng (không cần hàng rào dọc theo bờ sông). Hai cạnh song song vuông góc bờ sông có độ dài lần lượt là $3x$ và $x$. Hãy tìm diện tích lớn nhất mà người nông dân có thể rào được.",
+      "hint": "Tính cạnh đáy vuông góc theo $1200 - 4x$ rồi lập hàm diện tích hình thang $A(x) = \\frac{x + 3x}{2}y$.",
+      "solution": "1. Gọi cạnh đáy nối hai cạnh song song là $y$. Tổng độ dài $3$ cạnh cần rào là $3x + x + y = 1200 \\Rightarrow y = 1200 - 4x$.\n2. Điều kiện kích thước dương: $x > 0$ và $1200 - 4x > 0 \\Rightarrow x \\in (0, 300)$.\n3. Diện tích hình thang vuông (đường cao chính là $y$):\n\n$$A(x) = \\frac{x + 3x}{2} \\cdot y = 2x(1200 - 4x) = 2400x - 8x^2$$\n\n4. Tìm điểm tới hạn: $A'(x) = 2400 - 16x = 0 \\Leftrightarrow x = 150 \\in (0, 300)$.\n5. Vì $A''(x) = -16 < 0$ với mọi $x \\in (0, 300)$, $A(x)$ đạt cực đại tuyệt đối tại $x = 150\\text{ ft}$:\n\n$$A_{\\max} = 2(150)(1200 - 600) = 180\\,000\\text{ ft}^2$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Tối ưu hóa",
+        "Hình học phẳng"
+      ],
+      "relatedLessonId": "05-optimization-newton-method",
+      "relatedSectionId": "sec-4-5-optimization-models"
+    },
+    {
+      "id": "gt1-ch4-ex17",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 17: Tối đa hóa diện tích khung chiếc diều gồm 6 thanh gỗ",
+      "problem": "Khung cho một chiếc diều được làm từ sáu mảnh gỗ gồm $4$ thanh ngoài dài $a, a, b, b$ tạo thành hình cánh diều đối xứng qua trục dài và $2$ thanh chéo vuông góc nhau bên trong. Để tối đa hóa diện tích của chiếc diều, hai thanh chéo nên dài bao nhiêu?",
+      "hint": "Chia chiếc diều đối xứng thành $2$ tam giác bằng nhau cạnh $a, b$ kẹp góc $\\theta \\in (0, \\pi)$ ở đỉnh bên; diện tích toàn diều là $A(\\theta) = 2 \\cdot \\frac{1}{2}ab\\sin\\theta = ab\\sin\\theta$.",
+      "solution": "1. Chiếc diều đối xứng qua thanh dọc nên gồm hai tam giác bằng nhau ghép lại, mỗi tam giác có hai cạnh bên dài $a, b$ kẹp góc $\\theta \\in (0, \\pi)$ tại đỉnh nối giữa cạnh $a$ và cạnh $b$.\n2. Tổng diện tích chiếc diều là:\n\n$$A(\\theta) = 2 \\cdot \\left(\\frac{1}{2}ab\\sin\\theta\\right) = ab\\sin\\theta$$\n\n3. Rõ ràng $A'(\\theta) = ab\\cos\\theta = 0 \\Leftrightarrow \\theta = \\frac{\\pi}{2}$ (vì $A''(\\pi/2) = -ab < 0$), tức hai tam giác hai bên đều **vuông** tại góc kẹp giữa cạnh $a$ và cạnh $b$!\n4. Khi $\\theta = \\frac{\\pi}{2}$:\n   - **Thanh chéo dọc** (cạnh huyền của tam giác vuông cạnh góc vuông $a, b$):\n\n$$L_{\\text{dọc}} = \\sqrt{a^2 + b^2}$$\n\n   - **Thanh chéo ngang** (bằng $2$ lần đường cao $h$ hạ từ đỉnh vuông xuống cạnh huyền): vì $\\frac{1}{2}h\\sqrt{a^2+b^2} = \\frac{1}{2}ab$, suy ra $h = \\frac{ab}{\\sqrt{a^2+b^2}}$, nên:\n\n$$L_{\\text{ngang}} = 2h = \\frac{2ab}{\\sqrt{a^2 + b^2}}$$",
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "Tối ưu hóa",
+        "Hình học lượng giác"
+      ],
+      "relatedLessonId": "05-optimization-newton-method",
+      "relatedSectionId": "sec-4-5-optimization-models"
+    },
+    {
+      "id": "gt1-ch4-ex18",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 18: Phương pháp Newton tìm xấp xỉ x₃ đến 4 chữ số thập phân (3 ý a–c)",
+      "problem": "Sử dụng phương pháp Newton với giá trị gần đúng ban đầu $x_1$ để tìm $x_3$ (làm tròn chính xác đến bốn chữ số thập phân):\n- **(a)** $2x^3 - 3x^2 + 2 = 0$, $x_1 = -1$\n- **(b)** $\\frac{2}{x} - x^2 + 1 = 0$, $x_1 = 2$\n- **(c)** $x^5 = x^2 + 1$, $x_1 = 1$",
+      "hint": "Áp dụng hai lần công thức $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$; giữ phân số hoặc ít nhất $6$ chữ số cho $x_2$ trước khi làm tròn $x_3$.",
+      "solution": "- **(a)** $f(x) = 2x^3 - 3x^2 + 2$, $f'(x) = 6x^2 - 6x$.\n  + $x_1 = -1 \\Rightarrow f(-1) = -3, f'(-1) = 12 \\Rightarrow x_2 = -1 - \\frac{-3}{12} = -\\frac{3}{4} = -0.75$.\n  + $f(-3/4) = -\\frac{17}{32}, f'(-3/4) = \\frac{63}{8} \\Rightarrow x_3 = -\\frac{3}{4} + \\frac{17}{252} = -\\frac{43}{63} \\approx -0.6825$.\n- **(b)** $f(x) = \\frac{2}{x} - x^2 + 1$, $f'(x) = -\\frac{2}{x^2} - 2x$.\n  + $x_1 = 2 \\Rightarrow f(2) = -2, f'(2) = -\\frac{9}{2} \\Rightarrow x_2 = 2 - \\frac{-2}{-9/2} = \\frac{14}{9} \\approx 1.555556$.\n  + $f(14/9) = \\frac{9}{7} - \\frac{196}{81} + 1 = -\\frac{76}{567}$, $f'(14/9) = -\\frac{81}{98} - \\frac{28}{9} = -\\frac{3473}{882}$.\n  + $x_3 = \\frac{14}{9} - \\frac{-76/567}{-3473/882} = \\frac{47558}{31257} \\approx 1.5215$.\n- **(c)** Đưa về $f(x) = x^5 - x^2 - 1 = 0$, $f'(x) = 5x^4 - 2x$.\n  + $x_1 = 1 \\Rightarrow f(1) = -1, f'(1) = 3 \\Rightarrow x_2 = 1 - \\frac{-1}{3} = \\frac{4}{3} \\approx 1.333333$.\n  + $f(4/3) = \\frac{349}{243}$, $f'(4/3) = \\frac{1064}{81} \\Rightarrow x_3 = \\frac{4}{3} - \\frac{349/243}{1064/81} = \\frac{3907}{3192} \\approx 1.2240$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Phương pháp Newton",
+        "Xấp xỉ nghiệm"
+      ],
+      "relatedLessonId": "05-optimization-newton-method",
+      "relatedSectionId": "sec-4-6-newton-method"
+    },
+    {
+      "id": "gt1-ch4-ex19",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 19: Tìm hàm f từ đạo hàm cấp 1, 2, 3 (9 ý a–i)",
+      "problem": "Tìm $f$ biết rằng:\n- **(a)** $f''(x) = 24x$\n- **(b)** $f''(t) = t^2 - 4$\n- **(c)** $f''(x) = 4x^3 + 24x - 1$\n- **(d)** $f''(x) = 6x - x^4 + 3x^5$\n- **(e)** $f''(x) = 2x + 3e^x$\n- **(f)** $f''(x) = \\frac{1}{x^2}$, $x > 0$\n- **(g)** $f'''(t) = 12 + \\sin t$\n- **(h)** $f'''(t) = \\sqrt{t} - 2\\cos t$\n- **(i)** $f'(x) = 8x^3 + \\frac{1}{x}$, $x > 0$, $f(1) = -3$",
+      "hint": "Mỗi lần lấy nguyên hàm cộng thêm một hằng số tích phân độc lập; ý (i) thay $f(1) = -3$ để chốt hằng số $C$.",
+      "solution": "- **(a)** $f'(x) = 12x^2 + C_1 \\implies f(x) = 4x^3 + C_1 x + C_2$.\n- **(b)** $f'(t) = \\frac{t^3}{3} - 4t + C_1 \\implies f(t) = \\frac{t^4}{12} - 2t^2 + C_1 t + C_2$.\n- **(c)** $f'(x) = x^4 + 12x^2 - x + C_1 \\implies f(x) = \\frac{x^5}{5} + 4x^3 - \\frac{x^2}{2} + C_1 x + C_2$.\n- **(d)** $f'(x) = 3x^2 - \\frac{x^5}{5} + \\frac{x^6}{2} + C_1 \\implies f(x) = x^3 - \\frac{x^6}{30} + \\frac{x^7}{14} + C_1 x + C_2$.\n- **(e)** $f'(x) = x^2 + 3e^x + C_1 \\implies f(x) = \\frac{x^3}{3} + 3e^x + C_1 x + C_2$.\n- **(f)** $f'(x) = -x^{-1} + C_1 \\implies f(x) = -\\ln x + C_1 x + C_2$ (với $x > 0$).\n- **(g)** $f''(t) = 12t - \\cos t + A_1 \\implies f'(t) = 6t^2 - \\sin t + A_1 t + A_2 \\implies f(t) = 2t^3 + \\cos t + C_1 t^2 + C_2 t + C_3$ (với $C_1 = A_1/2, C_2 = A_2$).\n- **(h)** $f''(t) = \\frac{2}{3}t^{3/2} - 2\\sin t + A_1 \\implies f'(t) = \\frac{4}{15}t^{5/2} + 2\\cos t + A_1 t + A_2 \\implies f(t) = \\frac{8}{105}t^{7/2} + 2\\sin t + C_1 t^2 + C_2 t + C_3$.\n- **(i)** $f(x) = 2x^4 + \\ln x + C$ (do $x > 0$). Từ $f(1) = 2 + 0 + C = -3 \\Rightarrow C = -5 \\implies f(x) = 2x^4 + \\ln x - 5$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Nguyên hàm bậc cao",
+        "Giá trị ban đầu"
+      ],
+      "relatedLessonId": "06-antiderivatives-kinematics",
+      "relatedSectionId": "sec-4-7-antiderivatives-table"
+    },
+    {
+      "id": "gt1-ch4-ex20",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 20: Tìm phương trình vị trí s(t) của hạt chuyển động (6 ý a–f)",
+      "problem": "Một hạt chuyển động với dữ liệu đã cho. Hãy tìm phương trình thể hiện vị trí $s(t)$ của hạt:\n- **(a)** $v(t) = 2\\cos t + 4\\sin t$, $s(0) = 3$\n- **(b)** $v(t) = t^2 - 3\\sqrt{t}$, $s(4) = 8$\n- **(c)** $a(t) = 2t + 1$, $s(0) = 3$, $v(0) = -2$\n- **(d)** $a(t) = 3\\cos t - 2\\sin t$, $s(0) = 0$, $v(0) = 4$\n- **(e)** $a(t) = \\sin t - \\cos t$, $s(0) = 0$, $s(\\pi) = 6$\n- **(f)** $a(t) = t^2 - 4t + 6$, $s(0) = 0$, $s(1) = 20$",
+      "hint": "Dùng $v(t) = \\int a(t)\\,dt$ và $s(t) = \\int v(t)\\,dt$. Ở ý (e), (f) vì cho hai giá trị của $s$ nên giữ $C_1$ tới biểu thức $s(t)$ rồi lập hệ tìm $C_1, C_2$.",
+      "solution": "- **(a)** $s(t) = 2\\sin t - 4\\cos t + C$. Thay $s(0) = -4 + C = 3 \\Rightarrow C = 7 \\implies s(t) = 2\\sin t - 4\\cos t + 7$.\n- **(b)** $s(t) = \\frac{t^3}{3} - 2t^{3/2} + C$. Thay $s(4) = \\frac{64}{3} - 16 + C = \\frac{16}{3} + C = 8 \\Rightarrow C = \\frac{8}{3} \\implies s(t) = \\frac{t^3}{3} - 2t^{3/2} + \\frac{8}{3}$.\n- **(c)** $v(t) = t^2 + t + C_1$, $v(0) = -2 \\Rightarrow C_1 = -2$. Tiếp tục $s(t) = \\frac{t^3}{3} + \\frac{t^2}{2} - 2t + C_2$, $s(0) = 3 \\Rightarrow C_2 = 3 \\implies s(t) = \\frac{t^3}{3} + \\frac{t^2}{2} - 2t + 3$.\n- **(d)** $v(t) = 3\\sin t + 2\\cos t + C_1$, $v(0) = 2 + C_1 = 4 \\Rightarrow C_1 = 2$. Tiếp tục $s(t) = -3\\cos t + 2\\sin t + 2t + C_2$, $s(0) = -3 + C_2 = 0 \\Rightarrow C_2 = 3 \\implies s(t) = -3\\cos t + 2\\sin t + 2t + 3$.\n- **(e)** $v(t) = -\\cos t - \\sin t + C_1 \\Rightarrow s(t) = -\\sin t + \\cos t + C_1 t + C_2$. Từ $s(0) = 1 + C_2 = 0 \\Rightarrow C_2 = -1$. Từ $s(\\pi) = -1 + C_1\\pi - 1 = 6 \\Rightarrow C_1 = \\frac{8}{\\pi}$. Vậy $s(t) = -\\sin t + \\cos t + \\frac{8}{\\pi}t - 1$.\n- **(f)** $v(t) = \\frac{t^3}{3} - 2t^2 + 6t + C_1 \\Rightarrow s(t) = \\frac{t^4}{12} - \\frac{2}{3}t^3 + 3t^2 + C_1 t + C_2$. Từ $s(0) = 0 \\Rightarrow C_2 = 0$; từ $s(1) = \\frac{1}{12} - \\frac{2}{3} + 3 + C_1 = 20 \\Rightarrow C_1 = \\frac{211}{12}$. Vậy $s(t) = \\frac{t^4}{12} - \\frac{2}{3}t^3 + 3t^2 + \\frac{211}{12}t$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Động học chuyển động",
+        "Bài toán giá trị ban đầu"
+      ],
+      "relatedLessonId": "06-antiderivatives-kinematics",
+      "relatedSectionId": "sec-4-7-ivp-motion"
+    },
+    {
+      "id": "gt1-ch4-ex21",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 21: Hạt mưa rơi từ độ cao 500 m với gia tốc từng mảnh",
+      "problem": "Một hạt mưa hình thành ở độ cao $500\\text{ m}$ so với mặt đất, có vận tốc đầu hướng xuống là $10\\text{ m/s}$ và gia tốc hướng xuống được cho bởi:\n\n$$a(t) = \\begin{cases} 9 - 0.9t & \\text{nếu } 0 \\le t \\le 10 \\\\ 0 & \\text{nếu } t > 10 \\end{cases}$$\n\nHỏi mất bao lâu để hạt mưa rơi xuống mặt đất?",
+      "hint": "Chọn gốc tọa độ tại vị trí hình thành và chiều dương hướng xuống ($s(0)=0$). Tìm quãng đường rơi $s(10)$ và vận tốc cuối giai đoạn 1 là $v(10)$, sau đó tính tiếp đoạn chuyển động đều khi $t > 10$.",
+      "solution": "1. Chọn trục $s$ thẳng đứng hướng **xuống** với $s(0) = 0$ (mặt đất ứng với $s = 500\\text{ m}$) và $v(0) = 10\\text{ m/s}$.\n2. **Trên $[0, 10]$:**\n   - Lấy nguyên hàm $a(t) = 9 - 0.9t$: $v(t) = 9t - 0.45t^2 + C_1$. Do $v(0) = 10 \\Rightarrow C_1 = 10$.\n   - Vận tốc tại $t = 10$: $v(10) = 90 - 45 + 10 = 55\\text{ m/s}$.\n   - Quãng đường rơi: $s(t) = 10t + 4.5t^2 - 0.15t^3$ (vì $s(0) = 0$).\n   - Tại $t = 10$: $s(10) = 100 + 450 - 150 = 400\\text{ m}$ ($< 500\\text{ m}$, nên hạt chưa chạm đất trong $10\\text{ s}$ đầu).\n3. **Trên $(10, +\\infty)$:** Gia tốc bằng $0$ nên hạt rơi đều với vận tốc $v(t) = v(10) = 55\\text{ m/s}$ trên $100\\text{ m}$ cuối:\n\n$$\\Delta t = \\frac{500 - 400}{55} = \\frac{100}{55} = \\frac{20}{11}\\text{ giây}$$\n\n4. **Tổng thời gian chạm đất:** $T = 10 + \\frac{20}{11} = \\frac{130}{11} \\approx 11.82\\text{ giây}$.",
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "Động học chuyển động",
+        "Hàm từng mảnh",
+        "Bảo toàn liên tục"
+      ],
+      "relatedLessonId": "06-antiderivatives-kinematics",
+      "relatedSectionId": "sec-4-7-ivp-motion"
+    },
+    {
+      "id": "gt1-ch4-ex22",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch4",
+      "title": "Câu 22: Tính quãng đường phanh dừng xe từ vận tốc 50 mi/h",
+      "problem": "Một chiếc xe chạy với vận tốc $50\\text{ mi/h}$ thì phanh được đạp gấp, tạo ra gia tốc chậm dần không đổi là $22\\text{ ft/s}^2$. Quãng đường xe đi được trước khi dừng lại là bao nhiêu?",
+      "hint": "Đổi $50\\text{ mi/h}$ ra $\\text{ft/s}$ bằng công thức $1\\text{ mi} = 5280\\text{ ft}, 1\\text{ h} = 3600\\text{ s}$, sau đó dùng $a(t) = -22$ để tìm $v(t)$, thời điểm dừng $v(t)=0$ và $s(t)$.",
+      "solution": "1. Quy đổi vận tốc ban đầu sang đơn vị $\\text{ft/s}$:\n\n$$v_0 = 50\\text{ mi/h} = \\frac{50 \\times 5280}{3600} = \\frac{220}{3}\\text{ ft/s}$$\n\n2. Chọn mốc phanh $t = 0$, $s(0) = 0$. Gia tốc chậm dần đều là $a(t) = -22\\text{ ft/s}^2$, nên:\n\n$$v(t) = -22t + \\frac{220}{3}, \\qquad s(t) = -11t^2 + \\frac{220}{3}t$$\n\n3. Xe dừng khi $v(t) = 0 \\Leftrightarrow t = \\frac{220}{3 \\times 22} = \\frac{10}{3}\\text{ giây}$.\n4. Quãng đường đi được cho đến lúc dừng hẳn là:\n\n$$s\\!\\left(\\frac{10}{3}\\right) = -11\\left(\\frac{100}{9}\\right) + \\frac{220}{3}\\cdot\\frac{10}{3} = \\frac{1100}{9} \\approx 122.22\\text{ ft}$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Động học chuyển động",
+        "Đổi đơn vị",
+        "Phanh gấp"
+      ],
+      "relatedLessonId": "06-antiderivatives-kinematics",
+      "relatedSectionId": "sec-4-7-ivp-motion"
+    }
+  ]
+}

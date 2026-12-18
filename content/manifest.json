@@ -2,6 +2,293 @@
   "version": 1,
   "courses": [
     {
+      "id": "mat1041-gt1-ch4",
+      "dirName": "mat1041-gt1-ch4",
+      "code": "MAT1041",
+      "title": "Giải tích 1 — Chương 4: Các ứng dụng của đạo hàm",
+      "themeKey": "emerald",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-stewart-ch4",
+          "title": "James Stewart — Calculus: Early Transcendentals (Chapter 4: Applications of Differentiation)",
+          "url": "https://www.stewartcalculus.com/",
+          "usage": "Chuẩn mực phát biểu và hệ thống bài tập ứng dụng đạo hàm"
+        },
+        {
+          "id": "ref-mit1801-ch4",
+          "title": "MIT 18.01SC Single Variable Calculus — Unit 2: Applications of Differentiation",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+          "usage": "Bổ sung trực giác hình học, tối ưu hóa và phương pháp Newton"
+        },
+        {
+          "id": "ref-ndtri-ch4",
+          "title": "Nguyễn Đình Trí (chủ biên) — Toán học cao cấp Tập 2, NXB Giáo dục",
+          "url": "https://nxbgd.vn/",
+          "usage": "Đối chiếu thuật ngữ Toán Giải tích bậc đại học Việt Nam"
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "id": "gt1-ch4-slides",
+          "fileName": "Calculus1-chapter4-new.pdf",
+          "title": "Bài giảng Chương 4: Các ứng dụng của đạo hàm (Giải tích 1 UET)",
+          "role": "primary"
+        },
+        {
+          "id": "gt1-ch4-slides-extra1",
+          "fileName": "Buoi_4_h.pdf",
+          "title": "Bài giảng Buổi 4: Cực trị, Giá trị trung bình, Đồ thị và Tối ưu hóa",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch4-slides-extra2",
+          "fileName": "Buoi_4.2_h.pdf",
+          "title": "Bài giảng Buổi 4.2: Các dạng bất định và Quy tắc L'Hospital",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch4-integral-table",
+          "fileName": "BẢNG_TÍCH_PHÂN.pdf",
+          "title": "Bảng công thức nguyên hàm và tích phân tham khảo",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch4-exercises",
+          "fileName": "Buổi_4-_BT.pdf",
+          "title": "Phiếu bài tập Giải tích 1 — Buổi 4",
+          "role": "exercise"
+        }
+      ],
+      "coverageMap": [
+        {
+          "topicId": "cov-4-1",
+          "topicTitle": "Giá trị lớn nhất, nhỏ nhất, Định lý Fermat và Phương pháp khoảng đóng",
+          "slidePages": "Mục 4.1",
+          "lessonId": "01-extrema-closed-interval",
+          "sectionIds": [
+            "sec-4-1-extrema-fermat",
+            "sec-4-1-closed-interval"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-4-2",
+          "topicTitle": "Định lý Rolle, Định lý Lagrange, Định lý Cauchy và các hệ quả",
+          "slidePages": "Mục 4.2",
+          "lessonId": "02-mean-value-theorems",
+          "sectionIds": [
+            "sec-4-2-rolle-lagrange",
+            "sec-4-2-cauchy-consequences"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-4-3",
+          "topicTitle": "Đơn điệu, Lồi lõm, Điểm uốn, Tiệm cận và Khảo sát đồ thị",
+          "slidePages": "Mục 4.3",
+          "lessonId": "03-curve-sketching-concavity",
+          "sectionIds": [
+            "sec-4-3-monotonicity-concavity",
+            "sec-4-3-asymptotes-sketching"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-4-4",
+          "topicTitle": "Bảy dạng bất định và Quy tắc L'Hospital",
+          "slidePages": "Mục 4.4",
+          "lessonId": "04-lhospital-indeterminate-forms",
+          "sectionIds": [
+            "sec-4-4-lhospital-quotients",
+            "sec-4-4-products-powers"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-4-5-4-6",
+          "topicTitle": "Bài toán Tối ưu hóa thực tế và Phương pháp xấp xỉ nghiệm Newton",
+          "slidePages": "Mục 4.5–4.6",
+          "lessonId": "05-optimization-newton-method",
+          "sectionIds": [
+            "sec-4-5-optimization-models",
+            "sec-4-6-newton-method"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-4-7",
+          "topicTitle": "Nguyên hàm cơ bản và bài toán Giá trị ban đầu trong chuyển động",
+          "slidePages": "Mục 4.7",
+          "lessonId": "06-antiderivatives-kinematics",
+          "sectionIds": [
+            "sec-4-7-antiderivatives-table",
+            "sec-4-7-ivp-motion"
+          ],
+          "status": "covered"
+        }
+      ],
+      "lessonCount": 6,
+      "examCount": 1,
+      "exerciseCount": 22,
+      "exerciseIds": [
+        "gt1-ch4-ex1",
+        "gt1-ch4-ex2",
+        "gt1-ch4-ex3",
+        "gt1-ch4-ex4",
+        "gt1-ch4-ex5",
+        "gt1-ch4-ex6",
+        "gt1-ch4-ex7",
+        "gt1-ch4-ex8",
+        "gt1-ch4-ex9",
+        "gt1-ch4-ex10",
+        "gt1-ch4-ex11",
+        "gt1-ch4-ex12",
+        "gt1-ch4-ex13",
+        "gt1-ch4-ex14",
+        "gt1-ch4-ex15",
+        "gt1-ch4-ex16",
+        "gt1-ch4-ex17",
+        "gt1-ch4-ex18",
+        "gt1-ch4-ex19",
+        "gt1-ch4-ex20",
+        "gt1-ch4-ex21",
+        "gt1-ch4-ex22"
+      ],
+      "exercisesFile": "content/courses/mat1041-gt1-ch4/exercises.json",
+      "sectionCount": 12,
+      "firstLessonId": "01-extrema-closed-interval",
+      "lessons": [
+        {
+          "id": "01-extrema-closed-interval",
+          "title": "Bài 1: Cực trị hàm số, Định lý Fermat và Phương pháp khoảng đóng",
+          "summary": "Phân biệt cực trị tuyệt đối và cực trị địa phương, nắm vững Định lý Fermat về điểm tới hạn và quy trình tìm giá trị lớn nhất, nhỏ nhất trên đoạn đóng.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-4-1-extrema-fermat",
+              "title": "Cực trị địa phương, Định lý Fermat và Điểm tới hạn"
+            },
+            {
+              "id": "sec-4-1-closed-interval",
+              "title": "Định lý Giá trị Cực trị và Phương pháp Khoảng đóng"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch4/lessons/01-extrema-closed-interval.json"
+        },
+        {
+          "id": "02-mean-value-theorems",
+          "title": "Bài 2: Các Định lý Giá trị Trung bình Rolle, Lagrange và Cauchy",
+          "summary": "Nắm chắc bộ ba định lý nền tảng của phép tính vi phân: Rolle, Lagrange (MVT) và Cauchy, cùng các hệ quả chứng minh bất đẳng thức, ước lượng hiệu và số nghiệm phương trình.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-4-2-rolle-lagrange",
+              "title": "Định lý Rolle và Định lý Giá trị Trung bình Lagrange"
+            },
+            {
+              "id": "sec-4-2-cauchy-consequences",
+              "title": "Định lý Cauchy và các Hệ quả của Định lý Giá trị Trung bình"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch4/lessons/02-mean-value-theorems.json"
+        },
+        {
+          "id": "03-curve-sketching-concavity",
+          "title": "Bài 3: Đơn điệu, Lồi lõm, Điểm uốn và Khảo sát đồ thị",
+          "summary": "Liên kết hình dạng đồ thị với dấu của f' (tăng/giảm, cực trị) và dấu của f'' (lõm lên/lõm xuống, điểm uốn), kết hợp ba loại tiệm cận để phác thảo đồ thị chuẩn xác.",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-4-3-monotonicity-concavity",
+              "title": "Tính đơn điệu, Độ lồi lõm và Các tiêu chuẩn cực trị"
+            },
+            {
+              "id": "sec-4-3-asymptotes-sketching",
+              "title": "Hệ thống Tiệm cận và Quy trình Khảo sát đồ thị"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch4/lessons/03-curve-sketching-concavity.json"
+        },
+        {
+          "id": "04-lhospital-indeterminate-forms",
+          "title": "Bài 4: Bảy dạng bất định và Quy tắc L'Hospital",
+          "summary": "Nhận diện chuẩn xác 7 dạng bất định, làm chủ điều kiện hợp lệ của Quy tắc L'Hospital cho dạng thương và kỹ thuật quy đổi dạng tích, hiệu, lũy thừa về dạng thương.",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-4-4-lhospital-quotients",
+              "title": "Quy tắc L'Hospital cho hai dạng thương 0/0 và ∞/∞"
+            },
+            {
+              "id": "sec-4-4-products-powers",
+              "title": "Biến đổi dạng Tích, Hiệu và Ba dạng Lũy thừa"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch4/lessons/04-lhospital-indeterminate-forms.json"
+        },
+        {
+          "id": "05-optimization-newton-method",
+          "title": "Bài 5: Bài toán Tối ưu hóa và Phương pháp Newton",
+          "summary": "Chuyển bài toán thực tế có ràng buộc hình học/kinh tế về tìm cực trị toàn cục hàm một biến, và sử dụng thuật toán lặp tiếp tuyến Newton tìm xấp xỉ nghiệm phương trình.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-4-5-optimization-models",
+              "title": "Mô hình hóa và Tiêu chuẩn Tối ưu hóa Toàn cục"
+            },
+            {
+              "id": "sec-4-6-newton-method",
+              "title": "Phương pháp Newton tìm nghiệm xấp xỉ phương trình"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch4/lessons/05-optimization-newton-method.json"
+        },
+        {
+          "id": "06-antiderivatives-kinematics",
+          "title": "Bài 6: Nguyên hàm và Bài toán Chuyển động từ Gia tốc",
+          "summary": "Khôi phục hàm gốc từ đạo hàm thông qua họ nguyên hàm tổng quát, chốt hằng số tích phân bằng điều kiện ban đầu và giải trọn vẹn các bài toán chuyển động thẳng.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-4-7-antiderivatives-table",
+              "title": "Định nghĩa Nguyên hàm, Bảng công thức và Cốt lõi họ nghiệm"
+            },
+            {
+              "id": "sec-4-7-ivp-motion",
+              "title": "Bài toán Giá trị Ban đầu và Động học Chuyển động thẳng"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch4/lessons/06-antiderivatives-kinematics.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter4-uet-exam",
+          "title": "Đề thi thử UET — Giải tích 1 Chương 4 (Các ứng dụng của đạo hàm)",
+          "isCombined": false,
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 11,
+          "difficultyBreakdown": {
+            "foundation": 4,
+            "application": 6,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1041-gt1-ch4/exams/01-chapter4-uet-exam.json"
+        }
+      ]
+    },
+    {
       "id": "mat1041-gt1-ch5",
       "dirName": "mat1041-gt1-ch5",
       "code": "MAT1041",

@@ -1,0 +1,241 @@
+{
+  "id": "03-curve-sketching-concavity",
+  "courseId": "mat1041-gt1-ch4",
+  "title": "Bài 3: Đơn điệu, Lồi lõm, Điểm uốn và Khảo sát đồ thị",
+  "summary": "Liên kết hình dạng đồ thị với dấu của f' (tăng/giảm, cực trị) và dấu của f'' (lõm lên/lõm xuống, điểm uốn), kết hợp ba loại tiệm cận để phác thảo đồ thị chuẩn xác.",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Xét đúng khoảng đồng biến, nghịch biến và dùng Tiêu chuẩn đạo hàm bậc nhất, bậc hai phân loại cực trị địa phương.",
+    "Quy đổi nhất quán ký hiệu lồi-lõm với dấu của f''(x): lõm lên (hàm lồi, f'' > 0) và lõm xuống (hàm lõm, f'' < 0), tìm chính xác điểm uốn.",
+    "Tìm đủ tiệm cận đứng, tiệm cận ngang và tiệm cận xiên để khảo sát hoàn chỉnh hàm đa thức, phân thức và hàm siêu việt."
+  ],
+  "sections": [
+    {
+      "id": "sec-4-3-monotonicity-concavity",
+      "title": "Tính đơn điệu, Độ lồi lõm và Các tiêu chuẩn cực trị",
+      "conceptTags": [
+        "Đơn điệu",
+        "Lõm lên f''>0",
+        "Lõm xuống f''<0",
+        "Điểm uốn",
+        "Tiêu chuẩn đạo hàm bậc 2"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-mono-conc",
+          "type": "definition",
+          "title": "Quy tắc dấu đạo hàm bậc nhất và bậc hai",
+          "markdown": "- **Tính đơn điệu (suy từ Lagrange):** Trên một khoảng, nếu $f'(x) > 0$ thì $f$ **đồng biến** (đồ thị đi lên); nếu $f'(x) < 0$ thì $f$ **nghịch biến** (đồ thị đi xuống).\n- **Quy ước độ cong theo dấu $f''(x)$:**\n  + **Lõm lên — hàm lồi ($f''(x) > 0$):** Đường cong uốn ngửa lên như chữ $\\cup$, đồ thị nằm **phía trên** các tiếp tuyến.\n  + **Lõm xuống — hàm lõm ($f''(x) < 0$):** Đường cong uốn úp xuống như chữ $\\cap$, đồ thị nằm **phía dưới** các tiếp tuyến.\n- **Điểm uốn (Inflection point):** Điểm $(c, f(c))$ nơi hàm $f$ liên tục và **tính lồi-lõm đổi chiều** (tức $f''(x)$ **đổi dấu** qua $x = c$).\n- **Hai tiêu chuẩn phân loại cực trị tại điểm tới hạn $c$:**\n  + **Bậc 1:** $f'$ đổi từ $(+) \\to (-)$ là cực đại; từ $(-) \\to (+)$ là cực tiểu; không đổi dấu thì không có cực trị.\n  + **Bậc 2:** Khi $f'(c) = 0$ và $f''$ liên tục gần $c$: $f''(c) > 0 \\Rightarrow$ **cực tiểu**; $f''(c) < 0 \\Rightarrow$ **cực đại**; $f''(c) = 0 \\Rightarrow$ **chưa kết luận được** (phải quay lại bậc 1).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-conc",
+          "type": "algorithm",
+          "title": "Thuật toán khảo sát cực trị và điểm uốn",
+          "markdown": "1. Tìm tập xác định $D_f$; tính $f'(x)$, tìm tất cả nghiệm $f'(x) = 0$ và điểm $f'$ không xác định thuộc $D_f$.\n2. Lập bảng xét dấu $f'(x)$ để suy khoảng đơn điệu và cực trị địa phương (ưu tiên Tiêu chuẩn bậc 1 khi có điểm không khả vi hoặc khi $f''(c) = 0$).\n3. Tính $f''(x)$, tìm các điểm $f''(x) = 0$ hoặc $f''(x)$ không tồn tại nhưng thuộc $D_f$.\n4. Lập bảng xét dấu $f''(x)$: chỉ những điểm $c \\in D_f$ nơi $f$ liên tục và **$f''$ thực sự đổi dấu** mới tạo thành điểm uốn $(c, f(c))$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-conc",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Điểm tới hạn không khả vi và điểm dừng bậc cao\n\nTìm các khoảng đơn điệu, cực trị địa phương, khoảng lồi/lõm và điểm uốn của $f(x) = x^{2/3}(x - 3)$.\n\n💡 **Gợi ý hướng đi:** Viết $f(x) = x^{5/3} - 3x^{2/3}$ để tính $f'$ và $f''$ nhanh gọn bằng quy tắc lũy thừa.\n\n📝 **Lời giải chi tiết:**\n- Miền xác định $D_f = \\mathbb{R}$. Khai triển $f(x) = x^{5/3} - 3x^{2/3}$.\n- Đạo hàm bậc nhất:\n\n$$f'(x) = \\frac{5}{3}x^{2/3} - 2x^{-1/3} = \\frac{5x - 6}{3x^{1/3}}$$\n\n  Điểm tới hạn gồm $x = 0$ ($f'$ không tồn tại) và $x = \\frac{6}{5}$ ($f' = 0$).\n  Xét dấu $f'(x)$: trên $(-\\infty, 0)$ mang dấu $(+)$; trên $(0, 6/5)$ mang dấu $(-)$; trên $(6/5, +\\infty)$ mang dấu $(+)$.\n  Suy ra hàm đồng biến trên $(-\\infty, 0)$ và $(6/5, +\\infty)$; nghịch biến trên $(0, 6/5)$.\n  + **Cực đại địa phương:** $f(0) = 0$ tại $x = 0$.\n  + **Cực tiểu địa phương:** $f(6/5) = -\\frac{9}{5}\\left(\\frac{6}{5}\\right)^{2/3}$ tại $x = \\frac{6}{5}$.\n- Đạo hàm bậc hai:\n\n$$f''(x) = \\frac{10}{9}x^{-1/3} + \\frac{2}{3}x^{-4/3} = \\frac{10x + 6}{9x^{4/3}}$$\n\n  Mẫu $x^{4/3} > 0$ với mọi $x \\ne 0$, nên dấu của $f''$ chỉ phụ thuộc $10x + 6$.\n  $f''(x) < 0$ khi $x < -\\frac{3}{5}$ (lõm xuống / hàm lõm); $f''(x) > 0$ khi $x \\in (-3/5, 0) \\cup (0, +\\infty)$ (lõm lên / hàm lồi).\n  Qua $x = 0$, $f''$ đều mang dấu $(+)$ nên $x = 0$ **không** phải điểm uốn; điểm uốn duy nhất là $\\left(-\\frac{3}{5}, f\\!\\left(-\\frac{3}{5}\\right)\\right)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-conc",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Thấy $f''(c) = 0$ vội kết luận điểm uốn:** Với $f(x) = x^4$, $f''(0) = 0$ nhưng $f''(x) = 12x^2 \\ge 0$ không đổi dấu qua $0$ → đây là cực tiểu, **không** phải điểm uốn.\n- **Nhầm thuật ngữ lồi/lõm giữa hai trường phái:** Luôn ghi kèm dấu cụ thể: **\"lõm lên ($f'' > 0$, hàm lồi)\"** hay **\"lõm xuống ($f'' < 0$, hàm lõm)\"** để bài thi UET rõ nghĩa tuyệt đối.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-concavity-inflection",
+          "title": "Dấu đạo hàm bậc hai, độ lõm và điểm uốn",
+          "panels": [
+            {
+              "id": "panel-concavity",
+              "title": "Hình dạng cung cong theo cặp dấu (f', f'')",
+              "caption": "Kéo thanh trượt để phân biệt lõm lên (f'' > 0), lõm xuống (f'' < 0) và điểm uốn.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"325\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 162 Q 190 155 285 45\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"3\" class=\"svg-draw\"/>\n        <text x=\"85\" y=\"60\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">f'(x) &gt; 0 , f''(x) &gt; 0</text>\n        <text x=\"85\" y=\"80\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Đồng biến + Lõm lên (hàm lồi, ngửa lên)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Cung cong nằm phía TRÊN tiếp tuyến và tăng dốc dần</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Hình thái độ cong",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Lõm lên (f''>0)",
+                    "value": "Ngửa lên",
+                    "badge": "f'>0, f''>0",
+                    "caption": "Tăng ngày càng nhanh; dây cung nằm trên đường cong.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"325\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 162 Q 190 155 285 45\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"3\" class=\"svg-draw\"/>\n        <text x=\"85\" y=\"60\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">f'(x) &gt; 0 , f''(x) &gt; 0</text>\n        <text x=\"85\" y=\"80\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Đồng biến + Lõm lên (hàm lồi, ngửa lên)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Cung cong nằm phía TRÊN tiếp tuyến và tăng dốc dần</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Lõm xuống (f''<0)",
+                    "value": "Úp xuống",
+                    "badge": "f'>0, f''<0",
+                    "caption": "Tăng nhưng tốc độ tăng chậm dần (như hiệu suất bão hòa).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"325\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 75 165 Q 145 55 290 48\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"3\" class=\"svg-draw\"/>\n        <text x=\"155\" y=\"135\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">f'(x) &gt; 0 , f''(x) &lt; 0</text>\n        <text x=\"155\" y=\"155\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Đồng biến + Lõm xuống (hàm lõm, úp xuống)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Cung cong nằm phía DƯỚI tiếp tuyến; tăng nhưng chậm dần</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Điểm uốn",
+                    "value": "f'' đổi dấu",
+                    "badge": "Chuyển độ cong",
+                    "caption": "Đường cong cắt qua tiếp tuyến của chính nó khi chuyển từ lõm xuống sang lõm lên.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"185\" x2=\"325\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 70 165 C 125 65 155 110 185 110 C 215 110 245 155 300 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.8\" class=\"svg-draw\"/>\n        <circle cx=\"185\" cy=\"110\" r=\"5.5\" fill=\"var(--svg-au)\"/>\n        <line x1=\"185\" y1=\"45\" x2=\"185\" y2=\"185\" stroke=\"var(--svg-au)\" stroke-dasharray=\"4 4\"/>\n        <text x=\"90\" y=\"65\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">Lõm xuống (f''&lt;0)</text>\n        <text x=\"200\" y=\"160\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Lõm lên (f''&gt;0)</text>\n        <text x=\"193\" y=\"102\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"700\">Điểm uốn</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Điểm uốn là nơi tính lồi-lõm ĐỔI CHIỀU (f'' đổi dấu qua điểm đó)</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp hàm f(x) = x^4 e^{-x} hay f(x) = 6x^4 - 16x^3 + 1 có nghiệm kép của f'(x)=0 → nhớ lập bảng xét dấu f' vì nghiệm bội chẵn không đổi dấu.",
+        "Tiêu chuẩn bậc hai rất nhanh với hàm lượng giác, nhưng vô hiệu khi f''(c)=0 hoặc f''(c) không tồn tại."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-3-1",
+          "question": "Tại sao $f''(c) > 0$ kèm $f'(c) = 0$ chắc chắn cho cực tiểu địa phương?",
+          "answerMarkdown": "Vì $f''(c) > 0$ kéo theo $f'$ đang tăng qua $c$; kết hợp $f'(c)=0$ suy ra $f'$ đổi từ âm sang dương qua $c$, tức đồ thị chuyển từ đi xuống sang đi lên."
+        },
+        {
+          "id": "ar-4-3-2",
+          "question": "Điểm uốn của đồ thị $f(x) = \\frac{e^x}{e^x + 2}$ nằm ở tọa độ nào?",
+          "answerMarkdown": "Tính $f'(x)=\\frac{2e^x}{(e^x+2)^2}$ và $f''(x)=\\frac{2e^x(2-e^x)}{(e^x+2)^3}$. Đạo hàm bậc hai đổi dấu tại $e^x = 2 \\Leftrightarrow x = \\ln 2$, cho điểm uốn $\\left(\\ln 2, \\frac{1}{2}\\right)$."
+        }
+      ]
+    },
+    {
+      "id": "sec-4-3-asymptotes-sketching",
+      "title": "Hệ thống Tiệm cận và Quy trình Khảo sát đồ thị",
+      "conceptTags": [
+        "Tiệm cận đứng",
+        "Tiệm cận ngang",
+        "Tiệm cận xiên",
+        "Khảo sát đồ thị"
+      ],
+      "blocks": [
+        {
+          "id": "b2-def-asym",
+          "type": "definition",
+          "title": "Định nghĩa ba loại tiệm cận",
+          "markdown": "- **Tiệm cận đứng (VA):** Đường $x = a$ nếu ít nhất một giới hạn một phía $\\lim_{x \\to a^+} f(x)$ hoặc $\\lim_{x \\to a^-} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.\n- **Tiệm cận ngang (HA):** Đường $y = L$ nếu $\\lim_{x \\to +\\infty} f(x) = L$ hoặc $\\lim_{x \\to -\\infty} f(x) = L$.\n- **Tiệm cận xiên (Slant Asymptote):** Đường $y = mx + b$ ($m \\ne 0$) nếu:\n\n$$\\lim_{x \\to +\\infty} [f(x) - (mx + b)] = 0 \\quad \\text{hoặc} \\quad \\lim_{x \\to -\\infty} [f(x) - (mx + b)] = 0$$\n\n  Trong đó công thức tổng quát là $m = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - mx]$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-sketch",
+          "type": "algorithm",
+          "title": "Thuật toán 7 bước Khảo sát và Vẽ đồ thị chuẩn",
+          "markdown": "1. **Tập xác định** $D_f$ và xét tính đối xứng ($f(-x) = f(x)$ chẵn, $f(-x) = -f(x)$ lẻ, tuần hoàn $T$).\n2. **Giao điểm hai trục:** Giao $Oy$ tại $(0, f(0))$; giao $Ox$ giải $f(x) = 0$ (nếu dễ giải).\n3. **Tiệm cận:** Kiểm tra các điểm gián đoạn biên làm mẫu bằng $0$ để tìm TCĐ; tính $\\lim_{x \\to \\pm\\infty}$ để tìm TCN hoặc chia đa thức / dùng công thức $(m, b)$ tìm TCX.\n4. **Đạo hàm $f'(x)$:** Tìm khoảng đồng biến, nghịch biến và cực trị địa phương.\n5. **Đạo hàm $f''(x)$:** Tìm khoảng lõm lên ($f'' > 0$), lõm xuống ($f'' < 0$) và điểm uốn.\n6. **Lập bảng biến thiên** hợp nhất cả $f', f'', f$ kèm các đường tiệm cận đứng.\n7. **Phác thảo đồ thị** đi qua giao điểm, cực trị, điểm uốn và bám sát tiệm cận.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-sketch",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Phân thức có tiệm cận đứng và tiệm cận xiên\n\nTìm mọi tiệm cận, khoảng đơn điệu và cực trị địa phương của $f(x) = \\frac{x^2 - 24}{x - 5}$.\n\n💡 **Gợi ý hướng đi:** Thực hiện chia đa thức $x^2 - 24$ cho $x - 5$ trước khi làm mọi bước khác; vừa lộ tiệm cận xiên vừa tính đạo hàm siêu nhanh.\n\n📝 **Lời giải chi tiết:**\n- Miền xác định $D_f = \\mathbb{R} \\setminus \\{5\\}$. Chia đa thức theo $x - 5$:\n\n$$f(x) = \\frac{(x^2 - 25) + 1}{x - 5} = x + 5 + \\frac{1}{x - 5}$$\n\n- **Tiệm cận:**\n  + Khi $x \\to 5^\\pm$, $\\frac{1}{x-5} \\to \\pm\\infty \\Rightarrow x = 5$ là **tiệm cận đứng**.\n  + Vì $\\lim_{x \\to \\pm\\infty} [f(x) - (x + 5)] = \\lim_{x \\to \\pm\\infty} \\frac{1}{x - 5} = 0$, đường thẳng $y = x + 5$ là **tiệm cận xiên** ở cả hai phía $\\pm\\infty$.\n- **Đạo hàm & Cực trị:**\n\n$$f'(x) = 1 - \\frac{1}{(x - 5)^2} = \\frac{(x - 4)(x - 6)}{(x - 5)^2}$$\n\n  Bảng dấu cho $f'(x) > 0$ trên $(-\\infty, 4)$ và $(6, +\\infty)$ (đồng biến); $f'(x) < 0$ trên $(4, 5)$ và $(5, 6)$ (nghịch biến).\n  + **Cực đại địa phương:** $f(4) = 8$ tại $x = 4$.\n  + **Cực tiểu địa phương:** $f(6) = 12$ tại $x = 6$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-sketch",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Thấy mẫu bằng $0$ là kết luận ngay TCĐ:** Nếu cả tử và mẫu đều triệt tiêu như $\\frac{x^2-1}{x-1}$ tại $x = 1$ (giới hạn hữu hạn bằng $2$), đó chỉ là **lỗ thủng (removable discontinuity)**, không phải tiệm cận đứng.\n- **Tính một phía bỏ phía kia ở hàm căn/mũ:** Khi xét $x \\to -\\infty$ đối với hàm chứa $\\sqrt{x^2+1}$ hoặc $e^x$, cần tính riêng cả hai giới hạn $x \\to +\\infty$ và $x \\to -\\infty$ vì tiệm cận ở hai đầu có thể khác hẳn nhau.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-asymptotes",
+          "title": "Hệ thống Tiệm cận trong Khảo sát đồ thị",
+          "panels": [
+            {
+              "id": "panel-asymptotes",
+              "title": "Tiệm cận đứng, Tiệm cận ngang và Tiệm cận xiên",
+              "caption": "Chuyển chế độ để xem cấu trúc hình học của hai nhóm tiệm cận.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"155\" x2=\"325\" y2=\"155\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"195\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"40\" y1=\"100\" x2=\"325\" y2=\"100\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 55 108 Q 160 112 173 190\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 187 30 Q 200 92 315 95\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <text x=\"186\" y=\"38\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">TCĐ x = a</text>\n        <text x=\"255\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">TCN y = L</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Tiệm cận đứng (lim = ±∞) và tiệm cận ngang (x → ±∞)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Loại tiệm cận",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Đứng & Ngang",
+                    "value": "VA + HA",
+                    "badge": "Hữu tỷ cùng bậc",
+                    "caption": "Đồ thị tiệm cận đường thẳng đứng x=a và nằm ngang y=L.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"155\" x2=\"325\" y2=\"155\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"195\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"40\" y1=\"100\" x2=\"325\" y2=\"100\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 55 108 Q 160 112 173 190\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 187 30 Q 200 92 315 95\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <text x=\"186\" y=\"38\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">TCĐ x = a</text>\n        <text x=\"255\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">TCN y = L</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Tiệm cận đứng (lim = ±∞) và tiệm cận ngang (x → ±∞)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Đứng & Xiên",
+                    "value": "VA + y=mx+b",
+                    "badge": "Bậc tử = bậc mẫu + 1",
+                    "caption": "Chia đa thức tìm thương mx+b; phần dư tiến về 0 khi x → ±∞.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"175\" x2=\"325\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"195\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"65\" y1=\"175\" x2=\"305\" y2=\"40\" stroke=\"var(--svg-au)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 65 162 Q 165 100 173 32\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 187 190 Q 205 105 305 46\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <text x=\"210\" y=\"55\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">TCX y = mx + b</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Tiệm cận xiên xuất hiện khi lim [f(x) - (mx + b)] = 0 lúc x → ±∞</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mẹo nhận biết nhanh TCX cho phân thức P(x)/Q(x): xuất hiện khi bậc P bằng đúng bậc Q cộng 1.",
+        "Không bao giờ ghi khoảng đơn điệu gộp qua điểm gián đoạn; ví dụ ở trên phải tách (4, 5) và (5, 6) chứ không viết (4, 6)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-4-3-3",
+          "question": "Nếu hàm $f(x) = \\frac{x^2 - 1}{x - 1}$ có mẫu triệt tiêu tại $x = 1$ thì $x = 1$ có phải tiệm cận đứng không?",
+          "answerMarkdown": "Không. Vì $\\lim_{x \\to 1} \\frac{x^2-1}{x-1} = \\lim_{x \\to 1}(x+1) = 2$ hữu hạn, không tiến ra $\\pm\\infty$, nên $x=1$ chỉ là điểm gián đoạn bỏ được."
+        },
+        {
+          "id": "ar-4-3-4",
+          "question": "Vì sao không thể dùng $f'(x) < 0$ trên $(4, 5) \\cup (5, 6)$ để kết luận hàm giảm trên $(4, 5) \\cup (5, 6)$?",
+          "answerMarkdown": "Vì tập đó bị đứt đoạn tại $x=5$ (tiệm cận đứng nhảy từ $-\\infty$ lên $+\\infty$); giá trị $f(5.5)$ lớn hơn rất nhiều so với $f(4.5)$ nên phải phát biểu giảm trên từng khoảng riêng biệt."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng tổng hợp Đạo hàm và Hình dạng Đồ thị",
+    "columns": [
+      "Dấu đạo hàm",
+      "Hình dạng đồ thị",
+      "Lưu ý & Bẫy cần tránh"
+    ],
+    "rows": [
+      [
+        "f'(x) > 0 / f'(x) < 0",
+        "Đi lên (đồng biến) / Đi xuống (nghịch biến)",
+        "Không gộp hai khoảng bị ngăn cách bởi điểm gián đoạn"
+      ],
+      [
+        "f''(x) > 0 / f''(x) < 0",
+        "Lõm lên (hàm lồi, ngửa) / Lõm xuống (hàm lõm, úp)",
+        "f''(c) = 0 chưa đủ là điểm uốn; f'' phải thực sự đổi dấu qua c"
+      ],
+      [
+        "Tiệm cận đứng / ngang / xiên",
+        "Bám sát đường x=a (gián đoạn), y=L hoặc y=mx+b (ở ±∞)",
+        "Kiểm tra riêng hai đầu +∞ và -∞ đối với căn bậc chẵn và e^x"
+      ]
+    ]
+  }
+}

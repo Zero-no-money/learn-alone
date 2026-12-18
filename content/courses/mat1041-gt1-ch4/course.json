@@ -1,0 +1,141 @@
+{
+  "id": "mat1041-gt1-ch4",
+  "code": "MAT1041",
+  "title": "Giải tích 1 — Chương 4: Các ứng dụng của đạo hàm",
+  "themeKey": "emerald",
+  "credits": 4,
+  "semester": "",
+  "description": "",
+  "defaultMode": "scannable",
+  "examIds": [
+    "01-chapter4-uet-exam"
+  ],
+  "sourcePdfs": [
+    {
+      "id": "gt1-ch4-slides",
+      "fileName": "Calculus1-chapter4-new.pdf",
+      "title": "Bài giảng Chương 4: Các ứng dụng của đạo hàm (Giải tích 1 UET)",
+      "role": "primary"
+    },
+    {
+      "id": "gt1-ch4-slides-extra1",
+      "fileName": "Buoi_4_h.pdf",
+      "title": "Bài giảng Buổi 4: Cực trị, Giá trị trung bình, Đồ thị và Tối ưu hóa",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch4-slides-extra2",
+      "fileName": "Buoi_4.2_h.pdf",
+      "title": "Bài giảng Buổi 4.2: Các dạng bất định và Quy tắc L'Hospital",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch4-integral-table",
+      "fileName": "BẢNG_TÍCH_PHÂN.pdf",
+      "title": "Bảng công thức nguyên hàm và tích phân tham khảo",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch4-exercises",
+      "fileName": "Buổi_4-_BT.pdf",
+      "title": "Phiếu bài tập Giải tích 1 — Buổi 4",
+      "role": "exercise"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-stewart-ch4",
+      "title": "James Stewart — Calculus: Early Transcendentals (Chapter 4: Applications of Differentiation)",
+      "url": "https://www.stewartcalculus.com/",
+      "usage": "Chuẩn mực phát biểu và hệ thống bài tập ứng dụng đạo hàm"
+    },
+    {
+      "id": "ref-mit1801-ch4",
+      "title": "MIT 18.01SC Single Variable Calculus — Unit 2: Applications of Differentiation",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "usage": "Bổ sung trực giác hình học, tối ưu hóa và phương pháp Newton"
+    },
+    {
+      "id": "ref-ndtri-ch4",
+      "title": "Nguyễn Đình Trí (chủ biên) — Toán học cao cấp Tập 2, NXB Giáo dục",
+      "url": "https://nxbgd.vn/",
+      "usage": "Đối chiếu thuật ngữ Toán Giải tích bậc đại học Việt Nam"
+    }
+  ],
+  "coverageMap": [
+    {
+      "topicId": "cov-4-1",
+      "topicTitle": "Giá trị lớn nhất, nhỏ nhất, Định lý Fermat và Phương pháp khoảng đóng",
+      "slidePages": "Mục 4.1",
+      "lessonId": "01-extrema-closed-interval",
+      "sectionIds": [
+        "sec-4-1-extrema-fermat",
+        "sec-4-1-closed-interval"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-4-2",
+      "topicTitle": "Định lý Rolle, Định lý Lagrange, Định lý Cauchy và các hệ quả",
+      "slidePages": "Mục 4.2",
+      "lessonId": "02-mean-value-theorems",
+      "sectionIds": [
+        "sec-4-2-rolle-lagrange",
+        "sec-4-2-cauchy-consequences"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-4-3",
+      "topicTitle": "Đơn điệu, Lồi lõm, Điểm uốn, Tiệm cận và Khảo sát đồ thị",
+      "slidePages": "Mục 4.3",
+      "lessonId": "03-curve-sketching-concavity",
+      "sectionIds": [
+        "sec-4-3-monotonicity-concavity",
+        "sec-4-3-asymptotes-sketching"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-4-4",
+      "topicTitle": "Bảy dạng bất định và Quy tắc L'Hospital",
+      "slidePages": "Mục 4.4",
+      "lessonId": "04-lhospital-indeterminate-forms",
+      "sectionIds": [
+        "sec-4-4-lhospital-quotients",
+        "sec-4-4-products-powers"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-4-5-4-6",
+      "topicTitle": "Bài toán Tối ưu hóa thực tế và Phương pháp xấp xỉ nghiệm Newton",
+      "slidePages": "Mục 4.5–4.6",
+      "lessonId": "05-optimization-newton-method",
+      "sectionIds": [
+        "sec-4-5-optimization-models",
+        "sec-4-6-newton-method"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-4-7",
+      "topicTitle": "Nguyên hàm cơ bản và bài toán Giá trị ban đầu trong chuyển động",
+      "slidePages": "Mục 4.7",
+      "lessonId": "06-antiderivatives-kinematics",
+      "sectionIds": [
+        "sec-4-7-antiderivatives-table",
+        "sec-4-7-ivp-motion"
+      ],
+      "status": "covered"
+    }
+  ],
+  "lessonOrder": [
+    "01-extrema-closed-interval",
+    "02-mean-value-theorems",
+    "03-curve-sketching-concavity",
+    "04-lhospital-indeterminate-forms",
+    "05-optimization-newton-method",
+    "06-antiderivatives-kinematics"
+  ]
+}
