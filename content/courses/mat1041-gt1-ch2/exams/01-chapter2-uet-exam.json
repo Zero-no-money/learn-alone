@@ -1,0 +1,393 @@
+{
+  "id": "01-chapter2-uet-exam",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Đề thi thử UET — Giải tích 1 Chương 2 (Giới hạn và Đạo hàm)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề thi chuẩn cấu trúc Đại học Công nghệ (UET): 6 câu trắc nghiệm nền tảng (3.0 điểm), 2 câu Đúng/Sai kèm giải thích phản ví dụ (2.0 điểm), và 3 câu tự luận tổng hợp về Epsilon-Delta - Số e, Tham số liên tục - IVT, và Đạo hàm định nghĩa - Chuyển động (5.0 điểm).",
+  "questions": [
+    {
+      "id": "q1-ch2-one-sided",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Giới hạn một phía",
+        "Trị tuyệt đối"
+      ],
+      "relatedLessonId": "01-limits-one-sided-infinite",
+      "relatedSectionId": "sec-2-1-limit-one-sided",
+      "promptMarkdown": "Giá trị của $\\lim_{x \\to 2^-} \\frac{x^2 - 4}{|x - 2|}$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$4$"
+        },
+        {
+          "id": "B",
+          "markdown": "$-4$"
+        },
+        {
+          "id": "C",
+          "markdown": "$0$"
+        },
+        {
+          "id": "D",
+          "markdown": "Không tồn tại"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Khi $x \\to 2^-$, $x < 2$ nên $|x - 2| = -(x - 2)$. Do đó $\\frac{(x-2)(x+2)}{-(x-2)} = -(x + 2) \\to -4$.",
+      "rubric": [
+        {
+          "id": "r1-1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q2-ch2-trig-limit",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Giới hạn lượng giác",
+        "1-cos(x)"
+      ],
+      "relatedLessonId": "02-precise-epsilon-delta",
+      "relatedSectionId": "sec-2-2-trig-limits",
+      "promptMarkdown": "Giá trị của $\\lim_{x \\to 0} \\frac{\\cos x - \\cos 3x}{x^2}$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$2$"
+        },
+        {
+          "id": "B",
+          "markdown": "$4$"
+        },
+        {
+          "id": "C",
+          "markdown": "$-4$"
+        },
+        {
+          "id": "D",
+          "markdown": "$1$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Ta có $\\cos x - \\cos 3x = 2\\sin(2x)\\sin x$, suy ra $\\frac{2\\sin(2x)\\sin x}{x^2} = 4\\cdot\\frac{\\sin 2x}{2x}\\cdot\\frac{\\sin x}{x} \\to 4$.",
+      "rubric": [
+        {
+          "id": "r2-1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q3-ch2-mixed-roots",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Khử dạng 0/0",
+        "Căn bậc cao"
+      ],
+      "relatedLessonId": "03-limit-laws-squeeze-monotone",
+      "relatedSectionId": "sec-2-3-algebraic-techniques",
+      "promptMarkdown": "Giới hạn $\\lim_{x \\to 0} \\frac{\\sqrt[3]{1 + x} - \\sqrt[5]{1 + x}}{x}$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$\\frac{2}{15}$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\frac{1}{15}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$-\\frac{2}{15}$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Tách thành $\\frac{\\sqrt[3]{1+x}-1}{x} - \\frac{\\sqrt[5]{1+x}-1}{x} \\to \\frac{1}{3} - \\frac{1}{5} = \\frac{2}{15}$.",
+      "rubric": [
+        {
+          "id": "r3-1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q4-ch2-va-count",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Tiệm cận đứng",
+        "Tiệm cận ngang"
+      ],
+      "relatedLessonId": "01-limits-one-sided-infinite",
+      "relatedSectionId": "sec-2-1-infinite-limits",
+      "promptMarkdown": "Đồ thị hàm số $y = \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$ có tất cả bao nhiêu đường tiệm cận ngang và tiệm cận đứng?",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$1$ tiệm cận ngang, $1$ tiệm cận đứng"
+        },
+        {
+          "id": "B",
+          "markdown": "$2$ tiệm cận ngang, $1$ tiệm cận đứng"
+        },
+        {
+          "id": "C",
+          "markdown": "$2$ tiệm cận ngang, $0$ tiệm cận đứng"
+        },
+        {
+          "id": "D",
+          "markdown": "$1$ tiệm cận ngang, $2$ tiệm cận đứng"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Khi $x \\to \\pm\\infty$ có $\\sqrt{x^6} = |x^3|$ nên ra 2 tiệm cận ngang $y = -2$ và $y = 2$. Nghiệm mẫu $x^3 = 2 \\iff x = \\sqrt[3]{2}$ làm tử số dương khác $0$ nên có 1 tiệm cận đứng $x = \\sqrt[3]{2}$.",
+      "rubric": [
+        {
+          "id": "r4-1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q5-ch2-number-e",
+      "number": 5,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Dạng 1^∞",
+        "Số e"
+      ],
+      "relatedLessonId": "05-limits-at-infinity-number-e",
+      "relatedSectionId": "sec-2-5-growth-and-e",
+      "promptMarkdown": "Giá trị của $\\lim_{x \\to 0} \\left(\\frac{\\cos x}{\\cos 2x}\\right)^{1/x^2}$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$1$"
+        },
+        {
+          "id": "B",
+          "markdown": "$e$"
+        },
+        {
+          "id": "C",
+          "markdown": "$e^{3/2}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$e^{-3/2}$"
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionMarkdown": "Dạng $1^\\infty$: $\\lim_{x \\to 0} \\left(\\frac{\\cos x - \\cos 2x}{x^2\\cos 2x}\\right) = \\lim_{x \\to 0} \\frac{2\\sin(3x/2)\\sin(x/2)}{x^2\\cos 2x} = \\frac{3}{2}$, suy ra giới hạn bằng $e^{3/2}$.",
+      "rubric": [
+        {
+          "id": "r5-1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q6-ch2-domain-deriv",
+      "number": 6,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Tính khả vi",
+        "Miền xác định đạo hàm"
+      ],
+      "relatedLessonId": "06-derivative-tangent-velocity",
+      "relatedSectionId": "sec-2-6-derivative-differentiability",
+      "promptMarkdown": "Cho hàm số $g(x) = \\frac{1}{1 + \\sqrt{x}}$. Tập xác định của $g$ và của đạo hàm $g'$ lần lượt là:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$D_g = [0, +\\infty)$ và $D_{g'} = [0, +\\infty)$"
+        },
+        {
+          "id": "B",
+          "markdown": "$D_g = [0, +\\infty)$ và $D_{g'} = (0, +\\infty)$"
+        },
+        {
+          "id": "C",
+          "markdown": "$D_g = (0, +\\infty)$ và $D_{g'} = (0, +\\infty)$"
+        },
+        {
+          "id": "D",
+          "markdown": "$D_g = \\mathbb{R}$ và $D_{g'} = \\mathbb{R}\\setminus\\{0\\}$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Với $x = 0$, $g(0) = 1$ xác định nên $D_g = [0, +\\infty)$. Tuy nhiên $g'(x) = -\\frac{1}{2\\sqrt{x}(1+\\sqrt{x})^2}$ tiến tới $-\\infty$ khi $x \\to 0^+$ nên $D_{g'} = (0, +\\infty)$.",
+      "rubric": [
+        {
+          "id": "r6-1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q7-ch2-tf-squeeze-cont",
+      "number": 7,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Nguyên lý kẹp",
+        "Bảo toàn thứ tự",
+        "Khả vi và liên tục"
+      ],
+      "relatedLessonId": "03-limit-laws-squeeze-monotone",
+      "relatedSectionId": "sec-2-3-squeeze-monotone",
+      "promptMarkdown": "Xét tính Đúng hoặc Sai và giải thích ngắn gọn (nêu phản ví dụ nếu Sai):\n*(a)* Nếu $f(x) < g(x)$ với mọi $x \\ne a$ và $\\lim_{x \\to a} f(x), \\lim_{x \\to a} g(x)$ tồn tại thì $\\lim_{x \\to a} f(x) < \\lim_{x \\to a} g(x)$.\n*(b)* Mọi hàm liên tục tại $x = 0$ đều phải có đạo hàm hữu hạn tại $x = 0$.",
+      "solutionMarkdown": "- **(a) SAI.** Bất đẳng thức nghiêm ngặt ($<$) khi qua giới hạn có thể trở thành dấu bằng ($\\le$). Phản ví dụ: $f(x) = 0 < g(x) = x^2$ với mọi $x \\ne 0$, nhưng $\\lim_{x \\to 0} f(x) = \\lim_{x \\to 0} g(x) = 0$.\n- **(b) SAI.** Khả vi suy ra liên tục, chiều đảo không đúng. Phản ví dụ: $f(x) = |x|$ liên tục tại $0$ nhưng $f'_-(0) = -1 \\ne 1 = f'_+(0)$ nên không khả vi tại $0$.",
+      "rubric": [
+        {
+          "id": "r7-1",
+          "criterion": "Kết luận (a) SAI và đưa đúng phản ví dụ dấu ≤",
+          "points": 0.5
+        },
+        {
+          "id": "r7-2",
+          "criterion": "Kết luận (b) SAI và nêu đúng phản ví dụ |x| hoặc ³√x",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q8-ch2-tf-ivt-pow",
+      "number": 8,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Định lý IVT",
+        "Dạng 1^∞"
+      ],
+      "relatedLessonId": "04-continuity-ivt-weierstrass",
+      "relatedSectionId": "sec-2-4-ivt-weierstrass",
+      "promptMarkdown": "Xét tính Đúng hoặc Sai và giải thích ngắn gọn:\n*(a)* Nếu $f(1) = -2 < 0$ và $f(3) = 5 > 0$ thì chắc chắn tồn tại $c \\in (1, 3)$ sao cho $f(c) = 0$.\n*(b)* Ta có $\\lim_{x \\to +\\infty} \\left(\\frac{1 + x}{2 + x}\\right)^{\\frac{1 - \\sqrt{x}}{1 + x}} = \\frac{1}{2}$ hay $1$?",
+      "solutionMarkdown": "- **(a) SAI.** Thiếu giả thiết **$f$ liên tục trên $[1, 3]$**. Phản ví dụ: $f(x) = \\begin{cases} -2 & x < 2 \\\\ 5 & x \\ge 2 \\end{cases}$ thỏa $f(1)=-2, f(3)=5$ nhưng vô nghiệm $f(c) = 0$.\n- **(b) SAI nếu ra $1/2$; ĐÚNG là bằng $1$.** Vì cơ số $\\lim_{x \\to +\\infty} \\frac{1+x}{2+x} = 1$ (bậc tử = bậc mẫu = 1!) và số mũ $\\lim_{x \\to +\\infty} \\frac{1-\\sqrt{x}}{1+x} = 0$, nên dạng giới hạn là $1^0 = 1$.",
+      "rubric": [
+        {
+          "id": "r8-1",
+          "criterion": "Kết luận (a) SAI do thiếu điều kiện liên tục trên [1, 3] kèm phản ví dụ",
+          "points": 0.5
+        },
+        {
+          "id": "r8-2",
+          "criterion": "Giải đúng giới hạn (b) có dạng 1^0 và bằng 1",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q9-ch2-ed-limits",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Epsilon-Delta",
+        "Liên hợp tại vô cùng"
+      ],
+      "relatedLessonId": "02-precise-epsilon-delta",
+      "relatedSectionId": "sec-2-2-epsilon-delta",
+      "promptMarkdown": "1. **(0.75đ)** Dùng định nghĩa $\\varepsilon\\text{–}\\delta$ chứng minh rằng $\\lim_{x \\to 4} \\sqrt{x} = 2$.\n2. **(0.75đ)** Tính giới hạn $L = \\lim_{x \\to +\\infty} \\left(\\sqrt{x + \\sqrt{x}} - \\sqrt{x}\\right)$.",
+      "solutionMarkdown": "- **Ý 1 (0.75đ):** Với mọi $\\varepsilon > 0$, xét $\\left|\\sqrt{x} - 2\\right| = \\frac{|x - 4|}{\\sqrt{x} + 2}$. Với $x \\ge 0$ luôn có $\\sqrt{x} + 2 \\ge 2$, nên chọn $\\delta = \\min(4,\\, 2\\varepsilon) > 0$. Khi $0 < |x - 4| < \\delta$, ta có $x > 0$ và $|\\sqrt{x} - 2| < \\frac{2\\varepsilon}{2} = \\varepsilon$.\n- **Ý 2 (0.75đ):** Nhân liên hợp: $L = \\lim_{x \\to +\\infty} \\frac{\\sqrt{x}}{\\sqrt{x + \\sqrt{x}} + \\sqrt{x}} = \\lim_{x \\to +\\infty} \\frac{1}{\\sqrt{1 + x^{-1/2}} + 1} = \\frac{1}{2}$.",
+      "rubric": [
+        {
+          "id": "r9-1",
+          "criterion": "Chọn đúng δ = min(4, 2ε) (hoặc tương đương) và biến đổi hợp lệ √x + 2 ≥ 2",
+          "points": 0.75
+        },
+        {
+          "id": "r9-2",
+          "criterion": "Nhân liên hợp đúng và chia √x tính ra L = 1/2",
+          "points": 0.75
+        }
+      ]
+    },
+    {
+      "id": "q10-ch2-cont-ivt",
+      "number": 10,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": [
+        "Hàm liên tục từng mảnh",
+        "Định lý IVT"
+      ],
+      "relatedLessonId": "04-continuity-ivt-weierstrass",
+      "relatedSectionId": "sec-2-4-ivt-weierstrass",
+      "promptMarkdown": "1. **(1.0đ)** Tìm $a, b$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2} & x < 2 \\\\ ax^2 - bx + 3 & 2 \\le x < 3 \\\\ 2x - a + b & x \\ge 3 \\end{cases}$ liên tục trên $\\mathbb{R}$.\n2. **(1.0đ)** Cho $a, b > 0$. Chứng minh phương trình $\\frac{a}{x^3 + 2x^2 - 1} + \\frac{b}{x^3 + x - 2} = 0$ có ít nhất một nghiệm trong khoảng $(-1, 1)$.",
+      "solutionMarkdown": "- **Ý 1 (1.0đ):** Tại $x = 2$: $\\lim_{x\\to 2^-} f = 4 = f(2) = 4a - 2b + 3 \\iff 4a - 2b = 1$. Tại $x = 3$: $9a - 3b + 3 = 6 - a + b \\iff 10a - 4b = 3$. Giải hệ thu được $a = \\frac{1}{2}, b = \\frac{1}{2}$.\n- **Ý 2 (1.0đ):** Phân tích $x^3 + 2x^2 - 1 = (x+1)(x^2+x-1)$ có nghiệm $x_0 = \\frac{\\sqrt{5}-1}{2} \\in (-1, 1)$ và $x^3 + x - 2 = (x-1)(x^2+x+2)$. Trên $(x_0, 1)$, hàm vế trái $g(x)$ liên tục hoàn toàn, đồng thời $\\lim_{x\\to x_0^+} g(x) = +\\infty$ và $\\lim_{x\\to 1^-} g(x) = -\\infty$. Chọn $x_1, x_2 \\in (x_0, 1)$ sao cho $g(x_1) > 0 > g(x_2)$, theo IVT có nghiệm $c \\in (x_1, x_2) \\subset (-1, 1)$.",
+      "rubric": [
+        {
+          "id": "r10-1",
+          "criterion": "Thiết lập đúng 2 phương trình liên tục tại x=2, x=3 và giải ra a=1/2, b=1/2",
+          "points": 1.0
+        },
+        {
+          "id": "r10-2",
+          "criterion": "Phân tích đúng nghiệm mẫu x₀ ∈ (-1, 1), chỉ ra giới hạn ±∞ hai đầu (x₀, 1) và kết luận theo IVT",
+          "points": 1.0
+        }
+      ]
+    },
+    {
+      "id": "q11-ch2-deriv-motion",
+      "number": 11,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Định nghĩa đạo hàm",
+        "Vận tốc tức thời"
+      ],
+      "relatedLessonId": "06-derivative-tangent-velocity",
+      "relatedSectionId": "sec-2-7-tangent-velocity-rates",
+      "promptMarkdown": "1. **(0.75đ)** Bằng định nghĩa giới hạn, tính đạo hàm của $f(x) = \\frac{x}{x + 2}$ và viết phương trình tiếp tuyến của đồ thị tại điểm $x = 0$.\n2. **(0.75đ)** Một vật được ném thẳng đứng trên Sao Hỏa với độ cao $H(t) = 10t - 1.86t^2$ (mét). Tìm thời điểm vật chạm đất và vận tốc lúc chạm đất.",
+      "solutionMarkdown": "- **Ý 1 (0.75đ):** $f'(x) = \\lim_{h\\to 0} \\frac{1}{h}\\left(\\frac{x+h}{x+h+2} - \\frac{x}{x+2}\\right) = \\lim_{h\\to 0} \\frac{2}{(x+h+2)(x+2)} = \\frac{2}{(x+2)^2}$. Tại $x = 0$: $f(0) = 0, f'(0) = \\frac{1}{2} \\implies$ tiếp tuyến là $y = \\frac{1}{2}x$.\n- **Ý 2 (0.75đ):** Vật chạm đất ($t > 0$) khi $H(t) = t(10 - 1.86t) = 0 \\iff t = \\frac{500}{93} \\approx 5.38\\text{ s}$. Vận tốc $v(t) = H'(t) = 10 - 3.72t \\implies v\\left(\\frac{500}{93}\\right) = 10 - 20 = -10\\text{ m/s}$.",
+      "rubric": [
+        {
+          "id": "r11-1",
+          "criterion": "Tính đúng f'(x) = 2/(x+2)² bằng giới hạn và viết đúng tiếp tuyến y = x/2",
+          "points": 0.75
+        },
+        {
+          "id": "r11-2",
+          "criterion": "Tìm đúng thời điểm chạm đất t = 500/93 s và vận tốc v = -10 m/s",
+          "points": 0.75
+        }
+      ]
+    }
+  ]
+}

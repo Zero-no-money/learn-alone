@@ -1,0 +1,231 @@
+{
+  "id": "02-precise-epsilon-delta",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Bài 2: Định nghĩa Chính xác Epsilon-Delta và Hai Giới hạn Lượng giác",
+  "summary": "Thành thạo ngôn ngữ ε–δ (và ε–M) để chứng minh chặt chẽ giới hạn, cùng chứng minh hình học kinh điển và các biến thể của lim sin(x)/x = 1.",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Phát biểu và vẽ được dải sai số ε–δ cho giới hạn hữu hạn, một phía và giới hạn vô cùng.",
+    "Chứng minh giới hạn bằng phương pháp đánh giá từ |f(x) - L| < ε suy ngược ra δ theo ε.",
+    "Vận dụng thành thạo hai giới hạn lượng giác gốc sin(θ)/θ → 1 và (1 - cos θ)/θ → 0 vào tính toán nhanh."
+  ],
+  "sections": [
+    {
+      "id": "sec-2-2-epsilon-delta",
+      "title": "Định nghĩa Chính xác Epsilon-Delta và Chứng minh Giới hạn",
+      "conceptTags": [
+        "Epsilon-Delta",
+        "Định nghĩa chặt chẽ",
+        "Chứng minh giới hạn"
+      ],
+      "blocks": [
+        {
+          "id": "b22-def-ed",
+          "type": "definition",
+          "title": "Định nghĩa ε–δ cho Giới hạn Hữu hạn và Vô cùng",
+          "markdown": "- **Giới hạn hữu hạn ($\\lim_{x \\to a} f(x) = L$):** Với mọi $\\varepsilon > 0$, tồn tại $\\delta > 0$ sao cho:\n\n$$0 < |x - a| < \\delta \\implies |f(x) - L| < \\varepsilon$$\n\n- **Phiên bản một phía:**\n  + Giới hạn phải $\\lim_{x \\to a^+} f(x) = L$: thay điều kiện $0 < |x - a| < \\delta$ bằng $a < x < a + \\delta$.\n  + Giới hạn trái $\\lim_{x \\to a^-} f(x) = L$: thay bằng $a - \\delta < x < a$.\n- **Giới hạn vô cùng ($\\lim_{x \\to a} f(x) = +\\infty$):** Với mọi $M > 0$, tồn tại $\\delta > 0$ sao cho $0 < |x - a| < \\delta \\implies f(x) > M$ (tương tự $f(x) < N$ cho $-\\infty$).\n- **Bản chất trò chơi đối kháng:** Đối thủ đưa trước dải sai số đầu ra $\\varepsilon > 0$ quanh $L$; ta phải chỉ ra được bán kính $\\delta(\\varepsilon) > 0$ quanh $a$ để mọi $x \\ne a$ trong khoảng $(a-\\delta, a+\\delta)$ đều có ảnh rơi gọn vào $(L-\\varepsilon, L+\\varepsilon)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b22-algo-ed",
+          "type": "algorithm",
+          "title": "Quy trình 2 bước tìm δ theo ε khi chứng minh giới hạn",
+          "markdown": "1. **Bước Nháp (phân tích ngược):** Viết $|f(x) - L| = |x - a| \\cdot |g(x)| < \\varepsilon$. Nếu $g(x)$ còn phụ thuộc $x$, giả sử thêm bán kính sơ bộ (ví dụ $|x - a| < 1$, hoặc $|x - a| < a/2$ khi tránh $0$) để chặn trên $|g(x)| \\le C$ bằng hằng số.\n2. **Chọn $\\delta$ hợp lệ:** Đặt $\\delta = \\min\\left(1,\\; \\frac{\\varepsilon}{C}\\right)$ (đảm bảo cả hai bất đẳng thức đều thỏa cùng lúc).\n3. **Bước Trình bày xuôi:** Bắt đầu bài chứng minh chính thức bằng *\"Với mọi $\\varepsilon > 0$, chọn $\\delta = \\dots$\"*, rồi suy xuôi từ $0 < |x - a| < \\delta$ ra $|f(x) - L| < \\varepsilon$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b22-ex-ed",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Chứng minh chặt chẽ giới hạn hàm phân thức bằng định nghĩa $\\varepsilon\\text{–}\\delta$\n\nDùng định nghĩa $\\varepsilon\\text{–}\\delta$ chứng minh rằng $\\lim_{x \\to 2} \\frac{1}{x} = \\frac{1}{2}$.\n\n💡 **Gợi ý hướng đi:** Phân tích $\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|}$, rồi chặn sơ bộ $|x - 2| < 1 \\implies x > 1$ để khống chế mẫu số $|x|$ không rơi về $0$.\n\n📝 **Lời giải chi tiết:**\n- **Bước nháp:** Ta có $\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|}$. Nếu buộc $|x - 2| < 1$ thì $1 < x < 3 \\implies |x| > 1 \\implies \\frac{1}{2|x|} < \\frac{1}{2}$. Khi đó chỉ cần $|x - 2| < 2\\varepsilon$.\n- **Trình bày chứng minh:**\n  + Cho trước $\\varepsilon > 0$ bất kỳ. Chọn $\\delta = \\min(1,\\, 2\\varepsilon) > 0$.\n  + Khi $0 < |x - 2| < \\delta$:\n    * Vì $|x - 2| < 1$ nên $1 < x < 3$, suy ra $|x| > 1$.\n    * Vì $|x - 2| < 2\\varepsilon$, nên:\n\n$$\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|} < \\frac{2\\varepsilon}{2 \\cdot 1} = \\varepsilon$$\n\n- Theo định nghĩa $\\varepsilon\\text{–}\\delta$, kết luận $\\lim_{x \\to 2} \\frac{1}{x} = \\frac{1}{2}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b22-pitfall-ed",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Để $\\delta$ phụ thuộc vào $x$:** Viết $\\delta = 2|x|\\varepsilon$ là sai hoàn toàn vì $\\delta$ chỉ được phụ thuộc vào $\\varepsilon$ và điểm cố định $a$, tuyệt đối không được chứa biến $x$.\n- **Quên điều kiện $0 < |x - a|$:** Viết $|x - a| < \\delta$ sẽ ép cả tại $x = a$, làm sai với những hàm lỗ thủng không xác định hoặc có giá trị nhảy ra ngoài tại $a$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-2-ed",
+          "title": "Hộp sai số (a - δ, a + δ) × (L - ε, L + ε)",
+          "panels": [
+            {
+              "id": "panel-2-2-ed",
+              "title": "Thu hẹp δ khi ε co nhỏ lại",
+              "caption": "Kéo thanh trượt để quan sát dải ε thu nhỏ kéo theo khoảng δ quanh x = a.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"40\" y=\"62\" width=\"280\" height=\"72\" fill=\"var(--svg-u)\" fill-opacity=\"0.14\"/>\n        <rect x=\"135\" y=\"28\" width=\"90\" height=\"162\" fill=\"var(--svg-au)\" fill-opacity=\"0.12\"/>\n        <line x1=\"40\" y1=\"98\" x2=\"320\" y2=\"98\" stroke=\"var(--svg-u)\" stroke-dasharray=\"4 4\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-au)\" stroke-dasharray=\"4 4\"/>\n        <path d=\"M 55 162 Q 180 98 305 42\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <circle cx=\"180\" cy=\"98\" r=\"4.5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\"/>\n        <text x=\"48\" y=\"75\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">Dải L ± ε</text>\n        <text x=\"148\" y=\"184\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">a ± δ</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Mọi điểm đồ thị trên (a-δ, a+δ)\\{a} đều lọt trọn vào dải ngang (L-ε, L+ε)</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Độ chặt sai số ε",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "ε lớn",
+                    "value": "δ rộng tương ứng",
+                    "badge": "Bắt đầu kiểm tra",
+                    "caption": "Với dải ε rộng, khoảng δ chọn được khá lớn mà đồ thị vẫn lọt vào hộp.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"40\" y=\"62\" width=\"280\" height=\"72\" fill=\"var(--svg-u)\" fill-opacity=\"0.14\"/>\n        <rect x=\"135\" y=\"28\" width=\"90\" height=\"162\" fill=\"var(--svg-au)\" fill-opacity=\"0.12\"/>\n        <line x1=\"40\" y1=\"98\" x2=\"320\" y2=\"98\" stroke=\"var(--svg-u)\" stroke-dasharray=\"4 4\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-au)\" stroke-dasharray=\"4 4\"/>\n        <path d=\"M 55 162 Q 180 98 305 42\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <circle cx=\"180\" cy=\"98\" r=\"4.5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\"/>\n        <text x=\"48\" y=\"75\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">Dải L ± ε</text>\n        <text x=\"148\" y=\"184\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">a ± δ</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Mọi điểm đồ thị trên (a-δ, a+δ)\\{a} đều lọt trọn vào dải ngang (L-ε, L+ε)</text>\n</svg>"
+                  },
+                  {
+                    "label": "ε nhỏ hơn",
+                    "value": "δ phải co lại",
+                    "badge": "Đáp ứng mọi ε > 0",
+                    "caption": "Khi thu hẹp dải ε xuống phân nửa, ta luôn chọn được δ mới nhỏ hơn để khóa đồ thị.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"40\" y=\"80\" width=\"280\" height=\"36\" fill=\"var(--svg-u)\" fill-opacity=\"0.18\"/>\n        <rect x=\"158\" y=\"28\" width=\"44\" height=\"162\" fill=\"var(--svg-au)\" fill-opacity=\"0.16\"/>\n        <line x1=\"40\" y1=\"98\" x2=\"320\" y2=\"98\" stroke=\"var(--svg-u)\" stroke-dasharray=\"4 4\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-au)\" stroke-dasharray=\"4 4\"/>\n        <path d=\"M 55 162 Q 180 98 305 42\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <circle cx=\"180\" cy=\"98\" r=\"4.5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\"/>\n        <text x=\"48\" y=\"75\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">L ± ε/2</text>\n        <text x=\"158\" y=\"184\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">a ± δ'</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Nếu tồn tại δ với mọi ε > 0 bất kỳ, giới hạn L mới được khẳng định chặt chẽ</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi khoảng quanh a không đối xứng (ví dụ f(x) = x² quanh x = 1 với sai số 0.5 ra khoảng (√0.5, √1.5)), luôn lấy δ = min(|a - x_trái|, |x_phải - a|) tức bên ngắn hơn.",
+        "Chứng minh giới hạn không tồn tại bằng phản chứng: chọn ε = (L₊ - L₋)/2 thì không một δ > 0 nào chứa nổi cả hai nhánh."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-2-1",
+          "question": "Chứng minh $\\lim_{x \\to 2} (3x - 1) = 5$: với $\\varepsilon = 0.03$, cần chọn $\\delta$ tối đa bằng bao nhiêu?",
+          "answerMarkdown": "Vì $|(3x - 1) - 5| = 3|x - 2| < \\varepsilon$, chỉ cần $\\delta = \\frac{\\varepsilon}{3} = \\frac{0.03}{3} = 0.01$."
+        },
+        {
+          "id": "ar-2-2-2",
+          "question": "Để chứng minh $\\lim_{x \\to -3} \\frac{1}{(x+3)^2} = +\\infty$, với mọi $M > 0$ ta chọn $\\delta$ theo $M$ như thế nào?",
+          "answerMarkdown": "Từ $\\frac{1}{(x+3)^2} > M \\iff |x + 3| < \\frac{1}{\\sqrt{M}}$, nên chọn $\\delta = \\frac{1}{\\sqrt{M}}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-2-2-trig-limits",
+      "title": "Hai Giới hạn Lượng giác Cơ bản và Kỹ thuật Khử dạng 0/0",
+      "conceptTags": [
+        "sin(θ)/θ",
+        "1-cos(θ)",
+        "Giới hạn lượng giác"
+      ],
+      "blocks": [
+        {
+          "id": "b22-thm-trig",
+          "type": "theorem",
+          "title": "Hai Giới hạn Lượng giác Gốc (θ tính bằng Radian)",
+          "markdown": "- **Hai giới hạn nền tảng:**\n\n$$\\lim_{\\theta \\to 0} \\frac{\\sin \\theta}{\\theta} = 1, \\qquad \\lim_{\\theta \\to 0} \\frac{1 - \\cos \\theta}{\\theta} = 0, \\qquad \\lim_{\\theta \\to 0} \\frac{1 - \\cos \\theta}{\\theta^2} = \\frac{1}{2}$$\n\n- **Hệ quả thay thế nhanh khi $u(x) \\to 0$:**\n\n$$\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1, \\qquad \\lim_{u \\to 0} \\frac{\\tan u}{u} = 1, \\qquad \\lim_{x \\to 0} \\frac{\\sin(mx)}{\\sin(nx)} = \\frac{m}{n}$$\n\n<details><summary>Xem chứng minh hình học bằng Bất đẳng thức Diện tích trên đường tròn đơn vị</summary>\n\nXét góc nhọn $\\theta \\in (0, \\pi/2)$ trên đường tròn đơn vị bán kính $R = 1$:\n- Tam giác $OAC$ nằm trong hình quạt $OAB$, và hình quạt $OAB$ nằm trong tam giác $OAT$ ($AT$ là tiếp tuyến tại $A(1,0)$):\n\n$$\\frac{1}{2}\\sin\\theta \\le \\frac{1}{2}\\theta \\le \\frac{1}{2}\\tan\\theta \\implies \\cos\\theta \\le \\frac{\\sin\\theta}{\\theta} \\le 1$$\n\n- Vì $\\frac{\\sin(-\\theta)}{-\\theta} = \\frac{\\sin\\theta}{\\theta}$ nên bất đẳng thức đúng cả khi $\\theta \\in (-\\pi/2, 0)$.\n- Do $\\lim_{\\theta \\to 0} \\cos\\theta = 1$, theo Nguyên lý Kẹp ta thu được $\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\theta} = 1$.\n- Từ đó: $\\frac{1 - \\cos\\theta}{\\theta} = \\frac{\\sin^2\\theta}{\\theta(1+\\cos\\theta)} = \\frac{\\sin\\theta}{\\theta} \\cdot \\frac{\\sin\\theta}{1+\\cos\\theta} \\to 1 \\cdot \\frac{0}{2} = 0$, còn $\\frac{1-\\cos\\theta}{\\theta^2} = \\frac{2\\sin^2(\\theta/2)}{\\theta^2} = \\frac{1}{2}\\left(\\frac{\\sin(\\theta/2)}{\\theta/2}\\right)^2 \\to \\frac{1}{2}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b22-algo-trig",
+          "type": "algorithm",
+          "title": "Thuật toán xử lý giới hạn lượng giác dạng 0/0",
+          "markdown": "1. **Đưa về góc $\\to 0$ (nếu $x \\to a \\ne 0$):** Đặt $t = x - a \\to 0$ rồi dùng công thức cộng lượng giác.\n2. **Xử lý $1 - \\cos u$:** Dùng ngay hằng đẳng thức $1 - \\cos u = 2\\sin^2\\left(\\frac{u}{2}\\right)$ (hoặc nhân lượng liên hợp $1 + \\cos u$ thành $\\sin^2 u$) để chuyển hết về $\\sin$.\n3. **Ghép cặp $\\frac{\\sin u}{u}$:** Nhân chia thêm cùng biểu thức góc $u$ để tách các cụm $\\left(\\frac{\\sin u}{u}\\right) \\to 1$ và thu gọn phần đa thức còn lại.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b22-ex-trig",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng biến đổi $1 - \\cos u$ với nhiều góc khác nhau\n\nTính giới hạn: $I = \\lim_{x \\to 0} \\frac{1 - \\cos x \\cos 2x}{1 - \\cos x}$.\n\n💡 **Gợi ý hướng đi:** Thêm bớt $\\cos x$ ở tử số để tách thành hai phần chứa $(1 - \\cos x)$ và $(1 - \\cos 2x)$, hoặc dùng công thức tích thành tổng cho $\\cos x \\cos 2x$.\n\n📝 **Lời giải chi tiết:**\n- Thêm bớt $\\cos x$ trên tử số:\n\n$$\\frac{1 - \\cos x \\cos 2x}{1 - \\cos x} = \\frac{(1 - \\cos x) + \\cos x (1 - \\cos 2x)}{1 - \\cos x} = 1 + \\cos x \\cdot \\frac{1 - \\cos 2x}{1 - \\cos x}$$\n\n- Đưa cả hai biểu thức về dạng góc $\\sin$: $1 - \\cos 2x = 2\\sin^2 x$ và $1 - \\cos x = 2\\sin^2(x/2)$:\n\n$$\\frac{1 - \\cos 2x}{1 - \\cos x} = \\frac{\\sin^2 x}{\\sin^2(x/2)} = \\frac{4\\sin^2(x/2)\\cos^2(x/2)}{\\sin^2(x/2)} = 4\\cos^2\\left(\\frac{x}{2}\\right) \\xrightarrow{x \\to 0} 4$$\n\n- Do $\\lim_{x \\to 0} \\cos x = 1$, suy ra:\n\n$$I = 1 + 1 \\cdot 4 = 5$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b22-pitfall-trig",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Áp dụng $\\frac{\\sin x}{x} \\to 1$ khi $x \\to \\infty$ hoặc $x$ tính bằng độ:** Khi $x \\to \\infty$, $\\frac{\\sin x}{x} \\to 0$ (bị chặn chia vô cùng); còn khi $x$ đo bằng độ, $\\lim_{x \\to 0} \\frac{\\sin x^\\circ}{x} = \\frac{\\pi}{180} \\ne 1$!\n- **Quên bình phương hệ số góc ở $1 - \\cos(kx)$:** Khi $x \\to 0$, $1 - \\cos(3x) \\sim \\frac{(3x)^2}{2} = \\frac{9}{2}x^2$, hay bị nhầm thành $\\frac{3}{2}x^2$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-2-trig",
+          "title": "Chứng minh hình học sin(θ) ≤ θ ≤ tan(θ) trên đường tròn đơn vị",
+          "panels": [
+            {
+              "id": "panel-2-2-trig",
+              "title": "So sánh ba diện tích trên góc phần tư thứ nhất",
+              "caption": "Chuyển góc θ để thấy diện tích ΔOAC < Quạt OAB < ΔOAT.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"65\" y1=\"185\" x2=\"310\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"85\" y1=\"196\" x2=\"85\" y2=\"30\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 215 185 A 130 130 0 0 0 185 88\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <polygon points=\"85,185 185,185 185,88\" fill=\"var(--svg-u)\" fill-opacity=\"0.16\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/>\n        <polygon points=\"85,185 215,185 215,59\" fill=\"var(--svg-au)\" fill-opacity=\"0.1\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n        <circle cx=\"185\" cy=\"88\" r=\"4\" fill=\"var(--svg-v)\"/>\n        <text x=\"220\" y=\"65\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">T (tan θ)</text>\n        <text x=\"172\" y=\"79\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">B</text>\n        <text x=\"122\" y=\"176\" fill=\"var(--svg-u)\" font-size=\"10.5\">θ (rad)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">½ sin θ ≤ ½ θ ≤ ½ tan θ ⇒ cos θ ≤ (sin θ)/θ ≤ 1 (kẹp về 1 khi θ → 0)</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Bước kẹp hình học",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Ba diện tích",
+                    "value": "cos θ ≤ sin θ / θ ≤ 1",
+                    "badge": "Góc θ ∈ (0, π/2)",
+                    "caption": "Tam giác nội tiếp nhỏ hơn hình quạt, hình quạt nhỏ hơn tam giác tiếp tuyến.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"65\" y1=\"185\" x2=\"310\" y2=\"185\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"85\" y1=\"196\" x2=\"85\" y2=\"30\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 215 185 A 130 130 0 0 0 185 88\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <polygon points=\"85,185 185,185 185,88\" fill=\"var(--svg-u)\" fill-opacity=\"0.16\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/>\n        <polygon points=\"85,185 215,185 215,59\" fill=\"var(--svg-au)\" fill-opacity=\"0.1\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n        <circle cx=\"185\" cy=\"88\" r=\"4\" fill=\"var(--svg-v)\"/>\n        <text x=\"220\" y=\"65\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">T (tan θ)</text>\n        <text x=\"172\" y=\"79\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">B</text>\n        <text x=\"122\" y=\"176\" fill=\"var(--svg-u)\" font-size=\"10.5\">θ (rad)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">½ sin θ ≤ ½ θ ≤ ½ tan θ ⇒ cos θ ≤ (sin θ)/θ ≤ 1 (kẹp về 1 khi θ → 0)</text>\n</svg>"
+                  },
+                  {
+                    "label": "Đồ thị kẹp (sin θ)/θ",
+                    "value": "lim = 1",
+                    "badge": "Kẹp tại θ = 0",
+                    "caption": "Hai hàm cos θ và đường y = 1 ép chặt (sin θ)/θ tại θ = 0.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"165\" x2=\"328\" y2=\"165\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"188\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"68\" x2=\"305\" y2=\"68\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 60 150 Q 180 68 300 150\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/>\n        <path d=\"M 60 112 Q 180 68 300 112\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"180\" cy=\"68\" r=\"4.5\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <text x=\"192\" y=\"58\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y = 1</text>\n        <text x=\"235\" y=\"148\" fill=\"var(--svg-v)\" font-size=\"10.5\">y = cos θ</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đồ thị (sin θ)/θ nằm kẹp giữa cos θ và 1 nên giới hạn tại 0 bằng 1</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Ghi nhớ 3 mẫu nhanh để kiểm tra đáp án trắc nghiệm: sin(mx)/(nx) → m/n; (1 - cos(mx))/x² → m²/2; (cos ax - cos bx)/x² → (b² - a²)/2.",
+        "Khi làm tự luận, luôn trình bày bước tách 1 - cos u = 2 sin²(u/2) thay vì chỉ thay công thức VCB nếu đề không cho phép dùng tương đương."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-2-3",
+          "question": "Tính nhanh $\\lim_{x \\to 0} \\frac{\\cos x - \\cos 3x}{x^2}$.",
+          "answerMarkdown": "Biến hiệu thành tích $\\cos x - \\cos 3x = 2\\sin(2x)\\sin x$, nên $\\frac{2\\sin(2x)\\sin x}{x^2} = 4 \\cdot \\frac{\\sin 2x}{2x} \\cdot \\frac{\\sin x}{x} \\to 4$."
+        },
+        {
+          "id": "ar-2-2-4",
+          "question": "Tính $\\lim_{x \\to 0} \\frac{\\tan 5x}{\\sin 2x}$.",
+          "answerMarkdown": "Tách thành $\\frac{5}{2} \\cdot \\frac{\\sin 5x}{5x} \\cdot \\frac{2x}{\\sin 2x} \\cdot \\frac{1}{\\cos 5x} \\to \\frac{5}{2}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng tổng hợp Chứng minh Epsilon-Delta và Giới hạn Lượng giác",
+    "columns": [
+      "Dạng bài toán",
+      "Công thức / Cách chọn",
+      "Điểm chốt tránh mất điểm"
+    ],
+    "rows": [
+      [
+        "Giới hạn tuyến tính mx + b",
+        "δ = ε / |m|",
+        "Luôn chọn δ > 0 thuần theo ε, không chứa x"
+      ],
+      [
+        "Giới hạn phân thức / căn thức",
+        "Chặn trước |x - a| < δ₀ rồi min(δ₀, ε/C)",
+        "Đảm bảo δ₀ tránh xa điểm mẫu bằng 0 hoặc căn âm"
+      ],
+      [
+        "Lượng giác sin(u), 1 - cos(u)",
+        "Đưa 1 - cos u = 2 sin²(u/2) và ghép sin u / u",
+        "Góc u bắt buộc tính theo radian và u → 0"
+      ]
+    ]
+  }
+}

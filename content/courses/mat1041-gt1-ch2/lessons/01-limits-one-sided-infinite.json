@@ -1,0 +1,239 @@
+{
+  "id": "01-limits-one-sided-infinite",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Bài 1: Giới hạn Hàm số, Giới hạn Một phía và Giới hạn Vô cùng",
+  "summary": "Hiểu đúng bản chất giới hạn không phụ thuộc vào f(a), tiêu chuẩn ghép hai giới hạn một phía và cách xác định dấu của giới hạn vô cùng kèm tiệm cận đứng.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phân biệt rạch ròi giá trị giới hạn L khi x tiến tới a với giá trị tại điểm f(a).",
+    "Sử dụng giới hạn trái và giới hạn phải để kiểm chứng sự tồn tại giới hạn tại điểm chuyển nhánh.",
+    "Xác định chính xác dấu +∞ hoặc -∞ và tìm toàn bộ đường tiệm cận đứng của đồ thị hàm số."
+  ],
+  "sections": [
+    {
+      "id": "sec-2-1-limit-one-sided",
+      "title": "Giới hạn Trực giác và Giới hạn Một phía",
+      "conceptTags": [
+        "Giới hạn hàm số",
+        "Giới hạn trái",
+        "Giới hạn phải",
+        "Điều kiện tồn tại"
+      ],
+      "blocks": [
+        {
+          "id": "b21-def-limit",
+          "type": "definition",
+          "title": "Định nghĩa Giới hạn hai phía và Tiêu chuẩn Một phía",
+          "markdown": "- **Giới hạn hai phía:** Ta viết $\\lim_{x \\to a} f(x) = L$ nếu giá trị của $f(x)$ có thể làm gần tùy ý tới $L$ khi $x$ tiến đủ gần $a$ từ **cả hai phía**, với điều kiện $x \\ne a$.\n- **Giới hạn trái và giới hạn phải:**\n  + Giới hạn trái: $\\lim_{x \\to a^-} f(x) = L$ khi chỉ xét $x < a$ tiến dần về $a$.\n  + Giới hạn phải: $\\lim_{x \\to a^+} f(x) = L$ khi chỉ xét $x > a$ tiến dần về $a$.\n- **Định lý tồn tại cốt lõi:**\n\n$$\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L$$\n\n- **Bản chất hình học:** Giới hạn chỉ quan tâm $f(x)$ đang đi tới đâu trong lân cận thủng $(a-\\delta, a+\\delta) \\setminus \\{a\\}$, hoàn toàn **không phụ thuộc** $f(a)$ có xác định hay bằng bao nhiêu.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b21-algo-one-sided",
+          "type": "algorithm",
+          "title": "Thuật toán xét sự tồn tại giới hạn tại điểm nghi ngờ x = a",
+          "markdown": "1. **Nhận diện điểm rẽ nhánh hoặc điểm chứa trị tuyệt đối / phần nguyên:** Xác định đúng miền công thức khi $x < a$ và khi $x > a$.\n2. **Tính riêng hai giới hạn một phía:** Tính $L_- = \\lim_{x \\to a^-} f(x)$ bằng biểu thức bên trái và $L_+ = \\lim_{x \\to a^+} f(x)$ bằng biểu thức bên phải.\n3. **So sánh và kết luận:** Nếu $L_- = L_+ = L$ hữu hạn thì $\\lim_{x \\to a} f(x) = L$; nếu $L_- \\ne L_+$ hoặc một phía dao động không dừng (như $\\sin(1/x)$) thì **không tồn tại** giới hạn.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b21-ex-one-sided",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tính giới hạn một phía với hàm trị tuyệt đối và hàm từng mảnh\n\nCho $f(x) = \\begin{cases} \\frac{x^2 - 4}{|x - 2|} & \\text{nếu } x \\ne 2 \\\\ 10 & \\text{nếu } x = 2 \\end{cases}$. Tìm $\\lim_{x \\to 2^-} f(x)$, $\\lim_{x \\to 2^+} f(x)$ và xét sự tồn tại của $\\lim_{x \\to 2} f(x)$.\n\n💡 **Gợi ý hướng đi:** Phá dấu giá trị tuyệt đối $|x - 2|$ riêng cho trường hợp $x < 2$ và $x > 2$, đừng bận tâm giá trị $f(2) = 10$.\n\n📝 **Lời giải chi tiết:**\n- Khi $x \\to 2^+$, ta có $x > 2 \\implies |x - 2| = x - 2$:\n\n$$\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} \\frac{(x-2)(x+2)}{x-2} = \\lim_{x \\to 2^+} (x + 2) = 4$$\n\n- Khi $x \\to 2^-$, ta có $x < 2 \\implies |x - 2| = -(x - 2)$:\n\n$$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\frac{(x-2)(x+2)}{-(x-2)} = \\lim_{x \\to 2^-} (-x - 2) = -4$$\n\n- Vì $\\lim_{x \\to 2^-} f(x) = -4 \\ne 4 = \\lim_{x \\to 2^+} f(x)$, nên **không tồn tại** $\\lim_{x \\to 2} f(x)$ (giá trị $f(2) = 10$ không tham gia vào phép tính giới hạn).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b21-pitfall-one-sided",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Thay thẳng $f(a)$ làm giá trị giới hạn:** Thấy $f(2) = 10$ liền kết luận $\\lim_{x \\to 2} f(x) = 10$ là sai bản chất — giá trị tại điểm $a$ chỉ dùng để xét tính liên tục chứ không quyết định giới hạn.\n- **Nhầm kết luận khi dao động:** Với $\\lim_{x \\to 0} \\sin(\\pi/x)$, hàm dao động vô hạn lần giữa $-1$ và $1$ khi $x \\to 0$ nên giới hạn không tồn tại, không được lấy trung bình cộng bằng $0$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-1-one-sided",
+          "title": "Ba kịch bản giới hạn tại điểm x = a",
+          "panels": [
+            {
+              "id": "panel-2-1-cases",
+              "title": "Quan sát lân cận thủng quanh x = a",
+              "caption": "Chọn từng trường hợp để so sánh điểm lỗ hổng, nhảy bậc và dao động vô hạn.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"328\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"195\" x2=\"80\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 90 148 Q 180 96 290 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"185\" y1=\"175\" x2=\"185\" y2=\"100\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/>\n        <circle cx=\"185\" cy=\"100\" r=\"5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <circle cx=\"185\" cy=\"52\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"179\" y=\"192\" fill=\"var(--svg-text-muted)\" font-size=\"11\">a</text>\n        <text x=\"196\" y=\"55\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f(a) ≠ L</text>\n        <text x=\"196\" y=\"114\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">L₋ = L₊ = L</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Điểm lỗ thủng: f(a) lệch khỏi đồ thị nhưng giới hạn hai phía vẫn bằng L</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Kịch bản tại x = a",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Lỗ thủng (Có lim)",
+                    "value": "L₋ = L₊ ≠ f(a)",
+                    "badge": "Tồn tại lim = L",
+                    "caption": "Hai nhánh chập vào cùng độ cao L dù f(a) nhảy đi chỗ khác hoặc bỏ trống.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"328\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"195\" x2=\"80\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 90 148 Q 180 96 290 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"185\" y1=\"175\" x2=\"185\" y2=\"100\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/>\n        <circle cx=\"185\" cy=\"100\" r=\"5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <circle cx=\"185\" cy=\"52\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"179\" y=\"192\" fill=\"var(--svg-text-muted)\" font-size=\"11\">a</text>\n        <text x=\"196\" y=\"55\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f(a) ≠ L</text>\n        <text x=\"196\" y=\"114\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">L₋ = L₊ = L</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Điểm lỗ thủng: f(a) lệch khỏi đồ thị nhưng giới hạn hai phía vẫn bằng L</text>\n</svg>"
+                  },
+                  {
+                    "label": "Nhảy bậc (L₋ ≠ L₊)",
+                    "value": "L₋ ≠ L₊",
+                    "badge": "Không tồn tại lim",
+                    "caption": "Hai giới hạn một phía tồn tại hữu hạn nhưng lệch độ cao nhau.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"328\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"195\" x2=\"80\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"185\" y1=\"175\" x2=\"185\" y2=\"48\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/>\n        <path d=\"M 90 150 Q 138 142 185 130\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <path d=\"M 185 72 Q 238 62 295 55\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"185\" cy=\"130\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"185\" cy=\"72\" r=\"4.5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <text x=\"195\" y=\"135\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">L₋</text>\n        <text x=\"195\" y=\"70\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">L₊ ≠ L₋</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Nhảy bậc: giới hạn trái và phải khác nhau nên lim khi x → a không tồn tại</text>\n</svg>"
+                  },
+                  {
+                    "label": "Dao động sin(1/x)",
+                    "value": "Dao động [-1, 1]",
+                    "badge": "Không tồn tại lim",
+                    "caption": "Gần x = 0 hàm lên xuống vô hạn lần giữa -1 và 1.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"188\" x2=\"180\" y2=\"32\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 65 80 Q 95 150 120 80 T 152 150 T 168 80 L 175 148 L 178 82\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <path d=\"M 295 150 Q 265 80 240 150 T 208 80 T 192 150 L 185 82 L 182 148\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <text x=\"190\" y=\"50\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Tần số → ∞</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Dao động vô hạn lần quanh x = 0 ⇒ không hội tụ về một giá trị duy nhất</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi thấy mẫu chứa |x - a| hoặc hàm cho bởi hai công thức rẽ tại a, luôn tách riêng x → a⁻ và x → a⁺ ngay từ dòng đầu.",
+        "Không bao giờ thay x = a vào hàm phân mảnh mà quên kiểm tra xem nhánh nào chứa dấu nhỏ hơn hoặc lớn hơn."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-1-1",
+          "question": "Nếu $f(a)$ không xác định thì $\\lim_{x \\to a} f(x)$ có thể tồn tại không?",
+          "answerMarkdown": "Hoàn toàn **có thể**, vì định nghĩa giới hạn chỉ xét $x \\ne a$ trong lân cận điểm $a$ (ví dụ $\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ dù tại $0$ hàm không xác định)."
+        },
+        {
+          "id": "ar-2-1-2",
+          "question": "Tính $\\lim_{x \\to 3^-} \\frac{|x - 3|}{x^2 - 9}$.",
+          "answerMarkdown": "Với $x < 3$, $|x - 3| = -(x - 3)$, nên biểu thức bằng $\\frac{-(x-3)}{(x-3)(x+3)} = -\\frac{1}{x+3} \\xrightarrow{x \\to 3^-} -\\frac{1}{6}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-2-1-infinite-limits",
+      "title": "Giới hạn Vô cùng và Đường Tiệm cận Đứng",
+      "conceptTags": [
+        "Giới hạn vô cùng",
+        "Tiệm cận đứng",
+        "Xét dấu mẫu số"
+      ],
+      "blocks": [
+        {
+          "id": "b21-def-inf-lim",
+          "type": "definition",
+          "title": "Định nghĩa Giới hạn Vô cùng và Tiệm cận Đứng",
+          "markdown": "- **Giới hạn vô cùng:** Ta viết $\\lim_{x \\to a} f(x) = +\\infty$ (hoặc $-\\infty$) nếu $f(x)$ tăng lớn hơn mọi số dương cho trước (hoặc nhỏ hơn mọi số âm cho trước) khi $x$ tiến đủ gần $a$ ($x \\ne a$).\n- **Định nghĩa Tiệm cận đứng (Vertical Asymptote):** Đường thẳng $x = a$ là tiệm cận đứng của đồ thị $y = f(x)$ nếu thỏa mãn **ít nhất một** trong sáu giới hạn sau:\n\n$$\\lim_{x \\to a} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^-} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^+} f(x) = \\pm\\infty$$\n\n- **Quy tắc $\\frac{L}{0^\\pm}$ ($L \\ne 0$):** Khi tử số tiến tới $L \\ne 0$ và mẫu số tiến tới $0$ mang dấu cố định trên phía đang xét:\n  + Cùng dấu ($L > 0, 0^+$ hoặc $L < 0, 0^-$) $\\implies +\\infty$.\n  + Trái dấu ($L > 0, 0^-$ hoặc $L < 0, 0^+$) $\\implies -\\infty$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b21-algo-va",
+          "type": "algorithm",
+          "title": "Thuật toán tìm Tiệm cận Đứng và xét dấu vô cùng",
+          "markdown": "1. **Tìm các điểm ứng viên $x = a$:** Lấy các nghiệm của mẫu số hoặc biên miền xác định của $\\ln u, \\tan u$.\n2. **Rút gọn nhân tử chung trước (nếu có dạng $0/0$):** Nếu tại $x = a$ cả tử và mẫu đều bằng $0$, phải khử $(x - a)$ để kiểm tra xem thực chất là điểm lỗ thủng hữu hạn hay vẫn còn $(x - a)$ ở mẫu.\n3. **Lập bảng xét dấu trong lân cận trái/phải của $a$:** Thay thử một giá trị rất sát bên trái ($a - 0.01$) và bên phải ($a + 0.01$) để chốt nhanh dấu $0^-$ hay $0^+$ trước khi ghép với dấu tử số.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b21-ex-va",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tìm tiệm cận đứng có phân biệt dạng $0/0$\n\nTìm tất cả đường tiệm cận đứng của $f(x) = \\frac{x^2 - x - 2}{x^3 - 4x}$ và tính $\\lim_{x \\to 2} f(x)$, $\\lim_{x \\to 0^-} f(x)$.\n\n💡 **Gợi ý hướng đi:** Phân tích cả tử và mẫu thành nhân tử để loại ngay nghiệm giả làm tử bằng $0$ trước khi kết luận tiệm cận đứng.\n\n📝 **Lời giải chi tiết:**\n- Phân tích thành nhân tử: $x^2 - x - 2 = (x - 2)(x + 1)$ và $x^3 - 4x = x(x - 2)(x + 2)$.\n- Với $x \\ne 2$, rút gọn được:\n\n$$f(x) = \\frac{x + 1}{x(x + 2)}$$\n\n- **Tại $x = 2$:** $\\lim_{x \\to 2} f(x) = \\frac{2 + 1}{2(2 + 2)} = \\frac{3}{8}$ (hữu hạn) $\\implies x = 2$ **không** phải tiệm cận đứng (chỉ là điểm gián đoạn bỏ được).\n- **Tại $x = 0$:** Tử số tiến tới $1 > 0$; khi $x \\to 0^-$, $x < 0$ và $x + 2 \\to 2 > 0 \\implies$ mẫu tiến tới $0^- \\implies \\lim_{x \\to 0^-} f(x) = -\\infty$.\n- **Tại $x = -2$:** Tử số tiến tới $-1 < 0$, mẫu tiến tới $0 \\implies$ hai phía về $\\pm\\infty$.\n- Vậy đồ thị chỉ có **2 tiệm cận đứng** là $x = 0$ và $x = -2$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b21-pitfall-va",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Thấy mẫu bằng $0$ là kết luận ngay tiệm cận đứng:** Phải kiểm tra tử số; nếu tử số cũng bằng $0$ và bậc của $(x - a)$ ở tử $\\ge$ bậc ở mẫu thì giới hạn hữu hạn — không có tiệm cận đứng!\n- **Viết $\\lim_{x \\to 0} \\frac{1}{x} = \\infty$ không dấu:** Với $\\frac{1}{x}$, bên trái về $-\\infty$ còn bên phải về $+\\infty$, nên giới hạn hai phía không tồn tại (chỉ $\\frac{1}{x^2}$ mới có $\\lim_{x \\to 0} \\frac{1}{x^2} = +\\infty$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-1-infinite",
+          "title": "So sánh hai hành vi gần tiệm cận đứng x = 0",
+          "panels": [
+            {
+              "id": "panel-2-1-inf",
+              "title": "Hàm bậc lẻ 1/x (đổi dấu) và Hàm bậc chẵn 1/x² (cùng hướng +∞)",
+              "caption": "Kéo thanh trượt để chuyển giữa 1/x và 1/x².",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"194\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 192 34 Q 204 102 316 108\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <path d=\"M 168 192 Q 156 128 44 122\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <text x=\"196\" y=\"46\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">x → 0⁺ : +∞</text>\n        <text x=\"72\" y=\"182\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">x → 0⁻ : -∞</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">y = 1/x: trái về -∞, phải về +∞ ⇒ chỉ cần 1 phía vô cực là x = 0 đã là tiệm cận đứng</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Mẫu hình tiệm cận đứng",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Bậc lẻ: 1/x",
+                    "value": "0⁻ → -∞, 0⁺ → +∞",
+                    "badge": "Đổi dấu hai phía",
+                    "caption": "Hai phía lao về hai cực trái dấu nhau.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"194\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 192 34 Q 204 102 316 108\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <path d=\"M 168 192 Q 156 128 44 122\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <text x=\"196\" y=\"46\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">x → 0⁺ : +∞</text>\n        <text x=\"72\" y=\"182\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">x → 0⁻ : -∞</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">y = 1/x: trái về -∞, phải về +∞ ⇒ chỉ cần 1 phía vô cực là x = 0 đã là tiệm cận đứng</text>\n</svg>"
+                  },
+                  {
+                    "label": "Bậc chẵn: 1/x²",
+                    "value": "lim = +∞",
+                    "badge": "Cùng hướng +∞",
+                    "caption": "Cả hai phía cùng dương nên giới hạn hai phía đều bằng +∞.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"170\" x2=\"328\" y2=\"170\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"194\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 192 34 Q 204 152 316 162\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <path d=\"M 168 34 Q 156 152 44 162\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <text x=\"200\" y=\"48\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Hai phía cùng → +∞</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">y = 1/x²: mẫu luôn dương quanh 0 ⇒ lim(x→0) = +∞</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp hàm ln(x - a) hoặc tan x: nhớ rằng lim(t → 0⁺) ln t = -∞ nên x = a vẫn tạo tiệm cận đứng dù chỉ tồn tại một phía.",
+        "Số tiệm cận đứng không bị giới hạn là 1 hay 2 — hàm tan x có vô số tiệm cận đứng x = π/2 + kπ."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-1-3",
+          "question": "Đồ thị $y = \\frac{x - 1}{x^2 - 1}$ có bao nhiêu đường tiệm cận đứng?",
+          "answerMarkdown": "Chỉ có **1 đường** $x = -1$ (vì tại $x = 1$, sau khi rút gọn còn $\\frac{1}{x+1} \\to \\frac{1}{2}$ hữu hạn)."
+        },
+        {
+          "id": "ar-2-1-4",
+          "question": "Tính $\\lim_{x \\to 3^+} \\frac{2 - x}{(x - 3)^3}$.",
+          "answerMarkdown": "Tử số tiến tới $2 - 3 = -1 < 0$; mẫu số $(x - 3)^3 \\to 0^+$ khi $x > 3$. Trái dấu nên giới hạn bằng $-\\infty$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Đối chiếu Giới hạn Một phía, Hai phía và Tiệm cận Đứng",
+    "columns": [
+      "Loại hành vi tại x = a",
+      "Ký hiệu & Điều kiện",
+      "Ví dụ điển hình & Kết luận"
+    ],
+    "rows": [
+      [
+        "Tồn tại giới hạn hữu hạn",
+        "L₋ = L₊ = L ∈ ℝ",
+        "sin(x)/x tại 0 bằng 1 dù không xác định tại 0"
+      ],
+      [
+        "Gián đoạn nhảy bậc",
+        "L₋, L₊ hữu hạn nhưng L₋ ≠ L₊",
+        "|x|/x tại 0: trái bằng -1, phải bằng +1 ⇒ không có lim"
+      ],
+      [
+        "Tiệm cận đứng",
+        "Ít nhất một phía bằng ±∞",
+        "1/x tại 0 hoặc ln(x) khi x → 0⁺ bằng -∞"
+      ]
+    ]
+  }
+}

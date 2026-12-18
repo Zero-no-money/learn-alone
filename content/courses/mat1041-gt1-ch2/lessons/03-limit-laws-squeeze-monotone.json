@@ -1,0 +1,233 @@
+{
+  "id": "03-limit-laws-squeeze-monotone",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Bài 3: Quy tắc Tính giới hạn, Nguyên lý Kẹp và Hàm Đơn điệu",
+  "summary": "Nắm chắc các phép toán giới hạn kèm điều kiện hữu hạn, 5 kỹ thuật đại số khử dạng vô định 0/0, Nguyên lý Kẹp và Định lý Hàm đơn điệu bị chặn.",
+  "estimatedMinutes": 38,
+  "objectives": [
+    "Áp dụng đúng bộ quy tắc cộng, nhân, thương, lũy thừa, căn thức mà không vi phạm điều kiện tồn tại.",
+    "Thành thạo cả 5 kỹ thuật khử 0/0 gồm đặt nhân tử, nhân liên hợp bậc 2-3 và đổi biến căn bậc cao.",
+    "Vận dụng Nguyên lý Kẹp và Định lý Hàm đơn điệu bị chặn cho các hàm dao động hoặc hàm ẩn."
+  ],
+  "sections": [
+    {
+      "id": "sec-2-3-algebraic-techniques",
+      "title": "Quy tắc Đại số và Kỹ thuật Khử dạng 0/0",
+      "conceptTags": [
+        "Quy tắc giới hạn",
+        "Khử dạng 0/0",
+        "Liên hợp",
+        "Đặt ẩn phụ"
+      ],
+      "blocks": [
+        {
+          "id": "b23-def-laws",
+          "type": "definition",
+          "title": "Các Quy tắc Giới hạn và 5 Kỹ thuật Khử 0/0",
+          "markdown": "- **Quy tắc Đại số (khi $\\lim f = L$ và $\\lim g = M$ đều TỒN TẠI HỮU HẠN):**\n  + $\\lim(f \\pm g) = L \\pm M$, $\\qquad \\lim(c f) = c L$, $\\qquad \\lim(f \\cdot g) = L \\cdot M$.\n  + $\\lim \\frac{f}{g} = \\frac{L}{M}$ (với điều kiện $M \\ne 0$).\n  + $\\lim [f(x)]^n = L^n$ và $\\lim \\sqrt[n]{f(x)} = \\sqrt[n]{L}$ (nếu $n$ chẵn thì cần $L > 0$, hoặc $f(x) \\ge 0$ trong lân cận khi $L = 0$).\n- **Quy tắc thay thế trực tiếp:** Mọi đa thức và hàm phân thức (tại điểm mẫu khác $0$) đều thỏa $\\lim_{x \\to a} f(x) = f(a)$.\n- **Công thức tách đa thức hữu ích:**\n\n$$\\frac{x^n - 1}{x^m - 1} \\xrightarrow{x \\to 1} \\frac{n}{m}, \\qquad \\frac{\\sqrt[n]{1+x} - 1}{x} \\xrightarrow{x \\to 0} \\frac{1}{n}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b23-algo-00",
+          "type": "algorithm",
+          "title": "Thuật toán 5 bước chọn phép khử dạng 0/0",
+          "markdown": "1. **Đa thức hoặc phân thức đơn thuần:** Chia sơ đồ Horner hoặc phân tích tử mẫu thành nhân tử $(x - a)$ để triệt tiêu.\n2. **Chứa hiệu hoặc tổng căn bậc hai ($\\sqrt{A} - \\sqrt{B}$):** Nhân tử và mẫu với lượng liên hợp $(\\sqrt{A} + \\sqrt{B})$ để biến thành $A - B$.\n3. **Chứa nhiều căn khác bậc (như $\\sqrt[3]{1+x}$ và $\\sqrt[5]{1+x}$):** Thêm bớt hằng số tại điểm giới hạn (ví dụ $(\\sqrt[3]{1+x} - 1) - (\\sqrt[5]{1+x} - 1)$) rồi tách từng phần, hoặc đặt $t = \\sqrt[k]{1+x}$ với $k = \\text{BCNN}$ các bậc căn.\n4. **Hiệu hai phân thức dạng $\\infty - \\infty$:** Quy đồng mẫu số chung trước để chuyển về $\\frac{0}{0}$ rồi mới rút gọn.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b23-ex-mixed-roots",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Khử dạng $0/0$ kết hợp hai căn bậc khác nhau và hiệu phân thức\n\nTính hai giới hạn sau:\n1. $L_1 = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1 + x} - \\sqrt[5]{1 + x}}{x}$.\n2. $L_2 = \\lim_{x \\to 1} \\left(\\frac{3}{1 - \\sqrt{x}} - \\frac{2}{1 - \\sqrt[3]{x}}\\right)$.\n\n💡 **Gợi ý hướng đi:** Ở $L_1$, thêm bớt $1$ ở tử số để tận dụng hiệu lũy thừa $u^n - 1$; ở $L_2$, đặt $t = \\sqrt[6]{x} \\to 1$ để xóa sạch mọi căn thức!\n\n📝 **Lời giải chi tiết:**\n- **Tính $L_1$:** Thêm bớt $1$ rồi tách đôi:\n\n$$L_1 = \\lim_{x \\to 0} \\left(\\frac{\\sqrt[3]{1+x} - 1}{x} - \\frac{\\sqrt[5]{1+x} - 1}{x}\\right)$$\n\n  Với từng cụm, dùng $u^n - 1 = (u-1)(u^{n-1}+\\dots+1)$: khi $u = \\sqrt[3]{1+x} \\to 1$ thì $\\frac{u-1}{u^3-1} = \\frac{1}{u^2+u+1} \\to \\frac{1}{3}$; tương tự cụm thứ hai về $\\frac{1}{5}$. Vậy:\n\n$$L_1 = \\frac{1}{3} - \\frac{1}{5} = \\frac{2}{15}$$\n\n- **Tính $L_2$:** Đặt $t = \\sqrt[6]{x}$ (khi $x \\to 1$ thì $t \\to 1$), khi đó $\\sqrt{x} = t^3$ và $\\sqrt[3]{x} = t^2$:\n\n$$L_2 = \\lim_{t \\to 1} \\left(\\frac{3}{1 - t^3} - \\frac{2}{1 - t^2}\\right) = \\lim_{t \\to 1} \\frac{3(1+t) - 2(1+t+t^2)}{(1-t)(1+t+t^2)(1+t)}$$\n\n  Tử số bằng $-2t^2 + t + 1 = (1-t)(2t+1)$. Triệt tiêu $(1-t)$ còn:\n\n$$L_2 = \\lim_{t \\to 1} \\frac{2t + 1}{(1 + t + t^2)(1 + t)} = \\frac{3}{3 \\cdot 2} = \\frac{1}{2}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b23-pitfall-laws",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Tách $\\lim(f + g) = \\lim f + \\lim g$ khi một vế không tồn tại hoặc bằng $\\infty$:** Ví dụ $\\lim_{x \\to 0} \\left(\\frac{1}{x} - \\frac{1}{x}\\right) = 0$ vẫn tồn tại, nhưng tách thành $\\lim \\frac{1}{x} - \\lim \\frac{1}{x}$ là sai quy tắc vì từng thành phần không hữu hạn.\n- **Quên $f$ và $g$ bị cắt bớt nhân tử triệt tiêu làm sai hàm phần nguyên:** Với $\\lfloor x \\rfloor$, phải tách $x \\to n^-$ (ra $n-1$) và $x \\to n^+$ (ra $n$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-3-cancel",
+          "title": "Quy trình khử nhân tử và đổi biến căn bậc cao",
+          "panels": [
+            {
+              "id": "panel-2-3-alg",
+              "title": "Chọn đúng phép biến đổi cho từng dạng vô định",
+              "caption": "Bấm chọn giữa hàm phân thức lỗ thủng và hàm nhiều căn thức.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"42\" width=\"136\" height=\"58\" rx=\"10\" fill=\"var(--svg-u)\" fill-opacity=\"0.16\" stroke=\"var(--svg-u)\"/>\n        <text x=\"42\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">Dạng 0/0 gốc</text>\n        <text x=\"42\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Cùng chứa nhân tử (x-a)</text>\n        <line x1=\"168\" y1=\"71\" x2=\"196\" y2=\"71\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <polygon points=\"196,66 206,71 196,76\" fill=\"var(--svg-au)\"/>\n        <rect x=\"210\" y=\"42\" width=\"124\" height=\"58\" rx=\"10\" fill=\"var(--svg-au)\" fill-opacity=\"0.16\" stroke=\"var(--svg-au)\"/>\n        <text x=\"224\" y=\"66\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">Hàm rút gọn g(x)</text>\n        <text x=\"224\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Thay thẳng x = a vào g</text>\n        <rect x=\"44\" y=\"122\" width=\"272\" height=\"60\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-dasharray=\"4 3\"/>\n        <text x=\"60\" y=\"146\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">f(x) = g(x) với mọi x ≠ a ⇒ lim f(x) = lim g(x) = g(a)</text>\n        <text x=\"60\" y=\"166\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Chỉ triệt tiêu hợp lệ khi x đang tiến tới a (tức x ≠ a)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Nguyên tắc cốt lõi: khử (x-a) biến bài toán vô định thành thay số trực tiếp</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Kỹ thuật biến đổi",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Tách nhân tử / Liên hợp",
+                    "value": "f(x) = g(x) (x ≠ a)",
+                    "badge": "Đa thức & Căn bậc 2",
+                    "caption": "Phân tích hoặc nhân liên hợp làm lộ ra (x-a) rồi gạch bỏ.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"42\" width=\"136\" height=\"58\" rx=\"10\" fill=\"var(--svg-u)\" fill-opacity=\"0.16\" stroke=\"var(--svg-u)\"/>\n        <text x=\"42\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">Dạng 0/0 gốc</text>\n        <text x=\"42\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Cùng chứa nhân tử (x-a)</text>\n        <line x1=\"168\" y1=\"71\" x2=\"196\" y2=\"71\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <polygon points=\"196,66 206,71 196,76\" fill=\"var(--svg-au)\"/>\n        <rect x=\"210\" y=\"42\" width=\"124\" height=\"58\" rx=\"10\" fill=\"var(--svg-au)\" fill-opacity=\"0.16\" stroke=\"var(--svg-au)\"/>\n        <text x=\"224\" y=\"66\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">Hàm rút gọn g(x)</text>\n        <text x=\"224\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Thay thẳng x = a vào g</text>\n        <rect x=\"44\" y=\"122\" width=\"272\" height=\"60\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-dasharray=\"4 3\"/>\n        <text x=\"60\" y=\"146\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">f(x) = g(x) với mọi x ≠ a ⇒ lim f(x) = lim g(x) = g(a)</text>\n        <text x=\"60\" y=\"166\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Chỉ triệt tiêu hợp lệ khi x đang tiến tới a (tức x ≠ a)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Nguyên tắc cốt lõi: khử (x-a) biến bài toán vô định thành thay số trực tiếp</text>\n</svg>"
+                  },
+                  {
+                    "label": "Đặt ẩn phụ BCNN",
+                    "value": "t = ⁿ√u (xóa hết căn)",
+                    "badge": "Nhiều căn khác bậc",
+                    "caption": "Đặt t bằng căn bậc BCNN của các căn thức để biến về phân thức hữu tỷ.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"42\" width=\"136\" height=\"58\" rx=\"10\" fill=\"var(--svg-v)\" fill-opacity=\"0.16\" stroke=\"var(--svg-v)\"/>\n        <text x=\"42\" y=\"66\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"700\">√x và ³√x cùng lúc</text>\n        <text x=\"42\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"10\">BCNN(2, 3) = 6 ⇒ đặt t = ⁶√x</text>\n        <line x1=\"168\" y1=\"71\" x2=\"196\" y2=\"71\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <polygon points=\"196,66 206,71 196,76\" fill=\"var(--svg-au)\"/>\n        <rect x=\"210\" y=\"42\" width=\"124\" height=\"58\" rx=\"10\" fill=\"var(--svg-u)\" fill-opacity=\"0.16\" stroke=\"var(--svg-u)\"/>\n        <text x=\"224\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">√x = t³, ³√x = t²</text>\n        <text x=\"224\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Đa thức bậc nguyên t → 1</text>\n        <rect x=\"44\" y=\"122\" width=\"272\" height=\"60\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-dasharray=\"4 3\"/>\n        <text x=\"60\" y=\"146\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Không cần liên hợp cồng kềnh bậc 3 hay bậc 5</text>\n        <text x=\"60\" y=\"166\" fill=\"var(--svg-text-muted)\" font-size=\"10\">Rút nhân tử chung (t - t₀) rồi thay trực tiếp t = t₀</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Mẹo tốc độ: luôn nghĩ tới đặt t = căn bậc BCNN khi gặp ≥ 2 loại căn khác nhau</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi thấy giới hạn chứa hàm phần nguyên [[x]] (hoặc ⌊x⌋) tại số nguyên n, bắt buộc tính giới hạn trái và phải riêng biệt.",
+        "Dạng (a^3 - b^3) khi liên hợp căn bậc ba nhớ nhân đủ (a^2 + ab + b^2), rất hay thiếu hạng tử ab."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-3-1",
+          "question": "Tính nhanh $\\lim_{x \\to 0} \\frac{\\sqrt[3]{1 + x} - 1}{x}$.",
+          "answerMarkdown": "Đặt $u = \\sqrt[3]{1+x} \\to 1$, biểu thức thành $\\frac{u - 1}{u^3 - 1} = \\frac{1}{u^2 + u + 1} \\to \\frac{1}{3}$."
+        },
+        {
+          "id": "ar-2-3-2",
+          "question": "Tính $\\lim_{x \\to 2^-} \\lfloor x \\rfloor$ và $\\lim_{x \\to 2^+} \\lfloor x \\rfloor$.",
+          "answerMarkdown": "Với $x \\in (1, 2)$ thì $\\lfloor x \\rfloor = 1 \\implies \\lim_{x \\to 2^-} \\lfloor x \\rfloor = 1$; còn với $x \\in [2, 3)$ thì $\\lfloor x \\rfloor = 2 \\implies \\lim_{x \\to 2^+} \\lfloor x \\rfloor = 2$."
+        }
+      ]
+    },
+    {
+      "id": "sec-2-3-squeeze-monotone",
+      "title": "Bảo toàn Thứ tự, Nguyên lý Kẹp và Hàm Đơn điệu",
+      "conceptTags": [
+        "Nguyên lý kẹp",
+        "Bảo toàn thứ tự",
+        "Hàm đơn điệu",
+        "Giới hạn cận"
+      ],
+      "blocks": [
+        {
+          "id": "b23-thm-squeeze",
+          "type": "theorem",
+          "title": "Định lý Kẹp, Bảo toàn thứ tự và Hàm Đơn điệu bị chặn",
+          "markdown": "- **Tính chất Bảo toàn thứ tự:** Nếu $f(x) \\le g(x)$ quanh $a$ ($x \\ne a$) và hai giới hạn đều tồn tại thì $\\lim_{x \\to a} f(x) \\le \\lim_{x \\to a} g(x)$ (chú ý dấu $<$ chặt vẫn có thể biến thành $\\le$ khi qua giới hạn!).\n- **Nguyên lý Kẹp (Squeeze Theorem):** Nếu $g(x) \\le f(x) \\le h(x)$ trong một lân cận thủng quanh $a$ và:\n\n$$\\lim_{x \\to a} g(x) = \\lim_{x \\to a} h(x) = L \\implies \\lim_{x \\to a} f(x) = L$$\n\n- **Hệ quả tích (Vô cùng bé × Bị chặn):** Nếu $\\lim_{x \\to a} u(x) = 0$ và $|v(x)| \\le M$ quanh $a$ thì $\\lim_{x \\to a} [u(x) v(x)] = 0$.\n- **Định lý Hàm Đơn điệu bị chặn:** Nếu $f$ đơn điệu tăng (hoặc giảm) trên $(a, b)$ và bị chặn trên (hoặc bị chặn dưới) thì tồn tại giới hạn hữu hạn $\\lim_{x \\to b^-} f(x) = \\sup f$ (tương ứng $\\inf f$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b23-algo-squeeze",
+          "type": "algorithm",
+          "title": "Thuật toán đánh giá bằng Nguyên lý Kẹp",
+          "markdown": "1. **Khoanh vùng biểu thức dao động bị chặn:** Tìm các thành phần như $\\sin(\\dots), \\cos(\\dots)$ luôn nằm trong $[-1, 1]$, hoặc $\\frac{1}{1 + x^2} \\in (0, 1]$.\n2. **Xây dựng bất đẳng thức kẹp đối xứng:** Nhân phần còn lại vào bất đẳng thức $-1 \\le \\sin(\\dots) \\le 1$ (hoặc lấy trị tuyệt đối $-|u(x)| \\le u(x)\\sin(\\dots) \\le |u(x)|$ nếu dấu của $u(x)$ thay đổi).\n3. **Chứng minh hai đầu cùng tiến về một số $L$:** Tính giới hạn hai hàm biên (thường về $0$) rồi suy ra giới hạn ở giữa bằng $L$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b23-ex-squeeze",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng Nguyên lý Kẹp cho hàm có tích vô hướng mũ dao động\n\nTính hai giới hạn sau:\n1. $\\lim_{x \\to 0^+} \\sqrt{x}\\, e^{\\sin(\\pi / x)}$.\n2. $\\lim_{x \\to 0} \\sqrt{x^3 + x^2} \\sin\\left(\\frac{\\pi}{x}\\right)$.\n\n💡 **Gợi ý hướng đi:** Chặn $\\sin(\\pi/x) \\in [-1, 1]$ trước; với hàm mũ $e^t$ đồng biến thì $e^{-1} \\le e^{\\sin(\\pi/x)} \\le e^1$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Với mọi $x > 0$, ta có $-1 \\le \\sin(\\pi/x) \\le 1 \\implies e^{-1} \\le e^{\\sin(\\pi/x)} \\le e$. Nhân cả ba vế với $\\sqrt{x} > 0$:\n\n$$e^{-1}\\sqrt{x} \\le \\sqrt{x}\\, e^{\\sin(\\pi/x)} \\le e\\sqrt{x}$$\n\n  Vì $\\lim_{x \\to 0^+} e^{-1}\\sqrt{x} = \\lim_{x \\to 0^+} e\\sqrt{x} = 0$, theo Nguyên lý Kẹp suy ra $\\lim_{x \\to 0^+} \\sqrt{x}\\, e^{\\sin(\\pi / x)} = 0$.\n- **Ý 2:** Với mọi $x \\ne 0$, $|\\sin(\\pi/x)| \\le 1$, suy ra:\n\n$$-\\sqrt{x^3 + x^2} \\le \\sqrt{x^3 + x^2} \\sin\\left(\\frac{\\pi}{x}\\right) \\le \\sqrt{x^3 + x^2}$$\n\n  Khi $x \\to 0$, hai hàm biên đều tiến về $\\sqrt{0 + 0} = 0$. Do đó theo Nguyên lý Kẹp, giới hạn đã cho bằng $0$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b23-pitfall-squeeze",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Tách riêng $\\lim_{x \\to 0} x^2 \\sin(1/x) = \\lim x^2 \\cdot \\lim \\sin(1/x) = 0 \\cdot \\text{không tồn tại}$:** Tách tích khi một nhân tử không có giới hạn là **sai quy tắc đại số** — bắt buộc dùng Nguyên lý Kẹp!\n- **Nhầm tính bị chặn địa phương suy ra tồn tại giới hạn:** Hàm $f(x) = \\sin(1/x)$ bị chặn trong $[-1, 1]$ gần $0$, nhưng vẫn không có giới hạn tại $0$ vì thiếu tính đơn điệu.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-3-squeeze",
+          "title": "Hình ảnh Kẹp hai biên cho x² sin(1/x)",
+          "panels": [
+            {
+              "id": "panel-2-3-sq",
+              "title": "Đồ thị x² sin(1/x) bị ép chặt giữa hai parabol ±x²",
+              "caption": "Kéo thanh trượt để quan sát biên độ dao động co nhỏ lại khi tiến sát x = 0.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 55 40 Q 180 190 305 40\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 55 190 Q 180 40 305 190\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 65 55 Q 92 160 116 80 T 148 134 T 168 106 L 180 115 L 192 124 T 212 96 T 244 150 Q 268 70 295 175\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <circle cx=\"180\" cy=\"115\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <text x=\"235\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">+x² (cận trên)</text>\n        <text x=\"235\" y=\"185\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">-x² (cận dưới)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">-x² ≤ x² sin(1/x) ≤ x²: hai biên chạm nhau tại 0 ⇒ ép giới hạn về 0</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Bậc hàm kẹp",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "x² sin(1/x)",
+                    "value": "Kẹp bởi ±x² → 0",
+                    "badge": "Hội tụ về 0",
+                    "caption": "Vì x² → 0 nên cả biên trên và biên dưới ép hàm dao động vào đúng gốc 0.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 55 40 Q 180 190 305 40\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 55 190 Q 180 40 305 190\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 65 55 Q 92 160 116 80 T 148 134 T 168 106 L 180 115 L 192 124 T 212 96 T 244 150 Q 268 70 295 175\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <circle cx=\"180\" cy=\"115\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <text x=\"235\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">+x² (cận trên)</text>\n        <text x=\"235\" y=\"185\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">-x² (cận dưới)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">-x² ≤ x² sin(1/x) ≤ x²: hai biên chạm nhau tại 0 ⇒ ép giới hạn về 0</text>\n</svg>"
+                  },
+                  {
+                    "label": "sin(1/x) trần",
+                    "value": "Kẹp ±1 (bằng nhau ≠)",
+                    "badge": "Không hội tụ",
+                    "caption": "Hai biên ±1 không chạm nhau nên chỉ bị chặn, không đủ điều kiện Nguyên lý Kẹp.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"60\" x2=\"305\" y2=\"60\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"55\" y1=\"170\" x2=\"305\" y2=\"170\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 65 65 Q 92 165 116 65 T 148 165 T 168 65 L 176 165\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <path d=\"M 295 165 Q 268 65 244 165 T 212 65 T 192 165 L 184 65\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <text x=\"235\" y=\"52\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">y = +1</text>\n        <text x=\"235\" y=\"185\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">y = -1</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Biên trên (+1) ≠ Biên dưới (-1): hàm chỉ bị chặn chứ KHÔNG có giới hạn</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp dạng f(x) bị chặn bởi hai bất đẳng thức trong đề Đúng/Sai hoặc Tự luận, kiểm tra xem hai đầu bất đẳng thức có cùng tiến về một số không trước khi kết luận.",
+        "Nhớ rằng dấu < chặt (như 0 < f(x) < 1/x) khi lấy giới hạn phải viết ≤ (lim f(x) = 0 là bình thường)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-3-3",
+          "question": "Cho $1 - \\frac{x^2}{2} \\le \\cos x \\le 1$ với mọi $x$. Tính $\\lim_{x \\to 0} \\cos x$ theo Nguyên lý Kẹp.",
+          "answerMarkdown": "Do $\\lim_{x \\to 0} (1 - x^2/2) = 1 = \\lim_{x \\to 0} 1$, nên $\\lim_{x \\to 0} \\cos x = 1$."
+        },
+        {
+          "id": "ar-2-3-4",
+          "question": "Nếu $f(x) < g(x)$ với mọi $x \\ne 0$ và cả hai có giới hạn tại $0$, có suy ra được $\\lim_{x \\to 0} f(x) < \\lim_{x \\to 0} g(x)$ không?",
+          "answerMarkdown": "**Không!** Phải viết dấu $\\le$. Phản ví dụ: $f(x) = 0 < g(x) = x^2$ với mọi $x \\ne 0$, nhưng cả hai cùng có giới hạn bằng $0$ tại $0$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu Công cụ Tính giới hạn Hữu hạn",
+    "columns": [
+      "Công cụ",
+      "Khi nào sử dụng",
+      "Điều kiện tiên quyết bắt buộc"
+    ],
+    "rows": [
+      [
+        "Quy tắc tổng/tích/thương",
+        "Biểu thức ghép từ các hàm đã biết lim",
+        "Tất cả thành phần hữu hạn và mẫu ≠ 0"
+      ],
+      [
+        "Khử nhân tử / Liên hợp / Đặt ẩn",
+        "Dạng vô định 0/0 chứa đa thức hay căn",
+        "Biến đổi trong miền x ≠ a trước khi thay số"
+      ],
+      [
+        "Nguyên lý Kẹp",
+        "Hàm chứa sin(1/x), cos(1/x) hoặc bị kẹp bởi hai hàm",
+        "Hai hàm biên phải hội tụ về CÙNG một giới hạn L"
+      ]
+    ]
+  }
+}

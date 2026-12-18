@@ -1,0 +1,232 @@
+{
+  "id": "05-limits-at-infinity-number-e",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Bài 5: Giới hạn tại Vô cùng, Tiệm cận Ngang và Dạng Số e",
+  "summary": "Tính nhanh giới hạn khi x → ±∞, xử lý bẫy căn bậc chẵn khi x → -∞, so sánh tốc độ tăng trưởng hàm cơ bản và làm chủ kỹ thuật dạng 1^∞ đưa về số e.",
+  "estimatedMinutes": 42,
+  "objectives": [
+    "Tìm đúng giới hạn tại ±∞ và toàn bộ tiệm cận ngang bằng quy tắc bậc cao nhất và phép nhân liên hợp.",
+    "Tránh triệt để sai lầm dấu giá trị tuyệt đối √(x²) = |x| = -x khi x tiến về -∞.",
+    "Phân biệt dạng vô định 1^∞ với các lũy thừa không vô định và tính chính xác giới hạn dạng số e."
+  ],
+  "sections": [
+    {
+      "id": "sec-2-5-limits-infinity",
+      "title": "Giới hạn tại Vô cùng, Tiệm cận Ngang và Bẫy dấu √x²",
+      "conceptTags": [
+        "Giới hạn vô cùng",
+        "Tiệm cận ngang",
+        "Bẫy dấu âm",
+        "Nhân liên hợp"
+      ],
+      "blocks": [
+        {
+          "id": "b25-def-inf",
+          "type": "definition",
+          "title": "Định nghĩa Giới hạn tại ±∞ và Tiệm cận Ngang",
+          "markdown": "- **Giới hạn hữu hạn tại vô cùng:** Ta viết $\\lim_{x \\to +\\infty} f(x) = L$ nếu với mọi $\\varepsilon > 0$, tồn tại $N > 0$ sao cho $x > N \\implies |f(x) - L| < \\varepsilon$ (tương tự $x < M$ cho $x \\to -\\infty$).\n- **Tiệm cận ngang (Horizontal Asymptote):** Đường thẳng $y = L$ là tiệm cận ngang của đồ thị $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = L$ **hoặc** $\\lim_{x \\to -\\infty} f(x) = L$ (một đồ thị có thể có tối đa 2 tiệm cận ngang phân biệt, ví dụ $\\arctan x$ có $y = \\pm \\frac{\\pi}{2}$).\n- **Quy tắc cơ bản & Tỉ số đa thức:** Với $r > 0$ hữu tỷ: $\\lim_{x \\to +\\infty} \\frac{1}{x^r} = 0$. Với $P(x) = a_n x^n + \\dots$ và $Q(x) = b_m x^m + \\dots$:\n  + Nếu $n < m \\implies \\lim = 0$.\n  + Nếu $n = m \\implies \\lim = \\frac{a_n}{b_m}$.\n  + Nếu $n > m \\implies \\lim = \\pm\\infty$ (tùy dấu $a_n/b_m$ và $x \\to \\pm\\infty$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b25-algo-inf",
+          "type": "algorithm",
+          "title": "Thuật toán xử lý giới hạn tại ±∞ chứa căn và hiệu ∞ - ∞",
+          "markdown": "1. **Đưa bậc cao nhất ra khỏi căn (đặc biệt khi $x \\to -\\infty$):** Luôn ghi rõ $\\sqrt[2k]{x^{2k}} = |x| = \\begin{cases} x & \\text{nếu } x \\to +\\infty \\\\ -x & \\text{nếu } x \\to -\\infty \\end{cases}$ (còn căn bậc lẻ giữ nguyên dấu $\\sqrt[3]{x^3} = x$).\n2. **Dạng phân thức $\\infty / \\infty$:** Chia cả tử và mẫu cho lũy thừa $x^k$ bậc lớn nhất của mẫu số.\n3. **Dạng hiệu căn $\\infty - \\infty$ (như $\\sqrt{x^2+x} - x$ hoặc $\\sqrt{x+\\sqrt{x}} - \\sqrt{x}$):** Nhân liên hợp để đưa về $\\infty/\\infty$ nếu hệ số đầu triệt tiêu; nếu hệ số đầu không triệt tiêu (ví dụ $\\sqrt{4x^2+1} + x$ khi $x \\to +\\infty$) thì chỉ cần rút $|x|$ ra ngoài.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b25-ex-inf",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng rút căn khi $x \\to -\\infty$ và liên hợp tầng căn\n\nTính hai giới hạn sau:\n1. $A = \\lim_{x \\to -\\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$.\n2. $B = \\lim_{x \\to +\\infty} \\left(\\sqrt{x + \\sqrt{x}} - \\sqrt{x}\\right)$.\n\n💡 **Gợi ý hướng đi:** Ở $A$, chú ý $\\sqrt{x^6} = |x^3| = -x^3$ khi $x < 0$; ở $B$, nhân liên hợp ở tử số để xuất hiện $\\sqrt{x}$ rồi chia tử mẫu cho $\\sqrt{x}$.\n\n📝 **Lời giải chi tiết:**\n- **Tính $A$:** Khi $x \\to -\\infty$ ta có $x < 0 \\implies x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$. Do đó:\n\n$$A = \\lim_{x \\to -\\infty} \\frac{|x^3|\\sqrt{x^{-6} + 4}}{x^3(2x^{-3} - 1)} = \\lim_{x \\to -\\infty} \\frac{-x^3\\sqrt{x^{-6} + 4}}{x^3(2x^{-3} - 1)} = \\frac{-\\sqrt{0 + 4}}{0 - 1} = \\frac{-2}{-1} = 2$$\n\n  *(Chú ý: nếu $x \\to +\\infty$ thì $\\sqrt{x^6} = +x^3$ nên giới hạn ra $-2$, tạo 2 tiệm cận ngang $y = \\pm 2$).*\n- **Tính $B$:** Nhân và chia cho biểu thức liên hợp:\n\n$$B = \\lim_{x \\to +\\infty} \\frac{(x + \\sqrt{x}) - x}{\\sqrt{x + \\sqrt{x}} + \\sqrt{x}} = \\lim_{x \\to +\\infty} \\frac{\\sqrt{x}}{\\sqrt{x}\\left(\\sqrt{1 + x^{-1/2}} + 1\\right)} = \\frac{1}{\\sqrt{1 + 0} + 1} = \\frac{1}{2}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b25-pitfall-inf",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Viết $\\sqrt{x^2} = x$ khi $x \\to -\\infty$:** Đây là lỗi mất điểm phổ biến nhất trong đề thi Giải tích 1 — luôn nhớ $\\sqrt{x^{2k}} = |x^k|$, âm hay dương tùy $x \\to \\pm\\infty$ và tính chẵn lẻ của $k$.\n- **Nhân liên hợp khi không có dạng $\\infty - \\infty$:** Ví dụ $\\lim_{x \\to -\\infty} (\\sqrt{x^2+x} + x)$ là $-\\infty$ cộng $-\\infty$ (thực ra khi $x \\to -\\infty$, $\\sqrt{x^2+x} \\approx -x$ nên ĐÂY MỚI LÀ $\\infty - \\infty$ — còn khi $x \\to +\\infty$ thì nó bằng $+\\infty + \\infty = +\\infty$, không phải vô định!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-5-ha",
+          "title": "Hai tiệm cận ngang ngược dấu y = ±2 của √(1 + 4x⁶) / (2 - x³)",
+          "panels": [
+            {
+              "id": "panel-2-5-ha",
+              "title": "So sánh hướng x → +∞ và x → -∞",
+              "caption": "Kéo thanh trượt để quan sát cách dấu của |x³| tách đồ thị thành hai tiệm cận ngang.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"40\" y1=\"62\" x2=\"180\" y2=\"62\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"180\" y1=\"168\" x2=\"320\" y2=\"168\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 48 66 Q 120 72 162 94\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/>\n        <path d=\"M 198 135 Q 240 158 314 164\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.5\"/>\n        <text x=\"50\" y=\"54\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">x → -∞ : y = +2</text>\n        <text x=\"224\" y=\"158\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">x → +∞ : y = -2</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khi x &lt; 0: √(x⁶) = -x³ ⇒ hai đầu vô cùng hội tụ về hai mức khác nhau</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Miền giá trị x",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "x → -∞ (|x³| = -x³)",
+                    "value": "lim = +2",
+                    "badge": "Đổi dấu căn chẵn",
+                    "caption": "Trên nhánh âm, tử số đổi dấu thành -x³√(...) triệt tiêu dấu âm ở mẫu (2 - x³).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"40\" y1=\"62\" x2=\"180\" y2=\"62\" stroke=\"var(--svg-u)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 48 66 Q 120 72 162 94\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.8\"/>\n        <text x=\"50\" y=\"54\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">x → -∞ : √(x⁶) = -x³ ⇒ y → +2</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Luôn giữ trị tuyệt đối √(u²) = |u| trước khi bỏ dấu</text>\n</svg>"
+                  },
+                  {
+                    "label": "x → +∞ (|x³| = +x³)",
+                    "value": "lim = -2",
+                    "badge": "Giữ nguyên dấu +",
+                    "caption": "Trên nhánh dương, |x³| = x³ chia cho mẫu -x³ ra giới hạn -2.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"115\" x2=\"328\" y2=\"115\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"190\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"168\" x2=\"320\" y2=\"168\" stroke=\"var(--svg-v)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 198 135 Q 240 158 314 164\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.8\"/>\n        <text x=\"194\" y=\"158\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">x → +∞ : √(x⁶) = +x³ ⇒ y → -2</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Một hàm số chứa căn bậc chẵn thường có hai tiệm cận ngang phân biệt</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp hàm chứa arctan(x) hoặc e^x khi xét x → ±∞: nhớ giới hạn hai đầu hoàn toàn khác nhau (arctan → ±π/2; e^x → 0 khi x → -∞ và → +∞ khi x → +∞).",
+        "Với x² + 3x hoặc x³ - 1 nằm trong căn bậc 2 khi x → ±∞, kiểm tra lại dấu biểu thức trong căn xem có xác định ở phía -∞ hay không."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-5-1",
+          "question": "Tìm các đường tiệm cận ngang của đồ thị $y = \\frac{2x + 1}{\\sqrt{x^2 + 3}}$.",
+          "answerMarkdown": "Khi $x \\to +\\infty$, mẫu $\\sim x \\implies y \\to 2$. Khi $x \\to -\\infty$, mẫu $\\sim -x \\implies y \\to -2$. Vậy có **2 tiệm cận ngang** $y = 2$ và $y = -2$."
+        },
+        {
+          "id": "ar-2-5-2",
+          "question": "Tính $\\lim_{x \\to -\\infty} (\\sqrt{x^2 + 4x} + x)$.",
+          "answerMarkdown": "Nhân liên hợp được $\\frac{4x}{\\sqrt{x^2+4x} - x}$. Khi $x \\to -\\infty$, $\\sqrt{x^2} = -x$, nên chia tử mẫu cho $x$ ra $\\frac{4}{-1 - 1} = -2$."
+        }
+      ]
+    },
+    {
+      "id": "sec-2-5-growth-and-e",
+      "title": "Thang Tăng trưởng và Giới hạn Dạng Số e (1^∞)",
+      "conceptTags": [
+        "Số e",
+        "Dạng vô định 1^∞",
+        "Bậc tăng trưởng"
+      ],
+      "blocks": [
+        {
+          "id": "b25-thm-e",
+          "type": "theorem",
+          "title": "Thứ tự Tăng trưởng và Định nghĩa Số e",
+          "markdown": "- **Thang tăng trưởng khi $x \\to +\\infty$ ($k > 0, a > 1$):**\n\n$$c \\ll \\ln x \\ll x^k \\ll a^x \\ll x! \\ll x^x$$\n\n  Nghĩa là $\\lim_{x \\to +\\infty} \\frac{\\ln x}{x^k} = 0$ và $\\lim_{x \\to +\\infty} \\frac{x^k}{a^x} = 0$ (mũ đè đa thức, đa thức đè logarit).\n- **Ba dạng biểu diễn chuẩn của số $e \\approx 2.71828$:**\n\n$$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = \\lim_{x \\to \\pm\\infty} \\left(1 + \\frac{1}{x}\\right)^x = \\lim_{u \\to 0} (1 + u)^{1/u}$$\n\n- **Công thức tổng quát cho dạng vô định $1^\\infty$:** Nếu $\\lim f(x) = 1$, $\\lim \\varphi(x) = \\pm\\infty$, và $\\lim (f(x) - 1)\\varphi(x) = K$ thì:\n\n$$\\lim [f(x)]^{\\varphi(x)} = e^K = \\exp\\left(\\lim [f(x) - 1]\\varphi(x)\\right)$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b25-algo-e",
+          "type": "algorithm",
+          "title": "Thuật toán xử lý biểu thức mũ dạng [f(x)]^φ(x)",
+          "markdown": "1. **Nhận dạng trước khi biến đổi (CỰC QUAN TRỌNG):** Tính riêng $\\lim f(x) = A$ và $\\lim \\varphi(x) = B$.\n   - Nếu $A \\ne 1$ (như $\\frac{1}{2}$ hoặc $0$) và $B$ hữu hạn hay $\\infty$ không tạo $0^0, \\infty^0$ thì **không phải vô định**, đọc kết quả ngay (ví dụ $(1/2)^0 = 1$, $(1/2)^{+\\infty} = 0$).\n2. **Chỉ khi thực sự là dạng $1^\\infty$ ($A = 1, B = \\pm\\infty$):** Biến đổi cơ số thành $f(x) = 1 + [f(x) - 1]$.\n3. **Nhân tách số mũ với $e$:** Viết $[1 + u]^{\\varphi} = \\left[(1 + u)^{1/u}\\right]^{u \\cdot \\varphi}$ (hoặc lấy $\\ln$ rồi đưa $\\lim$ vào hàm $e^{(\\cdot)}$ liên tục) và tính giới hạn tích $K = \\lim (f(x) - 1)\\varphi(x)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b25-ex-e",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng dạng $1^\\infty$ kết hợp lượng giác và phân biệt bẫy không vô định\n\nTính hai giới hạn sau:\n1. $I = \\lim_{x \\to 0} \\left(\\frac{\\cos x}{\\cos 2x}\\right)^{1/x^2}$.\n2. $J = \\lim_{x \\to +\\infty} \\left(\\frac{x + 1}{2x + 1}\\right)^{\\frac{1 - x}{1 - \\sqrt{x}}}$.\n\n💡 **Gợi ý hướng đi:** Kiểm tra dạng của cơ số và số mũ trước! Ở $I$, cơ số $\\to 1$ và mũ $\\to \\infty$ (dạng $1^\\infty$); ở $J$, cơ số $\\to \\frac{1}{2}$ chứ không phải $1$!\n\n📝 **Lời giải chi tiết:**\n- **Tính $I$ (dạng $1^\\infty$):** Khi $x \\to 0$, $\\frac{\\cos x}{\\cos 2x} \\to 1$ và $\\frac{1}{x^2} \\to +\\infty$. Áp dụng công thức $e^{\\lim (f-1)\\varphi}$:\n\n$$K = \\lim_{x \\to 0} \\left(\\frac{\\cos x}{\\cos 2x} - 1\\right)\\cdot\\frac{1}{x^2} = \\lim_{x \\to 0} \\frac{\\cos x - \\cos 2x}{x^2 \\cos 2x}$$\n\n  Dùng $\\cos x - \\cos 2x = -2\\sin\\frac{3x}{2}\\sin\\left(-\\frac{x}{2}\\right) = 2\\sin\\frac{3x}{2}\\sin\\frac{x}{2}$:\n\n$$K = \\lim_{x \\to 0} \\frac{2 \\cdot \\frac{3x}{2} \\cdot \\frac{x}{2}}{x^2 \\cdot \\cos 2x} \\cdot \\frac{\\sin(3x/2)}{3x/2} \\cdot \\frac{\\sin(x/2)}{x/2} = \\frac{3}{2}$$\n\n  Vậy $I = e^{3/2}$.\n- **Tính $J$ (KHÔNG phải $1^\\infty$):** Khi $x \\to +\\infty$:\n  + Cơ số: $\\lim_{x \\to +\\infty} \\frac{x + 1}{2x + 1} = \\frac{1}{2} \\in (0, 1)$.\n  + Số mũ: $\\lim_{x \\to +\\infty} \\frac{1 - x}{1 - \\sqrt{x}} = \\lim_{x \\to +\\infty} \\frac{x - 1}{\\sqrt{x} - 1} = \\lim_{x \\to +\\infty} (\\sqrt{x} + 1) = +\\infty$.\n  + Do đó $J$ có dạng $\\left(\\frac{1}{2}\\right)^{+\\infty} = 0$ (tuyệt đối không dùng công thức $e^{\\lim(f-1)\\varphi}$!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b25-pitfall-e",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Áp dụng công thức $e^{\\lim(f-1)\\varphi}$ cho mọi bài lũy thừa:** Nếu $\\lim f(x) \\ne 1$ (như $1/2$ hay $2$), dùng công thức $e^{\\lim(f-1)\\varphi}$ sẽ cho kết quả **sai hoàn toàn**!\n- **Bỏ qua phép phân tích $1 - x = (1 - \\sqrt{x})(1 + \\sqrt{x})$ ở phần số mũ:** Khi thấy cơ số không về $1$, cần tính chuẩn giới hạn của cả cơ số và số mũ trước khi kết luận $0, 1$ hay $+\\infty$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-5-growth",
+          "title": "So sánh tốc độ tăng trưởng và hai nhánh bài toán lũy thừa",
+          "panels": [
+            {
+              "id": "panel-2-5-e",
+              "title": "Quyết định nhanh cho dạng [f(x)]^φ(x)",
+              "caption": "Chuyển đổi để so sánh trường hợp vô định 1^∞ và trường hợp thường.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"50\" y1=\"180\" x2=\"315\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"192\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 70 165 Q 75 110 305 32\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\"/>\n        <path d=\"M 70 178 Q 160 140 285 45\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/>\n        <path d=\"M 70 176 Q 110 154 305 142\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <text x=\"242\" y=\"42\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">eˣ (nhanh nhất)</text>\n        <text x=\"208\" y=\"88\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x²</text>\n        <text x=\"250\" y=\"135\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">ln x (chậm nhất)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khi x → +∞: hàm mũ áp đảo lũy thừa, lũy thừa áp đảo logarit</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chủ đề trọng tâm",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Thang tăng trưởng",
+                    "value": "ln x ≪ x^k ≪ e^x",
+                    "badge": "Khi x → +∞",
+                    "caption": "Thương của hàm tăng chậm chia hàm tăng nhanh luôn tiến về 0.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"50\" y1=\"180\" x2=\"315\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"192\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 70 165 Q 75 110 305 32\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\"/>\n        <path d=\"M 70 178 Q 160 140 285 45\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/>\n        <path d=\"M 70 176 Q 110 154 305 142\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <text x=\"242\" y=\"42\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">eˣ (nhanh nhất)</text>\n        <text x=\"208\" y=\"88\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">x²</text>\n        <text x=\"250\" y=\"135\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">ln x (chậm nhất)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khi x → +∞: hàm mũ áp đảo lũy thừa, lũy thừa áp đảo logarit</text>\n</svg>"
+                  },
+                  {
+                    "label": "Sơ đồ dạng f(x)^φ(x)",
+                    "value": "Check f(x) → 1 trước!",
+                    "badge": "Tránh bẫy 1^∞ giả",
+                    "caption": "Chỉ khi cơ số tiến về 1 mới biến đổi sang e^lim((f-1)φ).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"105\" y=\"28\" width=\"150\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\"/>\n        <text x=\"128\" y=\"53\" fill=\"var(--svg-text-muted)\" font-size=\"11.5\" font-weight=\"700\">Tính A = lim f(x)</text>\n        <line x1=\"145\" y1=\"70\" x2=\"92\" y2=\"105\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/>\n        <line x1=\"215\" y1=\"70\" x2=\"268\" y2=\"105\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/>\n        <rect x=\"24\" y=\"105\" width=\"142\" height=\"72\" rx=\"10\" fill=\"var(--svg-u)\" fill-opacity=\"0.16\" stroke=\"var(--svg-u)\"/>\n        <text x=\"36\" y=\"128\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"700\">Nếu A = 1 và φ → ∞</text>\n        <text x=\"36\" y=\"148\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Dùng e^lim((f-1)·φ)</text>\n        <rect x=\"194\" y=\"105\" width=\"142\" height=\"72\" rx=\"10\" fill=\"var(--svg-v)\" fill-opacity=\"0.16\" stroke=\"var(--svg-v)\"/>\n        <text x=\"206\" y=\"128\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"700\">Nếu A ≠ 1 (vd ½)</text>\n        <text x=\"206\" y=\"148\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Tính thẳng A^(lim φ)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Bước 1 luôn là kiểm tra lim f(x): sai bước này sẽ dùng nhầm công thức số e</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp ((x² - 1)/(x² + 1))^(x²) khi x → ∞: tách nhanh f - 1 = -2/(x² + 1), nhân với x² ra -2 ⇒ đáp án e⁻² trong 10 giây.",
+        "Nhớ lim(x → 0) (1 + sin x)^(1/x) = e vì (sin x)·(1/x) → 1."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-5-3",
+          "question": "Tính nhanh $\\lim_{x \\to \\infty} \\left(\\frac{x - 3}{x + 1}\\right)^{2x}$.",
+          "answerMarkdown": "$\\left(\\frac{x-3}{x+1} - 1\\right)\\cdot 2x = \\frac{-8x}{x+1} \\to -8 \\implies$ giới hạn bằng **$e^{-8}$**."
+        },
+        {
+          "id": "ar-2-5-4",
+          "question": "Tính $\\lim_{x \\to +\\infty} \\left(\\frac{1 + x}{2 + x}\\right)^{\\frac{1 - \\sqrt{x}}{1 + x}}$.",
+          "answerMarkdown": "Cơ số $\\to 1$? **KHÔNG**, cơ số $\\to 1$! Chú ý tử mẫu cùng bậc nên $\\frac{1+x}{2+x} \\to 1$, nhưng số mũ $\\frac{1-\\sqrt{x}}{1+x} \\to 0$! Dạng $1^0 = 1$ — không phải $1^\\infty$!"
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng phân biệt Các dạng Lũy thừa & Giới hạn Vô cùng",
+    "columns": [
+      "Biểu thức",
+      "Kiểm tra nhanh",
+      "Cách tính chuẩn xác"
+    ],
+    "rows": [
+      [
+        "Phân thức có √(x^(2k))",
+        "Xem x → +∞ hay x → -∞",
+        "Thay √(x^(2k)) = |x^k|, xét kỹ dấu âm khi x → -∞"
+      ],
+      [
+        "Dạng f(x)^φ(x) với f → 1, φ → ∞",
+        "Đúng dạng vô định 1^∞",
+        "Tính e^K với K = lim (f(x) - 1)·φ(x)"
+      ],
+      [
+        "Dạng f(x)^φ(x) với f → A ≠ 1 hoặc φ → 0",
+        "Không phải 1^∞",
+        "Suy trực tiếp từ tính liên tục của hàm mũ (vd (1/2)^(+∞) = 0, 1^0 = 1)"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "06-derivative-tangent-velocity",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Bài 6: Khái niệm Đạo hàm, Tính Khả vi, Tiếp tuyến và Vận tốc",
+  "summary": "Hiểu sâu định nghĩa đạo hàm qua tỉ số sai phân, điều kiện khả vi hai phía, phản ví dụ liên tục nhưng không khả vi, cùng ứng dụng tiếp tuyến và vận tốc tức thời.",
+  "estimatedMinutes": 38,
+  "objectives": [
+    "Tính được đạo hàm tại một điểm và hàm đạo hàm f'(x) trực tiếp bằng định nghĩa giới hạn.",
+    "Kiểm tra điều kiện khả vi bằng đạo hàm trái - phải và nhận diện 3 nguyên nhân mất khả vi.",
+    "Viết phương trình tiếp tuyến (bao gồm tiếp tuyến đường tròn) và tính vận tốc, gia tốc, chi phí biên đúng đơn vị."
+  ],
+  "sections": [
+    {
+      "id": "sec-2-6-derivative-differentiability",
+      "title": "Định nghĩa Đạo hàm và Mối quan hệ Khả vi — Liên tục",
+      "conceptTags": [
+        "Định nghĩa đạo hàm",
+        "Tính khả vi",
+        "Đạo hàm một phía",
+        "Phản ví dụ"
+      ],
+      "blocks": [
+        {
+          "id": "b26-def-deriv",
+          "type": "definition",
+          "title": "Định nghĩa Đạo hàm và Điều kiện Khả vi",
+          "markdown": "- **Đạo hàm tại điểm $x_0$:**\n\n$$f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h} = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$$\n\n- **Điều kiện Khả vi tại $x_0$:** Hàm $f$ khả vi tại $x_0$ khi và chỉ khi đạo hàm trái $f'_-(x_0)$ và đạo hàm phải $f'_+(x_0)$ **cùng tồn tại hữu hạn và bằng nhau**.\n- **Định lý Khả vi $\\implies$ Liên tục:** Nếu $f$ khả vi tại $x_0$ thì $f$ liên tục tại $x_0$. Chiều ngược lại **KHÔNG đúng**; một hàm liên tục vẫn mất khả vi tại $x_0$ do 3 nguyên nhân:\n  1. **Điểm gãy góc ($f'_-(x_0) \\ne f'_+(x_0)$):** ví dụ $y = |x|$ tại $0$.\n  2. **Tiếp tuyến thẳng đứng ($\\lim |f'(x)| = +\\infty$):** ví dụ $y = \\sqrt[3]{x}$ tại $0$.\n  3. **Dao động vô hạn ở tỉ số sai phân:** ví dụ $f(x) = x\\sin(1/x)$ ($f(0)=0$) liên tục tại $0$ nhưng $\\frac{f(h)-f(0)}{h} = \\sin(1/h)$ không có giới hạn khi $h \\to 0$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b26-algo-deriv",
+          "type": "algorithm",
+          "title": "Thuật toán tính đạo hàm bằng định nghĩa và kiểm tra khả vi",
+          "markdown": "1. **Lập tỉ số sai phân:** Viết gọn $\\Delta y = f(x + h) - f(x)$ rồi chia cho $h \\ne 0$.\n2. **Khử thừa số $h$ ở mẫu:** Khai triển đa thức, quy đồng tử số (với phân thức) hoặc nhân lượng liên hợp (với căn thức) để gạch bỏ $h$.\n3. **Cho $h \\to 0$ và đối chiếu miền $D_{f'}$:** Xác định điểm biên hoặc điểm mẫu bằng $0$; riêng với hàm phân mảnh, luôn kiểm tra **liên tục trước** rồi mới tính $f'_-(c)$ và $f'_+(c)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b26-ex-deriv",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tính đạo hàm bằng định nghĩa và đối chiếu miền xác định $D_g$ với $D_{g'}$\n\nDùng định nghĩa đạo hàm tìm $g'(x)$, $D_g$ và $D_{g'}$ của hàm số $g(x) = \\frac{1}{1 + \\sqrt{x}}$.\n\n💡 **Gợi ý hướng đi:** Quy đồng $\\frac{1}{1+\\sqrt{x+h}} - \\frac{1}{1+\\sqrt{x}}$ rồi nhân liên hợp $\\sqrt{x+h} + \\sqrt{x}$ để làm xuất hiện $h$ trên tử số; chú ý kỹ điểm biên $x = 0$!\n\n📝 **Lời giải chi tiết:**\n- **Tập xác định $D_g$:** Cần $x \\ge 0$ và $1 + \\sqrt{x} \\ne 0 \\implies D_g = [0, +\\infty)$.\n- **Với $x > 0$:** Lập tỉ số sai phân với $x + h > 0$:\n\n$$\\frac{g(x+h) - g(x)}{h} = \\frac{1}{h} \\cdot \\frac{\\sqrt{x} - \\sqrt{x+h}}{(1+\\sqrt{x+h})(1+\\sqrt{x})} = \\frac{-h}{h(\\sqrt{x}+\\sqrt{x+h})(1+\\sqrt{x+h})(1+\\sqrt{x})}$$\n\n  Triệt tiêu $h \\ne 0$ rồi cho $h \\to 0$:\n\n$$g'(x) = -\\frac{1}{2\\sqrt{x}(1 + \\sqrt{x})^2}$$\n\n- **Kiểm tra tại điểm biên $x = 0$:** $\\lim_{h \\to 0^+} \\frac{g(h)-g(0)}{h} = \\lim_{h \\to 0^+} \\frac{-1}{\\sqrt{h}(1+\\sqrt{h})} = -\\infty$ (tiếp tuyến thẳng đứng), nên không khả vi tại $0$.\n- **Kết luận miền xác định:** $D_g = [0, +\\infty)$, còn $D_{g'} = (0, +\\infty)$ (nhỏ hơn một điểm!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b26-pitfall-deriv",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Mặc định $D_{f'} = D_f$:** Rất nhiều hàm xác định tại điểm biên hoặc điểm gãy (như $\\sqrt{x}, \\frac{1}{1+\\sqrt{x}}, |x|$ tại $x = 0$) nhưng $D_{f'}$ bị mất điểm đó!\n- **Quên kiểm tra liên tục trong định lý Khả vi $\\implies$ Liên tục:** Thấy $f'_-(c) = f'_+(c)$ bằng công thức tính nhánh mà quên kiểm tra $f$ có liền mạch tại $c$ không (hàm bậc thang bị đứt cũng có độ dốc hai bên bằng nhau nhưng không khả vi!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-6-secant",
+          "title": "Từ Cát tuyến PQ tiến dần tới Tiếp tuyến tại P",
+          "panels": [
+            {
+              "id": "panel-2-6-secant",
+              "title": "Chuyển động của dây cung PQ khi h → 0",
+              "caption": "Kéo thanh trượt h → 0 để quan sát cát tuyến xoay mượt thành tiếp tuyến.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"70\" y1=\"194\" x2=\"70\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 162 Q 190 128 290 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/>\n        <line x1=\"115\" y1=\"158\" x2=\"295\" y2=\"48\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"155\" cy=\"134\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"262\" cy=\"68\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"140\" y=\"122\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">P(x₀, f(x₀))</text>\n        <text x=\"230\" y=\"54\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Q(x₀+h)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khi h lớn: đường nối PQ là cát tuyến với độ dốc trung bình Δy/h</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Bước nhảy h",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "h lớn (Cát tuyến)",
+                    "value": "Độ dốc = Δy / h",
+                    "badge": "Tốc độ trung bình",
+                    "caption": "Q cách xa P nên PQ cắt đồ thị tại hai điểm riêng biệt.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"70\" y1=\"194\" x2=\"70\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 162 Q 190 128 290 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/>\n        <line x1=\"115\" y1=\"158\" x2=\"295\" y2=\"48\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <circle cx=\"155\" cy=\"134\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"262\" cy=\"68\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"140\" y=\"122\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">P(x₀, f(x₀))</text>\n        <text x=\"230\" y=\"54\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Q(x₀+h)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Khi h lớn: đường nối PQ là cát tuyến với độ dốc trung bình Δy/h</text>\n</svg>"
+                  },
+                  {
+                    "label": "h → 0 (Tiếp tuyến)",
+                    "value": "Độ dốc = f'(x₀)",
+                    "badge": "Vị trí giới hạn",
+                    "caption": "Q trôi sát về P làm cát tuyến xoay đúng về vị trí tiếp tuyến tại P.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"70\" y1=\"194\" x2=\"70\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 85 162 Q 190 128 290 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/>\n        <line x1=\"95\" y1=\"168\" x2=\"275\" y2=\"66\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/>\n        <circle cx=\"155\" cy=\"134\" r=\"5\" fill=\"var(--svg-v)\"/>\n        <text x=\"150\" y=\"118\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">Tiếp tuyến độ dốc f'(x₀)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Giới hạn vị trí cát tuyến PQ khi Q → P chính là tiếp tuyến tại P</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi đề cho bảng số rời rạc t₁, t₂, t₃ và hỏi ước lượng đạo hàm tại điểm giữa t₂, ưu tiên lấy trung bình cộng độ dốc bên trái [t₁, t₂] và bên phải [t₂, t₃] (sai phân trung tâm).",
+        "Ba phản ví dụ kinh điển của hàm liên tục tại 0 nhưng không khả vi: |x|, x^(1/3) và x sin(1/x)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-6-1",
+          "question": "Tại sao $f(x) = x\\sin(1/x)$ ($f(0)=0$) liên tục tại $0$ nhưng không khả vi tại $0$?",
+          "answerMarkdown": "Liên tục vì $|x\\sin(1/x)| \\le |x| \\to 0 = f(0)$, nhưng tỉ số sai phân $\\frac{f(h)-f(0)}{h} = \\sin(1/h)$ dao động giữa $-1$ và $1$ nên không có giới hạn khi $h \\to 0$."
+        },
+        {
+          "id": "ar-2-6-2",
+          "question": "So sánh tính khả vi tại $0$ của $f(x) = x^2\\sin(1/x)$ ($f(0)=0$).",
+          "answerMarkdown": "**Khả vi tại $0$** với $f'(0) = 0$, vì $\\frac{f(h)-0}{h} = h\\sin(1/h) \\to 0$ theo Nguyên lý Kẹp!"
+        }
+      ]
+    },
+    {
+      "id": "sec-2-7-tangent-velocity-rates",
+      "title": "Tiếp tuyến, Vận tốc tức thời và Tốc độ biến thiên",
+      "conceptTags": [
+        "Tiếp tuyến",
+        "Xấp xỉ tuyến tính",
+        "Vận tốc và Tốc độ",
+        "Tốc độ biến thiên"
+      ],
+      "blocks": [
+        {
+          "id": "b27-def-apps",
+          "type": "definition",
+          "title": "Phương trình Tiếp tuyến, Vận tốc và Chi phí biên",
+          "markdown": "- **Phương trình Tiếp tuyến tại điểm $(a, f(a))$:** $y - f(a) = f'(a)(x - a)$.\n  + Hệ quả tiếp tuyến đường tròn tâm $O$, bán kính $R$: $x^2 + y^2 = R^2$ tại $(x_0, y_0)$ có phương trình đối xứng rất gọn: $x_0 x + y_0 y = R^2$.\n- **Xấp xỉ tuyến tính gần $a$:** $f(x) \\approx f(a) + f'(a)(x - a)$ (ví dụ $\\sqrt{4.04} \\approx \\sqrt{4} + \\frac{1}{2\\sqrt{4}}(0.04) = 2.01$).\n- **Chuyển động cơ học với vị trí $s(t)$:**\n  + **Vận tốc tức thời:** $v(t) = s'(t) = \\lim_{h \\to 0} \\frac{s(t+h)-s(t)}{h}$ (có dấu: dương đi tới, âm quay lùi).\n  + **Tốc độ (Speed):** $|v(t)| \\ge 0$ (độ lớn không âm của vận tốc).\n  + **Gia tốc:** $a(t) = v'(t) = s''(t)$.\n- **Ý nghĩa đơn vị & Kinh tế học:** Nếu $y = f(x)$ thì $f'(x)$ có đơn vị là *(đơn vị của $y$) / (đơn vị của $x$)*. Chi phí biên $C'(n)$ xấp xỉ chi phí sản xuất thêm sản phẩm thứ $(n + 1)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b27-algo-motion",
+          "type": "algorithm",
+          "title": "Thuật toán giải bài toán chuyển động và tốc độ biến thiên",
+          "markdown": "1. **Đọc đúng yêu cầu vật lý:** Phân biệt \"vận tốc trung bình trên $[t_1, t_2]$\" là $\\frac{s(t_2)-s(t_1)}{t_2-t_1}$ với \"vận tốc tức thời tại $t$\" là $s'(t)$.\n2. **Tìm thời điểm chạm đất / đạt đỉnh:** Chạm đất $\\iff s(t) = 0$; đổi chiều hoặc lên cao nhất $\\iff v(t) = s'(t) = 0$.\n3. **Ghi kèm đơn vị vật lý chuẩn:** Mỗi đáp số $v(t)$ phải gắn đơn vị (như m/s, nghìn người/năm) và đối chiếu dấu âm/dương theo chiều chuyển động.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b27-ex-motion",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng bài toán ném vật theo phương thẳng đứng trên Sao Hỏa\n\nMột tảng đá được ném thẳng lên từ bề mặt Sao Hỏa với vận tốc ban đầu $10\\text{ m/s}$, độ cao sau $t$ giây là $H(t) = 10t - 1.86t^2$ (mét).\n1. Tìm vận tốc tức thời $v(t)$ tại $t = 1\\text{ s}$ và tại thời điểm bất kỳ $t = a$.\n2. Tảng đá chạm lại mặt đất lúc nào và vận tốc lúc chạm đất bằng bao nhiêu?\n\n💡 **Gợi ý hướng đi:** Tính $v(a) = H'(a)$ bằng giới hạn sai phân (hoặc đạo hàm đa thức), cho $H(t) = 0$ (với $t > 0$) để tìm thời điểm rơi xuống đất.\n\n📝 **Lời giải chi tiết:**\n- **Tính vận tốc tại thời điểm $a$:**\n\n$$v(a) = \\lim_{h \\to 0} \\frac{[10(a+h) - 1.86(a+h)^2] - [10a - 1.86a^2]}{h} = \\lim_{h \\to 0} (10 - 3.72a - 1.86h) = 10 - 3.72a \\text{ (m/s)}$$\n\n- Tại $t = 1\\text{ s}$: $v(1) = 10 - 3.72(1) = 6.28\\text{ m/s}$ (đang đi lên).\n- **Thời điểm chạm đất ($t > 0$):** Giải $H(t) = t(10 - 1.86t) = 0 \\implies t = \\frac{10}{1.86} = \\frac{500}{93} \\approx 5.38\\text{ s}$.\n- **Vận tốc lúc chạm đất:**\n\n$$v\\left(\\frac{500}{93}\\right) = 10 - 3.72 \\cdot \\frac{10}{1.86} = 10 - 20 = -10\\text{ m/s}$$\n\n  (Dấu âm biểu thị chiều rơi xuống, tốc độ chạm đất đúng bằng tốc độ ném ban đầu $10\\text{ m/s}$!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b27-pitfall-apps",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm \"Vận tốc\" và \"Tốc độ\":** Đề hỏi vận tốc khi rơi xuống đất phải trả lời **$-10\\text{ m/s}$**, còn hỏi tốc độ mới lấy trị tuyệt đối **$10\\text{ m/s}$**.\n- **Nhìn đồ thị vị trí $s(t)$ mà nhầm độ cao $s$ với tốc độ $s'$:** Lúc vật đứng yên (chờ đèn đỏ) trên đồ thị $s(t)$ là **đoạn nằm ngang** ($s'(t) = 0$), chứ không phải đồ thị giảm về trục hoành!",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-7-motion",
+          "title": "Đọc dấu đạo hàm s'(t) trên đồ thị quãng đường s(t)",
+          "panels": [
+            {
+              "id": "panel-2-7-motion",
+              "title": "Chuyển động tăng tốc, đứng yên và đi đều trên s(t)",
+              "caption": "Chuyển đổi để quan sát tương quan độ dốc đồ thị s(t) với vận tốc v(t).",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"180\" x2=\"320\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"190\" x2=\"55\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 55 180 Q 82 174 100 135 L 155 110 L 185 110 L 250 48 L 305 34\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <line x1=\"155\" y1=\"110\" x2=\"185\" y2=\"110\" stroke=\"var(--svg-au)\" stroke-width=\"3.2\"/>\n        <text x=\"150\" y=\"98\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">Đứng yên (v=0)</text>\n        <text x=\"220\" y=\"75\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">Chạy nhanh (dốc đứng)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đồ thị s(t): dốc càng đứng tốc độ càng lớn; nằm ngang là đứng yên</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Hình thái đồ thị",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Đồ thị vị trí s(t)",
+                    "value": "Độ dốc = Vận tốc v(t)",
+                    "badge": "Đoạn dốc & Nằm ngang",
+                    "caption": "Đoạn cong lõm lên là đang tăng tốc; đoạn thẳng dốc là chạy đều; đoạn ngang là dừng.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"180\" x2=\"320\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"55\" y1=\"190\" x2=\"55\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 55 180 Q 82 174 100 135 L 155 110 L 185 110 L 250 48 L 305 34\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <line x1=\"155\" y1=\"110\" x2=\"185\" y2=\"110\" stroke=\"var(--svg-au)\" stroke-width=\"3.2\"/>\n        <text x=\"150\" y=\"98\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">Đứng yên (v=0)</text>\n        <text x=\"220\" y=\"75\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">Chạy nhanh (dốc đứng)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đồ thị s(t): dốc càng đứng tốc độ càng lớn; nằm ngang là đứng yên</text>\n</svg>"
+                  },
+                  {
+                    "label": "Tiếp tuyến đường tròn",
+                    "value": "x₀x + y₀y = R²",
+                    "badge": "Vuông góc bán kính",
+                    "caption": "Tiếp tuyến tại (x₀, y₀) vuông góc với vectơ bán kính (x₀, y₀).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <circle cx=\"180\" cy=\"112\" r=\"64\" fill=\"var(--svg-u)\" fill-opacity=\"0.1\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <line x1=\"180\" y1=\"112\" x2=\"225\" y2=\"67\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/>\n        <line x1=\"172\" y1=\"14\" x2=\"285\" y2=\"127\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/>\n        <circle cx=\"225\" cy=\"67\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"234\" y=\"64\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">P(x₀, y₀)</text>\n        <text x=\"150\" y=\"34\" fill=\"var(--svg-au)\" font-size=\"10.5\">x₀x + y₀y = R²</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Hệ số góc tiếp tuyến -x₀/y₀ vuông góc với hệ số góc bán kính y₀/x₀</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Khi sử dụng xấp xỉ tuyến tính L(x) = f(a) + f'(a)(x - a), luôn chọn điểm neo a có giá trị f(a) tính nhẩm ra số tròn đẹp gần x nhất.",
+        "Mọi bài toán có bảng số liệu rời rạc đều cần viết kèm giải thích sai phân trung tâm khi ước lượng đạo hàm tại điểm bên trong."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-7-1",
+          "question": "Dùng xấp xỉ tuyến tính của $f(x) = \\sqrt{x}$ tại $a = 4$ để ước lượng nhanh $\\sqrt{4.04}$.",
+          "answerMarkdown": "Ta có $f(4) = 2$ và $f'(4) = \\frac{1}{2\\sqrt{4}} = \\frac{1}{4}$. Suy ra $\\sqrt{4.04} \\approx 2 + \\frac{1}{4}(0.04) = 2.01$."
+        },
+        {
+          "id": "ar-2-7-2",
+          "question": "Viết nhanh phương trình tiếp tuyến của đường tròn $x^2 + y^2 = 25$ tại điểm $(3, -4)$.",
+          "answerMarkdown": "Áp dụng $x_0 x + y_0 y = R^2$ được $3x - 4y = 25$ (tức $y = \\frac{3}{4}x - \\frac{25}{4}$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng tổng hợp Đạo hàm, Tính Khả vi và Ứng dụng Tiếp tuyến - Vận tốc",
+    "columns": [
+      "Khái niệm",
+      "Công thức cốt lõi",
+      "Lưu ý & Phản ví dụ quan trọng"
+    ],
+    "rows": [
+      [
+        "Đạo hàm và Khả vi tại a",
+        "f'₋(a) = f'₊(a) hữu hạn",
+        "Khả vi ⇒ liên tục; đảo lại sai (|x|, ³√x, x sin(1/x))"
+      ],
+      [
+        "Tiếp tuyến đường cong",
+        "y - f(a) = f'(a)(x - a)",
+        "Đoạn nằm ngang có f'(a)=0; tiếp tuyến đứng không khả vi"
+      ],
+      [
+        "Vận tốc và Tốc độ",
+        "v(t) = s'(t), Tốc độ = |v(t)|",
+        "Vận tốc mang dấu chỉ chiều chuyển động; tốc độ luôn ≥ 0"
+      ]
+    ]
+  }
+}

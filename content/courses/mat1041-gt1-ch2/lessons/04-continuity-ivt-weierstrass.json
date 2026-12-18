@@ -1,0 +1,240 @@
+{
+  "id": "04-continuity-ivt-weierstrass",
+  "courseId": "mat1041-gt1-ch2",
+  "title": "Bài 4: Hàm Liên tục, Phân loại Gián đoạn và Các Định lý Tồn tại",
+  "summary": "Nắm rõ 3 điều kiện liên tục, phân biệt các loại điểm gián đoạn, 3 giới hạn cơ bản từ tính liên tục, Định lý Giá trị Trung gian và Định lý Weierstrass.",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Kiểm tra 3 điều kiện liên tục tại một điểm và tìm tham số để hàm từng mảnh liên tục khắp nơi.",
+    "Phân loại chính xác điểm gián đoạn bỏ được, nhảy bậc (loại 1) và vô cực/dao động (loại 2).",
+    "Vận dụng Định lý Giá trị Trung gian để chứng minh phương trình có nghiệm và ước lượng nghiệm theo phương pháp chia đôi."
+  ],
+  "sections": [
+    {
+      "id": "sec-2-4-continuity-discontinuity",
+      "title": "Tính Liên tục, Phân loại Gián đoạn và Ba Giới hạn Cơ bản",
+      "conceptTags": [
+        "Hàm liên tục",
+        "Điểm gián đoạn",
+        "Hàm sơ cấp",
+        "Giới hạn mũ logarit"
+      ],
+      "blocks": [
+        {
+          "id": "b24-def-cont",
+          "type": "definition",
+          "title": "Định nghĩa Liên tục, Phân loại Gián đoạn và Tính chất Hàm hợp",
+          "markdown": "- **Liên tục tại $a$:** $f$ liên tục tại $a$ khi và chỉ khi đồng thời thỏa **3 điều kiện**:\n  1. $f(a)$ xác định ($a \\in D_f$);\n  2. $\\lim_{x \\to a} f(x)$ tồn tại hữu hạn;\n  3. $\\lim_{x \\to a} f(x) = f(a)$.\n- **Liên tục trên đoạn $[a, b]$:** Liên tục trên khoảng mở $(a, b)$, liên tục phải tại $a$ ($\\lim_{x \\to a^+} f(x) = f(a)$) và liên tục trái tại $b$ ($\\lim_{x \\to b^-} f(x) = f(b)$).\n- **Phân loại điểm gián đoạn:**\n  + **Gián đoạn bỏ được:** $\\lim_{x \\to a} f(x)$ tồn tại hữu hạn, nhưng khác $f(a)$ hoặc $f(a)$ không xác định (sửa giá trị $f(a) = L$ là liền mạch).\n  + **Gián đoạn nhảy bậc (loại 1):** $\\lim_{x \\to a^-} f(x)$ và $\\lim_{x \\to a^+} f(x)$ cùng hữu hạn nhưng **khác nhau** (như $\\lfloor x \\rfloor$ hoặc $\\frac{|x|}{x}$).\n  + **Gián đoạn loại 2 (vô cực / dao động):** Ít nhất một giới hạn một phía bằng $\\pm\\infty$ hoặc không tồn tại (như $\\frac{1}{x}, e^{1/x}, \\sin(1/x)$ tại $0$).\n- **Quy tắc Hàm hợp & Ba giới hạn đặc biệt:** Mọi hàm sơ cấp đều liên tục trên từng khoảng trong tập xác định; nếu $f$ liên tục tại $b = \\lim_{x \\to a} g(x)$ thì $\\lim_{x \\to a} f(g(x)) = f(\\lim_{x \\to a} g(x))$. Từ đó suy ra:\n\n$$\\lim_{x \\to 0} \\frac{\\log_a(1+x)}{x} = \\log_a e = \\frac{1}{\\ln a}, \\qquad \\lim_{x \\to 0} \\frac{a^x - 1}{x} = \\ln a, \\qquad \\lim_{x \\to 0} \\frac{(1+x)^\\mu - 1}{x} = \\mu$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b24-algo-cont",
+          "type": "algorithm",
+          "title": "Thuật toán tìm tham số để hàm từng mảnh liên tục trên ℝ",
+          "markdown": "1. **Xác định các khoảng mở tách rời:** Chỉ ra từng mảnh là đa thức, phân thức hay lượng giác nên tự động liên tục trên khoảng con tương ứng (kiểm tra thêm mẫu số có bị triệt tiêu trong khoảng đó không).\n2. **Xét từng điểm chuyển nhánh $x = c$:** Tính riêng ba đại lượng $f(c)$, $\\lim_{x \\to c^-} f(x)$ và $\\lim_{x \\to c^+} f(x)$.\n3. **Lập hệ phương trình gắn kết:** Cho $\\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x) = f(c)$ tại mọi điểm rẽ nhánh rồi giải tìm tham số.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b24-ex-cont",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Tìm hai tham số ghép nối hàm liên tục tại hai điểm rẽ nhánh\n\nTìm $a$ và $b$ để hàm số sau liên tục trên toàn bộ $\\mathbb{R}$:\n\n$$f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2} & \\text{nếu } x < 2 \\\\ ax^2 - bx + 3 & \\text{nếu } 2 \\le x < 3 \\\\ 2x - a + b & \\text{nếu } x \\ge 3 \\end{cases}$$\n\n💡 **Gợi ý hướng đi:** Rút gọn nhánh đầu trước khi lấy giới hạn trái tại $2$, rồi thiết lập 2 phương trình bậc nhất theo $a, b$ tại $x = 2$ và $x = 3$.\n\n📝 **Lời giải chi tiết:**\n- Trên $(-\\infty, 2)$, $(2, 3)$ và $(3, +\\infty)$, $f$ đều là hàm phân thức/đa thức xác định nên đã liên tục. Ta chỉ cần ghép liên tục tại $x = 2$ và $x = 3$.\n- **Tại $x = 2$:**\n  + $\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\frac{(x-2)(x+2)}{x-2} = 4$.\n  + $f(2) = \\lim_{x \\to 2^+} f(x) = 4a - 2b + 3$.\n  + Điều kiện liên tục tại $2$: $4a - 2b + 3 = 4 \\iff 4a - 2b = 1 \\quad (1)$.\n- **Tại $x = 3$:**\n  + $\\lim_{x \\to 3^-} f(x) = 9a - 3b + 3$.\n  + $f(3) = \\lim_{x \\to 3^+} f(x) = 6 - a + b$.\n  + Điều kiện liên tục tại $3$: $9a - 3b + 3 = 6 - a + b \\iff 10a - 4b = 3 \\quad (2)$.\n- Giải hệ $(1)$ và $(2)$: nhân đôi $(1)$ được $8a - 4b = 2$, trừ vào $(2)$ thu được $2a = 1 \\implies a = \\frac{1}{2}$, thay lại được $b = \\frac{1}{2}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b24-pitfall-cont",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên kiểm tra hàm hợp khi chuyển giới hạn qua dấu ngoặc:** Đưa $\\lim$ vào trong $f(\\lim g)$ chỉ đúng khi $f$ **liên tục** tại điểm $\\lim g$ (ví dụ với hàm phần nguyên $\\lfloor g(x)\\rfloor$ tại số nguyên thì không được đưa $\\lim$ vào trong!).\n- **Nhầm $e^{1/x}$ tại $x = 0$ là gián đoạn bỏ được:** Khi $x \\to 0^-$, $e^{1/x} \\to 0$; nhưng khi $x \\to 0^+$, $e^{1/x} \\to +\\infty$, nên $x = 0$ là gián đoạn **vô cực / loại 2**.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-4-disc",
+          "title": "Phân biệt 3 dạng điểm gián đoạn tại x = a",
+          "panels": [
+            {
+              "id": "panel-2-4-disc",
+              "title": "So sánh Gián đoạn Bỏ được, Nhảy bậc và Loại 2 (Vô cực)",
+              "caption": "Chuyển đổi trạng thái để nhận diện nhanh từng loại điểm gián đoạn.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"328\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"194\" x2=\"80\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 90 142 Q 185 95 290 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"185\" cy=\"98\" r=\"5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <circle cx=\"185\" cy=\"142\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"195\" y=\"146\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f(a) bị rơi ra ngoài</text>\n        <text x=\"195\" y=\"96\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">lim = L hữu hạn</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Gián đoạn bỏ được: chỉ cần vá lại f(a) = L thì hàm trở nên liên tục</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Loại gián đoạn",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Bỏ được",
+                    "value": "lim f hữu hạn ≠ f(a)",
+                    "badge": "Vá được tại 1 điểm",
+                    "caption": "Hai nhánh chập nhau nhưng lỗ thủng hoặc giá trị f(a) bị tách rời.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"328\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"194\" x2=\"80\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <path d=\"M 90 142 Q 185 95 290 65\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"185\" cy=\"98\" r=\"5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <circle cx=\"185\" cy=\"142\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"195\" y=\"146\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f(a) bị rơi ra ngoài</text>\n        <text x=\"195\" y=\"96\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">lim = L hữu hạn</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Gián đoạn bỏ được: chỉ cần vá lại f(a) = L thì hàm trở nên liên tục</text>\n</svg>"
+                  },
+                  {
+                    "label": "Nhảy bậc (Loại 1)",
+                    "value": "L₋ ≠ L₊ (hữu hạn)",
+                    "badge": "Đứt đoạn hữu hạn",
+                    "caption": "Hai giới hạn một phía đều hữu hạn nhưng lệch nhau một bước nhảy.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"328\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"80\" y1=\"194\" x2=\"80\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"185\" y1=\"175\" x2=\"185\" y2=\"48\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/>\n        <line x1=\"90\" y1=\"138\" x2=\"185\" y2=\"138\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <line x1=\"185\" y1=\"78\" x2=\"290\" y2=\"78\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"185\" cy=\"138\" r=\"4.5\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"2.3\"/>\n        <circle cx=\"185\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-u)\"/>\n        <text x=\"195\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">Bước nhảy L₊ - L₋</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Gián đoạn nhảy bậc: không thể vá được vì hai phía tách nhau</text>\n</svg>"
+                  },
+                  {
+                    "label": "Vô cực / Loại 2",
+                    "value": "Ít nhất một phía ±∞",
+                    "badge": "Đồ thị lao ra vô cực",
+                    "caption": "Như e^(1/x) tại 0: nhánh trái về 0 còn nhánh phải vọt lên +∞.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"168\" x2=\"328\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"180\" y1=\"192\" x2=\"180\" y2=\"28\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 58 142 Q 140 156 180 168\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/>\n        <path d=\"M 192 36 Q 204 115 308 134\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <text x=\"196\" y=\"48\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">0⁺ → +∞</text>\n        <text x=\"90\" y=\"138\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">0⁻ → 0</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Ví dụ y = e^(1/x): một phía hữu hạn, một phía +∞ ⇒ gián đoạn loại 2</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Ghi nhớ bộ ba giới hạn cơ bản: (a^x - 1)/x → ln a; log_a(1+x)/x → 1/ln a; ((1+x)^μ - 1)/x → μ khi x → 0.",
+        "Hàm Dirichlet (0 tại hữu tỷ, 1 tại vô tỷ) gián đoạn khắp mọi điểm; còn hàm x·D(x) liên tục duy nhất tại x = 0."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-4-1",
+          "question": "Hàm $f(x) = \\begin{cases} 0 & x \\in \\mathbb{Q} \\\\ x & x \\notin \\mathbb{Q} \\end{cases}$ liên tục tại những điểm nào?",
+          "answerMarkdown": "Chỉ liên tục duy nhất tại **$x = 0$**, vì khi $x \\to 0$ thì $|f(x)| \\le |x| \\to 0 = f(0)$; tại mọi $a \\ne 0$ tồn tại dãy hữu tỷ $\\to 0$ và dãy vô tỷ $\\to a \\ne 0$."
+        },
+        {
+          "id": "ar-2-4-2",
+          "question": "Tính nhanh $\\lim_{x \\to 0} \\frac{\\sqrt[4]{1 + 2x} - 1}{x}$.",
+          "answerMarkdown": "Viết $\\frac{(1+2x)^{1/4}-1}{2x} \\cdot 2 \\xrightarrow{x \\to 0} \\frac{1}{4} \\cdot 2 = \\frac{1}{2}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-2-4-ivt-weierstrass",
+      "title": "Định lý Giá trị Trung gian và Định lý Giá trị Cực trị Weierstrass",
+      "conceptTags": [
+        "Định lý IVT",
+        "Phương pháp chia đôi",
+        "Weierstrass",
+        "Cực trị trên đoạn"
+      ],
+      "blocks": [
+        {
+          "id": "b24-thm-ivt",
+          "type": "theorem",
+          "title": "Định lý Giá trị Trung gian (IVT) và Định lý Weierstrass",
+          "markdown": "- **Định lý Giá trị Trung gian (IVT — Bolzano-Cauchy):** Nếu $f$ **liên tục trên đoạn đóng $[a, b]$** và $N$ là số nằm giữa $f(a)$ và $f(b)$ (với $f(a) \\ne f(b)$) thì tồn tại ít nhất một điểm $c \\in (a, b)$ sao cho $f(c) = N$.\n  + **Hệ quả tìm nghiệm ($N = 0$):** Nếu $f$ liên tục trên $[a, b]$ và $f(a) \\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm $c \\in (a, b)$.\n  + **Hệ quả đơn điệu:** Mọi hàm liên tục và **đơn ánh** trên một khoảng đều phải đơn điệu ngặt (chỉ tăng hoặc chỉ giảm) trên khoảng đó.\n- **Định lý Giá trị Cực trị (Weierstrass):** Nếu $f$ **liên tục trên đoạn đóng hữu hạn $[a, b]$** thì $f$ đạt được cả giá trị lớn nhất $M = \\max_{[a,b]} f$ và giá trị nhỏ nhất $m = \\min_{[a,b]} f$ tại một số điểm thuộc $[a, b]$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b24-algo-ivt",
+          "type": "algorithm",
+          "title": "Thuật toán chứng minh có nghiệm và Chia đôi khoảng",
+          "markdown": "1. **Chuyển phương trình về dạng $f(x) = 0$:** Chọn một đoạn con $[\\alpha, \\beta]$ nằm hẳn trong tập xác định (tránh điểm làm mẫu số bằng $0$ hoặc căn âm!).\n2. **Kiểm tra điều kiện liên tục và đổi dấu:** Khẳng định $f$ liên tục trên $[\\alpha, \\beta]$ rồi tính $f(\\alpha)$ và $f(\\beta)$ thấy trái dấu ($f(\\alpha)f(\\beta) < 0$).\n3. **Chia đôi khoảng (nếu cần ước lượng độ chính xác):** Tính trung điểm $m = \\frac{\\alpha + \\beta}{2}$ và giữ lại nửa đoạn vẫn đổi dấu; sau $k$ bước sai số giảm còn $\\frac{\\beta - \\alpha}{2^{k+1}}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b24-ex-ivt",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tinh tế IVT khi phương trình có điểm gián đoạn bên trong khoảng\n\nChứng minh rằng với mọi $a > 0, b > 0$, phương trình $\\frac{a}{x^3 + 2x^2 - 1} + \\frac{b}{x^3 + x - 2} = 0$ luôn có ít nhất một nghiệm thuộc khoảng $(-1, 1)$.\n\n💡 **Gợi ý hướng đi:** Phân tích hai mẫu số thành nhân tử để phát hiện nghiệm $x_0 = \\frac{\\sqrt{5}-1}{2} \\in (-1, 1)$ của mẫu thứ nhất — trên khoảng $(x_0, 1)$, hàm liên tục và đi từ $+\\infty$ xuống $-\\infty$!\n\n📝 **Lời giải chi tiết:**\n- Phân tích hai mẫu số:\n  + $Q_1(x) = x^3 + 2x^2 - 1 = (x + 1)(x^2 + x - 1)$ có nghiệm $x_0 = \\frac{\\sqrt{5} - 1}{2} \\approx 0.618 \\in (-1, 1)$.\n  + $Q_2(x) = x^3 + x - 2 = (x - 1)(x^2 + x + 2)$ (chú ý $x^2 + x + 2 > 0$ với mọi $x$).\n- Xét vế trái $f(x) = \\frac{a}{Q_1(x)} + \\frac{b}{Q_2(x)}$ trên khoảng con $(x_0, 1) \\subset (-1, 1)$:\n  + Trên $(x_0, 1)$, cả hai mẫu đều khác $0$ nên $f(x)$ **liên tục** trên toàn $(x_0, 1)$.\n  + Khi $x \\to x_0^+$: $Q_1(x) \\to 0^+$ và $a > 0$ nên $\\frac{a}{Q_1(x)} \\to +\\infty$, trong khi $\\frac{b}{Q_2(x)}$ hữu hạn $\\implies \\lim_{x \\to x_0^+} f(x) = +\\infty$ (chọn được $x_1 \\in (x_0, 1)$ đủ gần $x_0$ sao cho $f(x_1) > 0$).\n  + Khi $x \\to 1^-$: $Q_2(x) \\to 0^-$ và $b > 0$ nên $\\frac{b}{Q_2(x)} \\to -\\infty$, trong khi $\\frac{a}{Q_1(x)}$ hữu hạn $\\implies \\lim_{x \\to 1^-} f(x) = -\\infty$ (chọn được $x_2 \\in (x_1, 1)$ đủ gần $1$ sao cho $f(x_2) < 0$).\n- Vì $f$ liên tục trên $[x_1, x_2] \\subset (-1, 1)$ và $f(x_1)f(x_2) < 0$, theo Định lý Giá trị Trung gian tồn tại $c \\in (x_1, x_2) \\subset (-1, 1)$ sao cho $f(c) = 0$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b24-pitfall-ivt",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Thấy $f(1)f(3) < 0$ là kết luận có nghiệm ngay khi hàm bị gián đoạn giữa $[1, 3]$:** Ví dụ $f(x) = \\frac{1}{x - 2}$ có $f(1) = -1 < 0$ và $f(3) = 1 > 0$ nhưng phương trình $f(x) = 0$ **vô nghiệm** vì gián đoạn tại $x = 2$!\n- **Quên điều kiện đoạn ĐÓNG $[a, b]$ của Weierstrass:** Hàm $f(x) = x$ liên tục trên khoảng mở $(0, 1)$ nhưng không có cả max lẫn min trên $(0, 1)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-2-4-ivt",
+          "title": "Định lý Giá trị Trung gian và Phản ví dụ thiếu liên tục",
+          "panels": [
+            {
+              "id": "panel-2-4-ivt",
+              "title": "Đường nằm ngang y = N cắt đồ thị liên tục ít nhất một lần",
+              "caption": "Kéo thanh trượt để so sánh khi hàm liên tục và khi hàm có điểm nhảy bậc.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"194\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"104\" x2=\"305\" y2=\"104\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 90 155 C 145 140, 165 65, 210 112 C 235 138, 255 62, 285 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"90\" cy=\"155\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <circle cx=\"285\" cy=\"48\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <circle cx=\"152\" cy=\"104\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <text x=\"292\" y=\"108\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y = N</text>\n        <text x=\"150\" y=\"92\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">c ∈ (a,b)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Hàm liên tục trên [a, b]: đi từ f(a) đến f(b) chắc chắn phải cắt qua mức N</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Điều kiện liên tục",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Liên tục trên [a, b]",
+                    "value": "∃ c : f(c) = N",
+                    "badge": "IVT đúng 100%",
+                    "caption": "Đồ thị nối liền nét từ (a, f(a)) tới (b, f(b)) bắt buộc cắt y = N.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"194\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"104\" x2=\"305\" y2=\"104\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 90 155 C 145 140, 165 65, 210 112 C 235 138, 255 62, 285 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"90\" cy=\"155\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <circle cx=\"285\" cy=\"48\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <circle cx=\"152\" cy=\"104\" r=\"4.5\" fill=\"var(--svg-v)\"/>\n        <text x=\"292\" y=\"108\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y = N</text>\n        <text x=\"150\" y=\"92\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">c ∈ (a,b)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Hàm liên tục trên [a, b]: đi từ f(a) đến f(b) chắc chắn phải cắt qua mức N</text>\n</svg>"
+                  },
+                  {
+                    "label": "Bị gián đoạn giữa [a, b]",
+                    "value": "Có thể nhảy qua N",
+                    "badge": "IVT thất bại!",
+                    "caption": "Nếu có bước nhảy ở giữa, đồ thị nhảy vọt qua đường y = N mà không cắt.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"328\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"194\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/>\n        <line x1=\"65\" y1=\"104\" x2=\"305\" y2=\"104\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 90 155 Q 140 135 185 128\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/>\n        <path d=\"M 185 75 Q 235 60 285 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/>\n        <circle cx=\"185\" cy=\"128\" r=\"4\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"185\" cy=\"75\" r=\"4\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/>\n        <text x=\"292\" y=\"108\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y = N (không cắt!)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Thiếu liên tục: f(a) &lt; N &lt; f(b) nhưng phương trình f(x) = N vẫn vô nghiệm</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mọi đa thức bậc lẻ trên ℝ đều luôn có ít nhất 1 nghiệm thực vì một đầu về -∞, đầu kia về +∞.",
+        "Khi kiểm tra phương trình dạng (x^2 + 2x - 8)/(x - 5) = 0 trên [1, 3], nhớ giải thích x = 5 nằm NGOÀI [1, 3] nên hàm vẫn liên tục trên [1, 3]."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-2-4-3",
+          "question": "Tìm số gần đúng nghiệm phương trình $x^5 - x - 1 = 0$ với khoảng khởi đầu $[1, 2]$ sau 1 bước chia đôi.",
+          "answerMarkdown": "Tại $x=1$: $f(1)=-1<0$; tại $x=2$: $f(2)=29>0$. Trung điểm $1.5$ cho $f(1.5) = 1.5^5 - 2.5 \\approx 5.09 > 0$, nên nghiệm nằm trong **$(1, 1.5)$**."
+        },
+        {
+          "id": "ar-2-4-4",
+          "question": "Hàm $f(x) = \\frac{1}{x}$ trên $[1, 3]$ có đạt max và min theo Định lý Weierstrass không?",
+          "answerMarkdown": "**Có**, vì điểm gián đoạn $x = 0 \\notin [1, 3]$ nên $f$ liên tục hoàn toàn trên đoạn đóng $[1, 3]$ (đạt max $1$ tại $x=1$, min $1/3$ tại $x=3$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu Tính Liên tục, IVT và Weierstrass",
+    "columns": [
+      "Định lý / Khái niệm",
+      "Điều kiện đủ bắt buộc",
+      "Kết luận chính & Phản ví dụ khi thiếu điều kiện"
+    ],
+    "rows": [
+      [
+        "Liên tục tại a",
+        "f(a) có nghĩa, lim f(x) tồn tại và bằng f(a)",
+        "Lỗ thủng, nhảy bậc hoặc vô cực đều mất liên tục"
+      ],
+      [
+        "Định lý Giá trị Trung gian",
+        "f liên tục trên đoạn đóng [a, b]",
+        "f(x)=1/(x-2) trên [1, 3] đổi dấu nhưng không có nghiệm 0"
+      ],
+      [
+        "Định lý Weierstrass",
+        "f liên tục trên đoạn đóng hữu hạn [a, b]",
+        "f(x)=x trên khoảng mở (0, 1) không có max và min"
+      ]
+    ]
+  }
+}

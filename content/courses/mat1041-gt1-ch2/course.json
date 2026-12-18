@@ -1,0 +1,135 @@
+{
+  "id": "mat1041-gt1-ch2",
+  "code": "MAT1041",
+  "title": "Giải tích 1 — Chương 2: Giới hạn và Đạo hàm",
+  "themeKey": "emerald",
+  "credits": 4,
+  "semester": "",
+  "description": "",
+  "defaultMode": "scannable",
+  "examIds": [
+    "01-chapter2-uet-exam"
+  ],
+  "sourcePdfs": [
+    {
+      "id": "gt1-ch2-slides-uet",
+      "fileName": "Calculus1-chapter2-new.pdf",
+      "title": "Bài giảng Chương 2: Giới hạn và Đạo hàm (Giải tích 1 UET)",
+      "role": "primary"
+    },
+    {
+      "id": "gt1-ch2-limits",
+      "fileName": "Buoi_2.1_h.pdf",
+      "title": "Bài giảng Giới hạn hàm số, Epsilon-Delta và Vô cùng bé tương đương",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch2-continuity",
+      "fileName": "Buoi_2.2_h.pdf",
+      "title": "Bài giảng Hàm số liên tục, Giá trị trung gian và Khả vi",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch2-exercises",
+      "fileName": "Buoi_2_-_BT_(1).pdf",
+      "title": "Phiếu bài tập Giải tích 1 — Buổi 2",
+      "role": "exercise"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-stewart-ch2",
+      "title": "James Stewart — Calculus: Early Transcendentals (Chapter 2: Limits and Derivatives)",
+      "url": "https://www.stewartcalculus.com/",
+      "usage": "Chuẩn mực định nghĩa ε-δ, giới hạn một phía, liên tục và định nghĩa đạo hàm"
+    },
+    {
+      "id": "ref-mit1801-ch2",
+      "title": "MIT 18.01SC Single Variable Calculus — Limits and Continuity",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "usage": "Minh họa hình học tiếp tuyến, vận tốc tức thời và gián đoạn bỏ được"
+    },
+    {
+      "id": "ref-ndtri-ch2",
+      "title": "Nguyễn Đình Trí (chủ biên) — Toán học cao cấp Tập 2, NXB Giáo dục",
+      "url": "https://nxbgd.vn/",
+      "usage": "Đối chiếu chuẩn giới hạn số e, hàm đơn điệu bị chặn và phân loại điểm gián đoạn"
+    }
+  ],
+  "coverageMap": [
+    {
+      "topicId": "cov-2-1",
+      "topicTitle": "Giới hạn hàm số, giới hạn một phía, giới hạn vô cùng và tiệm cận đứng",
+      "slidePages": "Mục 2.1",
+      "lessonId": "01-limits-one-sided-infinite",
+      "sectionIds": [
+        "sec-2-1-limit-one-sided",
+        "sec-2-1-infinite-limits"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-2-2",
+      "topicTitle": "Định nghĩa chính xác Epsilon-Delta và hai giới hạn lượng giác cơ bản",
+      "slidePages": "Mục 2.2",
+      "lessonId": "02-precise-epsilon-delta",
+      "sectionIds": [
+        "sec-2-2-epsilon-delta",
+        "sec-2-2-trig-limits"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-2-3",
+      "topicTitle": "Quy tắc tính giới hạn, khử dạng 0/0, nguyên lý kẹp và hàm đơn điệu",
+      "slidePages": "Mục 2.3",
+      "lessonId": "03-limit-laws-squeeze-monotone",
+      "sectionIds": [
+        "sec-2-3-algebraic-techniques",
+        "sec-2-3-squeeze-monotone"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-2-4",
+      "topicTitle": "Hàm liên tục, phân loại điểm gián đoạn, định lý IVT và Weierstrass",
+      "slidePages": "Mục 2.4",
+      "lessonId": "04-continuity-ivt-weierstrass",
+      "sectionIds": [
+        "sec-2-4-continuity-discontinuity",
+        "sec-2-4-ivt-weierstrass"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-2-5",
+      "topicTitle": "Giới hạn tại vô cùng, tiệm cận ngang, bậc tăng trưởng và số e",
+      "slidePages": "Mục 2.5",
+      "lessonId": "05-limits-at-infinity-number-e",
+      "sectionIds": [
+        "sec-2-5-limits-infinity",
+        "sec-2-5-growth-and-e"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-2-6-2-7",
+      "topicTitle": "Đạo hàm tại một điểm, tính khả vi, tiếp tuyến và vận tốc tức thời",
+      "slidePages": "Mục 2.6–2.7",
+      "lessonId": "06-derivative-tangent-velocity",
+      "sectionIds": [
+        "sec-2-6-derivative-differentiability",
+        "sec-2-7-tangent-velocity-rates"
+      ],
+      "status": "covered"
+    }
+  ],
+  "lessonOrder": [
+    "01-limits-one-sided-infinite",
+    "02-precise-epsilon-delta",
+    "03-limit-laws-squeeze-monotone",
+    "04-continuity-ivt-weierstrass",
+    "05-limits-at-infinity-number-e",
+    "06-derivative-tangent-velocity"
+  ]
+}
