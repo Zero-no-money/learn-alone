@@ -142,5 +142,102 @@
   "examIds": [
     "01-chapter4-uet-exam"
   ],
-  "defaultMode": "scannable"
+  "defaultMode": "scannable",
+  "conceptGraph": {
+    "nodes": [
+      {
+        "id": "vec-space",
+        "label": "Không gian vector V",
+        "lessonId": "01-vector-spaces-subspaces",
+        "sectionId": "sec-4-1-spaces",
+        "x": 150,
+        "y": 115
+      },
+      {
+        "id": "nul-col",
+        "label": "Nul(A) & Col(A)",
+        "lessonId": "01-vector-spaces-subspaces",
+        "sectionId": "sec-4-2-null-col-row-maps",
+        "x": 150,
+        "y": 300
+      },
+      {
+        "id": "basis",
+        "label": "Độc lập TT & Cơ sở",
+        "lessonId": "02-independence-basis-dimension",
+        "sectionId": "sec-4-3-indep-basis",
+        "x": 380,
+        "y": 115
+      },
+      {
+        "id": "rank-nul",
+        "label": "Định lý Hạng - Số chiều",
+        "lessonId": "02-independence-basis-dimension",
+        "sectionId": "sec-4-5-dim-rank",
+        "x": 380,
+        "y": 300
+      },
+      {
+        "id": "coord",
+        "label": "Tọa độ [x]_B",
+        "lessonId": "03-coordinates-change-of-basis",
+        "sectionId": "sec-4-4-coordinates",
+        "x": 605,
+        "y": 115
+      },
+      {
+        "id": "chg-basis",
+        "label": "Ma trận chuyển cơ sở",
+        "lessonId": "03-coordinates-change-of-basis",
+        "sectionId": "sec-4-6-change-basis",
+        "x": 605,
+        "y": 300
+      },
+      {
+        "id": "dsp",
+        "label": "Tín hiệu rời rạc & Z-trans",
+        "lessonId": "04-digital-signal-processing",
+        "sectionId": "sec-4-7-dsp",
+        "x": 490,
+        "y": 405
+      }
+    ],
+    "edges": [
+      {
+        "from": "vec-space",
+        "to": "nul-col",
+        "label": "không gian con"
+      },
+      {
+        "from": "vec-space",
+        "to": "basis",
+        "label": "sinh tối giản"
+      },
+      {
+        "from": "nul-col",
+        "to": "rank-nul",
+        "label": "rank + nullity = n"
+      },
+      {
+        "from": "basis",
+        "to": "rank-nul",
+        "label": "dim(V)"
+      },
+      {
+        "from": "basis",
+        "to": "coord",
+        "label": "duy nhất"
+      },
+      {
+        "from": "coord",
+        "to": "chg-basis",
+        "label": "P_{C←B}"
+      },
+      {
+        "from": "basis",
+        "to": "dsp",
+        "label": "Casorati"
+      }
+    ]
+  }
 }

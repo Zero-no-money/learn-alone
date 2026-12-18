@@ -12,12 +12,16 @@ import {
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
 import { celebrate, mountAmbientSound, mountPomodoro, recordVisit, touchStudyDay } from "./extras.js";
+import { hasValidConceptGraph, openConceptGraphModal } from "./concept_graph.js";
 import { initFloatingTextHighlighter } from "./highlighter.js";
 import { cleanLessonTitle, normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
+import { formatNextReviewBadge, getCardState, makeSrsKey, reviewSrsCard } from "./srs.js";
 import { getSubjectForCourse } from "./subjects.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
+const FOCUS_MODE_KEY = "la_focus_mode_v1";
+const UNLOCKED_CP_KEY = "la_unlocked_checkpoints_v1";
 const MASTERY_CYCLE = ["none", "urgent", "okay", "mastered"];
 const MASTERY_META = {
   none: { label: "Chưa học", short: "Chưa học" },
@@ -44,6 +48,40 @@ function saveMasteryMap(map) {
   }
 }
 
+function loadFocusMode() {
+  try {
+    return localStorage.getItem(FOCUS_MODE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function saveFocusMode(enabled) {
+  try {
+    localStorage.setItem(FOCUS_MODE_KEY, enabled ? "1" : "0");
+  } catch {
+    // ignore
+  }
+}
+
+function loadUnlockedMap() {
+  try {
+    const raw = localStorage.getItem(UNLOCKED_CP_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveUnlockedMap(map) {
+  try {
+    localStorage.setItem(UNLOCKED_CP_KEY, JSON.stringify(map));
+  } catch {
+    // ignore
+  }
+}
+
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
@@ -53,6 +91,8 @@ export async function renderLessonView(
   let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
   let mobileDrawerOpen = false;
   let cramMode = localStorage.getItem("uet_cram_mode") === "1";
+  let focusMode = loadFocusMode();
+  const unlockedCpMap = loadUnlockedMap();
   const isMobileViewport = () => window.matchMedia("(max-width: 960px)").matches;
   let sectionObserver = null;
 
@@ -177,7 +217,7 @@ export async function renderLessonView(
             const isSlide = blk.sourceType === "slide";
             if (isSlide) {
               return `
-                <div class="content-block slide">
+                <div class="content-block slide" data-block-type="${escapeHtml(blk.type || "")}" data-block-title="${escapeHtml(blk.title || "")}">
                   <div class="block-content-wrap md-body">${renderMarkdownHtml(blk.markdown)}</div>
                 </div>
               `;
@@ -358,49 +398,84 @@ export async function renderLessonView(
             </div>`
           : "";
 
-        const recallHtml = (sec.activeRecall || [])
-          .map((ar) => {
-            const rKey = `${lesson.id}::${sec.id}::${ar.id}`;
-            const curStatus = recallStates[rKey] || "";
-            const statusTag =
-              curStatus === "understood"
-                ? `<span class="tag tag-success">${icon("check")} Đã hiểu</span>`
-                : curStatus === "needs_review"
-                ? `<span class="tag tag-danger">${icon("alertCircle")} Đã lưu lỗi sai</span>`
-                : `<span class="tag">Kiểm tra nhanh</span>`;
+        const rawCards =
+          Array.isArray(sec.flashcards) && sec.flashcards.length
+            ? sec.flashcards
+            : Array.isArray(sec.activeRecall)
+            ? sec.activeRecall
+            : [];
 
-            return `
-              <div class="recall-card" data-sec-id="${escapeHtml(sec.id)}" data-recall-id="${escapeHtml(ar.id)}">
-                <div class="recall-header">
-                  <span style="display:inline-flex;align-items:center;gap:6px;">${icon("sparkles")} Kiểm tra hiểu bài</span>
-                  <span class="recall-status-slot">${statusTag}</span>
-                </div>
-                <div class="md-body" style="margin-bottom:10px;">${renderMarkdownHtml(ar.question)}</div>
-                <div class="recall-actions-bar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <button class="btn btn-secondary btn-xs btn-open-recall" type="button">Tự trả lời &amp; xem đáp án</button>
-                  ${ar.hint ? `<button class="btn btn-ghost btn-xs btn-show-hint" type="button">Gợi ý</button>` : ""}
-                </div>
-                ${ar.hint ? `<div class="recall-hint hidden" style="margin-top:8px;font-size:0.84rem;color:var(--text-muted);">${renderMarkdownHtml(ar.hint)}</div>` : ""}
-                <div class="recall-work hidden" style="margin-top:10px;">
-                  <textarea class="recall-thought" rows="2" placeholder="Ghi nhanh ý chính của bạn trước khi mở đáp án..."></textarea>
-                  <div style="margin-top:8px;">
-                    <button class="btn btn-primary btn-xs btn-reveal-recall" type="button">Hiện đáp án chuẩn</button>
-                  </div>
-                </div>
-                <div class="recall-answer hidden" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border-strong);">
-                  <div class="md-body">${renderMarkdownHtml(ar.answerMarkdown)}</div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-                    <button class="btn btn-success btn-xs btn-mark-recall" data-status="understood" type="button">${icon("check")} Đã hiểu vững</button>
-                    <button class="btn btn-danger btn-xs btn-mark-recall" data-status="needs_review" type="button">${icon("alertCircle")} Lưu Sổ lỗi sai</button>
-                  </div>
-                </div>
+        const recallHtml = rawCards.length
+          ? `<div class="srs-deck" data-sec-id="${escapeHtml(sec.id)}">
+              <div class="srs-deck-head">
+                <span class="srs-deck-title">${icon("sparkles")} <span>Thẻ ghi nhớ cuối mục (Ôn tập ngắt quãng)</span></span>
+                <span class="srs-deck-count">${rawCards.length} thẻ lật</span>
               </div>
-            `;
-          })
-          .join("");
+              <div class="srs-cards-grid">
+                ${rawCards
+                  .map((ar, cardIdx) => {
+                    const cardId = ar.id || `fc-${cardIdx}`;
+                    const srsKey = makeSrsKey(courseId, lesson.id, sec.id, cardId);
+                    const srsState = getCardState(srsKey);
+                    const rKey = `${lesson.id}::${sec.id}::${cardId}`;
+                    const legacyStatus = recallStates[rKey] || "";
+                    const badgeText = srsState
+                      ? formatNextReviewBadge(srsState)
+                      : legacyStatus === "understood"
+                      ? "Đã hiểu"
+                      : legacyStatus === "needs_review"
+                      ? "Cần ôn lại"
+                      : "Chưa ôn tập";
+                    const badgeCls =
+                      srsState?.lastRating === "easy" || (!srsState && legacyStatus === "understood")
+                        ? "is-easy"
+                        : srsState?.lastRating === "forgot" || (!srsState && legacyStatus === "needs_review")
+                        ? "is-forgot"
+                        : srsState?.lastRating === "hard"
+                        ? "is-hard"
+                        : "";
+                    const answerMd = ar.answerMarkdown || ar.answer || "";
+                    return `
+                      <div class="srs-flip-card"
+                           data-sec-id="${escapeHtml(sec.id)}"
+                           data-recall-id="${escapeHtml(cardId)}"
+                           data-srs-key="${escapeHtml(srsKey)}">
+                        <div class="srs-card-face srs-front">
+                          <div class="srs-card-top">
+                            <span class="srs-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
+                            ${ar.hint ? `<button type="button" class="btn btn-ghost btn-xs srs-hint-btn">Gợi ý</button>` : ""}
+                          </div>
+                          <div class="srs-question md-body">${renderMarkdownHtml(ar.question || "")}</div>
+                          ${ar.hint ? `<div class="srs-hint-box hidden md-body">${renderMarkdownHtml(ar.hint)}</div>` : ""}
+                          <div class="srs-front-foot">
+                            <button type="button" class="btn btn-secondary btn-xs srs-flip-btn">🔄 Lật xem đáp án</button>
+                          </div>
+                        </div>
+                        <div class="srs-card-face srs-back hidden">
+                          <div class="srs-card-top">
+                            <span class="srs-answer-kicker">Đáp án cốt lõi</span>
+                            <button type="button" class="btn btn-ghost btn-xs srs-flip-back-btn">↺ Mặt trước</button>
+                          </div>
+                          <div class="srs-answer md-body">${renderMarkdownHtml(answerMd)}</div>
+                          <div class="srs-rate-prompt">Bạn nhớ kiến thức này ở mức nào?</div>
+                          <div class="srs-rate-bar">
+                            <button type="button" class="srs-rate-btn rate-forgot" data-rating="forgot">Quên</button>
+                            <button type="button" class="srs-rate-btn rate-hard" data-rating="hard">Nhớ mang máng</button>
+                            <button type="button" class="srs-rate-btn rate-easy" data-rating="easy">Thuộc lòng</button>
+                          </div>
+                        </div>
+                      </div>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : "";
+
+        const feynmanMapAttr = sec.feynmanIntuitions ? escapeHtml(JSON.stringify(sec.feynmanIntuitions)) : "";
+        const feynmanSingleAttr = sec.feynmanIntuition ? escapeHtml(sec.feynmanIntuition) : "";
 
         return `
-          <section class="section-card" id="sec-${escapeHtml(sec.id)}" data-sec-id="${escapeHtml(sec.id)}">
+          <section class="section-card" id="sec-${escapeHtml(sec.id)}" data-sec-id="${escapeHtml(sec.id)}" data-feynman-map="${feynmanMapAttr}" data-feynman-single="${feynmanSingleAttr}">
             <div class="section-header">
               <h2>${escapeHtml(sec.title)}</h2>
               <button type="button" class="complete-btn ${isDone ? "is-done" : ""}" data-sec-id="${escapeHtml(sec.id)}" aria-pressed="${isDone}">
@@ -521,7 +596,7 @@ export async function renderLessonView(
     const isDarkTheme = document.documentElement.getAttribute("data-theme") !== "light";
 
     root.innerHTML = `
-      <div id="lesson-workspace" class="lesson-workspace ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${cramMode ? "cram-mode" : ""}">
+      <div id="lesson-workspace" class="lesson-workspace ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${cramMode ? "cram-mode" : ""} ${focusMode ? "focus-mode-on" : ""}">
         <header class="lesson-topbar">
           <div class="lesson-topbar-inner">
             <div class="lesson-topbar-left">
@@ -543,6 +618,12 @@ export async function renderLessonView(
             <div class="lesson-topbar-right">
               <button type="button" class="search-trigger-btn lesson-search-btn" data-open-search="1" title="Tìm kiếm nhanh (Ctrl+K)">
                 ${icon("search")} <span class="search-btn-text">Tìm kiếm</span> <kbd>Ctrl K</kbd>
+              </button>
+
+              <button type="button" id="btn-focus-mode" class="btn btn-ghost btn-xs lesson-focus-btn ${focusMode ? "is-active" : ""}"
+                      title="Chế độ Tập trung (Mathigon): hoàn thành kiểm tra nhanh ở Khối 1 để mở khóa các khối tiếp theo"
+                      aria-pressed="${focusMode}">
+                <span>🎯 Tập trung</span>
               </button>
 
               <button type="button" id="btn-toggle-highlighter" class="btn btn-ghost btn-xs lesson-highlighter-btn"
@@ -589,10 +670,19 @@ export async function renderLessonView(
                   <button type="button" class="sb-filter-chip" data-filter-state="mastered"><i class="m-dot m-mastered"></i>Vững</button>
                 </div>
               </div>
-              <a class="sb-mistakes-btn" href="#/mistakes?courseId=${encodeURIComponent(courseId)}" title="Mở Sổ lỗi sai của môn học">
-                <span class="sb-mistakes-btn-left">${icon("alertCircle")} <span>Sổ lỗi sai</span></span>
-                <span id="sb-mistakes-badge" class="sb-mistakes-badge ${openCourseMistakesCount > 0 ? "" : "hidden"}">${openCourseMistakesCount}</span>
-              </a>
+              <div class="sb-tools-row">
+                <a class="sb-mistakes-btn" href="#/mistakes?courseId=${encodeURIComponent(courseId)}" title="Mở Sổ lỗi sai của môn học">
+                  <span class="sb-mistakes-btn-left">${icon("alertCircle")} <span>Sổ lỗi sai</span></span>
+                  <span id="sb-mistakes-badge" class="sb-mistakes-badge ${openCourseMistakesCount > 0 ? "" : "hidden"}">${openCourseMistakesCount}</span>
+                </a>
+                ${
+                  hasValidConceptGraph(course)
+                    ? `<button type="button" id="btn-open-concept-graph" class="sb-graph-btn" title="Mở bản đồ liên kết kiến thức giữa các bài">
+                         ${icon("network")} <span>🕸️ Bản đồ liên kết</span>
+                       </button>`
+                    : ""
+                }
+              </div>
               <div class="sb-list">${sidebarLessonsHtml}</div>
               <div id="sb-filter-empty" class="sb-filter-empty hidden">
                 <span>Không có mục nào ở mức này.</span>
@@ -1104,63 +1194,252 @@ export async function renderLessonView(
     };
     window.addEventListener("uet:pintrap", handlePinTrap);
 
-    // Active Recall progressive reveal
+    // Concept Graph Modal (Obsidian style)
+    root.querySelector("#btn-open-concept-graph")?.addEventListener("click", () => {
+      if (mobileDrawerOpen) setMobileDrawerOpen(false);
+      openConceptGraphModal({
+        course,
+        currentLessonId: lesson.id,
+        currentSectionId: activeSectionId,
+        onNavigate: (lid, sid) => {
+          window.location.hash = `#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(lid)}${
+            sid ? `?section=${encodeURIComponent(sid)}` : ""
+          }`;
+        },
+      });
+    });
+
+    // Mathigon Interactive Checkpoints & Focus Mode
     const secById = Object.fromEntries((lesson.sections || []).map((s) => [s.id, s]));
-    root.querySelectorAll(".recall-card").forEach((card) => {
-      card.querySelector(".btn-show-hint")?.addEventListener("click", () => {
-        card.querySelector(".recall-hint")?.classList.toggle("hidden");
+    const checkpointControllers = [];
+
+    const setupCheckpointGate = (coreCard, cp, cpKey, targets) => {
+      if (!coreCard || !cp || !Array.isArray(cp.options) || cp.options.length < 2) return;
+      const gate = document.createElement("div");
+      gate.className = "checkpoint-gate";
+      const isAlreadyUnlocked = Boolean(unlockedCpMap[cpKey]);
+      if (isAlreadyUnlocked) gate.classList.add("is-unlocked");
+
+      gate.innerHTML = `
+        <div class="checkpoint-head">
+          <span class="checkpoint-kicker">🎯 Điểm kiểm tra mở khóa kiến thức</span>
+          <span class="checkpoint-status">${isAlreadyUnlocked ? "Đã mở khóa ✓" : "Chọn đáp án đúng để mở Khối 2–4"}</span>
+        </div>
+        <div class="checkpoint-question md-body">${renderMarkdownHtml(cp.question || "")}</div>
+        <div class="checkpoint-options">
+          ${cp.options
+            .map(
+              (opt, idx) =>
+                `<button type="button" class="checkpoint-opt${isAlreadyUnlocked && idx === cp.correctIndex ? " is-correct" : ""}" data-cp-idx="${idx}">
+                   <span class="cp-opt-letter">${String.fromCharCode(65 + idx)}</span>
+                   <span class="cp-opt-text">${renderMarkdownHtml(opt).replace(/^<p>|<\/p>\s*$/g, "")}</span>
+                 </button>`
+            )
+            .join("")}
+        </div>
+        <div class="checkpoint-feedback${isAlreadyUnlocked && cp.explanation ? " is-ok" : " hidden"}">
+          ${isAlreadyUnlocked && cp.explanation ? renderMarkdownHtml(cp.explanation).replace(/^<p>|<\/p>\s*$/g, "") : ""}
+        </div>
+      `;
+      coreCard.appendChild(gate);
+
+      if (typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(gate, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        } catch {
+          // ignore KaTeX error
+        }
+      }
+
+      const applyLockState = () => {
+        const unlocked = Boolean(unlockedCpMap[cpKey]);
+        const shouldLock = focusMode && !unlocked;
+        targets.forEach((el) => el.classList.toggle("focus-locked", shouldLock));
+        gate.classList.toggle("hidden", !focusMode);
+        gate.classList.toggle("is-unlocked", unlocked);
+      };
+      applyLockState();
+      checkpointControllers.push(applyLockState);
+
+      const fbEl = gate.querySelector(".checkpoint-feedback");
+      const statusEl = gate.querySelector(".checkpoint-status");
+      gate.querySelectorAll(".checkpoint-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.cpIdx);
+          const isOk = picked === Number(cp.correctIndex);
+          gate.querySelectorAll(".checkpoint-opt").forEach((b) => b.classList.remove("is-wrong"));
+          if (isOk) {
+            btn.classList.add("is-correct");
+            unlockedCpMap[cpKey] = true;
+            saveUnlockedMap(unlockedCpMap);
+            if (statusEl) statusEl.textContent = "Đã mở khóa ✓";
+            if (fbEl) {
+              fbEl.classList.remove("hidden", "is-err");
+              fbEl.classList.add("is-ok");
+              fbEl.innerHTML = cp.explanation
+                ? renderMarkdownHtml(cp.explanation).replace(/^<p>|<\/p>\s*$/g, "")
+                : "Chính xác! Các khối bên dưới đã được mở khóa.";
+              if (typeof window.renderMathInElement === "function") {
+                try {
+                  window.renderMathInElement(fbEl, {
+                    delimiters: [
+                      { left: "$$", right: "$$", display: true },
+                      { left: "$", right: "$", display: false },
+                    ],
+                    throwOnError: false,
+                  });
+                } catch {
+                  // ignore
+                }
+              }
+            }
+            applyLockState();
+            showToast("Đã mở khóa kiến thức tiếp theo!");
+          } else {
+            btn.classList.add("is-wrong");
+            if (fbEl) {
+              fbEl.classList.remove("hidden", "is-ok");
+              fbEl.classList.add("is-err");
+              fbEl.textContent = "Chưa đúng rồi — đọc lại Khối 1 rồi chọn lại nhé!";
+            }
+          }
+        });
       });
-      card.querySelector(".btn-open-recall")?.addEventListener("click", (e) => {
-        e.currentTarget.classList.add("hidden");
-        card.querySelector(".recall-work")?.classList.remove("hidden");
+    };
+
+    root.querySelectorAll(".section-card[data-sec-id]").forEach((secEl) => {
+      const secId = secEl.dataset.secId;
+      const sec = secById[secId];
+      if (!sec) return;
+      const topicGroups = Array.from(secEl.querySelectorAll(".topic-group"));
+      if (topicGroups.length && sec.checkpoints && typeof sec.checkpoints === "object") {
+        topicGroups.forEach((grp, gIdx) => {
+          const core = grp.querySelector(":scope > .block-core");
+          const tTitle = core?.dataset.topicTitle || "";
+          const cp = sec.checkpoints[tTitle] || (gIdx === 0 ? sec.checkpoints.default : null);
+          if (!core || !cp) return;
+          const targets = Array.from(grp.querySelectorAll(":scope > .block-algo, :scope > .block-example, :scope > .block-warning"));
+          const cpKey = `${courseId}::${lesson.id}::${secId}::${tTitle || gIdx}`;
+          setupCheckpointGate(core, cp, cpKey, targets);
+        });
+      } else if (sec.checkpoint && typeof sec.checkpoint === "object") {
+        const firstCore = secEl.querySelector(".block-core");
+        if (firstCore) {
+          const targets = Array.from(
+            secEl.querySelectorAll(".content-block[data-block-type='algorithm'], .content-block[data-block-type='example'], .content-block[data-block-type='pitfall'], .diagram-card")
+          );
+          const cpKey = `${courseId}::${lesson.id}::${secId}::main`;
+          setupCheckpointGate(firstCore, sec.checkpoint, cpKey, targets);
+        }
+      }
+    });
+
+    const focusBtn = root.querySelector("#btn-focus-mode");
+    focusBtn?.addEventListener("click", () => {
+      focusMode = !focusMode;
+      saveFocusMode(focusMode);
+      focusBtn.classList.toggle("is-active", focusMode);
+      focusBtn.setAttribute("aria-pressed", String(focusMode));
+      workspace?.classList.toggle("focus-mode-on", focusMode);
+      checkpointControllers.forEach((fn) => fn());
+      if (focusMode && !checkpointControllers.length) {
+        showToast("Mục này chưa có điểm kiểm tra khóa — bạn vẫn có thể đọc liền mạch bình thường.");
+      } else if (focusMode) {
+        showToast("Đã bật Chế độ Tập trung — trả lời câu kiểm tra ở Khối 1 để mở khóa Khối 2–4.");
+      }
+    });
+
+    // Inline Spaced Repetition Flip Cards (Quantum Country style)
+    root.querySelectorAll(".srs-flip-card").forEach((card) => {
+      const front = card.querySelector(".srs-front");
+      const back = card.querySelector(".srs-back");
+      const flipToBack = () => {
+        front?.classList.add("hidden");
+        back?.classList.remove("hidden");
+        card.classList.add("is-flipped");
+      };
+      const flipToFront = () => {
+        back?.classList.add("hidden");
+        front?.classList.remove("hidden");
+        card.classList.remove("is-flipped");
+      };
+
+      card.querySelector(".srs-hint-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        card.querySelector(".srs-hint-box")?.classList.toggle("hidden");
       });
-      card.querySelector(".btn-reveal-recall")?.addEventListener("click", (e) => {
-        e.currentTarget.classList.add("hidden");
-        card.querySelector(".recall-answer")?.classList.remove("hidden");
+      card.querySelector(".srs-flip-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        flipToBack();
+      });
+      card.querySelector(".srs-flip-back-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        flipToFront();
+      });
+      front?.addEventListener("click", (e) => {
+        if (e.target.closest("button, a")) return;
+        flipToBack();
       });
 
-      card.querySelectorAll(".btn-mark-recall").forEach((btn) => {
+      card.querySelectorAll(".srs-rate-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
+          const rating = btn.dataset.rating;
           const secId = card.dataset.secId;
           const recallId = card.dataset.recallId;
-          const status = btn.dataset.status;
           const sec = secById[secId];
-          const ar = (sec?.activeRecall || []).find((x) => x.id === recallId);
-          const thought = card.querySelector(".recall-thought")?.value?.trim() || "";
-          const markBtns = card.querySelectorAll(".btn-mark-recall");
-          markBtns.forEach((b) => (b.disabled = true));
-          try {
-            await api.recordActiveRecall({
-              courseId,
-              lessonId: lesson.id,
-              sectionId: secId,
-              recallId,
-              status,
-              questionText: ar?.question || "",
-              answerMarkdown: ar?.answerMarkdown || "",
-              conceptTags: ar?.conceptTags || sec?.conceptTags || [],
-              note: thought ? `Ghi chú lúc tự kiểm tra: ${thought}` : "",
-            });
-            recallStates[`${lesson.id}::${secId}::${recallId}`] = status;
-            const slot = card.querySelector(".recall-status-slot");
-            if (slot) {
-              slot.innerHTML =
-                status === "understood"
-                  ? `<span class="tag tag-success">${icon("check")} Đã hiểu</span>`
-                  : `<span class="tag tag-danger">${icon("alertCircle")} Đã lưu lỗi sai</span>`;
-            }
-            await refreshMistakeBadge();
-            await refreshSidebarMistakeCount();
-            showToast(
-              status === "needs_review"
-                ? "Đã lưu vào Sổ lỗi sai & cập nhật weak-topics.json"
-                : "Đã ghi nhận hiểu vững mục này"
-            );
-          } catch (e) {
-            showToast(`Lỗi lưu Active Recall: ${e.message}`);
-          } finally {
-            markBtns.forEach((b) => (b.disabled = false));
+          const ar =
+            (sec?.flashcards || []).find((x, i) => (x.id || `fc-${i}`) === recallId) ||
+            (sec?.activeRecall || []).find((x, i) => (x.id || `fc-${i}`) === recallId);
+
+          const res = reviewSrsCard({
+            courseId,
+            lessonId: lesson.id,
+            sectionId: secId,
+            cardId: recallId,
+            title: sec?.title || lesson.title,
+            question: ar?.question || "",
+            rating,
+          });
+
+          const badge = card.querySelector(".srs-badge");
+          if (badge) {
+            badge.textContent = res.badgeLabel;
+            badge.classList.remove("is-forgot", "is-hard", "is-easy");
+            badge.classList.add(`is-${rating}`);
           }
+
+          if (rating === "forgot" || rating === "easy") {
+            try {
+              await api.recordActiveRecall({
+                courseId,
+                lessonId: lesson.id,
+                sectionId: secId,
+                recallId,
+                status: rating === "forgot" ? "needs_review" : "understood",
+                questionText: ar?.question || "",
+                answerMarkdown: ar?.answerMarkdown || ar?.answer || "",
+                conceptTags: ar?.conceptTags || sec?.conceptTags || [],
+                note: rating === "forgot" ? "Đánh dấu Quên trên thẻ ghi nhớ" : "",
+              });
+              await refreshMistakeBadge();
+              await refreshSidebarMistakeCount();
+            } catch {
+              // ignore offline sync errors
+            }
+          }
+
+          flipToFront();
+          showToast(
+            rating === "forgot"
+              ? "Đã đặt lịch ôn lại ngay hôm nay & lưu vào Sổ lỗi sai"
+              : `Đã lưu lịch ôn: ${res.badgeLabel}`
+          );
         });
       });
     });

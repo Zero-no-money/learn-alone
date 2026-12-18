@@ -13,7 +13,12 @@
     {
       "id": "sec-5-3-diag",
       "title": "5.3. Chéo hóa ma trận ($A = PDP^{-1}$) & Tính lũy thừa $A^k$",
-      "conceptTags": ["diagonalization", "geometric-multiplicity", "matrix-powers", "simultaneous-diagonalization"],
+      "conceptTags": [
+        "diagonalization",
+        "geometric-multiplicity",
+        "matrix-powers",
+        "simultaneous-diagonalization"
+      ],
       "blocks": [
         {
           "id": "b-5-3-slide",
@@ -25,7 +30,10 @@
         {
           "id": "b-5-3-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-friedberg", "ref-mit1806"],
+          "referenceIds": [
+            "ref-friedberg",
+            "ref-mit1806"
+          ],
           "markdown": "### Ví dụ hoàn chỉnh tính $A^{2025}$ (Slide tr. 66 Câu 1)\n\nCho $A = \\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix}$.\n1. $\\chi_A(\\lambda) = (\\lambda - 4)(\\lambda + 1) + 6 = \\lambda^2 - 3\\lambda + 2 = (\\lambda - 1)(\\lambda - 2) \\implies \\lambda_1 = 1, \\lambda_2 = 2$.\n2. Vector riêng: với $\\lambda_1 = 1$, $(A - I)\\mathbf{x} = \\mathbf{0} \\implies \\mathbf{p}_1 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$; với $\\lambda_2 = 2$, $(A - 2I)\\mathbf{x} = \\mathbf{0} \\implies \\mathbf{p}_2 = \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}$.\n3. Lập $P = \\begin{bmatrix} 1 & 3 \\\\ 1 & 2 \\end{bmatrix} \\implies P^{-1} = -\\begin{bmatrix} 2 & -3 \\\\ -1 & 1 \\end{bmatrix} = \\begin{bmatrix} -2 & 3 \\\\ 1 & -1 \\end{bmatrix}$, $D = \\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}$.\n4. Suy ra:\n$$A^{2025} = PD^{2025}P^{-1} = \\begin{bmatrix} 1 & 3 \\\\ 1 & 2 \\end{bmatrix} \\begin{bmatrix} 1 & 0 \\\\ 0 & 2^{2025} \\end{bmatrix} \\begin{bmatrix} -2 & 3 \\\\ 1 & -1 \\end{bmatrix} = \\begin{bmatrix} 3\\cdot 2^{2025} - 2 & 3 - 3\\cdot 2^{2025} \\\\ 2\\cdot 2^{2025} - 2 & 3 - 2\\cdot 2^{2025} \\end{bmatrix}$$\n*(Mẹo kiểm tra nhanh: thay $k = 1$ được $\\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix} = A$ — chuẩn 100%!)*\n\n### Ý tưởng chứng minh bài sao `**` (BT Mục 2 Câu 8 tr. 2)\n\n**Định lý đồng thời chéo hóa:** Hai ma trận $A, B$ cùng cấp chéo hóa được có chung ma trận chéo hóa $P$ $\\iff AB = BA$.\n- **Chiều ($\\Rightarrow$):** Nếu $A = PD_1P^{-1}$ và $B = PD_2P^{-1}$ thì $AB = PD_1D_2P^{-1} = PD_2D_1P^{-1} = BA$ (do 2 ma trận đường chéo luôn giao hoán).\n- **Chiều ($\\Leftarrow$):** Nếu $AB = BA$, với mỗi không gian riêng $E_\\lambda(A)$ và $\\mathbf{v} \\in E_\\lambda(A)$, ta có $A(B\\mathbf{v}) = B(A\\mathbf{v}) = \\lambda (B\\mathbf{v})$, nên $E_\\lambda(A)$ là không gian con $B$-bất biến. Hạn chế của $B$ trên mỗi $E_\\lambda(A)$ vẫn chéo hóa được, nên mỗi $E_\\lambda(A)$ có một cơ sở gồm các vector riêng chung của cả $A$ và $B$; ghép lại cho ta cơ sở chung của $\\mathbb{R}^n$."
         }
       ],
@@ -40,14 +48,37 @@
           "question": "(Slide tr. 66 Câu 3) Cho ma trận $A$ cỡ $4 \\times 4$ có đúng 3 giá trị riêng phân biệt là $5, 3, -2$ và biết $\\dim E_3(A) = 2$. Hỏi $A$ có chéo hóa được không? Giải thích chặt chẽ.",
           "hint": "Dùng bất đẳng thức $1 \\le \\dim E_\\lambda(A) \\le m_a(\\lambda)$ và tổng số chiều các không gian riêng.",
           "answerMarkdown": "**CÓ, $A$ chéo hóa được.**\n- Vì mỗi giá trị riêng có bội hình học ít nhất bằng 1, ta có $\\dim E_5(A) \\ge 1$, $\\dim E_{-2}(A) \\ge 1$ và giả thiết cho $\\dim E_3(A) = 2$.\n- Tổng số chiều $\\dim E_5 + \\dim E_3 + \\dim E_{-2} \\ge 1 + 2 + 1 = 4$. Mặt khác tổng này không vượt quá cấp ma trận $n = 4$.\n- Suy ra $\\sum \\dim E_{\\lambda_k}(A) = 4 = n$. Theo Định lý 6, $A$ chéo hóa được.",
-          "conceptTags": ["diagonalization", "geometric-multiplicity"]
+          "conceptTags": [
+            "diagonalization",
+            "geometric-multiplicity"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "default": "Chéo hóa $A = PDP^{-1}$ chính là chiến lược **Đổi hệ tọa độ sang các trục riêng** ($P$), co giãn độc lập từng trục theo đường chéo $D$, rồi đổi ngược lại ($P^{-1}$). Nhờ vậy tính $A^{100}$ chỉ tốn 3 phép nhân ma trận thay vì 100 lần!"
+      },
+      "checkpoints": {
+        "default": {
+          "question": "Điều kiện CẦN VÀ ĐỦ để ma trận vuông $A$ cỡ $n \\times n$ chéo hóa được là gì?",
+          "options": [
+            "Tổng số chiều các không gian riêng (tổng bội hình học) bằng $n$",
+            "$A$ phải khả nghịch ($\\det(A) \\ne 0$)",
+            "$A$ có đúng 1 giá trị riêng bội $n$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chính xác! Ma trận $A$ chéo hóa được khi và chỉ khi có đủ $n$ vector riêng độc lập tuyến tính (mọi bội hình học bằng bội đại số)."
+        }
+      }
     },
     {
       "id": "sec-5-4-linmap",
       "title": "5.4. Ma trận ánh xạ tuyến tính, Chuyển cơ sở & Dạng chuẩn Jordan",
-      "conceptTags": ["linear-transformation-matrix", "change-of-basis", "matrix-similarity", "jordan-form"],
+      "conceptTags": [
+        "linear-transformation-matrix",
+        "change-of-basis",
+        "matrix-similarity",
+        "jordan-form"
+      ],
       "blocks": [
         {
           "id": "b-5-4-slide",
@@ -59,7 +90,10 @@
         {
           "id": "b-5-4-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "referenceIds": [
+            "ref-lay",
+            "ref-mit1806"
+          ],
           "markdown": "### Mẹo không bao giờ nhầm chiều ma trận chuyển cơ sở $P$ (BT Mục 4 Câu 2–7)\n\nSinh viên rất hay lộn giữa $P$ và $P^{-1}$ khi gặp bài 2 cơ sở đều không chuẩn tắc $B$ và $B'$. Hãy nhớ **1 quy tắc duy nhất**:\n\n1. Viết $B = [\\mathbf{b}_1\\ \\dots\\ \\mathbf{b}_n]$ và $B' = [\\mathbf{b}'_1\\ \\dots\\ \\mathbf{b}'_n]$ dưới dạng ma trận cột (trong cơ sở chuẩn tắc).\n2. Vì $B [\\mathbf{v}]_B = \\mathbf{v} = B' [\\mathbf{v}]_{B'}$, ta suy ra ngay:\n   $$[\\mathbf{v}]_B = \\underbrace{(B^{-1} B')}_{P} [\\mathbf{v}]_{B'} \\implies P = B^{-1} B'$$\n   (Cách tìm bằng khử Gauss-Jordan cực gọn: biến đổi sơ cấp theo hàng $\\begin{bmatrix} B & B' \\end{bmatrix} \\longrightarrow \\begin{bmatrix} I & P \\end{bmatrix}$!)\n3. Khi $B$ là cơ sở chính tắc ($B = I$) thì $P = B'$ chính là ma trận ghép trực tiếp các cột của $B'$.\n4. Kiểm tra chéo (BT Mục 4 Câu 2d): tính $[T(\\mathbf{v})]_{B'}$ bằng 2 cách $A'[\\mathbf{v}]_{B'}$ và $P^{-1}[T(\\mathbf{v})]_B$ phải cho kết quả khớp tuyệt đối."
         }
       ],
@@ -83,14 +117,36 @@
           "question": "Cho hai cơ sở bất kỳ $B$ và $B'$ của $\\mathbb{R}^n$, với $A = [T]_B$. Nếu $P$ là ma trận chuyển từ $B'$ sang $B$ (tức $[\\mathbf{v}]_B = P[\\mathbf{v}]_{B'}$), hãy viết công thức tìm $P$ từ hai ma trận cột $B, B'$ và công thức tìm $A' = [T]_{B'}$.",
           "hint": "Xuất phát từ đẳng thức $B[\\mathbf{v}]_B = B'[\\mathbf{v}]_{B'}$ và $[T(\\mathbf{v})]_{B'} = P^{-1}[T(\\mathbf{v})]_B$.",
           "answerMarkdown": "- Ma trận chuyển cơ sở từ $B'$ sang $B$: **$P = B^{-1}B'$** (tìm bằng khử $[B \\mid B'] \\to [I \\mid P]$).\n- Ma trận của $T$ trong cơ sở $B'$: **$A' = P^{-1}AP$**.",
-          "conceptTags": ["change-of-basis", "linear-transformation-matrix"]
+          "conceptTags": [
+            "change-of-basis",
+            "linear-transformation-matrix"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "default": "Một ánh xạ tuyến tính là phép biến hình trừu tượng; khi chọn đúng cơ sở gồm toàn vector riêng, ma trận biểu diễn trở nên **tối giản dạng đường chéo** giúp máy tính xử lý đồ họa 3D và giải hệ vi phân nhanh gấp bội."
+      },
+      "checkpoints": {
+        "default": {
+          "question": "Khi chuyển cơ sở từ $B$ sang cơ sở mới $C$, ma trận biểu diễn phép biến đổi tuyến tính $T$ thay đổi theo công thức nào?",
+          "options": [
+            "$[T]_C = P^{-1}[T]_B P$ (hai ma trận đồng dạng)",
+            "$[T]_C = [T]_B$ (không đổi giá trị các phần tử)",
+            "$[T]_C = [T]_B + P$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chuẩn! Biểu diễn dưới hai cơ sở khác nhau tạo ra hai ma trận đồng dạng nên luôn bảo toàn trị riêng."
+        }
+      }
     }
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Chéo hóa & Chuyển cơ sở",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Bội đại số ($m_a$) vs. Bội hình học ($m_g$)**",

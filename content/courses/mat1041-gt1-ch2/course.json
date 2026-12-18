@@ -131,5 +131,110 @@
     "04-continuity-ivt-weierstrass",
     "05-limits-at-infinity-number-e",
     "06-derivative-tangent-velocity"
-  ]
+  ],
+  "conceptGraph": {
+    "nodes": [
+      {
+        "id": "lim-1p",
+        "label": "Giới hạn một phía",
+        "lessonId": "01-limits-one-sided-infinite",
+        "sectionId": "sec-2-1-limit-one-sided",
+        "x": 140,
+        "y": 95
+      },
+      {
+        "id": "lim-inf",
+        "label": "Tiệm cận đứng (±∞)",
+        "lessonId": "01-limits-one-sided-infinite",
+        "sectionId": "sec-2-1-infinite-limits",
+        "x": 140,
+        "y": 245
+      },
+      {
+        "id": "ed",
+        "label": "Định nghĩa ε–δ",
+        "lessonId": "02-precise-epsilon-delta",
+        "sectionId": "sec-2-2-epsilon-delta",
+        "x": 370,
+        "y": 95
+      },
+      {
+        "id": "squeeze",
+        "label": "Nguyên lý Kẹp",
+        "lessonId": "03-limit-laws-squeeze-monotone",
+        "sectionId": "sec-2-3-squeeze-monotone",
+        "x": 370,
+        "y": 245
+      },
+      {
+        "id": "cont",
+        "label": "Liên tục & Gián đoạn",
+        "lessonId": "04-continuity-ivt-weierstrass",
+        "sectionId": "sec-2-4-continuity-discontinuity",
+        "x": 600,
+        "y": 95
+      },
+      {
+        "id": "ivt",
+        "label": "Định lý IVT & Weierstrass",
+        "lessonId": "04-continuity-ivt-weierstrass",
+        "sectionId": "sec-2-4-ivt-weierstrass",
+        "x": 600,
+        "y": 245
+      },
+      {
+        "id": "num-e",
+        "label": "Số e & Dạng 1^∞",
+        "lessonId": "05-limits-at-infinity-number-e",
+        "sectionId": "sec-2-5-growth-and-e",
+        "x": 265,
+        "y": 385
+      },
+      {
+        "id": "deriv",
+        "label": "Đạo hàm & Khả vi",
+        "lessonId": "06-derivative-tangent-velocity",
+        "sectionId": "sec-2-6-derivative-differentiability",
+        "x": 510,
+        "y": 385
+      }
+    ],
+    "edges": [
+      {
+        "from": "lim-1p",
+        "to": "lim-inf",
+        "label": "mẫu → 0"
+      },
+      {
+        "from": "lim-1p",
+        "to": "ed",
+        "label": "chặt chẽ hóa"
+      },
+      {
+        "from": "ed",
+        "to": "squeeze",
+        "label": "kẹp sin θ / θ"
+      },
+      {
+        "from": "lim-1p",
+        "to": "cont",
+        "label": "lim = f(a)"
+      },
+      {
+        "from": "cont",
+        "to": "ivt",
+        "label": "trên [a, b]"
+      },
+      {
+        "from": "lim-inf",
+        "to": "num-e",
+        "label": "x → ±∞"
+      },
+      {
+        "from": "cont",
+        "to": "deriv",
+        "label": "khả vi ⇒ liên tục"
+      }
+    ]
+  }
 }

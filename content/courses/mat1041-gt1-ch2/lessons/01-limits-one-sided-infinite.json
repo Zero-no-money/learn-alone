@@ -112,7 +112,18 @@
           "question": "Tính $\\lim_{x \\to 3^-} \\frac{|x - 3|}{x^2 - 9}$.",
           "answerMarkdown": "Với $x < 3$, $|x - 3| = -(x - 3)$, nên biểu thức bằng $\\frac{-(x-3)}{(x-3)(x+3)} = -\\frac{1}{x+3} \\xrightarrow{x \\to 3^-} -\\frac{1}{6}$."
         }
-      ]
+      ],
+      "feynmanIntuition": "Giới hạn $\\lim_{x \\to a} f(x) = L$ giống như dự đoán **vị trí bạn sẽ chạm tới ngay sát vạch đích $a$** từ cả hai hướng trái và phải — kể cả khi ngay tại đúng vạch $a$ mặt đường bị đục lỗ hay thay bằng giá trị khác. Trong Khoa học Máy tính, kiểm tra giới hạn trái/phải giúp phát hiện điểm nhảy bậc (discontinuity) trong tín hiệu số và phân nhánh hàm.",
+      "checkpoint": {
+        "question": "Nếu $\\lim_{x \\to 2^-} f(x) = 4$, $\\lim_{x \\to 2^+} f(x) = 4$, nhưng $f(2) = 10$, kết luận nào đúng?",
+        "options": [
+          "Tồn tại $\\lim_{x \\to 2} f(x) = 4$ (không phụ thuộc $f(2)$)",
+          "$\\lim_{x \\to 2} f(x) = 10$",
+          "Không tồn tại $\\lim_{x \\to 2} f(x)$ vì $4 \\ne 10$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Đúng! Giới hạn chỉ xét $x \\ne 2$ quanh điểm $2$: hai phía trái và phải cùng tiến về $4$ nên $\\lim_{x\\to 2} f(x) = 4$."
+      }
     },
     {
       "id": "sec-2-1-infinite-limits",
@@ -208,7 +219,18 @@
           "question": "Tính $\\lim_{x \\to 3^+} \\frac{2 - x}{(x - 3)^3}$.",
           "answerMarkdown": "Tử số tiến tới $2 - 3 = -1 < 0$; mẫu số $(x - 3)^3 \\to 0^+$ khi $x > 3$. Trái dấu nên giới hạn bằng $-\\infty$."
         }
-      ]
+      ],
+      "feynmanIntuition": "Khi mẫu số tiến về $0$ nhưng tử số tiến về hằng số $L \\ne 0$, phép chia tạo ra sức bật phóng đại vô hạn về $+\\infty$ hoặc $-\\infty$. Chỉ cần một trong hai phía lao ra vô cực, đường thẳng đứng $x = a$ trở thành bức tường **tiệm cận đứng** ngăn đôi đồ thị.",
+      "checkpoint": {
+        "question": "Cho $f(x) = \\frac{x^2 - 4}{x - 2}$. Đường thẳng $x = 2$ có phải tiệm cận đứng của đồ thị không?",
+        "options": [
+          "Không — rút gọn thành $x + 2$ có giới hạn hữu hạn bằng $4$ (chỉ là lỗ thủng)",
+          "Có — vì mẫu số $x - 2$ bằng $0$ tại $x = 2$",
+          "Có — vì tử và mẫu cùng triệt tiêu"
+        ],
+        "correctIndex": 0,
+        "explanation": "Chính xác! Phải khử dạng $0/0$ trước khi kết luận tiệm cận đứng."
+      }
     }
   ],
   "comparisonTable": {

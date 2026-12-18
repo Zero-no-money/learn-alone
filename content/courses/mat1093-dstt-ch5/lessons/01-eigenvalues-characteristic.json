@@ -13,7 +13,12 @@
     {
       "id": "sec-5-1-eigen",
       "title": "5.1. Giá trị riêng, Vector riêng, Không gian riêng & Ứng dụng PageRank",
-      "conceptTags": ["eigenvalue-definition", "eigenspace", "linear-independence", "pagerank"],
+      "conceptTags": [
+        "eigenvalue-definition",
+        "eigenspace",
+        "linear-independence",
+        "pagerank"
+      ],
       "blocks": [
         {
           "id": "b-5-1-slide",
@@ -25,7 +30,10 @@
         {
           "id": "b-5-1-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "referenceIds": [
+            "ref-lay",
+            "ref-mit1806"
+          ],
           "markdown": "### Công cụ giải nhanh: Ánh xạ đa thức của ma trận $p(A)$\n\n- **Bản chất:** Biết $A\\mathbf{x} = \\lambda\\mathbf{x}$ ⇒ suy ra ngay giá trị riêng của $A^m$, $A^{-1}$ và mọi đa thức $p(A)$ ứng với **cùng vector riêng $\\mathbf{x}$**.\n- **Công thức cốt lõi:**\n\n| Ma trận biến đổi | Giá trị riêng tương ứng (cùng $\\mathbf{x}$) | Điều kiện |\n| :--- | :---: | :--- |\n| $kA$ | $k\\lambda$ | Mọi số thực $k$ |\n| $A^m$ | $\\lambda^m$ | Mọi số nguyên $m \\ge 0$ |\n| $A^{-1}$ | $1/\\lambda$ | $A$ khả nghịch ($\\lambda \\ne 0$) |\n| $p(A) = \\sum c_i A^i$ | $p(\\lambda) = \\sum c_i \\lambda^i$ | Mọi đa thức $p$ |\n\n- **Thuật toán giải nhanh:**\n  1. **Xác định đa thức $p(t)$:** Viết ma trận đích $B$ dưới dạng $p(A)$ (nhớ thay $I$ bằng $1$).\n  2. **Thay trực tiếp $\\lambda$ vào $p(\\lambda)$:** Tính giá trị riêng tương ứng của $B$ mà không cần biết ma trận $A$.\n  3. **Suy luận tính khả nghịch:** Nếu tồn tại $p(\\lambda) = 0 \\implies \\det(B) = 0$ ⇒ $B$ không khả nghịch.\n- **Ví dụ đặc trưng [Mức 2: Biện luận & Chứng minh]:** Biết ma trận $A$ có một giá trị riêng $\\lambda = 2$, chứng minh $B = A^2 + A - 6I$ không khả nghịch.\n  - Theo quy tắc ánh xạ đa thức với $p(t) = t^2 + t - 6$: $B = p(A)$ có giá trị riêng là $p(2) = 2^2 + 2 - 6 = 0$.\n  - Vì $B$ có giá trị riêng bằng $0$ ⇒ $\\det(B) = 0$ ⇒ $B$ **không khả nghịch**.\n- **Bẫy hay gặp:** Quy tắc $p(\\lambda)$ chỉ đúng cho **một ma trận $A$ duy nhất**; với hai ma trận khác nhau, giá trị riêng của $A + B$ **không** bằng $\\lambda_A + \\lambda_B$ (trừ khi chúng có chung vector riêng $\\mathbf{x}$)."
         }
       ],
@@ -61,14 +69,60 @@
           "question": "Một ma trận vuông $A$ có thể có giá trị riêng $\\lambda = 0$ không? Có thể có vector riêng $\\mathbf{x} = \\mathbf{0}$ không? Giải thích điều kiện để $\\lambda = 0$ là giá trị riêng.",
           "hint": "Thay $\\lambda = 0$ vào $A\\mathbf{x} = \\lambda\\mathbf{x}$ và nhắc lại điều kiện ma trận khả nghịch.",
           "answerMarkdown": "- **Vector riêng $\\mathbf{x}$ KHÔNG bao giờ bằng $\\mathbf{0}$** (vì $A\\mathbf{0} = \\lambda\\mathbf{0}$ đúng tầm thường với mọi $\\lambda$).\n- **Giá trị riêng $\\lambda$ CÓ THỂ bằng $0$** $\\iff A\\mathbf{x} = \\mathbf{0}$ có nghiệm không tầm thường $\\iff \\det(A) = 0$ ($A$ không khả nghịch).",
-          "conceptTags": ["eigenvalue-definition", "eigenspace"]
+          "conceptTags": [
+            "eigenvalue-definition",
+            "eigenspace"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "Định nghĩa 1: Giá trị riêng, Vector riêng & Không gian riêng": "Hãy hình dung phép biến đổi ma trận $A$ như việc kéo dãn và xoay một tấm lưới cao su. Hầu hết các vector bị **xoay lệch khỏi trục ban đầu**, duy chỉ những **vector riêng** giữ nguyên phương nằm trên đường thẳng cũ và chỉ đổi độ dài gấp $\\lambda$ lần. Trong Khoa học Máy tính, chúng đóng vai trò các *trục chính* (PCA) nén dữ liệu nhiều chiều mà giữ trọn thông tin.",
+        "Định lý 1 & Phương trình sai phân tuyến tính": "Nếu bạn có nhiều bước lặp $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$, việc nhân ma trận hàng nghìn lần rất chậm. Khi phân tách trạng thái đầu $\\mathbf{x}_0$ theo các vector riêng độc lập, phép nhân ma trận phức tạp rút gọn thành phép **nhân số vô hướng $\\lambda^k$** cực nhanh với độ phức tạp $O(1)$ theo thời gian.",
+        "Ứng dụng: Thuật toán Google PageRank": "Tưởng tượng hàng tỷ người lướt web bấm ngẫu nhiên qua các liên kết. Về lâu dài, tỉ lệ người có mặt ở mỗi trang web hội tụ về một **phân bố dừng ổn định** $B\\mathbf{p} = \\mathbf{p}$ — chính là vector riêng ứng với giá trị riêng $\\lambda = 1$ của ma trận liên kết!",
+        "Công cụ giải nhanh: Ánh xạ đa thức của ma trận $p(A)$": "Vì $A\\mathbf{x} = \\lambda\\mathbf{x}$, mỗi lần nhân thêm $A$ chỉ đơn giản nhân $\\mathbf{x}$ với $\\lambda$. Do đó thay vì tính ma trận đa thức $p(A) = A^2 + A - 6I$ khổng lồ, bạn chỉ cần thay con số $\\lambda$ vào đa thức $p(\\lambda)$ để biết ngay tính chất của cả ma trận mới."
+      },
+      "checkpoints": {
+        "Định nghĩa 1: Giá trị riêng, Vector riêng & Không gian riêng": {
+          "question": "Điều kiện nào sau đây là ĐÚNG về vector riêng và giá trị riêng của ma trận $A$?",
+          "options": [
+            "Vector riêng $\\mathbf{x}$ phải khác $\\mathbf{0}$, nhưng giá trị riêng $\\lambda$ có thể bằng $0$",
+            "Cả vector riêng $\\mathbf{x}$ và giá trị riêng $\\lambda$ đều không được bằng $0$",
+            "Vector $\\mathbf{0}$ luôn là vector riêng của mọi ma trận $A$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chính xác! $\\mathbf{x} \\ne \\mathbf{0}$ theo định nghĩa; còn $\\lambda = 0$ xảy ra khi và chỉ khi $\\det(A) = 0$."
+        },
+        "Định lý 1 & Phương trình sai phân tuyến tính": {
+          "question": "Nếu $\\mathbf{v}_1, \\mathbf{v}_2$ là hai vector riêng ứng với hai giá trị riêng phân biệt $\\lambda_1 \\ne \\lambda_2$, ta suy ra được gì?",
+          "options": [
+            "$\\{\\mathbf{v}_1, \\mathbf{v}_2\\}$ chắc chắn độc lập tuyến tính",
+            "$\\mathbf{v}_1$ và $\\mathbf{v}_2$ bắt buộc vuông góc với nhau",
+            "Tổng $\\mathbf{v}_1 + \\mathbf{v}_2$ cũng là một vector riêng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Theo Định lý 1, các vector riêng ứng với giá trị riêng phân biệt luôn độc lập tuyến tính (nhưng không nhất thiết trực giao nếu $A$ không đối xứng)."
+        },
+        "Ứng dụng: Thuật toán Google PageRank": {
+          "question": "Trong ma trận chuyển liên kết PageRank theo quy ước cột, tổng các phần tử trên mỗi cột bằng bao nhiêu?",
+          "options": [
+            "Bằng $1$",
+            "Bằng $0$",
+            "Bằng số trang web $N$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mỗi cột đại diện cho 100% xác suất đi ra từ trang web tương ứng nên tổng mọi cột đều bằng $1$."
+        }
+      }
     },
     {
       "id": "sec-5-2-charpoly",
       "title": "5.2. Phương trình đặc trưng, Bội đại số & Ma trận đồng dạng",
-      "conceptTags": ["characteristic-polynomial", "algebraic-multiplicity", "triangular-matrix", "matrix-similarity"],
+      "conceptTags": [
+        "characteristic-polynomial",
+        "algebraic-multiplicity",
+        "triangular-matrix",
+        "matrix-similarity"
+      ],
       "blocks": [
         {
           "id": "b-5-2-slide",
@@ -80,7 +134,10 @@
         {
           "id": "b-5-2-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-mit1806", "ref-lay"],
+          "referenceIds": [
+            "ref-mit1806",
+            "ref-lay"
+          ],
           "markdown": "### Công cụ giải nhanh: Vết (Trace), Định thức & Ma trận đồng hành\n\n- **Bản chất:** Dùng hệ thức Vieta cho đa thức đặc trưng để kiểm tra nghiệm trong 3 giây và tìm nhanh tham số mà không cần khai triển dài.\n- **Công thức cốt lõi:**\n\n$$\\text{tr}(A) = \\sum_{i=1}^n a_{ii} = \\sum_{i=1}^n \\lambda_i, \\qquad \\det(A) = \\prod_{i=1}^n \\lambda_i$$\n\n$$A = \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 1 \\\\ a & b & c \\end{bmatrix} \\implies \\chi_A(\\lambda) = \\lambda^3 - c\\lambda^2 - b\\lambda - a$$\n\n- **Thuật toán giải nhanh:**\n  1. **Tính vết $\\text{tr}(A)$:** Cộng nhanh các phần tử trên đường chéo chính và đối chiếu tổng $\\sum \\lambda_i$.\n  2. **Tính định thức $\\det(A)$:** Đối chiếu tích $\\prod \\lambda_i$ (nếu sai 1 trong 2 ⇒ kiểm tra lại dấu định thức ngay).\n  3. **Nhận diện ma trận đồng hành:** Đọc thẳng hệ số hàng cuối $(a, b, c)$ tương ứng với $-a, -b\\lambda, -c\\lambda^2$.\n- **Ví dụ đặc trưng [Mức 2: Kiểm tra 3 giây & Ma trận đồng hành]:** Kiểm tra cặp nghiệm $\\lambda_1 = 3, \\lambda_2 = -7$ của $A = \\begin{bmatrix} 2 & 3 \\\\ 3 & -6 \\end{bmatrix}$ và lập ma trận có $\\chi(\\lambda) = \\lambda^3 - 4\\lambda^2 - 5\\lambda - 6$.\n  - Phép thử 3 giây: $\\text{tr}(A) = 2 + (-6) = -4 = 3 + (-7)$ và $\\det(A) = -12 - 9 = -21 = 3 \\times (-7)$ ⇒ **khớp tuyệt đối**.\n  - Lập ma trận đồng hành: so sánh $\\lambda^3 - c\\lambda^2 - b\\lambda - a$ với $\\lambda^3 - 4\\lambda^2 - 5\\lambda - 6$ ⇒ điền hàng cuối $(a, b, c) = (6, 5, 4)$.\n- **Bẫy hay gặp:** Khi kiểm tra tổng $\\sum \\lambda_i = \\text{tr}(A)$ và tích $\\prod \\lambda_i = \\det(A)$ phải đếm **đủ cả bội đại số** và **cả các giá trị riêng phức**."
         }
       ],
@@ -95,14 +152,49 @@
           "question": "Nếu $A$ và $B$ đồng dạng thì chúng có cùng đa thức đặc trưng. Chiều ngược lại có đúng không? Nêu ví dụ minh họa.",
           "hint": "So sánh ma trận vô hướng $2I_2$ với ma trận tam giác trên có đường chéo là $2, 2$ nhưng phần tử góc trên phải khác $0$.",
           "answerMarkdown": "**Chiều ngược lại SAI.** Ví dụ $A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 2 \\end{bmatrix}$ và $B = \\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix}$ có cùng $\\chi(\\lambda) = (\\lambda - 2)^2$, nhưng không đồng dạng vì $P^{-1}BP = P^{-1}(2I)P = 2I \\ne A$ với mọi $P$ khả nghịch.",
-          "conceptTags": ["matrix-similarity", "characteristic-polynomial"]
+          "conceptTags": [
+            "matrix-similarity",
+            "characteristic-polynomial"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "Phương trình đặc trưng & Định lý 2": "Ta cần $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$ có nghiệm $\\mathbf{x} \\ne \\mathbf{0}$, nghĩa là phép biến đổi $(A - \\lambda I)$ phải **nén bẹp không gian** làm mất thể tích ($\\det = 0$). Nhờ đó bài toán hình học quy về việc tìm nghiệm đa thức $\\det(\\lambda I - A) = 0$.",
+        "Định lý 3: Ma trận tam giác": "Khi ma trận chỉ có phần tử từ đường chéo hất lên (hoặc xuống), các tọa độ biến đổi theo kiểu bậc thang mà không trộn chéo ngược lại. Tích trên đường chéo chính quyết định hoàn toàn định thức $\\det(\\lambda I - T)$ nên đọc ra ngay toàn bộ trị riêng.",
+        "Ma trận đồng dạng & Định lý 4": "Ma trận đồng dạng $B = P^{-1}AP$ giống như nhìn **cùng một vật thể 3D dưới hai góc camera khác nhau** ($P$ là phép đổi hệ trục tọa độ). Góc nhìn đổi nhưng các tính chất nội tại như hệ số co giãn $\\lambda$, vết và định thức không hề thay đổi.",
+        "Công cụ giải nhanh: Vết (Trace), Định thức & Ma trận đồng hành": "Thay vì giải phương trình bậc 2/3 dễ sai dấu, hai bất biến **Vết** (tổng đường chéo) và **Định thức** đóng vai trò như 'checksum' theo định lý Vieta giúp bạn kiểm chứng kết quả trị riêng chỉ trong 3 giây."
+      },
+      "checkpoints": {
+        "Phương trình đặc trưng & Định lý 2": {
+          "question": "Có được khử hàng sơ cấp (Gaussian Elimination) ma trận $A$ về dạng bậc thang trước khi lập $\\det(\\lambda I - A)$ không?",
+          "options": [
+            "KHÔNG — biến đổi hàng làm thay đổi toàn bộ giá trị riêng của $A$",
+            "CÓ — luôn giữ nguyên đa thức đặc trưng giống tính định thức",
+            "Chỉ được phép đổi chỗ hai hàng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chuẩn! Biến đổi hàng làm đổi giá trị riêng; bạn chỉ khử Gauss sau khi đã thay $\\lambda$ vào $(\\lambda I - A)$ để giải vector riêng."
+        },
+        "Ma trận đồng dạng & Định lý 4": {
+          "question": "Nếu hai ma trận $A$ và $B$ có cùng đa thức đặc trưng $\\chi_A(\\lambda) = \\chi_B(\\lambda)$, chúng có chắc chắn đồng dạng không?",
+          "options": [
+            "Không chắc chắn (chiều ngược lại của Định lý 4 là SAI)",
+            "Chắc chắn đồng dạng vì cùng tập trị riêng và bội đại số",
+            "Chỉ cần cùng kích thước là đồng dạng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Đúng! Ví dụ kinh điển: $\\begin{bmatrix}2&1\\\\0&2\\end{bmatrix}$ và $2I$ cùng có $\\chi(\\lambda) = (\\lambda-2)^2$ nhưng không đồng dạng."
+        }
+      }
     }
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Phân biệt khái niệm dễ nhầm",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Giá trị riêng ($\\lambda$)**",

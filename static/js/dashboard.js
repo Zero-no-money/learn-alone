@@ -11,6 +11,7 @@ import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
 import { cleanLessonTitle } from "./schema.js";
+import { getSrsDueSummary } from "./srs.js";
 import { groupCoursesBySubject } from "./subjects.js";
 
 function buildHeroVectorSvg() {
@@ -187,6 +188,15 @@ function buildHeroHtml(courses, subjects) {
   const done = typeof course.completedActiveSectionsCount === "number" ? course.completedActiveSectionsCount : 0;
   const pct = total ? Math.min(100, Math.round((done / total) * 100)) : 0;
   const streak = getStreakInfo();
+  const srs = getSrsDueSummary(courses);
+  const srsBannerHtml = srs.totalTracked > 0
+    ? srs.dueCount > 0 && srs.firstDue
+      ? `<a class="srs-due-banner is-due" href="#/course/${encodeURIComponent(srs.firstDue.courseId)}/lesson/${encodeURIComponent(srs.firstDue.lessonId)}?section=${encodeURIComponent(srs.firstDue.sectionId || "")}">
+           <span>🧠 <strong>${srs.dueCount} thẻ ghi nhớ</strong> cần ôn hôm nay</span>
+           <span aria-hidden="true">→</span>
+         </a>`
+      : `<div class="srs-due-banner is-clear">✓ Đã ôn xong toàn bộ thẻ hôm nay (${srs.totalTracked} thẻ)</div>`
+    : "";
 
   const initialGoals = loadDeskGoals();
   const doneGoalsCount = initialGoals.filter((g) => g.done).length;
@@ -260,6 +270,7 @@ function buildHeroHtml(courses, subjects) {
               .join("")}
           </div>
           <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi 👏" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi!" : "Mở một bài để bắt đầu chuỗi"}</span>
+          ${srsBannerHtml}
         </div>
 
         <div class="desk-sticky-note" aria-label="Checklist mục tiêu hôm nay trên bàn học">

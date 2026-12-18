@@ -131,5 +131,89 @@
     "02-orthogonal-sets-projections",
     "03-gram-schmidt-qr",
     "04-least-squares-linear-models"
-  ]
+  ],
+  "conceptGraph": {
+    "nodes": [
+      {
+        "id": "dot",
+        "label": "Tích vô hướng u·v",
+        "lessonId": "01-inner-product-orthogonality",
+        "sectionId": "sec-6-1-euclid",
+        "x": 150,
+        "y": 115
+      },
+      {
+        "id": "inner",
+        "label": "Không gian tích trong",
+        "lessonId": "01-inner-product-orthogonality",
+        "sectionId": "sec-6-4-inner-space",
+        "x": 150,
+        "y": 310
+      },
+      {
+        "id": "ortho-set",
+        "label": "Hệ trực giao / trực chuẩn",
+        "lessonId": "02-orthogonal-sets-projections",
+        "sectionId": "sec-6-2-ortho-sets",
+        "x": 380,
+        "y": 115
+      },
+      {
+        "id": "proj",
+        "label": "Phép chiếu trực giao",
+        "lessonId": "02-orthogonal-sets-projections",
+        "sectionId": "sec-6-3-projections",
+        "x": 380,
+        "y": 310
+      },
+      {
+        "id": "gs-qr",
+        "label": "Gram-Schmidt & QR",
+        "lessonId": "03-gram-schmidt-qr",
+        "sectionId": "sec-6-5-gs-qr",
+        "x": 610,
+        "y": 115
+      },
+      {
+        "id": "lstsq",
+        "label": "Bình phương nhỏ nhất",
+        "lessonId": "04-least-squares-linear-models",
+        "sectionId": "sec-6-6-least-squares",
+        "x": 610,
+        "y": 310
+      }
+    ],
+    "edges": [
+      {
+        "from": "dot",
+        "to": "inner",
+        "label": "tổng quát hóa"
+      },
+      {
+        "from": "dot",
+        "to": "ortho-set",
+        "label": "u·v = 0"
+      },
+      {
+        "from": "ortho-set",
+        "to": "proj",
+        "label": "công thức chiếu"
+      },
+      {
+        "from": "ortho-set",
+        "to": "gs-qr",
+        "label": "trực giao hóa"
+      },
+      {
+        "from": "proj",
+        "to": "lstsq",
+        "label": "AᵀAx̂ = Aᵀb"
+      },
+      {
+        "from": "gs-qr",
+        "to": "lstsq",
+        "label": "giải nhanh QR"
+      }
+    ]
+  }
 }

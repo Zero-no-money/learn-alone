@@ -124,6 +124,111 @@
           "status": "covered"
         }
       ],
+      "conceptGraph": {
+        "nodes": [
+          {
+            "id": "lim-1p",
+            "label": "Giới hạn một phía",
+            "lessonId": "01-limits-one-sided-infinite",
+            "sectionId": "sec-2-1-limit-one-sided",
+            "x": 140,
+            "y": 95
+          },
+          {
+            "id": "lim-inf",
+            "label": "Tiệm cận đứng (±∞)",
+            "lessonId": "01-limits-one-sided-infinite",
+            "sectionId": "sec-2-1-infinite-limits",
+            "x": 140,
+            "y": 245
+          },
+          {
+            "id": "ed",
+            "label": "Định nghĩa ε–δ",
+            "lessonId": "02-precise-epsilon-delta",
+            "sectionId": "sec-2-2-epsilon-delta",
+            "x": 370,
+            "y": 95
+          },
+          {
+            "id": "squeeze",
+            "label": "Nguyên lý Kẹp",
+            "lessonId": "03-limit-laws-squeeze-monotone",
+            "sectionId": "sec-2-3-squeeze-monotone",
+            "x": 370,
+            "y": 245
+          },
+          {
+            "id": "cont",
+            "label": "Liên tục & Gián đoạn",
+            "lessonId": "04-continuity-ivt-weierstrass",
+            "sectionId": "sec-2-4-continuity-discontinuity",
+            "x": 600,
+            "y": 95
+          },
+          {
+            "id": "ivt",
+            "label": "Định lý IVT & Weierstrass",
+            "lessonId": "04-continuity-ivt-weierstrass",
+            "sectionId": "sec-2-4-ivt-weierstrass",
+            "x": 600,
+            "y": 245
+          },
+          {
+            "id": "num-e",
+            "label": "Số e & Dạng 1^∞",
+            "lessonId": "05-limits-at-infinity-number-e",
+            "sectionId": "sec-2-5-growth-and-e",
+            "x": 265,
+            "y": 385
+          },
+          {
+            "id": "deriv",
+            "label": "Đạo hàm & Khả vi",
+            "lessonId": "06-derivative-tangent-velocity",
+            "sectionId": "sec-2-6-derivative-differentiability",
+            "x": 510,
+            "y": 385
+          }
+        ],
+        "edges": [
+          {
+            "from": "lim-1p",
+            "to": "lim-inf",
+            "label": "mẫu → 0"
+          },
+          {
+            "from": "lim-1p",
+            "to": "ed",
+            "label": "chặt chẽ hóa"
+          },
+          {
+            "from": "ed",
+            "to": "squeeze",
+            "label": "kẹp sin θ / θ"
+          },
+          {
+            "from": "lim-1p",
+            "to": "cont",
+            "label": "lim = f(a)"
+          },
+          {
+            "from": "cont",
+            "to": "ivt",
+            "label": "trên [a, b]"
+          },
+          {
+            "from": "lim-inf",
+            "to": "num-e",
+            "label": "x → ±∞"
+          },
+          {
+            "from": "cont",
+            "to": "deriv",
+            "label": "khả vi ⇒ liên tục"
+          }
+        ]
+      },
       "lessonCount": 6,
       "examCount": 1,
       "exerciseCount": 25,
@@ -420,6 +525,7 @@
           "status": "covered"
         }
       ],
+      "conceptGraph": null,
       "lessonCount": 6,
       "examCount": 1,
       "exerciseCount": 48,
@@ -733,6 +839,7 @@
           "status": "covered"
         }
       ],
+      "conceptGraph": null,
       "lessonCount": 6,
       "examCount": 1,
       "exerciseCount": 22,
@@ -1019,6 +1126,7 @@
           "sectionId": "sec-5-1-riemann-area"
         }
       ],
+      "conceptGraph": null,
       "lessonCount": 5,
       "examCount": 1,
       "exerciseCount": 13,
@@ -1301,6 +1409,7 @@
           "sectionId": "sec-6-5-average-mvt"
         }
       ],
+      "conceptGraph": null,
       "lessonCount": 5,
       "examCount": 1,
       "exerciseCount": 13,
@@ -1563,6 +1672,7 @@
           "sectionId": "sec-7-1-ibp-definite-reduction"
         }
       ],
+      "conceptGraph": null,
       "lessonCount": 6,
       "examCount": 1,
       "exerciseCount": 9,
@@ -1845,6 +1955,103 @@
           "sectionId": "sec-4-7-dsp"
         }
       ],
+      "conceptGraph": {
+        "nodes": [
+          {
+            "id": "vec-space",
+            "label": "Không gian vector V",
+            "lessonId": "01-vector-spaces-subspaces",
+            "sectionId": "sec-4-1-spaces",
+            "x": 150,
+            "y": 115
+          },
+          {
+            "id": "nul-col",
+            "label": "Nul(A) & Col(A)",
+            "lessonId": "01-vector-spaces-subspaces",
+            "sectionId": "sec-4-2-null-col-row-maps",
+            "x": 150,
+            "y": 300
+          },
+          {
+            "id": "basis",
+            "label": "Độc lập TT & Cơ sở",
+            "lessonId": "02-independence-basis-dimension",
+            "sectionId": "sec-4-3-indep-basis",
+            "x": 380,
+            "y": 115
+          },
+          {
+            "id": "rank-nul",
+            "label": "Định lý Hạng - Số chiều",
+            "lessonId": "02-independence-basis-dimension",
+            "sectionId": "sec-4-5-dim-rank",
+            "x": 380,
+            "y": 300
+          },
+          {
+            "id": "coord",
+            "label": "Tọa độ [x]_B",
+            "lessonId": "03-coordinates-change-of-basis",
+            "sectionId": "sec-4-4-coordinates",
+            "x": 605,
+            "y": 115
+          },
+          {
+            "id": "chg-basis",
+            "label": "Ma trận chuyển cơ sở",
+            "lessonId": "03-coordinates-change-of-basis",
+            "sectionId": "sec-4-6-change-basis",
+            "x": 605,
+            "y": 300
+          },
+          {
+            "id": "dsp",
+            "label": "Tín hiệu rời rạc & Z-trans",
+            "lessonId": "04-digital-signal-processing",
+            "sectionId": "sec-4-7-dsp",
+            "x": 490,
+            "y": 405
+          }
+        ],
+        "edges": [
+          {
+            "from": "vec-space",
+            "to": "nul-col",
+            "label": "không gian con"
+          },
+          {
+            "from": "vec-space",
+            "to": "basis",
+            "label": "sinh tối giản"
+          },
+          {
+            "from": "nul-col",
+            "to": "rank-nul",
+            "label": "rank + nullity = n"
+          },
+          {
+            "from": "basis",
+            "to": "rank-nul",
+            "label": "dim(V)"
+          },
+          {
+            "from": "basis",
+            "to": "coord",
+            "label": "duy nhất"
+          },
+          {
+            "from": "coord",
+            "to": "chg-basis",
+            "label": "P_{C←B}"
+          },
+          {
+            "from": "basis",
+            "to": "dsp",
+            "label": "Casorati"
+          }
+        ]
+      },
       "lessonCount": 4,
       "examCount": 1,
       "exerciseCount": 67,
@@ -2152,6 +2359,157 @@
           "sectionId": "sec-5-7-markov"
         }
       ],
+      "conceptGraph": {
+        "nodes": [
+          {
+            "id": "eigen-def",
+            "label": "Ax = λx (Vector riêng)",
+            "lessonId": "01-eigenvalues-characteristic",
+            "sectionId": "sec-5-1-eigen",
+            "x": 160,
+            "y": 78,
+            "note": "Hướng không bị xoay lệch khi nhân A"
+          },
+          {
+            "id": "lam-zero",
+            "label": "Trị riêng λ = 0",
+            "lessonId": "01-eigenvalues-characteristic",
+            "sectionId": "sec-5-1-eigen",
+            "x": 115,
+            "y": 215,
+            "note": "Không gian hạch Nul(A) khác {0}"
+          },
+          {
+            "id": "det-zero",
+            "label": "det(A) = 0",
+            "lessonId": "01-eigenvalues-characteristic",
+            "sectionId": "sec-5-2-charpoly",
+            "x": 115,
+            "y": 335,
+            "note": "Tích các trị riêng bằng 0"
+          },
+          {
+            "id": "non-inv",
+            "label": "A không khả nghịch",
+            "lessonId": "01-eigenvalues-characteristic",
+            "sectionId": "sec-5-2-charpoly",
+            "x": 275,
+            "y": 400,
+            "note": "Không tồn tại A⁻¹"
+          },
+          {
+            "id": "charpoly",
+            "label": "χ_A(λ) = det(λI - A)",
+            "lessonId": "01-eigenvalues-characteristic",
+            "sectionId": "sec-5-2-charpoly",
+            "x": 360,
+            "y": 140,
+            "note": "Đa thức đặc trưng & vết tr(A)"
+          },
+          {
+            "id": "geom-alg",
+            "label": "Bội hình học ≤ Bội đại số",
+            "lessonId": "02-diagonalization-linear-maps",
+            "sectionId": "sec-5-3-diag",
+            "x": 370,
+            "y": 275,
+            "note": "Điều kiện đủ để chéo hóa"
+          },
+          {
+            "id": "diag",
+            "label": "Chéo hóa A = PDP⁻¹",
+            "lessonId": "02-diagonalization-linear-maps",
+            "sectionId": "sec-5-3-diag",
+            "x": 545,
+            "y": 215,
+            "note": "Tính nhanh A^k = PD^kP⁻¹"
+          },
+          {
+            "id": "complex-ev",
+            "label": "Trị riêng phức a ± bi",
+            "lessonId": "03-complex-eigenvalues",
+            "sectionId": "sec-5-5-complex",
+            "x": 565,
+            "y": 82,
+            "note": "Dạng chuẩn quay & co giãn PCP⁻¹"
+          },
+          {
+            "id": "dyn-sys",
+            "label": "Hệ động lực x_k = A^k x₀",
+            "lessonId": "04-dynamical-systems-markov",
+            "sectionId": "sec-5-6-dynamical",
+            "x": 635,
+            "y": 345,
+            "note": "Ổn định khi mọi |λᵢ| < 1"
+          },
+          {
+            "id": "markov",
+            "label": "PageRank & Markov (λ=1)",
+            "lessonId": "04-dynamical-systems-markov",
+            "sectionId": "sec-5-7-markov",
+            "x": 455,
+            "y": 400,
+            "note": "Trạng thái dừng q = Aq"
+          }
+        ],
+        "edges": [
+          {
+            "from": "eigen-def",
+            "to": "lam-zero",
+            "label": "x ≠ 0"
+          },
+          {
+            "from": "lam-zero",
+            "to": "det-zero",
+            "label": "tương đương"
+          },
+          {
+            "from": "det-zero",
+            "to": "non-inv",
+            "label": "suy ra"
+          },
+          {
+            "from": "eigen-def",
+            "to": "charpoly",
+            "label": "giải nghiệm"
+          },
+          {
+            "from": "charpoly",
+            "to": "det-zero",
+            "label": "λ = 0"
+          },
+          {
+            "from": "charpoly",
+            "to": "geom-alg",
+            "label": "đếm bội"
+          },
+          {
+            "from": "geom-alg",
+            "to": "diag",
+            "label": "bằng nhau"
+          },
+          {
+            "from": "charpoly",
+            "to": "complex-ev",
+            "label": "Δ < 0"
+          },
+          {
+            "from": "diag",
+            "to": "dyn-sys",
+            "label": "tách mũ A^k"
+          },
+          {
+            "from": "eigen-def",
+            "to": "markov",
+            "label": "λ = 1"
+          },
+          {
+            "from": "dyn-sys",
+            "to": "markov",
+            "label": "k → ∞"
+          }
+        ]
+      },
       "lessonCount": 4,
       "examCount": 1,
       "exerciseCount": 52,
@@ -2430,6 +2788,90 @@
           "sectionId": "sec-6-7-linear-models"
         }
       ],
+      "conceptGraph": {
+        "nodes": [
+          {
+            "id": "dot",
+            "label": "Tích vô hướng u·v",
+            "lessonId": "01-inner-product-orthogonality",
+            "sectionId": "sec-6-1-euclid",
+            "x": 150,
+            "y": 115
+          },
+          {
+            "id": "inner",
+            "label": "Không gian tích trong",
+            "lessonId": "01-inner-product-orthogonality",
+            "sectionId": "sec-6-4-inner-space",
+            "x": 150,
+            "y": 310
+          },
+          {
+            "id": "ortho-set",
+            "label": "Hệ trực giao / trực chuẩn",
+            "lessonId": "02-orthogonal-sets-projections",
+            "sectionId": "sec-6-2-ortho-sets",
+            "x": 380,
+            "y": 115
+          },
+          {
+            "id": "proj",
+            "label": "Phép chiếu trực giao",
+            "lessonId": "02-orthogonal-sets-projections",
+            "sectionId": "sec-6-3-projections",
+            "x": 380,
+            "y": 310
+          },
+          {
+            "id": "gs-qr",
+            "label": "Gram-Schmidt & QR",
+            "lessonId": "03-gram-schmidt-qr",
+            "sectionId": "sec-6-5-gs-qr",
+            "x": 610,
+            "y": 115
+          },
+          {
+            "id": "lstsq",
+            "label": "Bình phương nhỏ nhất",
+            "lessonId": "04-least-squares-linear-models",
+            "sectionId": "sec-6-6-least-squares",
+            "x": 610,
+            "y": 310
+          }
+        ],
+        "edges": [
+          {
+            "from": "dot",
+            "to": "inner",
+            "label": "tổng quát hóa"
+          },
+          {
+            "from": "dot",
+            "to": "ortho-set",
+            "label": "u·v = 0"
+          },
+          {
+            "from": "ortho-set",
+            "to": "proj",
+            "label": "công thức chiếu"
+          },
+          {
+            "from": "ortho-set",
+            "to": "gs-qr",
+            "label": "trực giao hóa"
+          },
+          {
+            "from": "proj",
+            "to": "lstsq",
+            "label": "AᵀAx̂ = Aᵀb"
+          },
+          {
+            "from": "gs-qr",
+            "to": "lstsq",
+            "label": "giải nhanh QR"
+          }
+        ]
+      },
       "lessonCount": 4,
       "examCount": 1,
       "exerciseCount": 58,

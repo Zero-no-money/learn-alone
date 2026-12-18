@@ -145,5 +145,156 @@
     "02-diagonalization-linear-maps",
     "03-complex-eigenvalues",
     "04-dynamical-systems-markov"
-  ]
+  ],
+  "conceptGraph": {
+    "nodes": [
+      {
+        "id": "eigen-def",
+        "label": "Ax = λx (Vector riêng)",
+        "lessonId": "01-eigenvalues-characteristic",
+        "sectionId": "sec-5-1-eigen",
+        "x": 160,
+        "y": 78,
+        "note": "Hướng không bị xoay lệch khi nhân A"
+      },
+      {
+        "id": "lam-zero",
+        "label": "Trị riêng λ = 0",
+        "lessonId": "01-eigenvalues-characteristic",
+        "sectionId": "sec-5-1-eigen",
+        "x": 115,
+        "y": 215,
+        "note": "Không gian hạch Nul(A) khác {0}"
+      },
+      {
+        "id": "det-zero",
+        "label": "det(A) = 0",
+        "lessonId": "01-eigenvalues-characteristic",
+        "sectionId": "sec-5-2-charpoly",
+        "x": 115,
+        "y": 335,
+        "note": "Tích các trị riêng bằng 0"
+      },
+      {
+        "id": "non-inv",
+        "label": "A không khả nghịch",
+        "lessonId": "01-eigenvalues-characteristic",
+        "sectionId": "sec-5-2-charpoly",
+        "x": 275,
+        "y": 400,
+        "note": "Không tồn tại A⁻¹"
+      },
+      {
+        "id": "charpoly",
+        "label": "χ_A(λ) = det(λI - A)",
+        "lessonId": "01-eigenvalues-characteristic",
+        "sectionId": "sec-5-2-charpoly",
+        "x": 360,
+        "y": 140,
+        "note": "Đa thức đặc trưng & vết tr(A)"
+      },
+      {
+        "id": "geom-alg",
+        "label": "Bội hình học ≤ Bội đại số",
+        "lessonId": "02-diagonalization-linear-maps",
+        "sectionId": "sec-5-3-diag",
+        "x": 370,
+        "y": 275,
+        "note": "Điều kiện đủ để chéo hóa"
+      },
+      {
+        "id": "diag",
+        "label": "Chéo hóa A = PDP⁻¹",
+        "lessonId": "02-diagonalization-linear-maps",
+        "sectionId": "sec-5-3-diag",
+        "x": 545,
+        "y": 215,
+        "note": "Tính nhanh A^k = PD^kP⁻¹"
+      },
+      {
+        "id": "complex-ev",
+        "label": "Trị riêng phức a ± bi",
+        "lessonId": "03-complex-eigenvalues",
+        "sectionId": "sec-5-5-complex",
+        "x": 565,
+        "y": 82,
+        "note": "Dạng chuẩn quay & co giãn PCP⁻¹"
+      },
+      {
+        "id": "dyn-sys",
+        "label": "Hệ động lực x_k = A^k x₀",
+        "lessonId": "04-dynamical-systems-markov",
+        "sectionId": "sec-5-6-dynamical",
+        "x": 635,
+        "y": 345,
+        "note": "Ổn định khi mọi |λᵢ| < 1"
+      },
+      {
+        "id": "markov",
+        "label": "PageRank & Markov (λ=1)",
+        "lessonId": "04-dynamical-systems-markov",
+        "sectionId": "sec-5-7-markov",
+        "x": 455,
+        "y": 400,
+        "note": "Trạng thái dừng q = Aq"
+      }
+    ],
+    "edges": [
+      {
+        "from": "eigen-def",
+        "to": "lam-zero",
+        "label": "x ≠ 0"
+      },
+      {
+        "from": "lam-zero",
+        "to": "det-zero",
+        "label": "tương đương"
+      },
+      {
+        "from": "det-zero",
+        "to": "non-inv",
+        "label": "suy ra"
+      },
+      {
+        "from": "eigen-def",
+        "to": "charpoly",
+        "label": "giải nghiệm"
+      },
+      {
+        "from": "charpoly",
+        "to": "det-zero",
+        "label": "λ = 0"
+      },
+      {
+        "from": "charpoly",
+        "to": "geom-alg",
+        "label": "đếm bội"
+      },
+      {
+        "from": "geom-alg",
+        "to": "diag",
+        "label": "bằng nhau"
+      },
+      {
+        "from": "charpoly",
+        "to": "complex-ev",
+        "label": "Δ < 0"
+      },
+      {
+        "from": "diag",
+        "to": "dyn-sys",
+        "label": "tách mũ A^k"
+      },
+      {
+        "from": "eigen-def",
+        "to": "markov",
+        "label": "λ = 1"
+      },
+      {
+        "from": "dyn-sys",
+        "to": "markov",
+        "label": "k → ∞"
+      }
+    ]
+  }
 }

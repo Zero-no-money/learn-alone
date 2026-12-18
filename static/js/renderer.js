@@ -7,6 +7,7 @@ import {
 } from "./example_generators.js";
 import { icon } from "./icons.js";
 import { initDotProductDiagrams, mountMathLabToolbar } from "./extras.js";
+import { enhanceScrubbableExample } from "./scrubbable.js";
 import { getDefaultCloze } from "./settings_modal.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
@@ -375,10 +376,48 @@ function transformAcademicBlocks(container) {
 
   container.querySelectorAll(".content-block .md-body").forEach((mdEl, blkIdx) => {
     if (mdEl.dataset.calloutsDone === "1") return;
-    const secId = mdEl.closest(".section-card")?.dataset.secId || `sec-${blkIdx}`;
+    const secCard = mdEl.closest(".section-card");
+    const secId = secCard?.dataset.secId || `sec-${blkIdx}`;
+    let feynmanMap = {};
+    try {
+      feynmanMap = secCard?.dataset.feynmanMap ? JSON.parse(secCard.dataset.feynmanMap) : {};
+    } catch {
+      feynmanMap = {};
+    }
+    const secFeynmanSingle = secCard?.dataset.feynmanSingle || "";
+    const pickFeynman = (topicKey) =>
+      (topicKey && feynmanMap[topicKey]) || feynmanMap.default || secFeynmanSingle || "";
+
     const children = Array.from(mdEl.childNodes);
     const hasH3 = children.some((n) => n.nodeType === 1 && n.tagName === "H3");
     if (!hasH3) {
+      const contentBlk = mdEl.closest(".content-block");
+      const bType = contentBlk?.dataset.blockType || "";
+      const bTitle = contentBlk?.dataset.blockTitle || "";
+      if (bType === "definition" || bType === "theorem") {
+        const coreCard = document.createElement("div");
+        coreCard.className = `study-block block-core callout-${bType}`;
+        const fText = pickFeynman(bTitle);
+        if (fText) coreCard.dataset.feynman = fText;
+        if (bTitle) coreCard.dataset.topicTitle = bTitle;
+
+        const coreHeader = document.createElement("div");
+        coreHeader.className = "study-block-header";
+        coreHeader.innerHTML = `
+          <div class="callout-header-left">
+            <span class="callout-icon-badge">${icon(bType === "theorem" ? "sparkles" : "book")}</span>
+            <h3 class="callout-title">${escapeHtml(bTitle || "Kiến thức cốt lõi")}</h3>
+          </div>
+          <span class="study-block-tag">Cốt lõi &amp; Công thức</span>
+        `;
+        const coreBody = document.createElement("div");
+        coreBody.className = "callout-body";
+        while (mdEl.firstChild) coreBody.appendChild(mdEl.firstChild);
+
+        coreCard.appendChild(coreHeader);
+        coreCard.appendChild(coreBody);
+        mdEl.appendChild(coreCard);
+      }
       mdEl.dataset.calloutsDone = "1";
       return;
     }
@@ -459,6 +498,9 @@ function transformAcademicBlocks(container) {
       // Block 1: Cốt lõi & Công thức
       const coreCard = document.createElement("div");
       coreCard.className = `study-block block-core callout-${meta.kind}`;
+      const fText = pickFeynman(topicTitleText);
+      if (fText) coreCard.dataset.feynman = fText;
+      if (topicTitleText) coreCard.dataset.topicTitle = topicTitleText;
 
       const coreHeader = document.createElement("div");
       coreHeader.className = "study-block-header";
@@ -590,7 +632,16 @@ function transformAcademicBlocks(container) {
     };
     bindQuickCheck();
 
+    enhanceScrubbableExample(card, {
+      renderMarkdownHtml,
+      enhanceKatexBoxes,
+      renderQuickCheckMarkup,
+      bindQuickCheck,
+    });
+
     regenBtn?.addEventListener("click", () => {
+      delete card.dataset.scrubBound;
+      card.querySelector(".scrub-helper-hint")?.remove();
       const genKey = card.dataset.generatorKey;
       if (!genKey) return;
       const variant = generateExampleVariant(genKey, card.dataset.lastPromptMd || "");
@@ -892,47 +943,92 @@ function initFormulaClozeControls(container) {
   container.querySelectorAll(".block-core").forEach((coreCard) => {
     if (coreCard.dataset.clozeBound === "1") return;
     const formulaBoxes = coreCard.querySelectorAll(".katex-box");
-    if (!formulaBoxes.length) return;
+    const feynmanMd = (coreCard.dataset.feynman || "").trim();
+    if (!formulaBoxes.length && !feynmanMd) return;
     coreCard.dataset.clozeBound = "1";
 
     const header = coreCard.querySelector(":scope > .study-block-header");
     if (!header) return;
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `btn-formula-cloze${defaultCloze ? " is-active" : ""}`;
-    btn.setAttribute("aria-pressed", String(defaultCloze));
-    btn.title = "Làm mờ công thức để tự nhẩm lại, bấm vào công thức để lật mở";
-    btn.innerHTML = defaultCloze ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
-    if (defaultCloze) {
-      coreCard.classList.add("formula-cloze-on");
-    }
-
-    // Replace static tag or place beside it cleanly
     const rightGroup = document.createElement("div");
     rightGroup.className = "core-header-right";
     const oldTag = header.querySelector(".study-block-tag");
     if (oldTag) rightGroup.appendChild(oldTag);
-    rightGroup.appendChild(btn);
-    header.appendChild(rightGroup);
 
-    btn.addEventListener("click", () => {
-      const enabled = coreCard.classList.toggle("formula-cloze-on");
-      btn.classList.toggle("is-active", enabled);
-      btn.setAttribute("aria-pressed", String(enabled));
-      btn.innerHTML = enabled ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
-      if (!enabled) {
-        formulaBoxes.forEach((b) => b.classList.remove("cloze-revealed"));
+    if (feynmanMd) {
+      const feynmanBtn = document.createElement("button");
+      feynmanBtn.type = "button";
+      feynmanBtn.className = "btn-feynman-toggle";
+      feynmanBtn.setAttribute("aria-expanded", "false");
+      feynmanBtn.title = "Giải thích bằng trực giác hình học & ứng dụng Khoa học Máy tính";
+      feynmanBtn.innerHTML = `<span>💡 Giải thích trực quan</span>`;
+      rightGroup.appendChild(feynmanBtn);
+
+      const drawer = document.createElement("div");
+      drawer.className = "feynman-collapse";
+      drawer.innerHTML = `
+        <div class="feynman-inner">
+          <div class="feynman-box">
+            <div class="feynman-badge">${icon("sparkles")} <span>Trực giác hình học &amp; Góc nhìn Khoa học Máy tính</span></div>
+            <div class="feynman-text">${renderMarkdownHtml(feynmanMd)}</div>
+          </div>
+        </div>
+      `;
+      coreCard.appendChild(drawer);
+
+      if (typeof window.renderMathInElement === "function") {
+        try {
+          window.renderMathInElement(drawer, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+            ],
+            throwOnError: false,
+          });
+        } catch {
+          // ignore KaTeX error
+        }
       }
-    });
 
-    formulaBoxes.forEach((box) => {
-      box.addEventListener("click", (e) => {
-        if (!coreCard.classList.contains("formula-cloze-on")) return;
-        if (e.target.closest(".copy-latex-btn")) return;
-        box.classList.toggle("cloze-revealed");
+      feynmanBtn.addEventListener("click", () => {
+        const open = coreCard.classList.toggle("is-feynman-open");
+        feynmanBtn.classList.toggle("is-active", open);
+        feynmanBtn.setAttribute("aria-expanded", String(open));
       });
-    });
+    }
+
+    if (formulaBoxes.length) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `btn-formula-cloze${defaultCloze ? " is-active" : ""}`;
+      btn.setAttribute("aria-pressed", String(defaultCloze));
+      btn.title = "Làm mờ công thức để tự nhẩm lại, bấm vào công thức để lật mở";
+      btn.innerHTML = defaultCloze ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+      if (defaultCloze) {
+        coreCard.classList.add("formula-cloze-on");
+      }
+      rightGroup.appendChild(btn);
+
+      btn.addEventListener("click", () => {
+        const enabled = coreCard.classList.toggle("formula-cloze-on");
+        btn.classList.toggle("is-active", enabled);
+        btn.setAttribute("aria-pressed", String(enabled));
+        btn.innerHTML = enabled ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+        if (!enabled) {
+          formulaBoxes.forEach((b) => b.classList.remove("cloze-revealed"));
+        }
+      });
+
+      formulaBoxes.forEach((box) => {
+        box.addEventListener("click", (e) => {
+          if (!coreCard.classList.contains("formula-cloze-on")) return;
+          if (e.target.closest(".copy-latex-btn")) return;
+          box.classList.toggle("cloze-revealed");
+        });
+      });
+    }
+
+    header.appendChild(rightGroup);
   });
 }
 

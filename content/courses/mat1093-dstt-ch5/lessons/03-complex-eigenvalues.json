@@ -13,7 +13,12 @@
     {
       "id": "sec-5-5-complex",
       "title": "5.5. Giá trị riêng phức, Định lý 11 ($A = PCP^{-1}$) & Ý nghĩa phép quay",
-      "conceptTags": ["complex-eigenvalues", "rotation-scaling", "symmetric-real-eigenvalues", "invariant-plane"],
+      "conceptTags": [
+        "complex-eigenvalues",
+        "rotation-scaling",
+        "symmetric-real-eigenvalues",
+        "invariant-plane"
+      ],
       "blocks": [
         {
           "id": "b-5-5-slide",
@@ -25,7 +30,10 @@
         {
           "id": "b-5-5-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "referenceIds": [
+            "ref-lay",
+            "ref-mit1806"
+          ],
           "markdown": "### Chứng minh chuẩn đại học cho BT Mục 5 Câu 3, 4, 6 (tr. 6)\n\n#### 1. Tại sao $P = [\\text{Re}\\,\\mathbf{v}\\ \\ \\text{Im}\\,\\mathbf{v}]$ lại đi với $\\lambda = a - bi$ (dấu trừ!)? (BT Câu 6)\nKhai triển $A(\\text{Re}\\,\\mathbf{v} + i\\,\\text{Im}\\,\\mathbf{v}) = (a - bi)(\\text{Re}\\,\\mathbf{v} + i\\,\\text{Im}\\,\\mathbf{v}) = (a\\,\\text{Re}\\,\\mathbf{v} + b\\,\\text{Im}\\,\\mathbf{v}) + i(-b\\,\\text{Re}\\,\\mathbf{v} + a\\,\\text{Im}\\,\\mathbf{v})$.\nĐồng nhất phần thực và phần ảo (vì $A$ thực nên $A(\\text{Re}\\,\\mathbf{v}) = \\text{Re}(A\\mathbf{v})$ và $A(\\text{Im}\\,\\mathbf{v}) = \\text{Im}(A\\mathbf{v})$ — BT Câu 5):\n$$A(\\text{Re}\\,\\mathbf{v}) = a\\,\\text{Re}\\,\\mathbf{v} + b\\,\\text{Im}\\,\\mathbf{v}, \\qquad A(\\text{Im}\\,\\mathbf{v}) = -b\\,\\text{Re}\\,\\mathbf{v} + a\\,\\text{Im}\\,\\mathbf{v}$$\nViết thành tích ma trận cho ra chính xác $AP = P\\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = PC$! *(Nếu bạn chọn $\\lambda = a + bi$ thì góc trên phải của $C$ sẽ là $+b$, góc dưới trái là $-b$, dễ bị lệch dấu chuẩn trong Định lý 11!)*\n\n#### 2. Chứng minh mọi ma trận thực đối xứng $A^T = A$ chỉ có GVR thực (BT Câu 3–4)\nGiả sử $A\\mathbf{x} = \\lambda\\mathbf{x}$ với $\\mathbf{x} \\in \\mathbb{C}^n \\setminus \\{\\mathbf{0}\\}$. Đặt số vô hướng $q = \\overline{\\mathbf{x}}^T A \\mathbf{x}$:\n- Một mặt: $q = \\overline{\\mathbf{x}}^T (\\lambda \\mathbf{x}) = \\lambda (\\overline{\\mathbf{x}}^T \\mathbf{x}) = \\lambda \\sum_{j=1}^n |x_j|^2$.\n- Mặt khác, vì $q$ là ma trận $1\\times 1$ nên $q = q^T$, và $A$ thực đối xứng ($\\overline{A} = A, A^T = A$):\n  $$\\overline{q} = \\overline{\\overline{\\mathbf{x}}^T A \\mathbf{x}} = \\mathbf{x}^T A \\overline{\\mathbf{x}} = (\\mathbf{x}^T A \\overline{\\mathbf{x}})^T = \\overline{\\mathbf{x}}^T A^T \\mathbf{x} = \\overline{\\mathbf{x}}^T A \\mathbf{x} = q$$\n- Do $\\overline{q} = q$ nên $q \\in \\mathbb{R}$, đồng thời $\\sum |x_j|^2 > 0$ (vì $\\mathbf{x} \\ne \\mathbf{0}$), suy ra **$\\lambda = q / \\sum |x_j|^2 \\in \\mathbb{R}$**!\n- *(Lưu ý lỗi gõ nhỏ trên đề BT Câu 4 tr. 6: ý đúng là phần thực $\\text{Re}\\,\\mathbf{x}$ — nếu $\\ne \\mathbf{0}$ — là một **vector riêng** thực của $A$, vì $A(\\text{Re}\\,\\mathbf{x}) = \\text{Re}(A\\mathbf{x}) = \\text{Re}(\\lambda \\mathbf{x}) = \\lambda \\,\\text{Re}\\,\\mathbf{x}$ do $\\lambda \\in \\mathbb{R}$.)*"
         }
       ],
@@ -49,14 +57,36 @@
           "question": "Cho ma trận $A = \\begin{bmatrix} \\sqrt{3} & -1 \\\\ 1 & \\sqrt{3} \\end{bmatrix}$ (BT Mục 5 Câu 2a). Tìm các giá trị riêng, hệ số co giãn $r$ và góc quay $\\varphi \\in (-\\pi, \\pi]$.",
           "hint": "Đối chiếu trực tiếp với $C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = r\\begin{bmatrix} \\cos\\varphi & -\\sin\\varphi \\\\ \\sin\\varphi & \\cos\\varphi \\end{bmatrix}$.",
           "answerMarkdown": "Ta có $a = \\sqrt{3}, b = 1$:\n- Các giá trị riêng: $\\lambda = \\sqrt{3} \\pm i$.\n- Hệ số co giãn: $r = \\sqrt{(\\sqrt{3})^2 + 1^2} = \\mathbf{2}$.\n- Góc quay: $\\cos\\varphi = \\frac{\\sqrt{3}}{2}, \\sin\\varphi = \\frac{1}{2} \\implies \\varphi = \\mathbf{\\frac{\\pi}{6}}$.",
-          "conceptTags": ["complex-eigenvalues", "rotation-scaling"]
+          "conceptTags": [
+            "complex-eigenvalues",
+            "rotation-scaling"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "default": "Trong $\\mathbb{R}^2$, một phép quay góc $\\theta$ không giữ hướng nào cố định nên *vô nghiệm thực*. Mở rộng sang số phức $\\lambda = a \\pm bi$, mô-đun $r = |\\lambda|$ đo **độ phóng to/thu nhỏ** còn góc $\\varphi$ đo **góc quay** của xoắn ốc trong dạng chuẩn $PCP^{-1}$."
+      },
+      "checkpoints": {
+        "default": {
+          "question": "Khi ma trận thực $2 \\times 2$ có cặp trị riêng phức $\\lambda = a \\pm bi$ ($b \\ne 0$), quỹ đạo biến đổi $A^k\\mathbf{x}_0$ mang hình dạng gì?",
+          "options": [
+            "Xoắn ốc hoặc Elip (vừa quay góc vừa co giãn bán kính theo $|\\lambda|$)",
+            "Luôn trượt thẳng ra vô cực dọc theo hai trục thực",
+            "Đứng yên tại chỗ với mọi $\\mathbf{x}_0$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Đúng! Phần ảo $b \\ne 0$ tạo thành phần quay $\\cos\\varphi, \\sin\\varphi$, còn $|\\lambda|$ quyết định xoắn ốc đi vào ($<1$), đi ra ($>1$) hay khép kín ($=1$)."
+        }
+      }
     }
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Trị riêng Thực vs. Phức & Phép quay",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Trị riêng thực ($\\lambda \\in \\mathbb{R}$)**",

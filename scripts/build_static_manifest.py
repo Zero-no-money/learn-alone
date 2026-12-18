@@ -122,6 +122,7 @@ def build_manifest(content_dir: Path) -> dict:
                     "references": meta.get("references") or [],
                     "sourcePdfs": meta.get("sourcePdfs") or [],
                     "coverageMap": meta.get("coverageMap") or [],
+                    "conceptGraph": meta.get("conceptGraph") or None,
                     "lessonCount": len(lessons_out),
                     "examCount": len(exams_out),
                     "exerciseCount": len(ex_ids),

@@ -13,7 +13,12 @@
     {
       "id": "sec-5-6-dynamical",
       "title": "5.6. Hệ động lực rời rạc ($\\mathbf{x}_{k+1} = A\\mathbf{x}_k$), Phân loại gốc tọa độ & Mô hình sinh thái",
-      "conceptTags": ["discrete-dynamical-systems", "attractor-repeller-saddle", "dominant-eigenvalue", "decoupling"],
+      "conceptTags": [
+        "discrete-dynamical-systems",
+        "attractor-repeller-saddle",
+        "dominant-eigenvalue",
+        "decoupling"
+      ],
       "blocks": [
         {
           "id": "b-5-6-slide",
@@ -25,7 +30,10 @@
         {
           "id": "b-5-6-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-lay", "ref-mit1806"],
+          "referenceIds": [
+            "ref-lay",
+            "ref-mit1806"
+          ],
           "markdown": "### Mẹo giải nhanh bài tìm tham số $p$ để quần thể ổn định (BT Mục 6 Câu 3b tr. 7)\n\nVới ma trận cú mèo – chuột $A = \\begin{bmatrix} 0.5 & 0.4 \\\\ -p & 1.2 \\end{bmatrix}$, quần thể tiến tới **mức hằng số khác $0$** khi và chỉ khi giá trị riêng trội là **$\\lambda_1 = 1$** và $|\\lambda_2| < 1$:\n1. Thay $\\lambda = 1$ vào $\\det(A - \\lambda I) = 0$: $(0.5 - 1)(1.2 - 1) - (0.4)(-p) = -0.1 + 0.4p = 0 \\implies \\mathbf{p = 0.25}$.\n2. Kiểm tra $\\lambda_2 = \\text{tr}(A) - \\lambda_1 = 1.7 - 1 = 0.7$ (thỏa $|\\lambda_2| < 1$!).\n3. Tỉ lệ cuối cùng lấy từ $(A - I)\\mathbf{v}_1 = \\mathbf{0} \\iff -0.5 O + 0.4 R = 0 \\implies O/R = 4/5$ (cứ 4 con cú ứng với 5 nghìn chuột)."
         }
       ],
@@ -49,14 +57,37 @@
           "question": "(BT Mục 6 Câu 6a) Một loài động vật gồm con non ($j_k$) và trưởng thành ($a_k$): mỗi con cái trưởng thành sinh $1.6$ con non cái/năm; $30\\%$ con non sống sót thành trưởng thành; $80\\%$ trưởng thành sống sót. Hãy lập ma trận giai đoạn $A$ sao cho $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ và kiểm tra xem quần thể tăng hay giảm.",
           "hint": "Viết 2 phương trình $j_{k+1} = 1.6 a_k$ và $a_{k+1} = 0.3 j_k + 0.8 a_k$, rồi giải $\\det(\\lambda I - A) = 0$.",
           "answerMarkdown": "$$A = \\begin{bmatrix} 0 & 1.6 \\\\ 0.3 & 0.8 \\end{bmatrix}$$\nPhương trình đặc trưng: $\\lambda(\\lambda - 0.8) - 0.48 = \\lambda^2 - 0.8\\lambda - 0.48 = (\\lambda - 1.2)(\\lambda + 0.4) = 0$.\n- Có $\\lambda_1 = 1.2 > 1$ và $|\\lambda_2| = 0.4 < 1$ $\\implies$ **quần thể tăng trưởng** với tốc độ dài hạn $1.2$ (tăng $20\\%$/năm).\n- Vector riêng $\\mathbf{v}_1$ ứng với $\\lambda_1 = 1.2$: $-1.2 j + 1.6 a = 0 \\implies j/a = 4/3$.",
-          "conceptTags": ["discrete-dynamical-systems", "dominant-eigenvalue"]
+          "conceptTags": [
+            "discrete-dynamical-systems",
+            "dominant-eigenvalue"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "default": "Hệ động lực rời rạc $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ mô phỏng sự tiến hóa của quần thể, mạch điện hoặc tín hiệu số theo từng nhịp đồng hồ. Trị riêng lớn nhất quyết định hệ **tắt dần về $0$ (ổn định)**, **bùng nổ**, hay **hội tụ yên ngựa**."
+      },
+      "checkpoints": {
+        "default": {
+          "question": "Gốc tọa độ $\\mathbf{0}$ là **điểm hút (attractor / ổn định tiệm cận)** khi nào?",
+          "options": [
+            "Tất cả các giá trị riêng thỏa $|\\lambda_i| < 1$",
+            "Có ít nhất một trị riêng $\\lambda_1 > 1$",
+            "Tổng các trị riêng bằng $0$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chính xác! Khi mọi $|\\lambda_i| < 1$ thì $\\lambda_i^k \\to 0$ khi $k \\to \\infty$, kéo mọi quỹ đạo về gốc $O$."
+        }
+      }
     },
     {
       "id": "sec-5-7-markov",
       "title": "5.7. Chuỗi Markov, Ma trận ngẫu nhiên & Vector trạng thái dừng",
-      "conceptTags": ["markov-chain", "stochastic-matrix", "steady-state-vector", "regular-stochastic-matrix"],
+      "conceptTags": [
+        "markov-chain",
+        "stochastic-matrix",
+        "steady-state-vector",
+        "regular-stochastic-matrix"
+      ],
       "blocks": [
         {
           "id": "b-5-7-slide",
@@ -68,7 +99,11 @@
         {
           "id": "b-5-7-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-mit1806", "ref-tolver", "ref-lay"],
+          "referenceIds": [
+            "ref-mit1806",
+            "ref-tolver",
+            "ref-lay"
+          ],
           "markdown": "### Mẹo kiểm tra ma trận chính quy & Giải BT Mục 6 Câu 11–14 (tr. 8–9)\n\n1. **Kiểm tra nhanh tính chính quy (BT Câu 11):**\n   - Nếu mọi phần tử của $P$ đều $> 0$ $\\implies$ chính quy ngay với $k = 1$.\n   - Với $P = \\begin{bmatrix} 0.7 & 0 \\\\ 0.3 & 1 \\end{bmatrix}$: cột 2 là trạng thái **hấp thụ** (không thể thoát ra khỏi trạng thái 2), nên $P^k$ luôn có phần tử $(1, 2) = 0$ với mọi $k \\ge 1$ $\\implies$ **KHÔNG chính quy**!\n   - Với $P = \\begin{bmatrix} 0 & 0.7 \\\\ 1 & 0.3 \\end{bmatrix}$: tính $P^2 = \\begin{bmatrix} 0.7 & 0.21 \\\\ 0.3 & 0.79 \\end{bmatrix}$ có mọi phần tử $> 0$ $\\implies$ **CHÍNH QUY** (với $k = 2$).\n2. **Chứng minh dùng vector hàng $S = [1\\ 1\\ \\dots\\ 1]$ (BT Câu 14):**\n   - $\\mathbf{x}$ là vector xác suất $\\iff x_i \\ge 0$ và $S\\mathbf{x} = \\sum x_i = 1$.\n   - $P$ là ma trận ngẫu nhiên $\\iff p_{ij} \\ge 0$ và mỗi cột tổng bằng $1 \\iff SP = S$.\n   - Từ đó chứng minh cực gọn 1 dòng: nếu $\\mathbf{x}$ là vector xác suất thì $P\\mathbf{x} \\ge \\mathbf{0}$ và $S(P\\mathbf{x}) = (SP)\\mathbf{x} = S\\mathbf{x} = 1 \\implies P\\mathbf{x}$ là vector xác suất; tương tự $S(P^2) = (SP)P = SP = S \\implies P^2$ là ma trận ngẫu nhiên!\n3. **Chặn trị riêng của Gilbert Strang (MIT 18.06):** Mọi giá trị riêng $\\lambda$ của ma trận ngẫu nhiên $P$ đều thỏa $|\\lambda| \\le 1$; riêng ma trận **chính quy** còn có $|\\lambda_j| < 1$ với mọi $j \\ge 2$ (hệ quả định lý Perron–Frobenius), đây chính là lý do sâu xa khiến $\\mathbf{x}_k \\to \\mathbf{q}$."
         }
       ],
@@ -92,14 +127,36 @@
           "question": "Kiểm tra xem $P_1 = \\begin{bmatrix} 0.7 & 0 \\\\ 0.3 & 1 \\end{bmatrix}$ và $P_2 = \\begin{bmatrix} 0 & 0.7 \\\\ 1 & 0.3 \\end{bmatrix}$ ma trận nào là ma trận ngẫu nhiên chính quy? (BT Mục 6 Câu 11)",
           "hint": "Tính thử $P_1^k$ và $P_2^2$ xem tất cả các phần tử có dương chặt không.",
           "answerMarkdown": "- **$P_1$ KHÔNG chính quy:** với mọi $k \\ge 1$, $P_1^k = \\begin{bmatrix} 0.7^k & 0 \\\\ 1 - 0.7^k & 1 \\end{bmatrix}$ luôn chứa số $0$ ở vị trí $(1, 2)$.\n- **$P_2$ CHÍNH QUY:** $P_2^2 = \\begin{bmatrix} 0.7 & 0.21 \\\\ 0.3 & 0.79 \\end{bmatrix}$ có tất cả phần tử đều dương chặt ($> 0$).",
-          "conceptTags": ["regular-stochastic-matrix", "markov-chain"]
+          "conceptTags": [
+            "regular-stochastic-matrix",
+            "markov-chain"
+          ]
         }
-      ]
+      ],
+      "feynmanIntuitions": {
+        "default": "Chuỗi Markov chính quy giống như việc khuấy đều hai bình màu: dù ban đầu đổ màu vào bình nào, sau đủ nhiều bước chuyển xác suất, tỉ lệ màu ổn định tại **vector trạng thái dừng** duy nhất ứng với $\\lambda = 1$."
+      },
+      "checkpoints": {
+        "default": {
+          "question": "Với ma trận ngẫu nhiên $P$ (tổng mỗi cột bằng $1$), giá trị riêng nào **luôn luôn** tồn tại?",
+          "options": [
+            "$\\lambda = 1$",
+            "$\\lambda = 0$",
+            "$\\lambda = -1$"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chuẩn! Vì $(P^T - I)\\mathbf{1} = \\mathbf{0}$ nên $1$ luôn là giá trị riêng của $P^T$, tức cũng là giá trị riêng của $P$."
+        }
+      }
     }
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Hệ động lực & Chuỗi Markov",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Điểm hút vs. Điểm đẩy vs. Yên ngựa**",
