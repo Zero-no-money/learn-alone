@@ -7,7 +7,20 @@
 import { normalizeExercise } from "./schema.js";
 
 const STATE_KEY = "learn_alone_state_v1";
+const MASTERY_STORAGE_KEY = "uet_section_mastery";
+const MASTERY_VALID = new Set(["none", "urgent", "okay", "mastered"]);
+const RETRYABLE_HTTP_STATUS = new Set([429, 500, 502, 503, 504]);
 let manifestCache = null;
+
+function loadMasteryMap() {
+  try {
+    const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
 
 function defaultState() {
   return {
@@ -55,18 +68,85 @@ function vnuGradeFromScore(score10) {
   return { score10: s, letter: "F", gpa4: 0.0 };
 }
 
-async function fetchJson(relativePath) {
-  const url = relativePath.startsWith("./") ? relativePath : `./${relativePath.replace(/^\/+/, "")}`;
-  const resp = await fetch(url, { cache: "no-cache" });
-  if (!resp.ok) {
-    throw new Error(`Không tải được ${url} (HTTP ${resp.status})`);
+function waitMs(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchJson(relativePath, { retries = 2, timeoutMs = 12000 } = {}) {
+  const cleanPath = String(relativePath || "").trim().replace(/^\/+/, "");
+  const normalizedRel = cleanPath.startsWith("./") ? cleanPath : `./${cleanPath}`;
+  const url = new URL(normalizedRel, window.location.href).href;
+
+  let lastError = null;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const resp = await fetch(url, {
+        cache: "no-cache",
+        ...(ctrl ? { signal: ctrl.signal } : {}),
+      });
+      if (!resp.ok) {
+        const err = new Error(`Không tải được ${normalizedRel} (HTTP ${resp.status})`);
+        err.status = resp.status;
+        if (attempt < retries && RETRYABLE_HTTP_STATUS.has(resp.status)) {
+          lastError = err;
+          await waitMs(350 * (attempt + 1));
+          continue;
+        }
+        throw err;
+      }
+      try {
+        return await resp.json();
+      } catch (parseErr) {
+        const err = new Error(`Dữ liệu ${normalizedRel} không hợp lệ (${parseErr?.message || "JSON parse error"})`);
+        if (attempt < retries) {
+          lastError = err;
+          await waitMs(350 * (attempt + 1));
+          continue;
+        }
+        throw err;
+      }
+    } catch (err) {
+      lastError = err?.name === "AbortError"
+        ? new Error(`Hết thời gian chờ khi tải ${normalizedRel}`)
+        : err;
+      const isRetryableHttp = RETRYABLE_HTTP_STATUS.has(err?.status);
+      const isNetworkOrTimeout = !err?.status;
+      if (attempt < retries && (isRetryableHttp || isNetworkOrTimeout)) {
+        await waitMs(350 * (attempt + 1));
+        continue;
+      }
+      throw lastError;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
-  return resp.json();
+  throw lastError || new Error(`Không tải được ${normalizedRel}`);
 }
 
 async function getManifest(forceRefresh = false) {
+  const bundled =
+    typeof window !== "undefined" &&
+    window.__LEARN_ALONE_MANIFEST__ &&
+    Array.isArray(window.__LEARN_ALONE_MANIFEST__.courses)
+      ? window.__LEARN_ALONE_MANIFEST__
+      : null;
+
+  if (!forceRefresh && !manifestCache && bundled) {
+    manifestCache = bundled;
+    return manifestCache;
+  }
   if (!manifestCache || forceRefresh) {
-    manifestCache = await fetchJson("./content/manifest.json");
+    try {
+      manifestCache = await fetchJson("./content/manifest.json");
+    } catch (err) {
+      if (bundled) {
+        manifestCache = bundled;
+        return manifestCache;
+      }
+      throw err;
+    }
   }
   return manifestCache;
 }
@@ -75,13 +155,20 @@ function buildCourseSummaryWithProgress(course, state) {
   const completedList = Array.isArray(state.completedSections[course.id])
     ? state.completedSections[course.id]
     : [];
-  const activeSecKeys = new Set();
+  const completedSet = new Set(completedList);
+  const masteryMap = loadMasteryMap();
+  let completedActiveCount = 0;
   for (const l of course.lessons || []) {
     for (const s of l.sections || []) {
-      activeSecKeys.add(`${l.id}::${s.id}`);
+      const secKey = `${l.id}::${s.id}`;
+      const saved = masteryMap[`${course.id}::${l.id}::${s.id}`];
+      if (MASTERY_VALID.has(saved)) {
+        if (saved === "mastered") completedActiveCount += 1;
+      } else if (completedSet.has(secKey)) {
+        completedActiveCount += 1;
+      }
     }
   }
-  const completedActive = completedList.filter((k) => activeSecKeys.has(k));
 
   const completedExList = Array.isArray(state.completedExercises?.[course.id])
     ? state.completedExercises[course.id]
@@ -104,7 +191,7 @@ function buildCourseSummaryWithProgress(course, state) {
 
   return {
     ...course,
-    completedActiveSectionsCount: completedActive.length,
+    completedActiveSectionsCount: completedActiveCount,
     exerciseCount: Number(course.exerciseCount) || activeExIds.size || 0,
     completedExercisesCount: completedExActive.length,
     attempts: courseAttempts,

@@ -5,7 +5,7 @@ import { renderExercisesView } from "./exercises_view.js";
 import { icon } from "./icons.js";
 import { renderLessonView } from "./lesson_view.js";
 import { renderMistakesView } from "./mistakes_view.js";
-import { initLightbox } from "./renderer.js";
+import { escapeHtml, initLightbox } from "./renderer.js";
 import { initFloatingScratchpad } from "./scratchpad.js";
 import { initGlobalSearchPalette } from "./search_palette.js";
 import { mountAmbientSound, mountPomodoro, recordVisit } from "./extras.js";
@@ -101,115 +101,152 @@ async function route() {
   }
 
   const app = document.getElementById("app");
-  const rawHash = (window.location.hash || "#/").slice(1);
-  const [pathPart, queryPart = ""] = rawHash.split("?");
-  const params = new URLSearchParams(queryPart);
-  const parts = pathPart.split("/").filter(Boolean).map(decodeURIComponent);
+  if (!app) return;
 
-  const shared = {
-    showToast,
-    refreshMistakeBadge,
-    onCleanup: (fn) => {
-      currentCleanup = fn;
-    },
-  };
+  try {
+    const rawHash = (window.location.hash || "#/").slice(1);
+    const [pathPart, queryPart = ""] = rawHash.split("?");
+    const params = new URLSearchParams(queryPart);
+    const parts = pathPart.split("/").filter(Boolean).map(decodeURIComponent);
 
-  if (parts.length === 0) {
-    setActiveNav("dashboard");
-    setReadingProgressEnabled(false);
-    await renderDashboard(app, shared);
-    return;
-  }
+    const shared = {
+      showToast,
+      refreshMistakeBadge,
+      onCleanup: (fn) => {
+        currentCleanup = fn;
+      },
+    };
 
-  if (parts[0] === "subject" && parts[1]) {
-    setActiveNav("dashboard");
-    setReadingProgressEnabled(false);
-    await renderSubjectView(app, {
-      ...shared,
-      subjectSlug: parts[1],
-      initialTab: params.get("tab") || "lessons",
-    });
-    return;
-  }
-
-  if (parts[0] === "exercises") {
-    setActiveNav("exercises");
-    setReadingProgressEnabled(false);
-    let viewMode = "hub";
-    let subjectSlug = params.get("subject") || "";
-    let courseId = params.get("course") || "";
-
-    if (parts[1] === "course" && parts[2]) {
-      viewMode = "chapter";
-      courseId = parts[2];
-    } else if (parts[1] === "subject" && parts[2]) {
-      viewMode = "subject";
-      subjectSlug = parts[2];
-    } else if (courseId) {
-      viewMode = "chapter";
-    } else if (subjectSlug) {
-      viewMode = "subject";
+    if (parts.length === 0) {
+      setActiveNav("dashboard");
+      setReadingProgressEnabled(false);
+      await renderDashboard(app, shared);
+      return;
     }
 
-    await renderExercisesView(app, {
-      ...shared,
-      viewMode,
-      subjectSlug,
-      courseId,
-    });
-    return;
-  }
+    if (parts[0] === "subject" && parts[1]) {
+      setActiveNav("dashboard");
+      setReadingProgressEnabled(false);
+      await renderSubjectView(app, {
+        ...shared,
+        subjectSlug: parts[1],
+        initialTab: params.get("tab") || "lessons",
+      });
+      return;
+    }
 
-  if (parts[0] === "mistakes") {
-    setActiveNav("mistakes");
+    if (parts[0] === "exercises") {
+      setActiveNav("exercises");
+      setReadingProgressEnabled(false);
+      let viewMode = "hub";
+      let subjectSlug = params.get("subject") || "";
+      let courseId = params.get("course") || "";
+
+      if (parts[1] === "course" && parts[2]) {
+        viewMode = "chapter";
+        courseId = parts[2];
+      } else if (parts[1] === "subject" && parts[2]) {
+        viewMode = "subject";
+        subjectSlug = parts[2];
+      } else if (courseId) {
+        viewMode = "chapter";
+      } else if (subjectSlug) {
+        viewMode = "subject";
+      }
+
+      await renderExercisesView(app, {
+        ...shared,
+        viewMode,
+        subjectSlug,
+        courseId,
+      });
+      return;
+    }
+
+    if (parts[0] === "mistakes") {
+      setActiveNav("mistakes");
+      setReadingProgressEnabled(false);
+      await renderMistakesView(app, { ...shared, initialCourseId: params.get("courseId") || "" });
+      return;
+    }
+
+    if (parts[0] === "course" && parts[1] && parts[2] === "lesson" && parts[3]) {
+      setActiveNav("dashboard");
+      recordVisit({ courseId: parts[1], lessonId: parts[3], sectionId: params.get("section") || "" });
+      await renderLessonView(app, {
+        ...shared,
+        courseId: parts[1],
+        lessonId: parts[3],
+        targetSectionId: params.get("section") || "",
+      });
+      setReadingProgressEnabled(true);
+      return;
+    }
+
+    if (parts[0] === "course" && parts[1] && parts[2] === "exams") {
+      setActiveNav("dashboard");
+      setReadingProgressEnabled(false);
+      await renderExamListView(app, { ...shared, courseId: parts[1] });
+      return;
+    }
+
+    if (parts[0] === "course" && parts[1] && parts[2] === "exam" && parts[3]) {
+      setActiveNav("dashboard");
+      await renderExamRoom(app, {
+        ...shared,
+        courseId: parts[1],
+        examId: parts[3],
+        initialDurationMinutes: Number(params.get("duration")) || 0,
+      });
+      setReadingProgressEnabled(true);
+      return;
+    }
+
+    window.location.hash = "#/";
+  } catch (err) {
+    console.error("[Learn Alone] Route error:", err);
     setReadingProgressEnabled(false);
-    await renderMistakesView(app, { ...shared, initialCourseId: params.get("courseId") || "" });
-    return;
+    app.innerHTML = `
+      <div class="card warning-banner" style="margin:28px auto;max-width:680px;padding:24px;">
+        <h2 style="margin:0 0 8px;font-size:1.1rem;">Không thể tải nội dung trang</h2>
+        <p style="margin:0 0 16px;opacity:0.9;">${escapeHtml(err?.message || "Đã xảy ra lỗi kết nối hoặc dữ liệu chưa sẵn sàng.")}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="btn-route-retry" class="btn btn-primary btn-sm">Thử tải lại</button>
+          <a href="#/" class="btn btn-secondary btn-sm">Về trang chủ</a>
+        </div>
+      </div>`;
+    app.querySelector("#btn-route-retry")?.addEventListener("click", () => route());
   }
+}
 
-  if (parts[0] === "course" && parts[1] && parts[2] === "lesson" && parts[3]) {
-    setActiveNav("dashboard");
-    recordVisit({ courseId: parts[1], lessonId: parts[3], sectionId: params.get("section") || "" });
-    await renderLessonView(app, {
-      ...shared,
-      courseId: parts[1],
-      lessonId: parts[3],
-      targetSectionId: params.get("section") || "",
-    });
-    setReadingProgressEnabled(true);
-    return;
+let booted = false;
+
+function safeInit(label, fn) {
+  try {
+    fn();
+  } catch (err) {
+    console.warn(`[Learn Alone] ${label} init skipped:`, err);
   }
+}
 
-  if (parts[0] === "course" && parts[1] && parts[2] === "exams") {
-    setActiveNav("dashboard");
-    setReadingProgressEnabled(false);
-    await renderExamListView(app, { ...shared, courseId: parts[1] });
-    return;
-  }
+function boot() {
+  if (booted) return;
+  booted = true;
+  window.__LEARN_ALONE_BOOTED__ = true;
 
-  if (parts[0] === "course" && parts[1] && parts[2] === "exam" && parts[3]) {
-    setActiveNav("dashboard");
-    await renderExamRoom(app, {
-      ...shared,
-      courseId: parts[1],
-      examId: parts[3],
-      initialDurationMinutes: Number(params.get("duration")) || 0,
-    });
-    setReadingProgressEnabled(true);
-    return;
-  }
-
-  window.location.hash = "#/";
+  safeInit("settings", () => initSettingsSystem());
+  safeInit("lightbox", () => initLightbox());
+  safeInit("search", () => initGlobalSearchPalette());
+  safeInit("scratchpad", () => initFloatingScratchpad());
+  safeInit("pomodoro", () => mountPomodoro(document.querySelector(".topnav"), { position: "prepend" }));
+  safeInit("ambient", () => mountAmbientSound(document.querySelector(".topnav"), { position: "after-pomo" }));
+  refreshMistakeBadge();
+  route();
 }
 
 window.addEventListener("hashchange", route);
-window.addEventListener("DOMContentLoaded", () => {
-  initSettingsSystem();
-  initLightbox();
-  initGlobalSearchPalette();
-  initFloatingScratchpad();
-  mountPomodoro(document.querySelector(".topnav"), { position: "prepend" });
-  mountAmbientSound(document.querySelector(".topnav"), { position: "after-pomo" });
-  refreshMistakeBadge();
-  route();
-});
+if (document.readyState === "loading") {
+  window.addEventListener("DOMContentLoaded", boot, { once: true });
+} else {
+  boot();
+}

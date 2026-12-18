@@ -11,7 +11,7 @@ import {
   renderMermaidDiagrams,
 } from "./renderer.js";
 import { isSearchPaletteOpen } from "./search_palette.js";
-import { celebrate, mountAmbientSound, mountPomodoro, touchStudyDay } from "./extras.js";
+import { celebrate, mountAmbientSound, mountPomodoro, recordVisit, touchStudyDay } from "./extras.js";
 import { initFloatingTextHighlighter } from "./highlighter.js";
 import { cleanLessonTitle, normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
@@ -101,6 +101,9 @@ export async function renderLessonView(
     document.body.classList.add("in-lesson-view");
     root.dataset.courseId = courseId;
     root.dataset.lessonId = lesson.id;
+    if (activeSectionId) {
+      recordVisit({ courseId, lessonId: lesson.id, sectionId: activeSectionId });
+    }
 
     const initialMasteryStats = computeCourseMasteryStats();
 
@@ -805,6 +808,7 @@ export async function renderLessonView(
     const setActiveSublink = (secId) => {
       if (!secId) return;
       activeSectionId = secId;
+      recordVisit({ courseId, lessonId: lesson.id, sectionId: secId });
       const activeKey = `${lesson.id}::${secId}`;
       root.querySelectorAll(".sb-subitem").forEach((row) => {
         row.classList.toggle("active", row.dataset.subKey === activeKey);

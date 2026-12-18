@@ -142,43 +142,44 @@ function buildCombinedEmptySvg() {
     </svg>`;
 }
 
-async function buildHeroHtml(courses, subjects) {
+function buildHeroHtml(courses, subjects) {
   if (!courses.length) return "";
   const last = getLastVisit();
   let course = last ? courses.find((c) => c.id === last.courseId) : null;
+  let lessonMeta = course && last
+    ? (course.lessons || []).find((l) => l.id === last.lessonId) || null
+    : null;
+  let sectionMeta = null;
   let lessonTitle = "";
   let href = "";
-  let eyebrow = "Tiếp tục học ngay";
-  let cta = "Tiếp tục";
+  let eyebrow = "Tiếp tục bài học gần nhất";
+  let cta = "Tiếp tục ngay";
 
-  if (course && last) {
-    href = `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(last.lessonId)}${last.sectionId ? `?section=${encodeURIComponent(last.sectionId)}` : ""}`;
-    try {
-      const data = await api.getLesson(course.id, last.lessonId);
-      lessonTitle = cleanLessonTitle(data?.lesson?.title);
-    } catch {
-      course = null;
-    }
-  }
-  if (!course) {
+  if (course && lessonMeta) {
+    sectionMeta =
+      (last?.sectionId && (lessonMeta.sections || []).find((s) => s.id === last.sectionId)) ||
+      (lessonMeta.sections || [])[0] ||
+      null;
+    lessonTitle = cleanLessonTitle(lessonMeta.title) || "Bài học gần nhất";
+    href = `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(lessonMeta.id)}${sectionMeta ? `?section=${encodeURIComponent(sectionMeta.id)}` : ""}`;
+  } else {
     course = courses.find((c) => c.firstLessonId) || courses[0];
+    lessonMeta =
+      (course.lessons || []).find((l) => l.id === course.firstLessonId) ||
+      (course.lessons || [])[0] ||
+      null;
+    sectionMeta = (lessonMeta?.sections || [])[0] || null;
     eyebrow = "Bắt đầu học";
     cta = "Học bài đầu tiên";
-    href = course.firstLessonId
-      ? `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(course.firstLessonId)}`
+    href = lessonMeta
+      ? `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(lessonMeta.id)}`
       : `#/course/${encodeURIComponent(course.id)}/exams`;
-    if (course.firstLessonId) {
-      try {
-        const firstData = await api.getLesson(course.id, course.firstLessonId);
-        lessonTitle = cleanLessonTitle(firstData?.lesson?.title);
-      } catch {
-        lessonTitle = "";
-      }
-    }
-    if (!lessonTitle) {
-      lessonTitle = cleanLessonTitle(course.lessons?.[0]?.title) || "Bài 1: Khởi động chương học";
-    }
+    lessonTitle = cleanLessonTitle(lessonMeta?.title) || "Bài 1: Khởi động chương học";
   }
+
+  const sectionPillHtml = sectionMeta?.title
+    ? `<span class="hero-section-pill" title="${escapeHtml(sectionMeta.title)}">Mục đang xem: ${escapeHtml(sectionMeta.title)}</span>`
+    : "";
 
   const ownerSubj = subjects.find((s) => s.chapters.some((ch) => ch.id === course.id));
   const theme = ownerSubj?.theme || { accent: "#4f46e5", rgb: "79, 70, 229" };
@@ -209,6 +210,7 @@ async function buildHeroHtml(courses, subjects) {
               </svg>
             </span>
             <span class="hero-sub">${escapeHtml(course.title)}</span>
+            ${sectionPillHtml}
             <span class="hero-progress progress-shimmer-track"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
             <span class="hero-foot">
               <span>${done}/${total} mục · ${pct}%</span>
@@ -394,7 +396,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
 
                 <div>
                   <div class="progress-meta">
-                    <span>Tiến độ (${subj.chapters.length} chương)</span>
+                    <span>Thành thạo (${subj.chapters.length} chương)</span>
                     <strong>${subj.completedSections}/${subj.totalSections} mục (${subj.pct}%)</strong>
                   </div>
                   <div class="segmented-progress-track progress-shimmer-track" aria-label="Tiến độ từng chương">${segments}</div>
@@ -416,8 +418,8 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
                 </div>
 
                 <div class="card-actions">
-                  <a class="btn btn-primary btn-sm subject-enter-btn" href="${subjectHref}">${icon("book")} Vào môn học →</a>
-                  <a class="btn btn-secondary btn-sm subject-exams-btn" href="${examsHref}">${icon("clipboard")} Đề luyện (${subj.totalExams})</a>
+                  <a class="btn btn-primary btn-sm subject-enter-btn" href="${subjectHref}">${icon("book")} Vào học →</a>
+                  <a class="btn btn-secondary btn-sm subject-exams-btn" href="${examsHref}">${icon("clipboard")} Luyện đề thi (${subj.totalExams})</a>
                 </div>
               </div>
             </article>
@@ -544,7 +546,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
            </button>
          </div>`;
 
-    const heroHtml = await buildHeroHtml(courses, subjects).catch(() => "");
+    const heroHtml = buildHeroHtml(courses, subjects);
 
     root.innerHTML = `<div class="page-enter">
       ${heroHtml}
