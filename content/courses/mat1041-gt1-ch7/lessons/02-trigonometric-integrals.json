@@ -1,0 +1,149 @@
+{
+  "id": "02-trigonometric-integrals",
+  "courseId": "mat1041-gt1-ch7",
+  "title": "Bài 2: Tích phân các hàm lượng giác",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Tính thành thạo tích phân lũy thừa sin^m x cos^n x và tan^m x sec^n x theo tính chẵn, lẻ của số mũ.",
+    "Thuộc và sử dụng linh hoạt nguyên hàm cơ bản của sec x, csc x, sec^3 x và các công thức biến tích thành tổng.",
+    "Áp dụng được phép thế vạn năng Weierstrass t = tan(x/2) cho hàm hữu tỉ đối với sin x và cos x."
+  ],
+  "sections": [
+    {
+      "id": "sec-7-2-sin-cos-powers",
+      "title": "Lũy thừa sin^m x cos^n x và Đẳng thức biến tích thành tổng",
+      "conceptTags": [
+        "trig-integrals",
+        "sin-cos-powers",
+        "product-to-sum"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-2-sincos",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "markdown": "### Tích phân $\\int \\sin^m x\\cos^n x\\,dx$ và Công thức biến tích thành tổng\n\n- **Bản chất:** Nếu có ít nhất một số mũ lẻ, tách $1$ thừa số đưa vào vi phân $du$ để đổi phần còn lại sang hàm đối nghịch qua $\\sin^2 x + \\cos^2 x = 1$; nếu cả hai số mũ đều chẵn, dùng công thức hạ bậc góc đôi.\n- **Công thức cốt lõi (Hạ bậc & Biến tích thành tổng):**\n\n$$\\sin^2 x = \\frac{1 - \\cos(2x)}{2}, \\qquad \\cos^2 x = \\frac{1 + \\cos(2x)}{2}, \\qquad \\sin x\\cos x = \\frac{\\sin(2x)}{2}$$\n\n$$\\sin A\\cos B = \\frac{1}{2}\\big[\\sin(A-B) + \\sin(A+B)\\big]$$\n\n$$\\sin A\\sin B = \\frac{1}{2}\\big[\\cos(A-B) - \\cos(A+B)\\big], \\qquad \\cos A\\cos B = \\frac{1}{2}\\big[\\cos(A-B) + \\cos(A+B)\\big]$$\n\n- **Thuật toán giải nhanh (Phân nhánh theo mũ $m, n \\in \\mathbb{Z}_{\\ge 0}$):**\n  1. **Nếu $n = 2k+1$ lẻ:** Tách $\\cos x\\,dx$, đổi $\\cos^{2k} x = (1 - \\sin^2 x)^k$, rồi đặt $u = \\sin x$ ($du = \\cos x\\,dx$).\n  2. **Nếu $m = 2k+1$ lẻ:** Tách $\\sin x\\,dx$, đổi $\\sin^{2k} x = (1 - \\cos^2 x)^k$, rồi đặt $u = \\cos x$ ($du = -\\sin x\\,dx$).\n  3. **Nếu cả $m, n$ đều chẵn:** Hạ bậc bằng công thức $\\sin^2 x$, $\\cos^2 x$ hoặc ghép $(\\sin x\\cos x)^2 = \\frac{1}{4}\\sin^2(2x)$ cho đến khi chỉ còn lũy thừa bậc $1$ của hàm lượng giác.\n  4. **Nếu khác góc ($\\sin(mx)\\cos(nx)$ với $m \\ne n$):** Chuyển tích thành tổng rồi lấy nguyên hàm trực tiếp từng số hạng.\n- **Ví dụ đặc trưng [Mức 1: Số mũ lẻ của $\\sin x$]:** Tính $\\int \\sin^5 x \\cos^2 x\\,dx$.\n  - Vì mũ $\\sin x$ bằng $5$ lẻ, tách $\\sin x\\,dx$:\n\n$$\\int (1 - \\cos^2 x)^2 \\cos^2 x \\sin x\\,dx \\xrightarrow{u = \\cos x,\\ du = -\\sin x\\,dx} -\\int (1 - 2u^2 + u^4)u^2\\,du = -\\frac{\\cos^3 x}{3} + \\frac{2\\cos^5 x}{5} - \\frac{\\cos^7 x}{7} + C$$\n\n- **Ví dụ đặc trưng [Mức 2: Cả hai số mũ chẵn]:** Tính $\\int_0^\\pi \\sin^2 x \\cos^2 x\\,dx$.\n  - Ghép cặp $\\sin x\\cos x = \\frac{1}{2}\\sin(2x)$ để rút ngắn một nửa phép tính:\n\n$$\\int_0^\\pi \\frac{\\sin^2(2x)}{4}\\,dx = \\frac{1}{8}\\int_0^\\pi \\big(1 - \\cos(4x)\\big)\\,dx = \\frac{1}{8}\\left[x - \\frac{\\sin(4x)}{4}\\right]_0^\\pi = \\frac{\\pi}{8}$$\n\n- **Bẫy hay gặp:** Quên dấu trừ khi đặt $u = \\cos x \\implies du = -\\sin x\\,dx$, hoặc tính sai cận mới khi quên đổi cận lúc thế $u = \\sin x$ trên đoạn $[0, \\pi]$ (vì $\\sin 0 = \\sin \\pi = 0$, cận bị trùng nếu không giữ lại về biến $x$ hoặc xét nửa khoảng)."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-7-2-sincos",
+          "title": "Minh họa Quy tắc Phân nhánh sin^m x cos^n x và Phép thế Weierstrass",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Quy trình 3 nhánh cho sin^m x cos^n x",
+              "badge": "Lẻ tách / Chẵn hạ bậc",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Trường hợp mũ (m, n):",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "n lẻ (cos)",
+                    "value": "Đặt u = sin x",
+                    "badge": "du = +cos x dx",
+                    "caption": "Giữ lại một cos x cho vi phân, phần chẵn còn lại đưa hết về sin x.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"30\" y=\"32\" width=\"300\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"96\" width=\"300\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"160\" width=\"300\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"180\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">1. Tách riêng 1 thừa số cos x dx</text><text x=\"180\" y=\"122\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">2. Đổi phần chẵn cos^(2k) x = (1 - sin² x)^k</text><text x=\"180\" y=\"185\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">3. Đặt u = sin x, du = cos x dx → Đa thức theo u</text><text x=\"180\" y=\"222\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Áp dụng khi số mũ của cos x lẻ (n = 2k + 1)</text></g></svg>"
+                  },
+                  {
+                    "label": "m lẻ (sin)",
+                    "value": "Đặt u = cos x",
+                    "badge": "du = -sin x dx",
+                    "caption": "Giữ lại một sin x cho vi phân và cẩn thận dấu trừ của vi phân d(cos x).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"30\" y=\"32\" width=\"300\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"96\" width=\"300\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"160\" width=\"300\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"180\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">1. Tách riêng 1 thừa số sin x dx</text><text x=\"180\" y=\"122\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">2. Đổi phần chẵn sin^(2k) x = (1 - cos² x)^k</text><text x=\"180\" y=\"185\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">3. Đặt u = cos x, du = -sin x dx (nhớ dấu trừ!)</text><text x=\"180\" y=\"222\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Áp dụng khi số mũ của sin x lẻ (m = 2k + 1)</text></g></svg>"
+                  },
+                  {
+                    "label": "m, n chẵn",
+                    "value": "Hạ bậc góc đôi",
+                    "badge": "sin x cos x = ½ sin 2x",
+                    "caption": "Dùng đẳng thức hạ bậc hoặc gom sin x cos x để giảm số bước khai triển.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"30\" y=\"32\" width=\"300\" height=\"50\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"102\" width=\"300\" height=\"50\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.6\"/><rect x=\"30\" y=\"168\" width=\"300\" height=\"36\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"180\" y=\"61\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">sin² x = (1 - cos 2x)/2   |   cos² x = (1 + cos 2x)/2</text><text x=\"180\" y=\"131\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Hoặc: sin x cos x = (sin 2x)/2 trước khi hạ bậc</text><text x=\"180\" y=\"190\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Lặp lại hạ bậc đến khi chỉ còn bậc 1 của cos(kx)</text><text x=\"180\" y=\"222\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Áp dụng khi cả hai số mũ m, n đều chẵn</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Biểu diễn hình học phép thế Weierstrass t = tan(x/2)",
+              "badge": "Hữu tỉ hóa lượng giác",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><circle cx=\"115\" cy=\"108\" r=\"64\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><line x1=\"34\" y1=\"108\" x2=\"210\" y2=\"108\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"115\" y1=\"28\" x2=\"115\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"51\" y1=\"108\" x2=\"160\" y2=\"62\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" class=\"svg-draw\"/><circle cx=\"51\" cy=\"108\" r=\"3.8\" fill=\"var(--svg-v)\"/><circle cx=\"160\" cy=\"62\" r=\"4\" fill=\"var(--svg-au)\"/><rect x=\"206\" y=\"42\" width=\"136\" height=\"128\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><g class=\"svg-fade\"><text x=\"64\" y=\"124\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\">(-1, 0)</text><text x=\"96\" y=\"84\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\">góc x/2</text><text x=\"274\" y=\"68\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">t = tan(x/2)</text><text x=\"274\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"middle\">sin x = 2t/(1+t²)</text><text x=\"274\" y=\"120\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">cos x = (1-t²)/(1+t²)</text><text x=\"274\" y=\"144\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\">dx = 2dt/(1+t²)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Chiếu xuyên tâm từ (-1, 0) biến hàm lượng giác hữu tỉ thành phân thức theo t</text></g></svg>"
+            }
+          ],
+          "caption": "Tách thừa số lẻ luôn nhanh hơn hạ bậc khi có ít nhất một số mũ lẻ; phép thế nửa góc t = tan(x/2) xử lý mọi phân thức lượng giác không đối xứng."
+        }
+      ],
+      "examTips": [
+        "**Tính đối xứng tích $\\sin(mx)\\cos(nx)$:** Khi tính $\\int_{-\\pi}^\\pi \\sin(mx)\\sin(nx)\\,dx$ hoặc $\\cos(mx)\\cos(nx)\\,dx$ ($m,n \\in \\mathbb{Z}^+$), tích phân bằng $0$ nếu $m \\ne n$ và bằng $\\pi$ nếu $m = n$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-2-sincos",
+          "question": "Với $\\int \\sin^3 x \\cos^4 x\\,dx$, bạn chọn đặt $u = \\sin x$ hay $u = \\cos x$? Giải thích.",
+          "hint": "Xem lũy thừa nào mang số mũ lẻ để phần dư sau khi tách có số mũ chẵn.",
+          "answerMarkdown": "Đặt $u = \\cos x$ vì mũ của $\\sin x$ là $3$ (số lẻ). Tách $\\sin^3 x = (1 - \\cos^2 x)\\sin x$, sau đó với $du = -\\sin x\\,dx$ tích phân trở thành $-\\int (1 - u^2)u^4\\,du = -\\frac{\\cos^5 x}{5} + \\frac{\\cos^7 x}{7} + C$."
+        }
+      ]
+    },
+    {
+      "id": "sec-7-2-tan-sec-weierstrass",
+      "title": "Tích phân tan^m x sec^n x, sec^3 x và Phép thế Weierstrass",
+      "conceptTags": [
+        "tan-sec",
+        "secant-cubed",
+        "weierstrass-substitution"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-2-tansec-weierstrass",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Buoi_7_h.pdf",
+          "referenceIds": [
+            "ref-stewart-ch7"
+          ],
+          "markdown": "### Tích phân $\\int \\tan^m x \\sec^n x\\,dx$, $\\int \\frac{dx}{\\sin^m x\\cos^n x}$ và Phép thế Weierstrass\n\n- **Bản chất:** Sử dụng cặp đạo hàm gắn kết $(\\tan x)' = \\sec^2 x$ và $(\\sec x)' = \\sec x\\tan x$ cùng hằng đẳng thức $1 + \\tan^2 x = \\sec^2 x$. Với phân thức lượng giác tổng quát $R(\\sin x, \\cos x)$, đưa về hàm hữu tỉ qua $t = \\tan(x/2)$ (phép thế Weierstrass).\n- **Công thức cốt lõi (Nguyên hàm đặc biệt & Phép thế $t = \\tan(x/2)$):**\n\n$$\\int \\tan x\\,dx = \\ln|\\sec x| + C, \\qquad \\int \\sec x\\,dx = \\ln|\\sec x + \\tan x| + C, \\qquad \\int \\csc x\\,dx = \\ln|\\csc x - \\cot x| + C$$\n\n$$\\int \\sec^3 x\\,dx = \\frac{1}{2}\\Big(\\sec x\\tan x + \\ln|\\sec x + \\tan x|\\Big) + C$$\n\n$$\\sin x = \\frac{2t}{1 + t^2}, \\qquad \\cos x = \\frac{1 - t^2}{1 + t^2}, \\qquad dx = \\frac{2\\,dt}{1 + t^2} \\qquad \\Big(t = \\tan\\frac{x}{2}\\Big)$$\n\n<details>\n<summary>Xem dẫn xuất nguyên hàm sec x và sec³ x</summary>\n\n1. Nhân cả tử và mẫu của $\\sec x$ với $(\\sec x + \\tan x)$:\n$$\\int \\sec x\\,dx = \\int \\frac{\\sec^2 x + \\sec x\\tan x}{\\sec x + \\tan x}\\,dx = \\ln|\\sec x + \\tan x| + C$$\n2. Với $\\int \\sec^3 x\\,dx$, đặt $u = \\sec x$ ($du = \\sec x\\tan x\\,dx$) và $dv = \\sec^2 x\\,dx$ ($v = \\tan x$):\n$$\\int \\sec^3 x\\,dx = \\sec x\\tan x - \\int \\sec x \\tan^2 x\\,dx = \\sec x\\tan x - \\int \\sec x(\\sec^2 x - 1)\\,dx$$\nChuyển $- \\int \\sec^3 x\\,dx$ sang vế trái thu được $2\\int \\sec^3 x\\,dx = \\sec x\\tan x + \\ln|\\sec x + \\tan x| + C$.\n\n</details>\n\n- **Thuật toán giải nhanh:**\n  1. **Với $\\tan^m x \\sec^n x$:** Nếu $n$ chẵn ($n \\ge 2$) $\\implies$ tách $\\sec^2 x\\,dx$, đặt $u = \\tan x$; nếu $m$ lẻ ($n \\ge 1$) $\\implies$ tách $\\sec x\\tan x\\,dx$, đặt $u = \\sec x$; nếu $m$ chẵn và $n = 0$ $\\implies$ tách $\\tan^2 x = \\sec^2 x - 1$ hoặc dùng truy hồi $I_m = \\frac{\\tan^{m-1} x}{m-1} - I_{m-2}$.\n  2. **Với $\\int \\frac{dx}{\\sin^m x\\cos^n x}$:** Thay tử số $1 = \\sin^2 x + \\cos^2 x$ lặp lại để hạ bậc tổng $m + n$, hoặc đặt $u = \\tan x$ nếu $m + n$ là số chẵn.\n  3. **Khi chỉ còn $\\frac{dx}{a\\sin x + b\\cos x + c}$:** Áp dụng ngay phép thế Weierstrass $t = \\tan(x/2)$ để đưa về phân thức hữu tỉ theo $t$.\n- **Ví dụ đặc trưng [Mức 2: Nguyên hàm $\\sec x$ bằng phép thế Weierstrass]:** Tính $\\int \\frac{dx}{\\cos x}$.\n  - Đặt $t = \\tan\\frac{x}{2}$, suy ra $\\cos x = \\frac{1-t^2}{1+t^2}$ và $dx = \\frac{2\\,dt}{1+t^2}$:\n\n$$\\int \\frac{1+t^2}{1-t^2}\\cdot\\frac{2\\,dt}{1+t^2} = \\int \\frac{2\\,dt}{(1-t)(1+t)} = \\int \\left(\\frac{1}{1-t} + \\frac{1}{1+t}\\right)dt = \\ln\\left|\\frac{1 + \\tan(x/2)}{1 - \\tan(x/2)}\\right| + C$$\n\n- **Ví dụ đặc trưng [Mức 1: Tách $\\sec^2 x\\,dx$]:** Tính $\\int_0^{\\pi/4} \\tan^2 x \\sec^2 x\\,dx$.\n  - Vì mũ $\\sec x$ là $2$ chẵn, đặt $u = \\tan x \\implies du = \\sec^2 x\\,dx$ ($x=0 \\to u=0$, $x=\\frac{\\pi}{4} \\to u=1$):\n\n$$\\int_0^1 u^2\\,du = \\frac{1}{3}$$\n\n- **Bẫy hay gặp:** Nhầm công thức $dx = \\frac{2\\,dt}{1+t^2}$ thành $\\frac{dt}{1+t^2}$ trong phép thế Weierstrass (mất nhân tử $2$), hoặc nhầm $\\tan^2 x + 1 = \\sec^2 x$ thành $\\tan^2 x - 1 = \\sec^2 x$ khiến đổi dấu sai toàn bài."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Lạm dụng $t = \\tan(x/2)$ rất dễ bị dài:** Chỉ dùng Weierstrass khi mẫu là tổ hợp bậc nhất $a\\sin x + b\\cos x + c$. Nếu biểu thức chẵn đối với $\\sin x$ và $\\cos x$ (ví dụ $\\frac{dx}{\\sin^2 x + 4\\cos^2 x}$), chia cả tử mẫu cho $\\cos^2 x$ và đặt $u = \\tan x$ nhanh gấp $3$ lần."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-2-tansec",
+          "question": "Để tính $\\int \\tan^3 x\\sec^3 x\\,dx$, bạn đặt $u = \\tan x$ hay $u = \\sec x$?",
+          "hint": "Kiểm tra xem mũ secant có chẵn không và mũ tangent có lẻ không.",
+          "answerMarkdown": "Vì mũ $\\sec x$ lẻ ($n=3$) còn mũ $\\tan x$ lẻ ($m=3$), tách $\\sec x\\tan x\\,dx$ ra làm $du$ rồi đặt $u = \\sec x$. Khi đó $\\tan^2 x = u^2 - 1$, tích phân trở thành $\\int (u^2 - 1)u^2\\,du = \\frac{\\sec^5 x}{5} - \\frac{\\sec^3 x}{3} + C$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Phép biến đổi hàm lượng giác",
+    "columns": [
+      "Dạng hàm dưới dấu tích phân",
+      "Phép thế / Biến đổi chuẩn",
+      "Lưu ý biến vi phân"
+    ],
+    "rows": [
+      [
+        "**$\\sin^m x\\cos^n x$ ($m$ hoặc $n$ lẻ)**",
+        "Tách $1$ thừa số mũ lẻ đưa vào $du$; đặt $u$ là hàm kia.",
+        "Nếu $u = \\cos x$ thì $du = -\\sin x\\,dx$ (có dấu trừ)."
+      ],
+      [
+        "**$\\tan^m x\\sec^n x$ ($n \\ge 2$ chẵn / $m$ lẻ)**",
+        "$n$ chẵn $\\implies u = \\tan x$; $m$ lẻ, $n \\ge 1 \\implies u = \\sec x$.",
+        "Nếu $m$ lẻ và $n=0$, tách $\\tan^2 x = \\sec^2 x - 1$; $\\int\\sec^3 x\\,dx$ giải bằng từng phần."
+      ],
+      [
+        "**$R(\\sin x, \\cos x)$ bất kỳ**",
+        "Đặt $t = \\tan(x/2)$ (Weierstrass).",
+        "$\\sin x = \\frac{2t}{1+t^2}$, $\\cos x = \\frac{1-t^2}{1+t^2}$, $dx = \\frac{2\\,dt}{1+t^2}$."
+      ]
+    ]
+  }
+}

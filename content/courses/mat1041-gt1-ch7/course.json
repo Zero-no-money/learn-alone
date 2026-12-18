@@ -1,0 +1,147 @@
+{
+  "id": "mat1041-gt1-ch7",
+  "code": "MAT1041",
+  "title": "Giải tích 1 — Chương 7: Các phương pháp tính tích phân",
+  "themeKey": "emerald",
+  "credits": 4,
+  "semester": "",
+  "description": "",
+  "defaultMode": "scannable",
+  "examIds": [
+    "01-chapter7-uet-exam"
+  ],
+  "sourcePdfs": [
+    {
+      "filename": "Calculus1-chapter7-new.pdf",
+      "pagesCount": 102,
+      "addedAt": "2026-12-18"
+    },
+    {
+      "filename": "Buoi_7_h.pdf",
+      "pagesCount": 102,
+      "addedAt": "2026-12-18"
+    },
+    {
+      "filename": "Buổi_7-BT.pdf",
+      "pagesCount": 5,
+      "addedAt": "2026-12-18"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-stewart-ch7",
+      "title": "Calculus: Early Transcendentals (Chapter 7: Techniques of Integration)",
+      "authorOrOrg": "James Stewart — Cengage Learning",
+      "url": "https://www.stewartcalculus.com/",
+      "note": "Giáo trình tham khảo chuẩn cho tích phân từng phần, lượng giác, phép thế lượng giác, phân thức hữu tỉ, tích phân số và tích phân suy rộng."
+    },
+    {
+      "id": "ref-mit1801-ch7",
+      "title": "MIT 18.01SC Single Variable Calculus (Integration Techniques & Improper Integrals)",
+      "authorOrOrg": "Prof. David Jerison — MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "note": "Phương pháp hệ thống chọn kỹ thuật tính tích phân, phép thế đại số và tiêu chuẩn hội tụ tích phân suy rộng."
+    },
+    {
+      "id": "ref-ndtri-ch7",
+      "title": "Toán học cao cấp Tập 2 — Phép tính giải tích một biến số",
+      "authorOrOrg": "GS. Nguyễn Đình Trí (Chủ biên) — NXB Giáo dục",
+      "url": "https://nxbgd.vn/",
+      "note": "Tài liệu chuẩn đại học Việt Nam cho phương pháp Ostrogradski, phép thế Euler và tiêu chuẩn hội tụ tích phân suy rộng."
+    }
+  ],
+  "coverageMap": [
+    {
+      "pdfFile": "Calculus1-chapter7-new.pdf",
+      "pageRange": "tr. 1–16",
+      "topic": "Tích phân từng phần, quy tắc LIATE, từng phần lặp, quay vòng, có cận và công thức truy hồi",
+      "lessonId": "01-integration-by-parts",
+      "sectionId": "sec-7-1-ibp-core"
+    },
+    {
+      "pdfFile": "Buoi_7_h.pdf",
+      "pageRange": "tr. 1–24",
+      "topic": "Ví dụ mở rộng tích phân từng phần và tính đối xứng hàm chẵn/lẻ trên [-a, a]",
+      "lessonId": "01-integration-by-parts",
+      "sectionId": "sec-7-1-ibp-definite-reduction"
+    },
+    {
+      "pdfFile": "Calculus1-chapter7-new.pdf",
+      "pageRange": "tr. 17–34",
+      "topic": "Tích phân lũy thừa sin^m cos^n, tan^m sec^n, nguyên hàm sec x, csc x, sec^3 x và biến tích thành tổng",
+      "lessonId": "02-trigonometric-integrals",
+      "sectionId": "sec-7-2-sin-cos-powers"
+    },
+    {
+      "pdfFile": "Buoi_7_h.pdf",
+      "pageRange": "tr. 43–60",
+      "topic": "Phép thế Weierstrass t = tan(x/2) và tích phân phân thức lượng giác dạng 1/(sin^m cos^n)",
+      "lessonId": "02-trigonometric-integrals",
+      "sectionId": "sec-7-2-tan-sec-weierstrass"
+    },
+    {
+      "pdfFile": "Calculus1-chapter7-new.pdf",
+      "pageRange": "tr. 35–52",
+      "topic": "Phép thế lượng giác (a sin θ, a tan θ, a sec θ), miền góc và hoàn thành bình phương dưới căn",
+      "lessonId": "03-trigonometric-substitution",
+      "sectionId": "sec-7-3-trig-sub"
+    },
+    {
+      "pdfFile": "Buoi_7_h.pdf",
+      "pageRange": "tr. 18–20, 61–65",
+      "topic": "Đổi biến Euler t = x + sqrt(x^2 + α) và ứng dụng tính diện tích elip",
+      "lessonId": "03-trigonometric-substitution",
+      "sectionId": "sec-7-3-completing-square-euler"
+    },
+    {
+      "pdfFile": "Calculus1-chapter7-new.pdf",
+      "pageRange": "tr. 53–72 & Phụ lục",
+      "topic": "Chia đa thức, phân tích nhân tử bậc 1 và bậc 2 bất khả quy (đơn và lặp), hữu tỉ hóa căn thức",
+      "lessonId": "04-partial-fractions",
+      "sectionId": "sec-7-4-partial-frac-linear"
+    },
+    {
+      "pdfFile": "Buoi_7_h.pdf",
+      "pageRange": "tr. 26–42",
+      "topic": "Phương pháp Ostrogradski cho nghiệm bội và hệ thống ví dụ phân thức đơn giản",
+      "lessonId": "04-partial-fractions",
+      "sectionId": "sec-7-4-quadratic-rationalizing"
+    },
+    {
+      "pdfFile": "Calculus1-chapter7-new.pdf",
+      "pageRange": "tr. 73–84",
+      "topic": "Bảng nguyên hàm chuẩn, quy trình 4 bước chọn phương pháp và hàm không có nguyên hàm sơ cấp",
+      "lessonId": "05-strategy-numerical-integration",
+      "sectionId": "sec-7-5-strategy-table"
+    },
+    {
+      "pdfFile": "Buoi_7_h.pdf",
+      "pageRange": "tr. 66–102",
+      "topic": "Tính xấp xỉ tích phân xác định: Quy tắc Điểm giữa, Hình thang, Simpson và chặn sai số",
+      "lessonId": "05-strategy-numerical-integration",
+      "sectionId": "sec-7-5-numerical-approx"
+    },
+    {
+      "pdfFile": "Calculus1-chapter7-new.pdf",
+      "pageRange": "tr. 85–102",
+      "topic": "Tích phân suy rộng Loại 1, Loại 2, hai chuẩn hội tụ p và Tiêu chuẩn So sánh",
+      "lessonId": "06-improper-integrals",
+      "sectionId": "sec-7-6-type1-type2"
+    },
+    {
+      "pdfFile": "Buổi_7-BT.pdf",
+      "pageRange": "tr. 1–5 (Câu 1–9)",
+      "topic": "Toàn bộ 9 bài tập thực hành buổi 7 đã tách riêng và giải chi tiết trong kho Bài tập",
+      "lessonId": "01-integration-by-parts",
+      "sectionId": "sec-7-1-ibp-definite-reduction"
+    }
+  ],
+  "lessonOrder": [
+    "01-integration-by-parts",
+    "02-trigonometric-integrals",
+    "03-trigonometric-substitution",
+    "04-partial-fractions",
+    "05-strategy-numerical-integration",
+    "06-improper-integrals"
+  ]
+}

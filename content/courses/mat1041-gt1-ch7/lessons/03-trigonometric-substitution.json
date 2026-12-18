@@ -1,0 +1,149 @@
+{
+  "id": "03-trigonometric-substitution",
+  "courseId": "mat1041-gt1-ch7",
+  "title": "Bài 3: Phép thế lượng giác và Đổi biến Euler",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Chọn chính xác phép thế lượng giác cho 3 dạng căn √(a²-x²), √(a²+x²), √(x²-a²) cùng miền góc θ khử trị tuyệt đối.",
+    "Dùng tam giác vuông đổi kết quả lượng giác ngược về biến x ban đầu một cách gọn gàng.",
+    "Biết hoàn thành bình phương dưới dấu căn và dùng phép thế Euler cho ∫ dx/√(x²+α)."
+  ],
+  "sections": [
+    {
+      "id": "sec-7-3-trig-sub",
+      "title": "Quy tắc Đổi biến ngược, Ba phép thế chuẩn và Tam giác vuông",
+      "conceptTags": [
+        "trig-substitution",
+        "right-triangle",
+        "inverse-substitution"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-3-trigsub",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "markdown": "### Ba phép thế lượng giác chuẩn và Tam giác vuông đổi biến\n\n- **Bản chất:** Phép đổi biến ngược $x = g(\\theta)$ (khả vi đơn ánh với $g^{-1}$) dùng các hằng đẳng thức $1 - \\sin^2\\theta = \\cos^2\\theta$, $1 + \\tan^2\\theta = \\sec^2\\theta$, $\\sec^2\\theta - 1 = \\tan^2\\theta$ để khử hoàn toàn dấu căn bậc hai chứa tam thức bậc hai.\n- **Công thức cốt lõi (Bảng 3 phép thế chuẩn với $a > 0$):**\n\n| Biểu thức căn thức | Phép thế ngược $x = g(\\theta)$ | Hằng đẳng thức & Phá trị tuyệt đối | Miền góc $\\theta$ chuẩn |\n| :--- | :--- | :--- | :--- |\n| $\\sqrt{a^2 - x^2}$ | $x = a\\sin\\theta$, $dx = a\\cos\\theta\\,d\\theta$ | $\\sqrt{a^2\\cos^2\\theta} = a|\\cos\\theta| = a\\cos\\theta$ | $-\\frac{\\pi}{2} \\le \\theta \\le \\frac{\\pi}{2}$ |\n| $\\sqrt{a^2 + x^2}$ | $x = a\\tan\\theta$, $dx = a\\sec^2\\theta\\,d\\theta$ | $\\sqrt{a^2\\sec^2\\theta} = a|\\sec\\theta| = a\\sec\\theta$ | $-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$ |\n| $\\sqrt{x^2 - a^2}$ | $x = a\\sec\\theta$, $dx = a\\sec\\theta\\tan\\theta\\,d\\theta$ | $\\sqrt{a^2\\tan^2\\theta} = a|\\tan\\theta| = a\\tan\\theta$ | $0 \\le \\theta < \\frac{\\pi}{2}$ (khi $x \\ge a$) hoặc $\\pi \\le \\theta < \\frac{3\\pi}{2}$ (khi $x \\le -a$) |\n\n- **Thuật toán giải nhanh (4 bước):**\n  1. **Nhận diện mẫu căn thức** ($\\sqrt{a^2-x^2}$, $\\sqrt{a^2+x^2}$ hay $\\sqrt{x^2-a^2}$) và ghi rõ miền $\\theta$ tương ứng.\n  2. **Thay cả $x$ lẫn vi phân $dx$**, khử căn theo đúng dấu miền $\\theta$ đã chọn.\n  3. **Tính tích phân lượng giác** theo $\\theta$ (nếu là tích phân xác định, đổi luôn hai cận sang $\\theta$ là xong ngay).\n  4. **Vẽ tam giác vuông để trả về biến $x$** cho tích phân bất định (từ $\\sin\\theta = \\frac{x}{a}$, $\\tan\\theta = \\frac{x}{a}$ hay $\\sec\\theta = \\frac{x}{a}$ suy ra cạnh còn lại rồi đọc $\\cos\\theta, \\sin(2\\theta) = 2\\sin\\theta\\cos\\theta, \\dots$).\n- **Ví dụ đặc trưng [Mức 2: Đổi biến $\\sqrt{x^2 - a^2}$]:** Tính $\\int \\frac{\\sqrt{x^2 - 9}}{x^3}\\,dx$ với $x \\ge 3$.\n  - Đặt $x = 3\\sec\\theta$ ($0 \\le \\theta < \\frac{\\pi}{2}$), suy ra $dx = 3\\sec\\theta\\tan\\theta\\,d\\theta$ và $\\sqrt{x^2-9} = 3\\tan\\theta$.\n\n$$\\int \\frac{3\\tan\\theta}{27\\sec^3\\theta}\\cdot 3\\sec\\theta\\tan\\theta\\,d\\theta = \\frac{1}{3}\\int \\frac{\\tan^2\\theta}{\\sec^2\\theta}\\,d\\theta = \\frac{1}{3}\\int \\sin^2\\theta\\,d\\theta = \\frac{1}{6}\\big(\\theta - \\sin\\theta\\cos\\theta\\big) + C$$\n\n  - Từ tam giác vuông có cạnh huyền $x$, cạnh kề $3$, cạnh đối $\\sqrt{x^2-9}$ $\\implies \\sin\\theta = \\frac{\\sqrt{x^2-9}}{x}$, $\\cos\\theta = \\frac{3}{x}$:\n\n$$\\int \\frac{\\sqrt{x^2 - 9}}{x^3}\\,dx = \\frac{1}{6}\\operatorname{arcsec}\\left(\\frac{x}{3}\\right) - \\frac{\\sqrt{x^2 - 9}}{2x^2} + C$$\n\n- **Bẫy hay gặp:** Phá $\\sqrt{a^2\\tan^2\\theta}$ thành $a\\tan\\theta$ khi $x \\le -a$ mà chọn sai miền $\\theta \\in (\\frac{\\pi}{2}, \\pi]$ (vì trên $(\\frac{\\pi}{2}, \\pi]$ thì $\\tan\\theta \\le 0$ dẫn đến $\\sqrt{\\tan^2\\theta} = -\\tan\\theta$!), hoặc dùng hằng đẳng thức góc đôi $\\sin(2\\theta)$ mà quên bung ra $2\\sin\\theta\\cos\\theta$ trước khi đọc tam giác vuông."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-7-3-triangles",
+          "title": "Minh họa Tam giác vuông quy đổi biến và Diện tích Elip",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Tam giác vuông tương ứng 3 phép thế",
+              "badge": "Pytago ngược",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn dạng căn thức:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "√(a² - x²)",
+                    "value": "x = a sin θ",
+                    "badge": "cạnh huyền = a",
+                    "caption": "Góc θ có cạnh đối là x, cạnh huyền là a, cạnh kề là √(a² - x²).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"62,174 238,174 238,54\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><rect x=\"224\" y=\"160\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 94 174 A 32 32 0 0 0 88 156\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"104\" y=\"164\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\">θ</text><text x=\"142\" y=\"102\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">a</text><text x=\"252\" y=\"116\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-au)\">x</text><text x=\"150\" y=\"194\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">√(a² - x²)</text><text x=\"282\" y=\"70\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = a sin θ</text><text x=\"282\" y=\"90\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">-π/2 ≤ θ ≤ π/2</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">sin θ = x/a, cos θ = √(a² - x²)/a ≥ 0 trên [-π/2, π/2]</text></g></svg>"
+                  },
+                  {
+                    "label": "√(a² + x²)",
+                    "value": "x = a tan θ",
+                    "badge": "cạnh huyền = √(a²+x²)",
+                    "caption": "Hai cạnh góc vuông là x và a, cạnh huyền chính là √(a² + x²).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"62,174 238,174 238,54\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" class=\"svg-draw\"/><rect x=\"224\" y=\"160\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 94 174 A 32 32 0 0 0 88 156\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"104\" y=\"164\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\">θ</text><text x=\"140\" y=\"102\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">√(a² + x²)</text><text x=\"252\" y=\"116\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-au)\">x</text><text x=\"150\" y=\"194\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">a</text><text x=\"282\" y=\"70\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = a tan θ</text><text x=\"282\" y=\"90\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">-π/2 &lt; θ &lt; π/2</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">tan θ = x/a, sec θ = √(a² + x²)/a &gt; 0 trên (-π/2, π/2)</text></g></svg>"
+                  },
+                  {
+                    "label": "√(x² - a²)",
+                    "value": "x = a sec θ",
+                    "badge": "cạnh huyền = x",
+                    "caption": "Cạnh huyền bằng x, cạnh kề bằng a, cạnh đối bằng √(x² - a²).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"62,174 238,174 238,54\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\" class=\"svg-draw\"/><rect x=\"224\" y=\"160\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 94 174 A 32 32 0 0 0 88 156\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"104\" y=\"164\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\">θ</text><text x=\"142\" y=\"102\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">x</text><text x=\"252\" y=\"116\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-au)\">√(x² - a²)</text><text x=\"150\" y=\"194\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">a</text><text x=\"282\" y=\"70\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = a sec θ</text><text x=\"282\" y=\"90\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-au)\" text-anchor=\"middle\">x ≥ a: [0, π/2)</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">sec θ = x/a, tan θ = √(x² - a²)/a ≥ 0 (chú ý dấu khi x ≤ -a)</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Ứng dụng: Diện tích Elip x²/a² + y²/b² = 1",
+              "badge": "A = πab",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"114\" x2=\"332\" y2=\"114\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"180\" y1=\"22\" x2=\"180\" y2=\"202\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><ellipse cx=\"180\" cy=\"114\" rx=\"116\" ry=\"66\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><path d=\"M 180 48 A 116 66 0 0 1 296 114 L 180 114 Z\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"296\" y=\"130\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"middle\">a</text><text x=\"64\" y=\"130\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"middle\">-a</text><text x=\"192\" y=\"42\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\">b</text><text x=\"236\" y=\"88\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">1/4 Diện tích</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">A = 4 ∫₀ᵃ (b/a)√(a²-x²) dx = πab (x = a sin θ)</text></g></svg>"
+            }
+          ],
+          "caption": "Ba cạnh của tam giác vuông mã hóa trọn vẹn 6 hàm lượng giác theo x, loại bỏ việc nhớ máy móc biểu thức sin(arccos ...)."
+        }
+      ],
+      "examTips": [
+        "**Đừng máy móc dùng phép thế lượng giác khi đã có $x\\,dx$ trên tử!** Ví dụ $\\int \\frac{x}{\\sqrt{1+x^2}}\\,dx$ hay $\\int x\\sqrt{1-4x^2}\\,dx$ chỉ cần đổi biến thường $u = 1+x^2$ hoặc $u = 1-4x^2$ là ra trong $2$ dòng."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-3-tri",
+          "question": "Nếu đặt $x = 2\\tan\\theta$ với $-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$, hãy viết biểu thức của $\\sin\\theta$ và $\\cos\\theta$ theo $x$.",
+          "hint": "Dùng tam giác vuông có cạnh đối $x$, cạnh kề $2$ và cạnh huyền $\\sqrt{x^2+4}$.",
+          "answerMarkdown": "Ta có $\\tan\\theta = \\frac{x}{2}$ nên cạnh huyền bằng $\\sqrt{x^2 + 4}$. Từ đó $\\sin\\theta = \\frac{x}{\\sqrt{x^2 + 4}}$ và $\\cos\\theta = \\frac{2}{\\sqrt{x^2 + 4}}$."
+        }
+      ]
+    },
+    {
+      "id": "sec-7-3-completing-square-euler",
+      "title": "Hoàn thành bình phương dưới dấu căn và Đổi biến Euler",
+      "conceptTags": [
+        "completing-the-square",
+        "euler-substitution",
+        "ellipse-area"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-3-euler-complete",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Buoi_7_h.pdf",
+          "referenceIds": [
+            "ref-ndtri-ch7"
+          ],
+          "markdown": "### Hoàn thành bình phương dưới căn và Đổi biến Euler\n\n- **Bản chất:** Mọi tam thức bậc hai $ax^2 + bx + c$ ($a \\ne 0$) đều có thể đưa về dạng $u^2 \\pm k^2$ hoặc $k^2 - u^2$ bằng hoàn thành bình phương; riêng dạng $\\int \\frac{dx}{\\sqrt{x^2 + \\alpha}}$ có phép thế đại số Euler cực nhanh không cần qua hàm lượng giác.\n- **Công thức cốt lõi (Diện tích Elip & Phép thế Euler thứ nhất):**\n\n$$\\text{Diện tích Elip }\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1:\\quad A = 4\\int_0^a \\frac{b}{a}\\sqrt{a^2 - x^2}\\,dx = \\pi ab$$\n\n$$\\int \\frac{dx}{\\sqrt{x^2 + \\alpha}} = \\ln\\left|x + \\sqrt{x^2 + \\alpha}\\right| + C \\quad (\\alpha \\ne 0)$$\n\n<details>\n<summary>Xem chứng minh phép thế Euler t = x + √(x² + α)</summary>\n\nĐặt $t = x + \\sqrt{x^2 + \\alpha} \\implies \\sqrt{x^2 + \\alpha} = t - x$. Bình phương hai vế:\n$$x^2 + \\alpha = t^2 - 2tx + x^2 \\implies x = \\frac{t^2 - \\alpha}{2t}$$\nLấy vi phân và tính $\\sqrt{x^2 + \\alpha}$:\n$$dx = \\frac{t^2 + \\alpha}{2t^2}\\,dt, \\qquad \\sqrt{x^2 + \\alpha} = t - \\frac{t^2 - \\alpha}{2t} = \\frac{t^2 + \\alpha}{2t}$$\nChia $dx$ cho $\\sqrt{x^2 + \\alpha}$ rút gọn toàn bộ nhân tử $t^2 + \\alpha$:\n$$\\int \\frac{dx}{\\sqrt{x^2 + \\alpha}} = \\int \\frac{dt}{t} = \\ln|t| + C = \\ln\\left|x + \\sqrt{x^2 + \\alpha}\\right| + C$$\n\n</details>\n\n- **Thuật toán giải nhanh:**\n  1. **Nếu biểu thức có số hạng bậc nhất $bx$ (ví dụ $\\sqrt{5 + 4x - x^2}$):** Gom thành tổng/hiệu hai bình phương $k^2 - (x-h)^2$ hoặc $(x+h)^2 \\pm k^2$ rồi đặt $u = x \\pm h$.\n  2. **Nếu gặp $\\int \\frac{dx}{\\sqrt{(x+h)^2 + \\alpha}}$:** Có thể áp dụng thẳng công thức $\\ln\\left|(x+h) + \\sqrt{(x+h)^2 + \\alpha}\\right| + C$ thay vì qua hai lần đổi biến lượng giác.\n- **Ví dụ đặc trưng [Mức 2: Hoàn thành bình phương với tam thức âm]:** Tính $I = \\int \\frac{dx}{\\sqrt{5 + 4x - x^2}}$.\n  - Viết $5 + 4x - x^2 = 9 - (x^2 - 4x + 4) = 9 - (x - 2)^2$.\n  - Đặt $x - 2 = 3\\sin\\theta$ ($-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$) $\\implies dx = 3\\cos\\theta\\,d\\theta$ và $\\sqrt{9-(x-2)^2} = 3\\cos\\theta$:\n\n$$I = \\int \\frac{3\\cos\\theta\\,d\\theta}{3\\cos\\theta} = \\theta + C = \\arcsin\\left(\\frac{x - 2}{3}\\right) + C$$\n\n- **Bẫy hay gặp:** Khi hoàn thành bình phương cho $-ax^2 + bx + c$ ($a > 0$), đặt sai dấu trừ trước ngoặc $(x - h)^2$, hoặc dùng nhầm công thức $\\ln\\left|x + \\sqrt{a^2 - x^2}\\right|$ cho dạng $\\sqrt{a^2 - x^2}$ (dạng $\\frac{1}{\\sqrt{a^2-x^2}}$ phải cho ra $\\arcsin\\frac{x}{a}$, không phải logarit!)."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Phân biệt ngay công thức logarit vs $\\arcsin$:** Hệ số trước $x^2$ **dương** ($\\frac{1}{\\sqrt{x^2 \\pm a^2}}$) cho $\\ln|x + \\sqrt{x^2 \\pm a^2}|$; hệ số trước $x^2$ **âm** ($\\frac{1}{\\sqrt{a^2 - x^2}}$) cho $\\arcsin(x/a)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-3-complete",
+          "question": "Hoàn thành bình phương biểu thức $\\sqrt{x^2 + 2x + 5}$ và chỉ ra phép thế thích hợp.",
+          "hint": "Tách $5 = 1 + 4$ để tạo $(x+1)^2$.",
+          "answerMarkdown": "Ta có $x^2 + 2x + 5 = (x+1)^2 + 2^2$, dạng $\\sqrt{u^2 + a^2}$ nên đặt $x + 1 = 2\\tan\\theta$ (hoặc áp dụng trực tiếp nguyên hàm Euler nếu tử số bằng $1$: $\\ln|x + 1 + \\sqrt{x^2 + 2x + 5}| + C$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Khử căn thức tam thức bậc hai",
+    "columns": [
+      "Dạng căn trong biểu thức",
+      "Phép thế lượng giác / Đại số",
+      "Cận đổi & Công thức cần nhớ"
+    ],
+    "rows": [
+      [
+        "**$\\sqrt{a^2 - x^2}$**",
+        "$x = a\\sin\\theta$ ($-\\frac{\\pi}{2} \\le \\theta \\le \\frac{\\pi}{2}$).",
+        "$\\sqrt{a^2 - x^2} = a\\cos\\theta \\ge 0$; nguyên hàm $\\frac{1}{\\sqrt{a^2-x^2}}$ là $\\arcsin(x/a)$."
+      ],
+      [
+        "**$\\sqrt{a^2 + x^2}$**",
+        "$x = a\\tan\\theta$ ($-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$); hoặc Euler khi ở mẫu.",
+        "$\\int \\frac{dx}{\\sqrt{x^2 + \\alpha}} = \\ln\\left|x + \\sqrt{x^2 + \\alpha}\\right| + C$."
+      ],
+      [
+        "**$\\sqrt{x^2 - a^2}$**",
+        "$x = a\\sec\\theta$ ($0 \\le \\theta < \\frac{\\pi}{2}$ với $x \\ge a$).",
+        "Nếu $x \\le -a$, phải dùng $\\pi \\le \\theta < \\frac{3\\pi}{2}$ để $\\tan\\theta \\ge 0$."
+      ]
+    ]
+  }
+}

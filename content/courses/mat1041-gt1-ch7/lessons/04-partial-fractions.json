@@ -1,0 +1,149 @@
+{
+  "id": "04-partial-fractions",
+  "courseId": "mat1041-gt1-ch7",
+  "title": "Bài 4: Tích phân hàm hữu tỉ và Phân thức đơn giản",
+  "summary": "",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Luôn kiểm tra bậc tử deg P >= bậc mẫu deg Q để thực hiện phép chia đa thức trước khi tách phân thức.",
+    "Thiết lập đúng dạng phân rã phân thức đơn giản cho nhân tử bậc 1 (đơn và lặp) lẫn nhân tử bậc 2 bất khả quy (đơn và lặp).",
+    "Áp dụng phương pháp hoàn thành bình phương ở mẫu bậc 2, phương pháp Ostrogradski và phép thế hữu tỉ hóa căn thức."
+  ],
+  "sections": [
+    {
+      "id": "sec-7-4-partial-frac-linear",
+      "title": "Chia đa thức và Nhân tử bậc nhất đơn hoặc lặp",
+      "conceptTags": [
+        "partial-fractions",
+        "polynomial-division",
+        "repeated-linear"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-4-pf-linear",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "markdown": "### Chia đa thức và Phân rã nhân tử bậc nhất đơn hoặc lặp\n\n- **Bản chất:** Mọi hàm hữu tỉ thực sự $\\frac{R(x)}{Q(x)}$ ($\\deg R < \\deg Q$) đều phân tách duy nhất thành tổng các phân thức đơn giản tương ứng với từng nhân tử của $Q(x)$ trên $\\mathbb{R}$, nhờ đó đưa tích phân về dạng $\\ln|\\cdot|$, phân thức lũy thừa âm và $\\arctan(\\cdot)$.\n- **Công thức cốt lõi (Quy tắc tách đa thức & Nhân tử bậc nhất lặp $(x-a)^m$):**\n\n$$\\deg P \\ge \\deg Q \\implies \\frac{P(x)}{Q(x)} = E(x) + \\frac{R(x)}{Q(x)} \\qquad (\\deg R < \\deg Q)$$\n\n$$\\text{Nhân tử }(x - a)^m \\text{ sinh ra: }\\quad \\frac{A_1}{x-a} + \\frac{A_2}{(x-a)^2} + \\cdots + \\frac{A_m}{(x-a)^m}$$\n\n- **Thuật toán giải nhanh (3 bước):**\n  1. **Kiểm tra bậc:** Nếu $\\deg P \\ge \\deg Q$, chia đa thức $P(x)$ cho $Q(x)$ ngay để lấy phần thương $E(x)$ và phần dư $R(x)$ bậc thấp hơn.\n  2. **Phân tích mẫu $Q(x)$ và lập mẫu phân rã:** Nhớ giữ đầy đủ tất cả lũy thừa từ $1$ đến $m$ cho mỗi nhân tử $(x-a)^m$.\n  3. **Tìm hệ số $A_i$ nhanh:** Quy đồng mẫu và cho $x$ nhận trực tiếp các nghiệm thực (phương pháp che / Heaviside) để tìm ngay hệ số bậc cao nhất, sau đó đồng nhất hệ số hai vế cho các hệ số còn lại.\n- **Ví dụ đặc trưng [Mức 2: Chia đa thức + Nghiệm đơn]:** Tính $I = \\int \\frac{x^3 + x}{x - 1}\\,dx$.\n  - Vì bậc tử $3 \\ge$ bậc mẫu $1$, thực hiện phép chia đa thức: $x^3 + x = (x^2 + x + 2)(x - 1) + 2$.\n\n$$I = \\int \\left(x^2 + x + 2 + \\frac{2}{x - 1}\\right)dx = \\frac{x^3}{3} + \\frac{x^2}{2} + 2x + 2\\ln|x - 1| + C$$\n\n- **Ví dụ đặc trưng [Mức 2: Nghiệm bậc nhất lặp $(x+1)^2$]:** Tính $J = \\int \\frac{x^2 + x + 1}{(x+1)^2(x+2)}\\,dx$.\n  - Tách phân thức: $\\frac{x^2 + x + 1}{(x+1)^2(x+2)} = \\frac{A}{x+1} + \\frac{B}{(x+1)^2} + \\frac{C}{x+2}$.\n  - Nhân mẫu chung được $x^2 + x + 1 = A(x+1)(x+2) + B(x+2) + C(x+1)^2$.\n  - Thay $x = -1 \\implies 1 = B$; thay $x = -2 \\implies 3 = C$; đồng nhất hệ số $x^2 \\implies A + C = 1 \\implies A = -2$.\n\n$$J = \\int \\left(\\frac{-2}{x+1} + \\frac{1}{(x+1)^2} + \\frac{3}{x+2}\\right)dx = -2\\ln|x+1| - \\frac{1}{x+1} + 3\\ln|x+2| + C$$\n\n- **Bẫy hay gặp:** Tách $\\frac{1}{(x-1)^2(x+2)}$ thành $\\frac{A}{x-1} + \\frac{B}{x+2}$ hoặc $\\frac{A}{(x-1)^2} + \\frac{B}{x+2}$ mà bỏ sót số hạng $\\frac{A_1}{x-1}$, hoặc áp dụng phân thức đơn giản khi bậc tử vẫn còn lớn hơn hoặc bằng bậc mẫu."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-7-4-pf",
+          "title": "Minh họa Quy trình 3 bước Tách phân thức và Sơ đồ Tích phân Mẫu bậc 2",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Quy trình chuẩn 3 bước Phân thức hữu tỉ",
+              "badge": "deg R < deg Q",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn bước thực hiện:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Bước 1: Chia",
+                    "value": "Nếu deg P ≥ deg Q",
+                    "badge": "Hạ bậc tử",
+                    "caption": "Thực hiện phép chia đa thức trước khi tách nếu bậc tử lớn hơn hoặc bằng bậc mẫu.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"28\" y=\"34\" width=\"304\" height=\"52\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><rect x=\"28\" y=\"112\" width=\"304\" height=\"62\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><g class=\"svg-fade\"><text x=\"180\" y=\"65\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Kiểm tra: bậc P(x) ≥ bậc Q(x) ?</text><text x=\"180\" y=\"137\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Chia đa thức: P(x)/Q(x) = E(x) + R(x)/Q(x)</text><text x=\"180\" y=\"159\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đảm bảo bậc R(x) &lt; bậc Q(x) trước khi tách mẫu</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Bỏ qua bước chia đa thức khi deg P ≥ deg Q là lỗi mất điểm phổ biến nhất</text></g></svg>"
+                  },
+                  {
+                    "label": "Bước 2: Tách mẫu",
+                    "value": "Nhân tử lặp & Bậc 2",
+                    "badge": "Không sót lũy thừa",
+                    "caption": "Ghi đủ tất cả lũy thừa từ 1 đến m; mẫu bậc 2 vô nghiệm thực dùng tử số Bx + C.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"24\" y=\"32\" width=\"150\" height=\"128\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.7\"/><rect x=\"186\" y=\"32\" width=\"150\" height=\"128\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.7\"/><g class=\"svg-fade\"><text x=\"99\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Nhân tử bậc 1: (x-a)^m</text><text x=\"99\" y=\"92\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">A₁/(x-a) + ... + A_m/(x-a)^m</text><text x=\"99\" y=\"130\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Nguyên hàm: ln|x-a| hoặc lũy thừa</text><text x=\"261\" y=\"58\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Bậc 2 (Δ&lt;0): (ax²+bx+c)^m</text><text x=\"261\" y=\"92\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">(B₁x+C₁)/q + ... + (B_mx+C_m)/q^m</text><text x=\"261\" y=\"130\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Tách thành ln(...) và arctan(...)</text><text x=\"180\" y=\"212\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Mỗi lũy thừa từ 1 đến m đều phải có một phân thức đơn giản tương ứng</text></g></svg>"
+                  },
+                  {
+                    "label": "Bước 3: Tìm hệ số",
+                    "value": "Che + Đồng nhất",
+                    "badge": "Giải nhanh",
+                    "caption": "Thế nghiệm thực tìm trước hệ số, phần còn lại đồng nhất lũy thừa x^k.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"28\" y=\"32\" width=\"304\" height=\"58\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.7\"/><rect x=\"28\" y=\"110\" width=\"304\" height=\"66\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"1.7\"/><g class=\"svg-fade\"><text x=\"180\" y=\"56\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">1. Thay nghiệm thực (phương pháp che nhanh)</text><text x=\"180\" y=\"76\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Cho x = a tìm ngay hệ số bậc cao nhất và nghiệm đơn</text><text x=\"180\" y=\"134\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.8\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">2. Đồng nhất hệ số x^k hoặc chọn thêm x tiện lợi</text><text x=\"180\" y=\"156\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Kết hợp giải hệ nhỏ gọn thay vì lập hệ quá lớn</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Luôn thử lại biểu thức vừa tách tại 1 điểm x bất kỳ để chắc chắn đúng</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Tách nhánh tích phân khi mẫu bậc 2 có Δ < 0",
+              "badge": "ln + arctan",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"34\" y=\"30\" width=\"292\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.7\"/><line x1=\"180\" y1=\"74\" x2=\"100\" y2=\"112\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/><line x1=\"180\" y1=\"74\" x2=\"260\" y2=\"112\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><rect x=\"24\" y=\"112\" width=\"148\" height=\"66\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\"/><rect x=\"188\" y=\"112\" width=\"148\" height=\"66\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><g class=\"svg-fade\"><text x=\"180\" y=\"57\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">∫ (Ax + B)/(u² + a²) du</text><text x=\"98\" y=\"138\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Nhánh u du / (u²+a²)</text><text x=\"98\" y=\"160\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">→ (1/2) ln(u² + a²)</text><text x=\"262\" y=\"138\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.2\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Nhánh du / (u²+a²)</text><text x=\"262\" y=\"160\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">→ (1/a) arctan(u/a)</text><text x=\"180\" y=\"214\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đặt u = x + b/(2a) rồi tách tử thành phần đạo hàm của mẫu cộng hằng số</text></g></svg>"
+            }
+          ],
+          "caption": "Luôn kiểm tra bậc tử trước, bảo toàn đầy đủ số hạng lũy thừa lặp rồi mới tìm hệ số và tách nhánh ln / arctan."
+        }
+      ],
+      "examTips": [
+        "**Phương pháp che nhanh cho nghiệm đơn $(x - a)$:** Nếu $Q(x) = (x - a)Q_1(x)$ với $Q_1(a) \\ne 0$, hệ số của $\\frac{A}{x-a}$ đúng bằng $A = \\frac{R(a)}{Q_1(a)}$ (tính nhẩm trong $5$ giây, không cần viết hệ phương trình)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-4-decomp",
+          "question": "Hãy viết dạng khai triển phân thức đơn giản (chưa cần tìm hệ số) cho $\\frac{x^2 + 3}{x^2(x-1)(x^2+4)^2}$.",
+          "hint": "Đếm tổng số hệ số cần tìm đúng bằng bậc của mẫu số: $2 + 1 + 4 = 7$.",
+          "answerMarkdown": "$$\\frac{A}{x} + \\frac{B}{x^2} + \\frac{C}{x-1} + \\frac{Dx + E}{x^2 + 4} + \\frac{Fx + G}{(x^2 + 4)^2}$$"
+        }
+      ]
+    },
+    {
+      "id": "sec-7-4-quadratic-rationalizing",
+      "title": "Nhân tử bậc hai bất khả quy, Ostrogradski và Hữu tỉ hóa căn thức",
+      "conceptTags": [
+        "irreducible-quadratic",
+        "ostrogradski",
+        "rationalizing-substitution"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-4-quad-rat",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "referenceIds": [
+            "ref-ndtri-ch7"
+          ],
+          "markdown": "### Mẫu bậc hai bất khả quy, Phương pháp Ostrogradski và Hữu tỉ hóa căn thức\n\n- **Bản chất:** Khi mẫu chứa tam thức $q(x) = ax^2 + bx + c$ có $\\Delta = b^2 - 4ac < 0$, tử số tương ứng là nhị thức $Bx + C$; với mẫu có lũy thừa lặp bậc cao, phương pháp Ostrogradski cho phép tách thẳng phần hữu tỉ ra ngoài dấu tích phân mà không cần phân rã từng bước quá dài.\n- **Công thức cốt lõi (Tách mẫu bậc 2, Ostrogradski & Hữu tỉ hóa $\\sqrt[n]{g(x)}$):**\n\n$$\\text{Nhân tử }(ax^2 + bx + c)^m\\ (\\Delta < 0) \\implies \\sum_{j=1}^m \\frac{B_j x + C_j}{(ax^2 + bx + c)^j}$$\n\n$$\\int \\frac{P(x)}{Q(x)}\\,dx = \\frac{P_1(x)}{Q_1(x)} + \\int \\frac{P_2(x)}{Q_2(x)}\\,dx$$\n\nTrong công thức Ostrogradski, $Q_1(x) = \\gcd\\big(Q(x), Q'(x)\\big)$ gom toàn bộ nghiệm bội (hạ bậc bội xuống $1$ bậc), $Q_2(x) = \\frac{Q(x)}{Q_1(x)}$ chỉ còn nghiệm đơn, $\\deg P_1 < \\deg Q_1$ và $\\deg P_2 < \\deg Q_2$.\n\n<details>\n<summary>Xem dẫn xuất chuẩn tích phân mẫu bậc hai và cách đạo hàm Ostrogradski</summary>\n\n1. Với phân thức $\\frac{Bx + C}{ax^2 + bx + c}$ ($\\Delta < 0$), viết $ax^2 + bx + c = a\\left[\\left(x + \\frac{b}{2a}\\right)^2 + k^2\\right]$. Đặt $u = x + \\frac{b}{2a}$, biểu thức thành $\\frac{M u + N}{a(u^2 + k^2)} = \\frac{M}{2a}\\cdot\\frac{2u}{u^2 + k^2} + \\frac{N}{a}\\cdot\\frac{1}{u^2 + k^2}$, tích phân trực tiếp ra $\\frac{M}{2a}\\ln(u^2 + k^2) + \\frac{N}{ak}\\arctan\\frac{u}{k} + C$.\n2. Để tìm hệ số của $P_1, P_2$ trong Ostrogradski: lấy đạo hàm hai vế $\\frac{P(x)}{Q(x)} = \\left(\\frac{P_1(x)}{Q_1(x)}\\right)' + \\frac{P_2(x)}{Q_2(x)}$, quy đồng mẫu chung $Q(x)$ và đồng nhất hệ số đa thức tử.\n\n</details>\n\n- **Thuật toán giải nhanh:**\n  1. **Gặp mẫu bậc $2$ bất khả quy:** Hoàn thành bình phương $u = x + \\frac{b}{2a}$, rồi tách tử thành phần tỉ lệ với $u$ (ra $\\ln$) cộng hằng số (ra $\\arctan$).\n  2. **Gặp nhân tử lặp bậc cao $(x^2+1)^3$ hoặc tích phân dạng Ostrogradski:** Đặt $\\frac{P_1}{Q_1} + \\int \\frac{P_2}{Q_2}dx$, đạo hàm hai vế rồi đồng nhất hệ số để tránh tích phân truy hồi cồng kềnh.\n  3. **Gặp căn thức chứa biểu thức bậc nhất $\\sqrt[n]{ax + b}$:** Đặt $u = \\sqrt[n]{ax + b} \\implies u^n = ax + b \\implies x = \\frac{u^n - b}{a}$ để biến tích phân căn thức về tích phân hàm hữu tỉ.\n- **Ví dụ đặc trưng [Mức 2: Mẫu kết hợp bậc 1 và bậc 2 bất khả quy]:** Tính $I = \\int \\frac{2x^2 - x + 4}{x^3 + 4x}\\,dx$.\n  - Mẫu $x(x^2+4)$ cho phân tích $\\frac{A}{x} + \\frac{Bx+C}{x^2+4}$. Đồng nhất: $A(x^2+4) + (Bx+C)x = 2x^2 - x + 4$.\n  - Cho $x = 0 \\implies A = 1$; so sánh $x^2 \\implies A + B = 2 \\implies B = 1$; so sánh $x \\implies C = -1$.\n\n$$I = \\int \\left(\\frac{1}{x} + \\frac{x}{x^2+4} - \\frac{1}{x^2+4}\\right)dx = \\ln|x| + \\frac{1}{2}\\ln(x^2+4) - \\frac{1}{2}\\arctan\\frac{x}{2} + C$$\n\n- **Ví dụ đặc trưng [Mức 2: Hữu tỉ hóa căn thức]:** Tính $K = \\int \\frac{\\sqrt{x + 9}}{x}\\,dx$.\n  - Đặt $u = \\sqrt{x + 9} \\implies x = u^2 - 9,\\ dx = 2u\\,du$:\n\n$$K = \\int \\frac{u}{u^2 - 9}\\cdot 2u\\,du = 2\\int \\left(1 + \\frac{9}{u^2 - 9}\\right)du = 2u + 3\\ln\\left|\\frac{u - 3}{u + 3}\\right| + C = 2\\sqrt{x+9} + 3\\ln\\left|\\frac{\\sqrt{x+9} - 3}{\\sqrt{x+9} + 3}\\right| + C$$\n\n- **Bẫy hay gặp:** Viết nguyên hàm của $\\frac{1}{x^2 + a^2}$ thành $\\arctan\\frac{x}{a}$ mà **quên hệ số $\\frac{1}{a}$** ở phía trước, hoặc quên dấu trừ bên trong vi phân của hữu tỉ hóa khi rút $x$ từ $u^n = ax + b$."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Chính xác tuyệt đối hai công thức dễ nhầm:** $\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C$, còn $\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{x - a}{x + a}\\right| + C$ (khác nhau dấu và hệ số $\\frac{1}{a}$ so với $\\frac{1}{2a}$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-4-quad",
+          "question": "Hãy phân tách và nêu kết quả của $\\int \\frac{x + 2}{x^2 + 2x + 5}\\,dx$.",
+          "hint": "Viết tử số theo đạo hàm của mẫu $2x + 2$: $x + 2 = \\frac{1}{2}(2x+2) + 1$.",
+          "answerMarkdown": "Tách $\\frac{x+2}{x^2+2x+5} = \\frac{1}{2}\\cdot\\frac{2x+2}{x^2+2x+5} + \\frac{1}{(x+1)^2 + 2^2}$, nên tích phân bằng $\\frac{1}{2}\\ln(x^2 + 2x + 5) + \\frac{1}{2}\\arctan\\left(\\frac{x+1}{2}\\right) + C$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Chiến lược Tích phân phân thức và Căn thức",
+    "columns": [
+      "Đặc điểm của tích phân",
+      "Phương pháp xử lý hiệu quả",
+      "Dạng kết quả nguyên hàm"
+    ],
+    "rows": [
+      [
+        "**$\\deg P \\ge \\deg Q$**",
+        "Chia đa thức $P(x) = E(x)Q(x) + R(x)$ trước.",
+        "Đa thức + phần phân thức thực sự."
+      ],
+      [
+        "**Mẫu $(x-a)^m$ hoặc $(ax^2+bx+c)^m$**",
+        "Phân tích phân thức đơn giản (hoặc Ostrogradski khi mũ bội lớn).",
+        "Tổ hợp $\\ln|x-a|$, $(x-a)^{-k}$, $\\ln(ax^2+bx+c)$ và $\\arctan$."
+      ],
+      [
+        "**Chứa căn bậc $n$ của $(ax+b)$**",
+        "Đổi biến hữu tỉ hóa $u = \\sqrt[n]{ax+b}$.",
+        "Đưa về phân thức hữu tỉ theo $u$ rồi trả biến."
+      ]
+    ]
+  }
+}

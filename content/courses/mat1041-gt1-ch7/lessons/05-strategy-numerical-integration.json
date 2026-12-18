@@ -1,0 +1,151 @@
+{
+  "id": "05-strategy-numerical-integration",
+  "courseId": "mat1041-gt1-ch7",
+  "title": "Bài 5: Chiến lược tính tích phân và Xấp xỉ tích phân",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Áp dụng quy trình 4 bước chọn đúng kỹ thuật tích phân nhanh và nhận diện được các hàm không có nguyên hàm sơ cấp.",
+    "Tính thành thạo xấp xỉ tích phân xác định bằng Quy tắc Điểm giữa M_n, Hình thang T_n và Simpson S_n.",
+    "Sử dụng đúng các công thức chặn sai số E_M, E_T, E_S để tìm số khoảng chia n tối thiểu đạt độ chính xác yêu cầu."
+  ],
+  "sections": [
+    {
+      "id": "sec-7-5-strategy-table",
+      "title": "Bảng nguyên hàm chuẩn, Quy trình 4 bước và Hàm không sơ cấp",
+      "conceptTags": [
+        "integration-strategy",
+        "integral-table",
+        "non-elementary"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-5-strategy",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "markdown": "### Quy trình 4 bước chọn phương pháp và Hàm không có nguyên hàm sơ cấp\n\n- **Bản chất:** Mọi phép tính tích phân trong đề thi đều nằm ở việc kết hợp đúng thứ tự ưu tiên **Rút gọn $\\to$ Đổi biến đơn giản $\\to$ Phân loại cấu trúc $\\to$ Phối hợp kỹ thuật**, đồng thời nhận biết ngay khi nào bài toán không giải được bằng nguyên hàm sơ cấp để chuyển sang xấp xỉ số hoặc định lý cơ bản.\n- **Công thức cốt lõi (Các nguyên hàm hay dùng cần thuộc lòng):**\n\n$$\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\frac{x}{a} + C, \\qquad \\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{x - a}{x + a}\\right| + C$$\n\n$$\\int \\frac{dx}{\\sqrt{a^2 - x^2}} = \\arcsin\\frac{x}{a} + C, \\qquad \\int \\frac{dx}{\\sqrt{x^2 \\pm a^2}} = \\ln\\left|x + \\sqrt{x^2 \\pm a^2}\\right| + C$$\n\n$$\\int \\sinh x\\,dx = \\cosh x + C, \\qquad \\int \\cosh x\\,dx = \\sinh x + C$$\n\n- **Các hàm không biểu diễn được nguyên hàm bằng hàm sơ cấp:**\n  - $e^{x^2}$, $e^{-x^2}$, $\\frac{e^x}{x}$, $\\sin(x^2)$, $\\cos(e^x)$, $\\sqrt{x^3 + 1}$, $\\frac{1}{\\ln x}$, $\\frac{\\sin x}{x}$.\n- **Thuật toán giải nhanh (Quy trình 4 bước khi gặp $\\int f(x)\\,dx$ bất kỳ):**\n  1. **Bước 1 — Đơn giản hóa biểu thức:** Khai triển tích, tách phân thức tử nhiều số hạng chia cho $1$ mẫu, đổi $\\tan x, \\cot x, \\sec x, \\csc x$ về $\\sin x, \\cos x$ khi bế tắc.\n  2. **Bước 2 — Tìm phép thế hiển nhiên $u = g(x)$:** Kiểm tra xem trong biểu thức có cả một cụm $g(x)$ lẫn đạo hàm $g'(x)\\,dx$ hay không (ví dụ $\\frac{e^{1/x}}{x^2}dx$ đặt $u = \\frac{1}{x}$).\n  3. **Bước 3 — Phân loại dạng chuẩn:** Lượng giác $\\to$ phân thức hữu tỉ $\\to$ từng phần (tích khác loại hàm / $\\ln x$ / $\\arctan x$) $\\to$ căn thức (hữu tỉ hóa hoặc thế lượng giác).\n  4. **Bước 4 — Thử lại và phối hợp:** Nhiều bài phải đi **2 chặng**, chẳng hạn đặt $t = \\sqrt{x}$ trước rồi mới tích phân từng phần (như $\\int e^{\\sqrt{x}}\\,dx$).\n- **Ví dụ đặc trưng [Mức 2: Đổi biến kết hợp Từng phần]:** Tính $\\int e^{\\sqrt{x}}\\,dx$ ($x > 0$).\n  - Bước 1–3: Đặt $t = \\sqrt{x} \\implies x = t^2,\\ dx = 2t\\,dt$, đưa về $\\int 2t e^t\\,dt$.\n  - Bước 4: Từng phần với $u = 2t, dv = e^t dt$:\n\n$$\\int e^{\\sqrt{x}}\\,dx = 2te^t - 2e^t + C = 2(\\sqrt{x} - 1)e^{\\sqrt{x}} + C$$\n\n- **Bẫy hay gặp:** Cố gắng tìm nguyên hàm sơ cấp cho $\\int_0^1 e^{-x^2}\\,dx$ hay $\\int_1^2 \\frac{\\sin x}{x}\\,dx$ thay vì nhận ra đề bài yêu cầu **chặn tích phân / xấp xỉ số / xét hội tụ**."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Dấu hiệu nhận biết đổi biến 2 chặng:** Khi thấy $\\sin(\\sqrt{x}), e^{\\sqrt{x}}, \\arctan(\\sqrt{x})$ mà không có $\\frac{1}{\\sqrt{x}}$ đi kèm, cứ mạnh dạn đặt $t = \\sqrt{x} \\implies dx = 2t\\,dt$; thừa số $2t$ sẽ tự ghép với từng phần cực đẹp."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-5-strat",
+          "question": "Khi gặp $\\int \\frac{\\sin(\\ln x)}{x}\\,dx$ và $\\int \\frac{\\sin x}{x}\\,dx$, tích phân nào giải được bằng hàm sơ cấp và vì sao?",
+          "hint": "Kiểm tra sự có mặt của đạo hàm $u' = (\\ln x)' = 1/x$.",
+          "answerMarkdown": "Tích phân thứ nhất $\\int \\frac{\\sin(\\ln x)}{x}\\,dx$ giải được ngay bằng đặt $u = \\ln x \\implies du = \\frac{dx}{x}$, kết quả là $-\\cos(\\ln x) + C$. Tích phân thứ hai $\\int \\frac{\\sin x}{x}\\,dx$ **không có nguyên hàm sơ cấp**."
+        }
+      ]
+    },
+    {
+      "id": "sec-7-5-numerical-approx",
+      "title": "Tính xấp xỉ tích phân: Điểm giữa, Hình thang, Simpson và Chặn sai số",
+      "conceptTags": [
+        "midpoint-rule",
+        "trapezoidal-rule",
+        "simpson-rule",
+        "error-bounds"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-5-numerical",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Buoi_7_h.pdf",
+          "referenceIds": [
+            "ref-stewart-ch7"
+          ],
+          "markdown": "### Xấp xỉ tích phân xác định và Công thức chặn sai số\n\n- **Bản chất:** Chia đoạn $[a, b]$ thành $n$ khoảng đều có độ dài $\\Delta x = \\frac{b-a}{n}$ tại các nút $x_i = a + i\\Delta x$ ($i = 0, \\dots, n$), rồi thay đồ thị $f(x)$ bằng hằng số tại trung điểm (Điểm giữa), đoạn thẳng (Hình thang) hoặc cung parabol bậc hai (Simpson).\n- **Công thức cốt lõi (3 quy tắc xấp xỉ & 3 bất đẳng thức sai số):**\n\n$$M_n = \\Delta x \\sum_{i=1}^n f(\\bar{x}_i), \\qquad \\bar{x}_i = \\frac{x_{i-1} + x_i}{2}$$\n\n$$T_n = \\frac{\\Delta x}{2}\\Big[f(x_0) + 2f(x_1) + 2f(x_2) + \\cdots + 2f(x_{n-1}) + f(x_n)\\Big]$$\n\n$$S_n = \\frac{\\Delta x}{3}\\Big[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \\cdots + 4f(x_{n-1}) + f(x_n)\\Big] \\quad (n \\text{ chẵn})$$\n\n$$|E_T| \\le \\frac{K(b-a)^3}{12n^2}, \\qquad |E_M| \\le \\frac{K(b-a)^3}{24n^2} \\quad \\big(|f''(x)| \\le K,\\ \\forall x \\in [a,b]\\big)$$\n\n$$|E_S| \\le \\frac{K_4(b-a)^5}{180n^4} \\quad \\big(|f^{(4)}(x)| \\le K_4,\\ \\forall x \\in [a,b]\\big)$$\n\n- **Thuật toán giải nhanh (Tìm xấp xỉ hoặc tìm số khoảng $n$):**\n  1. **Tính $\\Delta x = \\frac{b-a}{n}$ và các điểm chia $x_i$** (với Simpson bắt buộc $n$ chẵn; dãy hệ số trọng số là $1, 4, 2, 4, \\dots, 4, 1$).\n  2. **Tìm $n$ tối thiểu từ sai số cho trước $\\varepsilon$:** Chặn cực đại $K = \\max_{[a,b]}|f''(x)|$ (hoặc $K_4 = \\max_{[a,b]}|f^{(4)}(x)|$), giải bất phương trình $|E| \\le \\varepsilon$ để tìm $n$ rồi làm tròn **lên** (với $S_n$ làm tròn lên số **chẵn** kế tiếp).\n- **Ví dụ đặc trưng [Mức 2: Tính $T_4, M_4, S_4$ cho $\\int_1^2 \\frac{1}{x}\\,dx$]:** Với $[1, 2], n = 4 \\implies \\Delta x = 0.25$, các điểm chia $1, 1.25, 1.5, 1.75, 2$.\n  - **Điểm giữa $M_4$:** Các trung điểm $1.125, 1.375, 1.625, 1.875$:\n\n$$M_4 = 0.25\\left(\\frac{8}{9} + \\frac{8}{11} + \\frac{8}{13} + \\frac{8}{15}\\right) \\approx 0.691220$$\n\n  - **Hình thang $T_4$:**\n\n$$T_4 = \\frac{0.25}{2}\\left(1 + \\frac{2}{1.25} + \\frac{2}{1.5} + \\frac{2}{1.75} + \\frac{1}{2}\\right) \\approx 0.697024$$\n\n  - **Simpson $S_4$** (so với giá trị đúng $\\ln 2 \\approx 0.693147$):\n\n$$S_4 = \\frac{0.25}{3}\\left(1 + \\frac{4}{1.25} + \\frac{2}{1.5} + \\frac{4}{1.75} + \\frac{1}{2}\\right) \\approx 0.693254$$\n\n- **Bẫy hay gặp:** Áp dụng quy tắc Simpson với $n$ **lẻ**, chia nhầm $\\frac{\\Delta x}{2}$ cho $S_n$ (phải là $\\frac{\\Delta x}{3}$!), hoặc dùng đạo hàm bậc $2$ thay vì bậc $4$ trong công thức chặn sai số $|E_S|$ của Simpson."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-7-5-numerical",
+          "title": "Minh họa Xấp xỉ Hình học M₄, T₄, S₄ và Lưu đồ Chiến lược Tích phân",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "So sánh trực quan 3 phương pháp xấp xỉ trên [1, 2]",
+              "badge": "ln 2 ≈ 0.6931",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Chọn quy tắc xấp xỉ:",
+                "unit": "",
+                "defaultIndex": 2,
+                "states": [
+                  {
+                    "label": "Điểm giữa M₄",
+                    "value": "0.69122",
+                    "badge": "|E_M| ≈ 0.0019",
+                    "caption": "Dùng giá trị hàm tại trung điểm mỗi đoạn; chính xác gấp đôi Hình thang ở cùng n.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"178\" x2=\"326\" y2=\"178\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><rect x=\"70\" y=\"54\" width=\"60\" height=\"124\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><rect x=\"130\" y=\"76\" width=\"60\" height=\"102\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"96\" width=\"60\" height=\"82\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><rect x=\"250\" y=\"114\" width=\"60\" height=\"64\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><path d=\"M 70 42 Q 160 88 310 122\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"100\" cy=\"54\" r=\"3.5\" fill=\"var(--svg-au)\"/><circle cx=\"160\" cy=\"76\" r=\"3.5\" fill=\"var(--svg-au)\"/><circle cx=\"220\" cy=\"96\" r=\"3.5\" fill=\"var(--svg-au)\"/><circle cx=\"280\" cy=\"114\" r=\"3.5\" fill=\"var(--svg-au)\"/><g class=\"svg-fade\"><text x=\"190\" y=\"42\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\">M₄ ≈ 0.6912 (ln 2 ≈ 0.6931)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Điểm giữa Mₙ dùng chiều cao tại trung điểm mỗi dải, sai số gấp đôi độ chính xác Tₙ</text></g></svg>"
+                  },
+                  {
+                    "label": "Hình thang T₄",
+                    "value": "0.69702",
+                    "badge": "|E_T| ≈ 0.0039",
+                    "caption": "Nối thẳng hai đầu mút mỗi đoạn; xấp xỉ dư khi f(x) lõm lên (f'' > 0).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"178\" x2=\"326\" y2=\"178\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"70,178 70,42 130,68 130,178\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><polygon points=\"130,178 130,68 190,88 190,178\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><polygon points=\"190,178 190,88 250,106 250,178\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><polygon points=\"250,178 250,106 310,122 310,178\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><path d=\"M 70 42 Q 160 88 310 122\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><g class=\"svg-fade\"><text x=\"190\" y=\"42\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\">T₄ ≈ 0.6970 (trọng số 1-2-2-2-1)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Hình thang Tₙ nối thẳng hai đầu mút mỗi đoạn bằng dây cung tuyến tính</text></g></svg>"
+                  },
+                  {
+                    "label": "Simpson S₄",
+                    "value": "0.69325",
+                    "badge": "|E_S| ≈ 0.0001",
+                    "caption": "Khớp từng cặp đoạn bằng cung parabol, hội tụ bậc 1/n⁴ cực nhanh.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"178\" x2=\"326\" y2=\"178\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 70 42 Q 130 70 190 88 L 190 178 L 70 178 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><path d=\"M 190 88 Q 250 106 310 122 L 310 178 L 190 178 Z\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><path d=\"M 70 42 Q 160 88 310 122\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"70\" cy=\"42\" r=\"3.8\" fill=\"var(--svg-v)\"/><circle cx=\"130\" cy=\"68\" r=\"3.8\" fill=\"var(--svg-v)\"/><circle cx=\"190\" cy=\"88\" r=\"3.8\" fill=\"var(--svg-v)\"/><circle cx=\"250\" cy=\"106\" r=\"3.8\" fill=\"var(--svg-v)\"/><circle cx=\"310\" cy=\"122\" r=\"3.8\" fill=\"var(--svg-v)\"/><g class=\"svg-fade\"><text x=\"190\" y=\"42\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\">S₄ ≈ 0.6933 (trọng số 1-4-2-4-1)</text><text x=\"180\" y=\"216\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Simpson Sₙ (n chẵn) khớp từng cặp đoạn bằng cung parabol, sai số bậc 1/n⁴</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Lưu đồ 4 bước chọn Phương pháp Tích phân",
+              "badge": "Workflow",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"34\" y=\"24\" width=\"292\" height=\"34\" rx=\"7\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"70\" width=\"292\" height=\"34\" rx=\"7\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"116\" width=\"292\" height=\"34\" rx=\"7\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><rect x=\"34\" y=\"162\" width=\"292\" height=\"34\" rx=\"7\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><g class=\"svg-fade\"><text x=\"180\" y=\"46\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">1. Rút gọn đại số / Lượng giác cơ bản</text><text x=\"180\" y=\"92\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">2. Thử đổi biến hiển nhiên u = g(x)</text><text x=\"180\" y=\"138\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">3. Phân loại: Lượng giác | Hữu tỉ | Từng phần | Căn</text><text x=\"180\" y=\"184\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">4. Phối hợp nhiều bước hoặc Xấp xỉ số</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Quy trình 4 bước chọn đúng kỹ thuật tích phân nhanh trong phòng thi</text></g></svg>"
+            }
+          ],
+          "caption": "Khi cùng n = 4 cho ∫₁²(1/x)dx, sai số của Điểm giữa nhỏ bằng nửa Hình thang còn Simpson chính xác hơn gấp hàng chục lần."
+        }
+      ],
+      "examTips": [
+        "**Dấu hiệu nhận biết chặn $M_n$ hay $T_n$ khi hàm đơn điệu/lồi:** Nếu $f''(x) > 0$ (lõm lên) trên $[a,b]$, dây cung luôn nằm trên đường cong nên $T_n > \\int_a^b f(x)dx > M_n$; còn trong công thức chặn sai số Simpson, luôn nhớ mẫu số là **$180n^4$** và $K_4 = \\max |f^{(4)}(x)|$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-5-err",
+          "question": "Giữa Quy tắc Điểm giữa $M_n$ và Quy tắc Hình thang $T_n$ dùng cùng số khoảng chia $n$, phương pháp nào có cận trên sai số lý thuyết nhỏ hơn và nhỏ hơn bao nhiêu lần?",
+          "hint": "So sánh mẫu số $12n^2$ của $|E_T|$ và $24n^2$ của $|E_M|$.",
+          "answerMarkdown": "Cận trên sai số của **Điểm giữa $|E_M| \\le \\frac{K(b-a)^3}{24n^2}$** nhỏ bằng đúng **một nửa** cận trên sai số của Hình thang $|E_T| \\le \\frac{K(b-a)^3}{12n^2}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Ba quy tắc tính xấp xỉ tích phân",
+    "columns": [
+      "Quy tắc",
+      "Công thức trọng số trên [a, b]",
+      "Cận trên sai số & Điều kiện n"
+    ],
+    "rows": [
+      [
+        "**Điểm giữa $M_n$**",
+        "$\\Delta x\\big[f(\\bar{x}_1) + f(\\bar{x}_2) + \\dots + f(\\bar{x}_n)\\big]$",
+        "$|E_M| \\le \\frac{K(b-a)^3}{24n^2}$ ($|f''| \\le K$, mọi $n \\ge 1$)."
+      ],
+      [
+        "**Hình thang $T_n$**",
+        "$\\frac{\\Delta x}{2}\\big[f_0 + 2f_1 + 2f_2 + \\dots + 2f_{n-1} + f_n\\big]$",
+        "$|E_T| \\le \\frac{K(b-a)^3}{12n^2}$ ($|f''| \\le K$, mọi $n \\ge 1$)."
+      ],
+      [
+        "**Simpson $S_n$**",
+        "$\\frac{\\Delta x}{3}\\big[f_0 + 4f_1 + 2f_2 + 4f_3 + \\dots + 4f_{n-1} + f_n\\big]$",
+        "$|E_S| \\le \\frac{K_4(b-a)^5}{180n^4}$ ($|f^{(4)}| \\le K_4$, bắt buộc **$n$ chẵn**)."
+      ]
+    ]
+  }
+}

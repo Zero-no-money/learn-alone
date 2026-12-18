@@ -1,0 +1,158 @@
+{
+  "id": "06-improper-integrals",
+  "courseId": "mat1041-gt1-ch7",
+  "title": "Bài 6: Tích phân suy rộng và Tiêu chuẩn hội tụ",
+  "summary": "",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Phân biệt tích phân suy rộng Loại 1 (cận vô hạn) và Loại 2 (hàm không bị chặn tại đầu mút hoặc bên trong đoạn).",
+    "Ghi nhớ chính xác hai chuẩn hội tụ p: ∫₁^∞ x^(-p) dx hội tụ khi p > 1, còn ∫₀¹ x^(-p) dx hội tụ khi p < 1.",
+    "Biết thiết lập bất đẳng thức 0 ≤ g(x) ≤ f(x) trong Tiêu chuẩn So sánh để kết luận nhanh sự hội tụ hay phân kỳ."
+  ],
+  "sections": [
+    {
+      "id": "sec-7-6-type1-type2",
+      "title": "Tích phân suy rộng Loại 1, Loại 2 và Chuẩn hội tụ p",
+      "conceptTags": [
+        "improper-type1",
+        "improper-type2",
+        "p-integral"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-6-types",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "markdown": "### Tích phân suy rộng Loại 1, Loại 2 và Chuẩn hội tụ $p$\n\n- **Bản chất:** Mở rộng định nghĩa tích phân xác định khi miền lấy tích phân kéo dài ra vô cực (**Loại 1**) hoặc hàm lấy tích phân có tiệm cận đứng tại biên hay bên trong đoạn lấy tích phân (**Loại 2**) thông qua **giới hạn độc lập** ở từng đầu kỳ dị.\n- **Công thức cốt lõi (Định nghĩa giới hạn & Hai chuẩn $p$):**\n\n$$\\text{Loại 1: }\\int_a^\\infty f(x)\\,dx = \\lim_{t\\to\\infty}\\int_a^t f(x)\\,dx, \\qquad \\int_{-\\infty}^\\infty f(x)\\,dx = \\int_{-\\infty}^c f(x)\\,dx + \\int_c^\\infty f(x)\\,dx$$\n\n$$\\text{Loại 2 (kỳ dị tại } c \\in (a, b)\\text{): }\\int_a^b f(x)\\,dx = \\lim_{t\\to c^-}\\int_a^t f(x)\\,dx + \\lim_{s\\to c^+}\\int_s^b f(x)\\,dx$$\n\n$$\\text{Chuẩn }p\\text{ trên }[1, \\infty):\\ \\int_1^\\infty \\frac{dx}{x^p} \\text{ hội tụ} \\iff p > 1 \\quad \\Big(\\text{giá trị } = \\frac{1}{p - 1}\\Big)$$\n\n$$\\text{Chuẩn }p\\text{ trên }(0, 1]:\\ \\int_0^1 \\frac{dx}{x^p} \\text{ hội tụ} \\iff p < 1 \\quad \\Big(\\text{giá trị } = \\frac{1}{1 - p}\\Big)$$\n\n- **Thuật toán giải nhanh (3 bước):**\n  1. **Soi điểm kỳ dị trước tiên:** Kiểm tra cả hai cận $\\pm\\infty$ lẫn mọi nghiệm làm mẫu số bằng $0$ hoặc logarit bằng $0$ nằm tại hai đầu mút và **bên trong** $(a, b)$.\n  2. **Tách riêng từng điểm kỳ dị:** Mỗi tích phân con chỉ được chứa đúng **một** điểm kỳ dị; cả tổng chỉ hội tụ khi **tất cả các phần con đều hội tụ độc lập**.\n  3. **Tính tích phân trên đoạn cắt và lấy giới hạn:** Nếu giới hạn hữu hạn thì hội tụ, nếu bằng $\\pm\\infty$ hoặc không tồn tại thì kết luận ngay toàn tích phân ban đầu **phân kỳ**.\n- **Ví dụ đặc trưng [Mức 1: Loại 2 tại biên $x = 0^+$]:** Tính $\\int_0^1 \\ln x\\,dx$.\n  - Khi $x \\to 0^+$, $\\ln x \\to -\\infty$ nên đây là tích phân suy rộng Loại 2 tại $0^+$. Dùng từng phần $\\int \\ln x\\,dx = x\\ln x - x$:\n\n$$\\int_0^1 \\ln x\\,dx = \\lim_{t \\to 0^+}\\Big[x\\ln x - x\\Big]_t^1 = (-1) - \\lim_{t\\to 0^+}(t\\ln t - t) = -1 - 0 = -1$$\n\n  - (Giới hạn $\\lim_{t\\to 0^+} t\\ln t = \\lim_{t\\to 0^+}\\frac{\\ln t}{1/t} \\stackrel{\\text{L'Hôpital}}{=} \\lim_{t\\to 0^+}(-t) = 0$.)\n- **Ví dụ đặc trưng [Mức 2: Bẫy điểm kỳ dị ở giữa đoạn]:** Xét $I = \\int_0^3 \\frac{dx}{x - 1}$.\n  - Hàm $\\frac{1}{x-1}$ gián đoạn vô hạn tại $x = 1 \\in (0, 3)$. Tách tại $x = 1$:\n\n$$\\int_0^1 \\frac{dx}{x-1} = \\lim_{t\\to 1^-}\\ln|t - 1| - \\ln 1 = -\\infty \\implies \\text{Phân kỳ!}$$\n\n- **Bẫy hay gặp:** Áp dụng thẳng công thức Newton–Leibniz cho $\\int_0^3 \\frac{dx}{x-1}$ thành $\\ln 2 - \\ln 1 = \\ln 2$ (sai hoàn toàn vì hàm không xác định tại $x=1$!), hoặc dùng giới hạn đối xứng $\\lim_{t\\to\\infty}\\int_{-t}^t x\\,dx = 0$ để ngộ nhận $\\int_{-\\infty}^\\infty x\\,dx$ hội tụ."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-7-6-improper",
+          "title": "Minh họa Chuẩn hội tụ p trên [1, ∞) và Tách điểm kỳ dị bên trong (a, b)",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Ảnh hưởng của tham số p đến hội tụ của ∫₁^∞ x^(-p) dx",
+              "badge": "Hội tụ ⇔ p > 1",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Chọn giá trị số mũ p:",
+                "unit": "",
+                "defaultIndex": 2,
+                "states": [
+                  {
+                    "label": "p = 0.5",
+                    "value": "Phân kỳ (+∞)",
+                    "badge": "p < 1",
+                    "caption": "Với p = 0.5, nguyên hàm 2√t tiến ra vô cùng khi t → ∞.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 96 58 Q 160 88 318 118 L 318 176 L 96 176 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 96 58 Q 160 88 318 118\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"96\" y1=\"58\" x2=\"96\" y2=\"176\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><g class=\"svg-fade\"><text x=\"96\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = 1</text><text x=\"220\" y=\"72\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">p = 0.5 ≤ 1 ⇒ Phân kỳ (+∞)</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đường cong 1/√x hạ xuống quá chậm khi x → ∞ nên diện tích vô hạn</text></g></svg>"
+                  },
+                  {
+                    "label": "p = 1.0",
+                    "value": "Phân kỳ (+∞)",
+                    "badge": "Ngưỡng ranh giới",
+                    "caption": "Với p = 1, nguyên hàm ln(t) vẫn tiến ra vô cùng chậm dần.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 96 58 Q 140 120 318 152 L 318 176 L 96 176 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 96 58 Q 140 120 318 152\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"96\" y1=\"58\" x2=\"96\" y2=\"176\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><g class=\"svg-fade\"><text x=\"96\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = 1</text><text x=\"218\" y=\"78\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">p = 1 ⇒ ln(t) → +∞ (Phân kỳ)</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Ngưỡng ranh giới 1/x trên [1, ∞) vẫn phân kỳ dù lim(1/x) = 0</text></g></svg>"
+                  },
+                  {
+                    "label": "p = 1.5",
+                    "value": "Hội tụ (= 2)",
+                    "badge": "p > 1",
+                    "caption": "Vừa vượt qua p = 1 là tích phân hội tụ ngay về 1/(1.5 - 1) = 2.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 96 58 Q 128 142 318 164 L 318 176 L 96 176 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 96 58 Q 128 142 318 164\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"96\" y1=\"58\" x2=\"96\" y2=\"176\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><g class=\"svg-fade\"><text x=\"96\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = 1</text><text x=\"218\" y=\"78\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">p = 1.5 &gt; 1 ⇒ Hội tụ (= 2)</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đuôi tiến về 0 đủ nhanh: diện tích trên [1, ∞) hữu hạn bằng 1/(p-1) = 2</text></g></svg>"
+                  },
+                  {
+                    "label": "p = 2.0",
+                    "value": "Hội tụ (= 1)",
+                    "badge": "p > 1",
+                    "caption": "Với p = 2, diện tích hình phẳng kéo dài vô tận vẫn bằng đúng 1.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"56\" y1=\"24\" x2=\"56\" y2=\"196\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><path d=\"M 96 58 Q 116 154 318 170 L 318 176 L 96 176 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 96 58 Q 116 154 318 170\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><line x1=\"96\" y1=\"58\" x2=\"96\" y2=\"176\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\"/><g class=\"svg-fade\"><text x=\"96\" y=\"192\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">x = 1</text><text x=\"218\" y=\"78\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">p = 2.0 &gt; 1 ⇒ Hội tụ (= 1)</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Với y = 1/x², diện tích vô hạn theo chiều ngang vẫn nén lại thành đúng 1</text></g></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Tách điểm kỳ dị c ∈ (a, b) trong Tích phân Loại 2",
+              "badge": "Hai giới hạn độc lập",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"34\" y1=\"176\" x2=\"328\" y2=\"176\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><line x1=\"178\" y1=\"24\" x2=\"178\" y2=\"196\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><path d=\"M 60 154 Q 158 140 172 34 L 172 176 L 60 176 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 60 154 Q 158 140 172 34\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/><path d=\"M 184 34 Q 198 140 302 154 L 302 176 L 184 176 Z\" fill=\"var(--svg-plane-fill-b)\"/><path d=\"M 184 34 Q 198 140 302 154\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><g class=\"svg-fade\"><text x=\"178\" y=\"18\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">x = c (tiệm cận đứng)</text><text x=\"112\" y=\"128\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">I₁ = ∫ₐᶜ⁻</text><text x=\"244\" y=\"128\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">I₂ = ∫ᶜ⁺ᵇ</text><text x=\"180\" y=\"218\" font-size=\"9.8\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Tách độc lập hai phía c⁻ và c⁺; chỉ cần 1 phía phân kỳ là cả tích phân phân kỳ</text></g></svg>"
+            }
+          ],
+          "caption": "Trên [1, ∞), ranh giới p = 1 phân kỳ nhưng mọi p > 1 đều hội tụ; ngược lại trên (0, 1], mọi p < 1 mới hội tụ."
+        }
+      ],
+      "examTips": [
+        "**Đảo chiều chuẩn $p$:** Trên khoảng vô hạn $[1, \\infty)$ cần **$p > 1$** để đuôi $x^{-p}$ tắt đủ nhanh; trên khoảng chạm gốc $(0, 1]$ cần **$p < 1$** để tiệm cận đứng tại $x = 0^+$ không bùng nổ diện tích."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-6-split",
+          "question": "Vì sao khẳng định $\\int_{-\\infty}^{\\infty} \\frac{x}{1 + x^2}\\,dx = \\lim_{t\\to\\infty}\\int_{-t}^{t} \\frac{x}{1 + x^2}\\,dx = 0$ là **SAI**?",
+          "hint": "Kiểm tra sự hội tụ độc lập của $\\int_0^\\infty \\frac{x}{1+x^2}\\,dx$.",
+          "answerMarkdown": "Theo định nghĩa, $\\int_{-\\infty}^\\infty$ chỉ hội tụ khi **cả hai nửa** $\\int_{-\\infty}^0$ và $\\int_0^\\infty$ đều hội tụ **độc lập**. Vì $\\int_0^\\infty \\frac{x}{1+x^2}\\,dx = \\lim_{t\\to\\infty} \\frac{1}{2}\\ln(1+t^2) = +\\infty$ phân kỳ, nên tích phân ban đầu **phân kỳ** (giá trị $0$ chỉ là giá trị chính Cauchy, không phải tích phân suy rộng)."
+        }
+      ]
+    },
+    {
+      "id": "sec-7-6-comparison-test",
+      "title": "Tiêu chuẩn So sánh và Đánh giá hàm không có nguyên hàm sơ cấp",
+      "conceptTags": [
+        "comparison-test",
+        "convergence-test",
+        "gaussian-integral"
+      ],
+      "blocks": [
+        {
+          "id": "b-7-6-comparison",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter7-new.pdf",
+          "referenceIds": [
+            "ref-stewart-ch7",
+            "ref-mit1801-ch7"
+          ],
+          "markdown": "### Tiêu chuẩn So sánh cho tích phân suy rộng hàm không âm\n\n- **Bản chất:** Khi biểu thức tích phân không tìm được nguyên hàm sơ cấp (như $e^{-x^2}$ hay $\\frac{1+e^{-x}}{x}$), ta kẹp hàm dưới dấu tích phân bằng một hàm đơn giản hơn đã biết rõ tính hội tụ hay phân kỳ.\n- **Công thức cốt lõi (Tiêu chuẩn So sánh):** Cho $f, g$ liên tục và thỏa mãn $0 \\le g(x) \\le f(x)$ với mọi $x \\ge a$:\n\n$$\\text{1. Nếu } \\int_a^\\infty f(x)\\,dx \\text{ hội tụ} \\implies \\int_a^\\infty g(x)\\,dx \\text{ hội tụ (chặn trên bởi hàm hội tụ)}$$\n\n$$\\text{2. Nếu } \\int_a^\\infty g(x)\\,dx \\text{ phân kỳ} \\implies \\int_a^\\infty f(x)\\,dx \\text{ phân kỳ (chặn dưới bởi hàm phân kỳ)}$$\n\n- **Thuật toán giải nhanh (3 bước):**\n  1. **Kiểm tra điều kiện không âm:** Đảm bảo hàm dương trên miền xét (hoặc tách phần đầu hữu hạn $[0, 1]$ ra riêng vì một đoạn hữu hạn liên tục không làm thay đổi tính hội tụ tại $\\infty$).\n  2. **Dự đoán xu hướng tại điểm kỳ dị:** Bỏ các số hạng nhỏ bậc thấp (như $e^{-x}$ khi $x \\to \\infty$, hằng số $+1$ bên cạnh $x^2$) để tìm hàm so sánh dạng $\\frac{1}{x^p}$ hoặc $e^{-kx}$.\n  3. **Thiết lập bất đẳng thức đúng chiều:** Muốn chứng minh **hội tụ**, phải chứng minh $0 \\le g(x) \\le \\text{hàm hội tụ}$; muốn chứng minh **phân kỳ**, phải chứng minh $g(x) \\ge \\text{hàm phân kỳ} \\ge 0$.\n- **Ví dụ đặc trưng [Mức 2: Chứng minh $\\int_0^\\infty e^{-x^2}\\,dx$ hội tụ]:**\n  - Tách tại $x = 1$: $\\int_0^1 e^{-x^2}\\,dx$ là tích phân xác định hữu hạn của hàm liên tục.\n  - Trên $[1, \\infty)$: vì $x \\ge 1 \\implies x^2 \\ge x \\implies 0 < e^{-x^2} \\le e^{-x}$.\n  - Mà $\\int_1^\\infty e^{-x}\\,dx = \\lim_{t\\to\\infty}(e^{-1} - e^{-t}) = e^{-1}$ hội tụ $\\implies$ theo Tiêu chuẩn So sánh, $\\int_1^\\infty e^{-x^2}\\,dx$ hội tụ $\\implies \\int_0^\\infty e^{-x^2}\\,dx$ **hội tụ**.\n- **Ví dụ đặc trưng [Mức 2: Chứng minh phân kỳ bằng chặn dưới]:** Xét $\\int_1^\\infty \\frac{1 + e^{-x}}{x}\\,dx$.\n  - Vì $e^{-x} > 0$ với mọi $x \\ge 1$, ta có $\\frac{1 + e^{-x}}{x} > \\frac{1}{x} > 0$.\n  - Mà $\\int_1^\\infty \\frac{1}{x}\\,dx$ phân kỳ ($p = 1$) $\\implies$ theo Tiêu chuẩn So sánh, $\\int_1^\\infty \\frac{1 + e^{-x}}{x}\\,dx$ **phân kỳ**.\n- **Bẫy hay gặp:** Lập bất đẳng thức ngược chiều logic (ví dụ chứng minh $f(x) \\le \\frac{1}{x}$ khi $\\int \\frac{1}{x}dx$ phân kỳ, hoặc $f(x) \\ge e^{-x}$ khi $\\int e^{-x}dx$ hội tụ — hai chiều bất đẳng thức này **không suy ra được bất cứ kết luận gì**!)."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "**Chặn bỏ phần đầu $[0, 1]$ hợp lệ:** Nếu ở $[0, 1]$ bất đẳng thức không đúng chiều (chẳng hạn $e^{-x^2} > e^{-x}$ khi $0 < x < 1$), cứ tách $\\int_0^1 + \\int_1^\\infty$ rồi chỉ so sánh trên $[1, \\infty)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-7-6-comp",
+          "question": "Xét tính hội tụ của $\\int_1^\\infty \\frac{\\sin^2 x}{x^2}\\,dx$ và nêu bất đẳng thức so sánh tương ứng.",
+          "hint": "Dùng đánh giá $0 \\le \\sin^2 x \\le 1$.",
+          "answerMarkdown": "Ta có $0 \\le \\frac{\\sin^2 x}{x^2} \\le \\frac{1}{x^2}$ với mọi $x \\ge 1$. Vì $\\int_1^\\infty \\frac{1}{x^2}\\,dx$ hội tụ ($p = 2 > 1$), theo Tiêu chuẩn So sánh tích phân $\\int_1^\\infty \\frac{\\sin^2 x}{x^2}\\,dx$ **hội tụ**."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Tích phân suy rộng và Tiêu chuẩn hội tụ",
+    "columns": [
+      "Loại / Dạng bài",
+      "Điều kiện hội tụ chuẩn",
+      "Cảnh báo bẫy phòng thi"
+    ],
+    "rows": [
+      [
+        "**Loại 1 trên $[1, \\infty)$: $\\int_1^\\infty x^{-p}\\,dx$**",
+        "Hội tụ khi và chỉ khi **$p > 1$** (giá trị $\\frac{1}{p-1}$).",
+        "Cận $(-\\infty, \\infty)$ bắt buộc tách tại $c$ và cả hai nhánh hội tụ độc lập."
+      ],
+      [
+        "**Loại 2 trên $(0, 1]$: $\\int_0^1 x^{-p}\\,dx$**",
+        "Hội tụ khi và chỉ khi **$p < 1$** (giá trị $\\frac{1}{1-p}$).",
+        "Cẩn thận điểm kỳ dị ẩn ở giữa đoạn $(a, b)$ làm sai công thức Newton–Leibniz."
+      ],
+      [
+        "**Tiêu chuẩn So sánh ($0 \\le g \\le f$)**",
+        "$\\int f$ hội tụ $\\implies \\int g$ hội tụ; $\\int g$ phân kỳ $\\implies \\int f$ phân kỳ.",
+        "Không kết luận ngược chiều ($\\le$ hàm phân kỳ hoặc $\\ge$ hàm hội tụ là vô nghĩa)."
+      ]
+    ]
+  }
+}

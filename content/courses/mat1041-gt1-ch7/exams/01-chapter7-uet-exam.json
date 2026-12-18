@@ -1,0 +1,404 @@
+{
+  "id": "01-chapter7-uet-exam",
+  "courseId": "mat1041-gt1-ch7",
+  "title": "Đề luyện tập tổng hợp Chương 7 chuẩn UET — Giải tích 1 (Đề số 01)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề luyện tập chuẩn Giải tích 1 UET (90 phút, đề đóng, thang 10.0): bao phủ Tích phân từng phần, Lượng giác, Phép thế lượng giác, Phân thức hữu tỉ, Xấp xỉ số Simpson/Hình thang và Tích phân suy rộng.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "integration-by-parts",
+        "definite-ibp"
+      ],
+      "relatedLessonId": "01-integration-by-parts",
+      "relatedSectionId": "sec-7-1-ibp-definite-reduction",
+      "promptMarkdown": "Giá trị của tích phân $\\int_0^1 \\arctan x\\,dx$ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{\\pi}{4} + \\frac{1}{2}\\ln 2$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{\\pi}{2} - \\ln 2$"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{\\pi}{4} - \\ln 2$"
+        }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Đặt $u = \\arctan x \\implies du = \\frac{dx}{1+x^2}$ và $dv = dx \\implies v = x$:\n$$\\int_0^1 \\arctan x\\,dx = \\Big[x\\arctan x\\Big]_0^1 - \\int_0^1 \\frac{x}{1+x^2}\\,dx = \\frac{\\pi}{4} - \\frac{1}{2}\\Big[\\ln(1+x^2)\\Big]_0^1 = \\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$$\n**Đáp án đúng: A.**",
+      "rubric": [
+        {
+          "id": "q1-r1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "trig-integrals",
+        "tan-sec"
+      ],
+      "relatedLessonId": "02-trigonometric-integrals",
+      "relatedSectionId": "sec-7-2-tan-sec-weierstrass",
+      "promptMarkdown": "Giá trị của $\\int_0^{\\pi/4} \\tan^2 x \\sec^2 x\\,dx$ là:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "d",
+          "text": "$1$"
+        }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Đặt $u = \\tan x \\implies du = \\sec^2 x\\,dx$. Khi $x = 0$ thì $u = 0$; khi $x = \\frac{\\pi}{4}$ thì $u = 1$:\n$$\\int_0^1 u^2\\,du = \\left[\\frac{u^3}{3}\\right]_0^1 = \\frac{1}{3}$$\n**Đáp án đúng: B.**",
+      "rubric": [
+        {
+          "id": "q2-r1",
+          "criterion": "Chọn đúng đáp án B (1/3)",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "trig-substitution"
+      ],
+      "relatedLessonId": "03-trigonometric-substitution",
+      "relatedSectionId": "sec-7-3-trig-sub",
+      "promptMarkdown": "Để khử căn thức trong tích phân $\\int \\frac{dx}{\\sqrt{5 + 4x - x^2}}$, phép thế lượng giác chuẩn nào cho tích phân đơn giản nhất?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$x - 2 = 3\\tan\\theta$"
+        },
+        {
+          "id": "b",
+          "text": "$x + 2 = 3\\sin\\theta$"
+        },
+        {
+          "id": "c",
+          "text": "$x - 2 = 3\\sin\\theta$"
+        },
+        {
+          "id": "d",
+          "text": "$x - 2 = 3\\sec\\theta$"
+        }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Hoàn thành bình phương: $5 + 4x - x^2 = 9 - (x^2 - 4x + 4) = 3^2 - (x - 2)^2$. Đây là dạng $\\sqrt{a^2 - u^2}$ với $u = x - 2$ và $a = 3$, nên đặt $x - 2 = 3\\sin\\theta$.\n**Đáp án đúng: C.**",
+      "rubric": [
+        {
+          "id": "q3-r1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "partial-fractions",
+        "repeated-linear"
+      ],
+      "relatedLessonId": "04-partial-fractions",
+      "relatedSectionId": "sec-7-4-partial-frac-linear",
+      "promptMarkdown": "Dạng khai triển phân thức đơn giản đúng của $\\frac{3x - 1}{x(x - 2)^2(x^2 + 1)}$ trên $\\mathbb{R}$ là:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\frac{A}{x} + \\frac{B}{x - 2} + \\frac{C}{(x - 2)^2} + \\frac{Dx + E}{x^2 + 1}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\frac{A}{x} + \\frac{B}{(x - 2)^2} + \\frac{Cx + D}{x^2 + 1}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\frac{A}{x} + \\frac{B}{x - 2} + \\frac{Cx + D}{(x - 2)^2} + \\frac{E}{x^2 + 1}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\frac{A}{x} + \\frac{B}{x - 2} + \\frac{C}{(x - 2)^2} + \\frac{D}{x^2 + 1}$"
+        }
+      ],
+      "correctOptionId": "a",
+      "solutionMarkdown": "Nhân tử $(x-2)^2$ đóng góp đầy đủ hai số hạng $\\frac{B}{x-2} + \\frac{C}{(x-2)^2}$, còn tam thức bất khả quy $(x^2+1)$ có tử bậc nhất $Dx + E$. Tổng bậc mẫu $1 + 2 + 2 = 5$ đúng bằng $5$ hệ số $A, B, C, D, E$.\n**Đáp án đúng: A.**",
+      "rubric": [
+        {
+          "id": "q4-r1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "simpson-rule",
+        "error-bounds"
+      ],
+      "relatedLessonId": "05-strategy-numerical-integration",
+      "relatedSectionId": "sec-7-5-numerical-approx",
+      "promptMarkdown": "Dùng Quy tắc Simpson $S_n$ để tính xấp xỉ $\\int_0^2 f(x)\\,dx$ với $|f^{(4)}(x)| \\le 12$ trên $[0, 2]$. Muốn sai số tuyệt đối không vượt quá $\\frac{1}{150}$, số khoảng chia $n$ nhỏ nhất hợp lệ bằng:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$n = 3$"
+        },
+        {
+          "id": "b",
+          "text": "$n = 4$"
+        },
+        {
+          "id": "c",
+          "text": "$n = 6$"
+        },
+        {
+          "id": "d",
+          "text": "$n = 8$"
+        }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Ta có $|E_S| \\le \\frac{K_4(b-a)^5}{180 n^4} = \\frac{12 \\cdot 2^5}{180 n^4} = \\frac{32}{15 n^4} \\le \\frac{1}{150} \\iff n^4 \\ge 320 \\implies n \\ge \\sqrt[4]{320} \\approx 4.23$. Nhưng chờ kiểm tra lại: $\\frac{12 \\cdot 32}{180} = \\frac{384}{180} = \\frac{32}{15}$. Nếu $n = 4$ thì $\\frac{32}{15 \\cdot 256} = \\frac{1}{120} > \\frac{1}{150}$; nếu $n = 6$ thì $\\frac{32}{15 \\cdot 1296} = \\frac{2}{1215} < \\frac{1}{150}$! Vậy $n$ chẵn nhỏ nhất là **$n = 6$**!\n**Đáp án đúng: C.**",
+      "rubric": [
+        {
+          "id": "q5-r1",
+          "criterion": "Chọn đúng đáp án C (n = 6)",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "improper-type1",
+        "p-integral"
+      ],
+      "relatedLessonId": "06-improper-integrals",
+      "relatedSectionId": "sec-7-6-type1-type2",
+      "promptMarkdown": "Tích phân suy rộng nào sau đây **hội tụ**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\int_1^\\infty \\frac{dx}{\\sqrt{x}}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\int_0^1 \\frac{dx}{x^{3/2}}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\int_0^1 \\frac{dx}{\\sqrt[3]{x}}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\int_1^\\infty \\frac{dx}{x}$"
+        }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "- Trên $[1, \\infty)$: $p = \\frac{1}{2} \\le 1$ và $p = 1$ đều phân kỳ.\n- Trên $(0, 1]$: $\\int_0^1 x^{-3/2}dx$ có $p = \\frac{3}{2} \\ge 1$ phân kỳ; còn $\\int_0^1 x^{-1/3}dx$ có $p = \\frac{1}{3} < 1$ nên **hội tụ** với giá trị $\\frac{1}{1 - 1/3} = \\frac{3}{2}$.\n**Đáp án đúng: C.**",
+      "rubric": [
+        {
+          "id": "q6-r1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "improper-type1"
+      ],
+      "relatedLessonId": "06-improper-integrals",
+      "relatedSectionId": "sec-7-6-type1-type2",
+      "promptMarkdown": "**Đúng hay Sai và giải thích:** Khẳng định rằng tích phân suy rộng $\\int_{-\\infty}^{\\infty} x\\,dx$ hội tụ và có giá trị bằng $0$ vì $\\lim_{t\\to\\infty}\\int_{-t}^{t} x\\,dx = \\lim_{t\\to\\infty} 0 = 0$.",
+      "solutionMarkdown": "**Kết luận: SAI.**\n\n1. Theo định nghĩa tích phân suy rộng trên $(-\\infty, \\infty)$, ta phải tách tại một điểm $c$ bất kỳ (ví dụ $c = 0$): $\\int_{-\\infty}^\\infty x\\,dx = \\int_{-\\infty}^0 x\\,dx + \\int_0^\\infty x\\,dx$.\n2. Xét độc lập nhánh phải: $\\int_0^\\infty x\\,dx = \\lim_{t\\to\\infty}\\left[\\frac{x^2}{2}\\right]_0^t = +\\infty$ (phân kỳ).\n3. Vì một trong hai tích phân tách ra đã phân kỳ, $\\int_{-\\infty}^\\infty x\\,dx$ **phân kỳ**; giới hạn đối xứng $\\lim_{t\\to\\infty}\\int_{-t}^t$ không thay thế cho định nghĩa hội tụ độc lập hai phía.",
+      "rubric": [
+        {
+          "id": "q7-r1",
+          "criterion": "Kết luận chính xác là SAI",
+          "points": 0.3
+        },
+        {
+          "id": "q7-r2",
+          "criterion": "Tách hai tích phân độc lập tại c và chỉ ra ít nhất một nhánh tiến ra vô cùng",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "improper-type2"
+      ],
+      "relatedLessonId": "06-improper-integrals",
+      "relatedSectionId": "sec-7-6-type1-type2",
+      "promptMarkdown": "**Đúng hay Sai và giải thích:** Phép tính $\\int_0^3 \\frac{dx}{x - 1} = \\Big[\\ln|x - 1|\\Big]_0^3 = \\ln 2 - \\ln 1 = \\ln 2$.",
+      "solutionMarkdown": "**Kết luận: SAI.**\n\n1. Hàm $f(x) = \\frac{1}{x-1}$ có tiệm cận đứng (điểm kỳ dị vô hạn) tại $x = 1 \\in (0, 3)$ nằm bên trong đoạn tích phân nên **không thể** áp dụng thẳng công thức Newton–Leibniz trên $[0, 3]$.\n2. Tách tích phân tại $x = 1$: $\\int_0^1 \\frac{dx}{x-1} = \\lim_{t\\to 1^-}\\big[\\ln|x-1|\\big]_0^t = \\lim_{t\\to 1^-}\\ln(1-t) = -\\infty$.\n3. Do nhánh $[0, 1)$ phân kỳ nên $\\int_0^3 \\frac{dx}{x-1}$ **phân kỳ**, không bằng $\\ln 2$.",
+      "rubric": [
+        {
+          "id": "q8-r1",
+          "criterion": "Kết luận chính xác là SAI vì x = 1 ∈ (0, 3) là điểm gián đoạn vô hạn",
+          "points": 0.4
+        },
+        {
+          "id": "q8-r2",
+          "criterion": "Tách cận tại x = 1 và tính giới hạn chứng minh tích phân phân kỳ",
+          "points": 0.6
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "cyclic-ibp",
+        "definite-ibp"
+      ],
+      "relatedLessonId": "01-integration-by-parts",
+      "relatedSectionId": "sec-7-1-ibp-core",
+      "promptMarkdown": "**(Tự luận 1.5 điểm):** Tính tích phân $I = \\int_0^{\\pi/2} e^x \\cos x\\,dx$ bằng phương pháp tích phân từng phần quay vòng.",
+      "solutionMarkdown": "**Bước 1 (Từng phần lần 1):** Chọn $u = e^x \\implies du = e^x\\,dx$; $dv = \\cos x\\,dx \\implies v = \\sin x$:\n$$I = \\Big[e^x \\sin x\\Big]_0^{\\pi/2} - \\int_0^{\\pi/2} e^x \\sin x\\,dx = e^{\\pi/2} - \\int_0^{\\pi/2} e^x \\sin x\\,dx$$\n\n**Bước 2 (Từng phần lần 2, giữ nguyên vai trò $u = e^x$):** Chọn $u = e^x \\implies du = e^x\\,dx$; $dv = \\sin x\\,dx \\implies v = -\\cos x$:\n$$\\int_0^{\\pi/2} e^x \\sin x\\,dx = \\Big[-e^x \\cos x\\Big]_0^{\\pi/2} + \\int_0^{\\pi/2} e^x \\cos x\\,dx = (0 - (-1)) + I = 1 + I$$\n\n**Bước 3 (Giải phương trình theo $I$):**\n$$I = e^{\\pi/2} - (1 + I) \\implies 2I = e^{\\pi/2} - 1 \\implies I = \\frac{e^{\\pi/2} - 1}{2}$$",
+      "rubric": [
+        {
+          "id": "q9-r1",
+          "criterion": "Thực hiện đúng bước tích phân từng phần lần 1 kèm thay cận",
+          "points": 0.5
+        },
+        {
+          "id": "q9-r2",
+          "criterion": "Thực hiện đúng lần 2 giữ nhất quán vai trò u, dv đưa về biểu thức chứa I",
+          "points": 0.5
+        },
+        {
+          "id": "q9-r3",
+          "criterion": "Chuyển vế và tính đúng kết quả (e^(π/2) - 1)/2",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": [
+        "partial-fractions",
+        "irreducible-quadratic"
+      ],
+      "relatedLessonId": "04-partial-fractions",
+      "relatedSectionId": "sec-7-4-quadratic-rationalizing",
+      "promptMarkdown": "**(Tự luận 2.0 điểm):** Tính tích phân hàm hữu tỉ $J = \\int_0^1 \\frac{2x^2 + 3x + 2}{(x+1)(x^2+1)}\\,dx$.",
+      "solutionMarkdown": "**Bước 1 (Phân tách thành phân thức đơn giản):**\n$$\\frac{2x^2 + 3x + 2}{(x+1)(x^2+1)} = \\frac{A}{x+1} + \\frac{Bx + C}{x^2 + 1}$$\nQuy đồng tử số: $A(x^2 + 1) + (Bx + C)(x + 1) = 2x^2 + 3x + 2$.\n- Thay $x = -1 \\implies 2A = 1 \\implies A = \\frac{1}{2}$.\n- Thay $x = 0 \\implies A + C = 2 \\implies C = \\frac{3}{2}$.\n- Đồng nhất hệ số $x^2$: $A + B = 2 \\implies B = \\frac{3}{2}$.\n\n**Bước 2 (Tích phân từng phân thức):**\n$$J = \\int_0^1 \\left(\\frac{1}{2(x+1)} + \\frac{3}{4}\\cdot\\frac{2x}{x^2+1} + \\frac{3}{2}\\cdot\\frac{1}{x^2+1}\\right)dx$$\n$$J = \\left[\\frac{1}{2}\\ln(x+1) + \\frac{3}{4}\\ln(x^2+1) + \\frac{3}{2}\\arctan x\\right]_0^1 = \\frac{1}{2}\\ln 2 + \\frac{3}{4}\\ln 2 + \\frac{3\\pi}{8} = \\frac{5}{4}\\ln 2 + \\frac{3\\pi}{8}$$",
+      "rubric": [
+        {
+          "id": "q10-r1",
+          "criterion": "Đặt đúng mẫu phân thức đơn giản A/(x+1) + (Bx+C)/(x^2+1)",
+          "points": 0.4
+        },
+        {
+          "id": "q10-r2",
+          "criterion": "Tìm đúng A = 1/2, B = 3/2, C = 3/2",
+          "points": 0.6
+        },
+        {
+          "id": "q10-r3",
+          "criterion": "Tìm đúng các nguyên hàm ln(x+1), ln(x^2+1) và arctan x",
+          "points": 0.6
+        },
+        {
+          "id": "q10-r4",
+          "criterion": "Thế cận [0, 1] ra đúng (5/4)ln 2 + 3π/8",
+          "points": 0.4
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 1.5,
+      "conceptTags": [
+        "comparison-test",
+        "improper-type1"
+      ],
+      "relatedLessonId": "06-improper-integrals",
+      "relatedSectionId": "sec-7-6-comparison-test",
+      "promptMarkdown": "**(Tự luận 1.5 điểm):** Sử dụng Tiêu chuẩn So sánh, xét sự hội tụ hay phân kỳ của các tích phân suy rộng sau:\n- **(a)** $I_1 = \\int_1^\\infty \\frac{x + \\sin x}{x^3 + 2}\\,dx$\n- **(b)** $I_2 = \\int_1^\\infty \\frac{2 + \\cos x}{\\sqrt{x}}\\,dx$",
+      "solutionMarkdown": "**(a) Chứng minh $I_1$ hội tụ:**\n- Trên $[1, \\infty)$, vì $\\sin x \\ge -1$ và $x \\ge 1$ nên tử số $x + \\sin x \\ge 0$, mẫu số dương $\\implies$ hàm dưới dấu tích phân không âm.\n- Đánh giá chặn trên với mọi $x \\ge 1$: $x + \\sin x \\le x + 1 \\le 2x$, và $x^3 + 2 > x^3$:\n$$0 \\le \\frac{x + \\sin x}{x^3 + 2} \\le \\frac{2x}{x^3} = \\frac{2}{x^2}$$\n- Vì $\\int_1^\\infty \\frac{2}{x^2}\\,dx$ hội tụ ($p = 2 > 1$), theo Tiêu chuẩn So sánh tích phân $I_1$ **hội tụ**.\n\n**(b) Chứng minh $I_2$ phân kỳ:**\n- Trên $[1, \\infty)$, vì $\\cos x \\ge -1$ nên $2 + \\cos x \\ge 1 > 0$:\n$$\\frac{2 + \\cos x}{\\sqrt{x}} \\ge \\frac{1}{\\sqrt{x}} > 0$$\n- Vì $\\int_1^\\infty \\frac{1}{x^{1/2}}\\,dx$ phân kỳ ($p = \\frac{1}{2} \\le 1$), theo Tiêu chuẩn So sánh tích phân $I_2$ **phân kỳ**.",
+      "rubric": [
+        {
+          "id": "q11-r1",
+          "criterion": "Câu (a): kiểm tra tính không âm, chặn trên đúng chiều ≤ 2/x² và kết luận hội tụ",
+          "points": 0.8
+        },
+        {
+          "id": "q11-r2",
+          "criterion": "Câu (b): chặn dưới đúng chiều ≥ 1/√x và kết luận phân kỳ theo chuẩn p = 1/2 ≤ 1",
+          "points": 0.7
+        }
+      ]
+    }
+  ]
+}
