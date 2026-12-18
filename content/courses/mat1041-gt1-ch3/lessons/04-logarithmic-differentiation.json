@@ -1,0 +1,237 @@
+{
+  "id": "04-logarithmic-differentiation",
+  "courseId": "mat1041-gt1-ch3",
+  "title": "Bài 4: Đạo hàm Hàm Logarit, Kỹ thuật Logarit hóa và Số e",
+  "summary": "Nắm vững đạo hàm logarit tự nhiên và cơ số bất kỳ, thành thạo phương pháp lấy logarit hai vế cho hàm u(x)^v(x) hoặc tích thương nhiều tầng, và mở rộng số mũ thực cùng giới hạn định nghĩa số e.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Tính đúng đạo hàm của ln|x|, ln(u(x)) và log_a(u(x)) với u(x) hàm hợp bất kỳ.",
+    "Áp dụng quy trình 4 bước lấy logarit hai vế cho hàm dạng u(x)^{v(x)} và phân thức tích lũy thừa cồng kềnh.",
+    "Hiểu chứng minh quy tắc lũy thừa số mũ thực n ∈ ℝ và liên hệ giữa (ln x)'|_{x=1}=1 với giới hạn số e."
+  ],
+  "sections": [
+    {
+      "id": "sec-3-6-log-derivatives",
+      "title": "Đạo hàm Hàm Logarit và Phương pháp Logarit hóa hai vế",
+      "conceptTags": [
+        "Đạo hàm ln|x|",
+        "Đạo hàm log cơ số a",
+        "Logarit hóa hai vế",
+        "Hàm u^v"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-log",
+          "type": "theorem",
+          "title": "Công thức Đạo hàm Logarit & Quy tắc Logarit hóa",
+          "markdown": "- **Đạo hàm Logarit cơ bản và hàm hợp ($u = u(x)$):**\n\n$$\\frac{d}{dx}\\ln|x| = \\frac{1}{x} \\quad (x \\ne 0), \\qquad \\frac{d}{dx}\\ln u = \\frac{u'}{u}$$\n\n$$\\frac{d}{dx}(\\log_a x) = \\frac{1}{x\\ln a}, \\qquad \\frac{d}{dx}(\\log_a u) = \\frac{u'}{u\\ln a} \\quad (a > 0, a \\ne 1)$$\n\n- **Kỹ thuật Logarit hóa hai vế cho $y = [u(x)]^{v(x)} > 0$:** Lấy $\\ln$ để hạ số mũ rồi đạo hàm hàm ẩn theo $x$:\n\n$$\\ln y = v\\ln u \\implies \\frac{y'}{y} = v'\\ln u + v\\frac{u'}{u} \\implies y' = u^v\\left(v'\\ln u + v\\frac{u'}{u}\\right)$$\n\n<details><summary>Xem chứng minh (ln|x|)' = 1/x và (log_a x)' = 1/(x ln a)</summary>\n\n1. Với $x > 0$: đặt $y = \\ln x \\Leftrightarrow e^y = x$. Theo định lý hàm ngược, $y' = \\frac{1}{(e^y)'} = \\frac{1}{e^y} = \\frac{1}{x}$. Với $x < 0$: $\\ln|x| = \\ln(-x)$, dây chuyền cho $\\frac{1}{-x}(-1) = \\frac{1}{x}$.\n2. Với $\\log_a x$: dùng công thức đổi cơ số $\\log_a x = \\frac{\\ln x}{\\ln a}$ cho ngay $(\\log_a x)' = \\frac{1}{x\\ln a}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-logdiff",
+          "type": "algorithm",
+          "title": "Thuật toán 4 bước Đạo hàm Logarit hóa",
+          "markdown": "1. **Lấy $\\ln$ hai vế** của $y = f(x)$ (nếu $f(x)$ có thể âm hoặc đổi dấu tại tích/thương phức tạp, viết $|y| = |f(x)|$).\n2. **Dùng luật logarit tách gọn vế phải** TRƯỚC khi đạo hàm: $\\ln(AB) = \\ln A + \\ln B$, $\\ln(A/B) = \\ln A - \\ln B$, $\\ln(A^r) = r\\ln A$.\n3. **Đạo hàm hai vế theo $x$:** vế trái luôn ra $\\frac{y'}{y}$, vế phải chỉ là tổng các $\\frac{u'}{u}$ đơn giản.\n4. **Nhân $y$ sang vế phải** và thay $y$ bằng biểu thức $f(x)$ ban đầu (không để lại chữ $y$ ở đáp án cuối).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-logdiff",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Kết hợp luật logarit rút gọn và logarit hóa hàm mũ $x^y = y^x$ / $x^x$\n\n1. Tính đạo hàm của $g(t) = \\ln\\left(\\frac{t(t^2+1)^4}{\\sqrt[3]{2t-1}}\\right)$.\n2. Tìm $y'$ nếu $y = x^x$ ($x > 0$) và nếu $x^y = y^x$ ($x, y > 0$).\n\n💡 **Gợi ý hướng đi:** Ở (1) tuyệt đối KHÔNG dùng quy tắc thương bên trong $\\frac{u'}{u}$; tách ngay $\\ln$ thành tổng/hiệu 3 số hạng! Ở (2) lấy $\\ln$ hai vế trước rồi mới đạo hàm theo $x$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Khai triển bằng các luật logarit trước khi đạo hàm:\n\n$$g(t) = \\ln t + 4\\ln(t^2 + 1) - \\frac{1}{3}\\ln(2t - 1) \\implies g'(t) = \\frac{1}{t} + \\frac{8t}{t^2 + 1} - \\frac{2}{3(2t - 1)}$$\n\n- **Ý 2:**\n  + Với $y = x^x$: $\\ln y = x\\ln x \\Rightarrow \\frac{y'}{y} = \\ln x + 1 \\Rightarrow y' = x^x(\\ln x + 1)$.\n  + Với phương trình ẩn $x^y = y^x$: lấy $\\ln$ hai vế được $y\\ln x = x\\ln y$. Đạo hàm hai vế theo $x$:\n\n$$y'\\ln x + \\frac{y}{x} = \\ln y + \\frac{x}{y}y' \\implies y'\\left(\\ln x - \\frac{x}{y}\\right) = \\ln y - \\frac{y}{x} \\implies y' = \\frac{y(x\\ln y - y)}{x(y\\ln x - x)}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-log",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm $(x^x)' = x \\cdot x^{x-1}$ hoặc $x^x \\ln x$:** Cả cơ số lẫn số mũ đều chứa biến $x$, không thể dùng quy tắc lũy thừa hay quy tắc hàm mũ; thiếu bất kỳ số hạng nào trong $(\\ln x + 1)x^x$ đều sai.\n- **Đạo hàm thẳng $\\frac{u'}{u}$ cho phân thức cồng kềnh mà không tách $\\ln$:** Vừa dễ nhầm dấu vừa dài gấp năm lần so với tách thành $\\ln A + \\ln B - \\ln C$.\n- **Quên nhân $\\ln b$ ở mẫu của $(\\log_b u)'$:** Khác với $(\\ln u)' = u'/u$, cơ số $b \\ne e$ bắt buộc có thêm $\\ln b$ dưới mẫu!",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-log-diff",
+          "title": "Đồ thị ln x và Quy trình Đạo hàm Logarit hóa",
+          "panels": [
+            {
+              "id": "panel-log",
+              "title": "Tiếp tuyến tại (1, 0) và 3 bước đạo hàm hàm u(x)^v(x)",
+              "caption": "Chọn chế độ để xem đồ thị ln x và sơ đồ quy trình logarit hóa hai vế.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"125\" x2=\"325\" y2=\"125\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"90\" y1=\"196\" x2=\"90\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 96 192 Q 112 125 145 96 T 295 62\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"100\" y1=\"170\" x2=\"210\" y2=\"60\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <circle cx=\"145\" cy=\"125\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"150\" y=\"142\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">(1, 0): tiếp tuyến m = 1</text>\n        <text x=\"240\" y=\"54\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">y = ln x</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">(ln |x|)' = 1/x cho cả x > 0 lẫn x < 0 (do nhánh trái và phải đối xứng)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Nội dung",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Đồ thị y = ln x",
+                    "value": "(ln|x|)' = 1/x",
+                    "badge": "Tiếp tuyến m=1 tại x=1",
+                    "caption": "Cơ số e là cơ số duy nhất có độ dốc bằng đúng 1 tại điểm (1, 0).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"125\" x2=\"325\" y2=\"125\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"90\" y1=\"196\" x2=\"90\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 96 192 Q 112 125 145 96 T 295 62\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"100\" y1=\"170\" x2=\"210\" y2=\"60\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <circle cx=\"145\" cy=\"125\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"150\" y=\"142\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">(1, 0): tiếp tuyến m = 1</text>\n        <text x=\"240\" y=\"54\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">y = ln x</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">(ln |x|)' = 1/x cho cả x > 0 lẫn x < 0 (do nhánh trái và phải đối xứng)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Kỹ thuật Logarit hóa",
+                    "value": "ln y = v·ln u",
+                    "badge": "Cho x^x và tích dài",
+                    "caption": "Đẩy số mũ xuống làm tích, tách tích thương phức tạp thành tổng hiệu.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"34\" width=\"304\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"52\" y=\"60\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">Hàm mũ-lũy thừa y = u(x)^{v(x)}  hoặc  tích thương nhiều thừa số</text>\n        <rect x=\"28\" y=\"92\" width=\"304\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"52\" y=\"118\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"600\">Bước 1-2: ln y = v·ln u  ⇒  y'/y = v'·ln u + v·(u'/u)</text>\n        <rect x=\"28\" y=\"148\" width=\"304\" height=\"42\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"52\" y=\"174\" fill=\"var(--svg-v)\" font-size=\"12\" font-weight=\"700\">Bước 3: Nhân lại y = u^v:  y' = u^v (v' ln u + v u'/u)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">KHÔNG dùng công thức lũy thừa hay hàm mũ đơn thuần cho x^x!</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp dạng phân thức có căn bậc 2, bậc 3 và lũy thừa bậc 4, 5 nhân nhau → dùng logarit hóa biến bài toán 10 phút thành 3 dòng cộng trừ đơn giản.",
+        "Chú ý khi đề cho y = ln|3 - 2x^5|: đạo hàm giống hệt không có trị tuyệt đối, tức y' = -10x^4 / (3 - 2x^5) với 3 - 2x^5 ≠ 0."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-6-1",
+          "question": "Tính đạo hàm của $y = \\ln(\\csc x - \\cot x)$ và rút gọn đến tối giản.",
+          "answerMarkdown": "$y' = \\frac{-\\csc x\\cot x + \\csc^2 x}{\\csc x - \\cot x} = \\frac{\\csc x(\\csc x - \\cot x)}{\\csc x - \\cot x} = \\csc x$!"
+        },
+        {
+          "id": "ar-3-6-2",
+          "question": "Tại sao $\\ln(xe^{-2x})$ nên tách thành $\\ln x - 2x$ trước khi tính đạo hàm?",
+          "answerMarkdown": "Vì $\\ln(xe^{-2x}) = \\ln x + \\ln(e^{-2x}) = \\ln x - 2x$, đạo hàm ra ngay $\\frac{1}{x} - 2$ chỉ trong 1 giây."
+        }
+      ]
+    },
+    {
+      "id": "sec-3-6-real-power-number-e",
+      "title": "Quy tắc Lũy thừa Số mũ thực và Số e dưới dạng Giới hạn",
+      "conceptTags": [
+        "Số mũ thực",
+        "Giới hạn định nghĩa e",
+        "Đạo hàm của x^n với n thực"
+      ],
+      "blocks": [
+        {
+          "id": "b2-thm-e-real",
+          "type": "theorem",
+          "title": "Mở rộng Số mũ thực & Hai giới hạn đặc trưng của số e",
+          "markdown": "- **Quy tắc Lũy thừa tổng quát cho mọi số mũ thực $n \\in \\mathbb{R}$ ($x > 0$):**\n\n$$\\frac{d}{dx}(x^n) = n x^{n-1} \\qquad (\\text{chứng minh nhanh qua } x^n = e^{n\\ln x})$$\n\n- **Biểu diễn số $e$ và $e^x$ qua giới hạn:**\n\n$$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = \\lim_{h \\to 0} (1 + h)^{1/h}, \\qquad e^x = \\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n \\quad (\\forall x \\in \\mathbb{R})$$\n\n<details><summary>Xem chứng minh lim(1+x/n)^n = e^x từ đạo hàm của ln x</summary>\n\n1. Xét đạo hàm của $f(t) = \\ln t$ tại $t = 1$: $f'(1) = \\frac{1}{1} = 1$. Theo định nghĩa đạo hàm:\n\n$$\\lim_{h \\to 0} \\frac{\\ln(1+h) - \\ln 1}{h} = \\lim_{h \\to 0} \\frac{\\ln(1+h)}{h} = 1$$\n\n2. Với $x \\ne 0$ cố định, đặt $h = \\frac{x}{n}$. Khi $n \\to \\infty$ thì $h \\to 0$, do đó:\n\n$$\\ln\\left(1 + \\frac{x}{n}\\right)^n = n\\ln\\left(1 + \\frac{x}{n}\\right) = x \\cdot \\frac{\\ln(1 + x/n)}{x/n} \\xrightarrow{n \\to \\infty} x \\cdot 1 = x$$\n\n3. Vì hàm $e^u$ liên tục, suy ra $\\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n = e^x$. Trường hợp $x = 0$ hiển nhiên đúng ($1^n = 1 = e^0$).\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-e",
+          "type": "algorithm",
+          "title": "Thuật toán xử lý hàm lũy thừa vô tỷ và giới hạn dạng số e",
+          "markdown": "1. Nếu gặp lũy thừa hằng số vô tỷ ở số mũ (ví dụ $x^{\\sqrt{2}}$, $x^\\pi$ với $x > 0$): áp dụng thẳng công thức $nx^{n-1}$.\n2. Nếu cả biến và số mũ vô tỷ hoán vị ($x^e$ vs $e^x$ vs $\\pi^x$): kiểm tra kỹ biến nằm ở **cơ số** hay ở **số mũ** trước khi chọn công thức.\n3. Với bài chứng minh giới hạn cơ bản $\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1$ bằng định nghĩa đạo hàm: nhận diện $\\frac{\\ln(1+x) - \\ln 1}{x} = (\\ln t)'|_{t=1}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-e",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Phân biệt 4 loại hàm lũy thừa / mũ và giới hạn định nghĩa đạo hàm\n\n1. Tính đạo hàm các hàm sau: $f_1(x) = x^\\pi$, $f_2(x) = \\pi^x$, $f_3(x) = \\pi^\\pi$, $f_4(x) = x^x$ ($x > 0$).\n2. Chứng minh $\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1$ chỉ dùng định nghĩa đạo hàm, từ đó suy ra $\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^n = e^3$.\n\n💡 **Gợi ý hướng đi:** Phân biệt rõ vai trò hằng số hay biến ở cơ số và số mũ trong 4 hàm của ý (1); ý (2) đặt $f(t) = \\ln t$ tại $t = 1$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:**\n  + $f_1'(x) = \\pi x^{\\pi - 1}$ (lũy thừa hằng số thực).\n  + $f_2'(x) = \\pi^x \\ln\\pi$ (hàm mũ cơ số hằng $\\pi$).\n  + $f_3'(x) = 0$ (hằng số thuần túy).\n  + $f_4'(x) = x^x(\\ln x + 1)$ (logarit hóa hai vế vì cả hai đều chứa biến $x$).\n- **Ý 2:** Xét $f(t) = \\ln t$ khả vi tại $t = 1$ với $f'(1) = 1$:\n\n$$\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = \\lim_{x \\to 0} \\frac{\\ln(1+x) - \\ln 1}{(1+x) - 1} = f'(1) = 1$$\n\n  Do đó với $h = \\frac{3}{n} \\to 0$ khi $n \\to \\infty$: $\\ln\\left(1 + \\frac{3}{n}\\right)^n = 3 \\cdot \\frac{\\ln(1+3/n)}{3/n} \\to 3$, suy ra $\\lim_{n \\to \\infty}\\left(1 + \\frac{3}{n}\\right)^n = e^3$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-e",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm $(\\pi^\\pi)' = \\pi\\cdot\\pi^{\\pi-1}$:** Cả cơ số và số mũ đều là hằng số nên đạo hàm bằng $0$.\n- **Lặp logic (circular reasoning) khi chứng minh $\\lim \\frac{\\ln(1+x)}{x} = 1$:** Không được dùng L'Hospital nếu chưa chứng minh xong công thức đạo hàm này!",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-real-power-e",
+          "title": "Số e qua giới hạn và Quy tắc lũy thừa số mũ thực",
+          "panels": [
+            {
+              "id": "panel-e-limit",
+              "title": "Chứng minh số e = lim(1+1/n)^n và mở rộng (x^n)' cho n ∈ ℝ",
+              "caption": "Chuyển đổi trạng thái để thấy hai hệ quả sâu sắc nhất từ (ln x)' = 1/x.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"325\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"70\" y1=\"190\" x2=\"70\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"70\" y1=\"68\" x2=\"320\" y2=\"68\" stroke=\"var(--svg-au)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 85 135 Q 150 78 315 70\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <text x=\"215\" y=\"57\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"700\">y = e ≈ 2.71828...</text>\n        <text x=\"125\" y=\"128\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">(1 + 1/n)^n tiến dần lên e</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Từ (ln x)'|_{x=1} = 1 suy ra lim (1 + x/n)^n = e^x (công thức ghép lãi liên tục)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Ứng dụng từ ln x",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Giới hạn định nghĩa e",
+                    "value": "(1 + x/n)^n → e^x",
+                    "badge": "Lãi ghép liên tục",
+                    "caption": "Nhận từ (ln x)'|_{x=1} = lim ln(1+h)/h = 1 và đặt h = x/n.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"325\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"70\" y1=\"190\" x2=\"70\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"70\" y1=\"68\" x2=\"320\" y2=\"68\" stroke=\"var(--svg-au)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 85 135 Q 150 78 315 70\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <text x=\"215\" y=\"57\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"700\">y = e ≈ 2.71828...</text>\n        <text x=\"125\" y=\"128\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">(1 + 1/n)^n tiến dần lên e</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Từ (ln x)'|_{x=1} = 1 suy ra lim (1 + x/n)^n = e^x (công thức ghép lãi liên tục)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Số mũ thực n ∈ ℝ",
+                    "value": "x^n = e^{n ln x}",
+                    "badge": "Đúng với mọi n thực",
+                    "caption": "Nhờ x^n = e^{n ln x}, công thức nx^{n-1} hợp lệ với cả số mũ vô tỷ.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"30\" y=\"42\" width=\"300\" height=\"58\" rx=\"9\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"48\" y=\"75\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">Biến đổi với x > 0, n ∈ ℝ bất kỳ:  x^n = e^{n ln x}</text>\n        <rect x=\"30\" y=\"120\" width=\"300\" height=\"58\" rx=\"9\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"48\" y=\"154\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">(x^n)' = e^{n ln x} · (n / x) = n · x^{n-1}</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Quy tắc lũy thừa mở rộng từ số nguyên sang MỌI số thực (như x^π, x^√2)</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Bài kiểm tra trắc nghiệm UET rất thích xếp cạnh nhau 4 hàm: x^e, e^x, x^x và e^e để kiểm tra sự phân biệt giữa biến và hằng số.",
+        "Công thức log_10(sec x) có đạo hàm là tan x / ln 10 (rút gọn sin x / (cos x ln 10))."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-6-3",
+          "question": "Nếu $g(x) = x^{\\ln x}$ ($x > 0$), đạo hàm $g'(x)$ bằng bao nhiêu?",
+          "answerMarkdown": "Lấy logarit $\\ln g = (\\ln x)^2 \\implies \\frac{g'}{g} = 2\\ln x \\cdot \\frac{1}{x} \\implies g'(x) = \\frac{2\\ln x}{x} x^{\\ln x}$."
+        },
+        {
+          "id": "ar-3-6-4",
+          "question": "Tính đạo hàm của $T(z) = 2^z \\log_{10} z$ ($z > 0$).",
+          "answerMarkdown": "Quy tắc tích: $T'(z) = 2^z \\ln 2 \\cdot \\log_{10} z + \\frac{2^z}{z\\ln 10}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Phân biệt 4 dạng hàm Mũ và Logarit khi lấy Đạo hàm",
+    "columns": [
+      "Dạng biểu thức",
+      "Công thức đạo hàm",
+      "Lưu ý điều kiện & cách nhớ"
+    ],
+    "rows": [
+      [
+        "x^n (biến ở cơ số, n ∈ ℝ)",
+        "n x^{n-1}",
+        "Cần x > 0 nếu n không nguyên; thử với e^e ra 0 chứ không dùng n x^{n-1}"
+      ],
+      [
+        "a^x (biến ở số mũ, a > 0)",
+        "a^x ln a",
+        "Khi a = e thì ln e = 1 nên giữ nguyên e^x"
+      ],
+      [
+        "[u(x)]^{v(x)} (biến ở cả hai)",
+        "u^v (v' ln u + v u'/u)",
+        "Thực hiện ln y = v ln u rồi đạo hàm ẩn, không đoán công thức một nửa"
+      ],
+      [
+        "log_b u(x) (u > 0, b > 0, b ≠ 1)",
+        "u' / (u ln b)",
+        "Luôn tách tích thương căn thức bên trong ln trước khi tính u'/u"
+      ]
+    ]
+  }
+}

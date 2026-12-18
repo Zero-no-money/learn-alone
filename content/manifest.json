@@ -2,6 +2,325 @@
   "version": 1,
   "courses": [
     {
+      "id": "mat1041-gt1-ch3",
+      "dirName": "mat1041-gt1-ch3",
+      "code": "MAT1041",
+      "title": "Giải tích 1 — Chương 3: Các quy tắc tính đạo hàm",
+      "themeKey": "emerald",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-stewart-ch3",
+          "title": "James Stewart — Calculus: Early Transcendentals (Chapter 3: Differentiation Rules)",
+          "url": "https://www.stewartcalculus.com/",
+          "usage": "Chuẩn mực quy tắc đạo hàm, đạo hàm ẩn, logarit, tốc độ liên hoàn và vi phân"
+        },
+        {
+          "id": "ref-mit1801-ch3",
+          "title": "MIT 18.01SC Single Variable Calculus — Unit 1: Differentiation",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+          "usage": "Bổ sung trực giác hình học tiếp tuyến, pháp tuyến và logarit hóa"
+        },
+        {
+          "id": "ref-ndtri-ch3",
+          "title": "Nguyễn Đình Trí (chủ biên) — Toán học cao cấp Tập 2, NXB Giáo dục",
+          "url": "https://nxbgd.vn/",
+          "usage": "Đối chiếu công thức Leibniz, đạo hàm tham số và thuật ngữ Toán Giải tích Việt Nam"
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "id": "gt1-ch3-slides-uet",
+          "fileName": "Chuong3_UET_slides.pdf",
+          "title": "Bài giảng Chương 3: Các quy tắc tính đạo hàm (Giải tích 1 UET)",
+          "role": "primary"
+        },
+        {
+          "id": "gt1-ch3-slides-derivatives",
+          "fileName": "Dao_ham_tong_hop.pdf",
+          "title": "Bài giảng Đạo hàm: Định nghĩa, Tính toán, Hàm ẩn, Bậc cao & Xấp xỉ tuyến tính",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch3-exp-log-hyp",
+          "fileName": "Ham_mu_log_hyperbolic.pdf",
+          "title": "Tóm tắt Hàm mũ, Logarit, Hyperbolic và Hyperbolic ngược",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch3-36-formulas",
+          "fileName": "Bang_36_cong_thuc_dao_ham.pdf",
+          "title": "Bảng 36 công thức đạo hàm cơ bản",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch3-approx-hyp",
+          "fileName": "Xap_xi_tuyen_tinh_va_hyperbolic.pdf",
+          "title": "Tài liệu Xấp xỉ tuyến tính, Vi phân và Hàm hyperbolic ngược",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch3-exercises",
+          "fileName": "Phieu_BT_GT1_Buoi_3.pdf",
+          "title": "Phiếu bài tập Giải tích 1 — Buổi 3",
+          "role": "exercise"
+        }
+      ],
+      "coverageMap": [
+        {
+          "topicId": "cov-3-1-3-2",
+          "topicTitle": "Định nghĩa đạo hàm, khả vi, tổng-tích-thương, lũy thừa và hàm mũ e^x",
+          "slidePages": "Mục 3.1–3.2",
+          "lessonId": "01-basic-rules-polynomials-exp",
+          "sectionIds": [
+            "sec-3-1-differentiability-rules",
+            "sec-3-2-power-exp-tangent"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-3-3-3-4",
+          "topicTitle": "Đạo hàm hàm lượng giác, quy tắc dây chuyền và tốc độ biến thiên liên hoàn",
+          "slidePages": "Mục 3.3–3.4",
+          "lessonId": "02-trigonometric-chain-rule",
+          "sectionIds": [
+            "sec-3-3-trig-derivatives",
+            "sec-3-4-chain-related-rates"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-3-5",
+          "topicTitle": "Đạo hàm hàm ẩn, đường cong tham số, hàm ngược và lượng giác ngược",
+          "slidePages": "Mục 3.5",
+          "lessonId": "03-implicit-inverse-trig",
+          "sectionIds": [
+            "sec-3-5-implicit-parametric",
+            "sec-3-5-inverse-trig"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-3-6",
+          "topicTitle": "Đạo hàm logarit, kỹ thuật logarit hóa, số mũ thực và số e",
+          "slidePages": "Mục 3.6",
+          "lessonId": "04-logarithmic-differentiation",
+          "sectionIds": [
+            "sec-3-6-log-derivatives",
+            "sec-3-6-real-power-number-e"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-3-7",
+          "topicTitle": "Các hàm hyperbolic và hàm hyperbolic ngược",
+          "slidePages": "Mục 3.7",
+          "lessonId": "05-hyperbolic-functions",
+          "sectionIds": [
+            "sec-3-7-hyperbolic-defs",
+            "sec-3-7-inverse-hyperbolic"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-3-8-3-9",
+          "topicTitle": "Đạo hàm bậc cao, công thức Leibniz, xấp xỉ tuyến tính và vi phân",
+          "slidePages": "Mục 3.8–3.9",
+          "lessonId": "06-higher-order-linearization",
+          "sectionIds": [
+            "sec-3-8-higher-order-leibniz",
+            "sec-3-9-linearization-differentials"
+          ],
+          "status": "covered"
+        }
+      ],
+      "lessonCount": 6,
+      "examCount": 1,
+      "exerciseCount": 48,
+      "exerciseIds": [
+        "gt1-ch3-ex1",
+        "gt1-ch3-ex2",
+        "gt1-ch3-ex3",
+        "gt1-ch3-ex4",
+        "gt1-ch3-ex5",
+        "gt1-ch3-ex6",
+        "gt1-ch3-ex7",
+        "gt1-ch3-ex8",
+        "gt1-ch3-ex9",
+        "gt1-ch3-ex10",
+        "gt1-ch3-ex11",
+        "gt1-ch3-ex12",
+        "gt1-ch3-ex13",
+        "gt1-ch3-ex14",
+        "gt1-ch3-ex15",
+        "gt1-ch3-ex16",
+        "gt1-ch3-ex17",
+        "gt1-ch3-ex18",
+        "gt1-ch3-ex19",
+        "gt1-ch3-ex20",
+        "gt1-ch3-ex21",
+        "gt1-ch3-ex22",
+        "gt1-ch3-ex23",
+        "gt1-ch3-ex24",
+        "gt1-ch3-ex25",
+        "gt1-ch3-ex26",
+        "gt1-ch3-ex27",
+        "gt1-ch3-ex28",
+        "gt1-ch3-ex29",
+        "gt1-ch3-ex30",
+        "gt1-ch3-ex31",
+        "gt1-ch3-ex32",
+        "gt1-ch3-ex33",
+        "gt1-ch3-ex34",
+        "gt1-ch3-ex35",
+        "gt1-ch3-ex36-46",
+        "gt1-ch3-ex47",
+        "gt1-ch3-ex48",
+        "gt1-ch3-ex49",
+        "gt1-ch3-ex50",
+        "gt1-ch3-ex51",
+        "gt1-ch3-ex52",
+        "gt1-ch3-ex53",
+        "gt1-ch3-ex54",
+        "gt1-ch3-ex55",
+        "gt1-ch3-ex56",
+        "gt1-ch3-ex57",
+        "gt1-ch3-ex58"
+      ],
+      "exercisesFile": "content/courses/mat1041-gt1-ch3/exercises.json",
+      "sectionCount": 12,
+      "firstLessonId": "01-basic-rules-polynomials-exp",
+      "lessons": [
+        {
+          "id": "01-basic-rules-polynomials-exp",
+          "title": "Bài 1: Khả vi, Quy tắc Tổng Tích Thương, Lũy thừa và Hàm mũ",
+          "summary": "Nắm vững định nghĩa đạo hàm một phía, liên hệ giữa khả vi và liên tục, bộ quy tắc đại số (tổng, tích, thương), quy tắc lũy thừa và hàm mũ tự nhiên.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-3-1-differentiability-rules",
+              "title": "Định nghĩa Khả vi, Đạo hàm Một phía và Quy tắc Đại số"
+            },
+            {
+              "id": "sec-3-2-power-exp-tangent",
+              "title": "Quy tắc Lũy thừa, Hàm mũ Tự nhiên và Tiếp tuyến - Pháp tuyến"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch3/lessons/01-basic-rules-polynomials-exp.json"
+        },
+        {
+          "id": "02-trigonometric-chain-rule",
+          "title": "Bài 2: Đạo hàm Hàm lượng giác, Quy tắc Dây chuyền và Tốc độ Liên hoàn",
+          "summary": "Nắm chắc 6 công thức đạo hàm lượng giác (đo bằng radian), kết hợp Quy tắc dây chuyền cho hàm hợp nhiều lớp, hàm mũ cơ số bất kỳ a^x và bài toán tốc độ biến thiên liên hoàn.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-3-3-trig-derivatives",
+              "title": "Đạo hàm 6 Hàm lượng giác và Giới hạn lượng giác đặc biệt"
+            },
+            {
+              "id": "sec-3-4-chain-related-rates",
+              "title": "Quy tắc Dây chuyền, Hàm mũ a^x và Tốc độ Liên hoàn"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch3/lessons/02-trigonometric-chain-rule.json"
+        },
+        {
+          "id": "03-implicit-inverse-trig",
+          "title": "Bài 3: Đạo hàm Hàm ẩn, Tham số và Hàm lượng giác ngược",
+          "summary": "Tính đạo hàm dy/dx và y'' khi x, y liên hệ ẩn qua F(x, y) = 0 hoặc cho dưới dạng tham số x = f(t), y = g(t), cùng phương pháp đạo hàm hàm ngược và 6 hàm lượng giác ngược.",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-3-5-implicit-parametric",
+              "title": "Đạo hàm Hàm ẩn và Đường cong Tham số"
+            },
+            {
+              "id": "sec-3-5-inverse-trig",
+              "title": "Đạo hàm Hàm ngược và 6 Hàm lượng giác ngược"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch3/lessons/03-implicit-inverse-trig.json"
+        },
+        {
+          "id": "04-logarithmic-differentiation",
+          "title": "Bài 4: Đạo hàm Hàm Logarit, Kỹ thuật Logarit hóa và Số e",
+          "summary": "Nắm vững đạo hàm logarit tự nhiên và cơ số bất kỳ, thành thạo phương pháp lấy logarit hai vế cho hàm u(x)^v(x) hoặc tích thương nhiều tầng, và mở rộng số mũ thực cùng giới hạn định nghĩa số e.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-3-6-log-derivatives",
+              "title": "Đạo hàm Hàm Logarit và Phương pháp Logarit hóa hai vế"
+            },
+            {
+              "id": "sec-3-6-real-power-number-e",
+              "title": "Quy tắc Lũy thừa Số mũ thực và Số e dưới dạng Giới hạn"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch3/lessons/04-logarithmic-differentiation.json"
+        },
+        {
+          "id": "05-hyperbolic-functions",
+          "title": "Bài 5: Hàm Hyperbolic và Hàm Hyperbolic ngược",
+          "summary": "Nắm rõ định nghĩa 6 hàm hyperbolic từ hàm mũ e^{±x}, đồng nhất thức cosh² x - sinh² x = 1, dấu đạo hàm hyperbolic và biểu diễn logarit của các hàm hyperbolic ngược.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-3-7-hyperbolic-defs",
+              "title": "Định nghĩa, Đồng nhất thức và Đạo hàm Hàm Hyperbolic"
+            },
+            {
+              "id": "sec-3-7-inverse-hyperbolic",
+              "title": "Hàm Hyperbolic ngược và Biểu diễn Logarit"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch3/lessons/05-hyperbolic-functions.json"
+        },
+        {
+          "id": "06-higher-order-linearization",
+          "title": "Bài 6: Đạo hàm Bậc cao, Công thức Leibniz và Xấp xỉ Tuyến tính",
+          "summary": "Tính đạo hàm cấp n bằng công thức mẫu và quy tắc Leibniz cho tích, hiểu ý nghĩa vật lý bậc cao, đồng thời nắm chắc tuyến tính hóa L(x) và phân biệt vi phân dy với số gia thật Δy.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-3-8-higher-order-leibniz",
+              "title": "Đạo hàm Bậc cao, 4 Mẫu Cấp n và Công thức Leibniz"
+            },
+            {
+              "id": "sec-3-9-linearization-differentials",
+              "title": "Tuyến tính hóa, Vi phân dy và Ước lượng Sai số"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch3/lessons/06-higher-order-linearization.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter3-uet-exam",
+          "title": "Đề thi thử UET — Giải tích 1 Chương 3 (Các quy tắc tính đạo hàm)",
+          "isCombined": false,
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 11,
+          "difficultyBreakdown": {
+            "foundation": 4,
+            "application": 6,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1041-gt1-ch3/exams/01-chapter3-uet-exam.json"
+        }
+      ]
+    },
+    {
       "id": "mat1041-gt1-ch4",
       "dirName": "mat1041-gt1-ch4",
       "code": "MAT1041",

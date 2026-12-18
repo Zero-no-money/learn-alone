@@ -1,0 +1,233 @@
+{
+  "id": "02-trigonometric-chain-rule",
+  "courseId": "mat1041-gt1-ch3",
+  "title": "Bài 2: Đạo hàm Hàm lượng giác, Quy tắc Dây chuyền và Tốc độ Liên hoàn",
+  "summary": "Nắm chắc 6 công thức đạo hàm lượng giác (đo bằng radian), kết hợp Quy tắc dây chuyền cho hàm hợp nhiều lớp, hàm mũ cơ số bất kỳ a^x và bài toán tốc độ biến thiên liên hoàn.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Thuộc và suy dẫn nhanh 6 đạo hàm lượng giác từ sin x, cos x cùng hai giới hạn lượng giác đặc biệt.",
+    "Bóc tách chính xác từng lớp trong hàm hợp nhiều tầng f(g(h(x))) theo Quy tắc dây chuyền.",
+    "Giải bài toán tốc độ biến thiên liên hoàn theo thời gian t đúng thứ tự: lập phương trình → đạo hàm theo t → thay số."
+  ],
+  "sections": [
+    {
+      "id": "sec-3-3-trig-derivatives",
+      "title": "Đạo hàm 6 Hàm lượng giác và Giới hạn lượng giác đặc biệt",
+      "conceptTags": [
+        "Đạo hàm lượng giác",
+        "Đơn vị radian",
+        "Giới hạn sin x/x",
+        "Dao động điều hòa"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-trig",
+          "type": "theorem",
+          "title": "Bảng 6 công thức Đạo hàm Lượng giác (góc đo bằng Radian)",
+          "markdown": "- **Hai công thức gốc & Hai giới hạn nền tảng ($\\lim_{h \\to 0}\\frac{\\sin h}{h} = 1$, $\\lim_{h \\to 0}\\frac{\\cos h - 1}{h} = 0$):**\n\n$$(\\sin x)' = \\cos x, \\qquad (\\cos x)' = -\\sin x$$\n\n- **Bốn công thức suy dẫn từ Quy tắc Thương (các hàm co- đều mang dấu trừ):**\n\n$$(\\tan x)' = \\sec^2 x = \\frac{1}{\\cos^2 x}, \\qquad (\\cot x)' = -\\csc^2 x = -\\frac{1}{\\sin^2 x}$$\n\n$$(\\sec x)' = \\sec x\\tan x, \\qquad (\\csc x)' = -\\csc x\\cot x$$\n\n<details><summary>Xem chứng minh (sin x)' = cos x và (tan x)' = sec² x</summary>\n\n1. Dùng công thức cộng $\\sin(x+h) = \\sin x\\cos h + \\cos x\\sin h$:\n\n$$\\frac{\\sin(x+h) - \\sin x}{h} = \\sin x\\cdot\\frac{\\cos h - 1}{h} + \\cos x\\cdot\\frac{\\sin h}{h} \\xrightarrow{h \\to 0} \\sin x(0) + \\cos x(1) = \\cos x$$\n\n2. Với $\\tan x = \\frac{\\sin x}{\\cos x}$, quy tắc thương cho $\\frac{\\cos x(\\cos x) - \\sin x(-\\sin x)}{\\cos^2 x} = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\sec^2 x$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-trig-lim",
+          "type": "algorithm",
+          "title": "Thuật toán xử lý giới hạn lượng giác bằng sin u / u → 1",
+          "markdown": "1. Đổi toàn bộ $\\tan, \\cot, \\sec, \\csc$ về biểu thức theo $\\sin$ và $\\cos$ (ví dụ $1 - \\cos x = 2\\sin^2(x/2)$ hoặc nhân liên hợp $1+\\cos x$).\n2. Nhân chia thêm biểu thức thích hợp ở tử và mẫu để ghép cặp $\\frac{\\sin(kx)}{kx} \\to 1$ khi $x \\to 0$.\n3. Thay các thừa số còn lại có giới hạn khác $0$ hữu hạn (như $\\cos 0 = 1$) để chốt kết quả.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-trig",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Đạo hàm thương lượng giác & Giới hạn $0/0$ không cần L'Hospital\n\n1. Tìm các điểm có tiếp tuyến nằm ngang của $f(x) = \\frac{\\sin x}{2 + \\cos x}$ trên $[0, 2\\pi]$.\n2. Tính giới hạn $I = \\lim_{x \\to 0} \\frac{\\sin x - \\sin x\\cos x}{x^2}$.\n\n💡 **Gợi ý hướng đi:** Ở (1) dùng quy tắc thương kết hợp $\\cos^2 x + \\sin^2 x = 1$; ở (2) đặt $\\sin x$ làm nhân tử chung rồi tách $\\frac{\\sin x}{x} \\cdot \\frac{1 - \\cos x}{x}$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Áp dụng quy tắc thương:\n\n$$f'(x) = \\frac{(2+\\cos x)\\cos x - \\sin x(-\\sin x)}{(2+\\cos x)^2} = \\frac{2\\cos x + \\cos^2 x + \\sin^2 x}{(2+\\cos x)^2} = \\frac{2\\cos x + 1}{(2+\\cos x)^2}$$\n\n  Tiếp tuyến nằm ngang khi $f'(x) = 0 \\Leftrightarrow \\cos x = -\\frac{1}{2} \\Leftrightarrow x = \\frac{2\\pi}{3}$ hoặc $x = \\frac{4\\pi}{3}$ trên $[0, 2\\pi]$.\n- **Ý 2:** Biến đổi đại số tử số:\n\n$$I = \\lim_{x \\to 0} \\frac{\\sin x(1 - \\cos x)}{x^2} = \\lim_{x \\to 0} \\left(\\frac{\\sin x}{x}\\right)\\left(\\frac{1 - \\cos x}{x}\\right) = 1 \\cdot 0 = 0$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-trig",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên dấu trừ ở hàm lượng giác bắt đầu bằng chữ `c`:** Các hàm $\\cos x, \\cot x, \\csc x$ đều có đạo hàm mang dấu **âm**; ngược lại $\\sin x, \\tan x, \\sec x$ mang dấu **dương**.\n- **Tính giới hạn khi góc đo bằng độ ($^\\circ$):** Công thức $(\\sin x)' = \\cos x$ chỉ đúng khi $x$ đo bằng **radian**; nếu góc tính bằng độ ($x^\\circ = \\frac{\\pi}{180}x\\text{ rad}$) thì phải nhân thêm hệ số $\\frac{\\pi}{180}$!\n- **Nhầm $\\sec^2 x$ với $1/\\sin^2 x$:** Ghi nhớ $\\sec x = \\frac{1}{\\cos x}$ và $\\csc x = \\frac{1}{\\sin x}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-trig-shm",
+          "title": "Quan hệ Lượng giác & Dao động điều hòa",
+          "panels": [
+            {
+              "id": "panel-trig",
+              "title": "Đồ thị sin x - cos x và gia tốc dao động điều hòa",
+              "caption": "Chuyển đổi để quan sát mối liên hệ pha giữa hàm và các đạo hàm lượng giác.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"120\" x2=\"328\" y2=\"120\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"55\" y1=\"190\" x2=\"55\" y2=\"30\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 55 120 Q 95 45 135 120 T 215 120 T 295 120\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <path d=\"M 55 58 Q 95 120 135 182 T 215 58 T 295 182\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.1\" stroke-dasharray=\"5 4\"/>\n        <circle cx=\"95\" cy=\"82\" r=\"4\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"95\" cy=\"120\" r=\"4\" fill=\"var(--svg-au)\"/>\n        <text x=\"150\" y=\"48\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">y = sin x</text>\n        <text x=\"225\" y=\"48\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y' = cos x</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Cực đại của sin x tại π/2 trùng đúng điểm cos(π/2) = 0 (góc đo bằng radian)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chế độ quan sát",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "sin x & đạo hàm cos x",
+                    "value": "Lệch pha π/2",
+                    "badge": "Đơn vị Radian",
+                    "caption": "Độ dốc của sin x đạt 1 tại 0, bằng 0 tại đỉnh π/2.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"120\" x2=\"328\" y2=\"120\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"55\" y1=\"190\" x2=\"55\" y2=\"30\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 55 120 Q 95 45 135 120 T 215 120 T 295 120\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <path d=\"M 55 58 Q 95 120 135 182 T 215 58 T 295 182\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.1\" stroke-dasharray=\"5 4\"/>\n        <circle cx=\"95\" cy=\"82\" r=\"4\" fill=\"var(--svg-v)\"/>\n        <circle cx=\"95\" cy=\"120\" r=\"4\" fill=\"var(--svg-au)\"/>\n        <text x=\"150\" y=\"48\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">y = sin x</text>\n        <text x=\"225\" y=\"48\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">y' = cos x</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Cực đại của sin x tại π/2 trùng đúng điểm cos(π/2) = 0 (góc đo bằng radian)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Dao động điều hòa",
+                    "value": "a = -ω²s",
+                    "badge": "Đạo hàm cấp 2",
+                    "caption": "Lấy đạo hàm 2 lần cho gia tốc luôn đối dấu với li độ.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"120\" x2=\"328\" y2=\"120\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 55 58 Q 95 120 135 182 T 215 58 T 295 182\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <path d=\"M 55 182 Q 95 120 135 58 T 215 182 T 295 58\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.1\" stroke-dasharray=\"4 4\"/>\n        <text x=\"72\" y=\"48\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Li độ s(t) = A cos(ωt)</text>\n        <text x=\"198\" y=\"48\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">Gia tốc a(t) = -ω²s(t)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Dao động điều hòa: Gia tốc luôn ngược pha và tỉ lệ với li độ theo ω²</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp dạng cos θ - 1 chia cho θ² hãy nhớ ngay giới hạn lim (cos θ - 1)/θ² = -1/2 (nhân thêm (1+cos θ) hoặc viết 1-cos θ = 2sin²(θ/2)).",
+        "Trong bài toán dao động điều hòa s(t) = A cos(ωt + φ), luôn xuất hiện hệ số ω ở vận tốc và -ω² ở gia tốc."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-3-1",
+          "question": "Tính nhanh $\\lim_{\\theta \\to 0} \\frac{\\sin \\theta}{\\theta + \\tan \\theta}$ và $\\lim_{x \\to 0} \\csc x \\cdot \\sin(\\sin x)$.",
+          "answerMarkdown": "1) Chia tử và mẫu cho $\\theta$: $\\frac{\\sin\\theta/\\theta}{1 + (\\tan\\theta/\\theta)} \\to \\frac{1}{1+1} = \\frac{1}{2}$. 2) Vì $\\csc x = \\frac{1}{\\sin x}$ nên biểu thức chính là $\\frac{\\sin(\\sin x)}{\\sin x} \\to 1$ khi $x \\to 0$."
+        },
+        {
+          "id": "ar-3-3-2",
+          "question": "Đạo hàm của $y = x^3 \\sin x$ và $y = \\sec x$ lần lượt là gì?",
+          "answerMarkdown": "$(x^3\\sin x)' = x^3\\cos x + 3x^2\\sin x$; $(\\sec x)' = \\sec x\\tan x$."
+        }
+      ]
+    },
+    {
+      "id": "sec-3-4-chain-related-rates",
+      "title": "Quy tắc Dây chuyền, Hàm mũ a^x và Tốc độ Liên hoàn",
+      "conceptTags": [
+        "Quy tắc dây chuyền",
+        "Hàm hợp",
+        "Đạo hàm a^x",
+        "Tốc độ liên hoàn"
+      ],
+      "blocks": [
+        {
+          "id": "b2-thm-chain",
+          "type": "theorem",
+          "title": "Quy tắc Dây chuyền & Đạo hàm hàm mũ cơ số bất kỳ",
+          "markdown": "- **Quy tắc Dây chuyền (Chain Rule):** Nếu $g$ khả vi tại $x$ và $f$ khả vi tại $u = g(x)$, thì hàm hợp $F(x) = (f \\circ g)(x) = f(g(x))$ khả vi với:\n\n$$F'(x) = f'(g(x)) \\cdot g'(x) \\qquad \\text{hay} \\qquad \\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$$\n\n- **Hai hệ quả dùng liên tục:**\n  + Lũy thừa hàm hợp: $\\frac{d}{dx}[g(x)]^n = n[g(x)]^{n-1}g'(x)$.\n  + Hàm mũ cơ số bất kỳ ($a > 0$): $\\frac{d}{dx}(a^x) = a^x \\ln a \\quad\\text{và}\\quad \\frac{d}{dx}(a^u) = a^u \\ln a \\cdot u'$.\n- **Tốc độ biến thiên liên hoàn (Related Rates):** Khi $x, y, z$ cùng phụ thuộc $t$ qua một phương trình hình học/vật lý, lấy đạo hàm hai vế theo $t$ bằng Quy tắc dây chuyền.\n\n<details><summary>Xem chứng minh (a^x)' = a^x ln a và Quy tắc dây chuyền bằng hàm dư r(t)</summary>\n\n1. **Hàm $a^x$ ($a > 0$):** Viết $a^x = e^{x\\ln a} = e^u$ với $u = x\\ln a$. Theo dây chuyền: $(a^x)' = e^u \\cdot u' = e^{x\\ln a}\\ln a = a^x\\ln a$.\n2. **Dây chuyền:** Với $u_0 = g(x_0)$, do $f$ khả vi tại $u_0$ nên tồn tại $r(t) \\to 0$ ($r(0)=0$) sao cho $f(u_0+t)-f(u_0) = [f'(u_0)+r(t)]t$. Chọn $t = g(x_0+h)-g(x_0) \\to 0$, chia $h$ và cho $h \\to 0$ thu được $f'(u_0)g'(x_0)$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-related",
+          "type": "algorithm",
+          "title": "Thuật toán giải bài toán Dây chuyền và Tốc độ Liên hoàn",
+          "markdown": "1. **Với đạo hàm hàm hợp nhiều tầng (ví dụ $\\cos^2(\\theta)$ hay $e^{\\tan \\sqrt{x}}$):** Bóc vỏ từ ngoài vào trong — đạo hàm lớp ngoài tại **nguyên ruột cũ**, rồi nhân liên tiếp đạo hàm từng lớp ruột bên trong.\n2. **Với bài toán Tốc độ liên hoàn:** Bước 1 lập phương trình liên hệ tổng quát giữa các đại lượng **chứa biến** (tam giác, Pythagore, khí lý tưởng $PV = nRT$); Bước 2 đạo hàm hai vế theo biến thời gian $t$ (mọi đại lượng thay đổi đều nhân kèm $\\frac{d(\\cdot)}{dt}$); Bước 3 **sau cùng** mới thay các giá trị tức thời để giải tốc độ cần tìm.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-chain",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Hàm hợp mũ lượng giác và Tốc độ biến thiên liên hoàn\n\n1. Tính đạo hàm cấp một và cấp hai của $y = 5^{\\sqrt{x}}$ ($x > 0$) và đạo hàm của $f(t) = e^{at}\\sin(bt)$.\n2. Một tam giác có chiều cao $h$ tăng $1\\text{ cm/phút}$ và diện tích $S$ tăng $2\\text{ cm}^2\\text{/phút}$. Tìm tốc độ thay đổi cạnh đáy $a$ khi $h = 10\\text{ cm}$ và $S = 100\\text{ cm}^2$.\n\n💡 **Gợi ý hướng đi:** Ở (1) coi $\\sqrt{x} = x^{1/2}$ là hàm trong của $5^u$; ở (2) dùng $2S = a \\cdot h$, đạo hàm theo $t$ trước khi thay $h=10, S=100$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:**\n  + Với $y = 5^{\\sqrt{x}}$: $y' = 5^{\\sqrt{x}}\\ln 5 \\cdot \\frac{1}{2\\sqrt{x}}$. Lấy đạo hàm cấp hai bằng quy tắc thương/tích:\n\n$$y'' = \\frac{\\ln 5}{2}\\left[\\left(5^{\\sqrt{x}}\\ln 5 \\cdot \\frac{1}{2\\sqrt{x}}\\right)x^{-1/2} + 5^{\\sqrt{x}}\\left(-\\frac{1}{2}x^{-3/2}\\right)\\right] = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x\\sqrt{x}}$$\n\n  + Với $f(t) = e^{at}\\sin(bt)$: $f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$.\n- **Ý 2:** Xuất phát từ $2S = a h$. Đạo hàm hai vế theo thời gian $t$:\n\n$$2\\frac{dS}{dt} = a\\frac{dh}{dt} + h\\frac{da}{dt}$$\n\n  Tại thời điểm $h = 10, S = 100 \\Rightarrow a = \\frac{2S}{h} = 20\\text{ cm}$. Thay $\\frac{dS}{dt} = 2$, $\\frac{dh}{dt} = 1$:\n\n$$2(2) = 20(1) + 10\\frac{da}{dt} \\implies \\frac{da}{dt} = \\frac{4 - 20}{10} = -1.6\\text{ cm/phút}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-chain",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Thay số tức thời TRƯỚC khi đạo hàm trong bài Tốc độ liên hoàn:** Thay $h = 10$ vào $2S = a h$ rồi mới đạo hàm sẽ biến $h$ thành hằng số và làm mất số hạng $a\\frac{dh}{dt}$!\n- **Quên nhân $\\ln a$ ở $(a^u)'$ hoặc thay đổi ruột quá sớm:** Ví dụ viết $(\\sin(x^2))' = \\cos(2x)$ thay vì $\\cos(x^2)\\cdot 2x$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-chain-related",
+          "title": "Quy tắc Dây chuyền và Bài toán Tốc độ Liên hoàn",
+          "panels": [
+            {
+              "id": "panel-chain",
+              "title": "Chuỗi truyền tốc độ và đạo hàm theo thời gian t",
+              "caption": "Chọn chế độ để xem sơ đồ lớp hàm hợp và ví dụ tam giác biến thiên.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"60\" width=\"76\" height=\"56\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-width=\"1.6\"/>\n        <text x=\"61\" y=\"93\" fill=\"var(--svg-text-muted)\" font-size=\"14\" font-weight=\"700\">x</text>\n        <path d=\"M 108 88 L 142 88\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <text x=\"112\" y=\"77\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">g'(x)</text>\n        <rect x=\"146\" y=\"60\" width=\"84\" height=\"56\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/>\n        <text x=\"163\" y=\"93\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">u = g(x)</text>\n        <path d=\"M 234 88 L 268 88\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/>\n        <text x=\"237\" y=\"77\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f'(u)</text>\n        <rect x=\"272\" y=\"60\" width=\"60\" height=\"56\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/>\n        <text x=\"282\" y=\"93\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">y=f(u)</text>\n        <text x=\"72\" y=\"156\" fill=\"var(--svg-au)\" font-size=\"12.5\" font-weight=\"700\">dy/dx = (dy/du) · (du/dx) = f'(g(x)) · g'(x)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Quy tắc dây chuyền nhân tốc độ biến thiên từng lớp từ ngoài vào trong</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Góc nhìn",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Sơ đồ lớp f(g(x))",
+                    "value": "f'(g(x))·g'(x)",
+                    "badge": "Hàm hợp nhiều lớp",
+                    "caption": "Đạo hàm từng lớp từ ngoài vào trong và giữ nguyên lõi ở mỗi bước.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"60\" width=\"76\" height=\"56\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-width=\"1.6\"/>\n        <text x=\"61\" y=\"93\" fill=\"var(--svg-text-muted)\" font-size=\"14\" font-weight=\"700\">x</text>\n        <path d=\"M 108 88 L 142 88\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <text x=\"112\" y=\"77\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">g'(x)</text>\n        <rect x=\"146\" y=\"60\" width=\"84\" height=\"56\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/>\n        <text x=\"163\" y=\"93\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">u = g(x)</text>\n        <path d=\"M 234 88 L 268 88\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/>\n        <text x=\"237\" y=\"77\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">f'(u)</text>\n        <rect x=\"272\" y=\"60\" width=\"60\" height=\"56\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/>\n        <text x=\"282\" y=\"93\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">y=f(u)</text>\n        <text x=\"72\" y=\"156\" fill=\"var(--svg-au)\" font-size=\"12.5\" font-weight=\"700\">dy/dx = (dy/du) · (du/dx) = f'(g(x)) · g'(x)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Quy tắc dây chuyền nhân tốc độ biến thiên từng lớp từ ngoài vào trong</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Tốc độ liên hoàn (theo t)",
+                    "value": "dS/dt, da/dt",
+                    "badge": "Đạo hàm ngầm theo t",
+                    "caption": "Lập phương trình liên hệ biến, đạo hàm hai vế theo t rồi mới thay số.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <polygon points=\"85,170 255,170 155,55\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <line x1=\"155\" y1=\"55\" x2=\"155\" y2=\"170\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n        <text x=\"162\" y=\"115\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">h(t)</text>\n        <text x=\"165\" y=\"186\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">a(t)</text>\n        <text x=\"78\" y=\"42\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">2S = a·h ⇒ 2 dS/dt = a·(dh/dt) + h·(da/dt)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Tốc độ liên hoàn: Chỉ thay giá trị tức thời SAU KHI đã lấy đạo hàm theo t</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mẹo phân biệt thứ tự: trong cos²(θ) thì bình phương là lớp NGOÀI, cos θ là lớp TRONG: (cos² θ)' = 2 cos θ · (-sin θ) = -sin 2θ.",
+        "Khi tốc độ đề cho là 'đang giảm với tốc độ 0.15 L/phút', nhớ gán dấu ÂM dV/dt = -0.15 khi thay vào phương trình."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-4-1",
+          "question": "Cho bảng $f(1)=3, g(1)=2, g'(1)=6, f'(2)=5$. Tính $(f \\circ g)'(1)$.",
+          "answerMarkdown": "$(f \\circ g)'(1) = f'(g(1))\\cdot g'(1) = f'(2)\\cdot g'(1) = 5 \\cdot 6 = 30$."
+        },
+        {
+          "id": "ar-3-4-2",
+          "question": "Viết mối liên hệ tốc độ của $PV = nRT$ (với $n, R$ là hằng số) khi $P, V, T$ biến thiên theo $t$.",
+          "answerMarkdown": "$P\\frac{dV}{dt} + V\\frac{dP}{dt} = nR\\frac{dT}{dt}$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu Đạo hàm Lượng giác, Hàm mũ và Hàm hợp",
+    "columns": [
+      "Hàm số",
+      "Công thức đạo hàm (theo x hoặc u(x))",
+      "Điểm hay nhầm nhất"
+    ],
+    "rows": [
+      [
+        "sin u, cos u, tan u",
+        "u'cos u,  -u'sin u,  u'sec² u",
+        "Đo bằng radian; hàm co- (cos, cot, csc) có dấu trừ"
+      ],
+      [
+        "e^u  và  a^u (a > 0)",
+        "u'e^u  và  u'a^u ln a",
+        "Không bao giờ hạ số mũ xuống như quy tắc x^n; nhớ nhân ln a với cơ số a ≠ e"
+      ],
+      [
+        "Tốc độ liên hoàn F(t)=0",
+        "Đạo hàm toàn bộ phương trình theo t bằng dây chuyền",
+        "Tuyệt đối thay số tức thời SAU KHI đã đạo hàm theo thời gian t"
+      ]
+    ]
+  }
+}

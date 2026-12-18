@@ -1,0 +1,393 @@
+{
+  "id": "01-chapter3-uet-exam",
+  "courseId": "mat1041-gt1-ch3",
+  "title": "Đề thi thử UET — Giải tích 1 Chương 3 (Các quy tắc tính đạo hàm)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề thi chuẩn cấu trúc Đại học Công nghệ (UET): 6 câu trắc nghiệm nền tảng (3.0 điểm), 2 câu Đúng/Sai kèm giải thích phản ví dụ (2.0 điểm), và 3 câu tự luận tổng hợp về Đạo hàm hàm ẩn - Hàm ngược, Tốc độ liên hoàn - Logarit hóa, và Leibniz - Vi phân sai số (5.0 điểm).",
+  "questions": [
+    {
+      "id": "q1-ch3-diff-rules",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Quy tắc tích thương",
+        "Tính tại điểm"
+      ],
+      "relatedLessonId": "01-basic-rules-polynomials-exp",
+      "relatedSectionId": "sec-3-1-differentiability-rules",
+      "promptMarkdown": "Cho $f(2) = 4$ và $f'(2) = -3$. Giá trị của $\\left.\\frac{d}{dx}\\left(\\frac{f(x)}{x}\\right)\\right|_{x=2}$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$-\\frac{5}{2}$"
+        },
+        {
+          "id": "B",
+          "markdown": "$-\\frac{1}{2}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\frac{5}{2}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$-\\frac{3}{2}$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Theo quy tắc thương: $\\left(\\frac{f(x)}{x}\\right)' = \\frac{x f'(x) - f(x)}{x^2}$. Thay $x = 2$: $\\frac{2(-3) - 4}{4} = \\frac{-10}{4} = -\\frac{5}{2}$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5,
+          "id": "r1-1"
+        }
+      ]
+    },
+    {
+      "id": "q2-ch3-tangent",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Tiếp tuyến",
+        "Pháp tuyến",
+        "Hàm mũ e^x"
+      ],
+      "relatedLessonId": "01-basic-rules-polynomials-exp",
+      "relatedSectionId": "sec-3-2-power-exp-tangent",
+      "promptMarkdown": "Phương trình đường pháp tuyến của đường cong $y = x^4 + 2e^x$ tại điểm $(0, 2)$ là:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$y = 2x + 2$"
+        },
+        {
+          "id": "B",
+          "markdown": "$y = -\\frac{1}{2}x + 2$"
+        },
+        {
+          "id": "C",
+          "markdown": "$y = \\frac{1}{2}x + 2$"
+        },
+        {
+          "id": "D",
+          "markdown": "$y = -2x + 2$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Ta có $y' = 4x^3 + 2e^x \\Rightarrow m_T = y'(0) = 2$. Hệ số góc pháp tuyến là $m_N = -\\frac{1}{m_T} = -\\frac{1}{2}$. Phương trình pháp tuyến qua $(0, 2)$ là $y = -\\frac{1}{2}x + 2$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5,
+          "id": "r2-1"
+        }
+      ]
+    },
+    {
+      "id": "q3-ch3-inv-trig",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Hàm lượng giác ngược",
+        "Quy tắc dây chuyền"
+      ],
+      "relatedLessonId": "03-implicit-inverse-trig",
+      "relatedSectionId": "sec-3-5-inverse-trig",
+      "promptMarkdown": "Tính đạo hàm của hàm số $y = \\arctan\\left(x - \\sqrt{1 + x^2}\\right)$.",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$\\frac{1}{1 + x^2}$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\frac{1}{2(1 + x^2)}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\frac{1}{\\sqrt{1 + x^2}}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$-\\frac{1}{2(1 + x^2)}$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Đặt $u = x - \\sqrt{1+x^2}$, ta có $u' = \\frac{\\sqrt{1+x^2} - x}{\\sqrt{1+x^2}}$ và $1 + u^2 = 2\\sqrt{1+x^2}(\\sqrt{1+x^2} - x)$. Chia cho nhau thu được $y' = \\frac{1}{2(1+x^2)}$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5,
+          "id": "r3-1"
+        }
+      ]
+    },
+    {
+      "id": "q4-ch3-logdiff",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Logarit hóa hai vế",
+        "Đạo hàm mũ"
+      ],
+      "relatedLessonId": "04-logarithmic-differentiation",
+      "relatedSectionId": "sec-3-6-log-derivatives",
+      "promptMarkdown": "Đạo hàm của $y = (1 + x)^{1/x}$ theo phương pháp logarit hóa là:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$\\frac{1}{x}(1+x)^{\\frac{1}{x}-1}$"
+        },
+        {
+          "id": "B",
+          "markdown": "$(1+x)^{1/x}\\left(\\frac{1}{x(1+x)} - \\frac{\\ln(1+x)}{x^2}\\right)$"
+        },
+        {
+          "id": "C",
+          "markdown": "$(1+x)^{1/x}\\ln(1+x)$"
+        },
+        {
+          "id": "D",
+          "markdown": "$\\frac{1}{x(1+x)} - \\frac{\\ln(1+x)}{x^2}$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Lấy $\\ln y = \\frac{\\ln(1+x)}{x} \\Rightarrow \\frac{y'}{y} = \\frac{\\frac{x}{1+x} - \\ln(1+x)}{x^2}$. Nhân $y = (1+x)^{1/x}$ sang thu được đáp án B.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5,
+          "id": "r4-1"
+        }
+      ]
+    },
+    {
+      "id": "q5-ch3-hyperbolic",
+      "number": 5,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Hyperbolic ngược",
+        "Rút gọn lượng giác"
+      ],
+      "relatedLessonId": "05-hyperbolic-functions",
+      "relatedSectionId": "sec-3-7-inverse-hyperbolic",
+      "promptMarkdown": "Với $0 < x < \\pi$, đạo hàm của hàm số $y = \\tanh^{-1}(\\cos x)$ rút gọn bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$-\\csc x$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\sec x$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\csc x$"
+        },
+        {
+          "id": "D",
+          "markdown": "$-\\frac{\\sin x}{1 + \\cos^2 x}$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "$y' = \\frac{1}{1 - \\cos^2 x}(-\\sin x) = \\frac{-\\sin x}{\\sin^2 x} = -\\frac{1}{\\sin x} = -\\csc x$ (vì $0 < x < \\pi$ nên $\\sin x > 0$).",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5,
+          "id": "r5-1"
+        }
+      ]
+    },
+    {
+      "id": "q6-ch3-leibniz",
+      "number": 6,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "Đạo hàm cấp cao",
+        "Công thức Leibniz"
+      ],
+      "relatedLessonId": "06-higher-order-linearization",
+      "relatedSectionId": "sec-3-8-higher-order-leibniz",
+      "promptMarkdown": "Với $x > 0$, giá trị của $\\frac{d^9}{dx^9}(x^8 \\ln x)$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$0$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\frac{8!}{x}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$-\\frac{8!}{x}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$\\frac{9!}{x^2}$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Áp dụng công thức Leibniz với $u = x^8, v = \\ln x$: $\\sum_{k=0}^{8}\\binom{9}{k}\\frac{8!}{(8-k)!}x^{8-k}\\cdot\\frac{(-1)^{8-k}(8-k)!}{x^{9-k}} = \\frac{8!}{x}\\sum_{k=0}^{8}\\binom{9}{k}(-1)^{8-k} = \\frac{8!}{x}(1 - 0) = \\frac{8!}{x}$.",
+      "rubric": [
+        {
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5,
+          "id": "r6-1"
+        }
+      ]
+    },
+    {
+      "id": "q7-ch3-tf-diff-cont",
+      "number": 7,
+      "type": "true_false_explain",
+      "difficulty": "foundation",
+      "points": 1.0,
+      "conceptTags": [
+        "Khả vi và liên tục",
+        "Quy tắc lũy thừa và mũ"
+      ],
+      "relatedLessonId": "01-basic-rules-polynomials-exp",
+      "relatedSectionId": "sec-3-1-differentiability-rules",
+      "promptMarkdown": "Xét tính Đúng hoặc Sai và giải thích ngắn gọn (nêu phản ví dụ nếu Sai):\n*(a)* Nếu hàm số $f$ liên tục tại $x = a$ thì $f$ chắc chắn khả vi tại $x = a$.\n*(b)* Đạo hàm của hàm $y = \\pi^x$ là $\\pi x^{\\pi - 1}$.",
+      "solutionMarkdown": "- **(a) SAI.** Chiều đúng là Khả vi $\\implies$ Liên tục; chiều ngược lại không đúng. Phản ví dụ: $f(x) = |x|$ liên tục tại $x = 0$, nhưng đạo hàm trái $f'_-(0) = -1 \\ne 1 = f'_+(0)$ nên không khả vi tại $0$.\n- **(b) SAI.** Trong $y = \\pi^x$, biến số $x$ nằm ở **số mũ**, không phải ở cơ số, nên đây là hàm mũ cơ số $\\pi$: $(\\pi^x)' = \\pi^x \\ln\\pi$ (còn $\\pi x^{\\pi-1}$ là đạo hàm của $x^\\pi$).",
+      "rubric": [
+        {
+          "criterion": "Kết luận (a) SAI và đưa đúng phản ví dụ (như |x|)",
+          "points": 0.5,
+          "id": "r7-1"
+        },
+        {
+          "criterion": "Kết luận (b) SAI và viết đúng (π^x)' = π^x ln π",
+          "points": 0.5,
+          "id": "r7-2"
+        }
+      ]
+    },
+    {
+      "id": "q8-ch3-tf-hyp-lin",
+      "number": 8,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Hàm hyperbolic",
+        "Ước lượng tuyến tính"
+      ],
+      "relatedLessonId": "05-hyperbolic-functions",
+      "relatedSectionId": "sec-3-7-hyperbolic-defs",
+      "promptMarkdown": "Xét tính Đúng hoặc Sai và giải thích ngắn gọn (nêu phản ví dụ nếu Sai):\n*(a)* Tương tự hàm lượng giác $(\\cos x)' = -\\sin x$, đạo hàm của $\\cosh x$ là $-\\sinh x$.\n*(b)* Nếu $f''(x) < 0$ trên một khoảng mở chứa $a$ thì xấp xỉ tuyến tính $L(x)$ tại $a$ luôn **nhỏ hơn (underestimate)** giá trị thật $f(x)$ với $x \\ne a$ gần $a$.",
+      "solutionMarkdown": "- **(a) SAI.** Từ $\\cosh x = \\frac{e^x + e^{-x}}{2}$, lấy đạo hàm thu được $(\\cosh x)' = \\frac{e^x - e^{-x}}{2} = +\\sinh x$ (không có dấu trừ).\n- **(b) SAI.** Khi $f''(x) < 0$, đồ thị **lõm xuống**, nên đường tiếp tuyến $y = L(x)$ nằm phía **trên** đồ thị $y = f(x)$; do đó $L(x)$ là ước lượng **lớn hơn (overestimate)** giá trị thật.",
+      "rubric": [
+        {
+          "criterion": "Kết luận (a) SAI và chỉ rõ (cosh x)' = +sinh x",
+          "points": 0.5,
+          "id": "r8-1"
+        },
+        {
+          "criterion": "Kết luận (b) SAI và giải thích tiếp tuyến nằm trên đồ thị lõm xuống",
+          "points": 0.5,
+          "id": "r8-2"
+        }
+      ]
+    },
+    {
+      "id": "q9-ch3-essay-imp-piecewise",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Khả vi từng mảnh",
+        "Đạo hàm hàm ẩn"
+      ],
+      "relatedLessonId": "03-implicit-inverse-trig",
+      "relatedSectionId": "sec-3-5-implicit-parametric",
+      "promptMarkdown": "1. *(0.75 điểm)* Tìm các số thực $a, b$ sao cho hàm số $g(x) = \\begin{cases} ax^3 - 3x & \\text{nếu } x \\le 1 \\\\ bx^2 + 2 & \\text{nếu } x > 1 \\end{cases}$ khả vi tại $x = 1$.\n2. *(0.75 điểm)* Sử dụng đạo hàm hàm ẩn tìm $\\frac{dy}{dx}$ cho phương trình $\\sin(xy) = \\cos(x + y)$.",
+      "solutionMarkdown": "1. Để $g$ khả vi tại $x = 1$:\n   - **Liên tục tại $x = 1$:** $g(1) = a - 3$ và $\\lim_{x \\to 1^+} g(x) = b + 2 \\implies a - 3 = b + 2 \\Leftrightarrow a - b = 5$.\n   - **Đạo hàm hai phía bằng nhau tại $x = 1$:**\n     $g'_-(1) = (3ax^2 - 3)|_{x=1} = 3a - 3$; $g'_+(1) = (2bx)|_{x=1} = 2b$.\n     Cho $3a - 3 = 2b$. Kết hợp $b = a - 5$: $3a - 3 = 2(a - 5) \\Rightarrow a = -7$, suy ra $b = -12$.\n2. Đạo hàm hai vế theo biến $x$ (nhớ $y = y(x)$):\n\n$$\\cos(xy)\\cdot(y + x y') = -\\sin(x + y)\\cdot(1 + y')$$\n\n   Gom các số hạng chứa $y'$ về một vế:\n\n$$\\big[x\\cos(xy) + \\sin(x + y)\\big]y' = -\\sin(x + y) - y\\cos(xy)$$\n\n   Do đó: $y' = -\\frac{y\\cos(xy) + \\sin(x + y)}{x\\cos(xy) + \\sin(x + y)}$. ",
+      "rubric": [
+        {
+          "criterion": "Thiết lập đủ 2 điều kiện liên tục và f'₋(1)=f'₊(1), giải đúng a=-7, b=-12",
+          "points": 0.75,
+          "id": "r9-1"
+        },
+        {
+          "criterion": "Đạo hàm ngầm đúng quy tắc dây chuyền + tích hai vế và cô lập đúng y'",
+          "points": 0.75,
+          "id": "r9-2"
+        }
+      ]
+    },
+    {
+      "id": "q10-ch3-essay-related-log",
+      "number": 10,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": [
+        "Tốc độ liên hoàn",
+        "Logarit hóa"
+      ],
+      "relatedLessonId": "02-trigonometric-chain-rule",
+      "relatedSectionId": "sec-3-4-chain-related-rates",
+      "promptMarkdown": "1. *(1.0 điểm)* Một sân bóng chày là hình vuông cạnh $90\\text{ ft}$. Một cầu thủ chạy từ *home* đến *first base* với vận tốc không đổi $24\\text{ ft/s}$. Tại thời điểm anh ta đang ở **nửa đường** đến *first base* ($x = 45\\text{ ft}$), hỏi khoảng cách từ anh ta đến *second base* đang giảm với tốc độ bao nhiêu?\n2. *(1.0 điểm)* Dùng phương pháp logarit hóa tìm đạo hàm của $g(t) = \\frac{t(t^2 + 1)^4}{\\sqrt[3]{2t - 1}}$ ($t > \\frac{1}{2}$).",
+      "solutionMarkdown": "1. Gọi $x(t)$ là quãng đường cầu thủ đã chạy từ *home* đến *first base* ($\\frac{dx}{dt} = 24\\text{ ft/s}$). Khoảng cách còn lại đến *first base* là $90 - x$. Vì tam giác tạo bởi vị trí cầu thủ, *first base* và *second base* là tam giác vuông tại *first base*, khoảng cách $D(t)$ đến *second base* thỏa mãn:\n\n$$D^2 = (90 - x)^2 + 90^2$$\n\n   Đạo hàm hai vế theo thời gian $t$:\n\n$$2D\\frac{dD}{dt} = -2(90 - x)\\frac{dx}{dt} \\implies \\frac{dD}{dt} = -\\frac{90 - x}{D}\\frac{dx}{dt}$$\n\n   Khi ở nửa đường ($x = 45\\text{ ft}$): $90 - x = 45$ và $D = \\sqrt{45^2 + 90^2} = 45\\sqrt{5}\\text{ ft}$. Thay vào:\n\n$$\\frac{dD}{dt} = -\\frac{45}{45\\sqrt{5}} \\cdot 24 = -\\frac{24}{\\sqrt{5}} \\approx -10.73\\text{ ft/s}$$\n\n   Vậy khoảng cách đến *second base* đang giảm với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$.\n2. Với $t > \\frac{1}{2}$, lấy $\\ln$ hai vế ($g(t) > 0$):\n\n$$\\ln g(t) = \\ln t + 4\\ln(t^2 + 1) - \\frac{1}{3}\\ln(2t - 1)$$\n\n   Đạo hàm hai vế theo $t$:\n\n$$\\frac{g'(t)}{g(t)} = \\frac{1}{t} + \\frac{8t}{t^2 + 1} - \\frac{2}{3(2t - 1)}$$\n\n   Suy ra: $g'(t) = \\frac{t(t^2 + 1)^4}{\\sqrt[3]{2t - 1}}\\left(\\frac{1}{t} + \\frac{8t}{t^2 + 1} - \\frac{2}{3(2t - 1)}\\right)$.",
+      "rubric": [
+        {
+          "criterion": "Lập đúng D²=(90-x)²+90², đạo hàm theo t và tính đúng tốc độ giảm 24/√5 ft/s",
+          "points": 1.0,
+          "id": "r10-1"
+        },
+        {
+          "criterion": "Tách đúng 3 số hạng logarit, đạo hàm đúng g'/g và nhân trả g(t)",
+          "points": 1.0,
+          "id": "r10-2"
+        }
+      ]
+    },
+    {
+      "id": "q11-ch3-essay-leibniz-diff",
+      "number": 11,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Công thức Leibniz",
+        "Vi phân ước lượng sai số"
+      ],
+      "relatedLessonId": "06-higher-order-linearization",
+      "relatedSectionId": "sec-3-9-linearization-differentials",
+      "promptMarkdown": "1. *(0.75 điểm)* Áp dụng Công thức Leibniz tính đạo hàm cấp $10$ của hàm số $y = x^2 e^{3x}$.\n2. *(0.75 điểm)* Một cạnh góc vuông của tam giác vuông đo được là $20\\text{ cm}$ và góc nhọn đối diện đo được là $30^\\circ$ với sai số có thể là $\\pm 1^\\circ$. Dùng vi phân ước lượng sai số lớn nhất khi tính độ dài cạnh huyền và phần trăm sai số tương ứng.",
+      "solutionMarkdown": "1. Đặt $u = x^2$ và $v = e^{3x}$. Ta có $u' = 2x$, $u'' = 2$, $u^{(k)} = 0$ ($\\forall k \\ge 3$) và $v^{(m)} = 3^m e^{3x}$. Theo Leibniz:\n\n$$y^{(10)} = \\binom{10}{0} x^2 (3^{10} e^{3x}) + \\binom{10}{1}(2x)(3^9 e^{3x}) + \\binom{10}{2}(2)(3^8 e^{3x}) = 3^8 e^{3x}(9x^2 + 60x + 90)$$\n\n2. Cạnh huyền là $c(\\theta) = \\frac{20}{\\sin\\theta} = 20\\csc\\theta$. Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$, $c = 40\\text{ cm}$ và $|d\\theta| = 1^\\circ = \\frac{\\pi}{180}\\text{ rad}$.\n   Ta có $c'(\\theta) = -20\\csc\\theta\\cot\\theta$. Do đó sai số ước lượng tối đa:\n\n$$|dc| = \\left|20\\csc\\left(\\frac{\\pi}{6}\\right)\\cot\\left(\\frac{\\pi}{6}\\right)\\right|\\cdot\\frac{\\pi}{180} = 20\\cdot 2\\cdot\\sqrt{3}\\cdot\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$$\n\n   Phần trăm sai số tương đối: $\\frac{|dc|}{c}\\times 100\\% = \\frac{2\\sqrt{3}\\pi / 9}{40}\\times 100\\% = \\frac{\\sqrt{3}\\pi}{180}\\times 100\\% \\approx 3.02\\%$.",
+      "rubric": [
+        {
+          "criterion": "Áp dụng đúng Leibniz với u=x², v=e^{3x} ra 3^8 e^{3x}(9x²+60x+90)",
+          "points": 0.75,
+          "id": "r11-1"
+        },
+        {
+          "criterion": "Đổi ±1° sang ±π/180 rad và tính đúng |dc| ≈ 1.21 cm cùng 3.02%",
+          "points": 0.75,
+          "id": "r11-2"
+        }
+      ]
+    }
+  ]
+}

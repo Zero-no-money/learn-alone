@@ -1,0 +1,232 @@
+{
+  "id": "03-implicit-inverse-trig",
+  "courseId": "mat1041-gt1-ch3",
+  "title": "Bài 3: Đạo hàm Hàm ẩn, Tham số và Hàm lượng giác ngược",
+  "summary": "Tính đạo hàm dy/dx và y'' khi x, y liên hệ ẩn qua F(x, y) = 0 hoặc cho dưới dạng tham số x = f(t), y = g(t), cùng phương pháp đạo hàm hàm ngược và 6 hàm lượng giác ngược.",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Thực hiện chính xác phép đạo hàm ngầm định hai vế theo x để tìm y' và tiếp tục tính đạo hàm cấp hai y''.",
+    "Tính dy/dx và viết tiếp tuyến cho đường cong cho dưới dạng tham số x = f(t), y = g(t).",
+    "Nắm chắc định lý đạo hàm hàm ngược và 6 công thức đạo hàm lượng giác ngược (đặc biệt dấu và |x|)."
+  ],
+  "sections": [
+    {
+      "id": "sec-3-5-implicit-parametric",
+      "title": "Đạo hàm Hàm ẩn và Đường cong Tham số",
+      "conceptTags": [
+        "Đạo hàm hàm ẩn",
+        "Đạo hàm cấp 2 hàm ẩn",
+        "Đạo hàm tham số"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-imp",
+          "type": "definition",
+          "title": "Phương pháp Đạo hàm Ngầm định và Công thức Tham số",
+          "markdown": "- **Đạo hàm hàm ẩn (Implicit Differentiation):** Khi $x, y$ thỏa phương trình $F(x, y) = 0$, coi $y = y(x)$ là hàm khả vi của $x$ và lấy đạo hàm hai vế theo $x$; mọi số hạng chứa $y$ đều áp dụng Quy tắc dây chuyền:\n\n$$\\frac{d}{dx}[g(y)] = g'(y)\\cdot y'$$\n\n- **Đạo hàm đường cong tham số:** Nếu $x = f(t)$ và $y = g(t)$ khả vi với $f'(t) \\ne 0$:\n\n$$\\frac{dy}{dx} = \\frac{g'(t)}{f'(t)} = \\frac{dy/dt}{dx/dt}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-imp",
+          "type": "algorithm",
+          "title": "Thuật toán 4 bước tìm y' và y'' của hàm ẩn",
+          "markdown": "1. Lấy đạo hàm hai vế phương trình gốc theo biến $x$ (cẩn thận quy tắc tích cho hạng tử như $xy$, $2xy^3$ hay hàm hợp như $\\sin(xy)$).\n2. Gom tất cả số hạng có chứa $y'$ về vế trái, chuyển các số hạng không chứa $y'$ sang vế phải.\n3. Đặt $y'$ làm nhân tử chung rồi chia để cô lập $y'$ theo $x$ và $y$.\n4. **Nếu cần tính $y''$ tại điểm $(x_0, y_0)$:** Thay ngay $(x_0, y_0)$ tìm giá trị số $y'(x_0)$, đồng thời lấy đạo hàm lần nữa phương trình ở Bước 1 (hoặc dùng quy tắc thương trên $y'$) và thế ngược giá trị $y'$ vừa tính (không để dư $y'$ trong đáp số $y''$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-imp",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Đạo hàm cấp một (Lá Descartes) và cấp hai của hàm ẩn\n\n1. Cho đường cong Lá Descartes $x^3 + y^3 = 3axy$. Tìm $y' = \\frac{dy}{dx}$.\n2. Cho $x^2 + xy + 2y^2 = 11$. Tính $y''$ tại điểm $(1, 2)$.\n\n💡 **Gợi ý hướng đi:** Ở (2), nhớ kiểm tra $(1, 2)$ thuộc đường cong ($1 + 2 + 8 = 11$), tính $y'(1,2)$ trước rồi đạo hàm phương trình bậc nhất của $y'$ thêm lần nữa.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Đạo hàm hai vế theo $x$:\n\n$$3x^2 + 3y^2 y' = 3a(y + xy') \\implies (y^2 - ax)y' = ay - x^2 \\implies y' = \\frac{ay - x^2}{y^2 - ax}$$\n\n- **Ý 2:** Đạo hàm lần 1 theo $x$:\n\n$$2x + (y + xy') + 4yy' = 0 \\implies y' = -\\frac{2x + y}{x + 4y}$$\n\n  Tại $(1, 2)$: $y' = -\\frac{2(1) + 2}{1 + 4(2)} = -\\frac{4}{9}$.\n  Đạo hàm phương trình $2x + y + (x + 4y)y' = 0$ thêm lần nữa theo $x$ (hoặc dùng quy tắc thương cho $-\\frac{2x+y}{x+4y}$):\n\n$$2 + y' + (1 + 4y')y' + (x + 4y)y'' = 0$$\n\n  Thay $x = 1, y = 2, y' = -\\frac{4}{9}$:\n\n$$2 - \\frac{4}{9} + \\left(1 - \\frac{16}{9}\\right)\\left(-\\frac{4}{9}\\right) + 9y'' = 0 \\iff \\frac{14}{9} + \\frac{28}{81} + 9y'' = 0 \\iff y'' = -\\frac{154}{729}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-imp",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên nhân $y'$ khi đạo hàm hạng tử chứa $y$:** Ví dụ viết $(y^2)' = 2y$ thay vì $2y y'$, hoặc viết $(xy)' = y$ thay vì $y + xy'$.\n- **Quên thay $y'$ khi tính $y''$:** Rất nhiều bài dừng ở $y'' = -\\frac{2 + 2y' + 4(y')^2}{x+4y}$ mà quên thế biểu thức $y'$ (hoặc giá trị số $y'$ tại điểm cho trước) vào!\n- **Nhầm đạo hàm cấp hai tham số:** Với đường tham số, $\\frac{d^2y}{dx^2} \\ne \\frac{g''(t)}{f''(t)}$ mà phải tính $\\frac{d}{dt}(y'_x) / f'(t)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-implicit-parametric",
+          "title": "Đạo hàm Hàm ẩn và Đường cong Tham số",
+          "panels": [
+            {
+              "id": "panel-implicit",
+              "title": "Hình học tiếp tuyến hàm ẩn và đường cong tham số (f(t), g(t))",
+              "caption": "Chuyển đổi để đối chiếu hai phương pháp tính dy/dx khi y không giải tường minh.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"50\" y1=\"120\" x2=\"315\" y2=\"120\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"175\" y1=\"22\" x2=\"175\" y2=\"202\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <circle cx=\"175\" cy=\"120\" r=\"64\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <line x1=\"175\" y1=\"120\" x2=\"204\" y2=\"63\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/>\n        <line x1=\"130\" y1=\"25\" x2=\"275\" y2=\"100\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <circle cx=\"204\" cy=\"63\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"212\" y=\"55\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">P(x₀, y₀), y' = -x₀/y₀</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đạo hàm ngầm định đường tròn x²+y²=R² cho tiếp tuyến vuông góc bán kính OP</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Biểu diễn đường cong",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Phương trình ẩn F(x, y)=0",
+                    "value": "Nhân thêm y'",
+                    "badge": "Đạo hàm 2 vế theo x",
+                    "caption": "Xem y là y(x); mọi đạo hàm của hạng tử chứa y đều sinh nhân tử y'.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"50\" y1=\"120\" x2=\"315\" y2=\"120\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"175\" y1=\"22\" x2=\"175\" y2=\"202\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <circle cx=\"175\" cy=\"120\" r=\"64\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/>\n        <line x1=\"175\" y1=\"120\" x2=\"204\" y2=\"63\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/>\n        <line x1=\"130\" y1=\"25\" x2=\"275\" y2=\"100\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/>\n        <circle cx=\"204\" cy=\"63\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"212\" y=\"55\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">P(x₀, y₀), y' = -x₀/y₀</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đạo hàm ngầm định đường tròn x²+y²=R² cho tiếp tuyến vuông góc bán kính OP</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Đường cong tham số",
+                    "value": "dy/dx = y'(t)/x'(t)",
+                    "badge": "Với f'(t) ≠ 0",
+                    "caption": "Đạo hàm riêng theo t rồi lấy tỉ số.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"325\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"70\" y1=\"192\" x2=\"70\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <path d=\"M 85 155 C 125 65 215 135 280 55\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"168\" y1=\"104\" x2=\"232\" y2=\"104\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"232\" y1=\"104\" x2=\"232\" y2=\"75\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"140\" y1=\"117\" x2=\"262\" y2=\"62\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/>\n        <text x=\"172\" y=\"120\" fill=\"var(--svg-v)\" font-size=\"10.5\">dx = f'(t)dt</text>\n        <text x=\"237\" y=\"95\" fill=\"var(--svg-au)\" font-size=\"10.5\">dy = g'(t)dt</text>\n        <text x=\"112\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">dy/dx = g'(t) / f'(t)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đường cong tham số: Tỉ số hai tốc độ thành phần cho hệ số góc tiếp tuyến</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mẹo rút gọn nhanh y'' hàm ẩn dạng số tại (x₀, y₀): đạo hàm thẳng phương trình bậc 1 của y' ở dạng tích rồi thay số x₀, y₀, y'₀ ngay lập tức — ít sai dấu hơn dùng quy tắc thương!",
+        "Khi tính đạo hàm hàm hợp ẩn như tan(x - y) hay cos(x² + y²), luôn nhân kèm hiệu (1 - y') hoặc (2x + 2y y') tương ứng."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-5-1",
+          "question": "Với $x e^y = x - y$, viết phương trình sau khi lấy đạo hàm ngầm định hai vế theo $x$ và suy ra $y'$.",
+          "answerMarkdown": "$e^y + x e^y y' = 1 - y' \\implies y'(xe^y + 1) = 1 - e^y \\implies y' = \\frac{1 - e^y}{xe^y + 1}$."
+        },
+        {
+          "id": "ar-3-5-2",
+          "question": "Tại điểm $(4.5, 4.5)$ trên lá Descartes $x^3 + y^3 = 9xy$, hệ số góc tiếp tuyến bằng bao nhiêu?",
+          "answerMarkdown": "Với $a = 3$, $y' = \\frac{3y - x^2}{y^2 - 3x}$. Thay $x=y=4.5$: tử số $13.5 - 20.25 = -6.75$, mẫu số $20.25 - 13.5 = +6.75$, vậy $y' = -1$ (tiếp tuyến $x + y = 9$)."
+        }
+      ]
+    },
+    {
+      "id": "sec-3-5-inverse-trig",
+      "title": "Đạo hàm Hàm ngược và 6 Hàm lượng giác ngược",
+      "conceptTags": [
+        "Đạo hàm hàm ngược",
+        "arcsin arccos",
+        "arctan arccot",
+        "arcsec arccsc"
+      ],
+      "blocks": [
+        {
+          "id": "b2-thm-inv-trig",
+          "type": "theorem",
+          "title": "Định lý Hàm ngược & 6 công thức Lượng giác ngược",
+          "markdown": "- **Định lý Đạo hàm Hàm ngược:** Nếu $f$ liên tục, đơn điệu nghiêm ngặt, khả vi tại $g(x_0)$ với $g = f^{-1}$ và $f'(g(x_0)) \\ne 0$, thì:\n\n$$g'(x_0) = \\frac{1}{f'(g(x_0))}$$\n\n- **6 công thức Đạo hàm Lượng giác ngược (lưu ý nhóm co- mang dấu âm):**\n  + $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}, \\qquad (\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}} \\quad (|x| < 1)$\n  + $(\\arctan x)' = \\frac{1}{1 + x^2}, \\qquad (\\operatorname{arccot} x)' = -\\frac{1}{1 + x^2} \\quad (x \\in \\mathbb{R})$\n  + $(\\operatorname{arcsec} x)' = \\frac{1}{|x|\\sqrt{x^2 - 1}}, \\qquad (\\operatorname{arccsc} x)' = -\\frac{1}{|x|\\sqrt{x^2 - 1}} \\quad (|x| > 1)$\n\n<details><summary>Xem chứng minh (arcsin x)' và (arcsec x)' theo nhánh đơn điệu</summary>\n\n1. Với $y = \\arcsin x \\in (-\\pi/2, \\pi/2)$: $\\sin y = x$, lấy đạo hàm ngầm theo $x$ cho $(\\cos y)y' = 1$. Vì $y \\in (-\\pi/2, \\pi/2)$ nên $\\cos y = +\\sqrt{1 - \\sin^2 y} = \\sqrt{1 - x^2} > 0$, suy ra $y' = \\frac{1}{\\sqrt{1-x^2}}$.\n2. Với $y = \\operatorname{arcsec} x \\in [0, \\pi] \\setminus \\{\\pi/2\\}$: $\\sec y = x \\Rightarrow (\\sec y\\tan y)y' = 1$. Trên nhánh này, nếu $x > 1$ thì $y \\in (0, \\pi/2)$ nên $\\tan y > 0$; nếu $x < -1$ thì $y \\in (\\pi/2, \\pi)$ nên $\\tan y < 0$. Cả hai trường hợp đều cho $\\sec y\\tan y = |x|\\sqrt{x^2 - 1} > 0$, do đó có trị tuyệt đối $|x|$ ở mẫu!\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-inv-trig",
+          "type": "algorithm",
+          "title": "Thuật toán đạo hàm hàm hợp lượng giác ngược",
+          "markdown": "1. Nhận diện hàm ngoài thuộc cặp nào ($\\arcsin/\\arccos$, $\\arctan/\\operatorname{arccot}$, $\\operatorname{arcsec}/\\operatorname{arccsc}$) và biểu thức ruột $u(x)$.\n2. Thay trực tiếp $u(x)$ vào chỗ của $x$ trong công thức chuẩn rồi **nhân thêm $u'(x)$** (theo Quy tắc dây chuyền).\n3. Rút gọn biểu thức căn thức dưới mẫu (lưu ý $\\sqrt{A^2} = |A|$) và quy đồng tử số nếu $u'(x)$ chứa phân số hoặc căn thức.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-inv-trig",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Kết hợp dây chuyền và rút gọn đại số sâu\n\nTính đạo hàm các hàm số:\n1. $g(x) = \\operatorname{arcsec}(e^x)$ ($x > 0$)\n2. $y = \\arctan\\left(x - \\sqrt{1 + x^2}\\right)$\n\n💡 **Gợi ý hướng đi:** Ở (1) do $e^x > 0$ nên $|e^x| = e^x$ rút gọn trực tiếp với $u' = e^x$; ở (2) khai triển mẫu $1 + (x - \\sqrt{1+x^2})^2 = 2(1 + x^2) - 2x\\sqrt{1+x^2}$ để đặt nhân tử chung khử căn!\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Vì $x > 0 \\Rightarrow e^x > 1 > 0$:\n\n$$g'(x) = \\frac{1}{|e^x|\\sqrt{(e^x)^2 - 1}} \\cdot e^x = \\frac{e^x}{e^x\\sqrt{e^{2x} - 1}} = \\frac{1}{\\sqrt{e^{2x} - 1}}$$\n\n- **Ý 2:** Áp dụng $(\\arctan u)' = \\frac{u'}{1+u^2}$ với $u = x - \\sqrt{1+x^2}$:\n\n$$u' = 1 - \\frac{x}{\\sqrt{1+x^2}} = \\frac{\\sqrt{1+x^2} - x}{\\sqrt{1+x^2}}$$\n\n  Mẫu số $1 + u^2 = 1 + x^2 - 2x\\sqrt{1+x^2} + (1 + x^2) = 2\\sqrt{1+x^2}(\\sqrt{1+x^2} - x)$.\n  Chia tử cho mẫu và rút gọn nhân tử chung $\\sqrt{1+x^2} - x \\ne 0$:\n\n$$y' = \\frac{\\frac{\\sqrt{1+x^2} - x}{\\sqrt{1+x^2}}}{2\\sqrt{1+x^2}(\\sqrt{1+x^2} - x)} = \\frac{1}{2(1 + x^2)}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-inv-trig",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm $(f^{-1})'(x_0)$ với $\\frac{1}{f'(x_0)}$:** Sai cực kỳ phổ biến! Điểm lấy đạo hàm của $f'$ là $y_0 = f^{-1}(x_0)$, tức phải giải $f(y_0) = x_0$ trước rồi mới tính $\\frac{1}{f'(y_0)}$.\n- **Thiếu dấu trị tuyệt đối $|x|$ ở $\\operatorname{arcsec}$ và $\\operatorname{arccsc}$:** Với nhánh chuẩn $[0, \\pi]\\setminus\\{\\pi/2\\}$, $(\\operatorname{arcsec} x)'$ luôn **dương** khi $x < -1$ nên mẫu phải là $|x|\\sqrt{x^2-1}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-inverse-trig",
+          "title": "Đối xứng Hàm ngược và Bảng Lượng giác ngược",
+          "panels": [
+            {
+              "id": "panel-inv-trig",
+              "title": "Phản xạ qua đường chéo y = x và 6 công thức lượng giác ngược",
+              "caption": "Chọn chế độ để xem trực giác đối xứng độ dốc và lưu ý trị tuyệt đối |x|.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"175\" x2=\"320\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"90\" y1=\"195\" x2=\"90\" y2=\"25\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"75\" y1=\"190\" x2=\"260\" y2=\"28\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 95 162 Q 145 140 190 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 105 170 Q 150 115 265 92\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <circle cx=\"152\" cy=\"103\" r=\"4.5\" fill=\"var(--svg-u)\"/>\n        <circle cx=\"176\" cy=\"127\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"196\" y=\"55\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">f tại (b, a): m</text>\n        <text x=\"215\" y=\"128\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">f⁻¹ tại (a, b): 1/m</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đối xứng qua y=x hoán đổi (b, a) ↔ (a, b) và đảo ngược độ dốc (f⁻¹)'(a) = 1/f'(b)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chế độ",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Đối xứng đồ thị f ↔ f⁻¹",
+                    "value": "1 / f'(f⁻¹(x))",
+                    "badge": "Đừng quên f⁻¹(x)",
+                    "caption": "Độ dốc tại (x₀, y₀) nghịch đảo độ dốc của f tại điểm đối xứng (y₀, x₀).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"45\" y1=\"175\" x2=\"320\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"90\" y1=\"195\" x2=\"90\" y2=\"25\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"75\" y1=\"190\" x2=\"260\" y2=\"28\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/>\n        <path d=\"M 95 162 Q 145 140 190 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 105 170 Q 150 115 265 92\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <circle cx=\"152\" cy=\"103\" r=\"4.5\" fill=\"var(--svg-u)\"/>\n        <circle cx=\"176\" cy=\"127\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"196\" y=\"55\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">f tại (b, a): m</text>\n        <text x=\"215\" y=\"128\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">f⁻¹ tại (a, b): 1/m</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Đối xứng qua y=x hoán đổi (b, a) ↔ (a, b) và đảo ngược độ dốc (f⁻¹)'(a) = 1/f'(b)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "6 công thức cần nhớ",
+                    "value": "|x| ở arcsec",
+                    "badge": "Miền xác định nhánh",
+                    "caption": "Chọn đúng nhánh đơn điệu để căn luôn dương hoặc âm khớp dấu tan y.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"30\" y=\"34\" width=\"300\" height=\"72\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"48\" y=\"60\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">Cặp ± giống nhau, chỉ đổi dấu hàm co- (cos⁻¹, cot⁻¹, csc⁻¹):</text>\n        <text x=\"48\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"11.5\">(arcsin x)' = 1/√(1-x²)   |   (arctan x)' = 1/(1+x²)</text>\n        <rect x=\"30\" y=\"120\" width=\"300\" height=\"72\" rx=\"10\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"48\" y=\"146\" fill=\"var(--svg-v)\" font-size=\"12\" font-weight=\"700\">Lưu ý trị tuyệt đối ở arcsec và arccsc:</text>\n        <text x=\"48\" y=\"170\" fill=\"var(--svg-au)\" font-size=\"11.5\">(arcsec x)' = 1 / (|x|√(x²-1))  trên |x| &gt; 1 (luôn dương!)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Hàm arcsec luôn đồng biến trên cả nhánh dương và âm nên phải có |x| ở mẫu</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp đề cho f(x) bậc lẻ (như x^5 + x + 1) và hỏi (f^{-1})'(3): đừng cố tìm hàm ngược tường minh, hãy nhẩm nghiệm y₀ sao cho f(y₀) = 3 (y₀ = 1) rồi lấy 1/f'(1).",
+        "Nhẩm đạo hàm kết quả y = arctan(x - √(1+x²)) bằng cách đặt x = tan θ: θ - sec θ dẫn về 1/2 θ + C nên đạo hàm chắc chắn là 1/(2(1+x²))."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-5-3",
+          "question": "Cho $f(x) = x^3 + 2x + 1$. Tính giá trị $(f^{-1})'(4)$.",
+          "answerMarkdown": "Giải $f(y_0) = y_0^3 + 2y_0 + 1 = 4 \\implies y_0 = 1$ (duy nhất vì $f'(y) = 3y^2+2 > 0$). Do đó $(f^{-1})'(4) = \\frac{1}{f'(1)} = \\frac{1}{5}$."
+        },
+        {
+          "id": "ar-3-5-4",
+          "question": "Tính đạo hàm của $y = \\arcsin(5x)$ và $y = \\arccos(\\sqrt{x})$.",
+          "answerMarkdown": "$(\\arcsin 5x)' = \\frac{5}{\\sqrt{1 - 25x^2}}$ ($|x| < 1/5$); $(\\arccos\\sqrt{x})' = -\\frac{1}{\\sqrt{1-x}}\\cdot\\frac{1}{2\\sqrt{x}} = -\\frac{1}{2\\sqrt{x(1-x)}}$ ($0 < x < 1$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "So sánh Đạo hàm Hàm ẩn, Tham số và Hàm lượng giác ngược",
+    "columns": [
+      "Chủ đề",
+      "Công thức chủ chốt",
+      "Bẫy & Điều kiện cần kiểm"
+    ],
+    "rows": [
+      [
+        "Hàm ẩn F(x, y) = 0",
+        "Đạo hàm hai vế theo x; mọi d/dx(g(y)) = g'(y)y'",
+        "Không bỏ sót y' ở số hạng tích xy; khi tính y'' phải thế y' ra x, y"
+      ],
+      [
+        "Đường cong tham số",
+        "dy/dx = g'(t) / f'(t)  (f'(t) ≠ 0)",
+        "Đạo hàm bậc hai d²y/dx² = [d/dt(dy/dx)] / f'(t), KHÔNG lấy g''/f''"
+      ],
+      [
+        "Hàm ngược & arc-",
+        "(f⁻¹)'(x₀) = 1 / f'(f⁻¹(x₀))",
+        "Tính điểm y₀ = f⁻¹(x₀) trước khi thế vào f'; nhớ |x| trong arcsec/arccsc"
+      ]
+    ]
+  }
+}

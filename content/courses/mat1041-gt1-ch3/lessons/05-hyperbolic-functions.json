@@ -1,0 +1,233 @@
+{
+  "id": "05-hyperbolic-functions",
+  "courseId": "mat1041-gt1-ch3",
+  "title": "Bài 5: Hàm Hyperbolic và Hàm Hyperbolic ngược",
+  "summary": "Nắm rõ định nghĩa 6 hàm hyperbolic từ hàm mũ e^{±x}, đồng nhất thức cosh² x - sinh² x = 1, dấu đạo hàm hyperbolic và biểu diễn logarit của các hàm hyperbolic ngược.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Viết chính xác định nghĩa, miền giá trị và đồng nhất thức của sinh x, cosh x, tanh x, coth x, sech x, csch x.",
+    "Tính đúng đạo hàm 6 hàm hyperbolic (phân biệt rõ dấu khác biệt so với hàm lượng giác thường).",
+    "Chứng minh và vận dụng biểu thức logarit cùng đạo hàm của sinh⁻¹ x, cosh⁻¹ x, tanh⁻¹ x và coth⁻¹ x."
+  ],
+  "sections": [
+    {
+      "id": "sec-3-7-hyperbolic-defs",
+      "title": "Định nghĩa, Đồng nhất thức và Đạo hàm Hàm Hyperbolic",
+      "conceptTags": [
+        "Hàm hyperbolic",
+        "sinh cosh tanh",
+        "Dây xích catenary",
+        "Đạo hàm hyperbolic"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-hyp",
+          "type": "definition",
+          "title": "Định nghĩa Hàm Hyperbolic, Đồng nhất thức & Bảng Đạo hàm",
+          "markdown": "- **Định nghĩa từ hàm mũ ($e^{\\pm x}$):**\n\n$$\\sinh x = \\frac{e^x - e^{-x}}{2}, \\qquad \\cosh x = \\frac{e^x + e^{-x}}{2}, \\qquad \\tanh x = \\frac{\\sinh x}{\\cosh x} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$$\n\n  và $\\operatorname{csch} x = \\frac{1}{\\sinh x}$, $\\operatorname{sech} x = \\frac{1}{\\cosh x}$, $\\coth x = \\frac{\\cosh x}{\\sinh x}$. Lưu ý: $\\sinh x$ lẻ, $\\cosh x \\ge 1$ chẵn, $|\\tanh x| < 1$.\n- **Đồng nhất thức chính (đổi dấu trừ ở số hạng thứ hai):**\n\n$$\\cosh^2 x - \\sinh^2 x = 1, \\qquad 1 - \\tanh^2 x = \\operatorname{sech}^2 x, \\qquad \\sinh(2x) = 2\\sinh x\\cosh x$$\n\n- **6 công thức Đạo hàm (lưu ý $(\\cosh x)' = +\\sinh x$ và $(\\operatorname{sech} x)' = -\\operatorname{sech} x\\tanh x$):**\n  + $(\\sinh x)' = \\cosh x$, $\\quad (\\cosh x)' = \\sinh x$, $\\quad (\\tanh x)' = \\operatorname{sech}^2 x$\n  + $(\\operatorname{csch} x)' = -\\operatorname{csch} x\\coth x$, $\\quad (\\operatorname{sech} x)' = -\\operatorname{sech} x\\tanh x$, $\\quad (\\coth x)' = -\\operatorname{csch}^2 x$\n\n<details><summary>Xem chứng minh đạo hàm các hàm hyperbolic từ định nghĩa mũ</summary>\n\nTa có $(\\sinh x)' = \\frac{1}{2}(e^x - (-e^{-x})) = \\frac{e^x + e^{-x}}{2} = \\cosh x$, và $(\\cosh x)' = \\frac{1}{2}(e^x - e^{-x}) = \\sinh x$.\nVới $\\tanh x = \\frac{\\sinh x}{\\cosh x}$: dùng quy tắc thương kết hợp $\\cosh^2 x - \\sinh^2 x = 1$ thu được $\\frac{\\cosh^2 x - \\sinh^2 x}{\\cosh^2 x} = \\operatorname{sech}^2 x$. Các hàm nghịch đảo dùng $\\left(\\frac{1}{u}\\right)' = -\\frac{u'}{u^2}$ nên cả ba đều có dấu âm.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-hyp",
+          "type": "algorithm",
+          "title": "Thuật toán tính giới hạn và đạo hàm hàm hyperbolic",
+          "markdown": "1. **Tính giới hạn khi $x \\to \\pm\\infty$ hay $0^\\pm$:** Thay trực tiếp biểu thức mũ $\\frac{e^x \\pm e^{-x}}{2}$; khi $x \\to +\\infty$ chia tử và mẫu cho $e^x$ (dùng $e^{-2x} \\to 0$); khi $x \\to -\\infty$ chia cho $e^{-x}$ (dùng $e^{2x} \\to 0$).\n2. **Tính đạo hàm hàm hợp hyperbolic:** Áp dụng công thức bảng cho hàm ngoài, giữ nguyên ruột $u(x)$, rồi nhân $u'(x)$.\n3. **Ứng dụng đường dây xích (Gateway Arch / dây điện thoại):** Biết hàm $y = A\\cosh(kx) + B$, hệ số góc tại cột là $y'(x_0) = Ak\\sinh(kx_0)$, còn góc $\\theta$ giữa dây và cột thẳng đứng là $\\theta = \\frac{\\pi}{2} - \\arctan|y'(x_0)|$ (hoặc $\\operatorname{arccot}|y'(x_0)|$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-hyp",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Giới hạn hyperbolic và ứng dụng đường dây xích (catenary)\n\n1. Tính $\\lim_{x \\to +\\infty} \\tanh x$ và $\\lim_{x \\to -\\infty} \\tanh x$ từ định nghĩa hàm mũ.\n2. Một dây điện thoại treo giữa hai cột ở $x = \\pm 7\\text{ m}$ có dạng $y = 20\\cosh\\left(\\frac{x}{20}\\right) - 15$. Tìm hệ số góc tại cột phải $x = 7$ và góc $\\theta$ giữa sợi dây và cột.\n\n💡 **Gợi ý hướng đi:** Ở (1) viết $\\tanh x = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$ rồi chia cả tử và mẫu cho số hạng trội; ở (2) lưu ý góc với phương **ngang** có $\\tan\\alpha = y'(7)$, còn góc với cột thẳng **đứng** là góc phụ $\\theta = 90^\\circ - \\alpha$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:**\n  + Khi $x \\to +\\infty$, chia tử và mẫu cho $e^x$: $\\lim_{x \\to +\\infty}\\frac{1 - e^{-2x}}{1 + e^{-2x}} = \\frac{1 - 0}{1 + 0} = 1$.\n  + Khi $x \\to -\\infty$, chia tử và mẫu cho $e^{-x}$: $\\lim_{x \\to -\\infty}\\frac{e^{2x} - 1}{e^{2x} + 1} = \\frac{0 - 1}{0 + 1} = -1$.\n- **Ý 2:** Đạo hàm $y'(x) = 20\\sinh\\left(\\frac{x}{20}\\right)\\cdot\\frac{1}{20} = \\sinh\\left(\\frac{x}{20}\\right)$.\n  + Hệ số góc tại cột phải $x = 7$: $m = \\sinh(0.35) \\approx 0.3572$.\n  + Góc hợp với phương ngang là $\\alpha = \\arctan(\\sinh 0.35) \\approx 19.65^\\circ$. Vì cột thẳng đứng vuông góc phương ngang nên góc giữa dây và cột là:\n\n$$\\theta = 90^\\circ - \\arctan(\\sinh 0.35) \\approx 70.35^\\circ \\quad (\\approx 1.2278\\text{ rad})$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-hyp",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Chép nhầm dấu của lượng giác sang hyperbolic:** $(\\cosh x)' = +\\sinh x$ (KHÔNG có dấu trừ!), trong khi $(\\operatorname{sech} x)' = -\\operatorname{sech} x\\tanh x$ (CÓ dấu trừ!).\n- **Nhầm đồng nhất thức $\\cosh^2 x + \\sinh^2 x = 1$:** Sai! Đúng phải là $\\cosh^2 x - \\sinh^2 x = 1$ (còn $\\cosh^2 x + \\sinh^2 x = \\cosh 2x$).\n- **Lấy nhầm góc $\\arctan(y')$ làm góc giữa dây và cột đứng:** $\\arctan(y')$ là góc với trục $Ox$ nằm ngang, nên góc với cột đứng phải lấy $90^\\circ - \\arctan(y')$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-hyperbolic-overview",
+          "title": "Đồ thị và Quy tắc Đạo hàm Hàm Hyperbolic",
+          "panels": [
+            {
+              "id": "panel-hyp",
+              "title": "Ba đồ thị cơ bản và đối chiếu dấu đạo hàm với Lượng giác",
+              "caption": "Chuyển đổi trạng thái để thấy sự khác biệt dấu giữa hyperbolic và lượng giác.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"125\" x2=\"325\" y2=\"125\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"196\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <path d=\"M 80 186 Q 150 135 180 125 T 280 54\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 95 45 Q 180 148 265 45\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.3\" stroke-dasharray=\"5 3\"/>\n        <path d=\"M 55 152 Q 145 148 180 125 T 305 98\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.1\"/>\n        <text x=\"275\" y=\"48\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">cosh x ≥ 1</text>\n        <text x=\"284\" y=\"68\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">sinh x</text>\n        <text x=\"278\" y=\"92\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">|tanh x| &lt; 1</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">sinh x (lẻ), cosh x ≥ 1 (chẵn, dây xích catenary), và tanh x tiệm cận ±1</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Góc nhìn",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Đồ thị sinh, cosh, tanh",
+                    "value": "cosh ≥ 1, |tanh|<1",
+                    "badge": "Từ hàm mũ e^{±x}",
+                    "caption": "Hình dáng catenary của cosh x và đường tiệm cận ±1 của tanh x.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"35\" y1=\"125\" x2=\"325\" y2=\"125\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <line x1=\"180\" y1=\"196\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/>\n        <path d=\"M 80 186 Q 150 135 180 125 T 280 54\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/>\n        <path d=\"M 95 45 Q 180 148 265 45\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.3\" stroke-dasharray=\"5 3\"/>\n        <path d=\"M 55 152 Q 145 148 180 125 T 305 98\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.1\"/>\n        <text x=\"275\" y=\"48\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">cosh x ≥ 1</text>\n        <text x=\"284\" y=\"68\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">sinh x</text>\n        <text x=\"278\" y=\"92\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">|tanh x| &lt; 1</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">sinh x (lẻ), cosh x ≥ 1 (chẵn, dây xích catenary), và tanh x tiệm cận ±1</text>\n        </svg>"
+                  },
+                  {
+                    "label": "So sánh dấu với lượng giác",
+                    "value": "(cosh)' = +sinh",
+                    "badge": "Cảnh báo dấu trừ",
+                    "caption": "Nhóm (sinh, cosh, tanh) đều dương khi lấy đạo hàm; nhóm nghịch đảo csch, sech, coth đều âm.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"34\" width=\"304\" height=\"72\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"48\" y=\"60\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">Điểm giống:  (sinh x)' = cosh x ,  (tanh x)' = sech² x</text>\n        <text x=\"48\" y=\"84\" fill=\"var(--svg-text-muted)\" font-size=\"11.5\">cos² + sin² = 1   ↔   cosh² x - sinh² x = 1 (hypebol)</text>\n        <rect x=\"28\" y=\"120\" width=\"304\" height=\"72\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"48\" y=\"146\" fill=\"var(--svg-v)\" font-size=\"12\" font-weight=\"700\">KHÁC DẤU CẦN NHỚ (sinh-cosh khác sin-cos):</text>\n        <text x=\"48\" y=\"170\" fill=\"var(--svg-au)\" font-size=\"11.5\">(cosh x)' = +sinh x  (DƯƠNG!)  |  (sech x)' = -sech x tanh x  (ÂM!)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Ba hàm tanh, coth, sech, csch? Cứ chia thành cặp chính (sinh, cosh) là dấu tự đúng</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mẹo nhớ dấu đạo hàm hyperbolic: 3 hàm đầu (sinh, cosh, tanh) đều DƯƠNG; 3 hàm nghịch đảo (csch, sech, coth) đều ÂM.",
+        "Khi rút gọn (1 + sinh t)/(1 - sinh t), dùng quy tắc thương sẽ xuất hiện 2 cosh t / (1 - sinh t)²."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-7-1",
+          "question": "Tính nhanh $\\lim_{x \\to +\\infty} \\frac{\\sinh x}{e^x}$ và $\\lim_{x \\to 0^+} \\coth x$.",
+          "answerMarkdown": "1) $\\frac{\\sinh x}{e^x} = \\frac{1 - e^{-2x}}{2} \\to \\frac{1}{2}$. 2) Khi $x \\to 0^+$, $\\cosh x \\to 1$ và $\\sinh x \\to 0^+$ nên $\\coth x \\to +\\infty$."
+        },
+        {
+          "id": "ar-3-7-2",
+          "question": "Tính đạo hàm của $g(t) = \\sinh(\\ln t)$ ($t > 0$) bằng cách rút gọn trực tiếp hoặc quy tắc dây chuyền.",
+          "answerMarkdown": "Dây chuyền cho $g'(t) = \\frac{\\cosh(\\ln t)}{t}$; hoặc thay $\\sinh(\\ln t) = \\frac{t - 1/t}{2}$ lấy đạo hàm trực tiếp ra $\\frac{1}{2}(1 + \\frac{1}{t^2})$ (hai biểu thức bằng nhau hoàn toàn!)."
+        }
+      ]
+    },
+    {
+      "id": "sec-3-7-inverse-hyperbolic",
+      "title": "Hàm Hyperbolic ngược và Biểu diễn Logarit",
+      "conceptTags": [
+        "sinh⁻¹ x",
+        "cosh⁻¹ x",
+        "tanh⁻¹ x",
+        "Đạo hàm hyperbolic ngược"
+      ],
+      "blocks": [
+        {
+          "id": "b2-thm-invhyp",
+          "type": "theorem",
+          "title": "Biểu thức Logarit & Bảng Đạo hàm Hyperbolic ngược",
+          "markdown": "- **Biểu diễn tường minh qua Logarit tự nhiên:**\n  + $\\sinh^{-1} x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right) \\quad (x \\in \\mathbb{R})$\n  + $\\cosh^{-1} x = \\ln\\left(x + \\sqrt{x^2 - 1}\\right) \\quad (x \\ge 1, \\text{ chọn nhánh } y \\ge 0)$\n  + $\\tanh^{-1} x = \\frac{1}{2}\\ln\\left(\\frac{1 + x}{1 - x}\\right) \\quad (|x| < 1)$; $\\quad \\coth^{-1} x = \\frac{1}{2}\\ln\\left(\\frac{x + 1}{x - 1}\\right) \\quad (|x| > 1)$\n- **Bảng 6 công thức Đạo hàm Hyperbolic ngược:**\n  + $(\\sinh^{-1} x)' = \\frac{1}{\\sqrt{1 + x^2}}$, $\\qquad (\\cosh^{-1} x)' = \\frac{1}{\\sqrt{x^2 - 1}} \\quad (x > 1)$\n  + $(\\tanh^{-1} x)' = \\frac{1}{1 - x^2} \\quad (|x| < 1)$, $\\qquad (\\coth^{-1} x)' = \\frac{1}{1 - x^2} \\quad (|x| > 1)$\n  + $(\\operatorname{sech}^{-1} x)' = -\\frac{1}{x\\sqrt{1 - x^2}} \\quad (0 < x < 1)$, $\\qquad (\\operatorname{csch}^{-1} x)' = -\\frac{1}{|x|\\sqrt{x^2 + 1}} \\quad (x \\ne 0)$\n\n<details><summary>Xem chứng minh biểu diễn ln và đạo hàm bằng hai cách</summary>\n\n1. **Cách tìm công thức $\\sinh^{-1} x$:** Từ $x = \\frac{e^y - e^{-y}}{2} \\Leftrightarrow (e^y)^2 - 2x(e^y) - 1 = 0$, giải bậc hai theo $e^y > 0$ cho $e^y = x + \\sqrt{x^2+1}$ (loại nghiệm âm $x - \\sqrt{x^2+1} < 0$), suy ra $y = \\ln(x + \\sqrt{x^2+1})$.\n2. **Chứng minh $(\\sinh^{-1} x)'$ (Cách 1 — hàm ngược):** $\\sinh y = x \\Rightarrow (\\cosh y)y' = 1 \\Rightarrow y' = \\frac{1}{\\sqrt{1+\\sinh^2 y}} = \\frac{1}{\\sqrt{1+x^2}}$.\n3. **Cách 2 (lấy đạo hàm trực tiếp biểu thức $\\ln$):** $\\frac{d}{dx}\\ln(x+\\sqrt{x^2+1}) = \\frac{1 + \\frac{x}{\\sqrt{x^2+1}}}{x + \\sqrt{x^2+1}} = \\frac{1}{\\sqrt{x^2+1}}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-invhyp",
+          "type": "algorithm",
+          "title": "Thuật toán đạo hàm hàm hợp hyperbolic ngược",
+          "markdown": "1. Kiểm tra miền xác định của biểu thức ruột $u(x)$ để đảm bảo căn thức và hàm ngược xác định (ví dụ $|u(x)| < 1$ đối với $\\tanh^{-1} u$).\n2. Thay $u(x)$ vào công thức đạo hàm chuẩn và nhân thêm $u'(x)$.\n3. Với hàm có gốc lượng giác như $\\tanh^{-1}(\\sin x)$ hay $\\tanh^{-1}(\\cos x)$, tận dụng ngay đồng nhất thức $1 - \\sin^2 x = \\cos^2 x$ để rút gọn về $\\sec x$ hay $\\csc x$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-invhyp",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Đạo hàm hợp hyperbolic ngược kết hợp lượng giác\n\nTính đạo hàm các hàm số:\n1. $y = \\tanh^{-1}(\\sin x)$ với $-\\frac{\\pi}{2} < x < \\frac{\\pi}{2}$\n2. $f(x) = \\sinh^{-1}(-2x)$ và $g(x) = \\tanh^{-1}(x^3)$ ($|x| < 1$)\n\n💡 **Gợi ý hướng đi:** Ở (1) sau khi viết $\\frac{\\cos x}{1 - \\sin^2 x}$, dùng $1 - \\sin^2 x = \\cos^2 x$; ở (2) lưu ý $(-2x)^2 = 4x^2$ và $(x^3)^2 = x^6$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Vì $|x| < \\frac{\\pi}{2}$ nên $|\\sin x| < 1$ và $\\cos x > 0$:\n\n$$y' = \\frac{1}{1 - \\sin^2 x}\\cdot(\\sin x)' = \\frac{\\cos x}{\\cos^2 x} = \\frac{1}{\\cos x} = \\sec x$$\n\n- **Ý 2:**\n  + $f'(x) = \\frac{1}{\\sqrt{1 + (-2x)^2}}\\cdot(-2) = -\\frac{2}{\\sqrt{1 + 4x^2}}$.\n  + $g'(x) = \\frac{1}{1 - (x^3)^2}\\cdot(3x^2) = \\frac{3x^2}{1 - x^6}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-invhyp",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm công thức $\\tanh^{-1} x$ và $\\arctan x$:** $(\\arctan x)' = \\frac{1}{1 + x^2}$ (dấu CỘNG), còn $(\\tanh^{-1} x)' = \\frac{1}{1 - x^2}$ (dấu TRỪ).\n- **Nhầm dấu bên trong căn của $\\sinh^{-1}$ vs $\\arcsin$:** $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}$, còn $(\\sinh^{-1} x)' = \\frac{1}{\\sqrt{1 + x^2}}$ và $(\\cosh^{-1} x)' = \\frac{1}{\\sqrt{x^2 - 1}}$!\n- **Quên miền xác định khi rút gọn:** $\\tanh^{-1}$ chỉ xác định trên $|x| < 1$ còn $\\coth^{-1}$ trên $|x| > 1$ — dù cùng biểu thức đạo hàm $\\frac{1}{1 - x^2}$ nhưng hai hàm hoàn toàn khác miền.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-inverse-hyperbolic",
+          "title": "Biểu diễn Logarit và Đạo hàm Hyperbolic ngược",
+          "panels": [
+            {
+              "id": "panel-invhyp",
+              "title": "Biểu thức ln tường minh và 6 đạo hàm hyperbolic ngược",
+              "caption": "Chọn thẻ để xem công thức logarit và so sánh miền xác định đạo hàm.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"26\" y=\"30\" width=\"308\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"42\" y=\"57\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">sinh⁻¹ x = ln(x + √(x²+1)),  x ∈ ℝ  ⇒  1 / √(1+x²)</text>\n        <rect x=\"26\" y=\"86\" width=\"308\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"42\" y=\"113\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">cosh⁻¹ x = ln(x + √(x²-1)),  x ≥ 1  ⇒  1 / √(x²-1)</text>\n        <rect x=\"26\" y=\"142\" width=\"308\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"42\" y=\"169\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"700\">tanh⁻¹ x = ½ ln((1+x)/(1-x)),  |x| &lt; 1  ⇒  1 / (1-x²)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Mọi hàm hyperbolic ngược đều giải ra được công thức logarit tường minh!</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Nhóm công thức",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Biểu diễn Logarit",
+                    "value": "Giải bậc 2 theo e^y",
+                    "badge": "3 công thức chính",
+                    "caption": "sinh⁻¹, cosh⁻¹ (x≥1), tanh⁻¹ (|x|<1) biểu diễn trực tiếp qua ln.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"26\" y=\"30\" width=\"308\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"42\" y=\"57\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">sinh⁻¹ x = ln(x + √(x²+1)),  x ∈ ℝ  ⇒  1 / √(1+x²)</text>\n        <rect x=\"26\" y=\"86\" width=\"308\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"42\" y=\"113\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">cosh⁻¹ x = ln(x + √(x²-1)),  x ≥ 1  ⇒  1 / √(x²-1)</text>\n        <rect x=\"26\" y=\"142\" width=\"308\" height=\"44\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"42\" y=\"169\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"700\">tanh⁻¹ x = ½ ln((1+x)/(1-x)),  |x| &lt; 1  ⇒  1 / (1-x²)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Mọi hàm hyperbolic ngược đều giải ra được công thức logarit tường minh!</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Đạo hàm & Miền hợp lệ",
+                    "value": "|x|<1 vs |x|>1",
+                    "badge": "So sánh tanh⁻¹ & coth⁻¹",
+                    "caption": "tanh⁻¹ và coth⁻¹ có cùng biểu thức đạo hàm nhưng hoạt động trên hai miền rời nhau.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"26\" y=\"42\" width=\"308\" height=\"58\" rx=\"9\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"42\" y=\"67\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"700\">(tanh⁻¹ x)' = 1/(1 - x²)  trên |x| &lt; 1</text>\n        <text x=\"42\" y=\"88\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">(coth⁻¹ x)' = 1/(1 - x²)  trên |x| &gt; 1 (khác miền xác định!)</text>\n        <rect x=\"26\" y=\"118\" width=\"308\" height=\"58\" rx=\"9\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"42\" y=\"143\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"700\">(csch⁻¹ x)' = -1 / (|x|√(x²+1))</text>\n        <text x=\"42\" y=\"164\" fill=\"var(--svg-text-muted)\" font-size=\"11.5\">(sech⁻¹ x)' = -1 / (x√(1-x²))  với 0 &lt; x &lt; 1</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Phân biệt tanh⁻¹ (x ∈ (-1, 1)) và coth⁻¹ (|x| > 1) dù cùng công thức 1/(1-x²)</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mẹo kiểm tra nhanh đạo hàm của biểu thức ln: nếu lỡ quên công thức (cosh^{-1} x)' chỉ cần đạo hàm nhanh ln(x + √(x²-1)) trong 10 giây!",
+        "Khi rút gọn (tanh^{-1} u)' và xuất hiện |cos x| từ √(cos² x), hãy kiểm tra khoảng góc x đề cho để bỏ trị tuyệt đối đúng dấu."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-7-3",
+          "question": "Tại sao khi chứng minh $\\cosh^{-1} x = \\ln(x + \\sqrt{x^2 - 1})$ ta lại phải loại nghiệm $e^y = x - \\sqrt{x^2 - 1}$?",
+          "answerMarkdown": "Vì để $\\cosh y$ khả nghịch ta quy ước nhánh $y \\ge 0 \\implies e^y \\ge 1$, trong khi với $x \\ge 1$ thì $x - \\sqrt{x^2-1} = \\frac{1}{x+\\sqrt{x^2-1}} \\le 1$ (nhỏ hơn $1$ khi $x > 1$)."
+        },
+        {
+          "id": "ar-3-7-4",
+          "question": "Tính đạo hàm của $y = \\tanh^{-1}(\\cos x)$ với $0 < x < \\pi$.",
+          "answerMarkdown": "$y' = \\frac{-\\sin x}{1 - \\cos^2 x} = \\frac{-\\sin x}{\\sin^2 x} = -\\csc x$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Đối chiếu Hàm Lượng giác và Hàm Hyperbolic",
+    "columns": [
+      "Đặc điểm",
+      "Hàm Lượng giác & Ngược",
+      "Hàm Hyperbolic & Ngược"
+    ],
+    "rows": [
+      [
+        "Đồng nhất thức nền",
+        "cos² x + sin² x = 1",
+        "cosh² x - sinh² x = 1"
+      ],
+      [
+        "Đạo hàm cơ bản",
+        "(cos x)' = -sin x,  (sech không có, sec' = +sec tan)",
+        "(cosh x)' = +sinh x,  (sech x)' = -sech x tanh x"
+      ],
+      [
+        "Đạo hàm hàm ngược",
+        "(arcsin x)' = 1/√(1-x²), (arctan x)' = 1/(1+x²)",
+        "(sinh⁻¹ x)' = 1/√(1+x²), (tanh⁻¹ x)' = 1/(1-x²)"
+      ]
+    ]
+  }
+}

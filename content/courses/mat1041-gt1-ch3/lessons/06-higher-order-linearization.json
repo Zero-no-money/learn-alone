@@ -1,0 +1,232 @@
+{
+  "id": "06-higher-order-linearization",
+  "courseId": "mat1041-gt1-ch3",
+  "title": "Bài 6: Đạo hàm Bậc cao, Công thức Leibniz và Xấp xỉ Tuyến tính",
+  "summary": "Tính đạo hàm cấp n bằng công thức mẫu và quy tắc Leibniz cho tích, hiểu ý nghĩa vật lý bậc cao, đồng thời nắm chắc tuyến tính hóa L(x) và phân biệt vi phân dy với số gia thật Δy.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Viết chính xác đạo hàm cấp n của x^k, e^{kx}, sin(ax), cos(ax) và 1/(ax+b), ln x.",
+    "Vận dụng Công thức Leibniz tính nhanh đạo hàm cấp cao của tích dạng P(x) · g(x) với P(x) là đa thức.",
+    "Tìm tuyến tính hóa L(x), phân biệt dy với Δy, dự đoán ước lượng thừa/thiếu và ước lượng sai số tương đối."
+  ],
+  "sections": [
+    {
+      "id": "sec-3-8-higher-order-leibniz",
+      "title": "Đạo hàm Bậc cao, 4 Mẫu Cấp n và Công thức Leibniz",
+      "conceptTags": [
+        "Đạo hàm bậc cao",
+        "Đạo hàm cấp n",
+        "Công thức Leibniz"
+      ],
+      "blocks": [
+        {
+          "id": "b1-def-leibniz",
+          "type": "theorem",
+          "title": "Định nghĩa Đệ quy, 4 Mẫu Cấp n và Công thức Leibniz",
+          "markdown": "- **Định nghĩa đệ quy:** $f^{(0)}(x) = f(x)$, và với $n \\ge 1$, $f^{(n)}(x) = \\frac{d}{dx}\\big[f^{(n-1)}(x)\\big]$. Trong vật lý, với $s(t)$ là tọa độ: $s'(t) = v(t)$ (vận tốc), $s''(t) = a(t)$ (gia tốc), $s'''(t)$ là độ giật (jerk).\n- **4 công thức đạo hàm cấp $n$ thường dùng nhất:**\n  + $(e^{kx})^{(n)} = k^n e^{kx}$; $\\qquad (\\sin x)^{(n)} = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$; $\\quad (\\cos x)^{(n)} = \\cos\\left(x + \\frac{n\\pi}{2}\\right)$\n  + $\\left(\\frac{1}{x}\\right)^{(n)} = \\frac{(-1)^n n!}{x^{n+1}}$; $\\qquad (\\ln x)^{(n)} = \\frac{(-1)^{n-1}(n-1)!}{x^n} \\quad (n \\ge 1)$\n- **Công thức Leibniz (đạo hàm cấp $n$ của tích $u \\cdot v$):**\n\n$$(uv)^{(n)} = \\sum_{k=0}^{n} \\binom{n}{k} u^{(k)} v^{(n-k)}$$\n\n<details><summary>Xem chứng minh Công thức Leibniz bằng quy nạp và nhận xét về đa thức bậc m</summary>\n\nVới $n = 1$, công thức cho $\\binom{1}{0}u v' + \\binom{1}{1}u' v = u v' + u' v$, đúng là quy tắc tích. Giả sử đúng tới cấp $n$, lấy đạo hàm lần nữa từng số hạng và gộp các số hạng chứa $u^{(j)}v^{(n+1-j)}$ dùng đồng nhất thức Pascal $\\binom{n}{j-1} + \\binom{n}{j} = \\binom{n+1}{j}$ thu ngay được công thức cấp $n + 1$.\nĐặc biệt, nếu $P(x)$ là đa thức bậc $m$, thì $P^{(k)}(x) = 0$ với mọi $k > m$, nên tổng Leibniz cắt ngắn chỉ còn $m + 1$ số hạng đầu!\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-algo-leibniz",
+          "type": "algorithm",
+          "title": "Thuật toán tính đạo hàm cấp cao của tích bằng Leibniz",
+          "markdown": "1. **Chọn biến đặt khôn ngoan:** Đặt **$u$ là thừa số đa thức bậc thấp** (như $x^2$, $x^8$...), và đặt **$v$ là thừa số dễ lấy đạo hàm cấp cao** ($e^{kx}$, $\\sin ax$, $\\ln x$).\n2. Tính riêng các đạo hàm $u^{(0)}, u^{(1)}, \\dots, u^{(m)}$ cho tới bậc cuối cùng khác $0$, và viết công thức $v^{(n-k)}$.\n3. Lắp vào tổng $\\sum_{k=0}^{m} \\binom{n}{k} u^{(k)} v^{(n-k)}$ và rút gọn thừa số chung (đặc biệt lưu ý trường hợp đặc biệt như $(x^8 \\ln x)^{(9)}$!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-ex-leibniz",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng Công thức Leibniz và mẹo triệt tiêu đa thức bậc thấp\n\n1. Tính đạo hàm cấp $10$ của $y = x^2 e^{3x}$.\n2. Tính $\\frac{d^9}{dx^9}(x^8 \\ln x)$ ($x > 0$).\n\n💡 **Gợi ý hướng đi:** Ở (1) đặt $u = x^2$ nên tổng chỉ còn $k = 0, 1, 2$; ở (2) đặt $u = x^8, v = \\ln x$ trong công thức Leibniz để mọi đạo hàm bậc từ $9$ trở lên của $u$ triệt tiêu, rồi rút gọn tổng hệ số nhị thức.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Đặt $u = x^2$ ($u' = 2x, u'' = 2, u^{(k)} = 0$ với $k \\ge 3$) và $v = e^{3x}$ ($v^{(m)} = 3^m e^{3x}$). Áp dụng Leibniz cho $n = 10$:\n\n$$y^{(10)} = \\binom{10}{0} x^2 (3^{10}e^{3x}) + \\binom{10}{1}(2x)(3^9 e^{3x}) + \\binom{10}{2}(2)(3^8 e^{3x})$$\n\n  Đặt $3^8 e^{3x}$ làm nhân tử chung ($\\binom{10}{2} = 45$):\n\n$$y^{(10)} = 3^8 e^{3x}(9x^2 + 60x + 90)$$\n\n- **Ý 2:** Đặt $u = x^8$, $v = \\ln x$, áp dụng Leibniz với $n = 9$ (mọi $k \\ge 9$ có $u^{(k)} = 0$, nên $k$ chạy từ $0$ đến $8$ và $9 - k \\ge 1$):\n\n$$\\frac{d^9}{dx^9}(x^8\\ln x) = \\sum_{k=0}^{8} \\binom{9}{k} \\frac{8!}{(8-k)!} x^{8-k} \\cdot \\frac{(-1)^{8-k}(8-k)!}{x^{9-k}} = \\frac{8!}{x} \\sum_{k=0}^{8} \\binom{9}{k}(-1)^{8-k}$$\n\n  Nhờ khai triển nhị thức Newton $0 = (1 - 1)^9 = \\sum_{k=0}^{8}\\binom{9}{k}(-1)^{9-k} + \\binom{9}{9} = -\\sum_{k=0}^{8}\\binom{9}{k}(-1)^{8-k} + 1$, suy ra tổng $\\sum_{k=0}^8 \\binom{9}{k}(-1)^{8-k} = 1$, nên:\n\n$$\\frac{d^9}{dx^9}(x^8\\ln x) = \\frac{8!}{x} = \\frac{40320}{x}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b1-pitfall-leibniz",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm công thức $(\\ln x)^{(n)}$ với $\\left(\\frac{1}{x}\\right)^{(n)}$:** $(1/x)' = -1/x^2$ có lũy thừa bậc $n+1$ và $(-1)^n n!$; còn $(\\ln x)^{(n)}$ là đạo hàm cấp $n-1$ của $1/x$ nên chỉ có $(n-1)!$, lũy thừa $x^n$ và dấu $(-1)^{n-1}$!\n- **Quên đặt $u$ là đa thức trong Leibniz:** Nếu đặt $u = e^{3x}, v = x^2$, tổng viết thành $11$ số hạng rất dễ nhầm thay vì đặt $u = x^2$ chỉ mất $3$ số hạng.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-higher-leibniz",
+          "title": "Các mẫu Đạo hàm cấp n và Công thức Leibniz",
+          "panels": [
+            {
+              "id": "panel-leibniz",
+              "title": "Công thức Leibniz (u·v)^(n) và 4 mẫu cấp n kinh điển",
+              "caption": "Chuyển đổi để xem cách rút gọn Leibniz khi có đa thức và bảng 4 mẫu cấp n.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"26\" y=\"34\" width=\"308\" height=\"54\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"50\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"13\" font-weight=\"700\">(u·v)^(n) = Σ_{k=0}^n C(n, k) · u^(k) · v^(n-k)</text>\n        <rect x=\"26\" y=\"104\" width=\"308\" height=\"82\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"42\" y=\"130\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">Mẹo đặt u là ĐA THỨC bậc m (ví dụ u = x², v = e^{3x}):</text>\n        <text x=\"42\" y=\"154\" fill=\"var(--svg-text-muted)\" font-size=\"11.5\">Vì u^(k) = 0 với mọi k ≥ m+1, tổng chỉ còn đúng m+1 số hạng!</text>\n        <text x=\"42\" y=\"174\" fill=\"var(--svg-v)\" font-size=\"11.5\">Thử y=(x²e^{3x}) ⇒ y^(10) = C(10,0)x²(e^{3x})^(10) + C(10,1)(2x)(...) + C(10,2)(2)(...)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Công thức Leibniz giống hệt nhị thức Newton (thay lũy thừa bằng cấp đạo hàm)</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Nội dung",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Quy tắc Leibniz",
+                    "value": "Chọn u = đa thức",
+                    "badge": "Tổng hữu hạn",
+                    "caption": "Luôn đặt thừa số đa thức bậc thấp làm u để dãy đạo hàm sớm bằng 0.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"26\" y=\"34\" width=\"308\" height=\"54\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"50\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"13\" font-weight=\"700\">(u·v)^(n) = Σ_{k=0}^n C(n, k) · u^(k) · v^(n-k)</text>\n        <rect x=\"26\" y=\"104\" width=\"308\" height=\"82\" rx=\"10\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"42\" y=\"130\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">Mẹo đặt u là ĐA THỨC bậc m (ví dụ u = x², v = e^{3x}):</text>\n        <text x=\"42\" y=\"154\" fill=\"var(--svg-text-muted)\" font-size=\"11.5\">Vì u^(k) = 0 với mọi k ≥ m+1, tổng chỉ còn đúng m+1 số hạng!</text>\n        <text x=\"42\" y=\"174\" fill=\"var(--svg-v)\" font-size=\"11.5\">Thử y=(x²e^{3x}) ⇒ y^(10) = C(10,0)x²(e^{3x})^(10) + C(10,1)(2x)(...) + C(10,2)(2)(...)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Công thức Leibniz giống hệt nhị thức Newton (thay lũy thừa bằng cấp đạo hàm)</text>\n        </svg>"
+                  },
+                  {
+                    "label": "4 mẫu cấp n chuẩn",
+                    "value": "e^{kx}, sin, 1/x, ln",
+                    "badge": "Ghi nhớ nhanh",
+                    "caption": "Chú ý chỉ số n! hay (n-1)! và dấu xen kẽ (-1)^n hay (-1)^{n-1}.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <rect x=\"28\" y=\"34\" width=\"304\" height=\"36\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\"/>\n        <text x=\"46\" y=\"57\" fill=\"var(--svg-u)\" font-size=\"11.5\" font-weight=\"600\">(e^{kx})^(n) = k^n e^{kx}   |   (sin x)^(n) = sin(x + nπ/2)</text>\n        <rect x=\"28\" y=\"84\" width=\"304\" height=\"36\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\"/>\n        <text x=\"46\" y=\"107\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"600\">(1 / (ax+b))^(n) = (-1)^n a^n n! / (ax+b)^{n+1}</text>\n        <rect x=\"28\" y=\"134\" width=\"304\" height=\"36\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\"/>\n        <text x=\"46\" y=\"157\" fill=\"var(--svg-v)\" font-size=\"11.5\" font-weight=\"600\">(ln x)^(n) = (-1)^{n-1} (n-1)! / x^n   (n ≥ 1)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">4 mẫu đạo hàm cấp n cần thuộc để áp dụng nhanh hoặc kết hợp với Leibniz</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Mẹo chứng minh đẳng thức dạng d/dx(sin^n x cos nx) = n sin^{n-1} x cos(n+1)x: dùng quy tắc tích rồi nhóm sin^{n-1} x với công thức cos(a+b) = cos a cos b - sin a sin b.",
+        "Khi thử y = e^{-2x} cos 3x thỏa phương trình vi phân cấp 2 (y'' + 4y' + 13y = 0), tách riêng hệ số của e^{-2x}cos 3x và e^{-2x}sin 3x để kiểm cả hai đều bằng 0."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-8-1",
+          "question": "Tìm công thức tổng quát cho $f^{(n)}(x)$ ($n \\ge 1$) với $f(x) = \\ln(x - 1)$ ($x > 1$).",
+          "answerMarkdown": "$f^{(n)}(x) = \\frac{(-1)^{n-1}(n-1)!}{(x-1)^n}$."
+        },
+        {
+          "id": "ar-3-8-2",
+          "question": "Tìm đạo hàm cấp $n$ của $f(x) = \\sin x$ theo công thức pha dịch chuyển.",
+          "answerMarkdown": "$f^{(n)}(x) = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$ (kiểm nhanh $n=1$ ra $\\sin(x+\\pi/2)=\\cos x$, $n=2$ ra $\\sin(x+\\pi)=-\\sin x$)."
+        }
+      ]
+    },
+    {
+      "id": "sec-3-9-linearization-differentials",
+      "title": "Tuyến tính hóa, Vi phân dy và Ước lượng Sai số",
+      "conceptTags": [
+        "Tuyến tính hóa",
+        "Vi phân dy",
+        "Số gia thực Δy",
+        "Sai số tương đối"
+      ],
+      "blocks": [
+        {
+          "id": "b2-def-lin",
+          "type": "definition",
+          "title": "Hàm Tuyến tính hóa L(x), Vi phân dy và Độ thay đổi thực Δy",
+          "markdown": "- **Tuyến tính hóa của $f$ tại $a$:** Chính là đường tiếp tuyến tại $(a, f(a))$ dùng để xấp xỉ $f(x)$ khi $x$ gần $a$:\n\n$$L(x) = f(a) + f'(a)(x - a), \\qquad f(x) \\approx L(x)$$\n\n- **Vi phân và Số gia thực (Differential vs. Increment):** Với biến độc lập $dx = \\Delta x$:\n  + **Vi phân $dy$ (di chuyển dọc đường tiếp tuyến):** $dy = f'(x)\\,dx$.\n  + **Số gia thực $\\Delta y$ (di chuyển dọc đồ thị đường cong):** $\\Delta y = f(x + \\Delta x) - f(x)$.\n  + Khi $\\Delta x$ nhỏ, $\\Delta y \\approx dy$, hay $f(a + dx) \\approx f(a) + f'(a)\\,dx$.\n- **Xấp xỉ góc nhỏ chuẩn (gần $x = 0$, đo bằng radian):** $\\sin x \\approx x$, $\\tan x \\approx x$, $e^x \\approx 1+x$, $\\ln(1+x) \\approx x$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-algo-lin",
+          "type": "algorithm",
+          "title": "Thuật toán xấp xỉ bằng vi phân & ước lượng sai số đo lường",
+          "markdown": "1. **Xấp xỉ một giá trị số (ví dụ $\\sqrt[4]{80.6}$ hay $\\sqrt{3.98}$):** Chọn hàm $f(x)$ và mốc đẹp $a$ lân cận sao cho tính nhẩm được $f(a), f'(a)$ (ví dụ $a = 81$ cho $\\sqrt[4]{80.6}$). Lập $L(x)$ hoặc dùng $f(a+dx) \\approx f(a) + f'(a)dx$.\n2. **Đánh giá lớn hơn (overestimate) hay nhỏ hơn (underestimate):** Xét dấu $f''(a)$: nếu $f'' < 0$ (lõm xuống) thì tiếp tuyến nằm **trên** đồ thị $\\implies$ xấp xỉ lớn hơn thật; nếu $f'' > 0$ (lõm lên) $\\implies$ xấp xỉ nhỏ hơn thật.\n3. **Ước lượng sai số đo lường (như thể tích $V$, cạnh huyền $c$):** Tính vi phân tối đa $|dQ| = |Q'(x)|\\,|dx|$; **sai số tương đối** là $\\left|\\frac{dQ}{Q}\\right|$ và nhân $100\\%$ để ra phần trăm sai số.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-ex-lin",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Xấp xỉ căn, so sánh $\\Delta y$ với $dy$ và ước lượng sai số lượng giác\n\n1. Tìm tuyến tính hóa của $f(x) = \\sqrt{x + 3}$ tại $a = 1$ để xấp xỉ $\\sqrt{3.98}$ và $\\sqrt{4.05}$, đồng thời cho biết ước lượng là thừa hay thiếu.\n2. Một tam giác vuông có cạnh góc vuông $20\\text{ cm}$ và góc đối diện đo là $30^\\circ$ với sai số $\\pm 1^\\circ$. Dùng vi phân ước lượng sai số cạnh huyền và phần trăm sai số.\n\n💡 **Gợi ý hướng đi:** Ở (1) so sánh tại $a=1$ tương ứng với $x = 0.98$ và $1.05$; ở (2) **bắt buộc đổi $\\pm 1^\\circ = \\pm\\frac{\\pi}{180}\\text{ rad}$** trước khi tính $dc = c'(\\theta)\\,d\\theta$!\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Ta có $f(1) = 2$, $f'(x) = \\frac{1}{2\\sqrt{x+3}} \\Rightarrow f'(1) = \\frac{1}{4}$.\n  Tuyến tính hóa: $L(x) = 2 + \\frac{1}{4}(x - 1) = \\frac{7}{4} + \\frac{x}{4}$.\n  + $\\sqrt{3.98} = f(0.98) \\approx L(0.98) = 1.995$.\n  + $\\sqrt{4.05} = f(1.05) \\approx L(1.05) = 2.0125$.\n  Vì $f''(x) = -\\frac{1}{4}(x+3)^{-3/2} < 0$, đồ thị lõm xuống và tiếp tuyến nằm phía trên đồ thị $\\implies$ cả hai xấp xỉ đều **lớn hơn giá trị thật (overestimate)**.\n- **Ý 2:** Gọi cạnh huyền là $c(\\theta) = \\frac{20}{\\sin\\theta} = 20\\csc\\theta$.\n  Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$: $c(\\pi/6) = \\frac{20}{1/2} = 40\\text{ cm}$, và $|d\\theta| = 1^\\circ = \\frac{\\pi}{180}\\text{ rad}$.\n  Đạo hàm: $c'(\\theta) = -20\\csc\\theta\\cot\\theta \\Rightarrow |dc| = 20\\csc(\\pi/6)\\cot(\\pi/6)\\,|d\\theta| = 20(2)(\\sqrt{3})\\cdot\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$.\n  **Phần trăm sai số:** $\\frac{|dc|}{c} \\times 100\\% = \\frac{2\\sqrt{3}\\pi / 9}{40} \\times 100\\% = \\frac{\\sqrt{3}\\pi}{180} \\times 100\\% \\approx 3.02\\%$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b2-pitfall-lin",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên đổi sai số góc $d\\theta$ từ Độ sang Radian:** Thay thẳng $d\\theta = \\pm 1$ thay vì $\\pm\\frac{\\pi}{180}$ sẽ làm sai số vọt lên gấp $57.3$ lần!\n- **Nhầm giá trị $x$ với $x+3$ khi thế vào $L(x)$:** Với $f(x) = \\sqrt{x+3}$, để xấp xỉ $\\sqrt{3.98}$ phải chọn $x = 0.98$ (chứ không phải $x = 3.98$!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-linearization-diff",
+          "title": "Phân biệt dy với Δy và Xấp xỉ Tuyến tính",
+          "panels": [
+            {
+              "id": "panel-diff",
+              "title": "So sánh số gia tiếp tuyến dy với số gia thật Δy",
+              "caption": "Kéo thanh trượt để phân biệt dy vs Δy và cách nhận biết ước lượng thừa/thiếu.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"325\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"65\" y1=\"194\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 80 165 Q 175 135 280 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"85\" y1=\"168\" x2=\"275\" y2=\"78\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"145\" y1=\"140\" x2=\"245\" y2=\"140\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"245\" y1=\"140\" x2=\"245\" y2=\"72\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/>\n        <circle cx=\"145\" cy=\"140\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"245\" cy=\"92\" r=\"4\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"245\" cy=\"72\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <text x=\"172\" y=\"154\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">dx = Δx</text>\n        <text x=\"252\" y=\"120\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">dy (tiếp tuyến)</text>\n        <text x=\"252\" y=\"84\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">Δy (đường cong)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">dy = f'(x)dx đi theo tiếp tuyến; Δy = f(x+Δx)-f(x) đi theo đường cong thật</text>\n        </svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Phân tích tiếp tuyến",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Hình học dy vs Δy",
+                    "value": "dy = f'(x)dx",
+                    "badge": "Sai số RQ = Δy - dy",
+                    "caption": "dy đo biến thiên dọc đường tiếp tuyến; Δy đo biến thiên thật của đường cong.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"180\" x2=\"325\" y2=\"180\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <line x1=\"65\" y1=\"194\" x2=\"65\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 80 165 Q 175 135 280 42\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"85\" y1=\"168\" x2=\"275\" y2=\"78\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <line x1=\"145\" y1=\"140\" x2=\"245\" y2=\"140\" stroke=\"var(--svg-text-muted)\" stroke-dasharray=\"3 3\"/>\n        <line x1=\"245\" y1=\"140\" x2=\"245\" y2=\"72\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/>\n        <circle cx=\"145\" cy=\"140\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"245\" cy=\"92\" r=\"4\" fill=\"var(--svg-au)\"/>\n        <circle cx=\"245\" cy=\"72\" r=\"4\" fill=\"var(--svg-u)\"/>\n        <text x=\"172\" y=\"154\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">dx = Δx</text>\n        <text x=\"252\" y=\"120\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">dy (tiếp tuyến)</text>\n        <text x=\"252\" y=\"84\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">Δy (đường cong)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">dy = f'(x)dx đi theo tiếp tuyến; Δy = f(x+Δx)-f(x) đi theo đường cong thật</text>\n        </svg>"
+                  },
+                  {
+                    "label": "Ước lượng thừa / thiếu",
+                    "value": "Dựa vào dấu f''",
+                    "badge": "Over vs Under",
+                    "caption": "Đồ thị lõm xuống (f''<0) làm tiếp tuyến nằm trên → xấp xỉ lớn hơn giá trị thật.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n        <rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.25\"/>\n        <line x1=\"40\" y1=\"175\" x2=\"325\" y2=\"175\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/>\n        <path d=\"M 85 162 Q 145 78 285 68\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/>\n        <line x1=\"75\" y1=\"115\" x2=\"295\" y2=\"48\" stroke=\"var(--svg-au)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n        <circle cx=\"170\" cy=\"91\" r=\"4.5\" fill=\"var(--svg-au)\"/>\n        <text x=\"125\" y=\"45\" fill=\"var(--svg-au)\" font-size=\"11.5\" font-weight=\"700\">Lõm xuống (f'' &lt; 0) ⇒ Tiếp tuyến nằm TRÊN ⇒ Overestimate</text>\n        <text x=\"115\" y=\"142\" fill=\"var(--svg-u)\" font-size=\"11\">Ví dụ y = √(x+3) (f'' &lt; 0): L(x) &gt; f(x)</text>\n        <text x=\"26\" y=\"216\" fill=\"var(--svg-text-muted)\" font-size=\"10.5\">Ngược lại khi lõm lên (f'' > 0), tiếp tuyến nằm DƯỚI đồ thị (Underestimate)</text>\n        </svg>"
+                  }
+                ]
+              }
+            }
+          ],
+          "kind": "svg",
+          "sourceType": "slide"
+        }
+      ],
+      "examTips": [
+        "Gặp đề ước lượng sai số tương đối cho hình cầu V = (4/3)πr^3: nhớ nhanh quy tắc lũy thừa |dV/V| = 3 |dr/r|.",
+        "Khi so sánh Δy và dy bằng máy tính, Δy luôn cần độ chính xác 5–6 chữ số thập phân để thấy phần sai lệch nhỏ |Δy - dy|."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-3-9-1",
+          "question": "Tìm tuyến tính hóa của $f(x) = x^3 - x^2 + 3$ tại $a = -2$.",
+          "answerMarkdown": "$f(-2) = -8 - 4 + 3 = -9$; $f'(x) = 3x^2 - 2x \\Rightarrow f'(-2) = 12 + 4 = 16$. Vậy $L(x) = -9 + 16(x + 2) = 16x + 23$."
+        },
+        {
+          "id": "ar-3-9-2",
+          "question": "Sử dụng vi phân từ $f(x) = x^{1/4}$ tại $a = 81$ để ước lượng $\\sqrt[4]{80.6}$.",
+          "answerMarkdown": "$f(81)=3$, $f'(81) = \\frac{1}{4(27)} = \\frac{1}{108}$, $dx = -0.4 \\implies \\sqrt[4]{80.6} \\approx 3 - \\frac{0.4}{108} \\approx 2.996296$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Tổng hợp Đạo hàm Bậc cao và Xấp xỉ Tuyến tính",
+    "columns": [
+      "Khái niệm",
+      "Công thức chuẩn",
+      "Ứng dụng & Điểm lưu ý"
+    ],
+    "rows": [
+      [
+        "Công thức Leibniz",
+        "(uv)^(n) = Σ C(n, k) u^(k) v^(n-k)",
+        "Đặt thừa số đa thức bậc thấp làm u để cắt cụt tổng"
+      ],
+      [
+        "Tuyến tính hóa L(x)",
+        "L(x) = f(a) + f'(a)(x - a)",
+        "Overestimate nếu f'' < 0; Underestimate nếu f'' > 0"
+      ],
+      [
+        "Vi phân dy vs Số gia Δy",
+        "dy = f'(x)dx  vs  Δy = f(x+Δx)-f(x)",
+        "Đổi mọi góc dθ từ độ sang radian trước khi thay vào dy"
+      ]
+    ]
+  }
+}
