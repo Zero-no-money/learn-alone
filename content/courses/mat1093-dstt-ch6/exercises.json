@@ -1,0 +1,992 @@
+{
+  "subjectId": "dai-so-tuyen-tinh",
+  "chapterId": "mat1093-dstt-ch6",
+  "exercises": [
+    {
+      "id": "dstt-ch6-p1-q1",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 1: Độ dài, vector cùng hướng và ngược hướng trong R^n",
+      "problem": "Tìm độ dài, một vector cùng hướng, một vector ngược hướng của các vector sau:\n\n- **(a)** $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ 0 \\\\ -4 \\\\ 5 \\end{bmatrix}$\n- **(b)** $\\mathbf{v} = \\begin{bmatrix} 1 \\\\ -3 \\\\ -5 \\\\ 6 \\\\ 2 \\end{bmatrix}$",
+      "hint": "Độ dài $\\|\\mathbf{v}\\| = \\sqrt{\\sum v_i^2}$. Vector đơn vị cùng hướng là $\\frac{1}{\\|\\mathbf{v}\\|}\\mathbf{v}$, ngược hướng là $-\\frac{1}{\\|\\mathbf{v}\\|}\\mathbf{v}$ (hoặc $-\\mathbf{v}$).",
+      "solution": "**(a)**\n- Độ dài: $\\|\\mathbf{v}\\| = \\sqrt{2^2 + 0^2 + (-4)^2 + 5^2} = \\sqrt{4 + 16 + 25} = \\sqrt{45} = 3\\sqrt{5}$.\n- Một vector đơn vị cùng hướng: $\\mathbf{u}_+ = \\frac{\\mathbf{v}}{\\|\\mathbf{v}\\|} = \\frac{1}{3\\sqrt{5}}\\begin{bmatrix} 2 \\\\ 0 \\\\ -4 \\\\ 5 \\end{bmatrix}$ (hoặc $2\\mathbf{v}$).\n- Một vector ngược hướng: $-\\mathbf{v} = \\begin{bmatrix} -2 \\\\ 0 \\\\ 4 \\\\ -5 \\end{bmatrix}$ (đơn vị ngược hướng: $-\\frac{1}{3\\sqrt{5}}\\mathbf{v}$).\n\n**(b)**\n- Độ dài: $\\|\\mathbf{v}\\| = \\sqrt{1^2 + (-3)^2 + (-5)^2 + 6^2 + 2^2} = \\sqrt{1 + 9 + 25 + 36 + 4} = \\sqrt{75} = 5\\sqrt{3}$.\n- Một vector đơn vị cùng hướng: $\\frac{1}{5\\sqrt{3}}\\begin{bmatrix} 1 \\\\ -3 \\\\ -5 \\\\ 6 \\\\ 2 \\end{bmatrix}$.\n- Một vector ngược hướng: $-\\mathbf{v} = \\begin{bmatrix} -1 \\\\ 3 \\\\ 5 \\\\ -6 \\\\ -2 \\end{bmatrix}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "chuẩn Euclid",
+        "vector đơn vị"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q2",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 2: Co giãn vector theo hướng và độ dài cho trước",
+      "problem": "Cho $\\mathbf{v} = \\begin{bmatrix} 8 \\\\ 8 \\\\ 6 \\end{bmatrix}$. Tìm $\\mathbf{u}$ sao cho:\n\n- **(a)** $\\mathbf{u}$ cùng hướng với $\\mathbf{v}$ và có độ dài gấp đôi;\n- **(b)** $\\mathbf{u}$ ngược hướng với $\\mathbf{v}$ và có độ dài bằng một nửa.",
+      "hint": "Vector cùng hướng và dài gấp $2$ lần là $2\\mathbf{v}$; ngược hướng và dài bằng một nửa là $-\\frac{1}{2}\\mathbf{v}$.",
+      "solution": "**(a)** $\\mathbf{u} = 2\\mathbf{v} = \\begin{bmatrix} 16 \\\\ 16 \\\\ 12 \\end{bmatrix}$ (khi đó $\\|\\mathbf{u}\\| = 2\\|\\mathbf{v}\\| = 2\\sqrt{164} = 4\\sqrt{41}$).\n\n**(b)** $\\mathbf{u} = -\\frac{1}{2}\\mathbf{v} = \\begin{bmatrix} -4 \\\\ -4 \\\\ -3 \\end{bmatrix}$ (khi đó $\\|\\mathbf{u}\\| = \\frac{1}{2}\\|\\mathbf{v}\\| = \\sqrt{41}$).",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "chuẩn Euclid",
+        "cùng hướng"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q3",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 3: Khoảng cách và tích vô hướng Euclid",
+      "problem": "Tìm khoảng cách và tích vô hướng giữa các vector sau:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 2 \\\\ -4 \\\\ 3 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 5 \\\\ 1 \\\\ 2 \\\\ 3 \\end{bmatrix}$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ -3 \\\\ -5 \\\\ 4 \\\\ 2 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ -1 \\\\ -2 \\\\ 3 \\\\ 1 \\end{bmatrix}$\n- **(c)** $\\mathbf{u} = \\begin{bmatrix} 0 \\\\ 1 \\\\ 2 \\\\ 3 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 1 \\\\ 0 \\\\ 4 \\\\ -1 \\end{bmatrix}$",
+      "hint": "Tích vô hướng $\\mathbf{u}\\cdot\\mathbf{v} = \\sum u_i v_i$; khoảng cách $d(\\mathbf{u}, \\mathbf{v}) = \\|\\mathbf{u} - \\mathbf{v}\\| = \\sqrt{\\sum (u_i - v_i)^2}$.",
+      "solution": "**(a)**\n- Tích vô hướng: $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 1(5) + 2(1) + (-4)(2) + 3(3) = 5 + 2 - 8 + 9 = 8$.\n- Hiệu $\\mathbf{u}-\\mathbf{v} = (-4, 1, -6, 0)^T \\implies d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{16 + 1 + 36 + 0} = \\sqrt{53}$.\n\n**(b)**\n- Tích vô hướng: $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 1(2) + (-3)(-1) + (-5)(-2) + 4(3) + 2(1) = 2 + 3 + 10 + 12 + 2 = 29$.\n- Hiệu $\\mathbf{u}-\\mathbf{v} = (-1, -2, -3, 1, 1)^T \\implies d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{1 + 4 + 9 + 1 + 1} = \\sqrt{16} = 4$.\n\n**(c)**\n- Tích vô hướng: $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 0(1) + 1(0) + 2(4) + 3(-1) = 5$.\n- Hiệu $\\mathbf{u}-\\mathbf{v} = (-1, 1, -2, 4)^T \\implies d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{1 + 1 + 4 + 16} = \\sqrt{22}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "tích vô hướng",
+        "khoảng cách Euclid"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q4",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 4: Khai triển tích vô hướng bằng tính chất song tuyến tính",
+      "problem": "- **(a)** Giả sử $\\|\\mathbf{u}\\|^2 = 4$, $\\|\\mathbf{v}\\|^2 = 10$ và $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = -5$. Tìm $\\langle \\mathbf{u} + \\mathbf{v},\\; 2\\mathbf{u} - \\mathbf{v} \\rangle$.\n- **(b)** Giả sử $\\|\\mathbf{u}\\|^2 = 8$, $\\|\\mathbf{v}\\|^2 = 6$ và $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 7$. Tìm $\\langle 3\\mathbf{u} - \\mathbf{v},\\; \\mathbf{u} - 3\\mathbf{v} \\rangle$.",
+      "hint": "Khai triển song tuyến tính giống hệt nhân hai nhị thức, dùng $\\langle \\mathbf{u}, \\mathbf{u} \\rangle = \\|\\mathbf{u}\\|^2$ và $\\langle \\mathbf{v}, \\mathbf{u} \\rangle = \\langle \\mathbf{u}, \\mathbf{v} \\rangle$.",
+      "solution": "**(a)**\n$$\\langle \\mathbf{u} + \\mathbf{v},\\; 2\\mathbf{u} - \\mathbf{v} \\rangle = 2\\|\\mathbf{u}\\|^2 - \\langle \\mathbf{u}, \\mathbf{v} \\rangle + 2\\langle \\mathbf{v}, \\mathbf{u} \\rangle - \\|\\mathbf{v}\\|^2 = 2\\|\\mathbf{u}\\|^2 + \\langle \\mathbf{u}, \\mathbf{v} \\rangle - \\|\\mathbf{v}\\|^2$$\n$$= 2(4) + (-5) - 10 = -7.$$\n\n**(b)**\n$$\\langle 3\\mathbf{u} - \\mathbf{v},\\; \\mathbf{u} - 3\\mathbf{v} \\rangle = 3\\|\\mathbf{u}\\|^2 - 10\\langle \\mathbf{u}, \\mathbf{v} \\rangle + 3\\|\\mathbf{v}\\|^2 = 3(8) - 10(7) + 3(6) = 24 - 70 + 18 = -28.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "song tuyến tính",
+        "tích vô hướng"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q5",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 5: Kiểm tra bất đẳng thức Cauchy-Schwarz và bất đẳng thức tam giác",
+      "problem": "Kiểm tra bất đẳng thức Cauchy–Schwarz ($|\\langle \\mathbf{u}, \\mathbf{v} \\rangle| \\le \\|\\mathbf{u}\\|\\|\\mathbf{v}\\|$) và bất đẳng thức tam giác ($\\|\\mathbf{u}+\\mathbf{v}\\| \\le \\|\\mathbf{u}\\| + \\|\\mathbf{v}\\|$) cho các cặp vector sau:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 1 \\\\ -2 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 1 \\\\ -3 \\\\ -2 \\end{bmatrix}$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\\\ 4 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 4 \\\\ 3 \\\\ 2 \\\\ 1 \\end{bmatrix}$\n- **(c)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 0 \\\\ 1 \\\\ -2 \\end{bmatrix}$\n- **(d)** $\\mathbf{u} = \\begin{bmatrix} -1 \\\\ 1 \\\\ -1 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\\\ 4 \\end{bmatrix}$",
+      "hint": "Tính $\\|\\mathbf{u}\\|, \\|\\mathbf{v}\\|, \\langle \\mathbf{u}, \\mathbf{v} \\rangle$ và $\\|\\mathbf{u}+\\mathbf{v}\\|$ rồi so sánh trực tiếp hai vế của cả hai bất đẳng thức.",
+      "solution": "- **(a)** $\\|\\mathbf{u}\\| = \\sqrt{6}$, $\\|\\mathbf{v}\\| = \\sqrt{14}$, $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 2$, $\\mathbf{u}+\\mathbf{v} = (2,-2,-4)^T \\implies \\|\\mathbf{u}+\\mathbf{v}\\| = \\sqrt{24}$.\n  - Cauchy–Schwarz: $|2| = 2 \\le \\sqrt{6}\\sqrt{14} = \\sqrt{84} \\approx 9.17$ (đúng).\n  - Tam giác: $\\sqrt{24} \\approx 4.90 \\le \\sqrt{6} + \\sqrt{14} \\approx 2.45 + 3.74 = 6.19$ (đúng).\n\n- **(b)** $\\|\\mathbf{u}\\| = \\sqrt{30}$, $\\|\\mathbf{v}\\| = \\sqrt{30}$, $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 20$, $\\mathbf{u}+\\mathbf{v} = (5,5,5,5)^T \\implies \\|\\mathbf{u}+\\mathbf{v}\\| = 10$.\n  - Cauchy–Schwarz: $20 \\le 30$ (đúng).\n  - Tam giác: $10 \\le 2\\sqrt{30} \\approx 10.95$ (đúng).\n\n- **(c)** $\\|\\mathbf{u}\\| = \\sqrt{3}$, $\\|\\mathbf{v}\\| = \\sqrt{5}$, $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = -1$, $\\|\\mathbf{u}+\\mathbf{v}\\| = \\sqrt{6}$.\n  - Cauchy–Schwarz: $|-1| = 1 \\le \\sqrt{15} \\approx 3.87$ (đúng).\n  - Tam giác: $\\sqrt{6} \\approx 2.45 \\le \\sqrt{3} + \\sqrt{5} \\approx 3.97$ (đúng).\n\n- **(d)** $\\|\\mathbf{u}\\| = 2$, $\\|\\mathbf{v}\\| = \\sqrt{30}$, $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 2$, $\\|\\mathbf{u}+\\mathbf{v}\\| = \\sqrt{38}$.\n  - Cauchy–Schwarz: $2 \\le 2\\sqrt{30}$ (đúng).\n  - Tam giác: $\\sqrt{38} \\approx 6.16 \\le 2 + \\sqrt{30} \\approx 7.48$ (đúng).",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Cauchy-Schwarz",
+        "bất đẳng thức tam giác"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q6",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 6: Tìm góc giữa hai vector trong R^n",
+      "problem": "Tìm góc $\\theta \\in [0, \\pi]$ giữa các cặp vector sau:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} -2 \\\\ 4 \\end{bmatrix}$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 3 \\\\ 3 \\\\ 3 \\\\ 3 \\end{bmatrix}$\n- **(c)** $\\mathbf{u} = \\begin{bmatrix} \\cos(\\pi/6) \\\\ \\sin(\\pi/6) \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} \\cos(3\\pi/4) \\\\ \\sin(3\\pi/4) \\end{bmatrix}$\n- **(d)** $\\mathbf{u} = \\begin{bmatrix} \\cos(\\pi/3) \\\\ \\sin(\\pi/3) \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} \\cos(\\pi/4) \\\\ \\sin(\\pi/4) \\end{bmatrix}$",
+      "hint": "Dùng $\\cos\\theta = \\frac{\\mathbf{u}\\cdot\\mathbf{v}}{\\|\\mathbf{u}\\|\\|\\mathbf{v}\\|}$. Ở (c), (d), cả $\\mathbf{u}$ và $\\mathbf{v}$ đều là vector đơn vị và $\\mathbf{u}\\cdot\\mathbf{v} = \\cos(\\alpha - \\beta)$.",
+      "solution": "- **(a)** $\\mathbf{u}\\cdot\\mathbf{v} = -6 + 4 = -2$, $\\|\\mathbf{u}\\| = \\sqrt{10}$, $\\|\\mathbf{v}\\| = \\sqrt{20} = 2\\sqrt{5}$.\n  $$\\cos\\theta = \\frac{-2}{\\sqrt{10}\\cdot 2\\sqrt{5}} = -\\frac{1}{5\\sqrt{2}} = -\\frac{\\sqrt{2}}{10} \\implies \\theta = \\arccos\\left(-\\frac{\\sqrt{2}}{10}\\right) \\approx 98.13^\\circ.$$\n- **(b)** $\\mathbf{u}\\cdot\\mathbf{v} = 6$, $\\|\\mathbf{u}\\| = \\sqrt{2}$, $\\|\\mathbf{v}\\| = 6 \\implies \\cos\\theta = \\frac{6}{6\\sqrt{2}} = \\frac{1}{\\sqrt{2}} \\implies \\theta = \\frac{\\pi}{4}\\ (45^\\circ)$.\n- **(c)** $\\|\\mathbf{u}\\| = \\|\\mathbf{v}\\| = 1$, $\\cos\\theta = \\cos\\frac{\\pi}{6}\\cos\\frac{3\\pi}{4} + \\sin\\frac{\\pi}{6}\\sin\\frac{3\\pi}{4} = \\cos\\left(\\frac{3\\pi}{4} - \\frac{\\pi}{6}\\right) = \\cos\\frac{7\\pi}{12} \\implies \\theta = \\frac{7\\pi}{12}\\ (105^\\circ)$.\n- **(d)** $\\|\\mathbf{u}\\| = \\|\\mathbf{v}\\| = 1$, $\\cos\\theta = \\cos\\left(\\frac{\\pi}{3} - \\frac{\\pi}{4}\\right) = \\cos\\frac{\\pi}{12} \\implies \\theta = \\frac{\\pi}{12}\\ (15^\\circ)$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "góc hai vector",
+        "lượng giác"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q7",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 7: Không gian các vector trực giao với vector u cho trước",
+      "problem": "Tìm các vector vuông góc với vector $\\mathbf{u}$ sau và tìm một cơ sở của không gian con lập bởi các vector đó:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} 2 \\\\ 7 \\end{bmatrix}$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\end{bmatrix}$\n- **(c)** $\\mathbf{u} = \\begin{bmatrix} 0 \\\\ 0 \\\\ -1 \\\\ 1 \\end{bmatrix}$",
+      "hint": "Giải phương trình $\\mathbf{u}\\cdot\\mathbf{x} = 0$ theo các biến tự do để biểu diễn không gian $W = \\{\\mathbf{u}\\}^\\perp$ và đọc ngay cơ sở.",
+      "solution": "- **(a)** $2x_1 + 7x_2 = 0 \\iff x_1 = -\\frac{7}{2}x_2$.\n  Tập các vector vuông góc: $\\left\\{ t\\begin{bmatrix} -7 \\\\ 2 \\end{bmatrix} : t \\in \\mathbb{R} \\right\\}$; một cơ sở là $\\left\\{\\begin{bmatrix} -7 \\\\ 2 \\end{bmatrix}\\right\\}$.\n- **(b)** $2x_1 - x_2 + x_3 = 0 \\iff x_2 = 2x_1 + x_3$.\n  Tập nghiệm $\\left\\{ x_1\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\end{bmatrix} + x_3\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix} : x_1, x_3 \\in \\mathbb{R} \\right\\}$; một cơ sở là $\\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$.\n- **(c)** $-x_3 + x_4 = 0 \\iff x_3 = x_4$, còn $x_1, x_2$ tự do.\n  Tập nghiệm $\\left\\{ x_1\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix} + x_2\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix} + x_4\\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\}$; cơ sở $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "trực giao",
+        "phần bù trực giao"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q8",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 8: Kiểm tra vuông góc hay song song theo góc giữa hai vector",
+      "problem": "Xác định các vector sau có vuông góc hay song song với nhau không bằng cách tìm góc giữa chúng:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} \\cos x \\\\ \\sin x \\\\ -1 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} \\sin x \\\\ -\\cos x \\\\ 0 \\end{bmatrix}$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} -\\sin x \\\\ \\cos x \\\\ 1 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} \\sin x \\\\ -\\cos x \\\\ 0 \\end{bmatrix}$",
+      "hint": "Tính $\\mathbf{u}\\cdot\\mathbf{v}$, $\\|\\mathbf{u}\\| = \\sqrt{2}$, $\\|\\mathbf{v}\\| = 1$, từ đó tính $\\cos\\theta$.",
+      "solution": "- **(a)** $\\mathbf{u}\\cdot\\mathbf{v} = \\cos x\\sin x - \\sin x\\cos x + 0 = 0 \\implies \\cos\\theta = 0 \\implies \\theta = \\frac{\\pi}{2}$.\n  Vậy $\\mathbf{u}$ và $\\mathbf{v}$ **vuông góc** (và không song song) với mọi $x \\in \\mathbb{R}$.\n\n- **(b)** $\\mathbf{u}\\cdot\\mathbf{v} = -\\sin^2 x - \\cos^2 x + 0 = -1$; $\\|\\mathbf{u}\\| = \\sqrt{\\sin^2 x+\\cos^2 x+1} = \\sqrt{2}$, $\\|\\mathbf{v}\\| = 1$.\n  $$\\cos\\theta = \\frac{-1}{\\sqrt{2}\\cdot 1} = -\\frac{1}{\\sqrt{2}} \\implies \\theta = \\frac{3\\pi}{4}\\ (135^\\circ).$$\n  Vậy $\\mathbf{u}$ và $\\mathbf{v}$ **không vuông góc** và **không song song**.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "vuông góc",
+        "song song",
+        "góc vector"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p1-q9",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 1 · Câu 9: Tìm tham số m để ba vector có độ dài bằng nhau",
+      "problem": "Trong không gian $\\mathbb{R}^3$ cùng với tích chấm (tích vô hướng thông thường) xét $3$ vector:\n$$\\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ m \\\\ m \\end{bmatrix},\\quad \\mathbf{v}_2 = \\begin{bmatrix} 2 \\\\ m-1 \\\\ 2 \\end{bmatrix},\\quad \\mathbf{v}_3 = \\begin{bmatrix} m \\\\ 2 \\\\ 1 \\end{bmatrix}.$$\nTìm $m$ để ba vector trên có độ dài bằng nhau.",
+      "hint": "Giải phương trình bình phương độ dài $\\|\\mathbf{v}_1\\|^2 = \\|\\mathbf{v}_2\\|^2 = \\|\\mathbf{v}_3\\|^2$.",
+      "solution": "Tính bình phương độ dài của từng vector:\n- $\\|\\mathbf{v}_1\\|^2 = 1 + m^2 + m^2 = 2m^2 + 1$.\n- $\\|\\mathbf{v}_2\\|^2 = 2^2 + (m-1)^2 + 2^2 = m^2 - 2m + 9$.\n- $\\|\\mathbf{v}_3\\|^2 = m^2 + 2^2 + 1^2 = m^2 + 5$.\n\nTừ $\\|\\mathbf{v}_1\\|^2 = \\|\\mathbf{v}_3\\|^2 \\implies 2m^2 + 1 = m^2 + 5 \\iff m^2 = 4 \\iff m = 2$ hoặc $m = -2$.\nThử lại vào $\\|\\mathbf{v}_2\\|^2$:\n- Với $m = 2$: $\\|\\mathbf{v}_2\\|^2 = 4 - 4 + 9 = 9 = \\|\\mathbf{v}_1\\|^2 = \\|\\mathbf{v}_3\\|^2$ (thỏa mãn).\n- Với $m = -2$: $\\|\\mathbf{v}_2\\|^2 = 4 + 4 + 9 = 17 \\ne 9$ (loại).\n\n**Đáp số:** $m = 2$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "độ dài vector",
+        "tham số"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-1-euclid"
+    },
+    {
+      "id": "dstt-ch6-p2-q1",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 1: Tích trong có trọng số, chuẩn và khoảng cách trên R² và R³",
+      "problem": "Tìm $\\langle \\mathbf{u}, \\mathbf{v} \\rangle$, $\\|\\mathbf{u}\\|$, $\\|\\mathbf{v}\\|$, $d(\\mathbf{u}, \\mathbf{v})$ theo tích vô hướng tương ứng:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} 4 \\\\ 3 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 0 \\\\ 5 \\end{bmatrix}$, với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 3u_1 v_1 + u_2 v_2$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ 5 \\\\ 2 \\end{bmatrix}$, với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 2u_2 v_2 + 3u_3 v_3$",
+      "hint": "Áp dụng công thức tích trong có trọng số để tính $\\|\\mathbf{u}\\| = \\sqrt{\\langle \\mathbf{u}, \\mathbf{u} \\rangle}$ và $d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{\\langle \\mathbf{u}-\\mathbf{v}, \\mathbf{u}-\\mathbf{v} \\rangle}$.",
+      "solution": "**(a)**\n- $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 3(4)(0) + 3(5) = 15$.\n- $\\|\\mathbf{u}\\| = \\sqrt{3(4^2) + 3^2} = \\sqrt{57}$, $\\quad \\|\\mathbf{v}\\| = \\sqrt{3(0^2) + 5^2} = 5$.\n- $\\mathbf{u}-\\mathbf{v} = (4, -2)^T \\implies d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{3(4^2) + (-2)^2} = \\sqrt{52} = 2\\sqrt{13}$.\n\n**(b)**\n- $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 1(2) + 2(1)(5) + 3(1)(2) = 18$.\n- $\\|\\mathbf{u}\\| = \\sqrt{1 + 2 + 3} = \\sqrt{6}$, $\\quad \\|\\mathbf{v}\\| = \\sqrt{4 + 2(25) + 3(4)} = \\sqrt{66}$.\n- $\\mathbf{u}-\\mathbf{v} = (-1, -4, -1)^T \\implies d(\\mathbf{u}, \\mathbf{v}) = \\sqrt{1 + 2(16) + 3(1)} = \\sqrt{36} = 6$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "tích trong",
+        "trọng số",
+        "khoảng cách"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q2",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 2: Tích trong, chuẩn và khoảng cách trên không gian ma trận M₂,₂",
+      "problem": "Tìm $\\langle A, B \\rangle$, $\\|A\\|$, $\\|B\\|$, $d(A, B)$ theo tích vô hướng $\\langle A, B \\rangle = 2a_{11}b_{11} + a_{12}b_{12} + a_{21}b_{21} + 2a_{22}b_{22}$:\n\n- **(a)** $A = \\begin{bmatrix} -1 & 3 \\\\ 4 & -2 \\end{bmatrix},\\; B = \\begin{bmatrix} 0 & -2 \\\\ 1 & 1 \\end{bmatrix}$\n- **(b)** $A = \\begin{bmatrix} 1 & -1 \\\\ 2 & 4 \\end{bmatrix},\\; B = \\begin{bmatrix} 0 & 1 \\\\ -2 & 0 \\end{bmatrix}$",
+      "hint": "Thay từng phần tử $a_{ij}, b_{ij}$ vào định nghĩa $\\langle A, B \\rangle$; tính $\\|M\\| = \\sqrt{\\langle M, M \\rangle}$ và $d(A, B) = \\|A - B\\|$.",
+      "solution": "**(a)**\n- $\\langle A, B \\rangle = 2(-1)(0) + 3(-2) + 4(1) + 2(-2)(1) = -6$.\n- $\\|A\\| = \\sqrt{2(1) + 9 + 16 + 2(4)} = \\sqrt{35}$.\n- $\\|B\\| = \\sqrt{0 + 4 + 1 + 2(1)} = \\sqrt{7}$.\n- $A - B = \\begin{bmatrix} -1 & 5 \\\\ 3 & -3 \\end{bmatrix} \\implies d(A, B) = \\sqrt{2(1) + 25 + 9 + 2(9)} = \\sqrt{54} = 3\\sqrt{6}$.\n\n**(b)**\n- $\\langle A, B \\rangle = 2(1)(0) + (-1)(1) + 2(-2) + 2(4)(0) = -5$.\n- $\\|A\\| = \\sqrt{2(1) + 1 + 4 + 2(16)} = \\sqrt{39}$.\n- $\\|B\\| = \\sqrt{0 + 1 + 4 + 0} = \\sqrt{5}$.\n- $A - B = \\begin{bmatrix} 1 & -2 \\\\ 4 & 4 \\end{bmatrix} \\implies d(A, B) = \\sqrt{2(1) + 4 + 16 + 2(16)} = \\sqrt{54} = 3\\sqrt{6}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "không gian ma trận",
+        "tích trong"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q3",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 3: Nhận diện phép toán không thỏa 4 tiên đề tích trong trên R²",
+      "problem": "Giải thích tại sao $\\langle \\mathbf{u}, \\mathbf{v} \\rangle$ **không** là tích vô hướng trên $\\mathbb{R}^2$ trong các trường hợp sau:\n\n- **(a)** $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1$\n- **(b)** $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 - u_2 v_2$\n- **(c)** $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1^2 v_1^2 + u_2^2 v_2^2$\n- **(d)** $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 u_2 + v_1 v_2$",
+      "hint": "Kiểm tra 4 tiên đề tích trong: đối xứng, cộng tính, thuần nhất $\\langle c\\mathbf{u}, \\mathbf{v} \\rangle = c\\langle \\mathbf{u}, \\mathbf{v} \\rangle$, và xác định dương ($\\langle \\mathbf{u}, \\mathbf{u} \\rangle > 0$ khi $\\mathbf{u} \\ne \\mathbf{0}$).",
+      "solution": "- **(a)** Vi phạm **tính xác định dương**: lấy $\\mathbf{u} = (0, 1)^T \\ne \\mathbf{0}$ nhưng $\\langle \\mathbf{u}, \\mathbf{u} \\rangle = 0^2 = 0$.\n- **(b)** Vi phạm **tính xác định dương**: lấy $\\mathbf{u} = (0, 1)^T \\ne \\mathbf{0}$ thì $\\langle \\mathbf{u}, \\mathbf{u} \\rangle = -1 < 0$.\n- **(c)** Vi phạm **tính cộng tính / thuần nhất**: lấy $\\mathbf{u} = \\mathbf{v} = (1, 0)^T$ và $c = -1$, ta có $\\langle -\\mathbf{u}, \\mathbf{v} \\rangle = (-1)^2(1)^2 = 1 \\ne -1 = -\\langle \\mathbf{u}, \\mathbf{v} \\rangle$.\n- **(d)** Vi phạm cả **tính thuần nhất** và **tính xác định dương**: với $\\mathbf{u} = \\mathbf{v} = (1, -1)^T \\ne \\mathbf{0}$, $\\langle \\mathbf{u}, \\mathbf{u} \\rangle = -1 + (-1) = -2 < 0$; ngoài ra $\\langle 2\\mathbf{u}, \\mathbf{v} \\rangle = 4u_1u_2 + v_1v_2 \\ne 2\\langle \\mathbf{u}, \\mathbf{v} \\rangle$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "tiên đề tích trong",
+        "phản ví dụ"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q4",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 4: Kiểm tra Cauchy-Schwarz và Bất đẳng thức tam giác trên M₂,₂",
+      "problem": "Kiểm tra bất đẳng thức Cauchy–Schwarz và bất đẳng thức tam giác theo tích vô hướng tương ứng:\n\n- **(a)** $A = \\begin{bmatrix} 0 & 3 \\\\ 2 & 1 \\end{bmatrix},\\; B = \\begin{bmatrix} -3 & 1 \\\\ 4 & 3 \\end{bmatrix}$ với $\\langle A, B \\rangle = 2a_{11}b_{11} + a_{12}b_{12} + a_{21}b_{21} + 2a_{22}b_{22}$\n- **(b)** $A = \\begin{bmatrix} 0 & 1 \\\\ 2 & -1 \\end{bmatrix},\\; B = \\begin{bmatrix} 1 & 1 \\\\ 2 & -2 \\end{bmatrix}$ với $\\langle A, B \\rangle = a_{11}b_{11} + 2a_{12}b_{12} + a_{21}b_{21} + 2a_{22}b_{22}$",
+      "hint": "Tính $\\|A\\|$, $\\|B\\|$, $\\langle A, B \\rangle$ và $\\|A + B\\| = \\sqrt{\\|A\\|^2 + 2\\langle A, B \\rangle + \\|B\\|^2}$ rồi kiểm tra hai bất đẳng thức.",
+      "solution": "**(a)**\n- $\\langle A, B \\rangle = 2(0)(-3) + 3(1) + 2(4) + 2(1)(3) = 17$.\n- $\\|A\\| = \\sqrt{0 + 9 + 4 + 2} = \\sqrt{15}$, $\\quad \\|B\\| = \\sqrt{18 + 1 + 16 + 18} = \\sqrt{53}$.\n- $\\|A+B\\| = \\sqrt{15 + 34 + 53} = \\sqrt{102}$.\n- Cauchy–Schwarz: $17 \\le \\sqrt{15}\\sqrt{53} = \\sqrt{795} \\approx 28.20$ (đúng).\n- Tam giác: $\\sqrt{102} \\approx 10.10 \\le \\sqrt{15} + \\sqrt{53} \\approx 3.87 + 7.28 = 11.15$ (đúng).\n\n**(b)**\n- $\\langle A, B \\rangle = 0(1) + 2(1)(1) + 2(2) + 2(-1)(-2) = 10$.\n- $\\|A\\| = \\sqrt{0 + 2 + 4 + 2} = \\sqrt{8} = 2\\sqrt{2}$, $\\quad \\|B\\| = \\sqrt{1 + 2 + 4 + 8} = \\sqrt{15}$.\n- $\\|A+B\\| = \\sqrt{8 + 20 + 15} = \\sqrt{43}$.\n- Cauchy–Schwarz: $10 \\le \\sqrt{120} \\approx 10.95$ (đúng).\n- Tam giác: $\\sqrt{43} \\approx 6.56 \\le \\sqrt{8} + \\sqrt{15} \\approx 2.83 + 3.87 = 6.70$ (đúng).",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "Cauchy-Schwarz",
+        "tích trong M22"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q5",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 5: Góc giữa hai vector theo tích trong có trọng số",
+      "problem": "Tìm góc giữa các vector sau theo tích vô hướng tương ứng:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} -4 \\\\ 3 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 0 \\\\ 5 \\end{bmatrix}$, với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 3u_1 v_1 + u_2 v_2$\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ -2 \\\\ 2 \\end{bmatrix}$, với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 2u_2 v_2 + u_3 v_3$",
+      "hint": "Dùng $\\cos\\theta = \\frac{\\langle \\mathbf{u}, \\mathbf{v} \\rangle}{\\|\\mathbf{u}\\|\\|\\mathbf{v}\\|}$ với chuẩn sinh bởi chính tích vô hướng đã cho.",
+      "solution": "**(a)**\n- $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 3(-4)(0) + 3(5) = 15$.\n- $\\|\\mathbf{u}\\| = \\sqrt{3(16) + 9} = \\sqrt{57}$, $\\quad \\|\\mathbf{v}\\| = \\sqrt{0 + 25} = 5$.\n- $\\cos\\theta = \\frac{15}{5\\sqrt{57}} = \\frac{3}{\\sqrt{57}} \\implies \\theta = \\arccos\\left(\\frac{3}{\\sqrt{57}}\\right) \\approx 66.59^\\circ$.\n\n**(b)**\n- $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 1(2) + 2(1)(-2) + 1(2) = 2 - 4 + 2 = 0$.\n- Vì $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 0$ (và $\\mathbf{u}, \\mathbf{v} \\ne \\mathbf{0}$), nên $\\theta = \\frac{\\pi}{2}\\ (90^\\circ)$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "góc tích trong",
+        "trọng số"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q6",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 6: So sánh tính trực giao theo tích có trọng số vs tích Euclid",
+      "problem": "Cho $\\mathbf{u} = \\begin{bmatrix} 5 \\\\ 1 \\\\ 4 \\end{bmatrix}$ và $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}$. Hỏi $\\mathbf{u}$ và $\\mathbf{v}$ có trực giao nhau theo tích vô hướng $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 2u_2 v_2 + 3u_3 v_3$ không? Hỏi $\\mathbf{u}$ và $\\mathbf{v}$ có trực giao với nhau theo tích vô hướng Euclid không?",
+      "hint": "Tính riêng hai tích vô hướng: trực giao tương ứng với giá trị bằng $0$.",
+      "solution": "- **Theo tích vô hướng $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 2u_2 v_2 + 3u_3 v_3$:**\n  $$\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 5(2) + 2(1)(1) + 3(4)(-1) = 10 + 2 - 12 = 0.$$\n  Vậy $\\mathbf{u}$ và $\\mathbf{v}$ **trực giao** theo tích vô hướng này.\n\n- **Theo tích vô hướng Euclid ($\\mathbf{u}\\cdot\\mathbf{v} = u_1 v_1 + u_2 v_2 + u_3 v_3$):**\n  $$\\mathbf{u}\\cdot\\mathbf{v} = 5(2) + 1(1) + 4(-1) = 10 + 1 - 4 = 7 \\ne 0.$$\n  Vậy $\\mathbf{u}$ và $\\mathbf{v}$ **không trực giao** theo tích vô hướng Euclid.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "tính trực giao",
+        "so sánh tích trong"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q7",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 7: Không gian các vector trực giao theo tích trong có trọng số",
+      "problem": "Tìm các vector vuông góc với vector $\\mathbf{w}$ sau theo tích vô hướng tương ứng và tìm một cơ sở của không gian con lập bởi các vector đó:\n\n- **(a)** $\\mathbf{w} = \\begin{bmatrix} 2 \\\\ 7 \\end{bmatrix}$ với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 3u_2 v_2$\n- **(b)** $\\mathbf{w} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 1 \\end{bmatrix}$ với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 2u_1 v_1 + 3u_2 v_2 + u_3 v_3$\n- **(c)** $\\mathbf{w} = \\begin{bmatrix} -1 \\\\ 1 \\\\ -1 \\\\ 1 \\end{bmatrix}$ với $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 3u_2 v_2 + 3u_3 v_3 + u_4 v_4$",
+      "hint": "Thiết lập phương trình $\\langle \\mathbf{w}, \\mathbf{x} \\rangle = 0$ (đừng quên nhân các trọng số!) rồi viết nghiệm theo biến tự do.",
+      "solution": "- **(a)** $\\langle \\mathbf{w}, \\mathbf{x} \\rangle = 2x_1 + 21x_2 = 0 \\iff x_1 = -\\frac{21}{2}x_2$.\n  Tập vector vuông góc: $\\left\\{t\\begin{bmatrix} -21 \\\\ 2 \\end{bmatrix} : t \\in \\mathbb{R}\\right\\}$; cơ sở: $\\left\\{\\begin{bmatrix} -21 \\\\ 2 \\end{bmatrix}\\right\\}$.\n\n- **(b)** $\\langle \\mathbf{w}, \\mathbf{x} \\rangle = 4x_1 - 3x_2 + x_3 = 0 \\iff x_3 = -4x_1 + 3x_2$.\n  Tập nghiệm $\\left\\{x_1\\begin{bmatrix} 1 \\\\ 0 \\\\ -4 \\end{bmatrix} + x_2\\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\end{bmatrix}\\right\\}$; cơ sở: $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ -4 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\end{bmatrix}\\right\\}$.\n\n- **(c)** $\\langle \\mathbf{w}, \\mathbf{x} \\rangle = -x_1 + 3x_2 - 3x_3 + x_4 = 0 \\iff x_1 = 3x_2 - 3x_3 + x_4$.\n  Cơ sở: $\\left\\{\\begin{bmatrix} 3 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -3 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "không gian trực giao",
+        "tích trong có trọng số"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p2-q8",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 2 · Câu 8: Tìm m để tích trong ⟨p, q⟩ đạt giá trị nhỏ nhất",
+      "problem": "Trong không gian $\\mathbb{R}^3$ xét tích trong $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = u_1 v_1 + 2u_2 v_2 + u_3 v_3$. Cho $\\mathbf{p} = \\begin{bmatrix} m^2 \\\\ 2m+1 \\\\ 2 \\end{bmatrix}$ và $\\mathbf{q} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$. Tìm $m$ để $\\langle \\mathbf{p}, \\mathbf{q} \\rangle$ đạt giá trị nhỏ nhất.",
+      "hint": "Tính $\\langle \\mathbf{p}, \\mathbf{q} \\rangle$ thành tam thức bậc hai theo $m$ rồi lập bình phương đủ.",
+      "solution": "Tính trực tiếp theo định nghĩa tích trong đã cho:\n$$\\langle \\mathbf{p}, \\mathbf{q} \\rangle = m^2(1) + 2(2m + 1)(1) + 2(1) = m^2 + 4m + 4 = (m + 2)^2 \\ge 0.$$\nDấu bằng xảy ra khi và chỉ khi $m + 2 = 0 \\iff m = -2$.\nVậy $\\langle \\mathbf{p}, \\mathbf{q} \\rangle$ đạt giá trị nhỏ nhất bằng $0$ tại $m = -2$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "cực trị",
+        "tích trong"
+      ],
+      "relatedLessonId": "01-inner-product-orthogonality",
+      "relatedSectionId": "sec-6-4-inner-space"
+    },
+    {
+      "id": "dstt-ch6-p3-q1",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 1: Tập trực giao các vector khác không luôn độc lập tuyến tính",
+      "problem": "Chứng minh rằng nếu $S = \\{\\mathbf{v}_1, \\dots, \\mathbf{v}_n\\}$ là một tập trực giao gồm các vector khác không trong một không gian tích trong $V$, thì $S$ là độc lập tuyến tính.",
+      "hint": "Xét $c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n = \\mathbf{0}$, lấy tích trong hai vế với $\\mathbf{v}_i$ và dùng $\\langle \\mathbf{v}_j, \\mathbf{v}_i \\rangle = 0$ ($j \\ne i$), $\\|\\mathbf{v}_i\\|^2 > 0$.",
+      "solution": "Giả sử tồn tại các vô hướng $c_1, \\dots, c_n$ sao cho:\n$$c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2 + \\dots + c_n\\mathbf{v}_n = \\mathbf{0}.$$\nCố định chỉ số $i \\in \\{1, \\dots, n\\}$ và lấy tích trong hai vế với $\\mathbf{v}_i$:\n$$0 = \\langle \\mathbf{0}, \\mathbf{v}_i \\rangle = \\left\\langle \\sum_{j=1}^n c_j \\mathbf{v}_j,\\; \\mathbf{v}_i \\right\\rangle = \\sum_{j=1}^n c_j \\langle \\mathbf{v}_j, \\mathbf{v}_i \\rangle = c_i \\langle \\mathbf{v}_i, \\mathbf{v}_i \\rangle = c_i \\|\\mathbf{v}_i\\|^2$$\nvì $\\langle \\mathbf{v}_j, \\mathbf{v}_i \\rangle = 0$ với mọi $j \\ne i$.\nDo $\\mathbf{v}_i \\ne \\mathbf{0}$ nên $\\|\\mathbf{v}_i\\|^2 > 0$, suy ra $c_i = 0$ với mọi $i = 1, \\dots, n$.\nVậy $S$ độc lập tuyến tính. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "tập trực giao",
+        "độc lập tuyến tính"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-2-ortho-sets"
+    },
+    {
+      "id": "dstt-ch6-p3-q2",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 2: Điều kiện trực giao của hai không gian con qua tập sinh",
+      "problem": "Hai không gian con $W_1$ và $W_2$ của một không gian vector được gọi là trực giao, ký hiệu $W_1 \\perp W_2$, nếu $\\langle \\mathbf{v}_1, \\mathbf{v}_2 \\rangle = 0$ với mọi $\\mathbf{v}_1 \\in W_1$ và mọi $\\mathbf{v}_2 \\in W_2$. Giả sử $S_1$ và $S_2$ là hai tập sinh tương ứng của $W_1$ và $W_2$. Chứng minh rằng $W_1 \\perp W_2$ khi và chỉ khi $\\langle \\mathbf{v}_1, \\mathbf{v}_2 \\rangle = 0$ với mọi $\\mathbf{v}_1 \\in S_1$ và mọi $\\mathbf{v}_2 \\in S_2$.",
+      "hint": "Chiều thuận hiển nhiên vì $S_1 \\subseteq W_1, S_2 \\subseteq W_2$. Chiều đảo biểu diễn $\\mathbf{w}_1 \\in W_1$ và $\\mathbf{w}_2 \\in W_2$ thành tổ hợp tuyến tính hữu hạn của các phần tử trong $S_1, S_2$ rồi khai triển song tuyến tính.",
+      "solution": "- **Chiều thuận ($\\implies$):** Giả sử $W_1 \\perp W_2$. Vì $S_1 \\subseteq W_1$ và $S_2 \\subseteq W_2$, hiển nhiên $\\langle \\mathbf{v}_1, \\mathbf{v}_2 \\rangle = 0$ với mọi $\\mathbf{v}_1 \\in S_1$ và $\\mathbf{v}_2 \\in S_2$.\n- **Chiều đảo ($\\Longleftarrow$):** Giả sử $\\langle \\mathbf{u}, \\mathbf{v} \\rangle = 0$ với mọi $\\mathbf{u} \\in S_1, \\mathbf{v} \\in S_2$. Lấy hai vector tùy ý $\\mathbf{w}_1 \\in W_1$ và $\\mathbf{w}_2 \\in W_2$. Vì $S_1, S_2$ lần lượt sinh ra $W_1, W_2$, ta viết được:\n  $$\\mathbf{w}_1 = \\sum_{i=1}^p a_i \\mathbf{u}_i\\ (\\mathbf{u}_i \\in S_1), \\qquad \\mathbf{w}_2 = \\sum_{j=1}^q b_j \\mathbf{v}_j\\ (\\mathbf{v}_j \\in S_2).$$\n  Theo tính song tuyến tính của tích trong:\n  $$\\langle \\mathbf{w}_1, \\mathbf{w}_2 \\rangle = \\sum_{i=1}^p \\sum_{j=1}^q a_i b_j \\langle \\mathbf{u}_i, \\mathbf{v}_j \\rangle = \\sum_{i,j} a_i b_j \\cdot 0 = 0.$$\n  Do đó $W_1 \\perp W_2$. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "không gian con trực giao",
+        "tập sinh"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-2-ortho-sets"
+    },
+    {
+      "id": "dstt-ch6-p3-q3",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 3: Chứng minh dim W + dim W⊥ = n và (W⊥)⊥ = W",
+      "problem": "(**Nâng cao**) Giả sử $W$ là một không gian con của $\\mathbb{R}^n$. Chứng minh rằng:\n- **(a)** $\\dim W + \\dim W^\\perp = n$\n- **(b)** $(W^\\perp)^\\perp = W$",
+      "hint": "Đặt một cơ sở của $W$ làm các hàng của ma trận $A$ cỡ $k \\times n$ (với $k = \\dim W$). Khi đó $W = \\operatorname{Row}(A)$ và $W^\\perp = \\operatorname{Nul}(A)$, rồi áp dụng Định lý Hạng – Số chiều!",
+      "solution": "**(a)** Đặt $k = \\dim W$. Nếu $k = 0$ thì $W = \\{\\mathbf{0}\\}$, $W^\\perp = \\mathbb{R}^n \\implies 0 + n = n$. Với $k \\ge 1$, lấy một cơ sở $\\{\\mathbf{w}_1, \\dots, \\mathbf{w}_k\\}$ của $W$ và lập ma trận $A$ cỡ $k \\times n$ nhận $\\mathbf{w}_1^T, \\dots, \\mathbf{w}_k^T$ làm $k$ hàng.\nKhi đó $\\mathbf{x} \\in W^\\perp \\iff \\mathbf{w}_i \\cdot \\mathbf{x} = 0\\ (\\forall i) \\iff A\\mathbf{x} = \\mathbf{0}$, tức là $W^\\perp = \\operatorname{Nul}(A)$.\nDo $\\operatorname{rank}(A) = \\dim \\operatorname{Row}(A) = k = \\dim W$, theo Định lý Hạng – Số chiều:\n$$\\dim W + \\dim W^\\perp = \\operatorname{rank}(A) + \\dim \\operatorname{Nul}(A) = n.$$\n\n**(b)** Mọi $\\mathbf{w} \\in W$ đều thỏa $\\mathbf{w}\\cdot\\mathbf{z} = 0$ ($\\forall \\mathbf{z} \\in W^\\perp$), suy ra $W \\subseteq (W^\\perp)^\\perp$.\nMặt khác áp dụng kết quả câu (a) hai lần cho $W$ và cho $W^\\perp$:\n$$\\dim (W^\\perp)^\\perp = n - \\dim W^\\perp = n - (n - \\dim W) = \\dim W.$$\nMột không gian con $W$ nằm trong $(W^\\perp)^\\perp$ và có cùng số chiều hữu hạn với $(W^\\perp)^\\perp$ thì buộc phải trùng với nó: $(W^\\perp)^\\perp = W$. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "phần bù trực giao",
+        "hạng và số chiều"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-2-ortho-sets"
+    },
+    {
+      "id": "dstt-ch6-p3-q4",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 4: Kiểm tra cơ sở trực giao và cơ sở trực chuẩn",
+      "problem": "Các tập sau có phải cơ sở trực giao hay cơ sở trực chuẩn hay không:\n\n- **(a)** $S = \\left\\{\\begin{bmatrix} 4 \\\\ -1 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} -1 \\\\ 0 \\\\ 4 \\end{bmatrix},\\; \\begin{bmatrix} -4 \\\\ -17 \\\\ -1 \\end{bmatrix}\\right\\}$ trong $\\mathbb{R}^3$\n- **(b)** $S = \\left\\{\\begin{bmatrix} \\sqrt{2}/2 \\\\ 0 \\\\ \\sqrt{2}/2 \\end{bmatrix},\\; \\begin{bmatrix} -\\sqrt{6}/6 \\\\ \\sqrt{6}/3 \\\\ \\sqrt{6}/6 \\end{bmatrix},\\; \\begin{bmatrix} \\sqrt{3}/3 \\\\ \\sqrt{3}/3 \\\\ -\\sqrt{3}/3 \\end{bmatrix}\\right\\}$ trong $\\mathbb{R}^3$\n- **(c)** $S = \\left\\{\\begin{bmatrix} \\sqrt{2}/2 \\\\ 0 \\\\ 0 \\\\ \\sqrt{2}/2 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ \\sqrt{2}/2 \\\\ \\sqrt{2}/2 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -1/2 \\\\ 1/2 \\\\ -1/2 \\\\ 1/2 \\end{bmatrix}\\right\\}$ trong $\\mathbb{R}^4$",
+      "hint": "Để là **cơ sở trực giao** của $\\mathbb{R}^n$, cần: (1) đúng $n$ vector khác $\\mathbf{0}$, và (2) tích vô hướng từng cặp bằng $0$. Để là **cơ sở trực chuẩn**, cần thêm độ dài mỗi vector bằng $1$.",
+      "solution": "- **(a)** Có $3$ vector trong $\\mathbb{R}^3$. Kiểm tra từng cặp:\n  - $\\mathbf{v}_1\\cdot\\mathbf{v}_2 = -4 + 0 + 4 = 0$;\n  - $\\mathbf{v}_1\\cdot\\mathbf{v}_3 = -16 + 17 - 1 = 0$;\n  - $\\mathbf{v}_2\\cdot\\mathbf{v}_3 = 4 + 0 - 4 = 0$.\n  Tuy nhiên $\\|\\mathbf{v}_1\\| = \\sqrt{18} \\ne 1$. Vậy $S$ là **cơ sở trực giao** nhưng **không trực chuẩn**.\n\n- **(b)** Có $3$ vector trong $\\mathbb{R}^3$. Kiểm tra tích từng cặp đều bằng $0$:\n  - $\\mathbf{u}_1\\cdot\\mathbf{u}_2 = \\frac{\\sqrt{2}}{2}\\left(-\\frac{\\sqrt{6}}{6} + \\frac{\\sqrt{6}}{6}\\right) = 0$;\n  - $\\mathbf{u}_1\\cdot\\mathbf{u}_3 = \\frac{\\sqrt{2}}{2}\\left(\\frac{\\sqrt{3}}{3} - \\frac{\\sqrt{3}}{3}\\right) = 0$;\n  - $\\mathbf{u}_2\\cdot\\mathbf{u}_3 = -\\frac{\\sqrt{18}}{18} + \\frac{2\\sqrt{18}}{18} - \\frac{\\sqrt{18}}{18} = 0$.\n  Độ dài: $\\|\\mathbf{u}_1\\|^2 = \\frac{1}{2}+\\frac{1}{2} = 1$, $\\|\\mathbf{u}_2\\|^2 = \\frac{1}{6}+\\frac{4}{6}+\\frac{1}{6} = 1$, $\\|\\mathbf{u}_3\\|^2 = \\frac{1}{3}+\\frac{1}{3}+\\frac{1}{3} = 1$.\n  Vậy $S$ là **cơ sở trực chuẩn** (nên cũng là cơ sở trực giao).\n\n- **(c)** Tuy các vector trực giao từng đôi một và có độ dài bằng $1$ (tức là một **tập trực chuẩn**), nhưng tập chỉ có $3 < 4 = \\dim\\mathbb{R}^4$ vector nên **không phải là một cơ sở** của $\\mathbb{R}^4$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "cơ sở trực giao",
+        "cơ sở trực chuẩn"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-2-ortho-sets"
+    },
+    {
+      "id": "dstt-ch6-p3-q5",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 5: Tìm tọa độ vector x trong cơ sở trực chuẩn S",
+      "problem": "Viết tọa độ của $\\mathbf{x}$ trong cơ sở trực chuẩn tương ứng:\n\n- **(a)** $S = \\left\\{\\mathbf{u}_1 = \\begin{bmatrix} \\sqrt{5}/5 \\\\ 2\\sqrt{5}/5 \\end{bmatrix},\\; \\mathbf{u}_2 = \\begin{bmatrix} -2\\sqrt{5}/5 \\\\ \\sqrt{5}/5 \\end{bmatrix}\\right\\},\\; \\mathbf{x} = \\begin{bmatrix} -3 \\\\ 4 \\end{bmatrix}$\n- **(b)** $S = \\left\\{\\mathbf{u}_1 = \\begin{bmatrix} 3/5 \\\\ 4/5 \\\\ 0 \\end{bmatrix},\\; \\mathbf{u}_2 = \\begin{bmatrix} -4/5 \\\\ 3/5 \\\\ 0 \\end{bmatrix},\\; \\mathbf{u}_3 = \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\},\\; \\mathbf{x} = \\begin{bmatrix} 5 \\\\ 10 \\\\ 15 \\end{bmatrix}$",
+      "hint": "Trong cơ sở trực chuẩn $S = \\{\\mathbf{u}_1, \\dots, \\mathbf{u}_n\\}$, tọa độ của $\\mathbf{x}$ là $c_i = \\mathbf{x}\\cdot\\mathbf{u}_i$ (không cần giải hệ phương trình!).",
+      "solution": "**(a)**\n- $c_1 = \\mathbf{x}\\cdot\\mathbf{u}_1 = (-3)\\frac{\\sqrt{5}}{5} + 4\\frac{2\\sqrt{5}}{5} = \\frac{5\\sqrt{5}}{5} = \\sqrt{5}$.\n- $c_2 = \\mathbf{x}\\cdot\\mathbf{u}_2 = (-3)\\frac{-2\\sqrt{5}}{5} + 4\\frac{\\sqrt{5}}{5} = \\frac{10\\sqrt{5}}{5} = 2\\sqrt{5}$.\nVậy $[\\mathbf{x}]_S = \\begin{bmatrix} \\sqrt{5} \\\\ 2\\sqrt{5} \\end{bmatrix}$.\n\n**(b)**\n- $c_1 = 5\\left(\\frac{3}{5}\\right) + 10\\left(\\frac{4}{5}\\right) + 15(0) = 11$.\n- $c_2 = 5\\left(-\\frac{4}{5}\\right) + 10\\left(\\frac{3}{5}\\right) + 15(0) = 2$.\n- $c_3 = 5(0) + 10(0) + 15(1) = 15$.\nVậy $[\\mathbf{x}]_S = \\begin{bmatrix} 11 \\\\ 2 \\\\ 15 \\end{bmatrix}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "tọa độ cơ sở trực chuẩn"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-2-ortho-sets"
+    },
+    {
+      "id": "dstt-ch6-p3-q6",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 6: Tính hình chiếu trực giao proj_u(v) và proj_v(u)",
+      "problem": "Tìm $\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v}$ và $\\operatorname{proj}_{\\mathbf{v}}\\mathbf{u}$ với:\n\n- **(a)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}$ (minh họa hình học trên $\\mathbb{R}^2$)\n- **(b)** $\\mathbf{u} = \\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 4 \\\\ 4 \\end{bmatrix}$ (minh họa hình học trên $\\mathbb{R}^2$)\n- **(c)** $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 3 \\\\ -2 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 0 \\\\ -1 \\\\ 1 \\end{bmatrix}$\n- **(d)** $\\mathbf{u} = \\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\\\ -6 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} -1 \\\\ 1 \\\\ 2 \\\\ 2 \\end{bmatrix}$",
+      "hint": "Nhớ kỹ: $\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v} = \\frac{\\mathbf{v}\\cdot\\mathbf{u}}{\\mathbf{u}\\cdot\\mathbf{u}}\\mathbf{u}$ nằm trên đường thẳng phương $\\mathbf{u}$; còn $\\operatorname{proj}_{\\mathbf{v}}\\mathbf{u} = \\frac{\\mathbf{u}\\cdot\\mathbf{v}}{\\mathbf{v}\\cdot\\mathbf{v}}\\mathbf{v}$ nằm trên phương $\\mathbf{v}$.",
+      "solution": "- **(a)** $\\mathbf{u}\\cdot\\mathbf{v} = 4$, $\\|\\mathbf{u}\\|^2 = 5$, $\\|\\mathbf{v}\\|^2 = 5$:\n  $$\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v} = \\frac{4}{5}\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 4/5 \\\\ 8/5 \\end{bmatrix},\\qquad \\operatorname{proj}_{\\mathbf{v}}\\mathbf{u} = \\frac{4}{5}\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 8/5 \\\\ 4/5 \\end{bmatrix}.$$\n  *(Trên $\\mathbb{R}^2$, $\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v}$ là chân đường vuông góc hạ từ đầu $\\mathbf{v}=(2,1)$ xuống tia $\\mathbf{u}=(1,2)$, còn $\\operatorname{proj}_{\\mathbf{v}}\\mathbf{u}$ là chân đường vuông góc hạ từ $(1,2)$ xuống tia $(2,1)$.)*\n\n- **(b)** $\\mathbf{u}\\cdot\\mathbf{v} = 8$, $\\|\\mathbf{u}\\|^2 = 10$, $\\|\\mathbf{v}\\|^2 = 32$:\n  $$\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v} = \\frac{8}{10}\\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} -4/5 \\\\ 12/5 \\end{bmatrix},\\qquad \\operatorname{proj}_{\\mathbf{v}}\\mathbf{u} = \\frac{8}{32}\\begin{bmatrix} 4 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}.$$\n\n- **(c)** $\\mathbf{u}\\cdot\\mathbf{v} = -5$, $\\|\\mathbf{u}\\|^2 = 14$, $\\|\\mathbf{v}\\|^2 = 2$:\n  $$\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v} = -\\frac{5}{14}\\begin{bmatrix} 1 \\\\ 3 \\\\ -2 \\end{bmatrix} = \\begin{bmatrix} -5/14 \\\\ -15/14 \\\\ 5/7 \\end{bmatrix},\\qquad \\operatorname{proj}_{\\mathbf{v}}\\mathbf{u} = -\\frac{5}{2}\\begin{bmatrix} 0 \\\\ -1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 5/2 \\\\ -5/2 \\end{bmatrix}.$$\n\n- **(d)** $\\mathbf{u}\\cdot\\mathbf{v} = 0 + 1 + 6 - 12 = -5$, $\\|\\mathbf{u}\\|^2 = 46$, $\\|\\mathbf{v}\\|^2 = 10$:\n  $$\\operatorname{proj}_{\\mathbf{u}}\\mathbf{v} = -\\frac{5}{46}\\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\\\ -6 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ -5/46 \\\\ -15/46 \\\\ 15/23 \\end{bmatrix},\\qquad \\operatorname{proj}_{\\mathbf{v}}\\mathbf{u} = -\\frac{1}{2}\\begin{bmatrix} -1 \\\\ 1 \\\\ 2 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 1/2 \\\\ -1/2 \\\\ -1 \\\\ -1 \\end{bmatrix}.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "chiếu trực giao"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q7",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 7: Kiểm tra tập trực giao và tìm hình chiếu lên Span{u₁, u₂}",
+      "problem": "Kiểm tra rằng $\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ là một tập trực giao, và sau đó tìm hình chiếu trực giao của $\\mathbf{y}$ lên $\\operatorname{Span}\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ với:\n\n- **(a)** $\\mathbf{y} = \\begin{bmatrix} -1 \\\\ 4 \\\\ 3 \\end{bmatrix},\\; \\mathbf{u}_1 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\mathbf{u}_2 = \\begin{bmatrix} -1 \\\\ 1 \\\\ 0 \\end{bmatrix}$\n- **(b)** $\\mathbf{y} = \\begin{bmatrix} 4 \\\\ 3 \\\\ -2 \\end{bmatrix},\\; \\mathbf{u}_1 = \\begin{bmatrix} 3 \\\\ 4 \\\\ 0 \\end{bmatrix},\\; \\mathbf{u}_2 = \\begin{bmatrix} -4 \\\\ 3 \\\\ 0 \\end{bmatrix}$",
+      "hint": "Dùng $\\hat{\\mathbf{y}} = \\frac{\\mathbf{y}\\cdot\\mathbf{u}_1}{\\mathbf{u}_1\\cdot\\mathbf{u}_1}\\mathbf{u}_1 + \\frac{\\mathbf{y}\\cdot\\mathbf{u}_2}{\\mathbf{u}_2\\cdot\\mathbf{u}_2}\\mathbf{u}_2$. (Chú ý $\\operatorname{Span}\\{\\mathbf{u}_1,\\mathbf{u}_2\\}$ trong cả 2 câu chính là mặt phẳng $Oxy$, tức $z = 0$!).",
+      "solution": "**(a)**\n- Kiểm tra trực giao: $\\mathbf{u}_1\\cdot\\mathbf{u}_2 = -1 + 1 + 0 = 0 \\implies \\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ trực giao.\n- Chiếu trực giao:\n  $$\\hat{\\mathbf{y}} = \\frac{\\mathbf{y}\\cdot\\mathbf{u}_1}{\\|\\mathbf{u}_1\\|^2}\\mathbf{u}_1 + \\frac{\\mathbf{y}\\cdot\\mathbf{u}_2}{\\|\\mathbf{u}_2\\|^2}\\mathbf{u}_2 = \\frac{3}{2}\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} + \\frac{5}{2}\\begin{bmatrix} -1 \\\\ 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 4 \\\\ 0 \\end{bmatrix}.$$\n\n**(b)**\n- Kiểm tra trực giao: $\\mathbf{u}_1\\cdot\\mathbf{u}_2 = -12 + 12 + 0 = 0 \\implies$ trực giao.\n- Chiếu trực giao:\n  $$\\hat{\\mathbf{y}} = \\frac{24}{25}\\begin{bmatrix} 3 \\\\ 4 \\\\ 0 \\end{bmatrix} + \\frac{-7}{25}\\begin{bmatrix} -4 \\\\ 3 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ 3 \\\\ 0 \\end{bmatrix}.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "chiếu trực giao",
+        "tập trực giao"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q8",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 8: Phân tích trực giao y = ŷ + z với ŷ ∈ W và z ∈ W⊥",
+      "problem": "Đặt $W$ là không gian con sinh bởi các $\\mathbf{u}_i$, viết $\\mathbf{y}$ dưới dạng tổng một vector trong $W$ và một vector trực giao với $W$:\n\n- **(a)** $\\mathbf{y} = \\begin{bmatrix} 1 \\\\ 3 \\\\ 5 \\end{bmatrix},\\; \\mathbf{u}_1 = \\begin{bmatrix} 1 \\\\ 3 \\\\ -2 \\end{bmatrix},\\; \\mathbf{u}_2 = \\begin{bmatrix} 5 \\\\ 1 \\\\ 4 \\end{bmatrix}$\n- **(b)** $\\mathbf{y} = \\begin{bmatrix} 4 \\\\ 3 \\\\ 3 \\\\ -1 \\end{bmatrix},\\; \\mathbf{u}_1 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\\\ 1 \\end{bmatrix},\\; \\mathbf{u}_2 = \\begin{bmatrix} -1 \\\\ 3 \\\\ 1 \\\\ -2 \\end{bmatrix},\\; \\mathbf{u}_3 = \\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix}$",
+      "hint": "Kiểm tra các $\\mathbf{u}_i$ đã trực giao từng đôi một, tính $\\hat{\\mathbf{y}} = \\operatorname{proj}_W\\mathbf{y} \\in W$ và $\\mathbf{z} = \\mathbf{y} - \\hat{\\mathbf{y}} \\in W^\\perp$.",
+      "solution": "**(a)** Kiểm tra $\\mathbf{u}_1\\cdot\\mathbf{u}_2 = 5 + 3 - 8 = 0$ (trực giao).\n- $\\mathbf{y}\\cdot\\mathbf{u}_1 = 1 + 9 - 10 = 0$; $\\mathbf{y}\\cdot\\mathbf{u}_2 = 5 + 3 + 20 = 28$, $\\|\\mathbf{u}_2\\|^2 = 42$.\n- $\\hat{\\mathbf{y}} = 0\\cdot\\mathbf{u}_1 + \\frac{28}{42}\\begin{bmatrix} 5 \\\\ 1 \\\\ 4 \\end{bmatrix} = \\begin{bmatrix} 10/3 \\\\ 2/3 \\\\ 8/3 \\end{bmatrix} \\in W$, $\\quad \\mathbf{z} = \\mathbf{y} - \\hat{\\mathbf{y}} = \\begin{bmatrix} -7/3 \\\\ 7/3 \\\\ 7/3 \\end{bmatrix} \\in W^\\perp$.\n  Vậy $\\mathbf{y} = \\begin{bmatrix} 10/3 \\\\ 2/3 \\\\ 8/3 \\end{bmatrix} + \\begin{bmatrix} -7/3 \\\\ 7/3 \\\\ 7/3 \\end{bmatrix}$.\n\n**(b)** Kiểm tra $\\mathbf{u}_1\\cdot\\mathbf{u}_2 = 0$, $\\mathbf{u}_1\\cdot\\mathbf{u}_3 = 0$, $\\mathbf{u}_2\\cdot\\mathbf{u}_3 = 0$ (trực giao).\n- $\\hat{\\mathbf{y}} = \\frac{6}{3}\\mathbf{u}_1 + \\frac{10}{15}\\mathbf{u}_2 + \\frac{-2}{3}\\mathbf{u}_3 = 2\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\\\ 1 \\end{bmatrix} + \\frac{2}{3}\\begin{bmatrix} -1 \\\\ 3 \\\\ 1 \\\\ -2 \\end{bmatrix} - \\frac{2}{3}\\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 0 \\\\ 0 \\end{bmatrix} \\in W$.\n- $\\mathbf{z} = \\mathbf{y} - \\hat{\\mathbf{y}} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 3 \\\\ -1 \\end{bmatrix} \\in W^\\perp$.\n  Vậy $\\mathbf{y} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 0 \\\\ 0 \\end{bmatrix} + \\begin{bmatrix} 2 \\\\ -1 \\\\ 3 \\\\ -1 \\end{bmatrix}$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "phân tích trực giao",
+        "chiếu trực giao"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q9",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 9: Điểm gần nhất với y trong không gian con W ⊂ R⁴",
+      "problem": "Tìm điểm gần nhất với $\\mathbf{y}$ trong không gian con $W = \\operatorname{Span}\\{\\mathbf{v}_1, \\mathbf{v}_2\\}$ với $\\mathbf{y} = \\begin{bmatrix} 3 \\\\ 1 \\\\ 5 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v}_1 = \\begin{bmatrix} 3 \\\\ 1 \\\\ -1 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v}_2 = \\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\\\ -1 \\end{bmatrix}$.",
+      "hint": "Theo Định lý Xấp xỉ Tốt nhất, điểm gần $\\mathbf{y}$ nhất trong $W$ chính là hình chiếu trực giao $\\hat{\\mathbf{y}} = \\operatorname{proj}_W\\mathbf{y}$ (lưu ý $\\mathbf{v}_1\\cdot\\mathbf{v}_2 = 0$).",
+      "solution": "Kiểm tra thấy $\\mathbf{v}_1\\cdot\\mathbf{v}_2 = 3 - 1 - 1 - 1 = 0$, nên $\\{\\mathbf{v}_1, \\mathbf{v}_2\\}$ là cơ sở trực giao của $W$.\nTính hình chiếu trực giao $\\hat{\\mathbf{y}} = \\operatorname{proj}_W\\mathbf{y}$:\n- $\\mathbf{y}\\cdot\\mathbf{v}_1 = 9 + 1 - 5 + 1 = 6$, $\\quad \\|\\mathbf{v}_1\\|^2 = 9 + 1 + 1 + 1 = 12$.\n- $\\mathbf{y}\\cdot\\mathbf{v}_2 = 3 - 1 + 5 - 1 = 6$, $\\quad \\|\\mathbf{v}_2\\|^2 = 1 + 1 + 1 + 1 = 4$.\n$$\\hat{\\mathbf{y}} = \\frac{6}{12}\\begin{bmatrix} 3 \\\\ 1 \\\\ -1 \\\\ 1 \\end{bmatrix} + \\frac{6}{4}\\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\\\ -1 \\end{bmatrix} = \\frac{1}{2}\\begin{bmatrix} 3 \\\\ 1 \\\\ -1 \\\\ 1 \\end{bmatrix} + \\frac{3}{2}\\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ -1 \\\\ 1 \\\\ -1 \\end{bmatrix}.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "điểm gần nhất",
+        "xấp xỉ tốt nhất"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q10",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 10: Xấp xỉ tốt nhất và khoảng cách từ z đến mặt phẳng trong R⁴",
+      "problem": "Tìm xấp xỉ tốt nhất của $\\mathbf{z}$ bởi các vector có dạng $c_1\\mathbf{v}_1 + c_2\\mathbf{v}_2$ với $\\mathbf{z} = \\begin{bmatrix} 3 \\\\ -7 \\\\ 2 \\\\ 3 \\end{bmatrix},\\; \\mathbf{v}_1 = \\begin{bmatrix} 2 \\\\ -1 \\\\ -3 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v}_2 = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\\\ -1 \\end{bmatrix}$. Tìm khoảng cách từ $\\mathbf{z}$ đến mặt phẳng trong $\\mathbb{R}^4$ được sinh bởi $\\mathbf{v}_1$ và $\\mathbf{v}_2$.",
+      "hint": "$\\mathbf{v}_1\\cdot\\mathbf{v}_2 = 0$; xấp xỉ tốt nhất là $\\hat{\\mathbf{z}} = \\operatorname{proj}_W\\mathbf{z}$ và khoảng cách là $\\|\\mathbf{z} - \\hat{\\mathbf{z}}\\|$.",
+      "solution": "Kiểm tra $\\mathbf{v}_1\\cdot\\mathbf{v}_2 = 2 - 1 + 0 - 1 = 0 \\implies \\{\\mathbf{v}_1, \\mathbf{v}_2\\}$ là cơ sở trực giao của $W$.\n- $\\mathbf{z}\\cdot\\mathbf{v}_1 = 6 + 7 - 6 + 3 = 10$, $\\quad \\|\\mathbf{v}_1\\|^2 = 4 + 1 + 9 + 1 = 15 \\implies c_1 = \\frac{10}{15} = \\frac{2}{3}$.\n- $\\mathbf{z}\\cdot\\mathbf{v}_2 = 3 - 7 + 0 - 3 = -7$, $\\quad \\|\\mathbf{v}_2\\|^2 = 1 + 1 + 0 + 1 = 3 \\implies c_2 = -\\frac{7}{3}$.\n- Xấp xỉ tốt nhất:\n  $$\\hat{\\mathbf{z}} = \\frac{2}{3}\\begin{bmatrix} 2 \\\\ -1 \\\\ -3 \\\\ 1 \\end{bmatrix} - \\frac{7}{3}\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ -3 \\\\ -2 \\\\ 3 \\end{bmatrix}.$$\n- Khoảng cách tới mặt phẳng $W$:\n  $$d(\\mathbf{z}, W) = \\|\\mathbf{z} - \\hat{\\mathbf{z}}\\| = \\left\\|\\begin{bmatrix} 4 \\\\ -4 \\\\ 4 \\\\ 0 \\end{bmatrix}\\right\\| = \\sqrt{16 + 16 + 16} = 4\\sqrt{3}.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "xấp xỉ tốt nhất",
+        "khoảng cách tới mặt phẳng"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q11",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 11: Ma trận chiếu trực giao UUᵀ cho cơ sở trực chuẩn 2 cột",
+      "problem": "Cho $\\mathbf{y} = \\begin{bmatrix} 4 \\\\ 8 \\\\ 1 \\end{bmatrix}$, $\\mathbf{u}_1 = \\begin{bmatrix} 2/3 \\\\ 1/3 \\\\ 2/3 \\end{bmatrix}$, $\\mathbf{u}_2 = \\begin{bmatrix} -2/3 \\\\ 2/3 \\\\ 1/3 \\end{bmatrix}$, và $W = \\operatorname{Span}\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$.\n\n- **(a)** Đặt $U = [\\mathbf{u}_1\\ \\mathbf{u}_2]$. Tính $U^T U$ và $U U^T$.\n- **(b)** Tính $\\operatorname{proj}_W \\mathbf{y}$ và $(U U^T)\\mathbf{y}$.",
+      "hint": "Do $U$ có các cột trực chuẩn nên $U^T U = I_2$, và $\\operatorname{proj}_W\\mathbf{y} = U(U^T\\mathbf{y}) = (UU^T)\\mathbf{y}$.",
+      "solution": "**(a)**\n$$U = \\begin{bmatrix} 2/3 & -2/3 \\\\ 1/3 & 2/3 \\\\ 2/3 & 1/3 \\end{bmatrix} \\implies U^T U = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = I_2,$$\n$$U U^T = \\frac{1}{9}\\begin{bmatrix} 8 & -2 & 2 \\\\ -2 & 5 & 4 \\\\ 2 & 4 & 5 \\end{bmatrix}.$$\n\n**(b)**\n- Tính trực tiếp: $\\operatorname{proj}_W\\mathbf{y} = (\\mathbf{y}\\cdot\\mathbf{u}_1)\\mathbf{u}_1 + (\\mathbf{y}\\cdot\\mathbf{u}_2)\\mathbf{u}_2 = 6\\begin{bmatrix} 2/3 \\\\ 1/3 \\\\ 2/3 \\end{bmatrix} + 3\\begin{bmatrix} -2/3 \\\\ 2/3 \\\\ 1/3 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 5 \\end{bmatrix}$.\n- Nhân $(UU^T)\\mathbf{y} = \\frac{1}{9}\\begin{bmatrix} 8 & -2 & 2 \\\\ -2 & 5 & 4 \\\\ 2 & 4 & 5 \\end{bmatrix}\\begin{bmatrix} 4 \\\\ 8 \\\\ 1 \\end{bmatrix} = \\frac{1}{9}\\begin{bmatrix} 18 \\\\ 36 \\\\ 45 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 4 \\\\ 5 \\end{bmatrix} = \\operatorname{proj}_W\\mathbf{y}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "ma trận chiếu UU^T",
+        "cơ sở trực chuẩn"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q12",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 12: Ma trận chiếu hạng 1 UUᵀ cho vector đơn vị u₁",
+      "problem": "Cho $\\mathbf{y} = \\begin{bmatrix} 7 \\\\ 9 \\end{bmatrix}$, $\\mathbf{u}_1 = \\begin{bmatrix} 1/\\sqrt{10} \\\\ -3/\\sqrt{10} \\end{bmatrix}$, và $W = \\operatorname{Span}\\{\\mathbf{u}_1\\}$.\n\n- **(a)** Đặt $U$ là ma trận $2 \\times 1$ có cột duy nhất là $\\mathbf{u}_1$. Tính $U^T U$ và $U U^T$.\n- **(b)** Tính $\\operatorname{proj}_W \\mathbf{y}$ và $(U U^T)\\mathbf{y}$.",
+      "hint": "$\\mathbf{u}_1$ là vector đơn vị nên $U^T U = [1]$, còn $U U^T = \\mathbf{u}_1 \\mathbf{u}_1^T$ là ma trận cấp $2 \\times 2$.",
+      "solution": "**(a)**\n- $U^T U = \\frac{1}{10} + \\frac{9}{10} = [1]$.\n- $U U^T = \\begin{bmatrix} 1/\\sqrt{10} \\\\ -3/\\sqrt{10} \\end{bmatrix}\\begin{bmatrix} 1/\\sqrt{10} & -3/\\sqrt{10} \\end{bmatrix} = \\frac{1}{10}\\begin{bmatrix} 1 & -3 \\\\ -3 & 9 \\end{bmatrix}$.\n\n**(b)**\n- $\\operatorname{proj}_W\\mathbf{y} = (\\mathbf{y}\\cdot\\mathbf{u}_1)\\mathbf{u}_1 = \\left(\\frac{7 - 27}{\\sqrt{10}}\\right)\\begin{bmatrix} 1/\\sqrt{10} \\\\ -3/\\sqrt{10} \\end{bmatrix} = -2\\begin{bmatrix} 1 \\\\ -3 \\end{bmatrix} = \\begin{bmatrix} -2 \\\\ 6 \\end{bmatrix}$.\n- $(U U^T)\\mathbf{y} = \\frac{1}{10}\\begin{bmatrix} 1 & -3 \\\\ -3 & 9 \\end{bmatrix}\\begin{bmatrix} 7 \\\\ 9 \\end{bmatrix} = \\frac{1}{10}\\begin{bmatrix} -20 \\\\ 60 \\end{bmatrix} = \\begin{bmatrix} -2 \\\\ 6 \\end{bmatrix} = \\operatorname{proj}_W\\mathbf{y}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "ma trận chiếu UU^T"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q13",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 13: Phân tích Rⁿ = Row(A) ⊕ Nul(A) và nghiệm duy nhất trong Row(A)",
+      "problem": "Cho $A$ là ma trận $m \\times n$. Chứng minh rằng mọi vector $\\mathbf{x}$ trong $\\mathbb{R}^n$ đều có thể được viết dưới dạng $\\mathbf{x} = \\mathbf{p} + \\mathbf{u}$, trong đó $\\mathbf{p} \\in \\operatorname{Row}(A)$ và $\\mathbf{u} \\in \\operatorname{Nul}(A)$. Ngoài ra, hãy chỉ ra rằng nếu phương trình $A\\mathbf{x} = \\mathbf{b}$ có nghiệm, thì tồn tại duy nhất $\\mathbf{p} \\in \\operatorname{Row}(A)$ sao cho $A\\mathbf{p} = \\mathbf{b}$.",
+      "hint": "Sử dụng $(\\operatorname{Row} A)^\\perp = \\operatorname{Nul} A$, định lý phân tích trực giao $\\mathbf{x} = \\mathbf{p} + \\mathbf{u}$, và giả sử $\\mathbf{p}_1, \\mathbf{p}_2 \\in \\operatorname{Row}(A)$ cùng thỏa $A\\mathbf{p}_i = \\mathbf{b} \\implies \\mathbf{p}_1 - \\mathbf{p}_2 \\in \\operatorname{Row}(A) \\cap \\operatorname{Nul}(A)$.",
+      "solution": "**1. Phân tích $\\mathbf{x} = \\mathbf{p} + \\mathbf{u}$:**\nĐặt $W = \\operatorname{Row}(A) \\subseteq \\mathbb{R}^n$. Khi đó $W^\\perp = (\\operatorname{Row} A)^\\perp = \\operatorname{Nul}(A)$ (vì $\\mathbf{z}$ trực giao với mọi hàng của $A \\iff A\\mathbf{z} = \\mathbf{0}$).\nTheo Định lý Phân tích Trực giao trong $\\mathbb{R}^n$, mọi $\\mathbf{x} \\in \\mathbb{R}^n$ đều viết duy nhất dưới dạng:\n$$\\mathbf{x} = \\mathbf{p} + \\mathbf{u}, \\qquad \\mathbf{p} = \\operatorname{proj}_{\\operatorname{Row}(A)}\\mathbf{x} \\in \\operatorname{Row}(A),\\quad \\mathbf{u} = \\mathbf{x} - \\mathbf{p} \\in \\operatorname{Nul}(A).$$\n\n**2. Nghiệm duy nhất trên $\\operatorname{Row}(A)$ của $A\\mathbf{x} = \\mathbf{b}$:**\n- **Tồn tại:** Nếu $A\\mathbf{x}_0 = \\mathbf{b}$ với $\\mathbf{x}_0 = \\mathbf{p} + \\mathbf{u}$ ($\\mathbf{p} \\in \\operatorname{Row}(A), \\mathbf{u} \\in \\operatorname{Nul}(A)$), thì:\n  $$A\\mathbf{p} = A(\\mathbf{x}_0 - \\mathbf{u}) = A\\mathbf{x}_0 - A\\mathbf{u} = \\mathbf{b} - \\mathbf{0} = \\mathbf{b}.$$\n- **Duy nhất:** Giả sử $\\mathbf{p}_1, \\mathbf{p}_2 \\in \\operatorname{Row}(A)$ đều thỏa $A\\mathbf{p}_1 = A\\mathbf{p}_2 = \\mathbf{b}$. Khi đó $\\mathbf{p}_1 - \\mathbf{p}_2 \\in \\operatorname{Row}(A)$ và $A(\\mathbf{p}_1 - \\mathbf{p}_2) = \\mathbf{0} \\implies \\mathbf{p}_1 - \\mathbf{p}_2 \\in \\operatorname{Nul}(A) = (\\operatorname{Row} A)^\\perp$.\n  Do $\\operatorname{Row}(A) \\cap (\\operatorname{Row} A)^\\perp = \\{\\mathbf{0}\\}$, suy ra $\\mathbf{p}_1 = \\mathbf{p}_2$. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Row A",
+        "Nul A",
+        "phân tích trực giao"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p3-q14",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 3 · Câu 14: Nhận dạng mẫu hình ảnh nhị phân bằng chiếu trực giao (wᵀMw = 0)",
+      "problem": "Đổi mỗi mẫu hình sau thành một vector $\\mathbf{w}$ gồm các số $0$ và $1$ (ô tô màu = $1$, ô trắng = $0$, đọc theo từng hàng từ trên xuống dưới, trái sang phải), sau đó tìm một ma trận $M$ sao cho $\\mathbf{w}^T M \\mathbf{w} = 0$, nhưng $\\mathbf{u}^T M \\mathbf{u} \\ne 0$ với mọi vector $\\mathbf{u} \\ne \\mathbf{w}$ khác không gồm các số $0$ và $1$:\n\n- **(a)** Lưới $2 \\times 2$: hàng $1$ có `[1, 0]`, hàng $2$ có `[0, 1]` (hai ô tô màu ở góc trên-trái và dưới-phải)\n- **(b)** Lưới $2 \\times 2$: hàng $1$ có `[1, 0]`, hàng $2$ có `[1, 0]` (hai ô tô màu ở cột trái)\n- **(c)** Lưới $3 \\times 3$: hàng $1$ có `[1, 1, 1]`, hàng $2$ có `[1, 0, 1]`, hàng $3$ có `[1, 0, 1]` (hình chữ $\\Pi$ tô màu)",
+      "hint": "Lấy $M = \\|\\mathbf{w}\\|^2 I_n - \\mathbf{w}\\mathbf{w}^T$ (khi đó $\\mathbf{u}^T M \\mathbf{u} = \\|\\mathbf{w}\\|^2\\|\\mathbf{u}\\|^2 - (\\mathbf{w}\\cdot\\mathbf{u})^2 \\ge 0$, bằng $0 \\iff \\mathbf{u}$ cùng phương $\\mathbf{w}$). Vì $\\mathbf{u}, \\mathbf{w} \\in \\{0,1\\}^n \\setminus \\{\\mathbf{0}\\}$, chỉ có $\\mathbf{u} = \\mathbf{w}$ mới cùng phương với $\\mathbf{w}$!",
+      "solution": "**Nguyên lý chung:** Đặt $M = (\\mathbf{w}^T\\mathbf{w}) I_n - \\mathbf{w}\\mathbf{w}^T = \\|\\mathbf{w}\\|^2 I_n - \\mathbf{w}\\mathbf{w}^T$.\nKhi đó với mọi $\\mathbf{u}$:\n$$\\mathbf{u}^T M \\mathbf{u} = \\|\\mathbf{w}\\|^2 \\|\\mathbf{u}\\|^2 - (\\mathbf{w}\\cdot\\mathbf{u})^2 \\ge 0\\quad (\\text{theo BĐT Cauchy–Schwarz}).$$\nDấu bằng xảy ra $\\iff \\mathbf{u} = c\\mathbf{w}$. Với $\\mathbf{u} \\ne \\mathbf{0}$ chỉ gồm các số $0, 1$, do $\\mathbf{w}$ có ít nhất một số $1$ nên bắt buộc $c = 1 \\implies \\mathbf{u} = \\mathbf{w}$.\n\n- **(a)** $\\mathbf{w} = (1, 0, 0, 1)^T$, $\\|\\mathbf{w}\\|^2 = 2$:\n  $$M = 2I_4 - \\mathbf{w}\\mathbf{w}^T = \\begin{bmatrix} 1 & 0 & 0 & -1 \\\\ 0 & 2 & 0 & 0 \\\\ 0 & 0 & 2 & 0 \\\\ -1 & 0 & 0 & 1 \\end{bmatrix}.$$\n- **(b)** $\\mathbf{w} = (1, 0, 1, 0)^T$, $\\|\\mathbf{w}\\|^2 = 2$:\n  $$M = 2I_4 - \\mathbf{w}\\mathbf{w}^T = \\begin{bmatrix} 1 & 0 & -1 & 0 \\\\ 0 & 2 & 0 & 0 \\\\ -1 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 2 \\end{bmatrix}.$$\n- **(c)** $\\mathbf{w} = (1, 1, 1, 1, 0, 1, 1, 0, 1)^T \\in \\mathbb{R}^9$, $\\|\\mathbf{w}\\|^2 = 7$:\n  $$M = 7I_9 - \\mathbf{w}\\mathbf{w}^T$$\n  *(hoặc dạng chuẩn hóa $I_9 - \\frac{1}{7}\\mathbf{w}\\mathbf{w}^T$: phép chiếu trực giao lên không gian bù $\\mathbf{w}^\\perp$, triệt tiêu đúng vector mẫu $\\mathbf{w}$).*",
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "nhận dạng mẫu",
+        "ma trận chiếu I - uu^T"
+      ],
+      "relatedLessonId": "02-orthogonal-sets-projections",
+      "relatedSectionId": "sec-6-3-projections"
+    },
+    {
+      "id": "dstt-ch6-p4-q1",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 1: Trực giao hóa Gram-Schmidt đưa cơ sở về dạng trực chuẩn",
+      "problem": "Dùng phương pháp trực giao hóa Gram–Schmidt để đưa các cơ sở sau về dạng trực chuẩn:\n\n- **(a)** $S = \\left\\{\\begin{bmatrix} 1 \\\\ -2 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 2 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ -1 \\\\ -2 \\end{bmatrix}\\right\\}$\n- **(b)** $S = \\left\\{\\begin{bmatrix} 4 \\\\ -3 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 4 \\end{bmatrix}\\right\\}$\n- **(c)** $S = \\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ -1 \\end{bmatrix}\\right\\}$\n- **(d)** $S = \\left\\{\\begin{bmatrix} 0 \\\\ 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$\n- **(e)** $S = \\left\\{\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$",
+      "hint": "Đặt $\\mathbf{v}_1 = \\mathbf{x}_1$, $\\mathbf{v}_k = \\mathbf{x}_k - \\sum_{i=1}^{k-1}\\frac{\\mathbf{x}_k\\cdot\\mathbf{v}_i}{\\|\\mathbf{v}_i\\|^2}\\mathbf{v}_i$, rồi chuẩn hóa $\\mathbf{q}_k = \\frac{\\mathbf{v}_k}{\\|\\mathbf{v}_k\\|}$.",
+      "solution": "**(a)** Ba vector đã trực giao từng đôi một và đều có độ dài $3$:\n$$\\mathcal{B} = \\left\\{ \\frac{1}{3}\\begin{bmatrix} 1 \\\\ -2 \\\\ 2 \\end{bmatrix},\\; \\frac{1}{3}\\begin{bmatrix} 2 \\\\ 2 \\\\ 1 \\end{bmatrix},\\; \\frac{1}{3}\\begin{bmatrix} 2 \\\\ -1 \\\\ -2 \\end{bmatrix} \\right\\}.$$\n\n**(b)** $\\mathbf{v}_1 = (4,-3,0)^T$ ($\\|\\mathbf{v}_1\\|=5$); $\\mathbf{v}_2 = (1,2,0)^T - \\frac{-2}{25}(4,-3,0)^T = \\frac{11}{25}(3,4,0)^T$; $\\mathbf{v}_3 = (0,0,4)^T$.\n$$\\mathcal{B} = \\left\\{ \\begin{bmatrix} 4/5 \\\\ -3/5 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 3/5 \\\\ 4/5 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}.$$\n\n**(c)** $\\mathbf{v}_1 = (1,0,0)^T$; $\\mathbf{v}_2 = (0,1,1)^T$; $\\mathbf{v}_3 = (0,1,-1)^T$.\n$$\\mathcal{B} = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix},\\; \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 0 \\\\ 1 \\\\ -1 \\end{bmatrix} \\right\\}.$$\n\n**(d)** $\\mathbf{v}_1 = (0,1,2)^T$ ($\\|\\mathbf{v}_1\\|=\\sqrt{5}$); $\\mathbf{v}_2 = (2,0,0)^T$; $\\mathbf{v}_3 = (1,1,1)^T - \\frac{3}{5}(0,1,2)^T - \\frac{2}{4}(2,0,0)^T = \\left(0, \\frac{2}{5}, -\\frac{1}{5}\\right)^T$.\n$$\\mathcal{B} = \\left\\{ \\frac{1}{\\sqrt{5}}\\begin{bmatrix} 0 \\\\ 1 \\\\ 2 \\end{bmatrix},\\; \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\frac{1}{\\sqrt{5}}\\begin{bmatrix} 0 \\\\ 2 \\\\ -1 \\end{bmatrix} \\right\\}.$$\n\n**(e)** $\\mathbf{v}_1 = (0,1,1)^T$ ($\\|\\mathbf{v}_1\\|=\\sqrt{2}$); $\\mathbf{v}_2 = (1, \\frac{1}{2}, -\\frac{1}{2})^T$ ($\\|\\mathbf{v}_2\\|=\\sqrt{\\frac{3}{2}}$); $\\mathbf{v}_3 = (\\frac{2}{3}, -\\frac{2}{3}, \\frac{2}{3})^T$.\n$$\\mathcal{B} = \\left\\{ \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix},\\; \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix},\\; \\frac{1}{\\sqrt{3}}\\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\end{bmatrix} \\right\\}.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "Gram-Schmidt",
+        "cơ sở trực chuẩn"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q2",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 2: Cơ sở trực chuẩn của không gian nghiệm hệ thuần nhất",
+      "problem": "Tìm cơ sở trực chuẩn của không gian nghiệm của các hệ phương trình thuần nhất sau:\n\n- **(a)** $\\begin{cases} x_1 + x_2 - 3x_3 - 2x_4 = 0 \\\\ 2x_1 - x_2 - 2x_4 = 0 \\\\ 3x_1 + x_2 - 5x_3 - 4x_4 = 0 \\end{cases}$\n- **(b)** $\\begin{cases} x_1 + x_2 - 3x_3 + 2x_4 = 0 \\\\ x_1 + 2x_2 - 3x_3 + 4x_4 = 0 \\\\ 2x_1 + x_2 - 6x_3 + 2x_4 = 0 \\end{cases}$\n- **(c)** $\\begin{cases} x_1 + x_2 - x_3 - x_4 = 0 \\\\ 2x_1 + x_2 - 2x_3 - 2x_4 = 0 \\end{cases}$\n- **(d)** $x_1 - 2x_2 + x_3 = 0$",
+      "hint": "Đưa ma trận hệ số về RREF để lấy cơ sở không gian nghiệm $\\operatorname{Nul}(A)$, sau đó áp dụng Gram–Schmidt lên các vector cơ sở vừa tìm.",
+      "solution": "**(a)** $\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & -1 & 0 \\\\ 0 & 1 & -2 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix} \\implies$ nghiệm $x_1 = x_3,\\; x_2 = 2x_3,\\; x_4 = 0$.\nCơ sở trực chuẩn ($1$ vector): $\\left\\{ \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 1 \\\\ 2 \\\\ 1 \\\\ 0 \\end{bmatrix} \\right\\}$.\n\n**(b)** $\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & -3 & 0 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\implies$ hai vector cơ sở là $\\mathbf{v}_1 = (3,0,1,0)^T$ và $\\mathbf{v}_2 = (0,-2,0,1)^T$ (đã trực giao: $\\mathbf{v}_1\\cdot\\mathbf{v}_2 = 0$).\nCơ sở trực chuẩn: $\\left\\{ \\frac{1}{\\sqrt{10}}\\begin{bmatrix} 3 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\frac{1}{\\sqrt{5}}\\begin{bmatrix} 0 \\\\ -2 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}$.\n\n**(c)** $\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & -1 & -1 \\\\ 0 & 1 & 0 & 0 \\end{bmatrix} \\implies$ cơ sở $(1,0,1,0)^T, (1,0,0,1)^T$.\nGram–Schmidt: $\\mathbf{u}_1 = (1,0,1,0)^T$, $\\mathbf{u}_2 = (1,0,0,1)^T - \\frac{1}{2}(1,0,1,0)^T = (\\frac{1}{2}, 0, -\\frac{1}{2}, 1)^T$.\nCơ sở trực chuẩn: $\\left\\{ \\frac{1}{\\sqrt{2}}\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\frac{1}{\\sqrt{6}}\\begin{bmatrix} 1 \\\\ 0 \\\\ -1 \\\\ 2 \\end{bmatrix} \\right\\}$.\n\n**(d)** $x_1 = 2x_2 - x_3 \\implies$ cơ sở $(2,1,0)^T, (-1,0,1)^T$.\nGram–Schmidt: $\\mathbf{u}_1 = (2,1,0)^T$, $\\mathbf{u}_2 = (-1,0,1)^T - \\frac{-2}{5}(2,1,0)^T = (-\\frac{1}{5}, \\frac{2}{5}, 1)^T$.\nCơ sở trực chuẩn: $\\left\\{ \\frac{1}{\\sqrt{5}}\\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\frac{1}{\\sqrt{30}}\\begin{bmatrix} -1 \\\\ 2 \\\\ 5 \\end{bmatrix} \\right\\}$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "không gian nghiệm",
+        "Gram-Schmidt"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q3",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 3: Kiểm tra hai không gian con V₁ và V₂ có trực giao không",
+      "problem": "Các không gian con sau có trực giao với nhau không:\n\n- **(a)** $V_1 = \\operatorname{span}\\left\\{\\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$ và $V_2 = \\operatorname{span}\\left\\{\\begin{bmatrix} -1 \\\\ 2 \\\\ 0 \\end{bmatrix}\\right\\}$\n- **(b)** $V_1 = \\operatorname{span}\\left\\{\\begin{bmatrix} 0 \\\\ 0 \\\\ 2 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ -2 \\end{bmatrix}\\right\\}$ và $V_2 = \\operatorname{span}\\left\\{\\begin{bmatrix} 3 \\\\ 2 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ -2 \\\\ 0 \\end{bmatrix}\\right\\}$",
+      "hint": "$V_1 \\perp V_2 \\iff$ mọi vector sinh của $V_1$ đều trực giao với mọi vector sinh của $V_2$.",
+      "solution": "- **(a) Không trực giao.** Tính $(2,1,-1)^T\\cdot(-1,2,0)^T = 0$, nhưng $(0,1,1)^T\\cdot(-1,2,0)^T = 2 \\ne 0$.\n- **(b) Không trực giao.** Tuy hai vector sinh thứ nhất và $(3,2,0,0)^T$ trực giao với $V_1$, nhưng kiểm tra cặp $\\begin{bmatrix} 0 \\\\ 0 \\\\ 2 \\\\ 1 \\end{bmatrix}\\cdot\\begin{bmatrix} 0 \\\\ 1 \\\\ -2 \\\\ 0 \\end{bmatrix} = -4 \\ne 0$ (và $\\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ -2 \\end{bmatrix}\\cdot\\begin{bmatrix} 0 \\\\ 1 \\\\ -2 \\\\ 0 \\end{bmatrix} = -2 \\ne 0$).",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "không gian con trực giao"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q4",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 4: Tìm phần bù trực giao V⊥ của không gian con V",
+      "problem": "Tìm phần bù trực giao của các không gian sau:\n\n- **(a)** $V = \\operatorname{span}\\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix},\\; \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$\n- **(b)** $V = \\operatorname{span}\\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$",
+      "hint": "Đặt các vector sinh của $V$ làm các hàng của $A$ để giải $V^\\perp = \\operatorname{Nul}(A)$.",
+      "solution": "**(a)** Giải $\\begin{bmatrix} 1 & 2 & 3 \\\\ 1 & 1 & 1 \\end{bmatrix}\\mathbf{x} = \\mathbf{0} \\sim \\begin{bmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 2 \\end{bmatrix}\\mathbf{x} = \\mathbf{0} \\implies x_1 = x_3,\\; x_2 = -2x_3$.\nVậy $V^\\perp = \\operatorname{span}\\left\\{\\begin{bmatrix} 1 \\\\ -2 \\\\ 1 \\end{bmatrix}\\right\\}$.\n\n**(b)** Giải $\\begin{bmatrix} 1 & 2 & 0 & 0 \\\\ 0 & 1 & 0 & 1 \\end{bmatrix}\\mathbf{x} = \\mathbf{0} \\sim \\begin{bmatrix} 1 & 0 & 0 & -2 \\\\ 0 & 1 & 0 & 1 \\end{bmatrix}\\mathbf{x} = \\mathbf{0} \\implies x_1 = 2x_4,\\; x_2 = -x_4$ ($x_3, x_4$ tự do).\nVậy $V^\\perp = \\operatorname{span}\\left\\{\\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 2 \\\\ -1 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "phần bù trực giao"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q5",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 5: Chiếu vuông góc lên không gian nghiệm W trong R⁴",
+      "problem": "Trong không gian $\\mathbb{R}^4$ cùng với tích chấm (tích vô hướng thông thường), gọi $W$ là không gian nghiệm của hệ phương trình tuyến tính sau:\n$$\\begin{cases} x - y + z + w = 0 \\\\ x - 2y + z + w = 0 \\end{cases}$$\nTìm hình chiếu vuông góc của vector $\\mathbf{v} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$ lên $W$.",
+      "hint": "Giải hệ tìm cơ sở của $W$ ($y = 0$, $x+z+w = 0$), nhận xét $\\mathbf{v}\\cdot\\mathbf{u} = 0$ với mọi $\\mathbf{u} \\in W$ (hoặc trực giao hóa cơ sở $W$ rồi chiếu trực giao).",
+      "solution": "**Bước 1: Tìm nghiệm tổng quát và cơ sở trực giao của $W$**\nTrừ hai phương trình của hệ được $y = 0$ và $x = -z - w$:\n$$W = \\operatorname{span}\\left\\{\\mathbf{a}_1 = \\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\mathbf{a}_2 = \\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}.$$\nTrực giao hóa Gram–Schmidt cho $W$:\n- $\\mathbf{u}_1 = (-1, 0, 1, 0)^T$ ($\\|\\mathbf{u}_1\\|^2 = 2$).\n- $\\mathbf{u}_2 = (-1,0,0,1)^T - \\frac{1}{2}(-1,0,1,0)^T = (-\\frac{1}{2}, 0, -\\frac{1}{2}, 1)^T$.\n\n**Bước 2: Tính hình chiếu vuông góc**\nTa có $\\mathbf{v}\\cdot\\mathbf{u}_1 = -1 + 0 + 1 + 0 = 0$ và $\\mathbf{v}\\cdot\\mathbf{u}_2 = -\\frac{1}{2} + 0 - \\frac{1}{2} + 1 = 0$ (vì $\\mathbf{v} = (1,1,1,1)^T$ vuông góc với mọi nghiệm thỏa $y=0$ và $x+z+w=0$, tức $\\mathbf{v} \\in W^\\perp$).\nVậy hình chiếu vuông góc của $\\mathbf{v}$ lên $W$ là:\n$$\\operatorname{proj}_W(\\mathbf{v}) = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix}.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "chiếu trực giao",
+        "Gram-Schmidt"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q6",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 6: Tìm phân tích QR của các ma trận 4 × 2",
+      "problem": "Tìm một phân tích $QR$ của các ma trận sau:\n\n- **(a)** $A = \\begin{bmatrix} 5 & 9 \\\\ 1 & 7 \\\\ -3 & -5 \\\\ 1 & 5 \\end{bmatrix}$\n- **(b)** $A = \\begin{bmatrix} -2 & 3 \\\\ 5 & 7 \\\\ 2 & -2 \\\\ 4 & 6 \\end{bmatrix}$",
+      "hint": "Trực chuẩn hóa hai cột của $A$ bằng Gram–Schmidt để lập $Q = [\\mathbf{q}_1\\ \\mathbf{q}_2]$, sau đó tính $R = Q^T A$ (hoặc điền $r_{ij} = \\mathbf{a}_j\\cdot\\mathbf{q}_i$, $r_{jj} = \\|\\mathbf{v}_j\\|$).",
+      "solution": "**(a)**\n- $\\mathbf{v}_1 = (5, 1, -3, 1)^T \\implies \\|\\mathbf{v}_1\\| = \\sqrt{25+1+9+1} = 6 \\implies \\mathbf{q}_1 = \\frac{1}{6}(5, 1, -3, 1)^T$.\n- $\\mathbf{a}_2\\cdot\\mathbf{q}_1 = \\frac{45+7+15+5}{6} = 12 \\implies \\mathbf{v}_2 = \\mathbf{a}_2 - 12\\mathbf{q}_1 = (-1, 5, 1, 3)^T$, $\\|\\mathbf{v}_2\\| = 6 \\implies \\mathbf{q}_2 = \\frac{1}{6}(-1, 5, 1, 3)^T$.\n$$Q = \\frac{1}{6}\\begin{bmatrix} 5 & -1 \\\\ 1 & 5 \\\\ -3 & 1 \\\\ 1 & 3 \\end{bmatrix},\\qquad R = \\begin{bmatrix} 6 & 12 \\\\ 0 & 6 \\end{bmatrix}.$$\n\n**(b)**\n- $\\mathbf{v}_1 = (-2, 5, 2, 4)^T \\implies \\|\\mathbf{v}_1\\| = \\sqrt{4+25+4+16} = 7 \\implies \\mathbf{q}_1 = \\frac{1}{7}(-2, 5, 2, 4)^T$.\n- $\\mathbf{a}_2\\cdot\\mathbf{q}_1 = \\frac{-6+35-4+24}{7} = 7 \\implies \\mathbf{v}_2 = \\mathbf{a}_2 - 7\\mathbf{q}_1 = (5, 2, -4, 2)^T$, $\\|\\mathbf{v}_2\\| = 7 \\implies \\mathbf{q}_2 = \\frac{1}{7}(5, 2, -4, 2)^T$.\n$$Q = \\frac{1}{7}\\begin{bmatrix} -2 & 5 \\\\ 5 & 2 \\\\ 2 & -4 \\\\ 4 & 2 \\end{bmatrix},\\qquad R = \\begin{bmatrix} 7 & 7 \\\\ 0 & 7 \\end{bmatrix}.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "phân tích QR",
+        "Gram-Schmidt"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q7",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 7: Nếu A = QR có các cột độc lập tuyến tính thì R khả nghịch",
+      "problem": "Giả sử $A = QR$, trong đó $Q$ là ma trận $m \\times n$ và $R$ là ma trận $n \\times n$. Hãy chứng minh rằng nếu các cột của $A$ độc lập tuyến tính thì $R$ phải khả nghịch.",
+      "hint": "Xét phương trình $R\\mathbf{x} = \\mathbf{0}$ (với $\\mathbf{x} \\in \\mathbb{R}^n$), nhân bên trái với $Q$ để có $A\\mathbf{x} = \\mathbf{0}$.",
+      "solution": "Để chứng minh ma trận vuông $R$ cỡ $n \\times n$ khả nghịch, ta chứng minh phương trình $R\\mathbf{x} = \\mathbf{0}$ chỉ có nghiệm tầm thường $\\mathbf{x} = \\mathbf{0}$.\nGiả sử $R\\mathbf{x} = \\mathbf{0}$. Nhân bên trái hai vế với $Q$:\n$$A\\mathbf{x} = (QR)\\mathbf{x} = Q(R\\mathbf{x}) = Q\\mathbf{0} = \\mathbf{0}.$$\nVì các cột của $A$ độc lập tuyến tính nên $A\\mathbf{x} = \\mathbf{0}$ kéo theo $\\mathbf{x} = \\mathbf{0}$.\nTheo Định lý Ma trận Khả nghịch, $R$ là ma trận khả nghịch. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "phân tích QR",
+        "ma trận khả nghịch"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q8",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 8: A và Q có cùng không gian cột khi A = QR với R khả nghịch",
+      "problem": "Giả sử $A = QR$, trong đó $R$ là một ma trận khả nghịch. Hãy chứng minh rằng $A$ và $Q$ có cùng không gian cột.",
+      "hint": "Chứng minh $\\operatorname{Col}(A) \\subseteq \\operatorname{Col}(Q)$ từ $A\\mathbf{x} = Q(R\\mathbf{x})$, và chiều ngược lại từ $Q = A R^{-1}$.",
+      "solution": "- **Chiều 1 ($\\operatorname{Col}(A) \\subseteq \\operatorname{Col}(Q)$):** Mọi $\\mathbf{y} \\in \\operatorname{Col}(A)$ có dạng $\\mathbf{y} = A\\mathbf{x} = Q(R\\mathbf{x}) \\in \\operatorname{Col}(Q)$.\n- **Chiều 2 ($\\operatorname{Col}(Q) \\subseteq \\operatorname{Col}(A)$):** Vì $R$ khả nghịch, từ $A = QR$ suy ra $Q = A R^{-1}$. Do đó mọi $\\mathbf{y} \\in \\operatorname{Col}(Q)$ có dạng $\\mathbf{y} = Q\\mathbf{z} = A(R^{-1}\\mathbf{z}) \\in \\operatorname{Col}(A)$.\n\nTừ hai chiều bao hàm trên suy ra $\\operatorname{Col}(A) = \\operatorname{Col}(Q)$. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "phân tích QR",
+        "Col A"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q9",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 9: Phân tích QR đầy đủ (ma trận trực giao vuông Q₁ cỡ m × m)",
+      "problem": "Cho ma trận $A$ cỡ $m \\times n$ có các cột độc lập tuyến tính với phân tích $A = QR$, hãy mô tả cách tìm một ma trận trực giao $m \\times m$ (vuông) $Q_1$ và một ma trận tam giác trên khả nghịch $R$ cỡ $n \\times n$ sao cho $A = Q_1 \\begin{bmatrix} R \\\\ 0 \\end{bmatrix}$.",
+      "hint": "Mở rộng tập $n$ cột trực chuẩn của $Q$ thành một cơ sở trực chuẩn đủ $m$ vector của $\\mathbb{R}^m$ (thêm cơ sở trực chuẩn của $(\\operatorname{Col} A)^\\perp$) để lập $Q_1 = [Q\\ Q_2]$; các hàng $0$ phía dưới tự động triệt tiêu $Q_2$.",
+      "solution": "1. Vì $A$ cỡ $m \\times n$ có các cột độc lập tuyến tính nên $n \\le m$, $Q = [\\mathbf{q}_1 \\cdots \\mathbf{q}_n]$ có $n$ cột trực chuẩn sinh ra $\\operatorname{Col}(A)$, và $R$ cỡ $n \\times n$ tam giác trên có các phần tử đường chéo dương (nên khả nghịch).\n2. Nếu $m = n$, đặt ngay $Q_1 = Q$ (không có khối $0$).\n3. Nếu $n < m$, lấy phần bù trực giao $(\\operatorname{Col} A)^\\perp = \\operatorname{Nul}(A^T)$ (có chiều $m - n$) hoặc bổ sung các vector chính tắc để mở rộng $\\{\\mathbf{q}_1, \\dots, \\mathbf{q}_n\\}$ thành cơ sở của $\\mathbb{R}^m$, rồi tiếp tục chạy Gram–Schmidt tạo thêm $m - n$ cột trực chuẩn $\\{\\mathbf{q}_{n+1}, \\dots, \\mathbf{q}_m\\}$ tạo thành $Q_2$.\n4. Đặt $Q_1 = [Q\\ Q_2]$ cỡ $m \\times m$: các cột của $Q_1$ là cơ sở trực chuẩn của $\\mathbb{R}^m$ nên $Q_1$ là ma trận trực giao. Nhân theo khối:\n   $$Q_1 \\begin{bmatrix} R \\\\ 0_{(m-n)\\times n} \\end{bmatrix} = Q R + Q_2 \\cdot 0 = QR = A.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "QR đầy đủ",
+        "ma trận trực giao"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q10",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 10: Phép chiếu trực giao T(x) = proj_W x là ánh xạ tuyến tính",
+      "problem": "Cho $\\mathbf{u}_1, \\dots, \\mathbf{u}_p$ là một cơ sở trực giao cho một không gian con $W$ của $\\mathbb{R}^n$, và định nghĩa ánh xạ $T: \\mathbb{R}^n \\to \\mathbb{R}^n$ bởi $T(\\mathbf{x}) = \\operatorname{proj}_W \\mathbf{x}$. Hãy chứng minh rằng $T$ là một phép ánh xạ tuyến tính.",
+      "hint": "Khai triển $T(\\mathbf{x}) = \\sum_{i=1}^p \\frac{\\mathbf{x}\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i$ và kiểm tra trực tiếp $T(\\mathbf{x}+\\mathbf{y}) = T(\\mathbf{x})+T(\\mathbf{y})$ và $T(c\\mathbf{x}) = cT(\\mathbf{x})$ nhờ tính chất của tích chấm.",
+      "solution": "Theo công thức chiếu trực giao lên cơ sở trực giao $\\{\\mathbf{u}_1, \\dots, \\mathbf{u}_p\\}$:\n$$T(\\mathbf{x}) = \\sum_{i=1}^p \\frac{\\mathbf{x}\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i.$$\nVới mọi $\\mathbf{x}, \\mathbf{y} \\in \\mathbb{R}^n$ và $c \\in \\mathbb{R}$:\n- **Bảo toàn phép cộng:**\n  $$T(\\mathbf{x}+\\mathbf{y}) = \\sum_{i=1}^p \\frac{(\\mathbf{x}+\\mathbf{y})\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i = \\sum_{i=1}^p \\frac{\\mathbf{x}\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i + \\sum_{i=1}^p \\frac{\\mathbf{y}\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i = T(\\mathbf{x}) + T(\\mathbf{y}).$$\n- **Bảo toàn phép nhân vô hướng:**\n  $$T(c\\mathbf{x}) = \\sum_{i=1}^p \\frac{(c\\mathbf{x})\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i = c\\sum_{i=1}^p \\frac{\\mathbf{x}\\cdot\\mathbf{u}_i}{\\mathbf{u}_i\\cdot\\mathbf{u}_i}\\mathbf{u}_i = c\\,T(\\mathbf{x}).$$\nVậy $T$ là một ánh xạ tuyến tính trên $\\mathbb{R}^n$. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "ánh xạ chiếu",
+        "tính tuyến tính"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p4-q11",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 4 · Câu 11: Phân hoạch khối của phép phân tích QR cho p cột đầu A₁",
+      "problem": "Giả sử $A = QR$ là một phân tích $QR$ của ma trận $A$ cỡ $m \\times n$ (với các cột độc lập tuyến tính). Hãy phân hoạch $A$ thành $A = [A_1\\ A_2]$, trong đó $A_1$ có $p$ cột ($1 \\le p \\le n$). Tìm một phân tích $QR$ của $A_1$.",
+      "hint": "Phân hoạch $Q = [Q_1\\ Q_2]$ với $Q_1$ gồm $p$ cột đầu của $Q$, và phân hoạch $R$ thành khối $\\begin{bmatrix} R_{11} & R_{12} \\\\ 0 & R_{22} \\end{bmatrix}$ với $R_{11}$ cỡ $p \\times p$ (chú ý khối dưới-trái của $R$ bằng $0$ vì $R$ là ma trận tam giác trên!).",
+      "solution": "Vì $R$ là ma trận tam giác trên cỡ $n \\times n$ có các phần tử đường chéo dương, phân hoạch theo $p$ cột đầu và $p$ hàng đầu:\n$$Q = [Q_1\\ Q_2],\\qquad R = \\begin{bmatrix} R_{11} & R_{12} \\\\ 0 & R_{22} \\end{bmatrix}$$\ntrong đó:\n- $Q_1$ cỡ $m \\times p$ gồm $p$ cột đầu tiên của $Q$ (nên các cột của $Q_1$ vẫn trực chuẩn);\n- $R_{11}$ cỡ $p \\times p$ là góc trên-trái của $R$ (vẫn là ma trận tam giác trên có đường chéo dương).\n\nNhân khối $A = QR$:\n$$[A_1\\ A_2] = [Q_1\\ Q_2]\\begin{bmatrix} R_{11} & R_{12} \\\\ 0 & R_{22} \\end{bmatrix} = [Q_1 R_{11},\\; Q_1 R_{12} + Q_2 R_{22}].$$\nĐồng nhất $p$ cột đầu thu được **$A_1 = Q_1 R_{11}$**, và đây chính là một phân tích $QR$ của $A_1$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "phân tích QR",
+        "ma trận khối"
+      ],
+      "relatedLessonId": "03-gram-schmidt-qr",
+      "relatedSectionId": "sec-6-5-gs-qr"
+    },
+    {
+      "id": "dstt-ch6-p5-q1",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 1: Tìm hình chiếu của v lên V theo 2 cách (Gram-Schmidt và Bình phương nhỏ nhất)",
+      "problem": "Tìm hình chiếu của $\\mathbf{v}$ lên không gian con $V$ theo $2$ cách (trực giao hóa Gram–Schmidt và giải hệ phương trình chuẩn bình phương nhỏ nhất) với:\n\n- **(a)** $V = \\operatorname{span}\\left\\{\\begin{bmatrix} 0 \\\\ 0 \\\\ -1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$ và $\\mathbf{v} = \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix}$\n- **(b)** $V = \\operatorname{span}\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$ và $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ 3 \\\\ 4 \\end{bmatrix}$",
+      "hint": "Cách 1: Gram–Schmidt hai vector sinh thành cơ sở trực giao $\\{\\mathbf{u}_1, \\mathbf{u}_2\\}$ rồi chiếu. Cách 2: Đặt ma trận $A$ gồm 2 cột sinh của $V$, giải $(A^T A)\\hat{\\mathbf{x}} = A^T\\mathbf{v}$, rồi tính $\\hat{\\mathbf{v}} = A\\hat{\\mathbf{x}}$.",
+      "solution": "**(a)**\n- **Cách 1 (Gram–Schmidt):** Hai vector đã trực giao ($\\mathbf{a}_1\\cdot\\mathbf{a}_2 = 0 - 1 + 1 = 0$), $\\|\\mathbf{a}_1\\|^2 = 2$, $\\|\\mathbf{a}_2\\|^2 = 3$.\n  $$\\operatorname{proj}_V\\mathbf{v} = \\frac{0}{2}\\mathbf{a}_1 + \\frac{2}{3}\\mathbf{a}_2 = \\begin{bmatrix} 0 \\\\ 2/3 \\\\ 2/3 \\\\ 2/3 \\end{bmatrix}.$$\n- **Cách 2 (Bình phương nhỏ nhất):** $A^T A = \\begin{bmatrix} 2 & 0 \\\\ 0 & 3 \\end{bmatrix},\\; A^T\\mathbf{v} = \\begin{bmatrix} 0 \\\\ 2 \\end{bmatrix} \\implies \\hat{\\mathbf{x}} = \\begin{bmatrix} 0 \\\\ 2/3 \\end{bmatrix} \\implies A\\hat{\\mathbf{x}} = \\begin{bmatrix} 0 \\\\ 2/3 \\\\ 2/3 \\\\ 2/3 \\end{bmatrix}$.\n\n**(b)**\n- **Cách 1 (Gram–Schmidt):** $\\mathbf{u}_1 = (1,0,1)^T$ ($\\|\\mathbf{u}_1\\|^2 = 2$); $\\mathbf{u}_2 = (0,1,1)^T - \\frac{1}{2}(1,0,1)^T = (-\\frac{1}{2}, 1, \\frac{1}{2})^T$ ($\\|\\mathbf{u}_2\\|^2 = \\frac{3}{2}$, và $\\mathbf{v}\\cdot\\mathbf{u}_2 = 4 \\implies \\frac{\\mathbf{v}\\cdot\\mathbf{u}_2}{\\|\\mathbf{u}_2\\|^2} = \\frac{8}{3}$).\n  $$\\operatorname{proj}_V\\mathbf{v} = 3\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix} + \\frac{8}{3}\\begin{bmatrix} -1/2 \\\\ 1 \\\\ 1/2 \\end{bmatrix} = \\begin{bmatrix} 5/3 \\\\ 8/3 \\\\ 13/3 \\end{bmatrix}.$$\n- **Cách 2 (Bình phương nhỏ nhất):** $A^T A = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2 \\end{bmatrix},\\; A^T\\mathbf{v} = \\begin{bmatrix} 6 \\\\ 7 \\end{bmatrix} \\implies \\hat{\\mathbf{x}} = \\begin{bmatrix} 5/3 \\\\ 8/3 \\end{bmatrix} \\implies A\\hat{\\mathbf{x}} = \\begin{bmatrix} 5/3 \\\\ 8/3 \\\\ 13/3 \\end{bmatrix}$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "chiếu trực giao",
+        "Gram-Schmidt",
+        "bình phương nhỏ nhất"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares"
+    },
+    {
+      "id": "dstt-ch6-p5-q2",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 2: Nghiệm bình phương tối thiểu (vô số nghiệm) và sai số tối thiểu",
+      "problem": "Tìm tất cả các nghiệm bình phương tối thiểu của phương trình $A\\mathbf{x} = \\mathbf{b}$ và tính sai số bình phương tối thiểu $\\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\|$ với:\n\n- **(a)** $A = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 1 & 0 & 1 \\end{bmatrix},\\; \\mathbf{b} = \\begin{bmatrix} 1 \\\\ 3 \\\\ 8 \\\\ 2 \\end{bmatrix}$\n- **(b)** $A = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 0 & 1 \\end{bmatrix},\\; \\mathbf{b} = \\begin{bmatrix} 7 \\\\ 2 \\\\ 3 \\\\ 6 \\\\ 5 \\\\ 4 \\end{bmatrix}$",
+      "hint": "Chú ý cột $1$ của $A$ bằng tổng cột $2$ và cột $3$ ($\\mathbf{a}_1 = \\mathbf{a}_2 + \\mathbf{a}_3$), nên $A^T A$ suy biến và hệ chuẩn có vô số nghiệm phụ thuộc $1$ tham số tự do $x_3$.",
+      "solution": "**(a)** Lập hệ phương trình chuẩn $A^T A\\mathbf{x} = A^T\\mathbf{b}$:\n$$\\begin{bmatrix} 4 & 2 & 2 \\\\ 2 & 2 & 0 \\\\ 2 & 0 & 2 \\end{bmatrix}\\mathbf{x} = \\begin{bmatrix} 14 \\\\ 4 \\\\ 10 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\left[\\begin{array}{ccc|c} 1 & 0 & 1 & 5 \\\\ 0 & 1 & -1 & -3 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right].$$\nTập mọi nghiệm bình phương tối thiểu ($t = x_3 \\in \\mathbb{R}$):\n$$\\hat{\\mathbf{x}} = \\begin{bmatrix} 5 \\\\ -3 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} -1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\quad (\\forall t \\in \\mathbb{R}).$$\nHình chiếu $A\\hat{\\mathbf{x}} = \\begin{bmatrix} 2 \\\\ 2 \\\\ 5 \\\\ 5 \\end{bmatrix}$, sai số tối thiểu: $\\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\| = \\left\\|\\begin{bmatrix} -1 \\\\ 1 \\\\ 3 \\\\ -3 \\end{bmatrix}\\right\\| = \\sqrt{1 + 1 + 9 + 9} = \\sqrt{20} = 2\\sqrt{5}$.\n\n**(b)** Hệ chuẩn:\n$$\\begin{bmatrix} 6 & 3 & 3 \\\\ 3 & 3 & 0 \\\\ 3 & 0 & 3 \\end{bmatrix}\\mathbf{x} = \\begin{bmatrix} 27 \\\\ 12 \\\\ 15 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\left[\\begin{array}{ccc|c} 1 & 0 & 1 & 5 \\\\ 0 & 1 & -1 & -1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right].$$\nTập mọi nghiệm bình phương tối thiểu ($t = x_3 \\in \\mathbb{R}$):\n$$\\hat{\\mathbf{x}} = \\begin{bmatrix} 5 \\\\ -1 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} -1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\quad (\\forall t \\in \\mathbb{R}).$$\nHình chiếu $A\\hat{\\mathbf{x}} = \\begin{bmatrix} 4 \\\\ 4 \\\\ 4 \\\\ 5 \\\\ 5 \\\\ 5 \\end{bmatrix}$, sai số tối thiểu: $\\|\\mathbf{b} - A\\hat{\\mathbf{x}}\\| = \\left\\|\\begin{bmatrix} 3 \\\\ -2 \\\\ -1 \\\\ 1 \\\\ 0 \\\\ -1 \\end{bmatrix}\\right\\| = \\sqrt{9 + 4 + 1 + 1 + 0 + 1} = \\sqrt{16} = 4$.",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "hệ phương trình chuẩn",
+        "vô số nghiệm bình phương tối thiểu"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares"
+    },
+    {
+      "id": "dstt-ch6-p5-q3",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 3: Hình chiếu trực giao lên Col A và nghiệm bình phương tối thiểu",
+      "problem": "Tìm hình chiếu trực giao của $\\mathbf{b}$ lên $\\operatorname{Col} A$ và tìm một nghiệm bình phương tối thiểu của $A\\mathbf{x} = \\mathbf{b}$, với:\n\n- **(a)** $A = \\begin{bmatrix} 1 & 5 \\\\ 3 & 1 \\\\ -2 & 4 \\end{bmatrix},\\; \\mathbf{b} = \\begin{bmatrix} 4 \\\\ -2 \\\\ -3 \\end{bmatrix}$\n- **(b)** $A = \\begin{bmatrix} 1 & -1 & -4 \\\\ 1 & -4 & 1 \\\\ 3 & 0 & 1 \\\\ 5 & 1 & 0 \\end{bmatrix},\\; \\mathbf{b} = \\begin{bmatrix} 3 \\\\ -2 \\\\ -4 \\\\ 7 \\end{bmatrix}$",
+      "hint": "Các cột của $A$ trong cả hai câu đều đã trực giao từng đôi một nên $A^T A$ là ma trận đường chéo!",
+      "solution": "**(a)**\n$$A^T A = \\begin{bmatrix} 14 & 0 \\\\ 0 & 42 \\end{bmatrix},\\quad A^T\\mathbf{b} = \\begin{bmatrix} 4 \\\\ 6 \\end{bmatrix} \\implies \\hat{\\mathbf{x}} = \\begin{bmatrix} 4/14 \\\\ 6/42 \\end{bmatrix} = \\begin{bmatrix} 2/7 \\\\ 1/7 \\end{bmatrix}.$$\nHình chiếu trực giao lên $\\operatorname{Col} A$:\n$$\\hat{\\mathbf{b}} = A\\hat{\\mathbf{x}} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix}.$$\n\n**(b)**\n$$A^T A = \\begin{bmatrix} 36 & 0 & 0 \\\\ 0 & 18 & 0 \\\\ 0 & 0 & 18 \\end{bmatrix},\\quad A^T\\mathbf{b} = \\begin{bmatrix} 24 \\\\ 12 \\\\ -18 \\end{bmatrix} \\implies \\hat{\\mathbf{x}} = \\begin{bmatrix} 24/36 \\\\ 12/18 \\\\ -18/18 \\end{bmatrix} = \\begin{bmatrix} 2/3 \\\\ 2/3 \\\\ -1 \\end{bmatrix}.$$\nHình chiếu trực giao lên $\\operatorname{Col} A$:\n$$\\hat{\\mathbf{b}} = A\\hat{\\mathbf{x}} = \\begin{bmatrix} 4 \\\\ -3 \\\\ 1 \\\\ 4 \\end{bmatrix}.$$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "hình chiếu lên Col A",
+        "nghiệm bình phương tối thiểu"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares"
+    },
+    {
+      "id": "dstt-ch6-p5-q4",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 4: Loại ứng viên nghiệm bình phương tối thiểu qua so sánh sai số",
+      "problem": "Cho $A = \\begin{bmatrix} 3 & 4 \\\\ -2 & 1 \\\\ 3 & 4 \\end{bmatrix},\\; \\mathbf{b} = \\begin{bmatrix} 11 \\\\ -9 \\\\ 5 \\end{bmatrix},\\; \\mathbf{u} = \\begin{bmatrix} 5 \\\\ -1 \\end{bmatrix},\\; \\mathbf{v} = \\begin{bmatrix} 5 \\\\ -2 \\end{bmatrix}$. Tính $A\\mathbf{u}$ và $A\\mathbf{v}$, so sánh kết quả với $\\mathbf{b}$. Liệu $\\mathbf{u}$ có thể là một nghiệm bình phương tối thiểu của $A\\mathbf{x} = \\mathbf{b}$ hay không? (Trả lời mà không cần tính nghiệm bình phương tối thiểu).",
+      "hint": "So sánh khoảng cách $\\|\\mathbf{b} - A\\mathbf{u}\\|$ với $\\|\\mathbf{b} - A\\mathbf{v}\\|$. Nghiệm bình phương tối thiểu phải cho khoảng cách nhỏ nhất có thể!",
+      "solution": "**Bước 1: Tính $A\\mathbf{u}$, $A\\mathbf{v}$ và sai số tương ứng**\n- $A\\mathbf{u} = \\begin{bmatrix} 11 \\\\ -11 \\\\ 11 \\end{bmatrix} \\implies \\mathbf{b} - A\\mathbf{u} = \\begin{bmatrix} 0 \\\\ 2 \\\\ -6 \\end{bmatrix} \\implies \\|\\mathbf{b} - A\\mathbf{u}\\|^2 = 0 + 4 + 36 = 40$.\n- $A\\mathbf{v} = \\begin{bmatrix} 7 \\\\ -12 \\\\ 7 \\end{bmatrix} \\implies \\mathbf{b} - A\\mathbf{v} = \\begin{bmatrix} 4 \\\\ 3 \\\\ -2 \\end{bmatrix} \\implies \\|\\mathbf{b} - A\\mathbf{v}\\|^2 = 16 + 9 + 4 = 29$.\n\n**Bước 2: Kết luận**\nVì $\\|\\mathbf{b} - A\\mathbf{v}\\| = \\sqrt{29} < \\sqrt{40} = \\|\\mathbf{b} - A\\mathbf{u}\\|$ (tồn tại $\\mathbf{v}$ làm cho $A\\mathbf{v}$ gần $\\mathbf{b}$ hơn $A\\mathbf{u}$), nên **$\\mathbf{u}$ KHÔNG thể là nghiệm bình phương tối thiểu** của $A\\mathbf{x} = \\mathbf{b}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "bình phương tối thiểu",
+        "sai số xấp xỉ"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares"
+    },
+    {
+      "id": "dstt-ch6-p5-q5",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 5: Giải bình phương tối thiểu bằng phân tích A = QR",
+      "problem": "Dùng phân tích $A = QR$ để tìm nghiệm bình phương tối thiểu của $A\\mathbf{x} = \\mathbf{b}$:\n$$A = \\begin{bmatrix} 2 & 3 \\\\ 2 & 4 \\\\ 1 & 1 \\end{bmatrix} = \\begin{bmatrix} 2/3 & -1/3 \\\\ 2/3 & 2/3 \\\\ 1/3 & -2/3 \\end{bmatrix}\\begin{bmatrix} 3 & 5 \\\\ 0 & 1 \\end{bmatrix},\\qquad \\mathbf{b} = \\begin{bmatrix} 7 \\\\ 3 \\\\ 1 \\end{bmatrix}.$$",
+      "hint": "Dùng công thức $R\\hat{\\mathbf{x}} = Q^T\\mathbf{b}$ và thế ngược lên theo ma trận tam giác trên $R$.",
+      "solution": "**Bước 1: Tính $Q^T\\mathbf{b}$**\n$$Q^T\\mathbf{b} = \\begin{bmatrix} 2/3 & 2/3 & 1/3 \\\\ -1/3 & 2/3 & -2/3 \\end{bmatrix}\\begin{bmatrix} 7 \\\\ 3 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} \\frac{14+6+1}{3} \\\\ \\frac{-7+6-2}{3} \\end{bmatrix} = \\begin{bmatrix} 7 \\\\ -1 \\end{bmatrix}.$$\n\n**Bước 2: Giải hệ tam giác trên $R\\hat{\\mathbf{x}} = Q^T\\mathbf{b}$**\n$$\\begin{bmatrix} 3 & 5 \\\\ 0 & 1 \\end{bmatrix}\\begin{bmatrix} \\hat{x}_1 \\\\ \\hat{x}_2 \\end{bmatrix} = \\begin{bmatrix} 7 \\\\ -1 \\end{bmatrix} \\implies \\begin{cases} \\hat{x}_2 = -1 \\\\ 3\\hat{x}_1 + 5(-1) = 7 \\implies \\hat{x}_1 = 4 \\end{cases}.$$\nVậy nghiệm bình phương tối thiểu là $\\hat{\\mathbf{x}} = \\begin{bmatrix} 4 \\\\ -1 \\end{bmatrix}$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "phân tích QR",
+        "bình phương nhỏ nhất"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares"
+    },
+    {
+      "id": "dstt-ch6-p5-q6",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 6: Tính chất hạng và tính khả nghịch của AᵀA",
+      "problem": "Cho $A$ là ma trận $m \\times n$.\n\n- **(a)** Chứng minh rằng một vector $\\mathbf{x} \\in \\mathbb{R}^n$ thỏa $A\\mathbf{x} = \\mathbf{0}$ khi và chỉ khi $A^T A\\mathbf{x} = \\mathbf{0}$.\n- **(b)** Chứng minh rằng $\\operatorname{rank}(A^T A) = \\operatorname{rank}(A)$.\n- **(c)** Giả sử các cột của $A$ là độc lập tuyến tính. Chứng minh rằng $A^T A$ là một ma trận khả nghịch. Giải thích vì sao $A$ phải có ít nhất nhiều hàng như số cột. Xác định hạng của $A$.\n- **(d)** Giả sử $A^T A$ là khả nghịch. Chứng minh rằng các cột của $A$ độc lập tuyến tính.",
+      "hint": "Ở (a) chiều đảo: nhân $\\mathbf{x}^T$ vào bên trái $A^T A\\mathbf{x} = \\mathbf{0}$ để thu được $\\|A\\mathbf{x}\\|^2 = 0$. Từ (a) suy ra $\\operatorname{Nul}(A^T A) = \\operatorname{Nul}(A)$, rồi dùng Định lý Hạng – Số chiều cho (b), (c), (d).",
+      "solution": "**(a)**\n- **Chiều thuận:** $A\\mathbf{x} = \\mathbf{0} \\implies A^T(A\\mathbf{x}) = A^T\\mathbf{0} = \\mathbf{0}$.\n- **Chiều đảo:** Giả sử $A^T A\\mathbf{x} = \\mathbf{0}$. Nhân bên trái với $\\mathbf{x}^T$:\n  $$0 = \\mathbf{x}^T(A^T A\\mathbf{x}) = (A\\mathbf{x})^T(A\\mathbf{x}) = \\|A\\mathbf{x}\\|^2 \\implies A\\mathbf{x} = \\mathbf{0}.$$\n\n**(b)** Từ (a), $\\operatorname{Nul}(A^T A) = \\operatorname{Nul}(A) \\implies \\dim \\operatorname{Nul}(A^T A) = \\dim \\operatorname{Nul}(A)$.\nVì cả $A$ và $A^T A$ đều có $n$ cột, theo Định lý Hạng – Số chiều:\n$$\\operatorname{rank}(A^T A) = n - \\dim \\operatorname{Nul}(A^T A) = n - \\dim \\operatorname{Nul}(A) = \\operatorname{rank}(A).$$\n\n**(c)** Nếu các cột của $A$ độc lập tuyến tính thì $\\operatorname{rank}(A) = n \\implies \\operatorname{rank}(A^T A) = n$. Vì $A^T A$ là ma trận vuông cấp $n \\times n$ có hạng bằng $n$, nên $A^T A$ **khả nghịch**.\nMặt khác $\\operatorname{rank}(A)$ vừa bằng số cột $n$, vừa không vượt quá số hàng $m$ ($\\operatorname{rank} A \\le \\min(m, n)$), nên bắt buộc **$m \\ge n$** và **$\\operatorname{rank}(A) = n$**.\n\n**(d)** Nếu $A^T A$ khả nghịch thì $\\operatorname{Nul}(A^T A) = \\{\\mathbf{0}\\}$. Theo (a), $\\operatorname{Nul}(A) = \\operatorname{Nul}(A^T A) = \\{\\mathbf{0}\\}$, nghĩa là $A\\mathbf{x} = \\mathbf{0}$ chỉ có nghiệm tầm thường $\\mathbf{x} = \\mathbf{0}$, suy ra các cột của $A$ **độc lập tuyến tính**. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "A^T A khả nghịch",
+        "hạng ma trận",
+        "chứng minh"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-6-least-squares"
+    },
+    {
+      "id": "dstt-ch6-p5-q7",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 7: Hồi quy đường thẳng bình phương tối thiểu cho dữ liệu (0,1), (1,1), (2,2), (3,2)",
+      "problem": "Cho các điểm dữ liệu $(0, 1),\\; (1, 1),\\; (2, 2),\\; (3, 2)$.\n\n- **(a)** Tìm phương trình $y = \\beta_0 + \\beta_1 x$ của đường thẳng bình phương tối thiểu khớp tốt nhất với các điểm dữ liệu đã cho.\n- **(b)** Nếu một máy học được đường thẳng bình phương tối thiểu khớp tốt nhất với dữ liệu, thì máy sẽ chọn giá trị của $y$ khi $x = 3$ là bao nhiêu? Kết quả này khớp với điểm dữ liệu tại $x = 3$ được đưa vào máy như thế nào?\n- **(c)** Nếu bạn nhập dữ liệu vào một máy và nó trả về giá trị $y = 20$ khi $x = 2.5$, bạn có nên tin kết quả của máy không? Giải thích.",
+      "hint": "Lập ma trận thiết kế $X = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\\\ 1 & 2 \\\\ 1 & 3 \\end{bmatrix}$, $\\mathbf{y} = \\begin{bmatrix} 1 \\\\ 1 \\\\ 2 \\\\ 2 \\end{bmatrix}$, giải $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$.",
+      "solution": "**(a)**\n$$X^T X = \\begin{bmatrix} 4 & 6 \\\\ 6 & 14 \\end{bmatrix},\\quad X^T\\mathbf{y} = \\begin{bmatrix} 6 \\\\ 11 \\end{bmatrix} \\implies \\begin{cases} 4\\beta_0 + 6\\beta_1 = 6 \\\\ 6\\beta_0 + 14\\beta_1 = 11 \\end{cases} \\implies \\hat{\\beta}_1 = \\frac{2}{5} = 0.4,\\; \\hat{\\beta}_0 = \\frac{9}{10} = 0.9.$$\nPhương trình đường thẳng bình phương tối thiểu: **$y = 0.9 + 0.4x$**.\n\n**(b)** Tại $x = 3$, mô hình dự đoán $y = 0.9 + 0.4(3) = \\mathbf{2.1}$. Giá trị này rất gần (cao hơn $0.1$) so với giá trị thực $y = 2$ tại $(3, 2)$ (vì đây là đường khớp tốt nhất chứ không nhất thiết đi qua chính xác mọi điểm dữ liệu).\n\n**(c)** **Không nên tin.** Theo đường hồi quy đúng $y = 0.9 + 0.4x$, tại $x = 2.5$ giá trị phải là $0.9 + 0.4(2.5) = 1.9$ (nằm giữa $1$ và $2$ một cách tự nhiên); kết quả $y = 20$ lớn hơn gấp mười lần giá trị quan sát trong miền dữ liệu $[0, 3]$, chứng tỏ máy tính toán sai hoặc lỗi lập trình.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "hồi quy tuyến tính",
+        "mô hình đường thẳng"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q8",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 8: Hồi quy đường thẳng cho dữ liệu (1,0), (2,2), (3,7), (4,9)",
+      "problem": "Cho các điểm dữ liệu $(1, 0),\\; (2, 2),\\; (3, 7),\\; (4, 9)$.\n\n- **(a)** Tìm phương trình $y = \\beta_0 + \\beta_1 x$ của đường thẳng bình phương tối thiểu khớp tốt nhất với các điểm dữ liệu đã cho.\n- **(b)** Nếu một máy học được đường thẳng bình phương tối thiểu khớp tốt nhất với dữ liệu, thì máy sẽ chọn giá trị của $y$ khi $x = 4$ là bao nhiêu? Kết quả này khớp với điểm dữ liệu tại $x = 4$ được đưa vào máy như thế nào?\n- **(c)** Nếu bạn nhập dữ liệu vào một máy và nó trả về giá trị $y = -1$ khi $x = 1.5$, bạn có nên tin kết quả của máy không? Giải thích.",
+      "hint": "Lập $X = \\begin{bmatrix} 1 & 1 \\\\ 1 & 2 \\\\ 1 & 3 \\\\ 1 & 4 \\end{bmatrix}$, $\\mathbf{y} = \\begin{bmatrix} 0 \\\\ 2 \\\\ 7 \\\\ 9 \\end{bmatrix}$, giải $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$.",
+      "solution": "**(a)**\n$$X^T X = \\begin{bmatrix} 4 & 10 \\\\ 10 & 30 \\end{bmatrix},\\quad X^T\\mathbf{y} = \\begin{bmatrix} 18 \\\\ 61 \\end{bmatrix} \\implies \\begin{cases} 4\\beta_0 + 10\\beta_1 = 18 \\\\ 10\\beta_0 + 30\\beta_1 = 61 \\end{cases} \\implies \\hat{\\beta}_1 = 3.2,\\; \\hat{\\beta}_0 = -3.5.$$\nPhương trình đường thẳng bình phương tối thiểu: **$y = -3.5 + 3.2x$** (tức $-\\frac{7}{2} + \\frac{16}{5}x$).\n\n**(b)** Tại $x = 4$, máy dự đoán $y = -3.5 + 3.2(4) = \\mathbf{9.3}$, xấp xỉ khá sát (cao hơn $0.3$) điểm dữ liệu $(4, 9)$.\n\n**(c)** **Không nên tin.** Theo mô hình $y = -3.5 + 3.2x$, tại $x = 1.5$ phải là $y = -3.5 + 3.2(1.5) = +1.3$ (phù hợp xu hướng nằm giữa $(1, 0)$ và $(2, 2)$); trả về $y = -1$ trái dấu và thấp hơn hẳn dữ liệu $(1, 0)$ là sai.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "hồi quy tuyến tính"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q9",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 9: Điều kiện nghiệm duy nhất của đường thẳng hồi quy (≥ 2 hoành độ phân biệt)",
+      "problem": "Gọi $X$ là ma trận thiết kế dùng để tìm đường thẳng bình phương tối thiểu khớp với dữ liệu $(x_1, y_1), \\dots, (x_n, y_n)$. Chỉ ra rằng hệ phương trình chuẩn có nghiệm duy nhất khi và chỉ khi dữ liệu có ít nhất hai điểm có hoành độ khác nhau.",
+      "hint": "Dùng Câu 6(c)–(d): $X^T X$ khả nghịch (nghiệm duy nhất) $\\iff$ hai cột của $X$ là $\\mathbf{1} = (1,\\dots,1)^T$ và $\\mathbf{x} = (x_1,\\dots,x_n)^T$ độc lập tuyến tính.",
+      "solution": "Ma trận thiết kế cho mô hình $y = \\beta_0 + \\beta_1 x$ là $X = \\begin{bmatrix} 1 & x_1 \\\\ 1 & x_2 \\\\ \\vdots & \\vdots \\\\ 1 & x_n \\end{bmatrix}$.\nTheo Câu 6, hệ phương trình chuẩn $X^T X \\boldsymbol{\\beta} = X^T\\mathbf{y}$ có nghiệm duy nhất $\\iff X^T X$ khả nghịch $\\iff$ hai cột của $X$ là $\\mathbf{c}_1 = (1, 1, \\dots, 1)^T$ và $\\mathbf{c}_2 = (x_1, x_2, \\dots, x_n)^T$ **độc lập tuyến tính**.\nHai vector $\\mathbf{c}_1, \\mathbf{c}_2$ phụ thuộc tuyến tính khi và chỉ khi $\\mathbf{c}_2$ là bội của $\\mathbf{c}_1$, tức tồn tại hằng số $k$ sao cho $x_1 = x_2 = \\dots = x_n = k$ (mọi điểm dữ liệu có cùng một hoành độ).\nDo đó hai cột độc lập tuyến tính (hệ chuẩn có nghiệm duy nhất) $\\iff$ tồn tại ít nhất hai điểm có hoành độ khác nhau ($x_i \\ne x_j$). $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "ma trận thiết kế",
+        "nghiệm duy nhất"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q10",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 10: Điều kiện parabol hồi quy duy nhất khi có 3 hoành độ phân biệt",
+      "problem": "Gọi $X$ là ma trận thiết kế tương ứng với việc tìm một parabol bình phương tối thiểu $y = \\beta_0 + \\beta_1 x + \\beta_2 x^2$ khớp với dữ liệu $(x_1, y_1), \\dots, (x_n, y_n)$. Giả sử $x_1, x_2, x_3$ là ba giá trị khác nhau. Giải thích tại sao chỉ có duy nhất một parabol khớp tốt nhất với dữ liệu theo nghĩa bình phương tối thiểu.",
+      "hint": "$3$ hàng đầu của $X$ lập thành ma trận Vandermonde $3 \\times 3$ có định thức $(x_2-x_1)(x_3-x_1)(x_3-x_2) \\ne 0$, suy ra $3$ cột của $X$ độc lập tuyến tính.",
+      "solution": "Ma trận thiết kế cho mô hình parabol là:\n$$X = \\begin{bmatrix} 1 & x_1 & x_1^2 \\\\ 1 & x_2 & x_2^2 \\\\ 1 & x_3 & x_3^2 \\\\ \\vdots & \\vdots & \\vdots \\\\ 1 & x_n & x_n^2 \\end{bmatrix}.$$\nXét ma trận con tạo bởi $3$ hàng đầu của $X$: đây là ma trận Vandermonde $3 \\times 3$ có định thức bằng $(x_2 - x_1)(x_3 - x_1)(x_3 - x_2) \\ne 0$ (vì $x_1, x_2, x_3$ đôi một khác nhau).\nNếu $c_0\\mathbf{c}_1 + c_1\\mathbf{c}_2 + c_2\\mathbf{c}_3 = \\mathbf{0}$ trên $\\mathbb{R}^n$, thì hạn chế lên $3$ thành phần đầu cũng bằng $\\mathbf{0}$, suy ra $c_0 = c_1 = c_2 = 0$.\nVậy $3$ cột của $X$ độc lập tuyến tính $\\implies X^T X$ khả nghịch $\\implies$ hệ phương trình chuẩn có nghiệm duy nhất $\\hat{\\boldsymbol{\\beta}}$, tức chỉ có duy nhất một parabol khớp tốt nhất. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "parabol hồi quy",
+        "Vandermonde"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q11",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 11: Mô hình tuyến tính cho hàm lượng giác y = A cos x + B sin x",
+      "problem": "Một thí nghiệm cho ra dữ liệu $(1, 7.9),\\; (2, 5.4),\\; (3, -0.9)$. Hãy mô tả mô hình cho phép khớp bình phương tối thiểu các điểm này bởi một hàm có dạng $y = A\\cos x + B\\sin x$.",
+      "hint": "Do mô hình tuyến tính theo hai tham số $A, B$, đặt $\\boldsymbol{\\beta} = \\begin{bmatrix} A \\\\ B \\end{bmatrix}$, $X$ gồm các hàng $[\\cos x_i\\ \\sin x_i]$, $\\mathbf{y} = [y_i]$.",
+      "solution": "Mặc dù hàm theo $x$ là hàm lượng giác, phương trình $y = A\\cos x + B\\sin x$ là **tuyến tính theo hai tham số cần tìm $A$ và $B$**.\nDo đó ta thiết lập bài toán bình phương tối thiểu $\\mathbf{y} = X\\boldsymbol{\\beta} + \\boldsymbol{\\varepsilon}$ với:\n$$X = \\begin{bmatrix} \\cos 1 & \\sin 1 \\\\ \\cos 2 & \\sin 2 \\\\ \\cos 3 & \\sin 3 \\end{bmatrix},\\qquad \\boldsymbol{\\beta} = \\begin{bmatrix} A \\\\ B \\end{bmatrix},\\qquad \\mathbf{y} = \\begin{bmatrix} 7.9 \\\\ 5.4 \\\\ -0.9 \\end{bmatrix}.$$\nTừ đó giải hệ phương trình chuẩn $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$ để thu được cặp ước lượng bình phương tối thiểu $(\\hat{A}, \\hat{B})$ *(tính số gần đúng: $\\hat{A} \\approx 2.01, \\hat{B} \\approx 8.10$)*. ",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "mô hình tuyến tính tổng quát",
+        "ma trận thiết kế"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q12",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 12: Mô hình tuyến tính ước lượng khối lượng ban đầu M_A, M_B của chất phóng xạ",
+      "problem": "Giả sử hai chất phóng xạ $A$ và $B$ có hằng số phân rã lần lượt là $0.02$ và $0.07$. Nếu hỗn hợp hai chất này tại thời điểm $t = 0$ chứa $M_A$ gam $A$ và $M_B$ gam $B$, thì mô hình tổng lượng $y$ tại thời điểm $t$ là $y = M_A e^{-0.02t} + M_B e^{-0.07t}$. Cho $5$ điểm dữ liệu $(t_i, y_i)$: $(10, 21.34),\\; (11, 20.68),\\; (12, 20.05),\\; (14, 18.87),\\; (15, 18.30)$. Hãy mô tả một mô hình tuyến tính có thể dùng để ước lượng $M_A$ và $M_B$.",
+      "hint": "Đặt ẩn $\\boldsymbol{\\beta} = \\begin{bmatrix} M_A \\\\ M_B \\end{bmatrix}$, hai hàm cơ sở theo $t$ là $e^{-0.02t}$ và $e^{-0.07t}$ — hoàn toàn tuyến tính đối với $M_A$ và $M_B$!",
+      "solution": "Phương trình $y = M_A e^{-0.02t} + M_B e^{-0.07t}$ tuyến tính theo hai tham số chưa biết $(M_A, M_B)$. Ta lập mô hình tuyến tính $\\mathbf{y} = X\\boldsymbol{\\beta} + \\boldsymbol{\\varepsilon}$ với:\n$$X = \\begin{bmatrix} e^{-0.02(10)} & e^{-0.07(10)} \\\\ e^{-0.02(11)} & e^{-0.07(11)} \\\\ e^{-0.02(12)} & e^{-0.07(12)} \\\\ e^{-0.02(14)} & e^{-0.07(14)} \\\\ e^{-0.02(15)} & e^{-0.07(15)} \\end{bmatrix} = \\begin{bmatrix} e^{-0.20} & e^{-0.70} \\\\ e^{-0.22} & e^{-0.77} \\\\ e^{-0.24} & e^{-0.84} \\\\ e^{-0.28} & e^{-0.98} \\\\ e^{-0.30} & e^{-1.05} \\end{bmatrix},\\quad \\boldsymbol{\\beta} = \\begin{bmatrix} M_A \\\\ M_B \\end{bmatrix},\\quad \\mathbf{y} = \\begin{bmatrix} 21.34 \\\\ 20.68 \\\\ 20.05 \\\\ 18.87 \\\\ 18.30 \\end{bmatrix}.$$\nGiải hệ phương trình chuẩn $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$ cho ta ước lượng bình phương tối thiểu $\\hat{M}_A, \\hat{M}_B$.",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "mô hình tuyến tính",
+        "hàm mũ"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q13",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 13: Đường thẳng bình phương tối thiểu luôn đi qua trọng tâm (x̄, ȳ)",
+      "problem": "Cho $\\bar{x} = \\frac{1}{n}(x_1 + \\dots + x_n)$ và $\\bar{y} = \\frac{1}{n}(y_1 + \\dots + y_n)$. Chứng minh rằng đường thẳng bình phương tối thiểu $y = \\hat{\\beta}_0 + \\hat{\\beta}_1 x$ cho dữ liệu $(x_1, y_1), \\dots, (x_n, y_n)$ luôn đi qua điểm $(\\bar{x}, \\bar{y})$, tức là $\\bar{y} = \\hat{\\beta}_0 + \\hat{\\beta}_1\\bar{x}$.",
+      "hint": "Xét phương trình đầu tiên của hệ phương trình chuẩn $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$ (tương ứng với hàng $\\mathbf{1}^T = [1\\ 1\\ \\dots\\ 1]$ của $X^T$), rồi chia hai vế cho $n$.",
+      "solution": "Ma trận thiết kế có cột thứ nhất là $\\mathbf{1} = (1, 1, \\dots, 1)^T$ và cột thứ hai là $\\mathbf{x} = (x_1, \\dots, x_n)^T$.\nVì $\\hat{\\boldsymbol{\\beta}}$ là nghiệm của hệ phương trình chuẩn $X^T(X\\hat{\\boldsymbol{\\beta}} - \\mathbf{y}) = \\mathbf{0}$, tích vô hướng với cột $1$ của $X$ bằng $0$:\n$$\\mathbf{1}^T(X\\hat{\\boldsymbol{\\beta}} - \\mathbf{y}) = 0 \\iff \\sum_{i=1}^n (\\hat{\\beta}_0 + \\hat{\\beta}_1 x_i) = \\sum_{i=1}^n y_i \\iff n\\hat{\\beta}_0 + \\hat{\\beta}_1\\sum_{i=1}^n x_i = \\sum_{i=1}^n y_i.$$\nChia cả hai vế cho $n$:\n$$\\hat{\\beta}_0 + \\hat{\\beta}_1 \\bar{x} = \\bar{y}.$$\nVậy đường thẳng hồi quy bình phương tối thiểu luôn đi qua trọng tâm $(\\bar{x}, \\bar{y})$. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "trọng tâm dữ liệu",
+        "hồi quy tuyến tính",
+        "chứng minh"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q14",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 14: Hệ phương trình chuẩn tường minh và công thức đóng cho β̂₀, β̂₁",
+      "problem": "Với dữ liệu $(x_1, y_1), \\dots, (x_n, y_n)$, ký hiệu $\\sum x = \\sum_{i=1}^n x_i$, $\\sum x^2 = \\sum_{i=1}^n x_i^2$, $\\sum y = \\sum_{i=1}^n y_i$, $\\sum xy = \\sum_{i=1}^n x_i y_i$.\n\n- **(a)** Chứng minh rằng hệ phương trình chuẩn $X^T X\\boldsymbol{\\beta} = X^T\\mathbf{y}$ cho đường thẳng $y = \\hat{\\beta}_0 + \\hat{\\beta}_1 x$ viết được dưới dạng:\n  $$n\\hat{\\beta}_0 + \\hat{\\beta}_1 \\sum x = \\sum y, \\qquad \\hat{\\beta}_0 \\sum x + \\hat{\\beta}_1 \\sum x^2 = \\sum xy.$$\n- **(b)** Sử dụng nghịch đảo ma trận để giải hệ phương trình này và thu được công thức tường minh cho $\\hat{\\beta}_0$ và $\\hat{\\beta}_1$.",
+      "hint": "Tính tường minh $X^T X$ và $X^T\\mathbf{y}$ ở (a), rồi dùng $\\begin{bmatrix} a & b \\\\ b & c \\end{bmatrix}^{-1} = \\frac{1}{ac - b^2}\\begin{bmatrix} c & -b \\\\ -b & a \\end{bmatrix}$ ở (b).",
+      "solution": "**(a)** Với $X = \\begin{bmatrix} 1 & x_1 \\\\ \\vdots & \\vdots \\\\ 1 & x_n \\end{bmatrix}$ và $\\mathbf{y} = \\begin{bmatrix} y_1 \\\\ \\vdots \\\\ y_n \\end{bmatrix}$:\n$$X^T X = \\begin{bmatrix} 1 & \\cdots & 1 \\\\ x_1 & \\cdots & x_n \\end{bmatrix}\\begin{bmatrix} 1 & x_1 \\\\ \\vdots & \\vdots \\\\ 1 & x_n \\end{bmatrix} = \\begin{bmatrix} n & \\sum x \\\\ \\sum x & \\sum x^2 \\end{bmatrix},\\qquad X^T\\mathbf{y} = \\begin{bmatrix} \\sum y \\\\ \\sum xy \\end{bmatrix}.$$\nDo đó $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$ viết thành:\n$$n\\hat{\\beta}_0 + \\hat{\\beta}_1\\sum x = \\sum y, \\qquad \\hat{\\beta}_0\\sum x + \\hat{\\beta}_1\\sum x^2 = \\sum xy.$$\n\n**(b)** Đặt $\\Delta = \\det(X^T X) = n\\sum x^2 - \\left(\\sum x\\right)^2$ ($\\Delta > 0$ khi có ít nhất $2$ giá trị $x_i$ phân biệt). Nhân nghịch đảo ma trận:\n$$\\begin{bmatrix} \\hat{\\beta}_0 \\\\ \\hat{\\beta}_1 \\end{bmatrix} = \\frac{1}{\\Delta}\\begin{bmatrix} \\sum x^2 & -\\sum x \\\\ -\\sum x & n \\end{bmatrix}\\begin{bmatrix} \\sum y \\\\ \\sum xy \\end{bmatrix} \\implies \\begin{cases} \\hat{\\beta}_0 = \\dfrac{(\\sum x^2)(\\sum y) - (\\sum x)(\\sum xy)}{n\\sum x^2 - (\\sum x)^2} \\\\[10pt] \\hat{\\beta}_1 = \\dfrac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2} \\end{cases}.$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "công thức hồi quy",
+        "ma trận nghịch đảo"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q15",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 15: Dữ liệu sai lệch trung bình làm các cột của X trực giao và XᵀX đường chéo",
+      "problem": "Giả sử các hoành độ dữ liệu $(x_1, y_1), \\dots, (x_n, y_n)$ ở dạng sai lệch trung bình, nghĩa là $\\sum x_i = 0$. Gọi $X$ là ma trận thiết kế tương ứng (cho mô hình đường thẳng $y = \\beta_0 + \\beta_1 x$).\n\n- **(a)** Tại sao các cột của $X$ lại trực giao?\n- **(b)** Chứng minh rằng $X^T X$ là một ma trận đường chéo.",
+      "hint": "Tính tích vô hướng hai cột $\\mathbf{c}_1 = (1,\\dots,1)^T$ và $\\mathbf{c}_2 = (x_1,\\dots,x_n)^T$, và nhớ phần tử $(i, j)$ của $X^T X$ chính là tích vô hướng $\\mathbf{c}_i \\cdot \\mathbf{c}_j$.",
+      "solution": "**(a)** Hai cột của $X$ là $\\mathbf{c}_1 = \\begin{bmatrix} 1 \\\\ \\vdots \\\\ 1 \\end{bmatrix}$ và $\\mathbf{c}_2 = \\begin{bmatrix} x_1 \\\\ \\vdots \\\\ x_n \\end{bmatrix}$. Tích vô hướng của chúng bằng:\n$$\\mathbf{c}_1\\cdot\\mathbf{c}_2 = \\sum_{i=1}^n 1\\cdot x_i = \\sum_{i=1}^n x_i = 0.$$\nVì vậy hai cột của $X$ trực giao với nhau.\n\n**(b)** Từ tính toán trực tiếp (hoặc Câu 14a với $\\sum x_i = 0$):\n$$X^T X = \\begin{bmatrix} \\mathbf{c}_1\\cdot\\mathbf{c}_1 & \\mathbf{c}_1\\cdot\\mathbf{c}_2 \\\\ \\mathbf{c}_2\\cdot\\mathbf{c}_1 & \\mathbf{c}_2\\cdot\\mathbf{c}_2 \\end{bmatrix} = \\begin{bmatrix} n & 0 \\\\ 0 & \\sum_{i=1}^n x_i^2 \\end{bmatrix}.$$\nCác phần tử ngoài đường chéo đều bằng $0$, nên $X^T X$ là ma trận đường chéo. $\\quad\\square$",
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "sai lệch trung bình",
+        "ma trận trực giao"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    },
+    {
+      "id": "dstt-ch6-p5-q16",
+      "subjectId": "dai-so-tuyen-tinh",
+      "chapterId": "mat1093-dstt-ch6",
+      "title": "Phần 5 · Câu 16: Phân tích phương sai hồi quy SS(T) = SS(R) + SS(E)",
+      "problem": "Giả sử ma trận thiết kế $X$ có từ hai cột trở lên và $\\hat{\\boldsymbol{\\beta}}$ là một nghiệm bình phương tối thiểu của $\\mathbf{y} = X\\boldsymbol{\\beta}$. Xét các tổng bình phương:\n- $\\operatorname{SS}(R) = \\|X\\hat{\\boldsymbol{\\beta}}\\|^2$ — tổng bình phương thành phần hồi quy;\n- $\\operatorname{SS}(E) = \\|\\mathbf{y} - X\\hat{\\boldsymbol{\\beta}}\\|^2$ — tổng bình phương thành phần sai số;\n- $\\operatorname{SS}(T) = \\|\\mathbf{y}\\|^2$ — tổng bình phương các giá trị $y$.\n\n- **(a)** Chứng minh đẳng thức $\\operatorname{SS}(T) = \\operatorname{SS}(R) + \\operatorname{SS}(E)$.\n- **(b)** Chứng minh rằng $\\|X\\hat{\\boldsymbol{\\beta}}\\|^2 = \\hat{\\boldsymbol{\\beta}}^T X^T \\mathbf{y}$ và $\\operatorname{SS}(E) = \\mathbf{y}^T\\mathbf{y} - \\hat{\\boldsymbol{\\beta}}^T X^T\\mathbf{y}$.",
+      "hint": "Do $\\hat{\\mathbf{y}} = X\\hat{\\boldsymbol{\\beta}} \\in \\operatorname{Col} X$ trực giao với $\\mathbf{e} = \\mathbf{y} - X\\hat{\\boldsymbol{\\beta}} \\in (\\operatorname{Col} X)^\\perp$, áp dụng Định lý Pythagoras cho (a), và dùng $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$ cho (b).",
+      "solution": "**(a)** Đặt $\\hat{\\mathbf{y}} = X\\hat{\\boldsymbol{\\beta}} \\in \\operatorname{Col}(X)$ và phần dư $\\mathbf{e} = \\mathbf{y} - X\\hat{\\boldsymbol{\\beta}}$.\nVì $\\hat{\\boldsymbol{\\beta}}$ thỏa hệ chuẩn $X^T(X\\hat{\\boldsymbol{\\beta}} - \\mathbf{y}) = \\mathbf{0} \\implies X^T\\mathbf{e} = \\mathbf{0}$, nên $\\mathbf{e} \\in \\operatorname{Nul}(X^T) = (\\operatorname{Col} X)^\\perp$, suy ra $\\hat{\\mathbf{y}} \\perp \\mathbf{e}$.\nViết $\\mathbf{y} = \\hat{\\mathbf{y}} + \\mathbf{e}$ và áp dụng Định lý Pythagoras:\n$$\\|\\mathbf{y}\\|^2 = \\|\\hat{\\mathbf{y}}\\|^2 + \\|\\mathbf{e}\\|^2 \\iff \\operatorname{SS}(T) = \\|X\\hat{\\boldsymbol{\\beta}}\\|^2 + \\|\\mathbf{y} - X\\hat{\\boldsymbol{\\beta}}\\|^2 = \\operatorname{SS}(R) + \\operatorname{SS}(E).$$\n\n**(b)** Từ hệ phương trình chuẩn $X^T X\\hat{\\boldsymbol{\\beta}} = X^T\\mathbf{y}$, ta có:\n$$\\|X\\hat{\\boldsymbol{\\beta}}\\|^2 = (X\\hat{\\boldsymbol{\\beta}})^T(X\\hat{\\boldsymbol{\\beta}}) = \\hat{\\boldsymbol{\\beta}}^T (X^T X\\hat{\\boldsymbol{\\beta}}) = \\hat{\\boldsymbol{\\beta}}^T X^T\\mathbf{y}.$$\nThay vào đẳng thức câu (a) với $\\operatorname{SS}(T) = \\mathbf{y}^T\\mathbf{y}$ và $\\operatorname{SS}(R) = \\hat{\\boldsymbol{\\beta}}^T X^T\\mathbf{y}$:\n$$\\operatorname{SS}(E) = \\operatorname{SS}(T) - \\operatorname{SS}(R) = \\mathbf{y}^T\\mathbf{y} - \\hat{\\boldsymbol{\\beta}}^T X^T\\mathbf{y}.\\quad\\square$$",
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "phân tích phương sai",
+        "Định lý Pythagoras"
+      ],
+      "relatedLessonId": "04-least-squares-linear-models",
+      "relatedSectionId": "sec-6-7-linear-models"
+    }
+  ]
+}
