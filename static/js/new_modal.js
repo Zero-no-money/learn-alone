@@ -20,6 +20,8 @@ export function openNewPromptModal({
   courses = [],
   defaultTab = "add",
   defaultSubjectSlug = "",
+  defaultCourseId = "",
+  defaultNote = "",
   defaultAddNewSubject = false,
   showToast,
 } = {}) {
@@ -33,10 +35,15 @@ export function openNewPromptModal({
   let addSubjectVal = defaultAddNewSubject ? "__new__" : (initialSubject ? initialSubject.title : "__new__");
   let addNewSubjectName = "";
   let addChapterName = "";
+  let addHasSeparateExercises = true;
 
   let updSubjectSlug = initialSubject ? initialSubject.slug : "";
-  let updCourseId = initialSubject?.chapters?.[0]?.id || "";
-  let updNote = "";
+  let updCourseId =
+    (initialSubject?.chapters?.some((c) => c.id === defaultCourseId)
+      ? defaultCourseId
+      : initialSubject?.chapters?.[0]?.id) || "";
+  let updNote = defaultNote || "";
+  let updHasSeparateExercises = true;
 
   let combSubjectSlug = initialSubject ? initialSubject.slug : "";
   let combSelectedIds = new Set((initialSubject?.chapters || []).map((c) => c.id));
@@ -51,12 +58,19 @@ export function openNewPromptModal({
   overlay.setAttribute("aria-labelledby", "la-new-modal-title");
 
   function buildPromptText() {
+    const FILE_CLASSIFY_DIRECTIVE =
+      `   - PHÂN LOẠI FILE & TỰ ĐỘNG GIẢI BÀI TẬP: Trong các file tôi đính kèm, hãy tự động phân biệt dựa trên nội dung/tên file:\n` +
+      `     (1) File chứa kiến thức/slide bài giảng → dùng để soạn mục Bài học (\`lessons/*.json\`) và Đề luyện (\`exams/*.json\`).\n` +
+      `     (2) File chỉ chứa bài tập (phiếu bài tập / đề bài, kể cả khi chưa có lời giải sẵn) → TUYỆT ĐỐI KHÔNG trộn vào phần lý thuyết; phải tự động bóc tách toàn bộ câu hỏi, TỰ BIÊN SOẠN gợi ý (\`hint\`) và TỰ GIẢI CHI TIẾT từng bước chuẩn KaTeX (\`solution\`), phân đúng theo từng Môn & Chương vào \`content/courses/<courseId>/exercises.json\` theo đúng Schema (\`subjectId\`, \`chapterId\` khớp \`courseId\`, và mảng \`exercises[]\` gồm \`id\`, \`subjectId\`, \`chapterId\`, \`title\`, \`problem\`, \`hint\`, \`solution\`, \`isCompleted: false\`).\n` +
+      `     (3) Nếu không có file bài tập đính kèm thì để trống kho bài tập của chương (KHÔNG tự tạo hoặc bịa \`exercises.json\`); nếu chỉ đính kèm file bài tập cho chương đã có thì giữ nguyên \`lessons/*.json\` và \`exams/*.json\`, chỉ tạo/cập nhật \`exercises.json\`.\n`;
+
     if (activeTab === "add") {
       const subjName =
         addSubjectVal === "__new__"
           ? addNewSubjectName.trim() || "[TÊN MÔN HỌC MỚI, vd: Giải tích 2]"
           : addSubjectVal;
       const chapName = addChapterName.trim() || "[TÊN CHƯƠNG MỚI, vd: Chương 7: Ma trận đối xứng & Dạng toàn phương]";
+      const exClause = addHasSeparateExercises ? FILE_CLASSIFY_DIRECTIVE : "";
       return (
         `Dùng skill uet-study-compiler biên soạn Môn [${subjName}] — [${chapName}] từ tài liệu đính kèm vào Learn Alone (tuân thủ 100% schema tại content/schema/learn-alone.schema.json, tuyệt đối không hardcode vào JS giao diện):\n` +
         `1. Tạo \`course.json\` (có \`themeKey\`, \`coverageMap\`, \`lessonOrder\`) và các file \`lessons/*.json\` với đầy đủ 4 khối chuẩn cho mỗi mục:\n` +
@@ -66,6 +80,7 @@ export function openNewPromptModal({
         `   - Ví dụ đặc trưng: kèm mức độ, gợi ý hướng đi và lời giải từng bước.\n` +
         `   - Bẫy hay gặp: chỉ ra lỗi sai kinh điển để UI tự render thành thẻ giấy note + nút ghim Sổ lỗi sai.\n` +
         `   - Bắt buộc có ít nhất 1 khối Minh họa trực quan tương tác dùng chuẩn \`diagrams[].panels[].interactiveSpec\` (\`mode: "slider-states"\` hoặc \`"toggle-states"\`, tối thiểu 2 trạng thái SVG Dark Lab dùng \`var(--svg-*)\` kèm thanh trượt/nút chọn phù hợp bài học), cộng \`comparisonTable\` 3 cột và \`activeRecall\`.\n` +
+        exClause +
         `2. Đồng thời tạo bộ ĐỀ LUYỆN chuẩn UET (\`exams/01-*-exam.json\`, \`courseId\` trùng khớp đúng chương, thang 10.0, đủ MCQ + Đúng/Sai + Tự luận có \`solutionMarkdown\` & \`rubric[]\` cộng đúng tổng điểm).\n` +
         `3. Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`
       );
@@ -78,10 +93,11 @@ export function openNewPromptModal({
       const chapName = chap?.chapterTitle || "[CHƯƠNG CẦN CẬP NHẬT]";
       const cid = chap?.id || "";
       const extraNote = updNote.trim() ? `\n- Yêu cầu bổ sung / chỉnh sửa cụ thể: ${updNote.trim()}` : "";
+      const exClause = updHasSeparateExercises ? `\n${FILE_CLASSIFY_DIRECTIVE.trimEnd()}` : "";
       return (
         `Dùng skill uet-study-compiler cập nhật lại Môn [${subjName}] — [${chapName}] (thư mục content/courses/${cid}/) theo đúng schema content/schema/learn-alone.schema.json:\n` +
-        `1. Giữ nguyên toàn bộ id cũ (\`lesson.id\`, \`section.id\`, \`question.id\`) để bảo toàn tiến độ học, điểm thành thạo, highlight và Sổ lỗi sai.\n` +
-        `2. Cập nhật đầy đủ cả BÀI HỌC (4 khối: Định nghĩa & Công thức KaTeX double-escaped, Thuật toán các bước, Ví dụ đặc trưng, Bẫy hay gặp; ít nhất 1 panel tương tác chuẩn \`interactiveSpec\` với SVG Dark Lab \`var(--svg-*)\`; \`comparisonTable\` 3 cột; \`activeRecall\`) LẪN ĐỀ LUYỆN (\`exams/*.json\`, \`courseId: "${cid}"\`, thang 10.0, rubric khớp tổng điểm). Tên bài học phải đặt ngắn gọn, tự nhiên; TUYỆT ĐỐI KHÔNG gắn kèm số mục giáo trình trong ngoặc đơn ở cuối tên bài (ví dụ cấm ghi kiểu (6.1 & 6.4) hay (2.1)).${extraNote}\n` +
+        `1. Giữ nguyên toàn bộ id cũ (\`lesson.id\`, \`section.id\`, \`question.id\`, \`exercise.id\`) để bảo toàn tiến độ học, điểm thành thạo, highlight và Sổ lỗi sai.\n` +
+        `2. Cập nhật đầy đủ cả BÀI HỌC (4 khối: Định nghĩa & Công thức KaTeX double-escaped, Thuật toán các bước, Ví dụ đặc trưng, Bẫy hay gặp; ít nhất 1 panel tương tác chuẩn \`interactiveSpec\` với SVG Dark Lab \`var(--svg-*)\`; \`comparisonTable\` 3 cột; \`activeRecall\`) LẪN ĐỀ LUYỆN (\`exams/*.json\`, \`courseId: "${cid}"\`, thang 10.0, rubric khớp tổng điểm). Tên bài học phải đặt ngắn gọn, tự nhiên; TUYỆT ĐỐI KHÔNG gắn kèm số mục giáo trình trong ngoặc đơn ở cuối tên bài (ví dụ cấm ghi kiểu (6.1 & 6.4) hay (2.1)).${exClause}${extraNote}\n` +
         `3. Chạy \`python scripts/build_static_manifest.py\`, \`python scripts/validate_content.py\`, \`python -m unittest discover -s tests\` rồi đồng bộ lên GitHub Pages.`
       );
     }
@@ -136,6 +152,12 @@ export function openNewPromptModal({
             <input id="new-add-chapter" type="text" class="modal-control"
                    placeholder="vd: Chương 7: Ma trận đối xứng & Dạng toàn phương" value="${escapeHtml(addChapterName)}" />
           </div>
+          <div class="modal-field full-span">
+            <label class="modal-checkbox-row" for="new-add-separate-ex">
+              <input id="new-add-separate-ex" type="checkbox" ${addHasSeparateExercises ? "checked" : ""} />
+              <span>Có đính kèm file Bài tập riêng (tách vào mục Bài tập theo từng Chương)</span>
+            </label>
+          </div>
         </div>`;
 
       bodyEl.querySelector("#new-add-subject")?.addEventListener("change", (e) => {
@@ -149,6 +171,10 @@ export function openNewPromptModal({
       });
       bodyEl.querySelector("#new-add-chapter")?.addEventListener("input", (e) => {
         addChapterName = e.target.value;
+        syncPromptPreview();
+      });
+      bodyEl.querySelector("#new-add-separate-ex")?.addEventListener("change", (e) => {
+        addHasSeparateExercises = Boolean(e.target.checked);
         syncPromptPreview();
       });
       return;
@@ -195,6 +221,12 @@ export function openNewPromptModal({
             <input id="new-upd-note" type="text" class="modal-control"
                    placeholder="vd: Bổ sung thêm ví dụ QR và câu chứng minh nâng cao..." value="${escapeHtml(updNote)}" />
           </div>
+          <div class="modal-field full-span">
+            <label class="modal-checkbox-row" for="new-upd-separate-ex">
+              <input id="new-upd-separate-ex" type="checkbox" ${updHasSeparateExercises ? "checked" : ""} />
+              <span>Có đính kèm file Bài tập riêng (tách vào mục Bài tập theo từng Chương)</span>
+            </label>
+          </div>
         </div>`;
 
       bodyEl.querySelector("#new-upd-subject")?.addEventListener("change", (e) => {
@@ -209,6 +241,10 @@ export function openNewPromptModal({
       });
       bodyEl.querySelector("#new-upd-note")?.addEventListener("input", (e) => {
         updNote = e.target.value;
+        syncPromptPreview();
+      });
+      bodyEl.querySelector("#new-upd-separate-ex")?.addEventListener("change", (e) => {
+        updHasSeparateExercises = Boolean(e.target.checked);
         syncPromptPreview();
       });
       return;

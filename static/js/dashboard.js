@@ -435,6 +435,78 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
 
     const subjectsHtml = `<div class="course-grid">${subjectCardsHtml}${addSubjectCardHtml}</div>`;
 
+    const totalExercisesAll = subjects.reduce((acc, s) => acc + (s.totalExercises || 0), 0);
+    const doneExercisesAll = subjects.reduce((acc, s) => acc + (s.completedExercises || 0), 0);
+    const exHubCardsHtml = subjects
+      .map((subj) => {
+        const chapRows = subj.chapters
+          .map((ch) => {
+            const chapStatHtml =
+              (ch.exerciseCount || 0) > 0
+                ? `<span class="ex-hub-chap-stat">${ch.completedExercisesCount}/${ch.exerciseCount} câu</span>
+                   <span class="ex-hub-chap-pct">${ch.exercisePct}%</span>`
+                : `<span class="ex-empty-pill">Chưa có</span>`;
+            return `
+              <a class="ex-hub-chap-row" href="#/exercises/course/${encodeURIComponent(ch.id)}">
+                <span class="ex-hub-chap-name">${escapeHtml(ch.chapterTitle)}</span>
+                ${chapStatHtml}
+              </a>`;
+          })
+          .join("");
+        const subjStatBadge =
+          (subj.totalExercises || 0) > 0
+            ? `<span class="tag tag-primary">${subj.completedExercises}/${subj.totalExercises} bài (${subj.exercisePct}%)</span>`
+            : `<span class="tag ex-empty-pill">Chưa có bài tập</span>`;
+        return `
+          <article class="card ex-hub-card" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
+            <div class="ex-hub-head">
+              <div class="ex-hub-title-row">
+                <span class="ex-subject-dot" style="background:${subj.theme.accent}"></span>
+                <h3 class="ex-hub-subj-title">${escapeHtml(subj.title)}</h3>
+              </div>
+              ${subjStatBadge}
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" style="width:${subj.exercisePct}%;background:${subj.theme.accent}"></div>
+            </div>
+            <div class="ex-hub-chap-list">${chapRows}</div>
+            <div class="ex-hub-foot">
+              <a class="btn btn-secondary btn-xs" href="#/exercises/subject/${encodeURIComponent(subj.slug)}">
+                ${icon("checkSquare")} Vào kho bài tập →
+              </a>
+            </div>
+          </article>`;
+      })
+      .join("");
+
+    const exercisesSectionSub =
+      totalExercisesAll === 0
+        ? "Kho bài tập tách riêng theo từng môn & chương — hiện đang trống, hãy gửi file PDF bài tập kèm + New để tự động nạp kèm lời giải chi tiết."
+        : `Ngân hàng bài tập tách riêng theo từng môn & chương, có gợi ý, lời giải chi tiết (${doneExercisesAll}/${totalExercisesAll} hoàn thành)`;
+
+    const exercisesSectionHtml = `
+      <section class="exercises-hub-section" aria-label="Bài tập">
+        <div class="dashboard-section-header">
+          <div>
+            <h2 class="dashboard-section-title">Bài tập</h2>
+            <p class="dashboard-section-sub">${exercisesSectionSub}</p>
+          </div>
+          <a class="btn btn-secondary btn-xs" href="#/exercises">
+            ${icon("checkSquare")} <span>Mở kho bài tập →</span>
+          </a>
+        </div>
+        ${
+          exHubCardsHtml
+            ? `<div class="ex-hub-grid">${exHubCardsHtml}</div>`
+            : `<div class="combined-empty-card">
+                 <div class="combined-empty-copy">
+                   <strong>Chưa có môn học nào</strong>
+                   <p>Bấm <strong>+ New</strong> để tạo môn học đầu tiên và nạp file bài tập riêng theo từng Chương.</p>
+                 </div>
+               </div>`
+        }
+      </section>`;
+
     const combinedExams = subjects.flatMap((s) => s.combinedExams);
     const combinedHtml = combinedExams.length
       ? `<div class="exam-hub-grid">
@@ -489,6 +561,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
 
       ${warningsHtml}
       ${subjectsHtml}
+      ${exercisesSectionHtml}
 
       <section class="combined-section" aria-label="Luyện thi tổng hợp">
         <div class="dashboard-section-header combined-section-head">

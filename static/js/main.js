@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { renderDashboard } from "./dashboard.js";
 import { renderExamListView, renderExamRoom } from "./exam_view.js";
+import { renderExercisesView } from "./exercises_view.js";
 import { icon } from "./icons.js";
 import { renderLessonView } from "./lesson_view.js";
 import { renderMistakesView } from "./mistakes_view.js";
@@ -127,6 +128,34 @@ async function route() {
       ...shared,
       subjectSlug: parts[1],
       initialTab: params.get("tab") || "lessons",
+    });
+    return;
+  }
+
+  if (parts[0] === "exercises") {
+    setActiveNav("exercises");
+    setReadingProgressEnabled(false);
+    let viewMode = "hub";
+    let subjectSlug = params.get("subject") || "";
+    let courseId = params.get("course") || "";
+
+    if (parts[1] === "course" && parts[2]) {
+      viewMode = "chapter";
+      courseId = parts[2];
+    } else if (parts[1] === "subject" && parts[2]) {
+      viewMode = "subject";
+      subjectSlug = parts[2];
+    } else if (courseId) {
+      viewMode = "chapter";
+    } else if (subjectSlug) {
+      viewMode = "subject";
+    }
+
+    await renderExercisesView(app, {
+      ...shared,
+      viewMode,
+      subjectSlug,
+      courseId,
     });
     return;
   }

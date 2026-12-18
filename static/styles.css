@@ -8439,6 +8439,583 @@ mark.la-text-hl.hl-pink   { background: rgba(244, 114, 182, 0.30); border-bottom
   background: rgba(200, 75, 49, 0.25);
 }
 
+/* ==========================================================================
+   V11 Standalone Exercises Hub ("Bài tập") & "+ New" File Classification Checkbox
+   ========================================================================== */
+
+/* 1. Dashboard "Bài tập" Section & Subject Cards */
+.exercises-hub-section {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 78px;
+}
+[data-theme="notebook"] .exercises-hub-section {
+  border-top-color: #e6e1d6;
+}
+.ex-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.ex-hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-top: 3px solid var(--accent, var(--primary));
+}
+.ex-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ex-hub-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ex-subject-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(var(--accent-rgb, 79, 70, 229), 0.55);
+}
+.ex-hub-subj-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.ex-hub-chap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ex-hub-chap-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle, rgba(127, 127, 127, 0.05));
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.81rem;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.ex-hub-chap-row:hover {
+  border-color: rgba(var(--accent-rgb, 79, 70, 229), 0.55);
+  background: rgba(var(--accent-rgb, 79, 70, 229), 0.08);
+  color: var(--text);
+  transform: translateX(2px);
+}
+.ex-hub-chap-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.ex-hub-chap-stat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.ex-hub-chap-pct {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent, var(--primary-bright));
+  min-width: 34px;
+  text-align: right;
+}
+.ex-hub-foot {
+  margin-top: auto;
+  padding-top: 2px;
+}
+[data-theme="notebook"] .ex-hub-card {
+  background: #fdfbf7;
+  border-color: #e6e1d6;
+  border-top: 3px solid var(--accent, #c84b31);
+}
+[data-theme="notebook"] .ex-hub-chap-row {
+  background: #faf7f0;
+  border-color: #e6e1d6;
+}
+
+/* 2. Standalone Exercises Workspace (#/exercises) */
+.ex-hero-card {
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 22px;
+}
+[data-theme="notebook"] .ex-hero-card {
+  background: #fdfbf7;
+  border-color: #e6e1d6;
+}
+.ex-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.ex-hero-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 8px 0 6px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.ex-hero-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  max-width: 680px;
+}
+.ex-hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+.ex-stat-big {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.ex-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.ex-subject-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ex-filter-tab,
+.ex-status-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.ex-filter-tab:hover,
+.ex-status-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.ex-filter-tab.is-active,
+.ex-status-pill.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary-bright);
+  color: var(--primary-bright);
+}
+[data-theme="notebook"] .ex-filter-tab.is-active,
+[data-theme="notebook"] .ex-status-pill.is-active {
+  background: rgba(200, 75, 49, 0.12);
+  border-color: #c84b31;
+  color: #b53f27;
+}
+.ex-secondary-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ex-select {
+  width: auto;
+  min-width: 210px;
+  max-width: 300px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+.ex-status-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ex-subject-section {
+  margin-bottom: 28px;
+}
+.ex-subject-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ex-subject-title {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.ex-subject-count {
+  margin-left: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.ex-chapters-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ex-chapter-group {
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent, var(--primary));
+  background: var(--surface);
+}
+[data-theme="notebook"] .ex-chapter-group {
+  background: #fdfbf7;
+  border-color: #e6e1d6;
+  border-left: 4px solid var(--accent, #c84b31);
+}
+.ex-chapter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.ex-chapter-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.ex-chapter-sub {
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+.ex-chapter-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ex-chap-track {
+  width: 120px;
+}
+.ex-chapter-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+.ex-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 3. Individual Exercise Cards & Smooth Reveal Animation */
+.exercise-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle, var(--bg));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.exercise-card.is-completed {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+[data-theme="notebook"] .exercise-card {
+  background: #faf8f5;
+  border-color: #e6e1d6;
+}
+.ex-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ex-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ex-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.ex-card-problem {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.ex-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.ex-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+}
+.ex-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ex-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.ex-hint-box {
+  margin-top: 8px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border-left: 3px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.09);
+  font-size: 0.87rem;
+  color: var(--text);
+}
+[data-theme="light"] .ex-hint-box,
+[data-theme="notebook"] .ex-hint-box {
+  background: #fffbeb;
+  color: #451a03;
+}
+.ex-solution-box {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-left: 4px solid #10b981;
+  background: rgba(16, 185, 129, 0.06);
+}
+[data-theme="light"] .ex-solution-box,
+[data-theme="notebook"] .ex-solution-box {
+  background: rgba(236, 253, 245, 0.72);
+}
+.ex-solution-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 8px;
+}
+[data-theme="light"] .ex-solution-head,
+[data-theme="notebook"] .ex-solution-head {
+  color: #047857;
+}
+.btn-success {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #34d399;
+}
+[data-theme="light"] .btn-success,
+[data-theme="notebook"] .btn-success {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #065f46;
+}
+.btn-warning {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+}
+[data-theme="light"] .btn-warning,
+[data-theme="notebook"] .btn-warning {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+/* 4. Checkbox styling inside "+ New" modal */
+.modal-checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.modal-checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-bright);
+  cursor: pointer;
+}
+
+/* 5. Hierarchical Subject -> Chapter Exercises Cards & Empty States */
+.ex-empty-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+[data-theme="notebook"] .ex-empty-pill {
+  border-color: #d6cfc2;
+  color: #78716c;
+}
+.ex-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ex-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--primary-bright);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ex-breadcrumb a:hover {
+  text-decoration: underline;
+}
+[data-theme="notebook"] .ex-breadcrumb a {
+  color: #b53f27;
+}
+.ex-chap-card {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent, var(--primary));
+  background: var(--surface);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ex-chap-card:hover {
+  border-color: var(--border-strong);
+}
+[data-theme="notebook"] .ex-chap-card {
+  background: #fdfbf7;
+  border-color: #e6e1d6;
+  border-left: 4px solid #c84b31;
+}
+.ex-chap-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ex-chap-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ex-chap-card-empty {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+[data-theme="notebook"] .ex-chap-card-empty {
+  border-top-color: #e6e1d6;
+}
+.ex-chapter-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface);
+}
+[data-theme="notebook"] .ex-chapter-empty-box {
+  background: #fdfbf7;
+  border-color: #d6cfc2;
+}
+.ex-chapter-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-bright);
+}
+[data-theme="notebook"] .ex-chapter-empty-icon {
+  background: rgba(200, 75, 49, 0.12);
+  color: #b53f27;
+}
+.ex-chapter-empty-box h2 {
+  margin: 4px 0 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.ex-chapter-empty-box p {
+  margin: 0;
+  max-width: 560px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.ex-chapter-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
 
 
 

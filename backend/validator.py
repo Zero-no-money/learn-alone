@@ -427,6 +427,66 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                     )
                 )
 
+    # Validate optional exercises.json
+    ex_file = course_dir / "exercises.json"
+    if ex_file.is_file():
+        rel = "exercises.json"
+        ex_doc = _load_json(ex_file, rel, errors)
+        if ex_doc is not None:
+            doc_subj = _require_non_empty_str(ex_doc, "subjectId", rel, "$", errors)
+            doc_chap = _require_non_empty_str(ex_doc, "chapterId", rel, "$", errors)
+            if course_id and doc_chap and doc_chap != course_id:
+                errors.append(_err(rel, "$.chapterId", f"Exercise chapterId '{doc_chap}' != '{course_id}'"))
+            ex_list = ex_doc.get("exercises")
+            if not isinstance(ex_list, list):
+                errors.append(_err(rel, "$.exercises", "Field 'exercises' must be a list"))
+            else:
+                seen_ex_ids: set[str] = set()
+                for e_idx, ex in enumerate(ex_list):
+                    epath = f"$.exercises[{e_idx}]"
+                    if not isinstance(ex, dict):
+                        errors.append(_err(rel, epath, "Exercise item must be an object"))
+                        continue
+                    eid = _require_non_empty_str(ex, "id", rel, epath, errors)
+                    if eid:
+                        if eid in seen_ex_ids:
+                            errors.append(_err(rel, epath, f"Duplicate exercise id '{eid}'"))
+                        seen_ex_ids.add(eid)
+                    esubj = _require_non_empty_str(ex, "subjectId", rel, epath, errors)
+                    if doc_subj and esubj and esubj != doc_subj:
+                        errors.append(_err(rel, f"{epath}.subjectId", f"subjectId '{esubj}' != '{doc_subj}'"))
+                    echap = _require_non_empty_str(ex, "chapterId", rel, epath, errors)
+                    if course_id and echap and echap != course_id:
+                        errors.append(_err(rel, f"{epath}.chapterId", f"chapterId '{echap}' != '{course_id}'"))
+                    _require_non_empty_str(ex, "title", rel, epath, errors)
+                    prob = _require_non_empty_str(ex, "problem", rel, epath, errors)
+                    if prob and MATH_CONTROL_CHAR_RE.search(prob):
+                        errors.append(
+                            _err(rel, f"{epath}.problem", "Unescaped control character found inside LaTeX math")
+                        )
+                    hint = ex.get("hint")
+                    if not isinstance(hint, str):
+                        errors.append(_err(rel, f"{epath}.hint", "Field 'hint' must be a string"))
+                    elif MATH_CONTROL_CHAR_RE.search(hint):
+                        errors.append(
+                            _err(rel, f"{epath}.hint", "Unescaped control character found inside LaTeX math")
+                        )
+                    sol = _require_non_empty_str(ex, "solution", rel, epath, errors)
+                    if sol and MATH_CONTROL_CHAR_RE.search(sol):
+                        errors.append(
+                            _err(rel, f"{epath}.solution", "Unescaped control character found inside LaTeX math")
+                        )
+                    if not isinstance(ex.get("isCompleted"), bool):
+                        errors.append(_err(rel, f"{epath}.isCompleted", "Field 'isCompleted' must be a boolean"))
+                    diff = ex.get("difficulty")
+                    if diff is not None and (not isinstance(diff, str) or diff not in VALID_DIFFICULTIES):
+                        errors.append(_err(rel, f"{epath}.difficulty", f"Invalid difficulty '{diff}'"))
+                    rlid = ex.get("relatedLessonId")
+                    if rlid is not None and rlid != "" and rlid not in lesson_sections:
+                        errors.append(
+                            _err(rel, f"{epath}.relatedLessonId", f"Unknown relatedLessonId '{rlid}'")
+                        )
+
     return errors
 
 

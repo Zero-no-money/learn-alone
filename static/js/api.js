@@ -4,6 +4,8 @@
  * and persists user progress, Active Recall, exam drafts, attempts, and mistakes in localStorage.
  */
 
+import { normalizeExercise } from "./schema.js";
+
 const STATE_KEY = "learn_alone_state_v1";
 let manifestCache = null;
 
@@ -12,6 +14,7 @@ function defaultState() {
     nextMistakeId: 1,
     nextAttemptId: 1,
     completedSections: {}, // { [courseId]: ["lessonId::sectionId", ...] }
+    completedExercises: {}, // { [courseId]: ["exerciseId", ...] }
     activeRecallStates: {}, // { [courseId]: { ["lessonId::sectionId::recallId"]: status } }
     examDrafts: {}, // { ["courseId::examId"]: { answers, flagged, remainingSeconds, updatedAt } }
     attempts: [], // [{ id, courseId, examId, score10, letter, gpa4, earnedPoints, totalPoints, durationUsedSeconds, createdAt }]
@@ -80,6 +83,14 @@ function buildCourseSummaryWithProgress(course, state) {
   }
   const completedActive = completedList.filter((k) => activeSecKeys.has(k));
 
+  const completedExList = Array.isArray(state.completedExercises?.[course.id])
+    ? state.completedExercises[course.id]
+    : [];
+  const activeExIds = new Set(Array.isArray(course.exerciseIds) ? course.exerciseIds : []);
+  const completedExActive = activeExIds.size
+    ? completedExList.filter((eid) => activeExIds.has(eid))
+    : completedExList;
+
   const courseAttempts = (state.attempts || [])
     .filter((a) => a.courseId === course.id)
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
@@ -94,9 +105,12 @@ function buildCourseSummaryWithProgress(course, state) {
   return {
     ...course,
     completedActiveSectionsCount: completedActive.length,
+    exerciseCount: Number(course.exerciseCount) || activeExIds.size || 0,
+    completedExercisesCount: completedExActive.length,
     attempts: courseAttempts,
     progress: {
       completedSections: completedList,
+      completedExercises: completedExList,
       activeRecallStates: state.activeRecallStates[course.id] || {},
       bestAttempt,
       openMistakesCount,
@@ -189,6 +203,72 @@ export const api = {
       exam,
       draft,
     };
+  },
+
+  async getExercises(courseId) {
+    const manifest = await getManifest();
+    const course = (manifest.courses || []).find((c) => c.id === courseId);
+    if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
+    if (!course.exercisesFile) {
+      return { subjectId: "", chapterId: courseId, exercises: [], pinnedIds: [] };
+    }
+    const rawDoc = await fetchJson(course.exercisesFile);
+    const state = loadState();
+    const doneSet = new Set(state.completedExercises?.[courseId] || []);
+    const pinnedSet = new Set(
+      (state.mistakes || [])
+        .filter((m) => m.courseId === courseId && m.sourceType === "exercise" && typeof m.sourceKey === "string")
+        .map((m) => m.sourceKey.replace(/^exercise::/, ""))
+    );
+    const exercises = (Array.isArray(rawDoc?.exercises) ? rawDoc.exercises : [])
+      .map((ex) => {
+        const norm = normalizeExercise(ex, {
+          subjectId: rawDoc?.subjectId || "",
+          chapterId: rawDoc?.chapterId || courseId,
+        });
+        return {
+          ...norm,
+          isCompleted: doneSet.has(norm.id) || Boolean(norm.isCompleted),
+          isPinned: pinnedSet.has(norm.id),
+        };
+      })
+      .filter((ex) => ex.id);
+    return {
+      subjectId: String(rawDoc?.subjectId || ""),
+      chapterId: String(rawDoc?.chapterId || courseId),
+      exercises,
+      pinnedIds: Array.from(pinnedSet),
+    };
+  },
+
+  async toggleExerciseComplete({ courseId, exerciseId, completed }) {
+    const state = loadState();
+    state.completedExercises = state.completedExercises || {};
+    const set = new Set(state.completedExercises[courseId] || []);
+    if (completed) set.add(exerciseId);
+    else set.delete(exerciseId);
+    state.completedExercises[courseId] = Array.from(set);
+    saveState(state);
+    return { ok: true, completedIds: state.completedExercises[courseId] };
+  },
+
+  async pinExerciseMistake({ courseId, exercise }) {
+    const state = loadState();
+    const ex = normalizeExercise(exercise, { chapterId: courseId });
+    const mistake = upsertMistake(state, {
+      courseId,
+      lessonId: ex.relatedLessonId || "",
+      sectionId: ex.relatedSectionId || "",
+      sourceType: "exercise",
+      sourceKey: `exercise::${ex.id}`,
+      title: ex.title,
+      promptMarkdown: ex.problem,
+      solutionMarkdown: ex.solution,
+      conceptTags: ex.conceptTags,
+      note: "",
+    });
+    saveState(state);
+    return { ok: true, mistake };
   },
 
   async setProgress({ courseId, lessonId, sectionId, completed }) {

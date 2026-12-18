@@ -41,7 +41,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
                       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
                         <span class="tag tag-primary">${escapeHtml(c?.title || m.courseId)}</span>
                         <span class="tag ${st.cls}">${escapeHtml(st.text)}</span>
-                        <span class="tag">${m.sourceType === "exam" ? "Đề thi" : "Active Recall"}</span>
+                        <span class="tag">${m.sourceType === "exam" ? "Đề thi" : m.sourceType === "exercise" ? "Bài tập" : "Active Recall"}</span>
                         ${(m.conceptTags || []).map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`).join("")}
                       </div>
                       <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(cleanLessonTitle(m.title))}</h3>
@@ -110,6 +110,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
             <select id="f-source" class="select-input">
               <option value="">Tất cả nguồn</option>
               <option value="exam" ${filters.sourceType === "exam" ? "selected" : ""}>Đề thi</option>
+              <option value="exercise" ${filters.sourceType === "exercise" ? "selected" : ""}>Bài tập</option>
               <option value="active_recall" ${filters.sourceType === "active_recall" ? "selected" : ""}>Active Recall</option>
             </select>
             <select id="f-tag" class="select-input">

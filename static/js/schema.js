@@ -83,3 +83,28 @@ export function cleanLessonTitle(title) {
   }
   return cleaned;
 }
+
+/**
+ * Normalize a standalone Exercise item per Learn Alone Schema.
+ * @param {Object} ex
+ * @param {{ subjectId?: string, chapterId?: string }} [fallback]
+ */
+export function normalizeExercise(ex, fallback = {}) {
+  const obj = ex && typeof ex === "object" ? ex : {};
+  return {
+    id: String(obj.id || "").trim(),
+    subjectId: String(obj.subjectId || fallback.subjectId || "").trim(),
+    chapterId: String(obj.chapterId || fallback.chapterId || "").trim(),
+    title: String(obj.title || "Bài tập").trim(),
+    problem: String(obj.problem || ""),
+    hint: String(obj.hint || ""),
+    solution: String(obj.solution || ""),
+    isCompleted: Boolean(obj.isCompleted),
+    difficulty: ["foundation", "application", "advanced"].includes(obj.difficulty)
+      ? obj.difficulty
+      : "application",
+    conceptTags: Array.isArray(obj.conceptTags) ? obj.conceptTags.map(String) : [],
+    relatedLessonId: String(obj.relatedLessonId || "").trim(),
+    relatedSectionId: String(obj.relatedSectionId || "").trim(),
+  };
+}

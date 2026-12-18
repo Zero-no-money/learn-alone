@@ -1,0 +1,535 @@
+/**
+ * Learn Alone — Hierarchical Exercises Hub ("Bài tập")
+ * Mirrors Subject -> Chapter -> Exercise Cards structure cleanly:
+ *   1. Hub (#/exercises): Subject cards listing all chapters & exercise progress
+ *   2. Subject (#/exercises/subject/:slug): Chapters inside a Subject
+ *   3. Chapter (#/exercises/course/:courseId): Exercises inside a Chapter (or clean Empty State)
+ */
+
+import { api } from "./api.js";
+import { celebrate, touchStudyDay } from "./extras.js";
+import { icon } from "./icons.js";
+import { openNewPromptModal } from "./new_modal.js";
+import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { groupCoursesBySubject } from "./subjects.js";
+
+const DIFF_META = {
+  foundation: { label: "Nền tảng", cls: "tag-success" },
+  application: { label: "Vận dụng", cls: "tag-primary" },
+  advanced: { label: "Nâng cao", cls: "tag-warning" },
+};
+
+const EXERCISE_IMPORT_NOTE =
+  "Chỉ bóc tách file bài tập đính kèm và tự biên soạn gợi ý + lời giải chi tiết vào exercises.json của chương này, giữ nguyên Bài học và Đề luyện hiện có.";
+
+export async function renderExercisesView(
+  root,
+  { viewMode = "hub", subjectSlug = "", courseId = "", showToast, refreshMistakeBadge }
+) {
+  root.innerHTML = `<div class="loading-box">Đang tải kho bài tập...</div>`;
+
+  try {
+    const { courses } = await api.listCourses();
+    const subjects = groupCoursesBySubject(courses);
+
+    // ------------------------------------------------------------------
+    // TIER 1: HUB (#/exercises) — All Subjects -> All Chapters
+    // ------------------------------------------------------------------
+    if (viewMode === "hub") {
+      const totalEx = subjects.reduce((acc, s) => acc + (s.totalExercises || 0), 0);
+      const doneEx = subjects.reduce((acc, s) => acc + (s.completedExercises || 0), 0);
+      const pctEx = totalEx > 0 ? Math.round((doneEx / totalEx) * 100) : 0;
+
+      const cardsHtml = subjects.length
+        ? subjects
+            .map((subj) => {
+              const badgeHtml =
+                subj.totalExercises > 0
+                  ? `<span class="tag tag-primary">${subj.completedExercises}/${subj.totalExercises} bài (${subj.exercisePct}%)</span>`
+                  : `<span class="tag ex-empty-pill">Chưa có bài tập</span>`;
+
+              const chapRows = subj.chapters
+                .map((ch) => {
+                  const statusHtml =
+                    ch.exerciseCount > 0
+                      ? `<span class="ex-hub-chap-stat">${ch.completedExercisesCount}/${ch.exerciseCount} câu</span>
+                         <span class="ex-hub-chap-pct">${ch.exercisePct}%</span>`
+                      : `<span class="ex-empty-pill">Chưa có bài tập</span>`;
+                  return `
+                    <a class="ex-hub-chap-row" href="#/exercises/course/${encodeURIComponent(ch.id)}">
+                      <span class="ex-hub-chap-name">${escapeHtml(ch.chapterTitle)}</span>
+                      ${statusHtml}
+                    </a>`;
+                })
+                .join("");
+
+              return `
+                <article class="card ex-hub-card" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
+                  <div class="ex-hub-head">
+                    <div class="ex-hub-title-row">
+                      <span class="ex-subject-dot" style="background:${subj.theme.accent}"></span>
+                      <h2 class="ex-hub-subj-title">${escapeHtml(subj.title)}</h2>
+                    </div>
+                    ${badgeHtml}
+                  </div>
+                  <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" style="width:${subj.exercisePct}%;background:${subj.theme.accent}"></div>
+                  </div>
+                  <div class="ex-hub-chap-list">${chapRows}</div>
+                  <div class="ex-hub-foot">
+                    <a class="btn btn-primary btn-xs" href="#/exercises/subject/${encodeURIComponent(subj.slug)}">
+                      ${icon("checkSquare")} <span>Vào kho bài tập môn này →</span>
+                    </a>
+                  </div>
+                </article>`;
+            })
+            .join("")
+        : `<div class="empty-box">Chưa có môn học nào trong hệ thống.</div>`;
+
+      root.innerHTML = `<div class="page-enter">
+        <div class="ex-hero-card">
+          <div class="ex-hero-top">
+            <div>
+              <a class="subject-back-link" href="#/">${icon("arrowLeft")} Trang chủ</a>
+              <h1 class="ex-hero-title">${icon("checkSquare")} Kho Bài tập theo Môn &amp; Chương</h1>
+              <p class="ex-hero-sub">Tách riêng bài tập từ PDF bài tập theo từng môn và từng chương. Bấm vào môn hoặc chương bên dưới để làm bài, xem gợi ý và đối chiếu lời giải chi tiết.</p>
+            </div>
+            <div class="ex-hero-stat">
+              <span class="ex-stat-big">${totalEx > 0 ? `${doneEx}/${totalEx} bài (${pctEx}%)` : "Kho đang trống"}</span>
+              <div class="progress-track" style="width:170px;">
+                <div class="progress-fill" style="width:${pctEx}%"></div>
+              </div>
+              <button type="button" id="ex-hub-import-btn" class="btn btn-primary btn-xs">
+                ${icon("plus")} <span>Nạp file bài tập</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-hub-grid">${cardsHtml}</div>
+      </div>`;
+
+      root.querySelector("#ex-hub-import-btn")?.addEventListener("click", () => {
+        openNewPromptModal({ courses, defaultTab: "update", showToast });
+      });
+      return;
+    }
+
+    // ------------------------------------------------------------------
+    // TIER 2: SUBJECT (#/exercises/subject/:slug) — Chapters of Subject
+    // ------------------------------------------------------------------
+    if (viewMode === "subject") {
+      const subject = subjects.find((s) => s.slug === subjectSlug);
+      if (!subject) {
+        root.innerHTML = `
+          <div class="page-enter">
+            <div class="breadcrumb"><a href="#/exercises">${icon("arrowLeft")} Kho Bài tập</a></div>
+            <div class="warning-banner">Không tìm thấy kho bài tập của môn học này.</div>
+          </div>`;
+        return;
+      }
+
+      const chaptersHtml = subject.chapters.length
+        ? subject.chapters
+            .map((ch) => {
+              const hasEx = (ch.exerciseCount || 0) > 0;
+              const done = ch.completedExercisesCount || 0;
+              const total = ch.exerciseCount || 0;
+              const pct = ch.exercisePct || 0;
+              const isFullDone = hasEx && pct >= 100;
+
+              return `
+                <section class="ex-chap-card ${isFullDone ? "is-chapter-done" : ""}" data-chapter-id="${escapeHtml(ch.id)}">
+                  ${
+                    isFullDone
+                      ? `<div class="chapter-ink-stamp" aria-label="Hoàn thành bài tập chương"><span>HOÀN THÀNH ★</span></div>`
+                      : ""
+                  }
+                  <div class="ex-chap-card-head">
+                    <div>
+                      <h2 class="ex-chapter-title">${escapeHtml(ch.chapterTitle)}</h2>
+                      <span class="ex-chapter-sub">
+                        ${hasEx ? `${done}/${total} bài tập đã làm (${pct}%)` : "Chưa có bài tập nào"}
+                      </span>
+                    </div>
+                    <div class="ex-chap-card-actions">
+                      <div class="progress-track ex-chap-track" aria-hidden="true">
+                        <div class="progress-fill" style="width:${pct}%;background:${subject.theme.accent}"></div>
+                      </div>
+                      ${
+                        hasEx
+                          ? `<a class="btn btn-primary btn-xs" href="#/exercises/course/${encodeURIComponent(ch.id)}">
+                               ${icon("checkSquare")} <span>Làm bài tập chương này →</span>
+                             </a>`
+                          : `<button type="button"
+                                     class="btn btn-primary btn-xs btn-chap-import-ex"
+                                     data-course-id="${escapeHtml(ch.id)}">
+                               ${icon("plus")} <span>Nạp file bài tập</span>
+                             </button>
+                             <a class="btn btn-secondary btn-xs" href="#/exercises/course/${encodeURIComponent(ch.id)}">
+                               <span>Mở trang chương</span>
+                             </a>`
+                      }
+                    </div>
+                  </div>
+                  ${
+                    hasEx
+                      ? ""
+                      : `<p class="ex-chap-card-empty">Chương này chưa có bài tập. Đính kèm file PDF bài tập để AI tự động bóc tách và biên soạn lời giải chi tiết.</p>`
+                  }
+                </section>`;
+            })
+            .join("")
+        : `<div class="empty-box">Môn học này chưa có chương nào.</div>`;
+
+      root.innerHTML = `<div class="page-enter">
+        <div class="subject-hero-card" style="--accent:${subject.theme.accent};--accent-rgb:${subject.theme.rgb}">
+          <div class="subject-hero-top">
+            <div>
+              <a class="subject-back-link" href="#/exercises">${icon("arrowLeft")} Kho Bài tập</a>
+              <h1 class="subject-hero-title">${escapeHtml(subject.title)} — Bài tập</h1>
+              <p class="subject-hero-sub">
+                ${subject.chapters.length} chương · ${
+                  subject.totalExercises > 0
+                    ? `${subject.completedExercises}/${subject.totalExercises} bài tập hoàn thành (${subject.exercisePct}%)`
+                    : "Chưa có bài tập được nạp"
+                }
+              </p>
+            </div>
+            <div class="subject-hero-actions">
+              <div class="subject-progress-box">
+                <span>Tiến độ bài tập</span>
+                <strong>${subject.exercisePct}%</strong>
+                <div class="progress-track" style="width:160px;">
+                  <div class="progress-fill" style="width:${subject.exercisePct}%;background:${subject.theme.accent}"></div>
+                </div>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="#/subject/${encodeURIComponent(subject.slug)}">
+                ${icon("book")} <span>Xem bài học môn này</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-chapters-list">${chaptersHtml}</div>
+      </div>`;
+
+      root.querySelectorAll(".btn-chap-import-ex").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openNewPromptModal({
+            courses,
+            defaultTab: "update",
+            defaultSubjectSlug: subject.slug,
+            defaultCourseId: btn.dataset.courseId || "",
+            defaultNote: EXERCISE_IMPORT_NOTE,
+            showToast,
+          });
+        });
+      });
+      return;
+    }
+
+    // ------------------------------------------------------------------
+    // TIER 3: CHAPTER (#/exercises/course/:courseId) — Exercises in Chapter
+    // ------------------------------------------------------------------
+    const ownerSubject = subjects.find((s) => s.chapters.some((c) => c.id === courseId));
+    const chapter = ownerSubject?.chapters.find((c) => c.id === courseId);
+
+    if (!ownerSubject || !chapter) {
+      root.innerHTML = `
+        <div class="page-enter">
+          <div class="breadcrumb"><a href="#/exercises">${icon("arrowLeft")} Kho Bài tập</a></div>
+          <div class="warning-banner">Không tìm thấy chương bài tập này.</div>
+        </div>`;
+      return;
+    }
+
+    let pkg = { subjectId: ownerSubject.slug, chapterId: chapter.id, exercises: [], pinnedIds: [] };
+    if ((chapter.exerciseCount || 0) > 0 || chapter.exercisesFile) {
+      pkg = await api
+        .getExercises(chapter.id)
+        .catch(() => ({ subjectId: ownerSubject.slug, chapterId: chapter.id, exercises: [], pinnedIds: [] }));
+    }
+
+    const openSolutions = new Set();
+    const openHints = new Set();
+    let statusFilter = "all"; // all | pending | done
+
+    const paintChapter = () => {
+      const allEx = pkg.exercises || [];
+      const total = allEx.length;
+      const done = allEx.filter((e) => e.isCompleted).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const breadcrumbHtml = `
+        <nav class="ex-breadcrumb" aria-label="Đường dẫn">
+          <a href="#/exercises">${icon("checkSquare")} Kho Bài tập</a>
+          <span aria-hidden="true">/</span>
+          <a href="#/exercises/subject/${encodeURIComponent(ownerSubject.slug)}">${escapeHtml(ownerSubject.title)}</a>
+          <span aria-hidden="true">/</span>
+          <span>${escapeHtml(chapter.chapterTitle)}</span>
+        </nav>`;
+
+      const theoryHref = chapter.firstLessonId
+        ? `#/course/${encodeURIComponent(chapter.id)}/lesson/${encodeURIComponent(chapter.firstLessonId)}`
+        : `#/subject/${encodeURIComponent(ownerSubject.slug)}`;
+
+      const headerHtml = `
+        <div class="ex-hero-card" style="--accent:${ownerSubject.theme.accent};--accent-rgb:${ownerSubject.theme.rgb}">
+          ${breadcrumbHtml}
+          <div class="ex-hero-top">
+            <div>
+              <h1 class="ex-hero-title">${escapeHtml(chapter.chapterTitle)}</h1>
+              <p class="ex-hero-sub">${escapeHtml(ownerSubject.title)} · ${
+                total > 0 ? `${done}/${total} bài tập đã hoàn thành (${pct}%)` : "Chưa có bài tập nào được nạp"
+              }</p>
+            </div>
+            <div class="ex-hero-stat">
+              ${
+                total > 0 && pct >= 100
+                  ? `<span class="chapter-complete-stamp" aria-label="Hoàn thành bài tập chương">HOÀN THÀNH ★</span>`
+                  : ""
+              }
+              <span class="ex-stat-big">${total > 0 ? `${done}/${total} bài (${pct}%)` : "0 bài tập"}</span>
+              <div class="progress-track" style="width:170px;">
+                <div class="progress-fill" style="width:${pct}%;background:${ownerSubject.theme.accent}"></div>
+              </div>
+              <a class="btn btn-secondary btn-xs" href="${theoryHref}">
+                ${icon("book")} <span>Xem lý thuyết chương này</span>
+              </a>
+            </div>
+          </div>
+          ${
+            total > 0
+              ? `<div class="ex-controls-bar">
+                   <div class="ex-status-pills" role="group" aria-label="Lọc theo trạng thái">
+                     <button type="button" class="ex-status-pill ${statusFilter === "all" ? "is-active" : ""}" data-status="all">Tất cả (${total})</button>
+                     <button type="button" class="ex-status-pill ${statusFilter === "pending" ? "is-active" : ""}" data-status="pending">Chưa làm (${total - done})</button>
+                     <button type="button" class="ex-status-pill ${statusFilter === "done" ? "is-active" : ""}" data-status="done">Đã xong (${done})</button>
+                   </div>
+                 </div>`
+              : ""
+          }
+        </div>`;
+
+      if (total === 0) {
+        root.innerHTML = `<div class="page-enter">
+          ${headerHtml}
+          <div class="ex-chapter-empty-box">
+            <div class="ex-chapter-empty-icon" aria-hidden="true">${icon("checkSquare")}</div>
+            <h2>Chương này chưa có bài tập nào</h2>
+            <p>Gửi file PDF chỉ chứa bài tập cho chương này qua nút <strong>+ New</strong>; AI sẽ tự động bóc tách toàn bộ câu hỏi, tự giải chi tiết từng bước chuẩn KaTeX và nạp vào đúng chương này (không trộn vào bài học lý thuyết).</p>
+            <div class="ex-chapter-empty-actions">
+              <button type="button" id="ex-empty-import-btn" class="btn btn-primary btn-sm">
+                ${icon("plus")} <span>Nạp file bài tập cho chương này</span>
+              </button>
+              <a class="btn btn-secondary btn-sm" href="#/exercises/subject/${encodeURIComponent(ownerSubject.slug)}">
+                ${icon("arrowLeft")} <span>Quay lại ${escapeHtml(ownerSubject.title)}</span>
+              </a>
+            </div>
+          </div>
+        </div>`;
+
+        root.querySelector("#ex-empty-import-btn")?.addEventListener("click", () => {
+          openNewPromptModal({
+            courses,
+            defaultTab: "update",
+            defaultSubjectSlug: ownerSubject.slug,
+            defaultCourseId: chapter.id,
+            defaultNote: EXERCISE_IMPORT_NOTE,
+            showToast,
+          });
+        });
+        return;
+      }
+
+      const filteredEx = allEx.filter((ex) => {
+        if (statusFilter === "done") return ex.isCompleted;
+        if (statusFilter === "pending") return !ex.isCompleted;
+        return true;
+      });
+
+      const cardsHtml = filteredEx.length
+        ? filteredEx
+            .map((ex) => {
+              const key = `${chapter.id}::${ex.id}`;
+              const isSolOpen = openSolutions.has(key);
+              const isHintOpen = openHints.has(key);
+              const dMeta = DIFF_META[ex.difficulty] || DIFF_META.application;
+
+              return `
+                <article class="card exercise-card ${ex.isCompleted ? "is-completed" : ""}"
+                         data-course-id="${escapeHtml(chapter.id)}" data-ex-id="${escapeHtml(ex.id)}">
+                  <div class="ex-card-top">
+                    <div class="ex-card-badges">
+                      <span class="tag ${dMeta.cls}">${escapeHtml(dMeta.label)}</span>
+                      ${
+                        ex.isCompleted
+                          ? `<span class="tag tag-success">${icon("checkCircle")} Đã hoàn thành</span>`
+                          : ""
+                      }
+                      ${(ex.conceptTags || [])
+                        .slice(0, 3)
+                        .map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`)
+                        .join("")}
+                    </div>
+                    <button type="button"
+                            class="btn btn-xs ${ex.isCompleted ? "btn-success" : "btn-secondary"} btn-ex-done"
+                            data-course-id="${escapeHtml(chapter.id)}"
+                            data-ex-id="${escapeHtml(ex.id)}"
+                            aria-pressed="${ex.isCompleted ? "true" : "false"}">
+                      ${icon(ex.isCompleted ? "checkCircle" : "checkSquare")}
+                      <span>${ex.isCompleted ? "Đã làm xong ✓" : "Đã làm xong"}</span>
+                    </button>
+                  </div>
+
+                  <h3 class="ex-card-title">${escapeHtml(ex.title)}</h3>
+                  <div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>
+
+                  <div class="ex-card-actions">
+                    ${
+                      ex.hint
+                        ? `<button type="button"
+                                   class="btn btn-ghost btn-xs btn-ex-hint ${isHintOpen ? "is-open" : ""}"
+                                   data-key="${escapeHtml(key)}"
+                                   aria-expanded="${isHintOpen ? "true" : "false"}">
+                             ${icon("lightbulb")} <span>${isHintOpen ? "Ẩn gợi ý" : "Xem gợi ý"}</span>
+                           </button>`
+                        : ""
+                    }
+                    <button type="button"
+                            class="btn btn-primary btn-xs btn-ex-solution ${isSolOpen ? "is-open" : ""}"
+                            data-key="${escapeHtml(key)}"
+                            aria-expanded="${isSolOpen ? "true" : "false"}">
+                      ${icon("fileText")} <span>${isSolOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}</span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-xs ${ex.isPinned ? "btn-warning" : "btn-ghost"} btn-ex-pin"
+                            data-course-id="${escapeHtml(chapter.id)}"
+                            data-ex-id="${escapeHtml(ex.id)}">
+                      ${icon("pin")} <span>${ex.isPinned ? "Đã ghim lỗi sai ✓" : "+ Ghim vào Sổ lỗi sai"}</span>
+                    </button>
+                    ${
+                      ex.relatedLessonId
+                        ? `<a class="btn btn-ghost btn-xs ex-theory-link"
+                              href="#/course/${encodeURIComponent(chapter.id)}/lesson/${encodeURIComponent(ex.relatedLessonId)}${ex.relatedSectionId ? `?section=${encodeURIComponent(ex.relatedSectionId)}` : ""}">
+                             ${icon("book")} <span>Xem lý thuyết</span>
+                           </a>`
+                        : ""
+                    }
+                  </div>
+
+                  ${
+                    ex.hint
+                      ? `<div class="ex-collapse ${isHintOpen ? "is-open" : ""}" data-hint-panel="${escapeHtml(key)}">
+                           <div class="ex-collapse-inner">
+                             <div class="ex-hint-box md-body">
+                               <strong>Gợi ý hướng đi:</strong> ${renderMarkdownHtml(ex.hint)}
+                             </div>
+                           </div>
+                         </div>`
+                      : ""
+                  }
+
+                  <div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
+                    <div class="ex-collapse-inner">
+                      <div class="ex-solution-box">
+                        <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải chi tiết từng bước</span></div>
+                        <div class="md-body">${renderMarkdownHtml(ex.solution)}</div>
+                      </div>
+                    </div>
+                  </div>
+                </article>`;
+            })
+            .join("")
+        : `<div class="empty-box">Không có bài tập nào khớp bộ lọc trạng thái trong chương này.</div>`;
+
+      root.innerHTML = `<div class="page-enter">
+        ${headerHtml}
+        <div class="ex-cards-stack">${cardsHtml}</div>
+      </div>`;
+
+      enhanceAcademicDom(root);
+
+      root.querySelectorAll(".ex-status-pill[data-status]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          statusFilter = btn.dataset.status || "all";
+          paintChapter();
+        });
+      });
+
+      root.querySelectorAll(".btn-ex-hint").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          const panel = root.querySelector(`.ex-collapse[data-hint-panel="${CSS.escape(key)}"]`);
+          const nowOpen = !openHints.has(key);
+          if (nowOpen) openHints.add(key);
+          else openHints.delete(key);
+          panel?.classList.toggle("is-open", nowOpen);
+          btn.classList.toggle("is-open", nowOpen);
+          btn.setAttribute("aria-expanded", String(nowOpen));
+          const span = btn.querySelector("span");
+          if (span) span.textContent = nowOpen ? "Ẩn gợi ý" : "Xem gợi ý";
+        });
+      });
+
+      root.querySelectorAll(".btn-ex-solution").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          const panel = root.querySelector(`.ex-collapse[data-sol-panel="${CSS.escape(key)}"]`);
+          const nowOpen = !openSolutions.has(key);
+          if (nowOpen) openSolutions.add(key);
+          else openSolutions.delete(key);
+          panel?.classList.toggle("is-open", nowOpen);
+          btn.classList.toggle("is-open", nowOpen);
+          btn.setAttribute("aria-expanded", String(nowOpen));
+          const span = btn.querySelector("span");
+          if (span) span.textContent = nowOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết";
+        });
+      });
+
+      root.querySelectorAll(".btn-ex-done").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const cid = btn.dataset.courseId;
+          const eid = btn.dataset.exId;
+          const item = pkg.exercises.find((x) => x.id === eid);
+          if (!item) return;
+
+          const nextDone = !item.isCompleted;
+          item.isCompleted = nextDone;
+          await api.toggleExerciseComplete({ courseId: cid, exerciseId: eid, completed: nextDone });
+          if (nextDone) touchStudyDay();
+
+          const doneCnt = pkg.exercises.filter((x) => x.isCompleted).length;
+          if (nextDone && pkg.exercises.length > 0 && doneCnt === pkg.exercises.length) {
+            celebrate("Xuất sắc! Bạn đã hoàn thành 100% bài tập của chương này!");
+          } else if (nextDone) {
+            showToast("Đã lưu hoàn thành bài tập.");
+          }
+          paintChapter();
+        });
+      });
+
+      root.querySelectorAll(".btn-ex-pin").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const cid = btn.dataset.courseId;
+          const eid = btn.dataset.exId;
+          const item = pkg.exercises.find((x) => x.id === eid);
+          if (!item) return;
+
+          await api.pinExerciseMistake({ courseId: cid, exercise: item });
+          item.isPinned = true;
+          btn.className = "btn btn-xs btn-warning btn-ex-pin";
+          const span = btn.querySelector("span");
+          if (span) span.textContent = "Đã ghim lỗi sai ✓";
+          await refreshMistakeBadge();
+          showToast("Đã ghim bài tập vào Sổ lỗi sai.");
+        });
+      });
+    };
+
+    paintChapter();
+  } catch (err) {
+    root.innerHTML = `<div class="warning-banner">Lỗi tải kho bài tập: ${escapeHtml(err.message)}</div>`;
+  }
+}

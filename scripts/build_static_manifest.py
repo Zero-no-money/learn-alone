@@ -94,6 +94,21 @@ def build_manifest(content_dir: Path) -> dict:
                         }
                     )
 
+            ex_ids: list[str] = []
+            ex_file = cdir / "exercises.json"
+            ex_rel: str | None = None
+            if ex_file.is_file():
+                try:
+                    ex_data = json.loads(ex_file.read_text(encoding="utf-8"))
+                    if isinstance(ex_data, dict) and isinstance(ex_data.get("exercises"), list):
+                        ex_rel = f"content/courses/{cdir.name}/exercises.json"
+                        for ex in ex_data["exercises"]:
+                            if isinstance(ex, dict) and isinstance(ex.get("id"), str) and ex["id"].strip():
+                                ex_ids.append(ex["id"].strip())
+                except Exception:
+                    ex_ids = []
+                    ex_rel = None
+
             courses_out.append(
                 {
                     "id": cid,
@@ -109,6 +124,9 @@ def build_manifest(content_dir: Path) -> dict:
                     "coverageMap": meta.get("coverageMap") or [],
                     "lessonCount": len(lessons_out),
                     "examCount": len(exams_out),
+                    "exerciseCount": len(ex_ids),
+                    "exerciseIds": ex_ids,
+                    "exercisesFile": ex_rel,
                     "sectionCount": total_sections,
                     "firstLessonId": lessons_out[0]["id"] if lessons_out else None,
                     "lessons": lessons_out,

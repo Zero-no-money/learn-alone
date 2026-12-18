@@ -409,6 +409,43 @@ class TestValidator(unittest.TestCase):
                     f"{lesson_file}: trailing section number in comparisonTable.title: {comp['title']!r}",
                 )
 
+    def test_exercises_json_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "int2210-dsa"
+            _build_valid_course(course_dir)
+            ex_file = course_dir / "exercises.json"
+            _write_json(
+                ex_file,
+                {
+                    "subjectId": "ctdl-gt",
+                    "chapterId": "int2210-dsa",
+                    "exercises": [
+                        {
+                            "id": "ex-1",
+                            "subjectId": "ctdl-gt",
+                            "chapterId": "int2210-dsa",
+                            "title": "Câu 1: Đánh giá Big-O",
+                            "problem": "Tìm cận trên tiệm cận của $T(n) = 3n^2 + 5n$.",
+                            "hint": "Giữ số hạng bậc cao nhất.",
+                            "solution": "Vì $3n^2 + 5n \\le 8n^2$ với $n \\ge 1$, nên $T(n) = O(n^2)$.",
+                            "isCompleted": False,
+                            "difficulty": "foundation",
+                            "relatedLessonId": "l1",
+                            "relatedSectionId": "s1",
+                        }
+                    ],
+                },
+            )
+            self.assertEqual(validate_course_dir(course_dir), [])
+
+            bad_payload = json.loads(ex_file.read_text(encoding="utf-8"))
+            bad_payload["exercises"][0]["isCompleted"] = "no"
+            bad_payload["exercises"][0]["problem"] = "Lỗi $\times n$"
+            _write_json(ex_file, bad_payload)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("isCompleted" in e["path"] for e in errors))
+            self.assertTrue(any("control character" in e["message"] for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

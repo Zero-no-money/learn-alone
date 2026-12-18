@@ -61,6 +61,11 @@ export function groupCoursesBySubject(courses = []) {
         ? course.completedActiveSectionsCount
         : (prog.completedSections || []).length;
     const total = course.sectionCount || 0;
+    const exTotal = Number(course.exerciseCount) || (Array.isArray(course.exerciseIds) ? course.exerciseIds.length : 0);
+    const exDone =
+      typeof course.completedExercisesCount === "number"
+        ? course.completedExercisesCount
+        : (prog.completedExercises || []).length;
     const openMistakes = prog.openMistakesCount || 0;
     const attempts = Array.isArray(prog.attempts) ? prog.attempts : [];
 
@@ -73,6 +78,8 @@ export function groupCoursesBySubject(courses = []) {
         chapters: [],
         totalLessons: 0,
         totalExams: 0,
+        totalExercises: 0,
+        completedExercises: 0,
         totalSections: 0,
         completedSections: 0,
         totalEstimatedMinutes: 0,
@@ -94,10 +101,15 @@ export function groupCoursesBySubject(courses = []) {
       doneSections: done,
       totalSections: total,
       pct: total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0,
+      exerciseCount: exTotal,
+      completedExercisesCount: Math.min(exTotal, exDone),
+      exercisePct: exTotal > 0 ? Math.min(100, Math.round((Math.min(exTotal, exDone) / exTotal) * 100)) : 0,
     };
     subj.chapters.push(chapter);
     subj.totalLessons += course.lessonCount || (course.lessons || []).length || 0;
     subj.totalExams += course.examCount || (course.exams || []).length || 0;
+    subj.totalExercises += exTotal;
+    subj.completedExercises += Math.min(exTotal, exDone);
     subj.totalSections += total;
     subj.completedSections += done;
     subj.openMistakesCount += openMistakes;
@@ -145,6 +157,8 @@ export function groupCoursesBySubject(courses = []) {
     subj.firstLessonId = firstWithLesson?.firstLessonId || null;
     subj.pct =
       subj.totalSections > 0 ? Math.min(100, Math.round((subj.completedSections / subj.totalSections) * 100)) : 0;
+    subj.exercisePct =
+      subj.totalExercises > 0 ? Math.min(100, Math.round((subj.completedExercises / subj.totalExercises) * 100)) : 0;
     subj.avgMinutesPerLesson =
       subj.lessonsWithTime > 0 ? Math.max(5, Math.round(subj.totalEstimatedMinutes / subj.lessonsWithTime)) : 20;
     const explicitTheme = subj.chapters.find((c) => c.themeKey)?.themeKey || "";

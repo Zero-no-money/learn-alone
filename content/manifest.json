@@ -154,6 +154,9 @@
       ],
       "lessonCount": 5,
       "examCount": 1,
+      "exerciseCount": 0,
+      "exerciseIds": [],
+      "exercisesFile": null,
       "sectionCount": 9,
       "firstLessonId": "01-areas-between-curves",
       "lessons": [
@@ -401,6 +404,9 @@
       ],
       "lessonCount": 4,
       "examCount": 1,
+      "exerciseCount": 0,
+      "exerciseIds": [],
+      "exercisesFile": null,
       "sectionCount": 7,
       "firstLessonId": "01-vector-spaces-subspaces",
       "lessons": [
@@ -637,6 +643,9 @@
       ],
       "lessonCount": 4,
       "examCount": 1,
+      "exerciseCount": 0,
+      "exerciseIds": [],
+      "exercisesFile": null,
       "sectionCount": 7,
       "firstLessonId": "01-eigenvalues-characteristic",
       "lessons": [
@@ -859,6 +868,9 @@
       ],
       "lessonCount": 4,
       "examCount": 1,
+      "exerciseCount": 0,
+      "exerciseIds": [],
+      "exercisesFile": null,
       "sectionCount": 7,
       "firstLessonId": "01-inner-product-orthogonality",
       "lessons": [
