@@ -10705,8 +10705,12 @@ body,
     -webkit-overflow-scrolling: touch;
   }
   .hud-modes-popover {
-    right: 0;
-    max-width: calc(100vw - 20px);
+    position: fixed;
+    top: 62px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
   }
   .scratchpad-fab {
     bottom: 14px;
@@ -10750,12 +10754,20 @@ body,
   .brand-title {
     display: none !important;
   }
+  .topbar-inner {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .hud-brand-group {
+    flex-shrink: 0;
+  }
   .topnav {
     gap: 4px !important;
+    min-width: 0;
   }
   .nav-link {
-    padding: 5px 8px !important;
-    font-size: 0.78rem !important;
+    padding: 5px 6px !important;
+    font-size: 0.74rem !important;
     white-space: nowrap;
   }
   .icon-btn {
