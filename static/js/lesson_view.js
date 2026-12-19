@@ -130,6 +130,17 @@ export async function renderLessonView(
   try {
     const data = await api.getLesson(courseId, lessonId);
     const { course, lesson, progress } = data;
+    if (data.fellBack) {
+      courseId = data.resolvedCourseId || course.id || courseId;
+      lessonId = data.resolvedLessonId || lesson.id || lessonId;
+      const safeHash = `#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(lessonId)}`;
+      try {
+        window.history.replaceState(null, "", safeHash);
+      } catch {
+        // ignore replaceState errors
+      }
+      showToast("Đường dẫn cũ đã thay đổi — đã chuyển sang bài học hợp lệ gần nhất.");
+    }
     const { courses: allCourses = [] } = await api.listCourses().catch(() => ({ courses: [] }));
     const parentSubject = getSubjectForCourse(allCourses, courseId);
     const backHref = parentSubject ? `#/subject/${encodeURIComponent(parentSubject.slug)}` : "#/";
@@ -794,6 +805,8 @@ export async function renderLessonView(
     enhanceAcademicDom(root);
     attachSpecularBorders(root);
     await renderMermaidDiagrams(root);
+    resizeSmoothScroll();
+    document.fonts?.ready?.then(() => resizeSmoothScroll()).catch(() => {});
 
     const workspace = root.querySelector("#lesson-workspace");
     const sidebarToggleBtn = root.querySelector("#btn-toggle-sidebar");
@@ -1709,7 +1722,12 @@ export async function renderLessonView(
         setActiveSublink(targetSectionId);
         targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
-        showToast("Mục lý thuyết cũ đã được gộp hoặc đổi vị trí trong bài học này.");
+        const firstSecId = lesson.sections?.[0]?.id || "";
+        console.error(
+          `[Learn Alone] Missing sectionId "${targetSectionId}" in "${courseId}/${lesson.id}", falling back to "${firstSecId}".`
+        );
+        if (firstSecId) setActiveSublink(firstSecId);
+        showToast("Mục lý thuyết cũ đã được gộp hoặc đổi vị trí — đã mở mục đầu tiên.");
       }
     }
   } catch (err) {

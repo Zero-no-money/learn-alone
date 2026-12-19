@@ -107,10 +107,18 @@ async function route() {
   if (!app) return;
 
   try {
+    const safeDecodeSegment = (seg) => {
+      try {
+        return decodeURIComponent(seg);
+      } catch {
+        return seg;
+      }
+    };
     const rawHash = (window.location.hash || "#/").slice(1);
-    const [pathPart, queryPart = ""] = rawHash.split("?");
+    const [rawPathPart, queryPart = ""] = rawHash.split("?");
+    const pathPart = (rawPathPart || "").replace(/\/+$/, "");
     const params = new URLSearchParams(queryPart);
-    const parts = pathPart.split("/").filter(Boolean).map(decodeURIComponent);
+    const parts = pathPart.split("/").filter(Boolean).map(safeDecodeSegment);
 
     const shared = {
       showToast,

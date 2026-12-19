@@ -899,7 +899,8 @@ body.in-lesson-view .app-shell {
   display: none;
 }
 body.mobile-drawer-locked {
-  overflow: hidden;
+  overflow-y: hidden;
+  overflow-x: clip;
 }
 
 .sb-header {
@@ -10076,19 +10077,12 @@ mark.la-text-hl.hl-pink   { background: rgba(244, 114, 182, 0.30); border-bottom
 .webgl-stage-canvas {
   position: fixed;
   inset: 0;
-  width: 100dvw;
+  width: 100vw;
   height: 100dvh;
   z-index: 0;
   display: block;
   background: #04060c;
-  pointer-events: auto;
-  cursor: grab;
-}
-.webgl-stage-canvas:active {
-  cursor: grabbing;
-}
-.effects-locked .webgl-stage-canvas {
-  cursor: default;
+  pointer-events: none;
 }
 
 /* Remove old 2D floating math glyphs & pastel/spatial overlays completely */
@@ -10101,18 +10095,25 @@ mark.la-text-hl.hl-pink   { background: rgba(244, 114, 182, 0.30); border-bottom
 /* Transparent body so full-screen WebGL 3D world shines cleanly behind optical glass */
 html {
   background: #04060c !important;
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 body,
 [data-theme="dark"] body,
 [data-theme="light"] body,
 [data-theme="notebook"] body {
   background: transparent !important;
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 .app-shell,
 [data-theme="light"] .app-shell,
 [data-theme="notebook"] .app-shell {
   position: relative;
-  z-index: 1;
+  z-index: 10;
+  min-height: 100dvh;
   background: transparent !important;
 }
 .topbar {
@@ -10879,4 +10880,20 @@ body,
     min-width: 36px;
     min-height: 40px;
   }
+}
+
+/* Guarantee entrance animations never stall at opacity: 0 (v31) */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .lesson-canvas-animate {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+.effects-locked .page-enter,
+.effects-locked .lesson-canvas-animate {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }

@@ -572,7 +572,10 @@ function populateSceneGeometry(t) {
 
 function resizeCanvas() {
   if (!canvasEl) return;
-  state.isMobile = window.innerWidth < 768;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  if (vw <= 0 || vh <= 0) return;
+  state.isMobile = vw < 768;
   const isLowPower =
     state.isMobile ||
     Boolean(window.matchMedia?.("(pointer: coarse)")?.matches) ||
@@ -580,8 +583,9 @@ function resizeCanvas() {
     (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
   const maxDpr = isLowPower ? 1.5 : 2.0;
   const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-  const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-  const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+  const w = Math.floor(vw * dpr);
+  const h = Math.floor(vh * dpr);
+  if (w <= 0 || h <= 0) return;
   if (canvasEl.width !== w || canvasEl.height !== h) {
     canvasEl.width = w;
     canvasEl.height = h;
@@ -674,7 +678,8 @@ function tick(ts, extDt) {
   }
 
   if (canvasEl && (canvasEl.width === 0 || canvasEl.height === 0)) resizeCanvas();
-  const aspect = (canvasEl?.width || 1) / Math.max(1, canvasEl?.height || 1);
+  if (!canvasEl || canvasEl.width <= 0 || canvasEl.height <= 0) return;
+  const aspect = canvasEl.width / canvasEl.height;
   const proj = mat4Perspective(Math.PI / 3.2, aspect, 0.2, 120.0);
   const view = mat4View(state.yaw, state.pitch, state.dist - state.warp * 3.0, state.tx, state.ty, 0);
   const mvp = mat4Mul(proj, view);

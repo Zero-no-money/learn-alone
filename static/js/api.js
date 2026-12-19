@@ -36,14 +36,31 @@ function defaultState() {
   };
 }
 
+function isPlainObj(v) {
+  return Boolean(v && typeof v === "object" && !Array.isArray(v));
+}
+
 function loadState() {
+  const base = defaultState();
   try {
     const raw = localStorage.getItem(STATE_KEY);
-    if (!raw) return defaultState();
+    if (!raw) return base;
     const parsed = JSON.parse(raw);
-    return { ...defaultState(), ...(parsed && typeof parsed === "object" ? parsed : {}) };
+    if (!isPlainObj(parsed)) return base;
+    return {
+      nextMistakeId:
+        Number.isInteger(parsed.nextMistakeId) && parsed.nextMistakeId > 0 ? parsed.nextMistakeId : base.nextMistakeId,
+      nextAttemptId:
+        Number.isInteger(parsed.nextAttemptId) && parsed.nextAttemptId > 0 ? parsed.nextAttemptId : base.nextAttemptId,
+      completedSections: isPlainObj(parsed.completedSections) ? parsed.completedSections : {},
+      completedExercises: isPlainObj(parsed.completedExercises) ? parsed.completedExercises : {},
+      activeRecallStates: isPlainObj(parsed.activeRecallStates) ? parsed.activeRecallStates : {},
+      examDrafts: isPlainObj(parsed.examDrafts) ? parsed.examDrafts : {},
+      attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
+      mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+    };
   } catch {
-    return defaultState();
+    return base;
   }
 }
 
@@ -256,7 +273,12 @@ export const api = {
 
   async getCourse(courseId) {
     const manifest = await getManifest();
-    const course = (manifest.courses || []).find((c) => c.id === courseId);
+    const list = manifest.courses || [];
+    let course = list.find((c) => c.id === courseId);
+    if (!course && list.length > 0) {
+      console.error(`[Learn Alone] Stale or missing courseId "${courseId}", falling back to "${list[0].id}".`);
+      course = list[0];
+    }
     if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
     const state = loadState();
     return buildCourseSummaryWithProgress(course, state);
@@ -264,19 +286,36 @@ export const api = {
 
   async getLesson(courseId, lessonId) {
     const manifest = await getManifest();
-    const course = (manifest.courses || []).find((c) => c.id === courseId);
-    if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
-    const lessonMeta = (course.lessons || []).find((l) => l.id === lessonId);
-    if (!lessonMeta) throw new Error(`Không tìm thấy bài học "${lessonId}"`);
+    const list = manifest.courses || [];
+    let fellBack = false;
+    let course = list.find((c) => c.id === courseId);
+    if (!course) {
+      course = list.find((c) => Array.isArray(c.lessons) && c.lessons.length > 0) || list[0];
+      if (!course) throw new Error(`Không tìm thấy môn học "${courseId}"`);
+      console.error(`[Learn Alone] Stale or missing courseId "${courseId}", falling back to "${course.id}".`);
+      fellBack = true;
+    }
+    let lessonMeta = (course.lessons || []).find((l) => l.id === lessonId);
+    if (!lessonMeta) {
+      lessonMeta = (course.lessons || [])[0];
+      if (!lessonMeta) throw new Error(`Không tìm thấy bài học "${lessonId}"`);
+      console.error(
+        `[Learn Alone] Stale or missing lessonId "${lessonId}" in "${course.id}", falling back to "${lessonMeta.id}".`
+      );
+      fellBack = true;
+    }
 
     const lesson = await fetchJson(lessonMeta.file);
     const state = loadState();
     return {
       course: buildCourseSummaryWithProgress(course, state),
       lesson,
+      resolvedCourseId: course.id,
+      resolvedLessonId: lessonMeta.id,
+      fellBack,
       progress: {
-        completedSections: state.completedSections[courseId] || [],
-        activeRecallStates: state.activeRecallStates[courseId] || {},
+        completedSections: state.completedSections[course.id] || [],
+        activeRecallStates: state.activeRecallStates[course.id] || {},
       },
     };
   },
@@ -564,7 +603,7 @@ export function preloadAdjacentContentIdle({ currentSubjectSlug = "", currentCou
 
   const run = async () => {
     try {
-      const manifest = await loadManifest();
+      const manifest = await getManifest();
       const courses = Array.isArray(manifest?.courses) ? manifest.courses : [];
       if (!courses.length) return;
       const targets = [];

@@ -1,5 +1,5 @@
 /* Learn Alone — Offline Service Worker (PWA) */
-const CACHE_NAME = "learn-alone-v30";
+const CACHE_NAME = "learn-alone-v31";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,36 +7,36 @@ const APP_SHELL = [
   "./static/favicon.svg",
   "./static/icon-192.png",
   "./static/icon-512.png",
-  "./static/styles.css?v=30",
-  "./content/manifest.js?v=30",
+  "./static/styles.css?v=31",
+  "./content/manifest.js?v=31",
   "./content/manifest.json",
-  "./static/js/api.js?v=30",
-  "./static/js/backup.js?v=30",
-  "./static/js/concept_graph.js?v=30",
-  "./static/js/content_hydrator.js?v=30",
-  "./static/js/dashboard.js?v=30",
-  "./static/js/example_generators.js?v=30",
-  "./static/js/exercises_view.js?v=30",
-  "./static/js/exam_view.js?v=30",
-  "./static/js/extras.js?v=30",
-  "./static/js/highlighter.js?v=30",
-  "./static/js/icons.js?v=30",
-  "./static/js/lesson_view.js?v=30",
-  "./static/js/main.js?v=30",
-  "./static/js/mistakes_view.js?v=30",
-  "./static/js/motion_clock.js?v=30",
-  "./static/js/new_modal.js?v=30",
-  "./static/js/renderer.js?v=30",
-  "./static/js/schema.js?v=30",
-  "./static/js/scratchpad.js?v=30",
-  "./static/js/scrubbable.js?v=30",
-  "./static/js/search_palette.js?v=30",
-  "./static/js/settings_modal.js?v=30",
-  "./static/js/srs.js?v=30",
-  "./static/js/subjects.js?v=30",
-  "./static/js/subject_view.js?v=30",
-  "./static/js/ui_engine.js?v=30",
-  "./static/js/webgl_engine.js?v=30"
+  "./static/js/api.js?v=31",
+  "./static/js/backup.js?v=31",
+  "./static/js/concept_graph.js?v=31",
+  "./static/js/content_hydrator.js?v=31",
+  "./static/js/dashboard.js?v=31",
+  "./static/js/example_generators.js?v=31",
+  "./static/js/exercises_view.js?v=31",
+  "./static/js/exam_view.js?v=31",
+  "./static/js/extras.js?v=31",
+  "./static/js/highlighter.js?v=31",
+  "./static/js/icons.js?v=31",
+  "./static/js/lesson_view.js?v=31",
+  "./static/js/main.js?v=31",
+  "./static/js/mistakes_view.js?v=31",
+  "./static/js/motion_clock.js?v=31",
+  "./static/js/new_modal.js?v=31",
+  "./static/js/renderer.js?v=31",
+  "./static/js/schema.js?v=31",
+  "./static/js/scratchpad.js?v=31",
+  "./static/js/scrubbable.js?v=31",
+  "./static/js/search_palette.js?v=31",
+  "./static/js/settings_modal.js?v=31",
+  "./static/js/srs.js?v=31",
+  "./static/js/subjects.js?v=31",
+  "./static/js/subject_view.js?v=31",
+  "./static/js/ui_engine.js?v=31",
+  "./static/js/webgl_engine.js?v=31"
 ];
 
 const CACHEABLE_EXTERNAL_HOSTS = new Set([
@@ -51,7 +51,7 @@ self.addEventListener("install", (event) => {
       Promise.allSettled(
         APP_SHELL.map((url) =>
           fetch(url, { cache: "no-cache" })
-            .then((resp) => (resp && resp.ok ? cache.put(url, resp) : null))
+            .then((resp) => (resp && resp.ok && resp.type === "basic" ? cache.put(url, resp) : null))
             .catch(() => null)
         )
       )
@@ -138,7 +138,10 @@ self.addEventListener("fetch", (event) => {
         if (cached) return cached;
         try {
           const networkResp = await fetch(req);
-          if (networkResp && (networkResp.ok || networkResp.type === "opaque")) {
+          const safeToCache = cacheableCdn
+            ? Boolean(networkResp && (networkResp.ok || networkResp.type === "opaque"))
+            : Boolean(networkResp && networkResp.ok && networkResp.type === "basic");
+          if (safeToCache) {
             try {
               await cache.put(req, networkResp.clone());
             } catch {
