@@ -113,14 +113,18 @@ function restoreMath(html, tokens) {
 }
 
 export function renderMarkdownHtml(markdown) {
-  const { text, tokens } = protectMath(markdown);
-  let html;
-  if (typeof window.marked?.parse === "function") {
-    html = window.marked.parse(text, { gfm: true, breaks: false });
-  } else {
-    html = `<p>${escapeHtml(text).replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br/>")}</p>`;
+  try {
+    const { text, tokens } = protectMath(markdown);
+    let html;
+    if (typeof window.marked?.parse === "function") {
+      html = window.marked.parse(text, { gfm: true, breaks: false });
+    } else {
+      html = `<p>${escapeHtml(text).replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br/>")}</p>`;
+    }
+    return restoreMath(html, tokens);
+  } catch {
+    return `<div class="block-error-fallback"><strong>Không thể định dạng khối nội dung này:</strong><p>${escapeHtml(markdown)}</p></div>`;
   }
-  return restoreMath(html, tokens);
 }
 
 function classifyHeading(text) {
@@ -419,6 +423,7 @@ function transformAcademicBlocks(container) {
 
   container.querySelectorAll(".content-block .md-body").forEach((mdEl, blkIdx) => {
     if (mdEl.dataset.calloutsDone === "1") return;
+    try {
     const secCard = mdEl.closest(".section-card");
     const secId = secCard?.dataset.secId || `sec-${blkIdx}`;
     let feynmanMap = {};
@@ -707,6 +712,11 @@ function transformAcademicBlocks(container) {
     mdEl.innerHTML = "";
     mdEl.appendChild(frag);
     mdEl.dataset.calloutsDone = "1";
+    } catch {
+      const rawText = mdEl.textContent || "";
+      mdEl.innerHTML = `<div class="block-error-fallback"><strong>Không thể hiển thị khối bài học này (đã giữ văn bản gốc):</strong><p>${escapeHtml(rawText)}</p></div>`;
+      mdEl.dataset.calloutsDone = "1";
+    }
   });
 
   // Bind Active Recall Progressive Disclosure & Infinite Practice buttons on Example Callouts

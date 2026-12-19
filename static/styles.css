@@ -10787,3 +10787,96 @@ body,
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Data Resilience, Error Boundaries & Mobile Touch Guards (v30)
+   ========================================================================== */
+.sp-kind-trap {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+.block-error-fallback {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fde68a;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.block-error-fallback p {
+  margin: 6px 0 0;
+  color: #eef2ff;
+  overflow-wrap: anywhere;
+}
+
+/* Touch scrolling vs parameter scrubbing isolation */
+.lesson-canvas,
+.section-card,
+.callout-body,
+.md-body {
+  touch-action: pan-y;
+}
+.scrub-param,
+.scrub-value,
+.eigen-lambda-slider,
+.schema-state-slider {
+  touch-action: none;
+}
+
+/* Minimum 44×44px mobile tap targets without breaking 56px single-row header */
+@media (pointer: coarse), (max-width: 767px) {
+  .icon-btn,
+  .sidebar-toggle-btn,
+  .lesson-back-btn,
+  .cg-close-btn,
+  .spad-icon-btn,
+  .scrub-step-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mastery-dot-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .topbar-inner,
+  .lesson-topbar-inner {
+    gap: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .topbar-inner .search-trigger-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hud-modes-btn,
+  .btn-topbar-exam {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .lesson-back-btn,
+  .sidebar-toggle-btn,
+  .lesson-topbar .icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .topbar .nav-link {
+    padding: 5px 5px !important;
+    font-size: 0.72rem !important;
+  }
+  .topbar .icon-btn {
+    min-width: 36px;
+    min-height: 40px;
+  }
+  .topbar .search-trigger-btn {
+    min-width: 36px;
+    min-height: 40px;
+  }
+}

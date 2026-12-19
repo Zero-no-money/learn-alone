@@ -27,8 +27,10 @@ import {
   attachSpecularBorders,
   getEffectsLock,
   getTactileSfx,
+  hasHigherOverlayOpen,
   notifyStateChange,
   playTactileClick,
+  trapFocusIn,
 } from "./ui_engine.js";
 import { pauseSmoothScroll, resizeSmoothScroll, resumeSmoothScroll } from "./motion_clock.js";
 import { setWebGLScene, triggerPortalWarp } from "./webgl_engine.js";
@@ -96,13 +98,30 @@ function saveUnlockedMap(map) {
   }
 }
 
+function safeStorageGet(key, fallback = "") {
+  try {
+    const val = localStorage.getItem(key);
+    return val === null ? fallback : val;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeStorageSet(key, val) {
+  try {
+    localStorage.setItem(key, val);
+  } catch {
+    // ignore storage quota/blocked errors
+  }
+}
+
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
 ) {
-  let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
+  let sidebarCollapsed = safeStorageGet("uet_sidebar_collapsed", "0") === "1";
   let mobileDrawerOpen = false;
-  let cramMode = localStorage.getItem("uet_cram_mode") === "1";
+  let cramMode = safeStorageGet("uet_cram_mode", "0") === "1";
   let focusMode = loadFocusMode();
   const unlockedCpMap = loadUnlockedMap();
   const isMobileViewport = () => window.matchMedia("(max-width: 960px)").matches;
@@ -886,7 +905,7 @@ export async function renderLessonView(
         return;
       }
       sidebarCollapsed = !sidebarCollapsed;
-      localStorage.setItem("uet_sidebar_collapsed", sidebarCollapsed ? "1" : "0");
+      safeStorageSet("uet_sidebar_collapsed", sidebarCollapsed ? "1" : "0");
       workspace?.classList.toggle("sidebar-collapsed", sidebarCollapsed);
       syncSidebarToggleUi();
     });
@@ -895,7 +914,8 @@ export async function renderLessonView(
     mobileCloseBtn?.addEventListener("click", () => setMobileDrawerOpen(false));
 
     const handleDrawerKeydown = (e) => {
-      if (e.key === "Escape" && mobileDrawerOpen) {
+      if (e.key === "Escape" && mobileDrawerOpen && !hasHigherOverlayOpen("drawer")) {
+        e.preventDefault();
         setMobileDrawerOpen(false);
       }
     };
@@ -1264,13 +1284,24 @@ export async function renderLessonView(
     };
     window.addEventListener("uet:pintrap", handlePinTrap);
 
-    // Cockpit "Chế độ ▾" popover toggle & outside-click close
+    // Cockpit "Chế độ ▾" popover toggle, focus trap & layered Esc close
     const modesBtn = root.querySelector("#btn-modes-popover");
     const modesPanel = root.querySelector("#modes-popover-panel");
+    let releaseModesTrap = null;
     const setModesOpen = (open) => {
       modesPanel?.classList.toggle("hidden", !open);
       modesBtn?.classList.toggle("is-open", open);
       modesBtn?.setAttribute("aria-expanded", String(open));
+      if (open && modesPanel) {
+        if (releaseModesTrap) releaseModesTrap();
+        releaseModesTrap = trapFocusIn(modesPanel, {
+          onEscape: () => setModesOpen(false),
+        });
+      } else if (releaseModesTrap) {
+        const rel = releaseModesTrap;
+        releaseModesTrap = null;
+        rel();
+      }
     };
     modesBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1653,6 +1684,11 @@ export async function renderLessonView(
 
     onCleanup?.(() => {
       cleanupFloatingHighlighter?.();
+      if (releaseModesTrap) {
+        const rel = releaseModesTrap;
+        releaseModesTrap = null;
+        rel();
+      }
       document.removeEventListener("click", handleModesOutsideClick);
       document.body.classList.remove("in-lesson-view");
       document.body.classList.remove("mobile-drawer-locked");

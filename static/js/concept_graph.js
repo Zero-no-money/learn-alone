@@ -3,6 +3,7 @@
 import { resolveConceptGraph } from "./content_hydrator.js";
 import { escapeHtml } from "./renderer.js";
 import { icon } from "./icons.js";
+import { trapFocusIn } from "./ui_engine.js";
 
 const GROUP_PALETTE = [
   "#818cf8", // indigo
@@ -204,14 +205,19 @@ export function openConceptGraphModal({ course, currentLessonId = "", currentSec
 
   document.body.appendChild(modal);
 
+  let releaseTrap = null;
   const close = () => {
-    document.removeEventListener("keydown", onKeyDown);
+    if (releaseTrap) {
+      const rel = releaseTrap;
+      releaseTrap = null;
+      rel();
+    }
     modal.remove();
   };
-  const onKeyDown = (e) => {
-    if (e.key === "Escape") close();
-  };
-  document.addEventListener("keydown", onKeyDown);
+  releaseTrap = trapFocusIn(modal.querySelector(".cg-modal-card"), {
+    initialFocus: modal.querySelector(".cg-close-btn"),
+    onEscape: close,
+  });
   modal.querySelector(".cg-close-btn")?.addEventListener("click", close);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();

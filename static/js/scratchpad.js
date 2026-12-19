@@ -76,7 +76,7 @@ export function initFloatingScratchpad() {
       } catch {
         if (statusEl) statusEl.textContent = "Không lưu được";
       }
-    }, 220);
+    }, 200);
   });
 
   // Insert math symbol at cursor position

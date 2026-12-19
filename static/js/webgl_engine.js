@@ -682,63 +682,67 @@ function tick(ts, extDt) {
   populateSceneGeometry(state.time);
 
   if (state.backend === "webgl" && gl) {
-    gl.viewport(0, 0, canvasEl.width, canvasEl.height);
-    gl.clearColor(0.015, 0.023, 0.047, 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    try {
+      gl.viewport(0, 0, canvasEl.width, canvasEl.height);
+      gl.clearColor(0.015, 0.023, 0.047, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
 
-    // Pass 1: Volumetric atmosphere + Fresnel grid floor
-    gl.disable(gl.BLEND);
-    gl.useProgram(bgProg);
-    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-    const aPosBg = gl.getAttribLocation(bgProg, "a_pos");
-    gl.enableVertexAttribArray(aPosBg);
-    gl.vertexAttribPointer(aPosBg, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform2f(gl.getUniformLocation(bgProg, "u_res"), canvasEl.width, canvasEl.height);
-    gl.uniform1f(gl.getUniformLocation(bgProg, "u_time"), state.time);
-    gl.uniform1f(gl.getUniformLocation(bgProg, "u_yaw"), state.yaw);
-    gl.uniform1f(gl.getUniformLocation(bgProg, "u_pitch"), state.pitch);
-    gl.uniform1f(gl.getUniformLocation(bgProg, "u_warp"), state.warp);
-    gl.uniform1f(gl.getUniformLocation(bgProg, "u_lambda"), state.lambda);
-    const modeTint =
-      state.mode === "home" ? 0.0 : state.mode === "lesson-eigen" || state.subjectSlug.includes("dai-so") ? 2.0 : 1.0;
-    gl.uniform1f(gl.getUniformLocation(bgProg, "u_modeTint"), modeTint);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      // Pass 1: Volumetric atmosphere + Fresnel grid floor
+      gl.disable(gl.BLEND);
+      gl.useProgram(bgProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      const aPosBg = gl.getAttribLocation(bgProg, "a_pos");
+      gl.enableVertexAttribArray(aPosBg);
+      gl.vertexAttribPointer(aPosBg, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(gl.getUniformLocation(bgProg, "u_res"), canvasEl.width, canvasEl.height);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "u_time"), state.time);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "u_yaw"), state.yaw);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "u_pitch"), state.pitch);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "u_warp"), state.warp);
+      gl.uniform1f(gl.getUniformLocation(bgProg, "u_lambda"), state.lambda);
+      const modeTint =
+        state.mode === "home" ? 0.0 : state.mode === "lesson-eigen" || state.subjectSlug.includes("dai-so") ? 2.0 : 1.0;
+      gl.uniform1f(gl.getUniformLocation(bgProg, "u_modeTint"), modeTint);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    // Pass 2: Additive 3D monuments & particles (slightly softer on lesson reading views)
-    const isLessonView = state.mode.startsWith("lesson-");
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, isLessonView ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
-    gl.useProgram(geoProg);
-    gl.uniformMatrix4fv(gl.getUniformLocation(geoProg, "u_mvp"), false, mvp);
+      // Pass 2: Additive 3D monuments & particles (slightly softer on lesson reading views)
+      const isLessonView = state.mode.startsWith("lesson-");
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, isLessonView ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+      gl.useProgram(geoProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(geoProg, "u_mvp"), false, mvp);
 
-    const aPos = gl.getAttribLocation(geoProg, "a_pos");
-    const aCol = gl.getAttribLocation(geoProg, "a_color");
-    const aSize = gl.getAttribLocation(geoProg, "a_size");
-    const uIsPoint = gl.getUniformLocation(geoProg, "u_isPoint");
+      const aPos = gl.getAttribLocation(geoProg, "a_pos");
+      const aCol = gl.getAttribLocation(geoProg, "a_color");
+      const aSize = gl.getAttribLocation(geoProg, "a_size");
+      const uIsPoint = gl.getUniformLocation(geoProg, "u_isPoint");
 
-    const bindAttribs = () => {
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 32, 0);
-      gl.enableVertexAttribArray(aCol);
-      gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, 32, 12);
-      gl.enableVertexAttribArray(aSize);
-      gl.vertexAttribPointer(aSize, 1, gl.FLOAT, false, 32, 28);
-    };
+      const bindAttribs = () => {
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 32, 0);
+        gl.enableVertexAttribArray(aCol);
+        gl.vertexAttribPointer(aCol, 4, gl.FLOAT, false, 32, 12);
+        gl.enableVertexAttribArray(aSize);
+        gl.vertexAttribPointer(aSize, 1, gl.FLOAT, false, 32, 28);
+      };
 
-    if (lineVertCount > 0) {
-      gl.uniform1f(uIsPoint, 0.0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineData.subarray(0, lineVertCount * 8));
-      bindAttribs();
-      gl.drawArrays(gl.LINES, 0, lineVertCount);
-    }
+      if (lineVertCount > 0) {
+        gl.uniform1f(uIsPoint, 0.0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineData.subarray(0, lineVertCount * 8));
+        bindAttribs();
+        gl.drawArrays(gl.LINES, 0, lineVertCount);
+      }
 
-    if (pointVertCount > 0) {
-      gl.uniform1f(uIsPoint, 1.0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, pointBuf);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, pointData.subarray(0, pointVertCount * 8));
-      bindAttribs();
-      gl.drawArrays(gl.POINTS, 0, pointVertCount);
+      if (pointVertCount > 0) {
+        gl.uniform1f(uIsPoint, 1.0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, pointBuf);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, pointData.subarray(0, pointVertCount * 8));
+        bindAttribs();
+        gl.drawArrays(gl.POINTS, 0, pointVertCount);
+      }
+    } catch {
+      fallbackToCanvas2D(mvp);
     }
   } else {
     drawCanvas2DFallback(mvp);
@@ -888,6 +892,20 @@ function initGlResources() {
   }
 }
 
+function fallbackToCanvas2D(mvp = null) {
+  releaseGlResources();
+  if (!ctx2d && canvasEl) {
+    try {
+      ctx2d = canvasEl.getContext("2d");
+    } catch {
+      ctx2d = null;
+    }
+  }
+  state.backend = ctx2d ? "canvas2d" : "none";
+  if (canvasEl) canvasEl.dataset.engine = state.backend;
+  if (mvp && ctx2d) drawCanvas2DFallback(mvp);
+}
+
 function releaseGlResources() {
   if (gl) {
     try {
@@ -947,8 +965,8 @@ export function initWebGLEngine() {
     "webglcontextlost",
     (e) => {
       e.preventDefault();
-      unregisterMotionTask("webgl-stage");
-      releaseGlResources();
+      fallbackToCanvas2D();
+      needsStaticRender = true;
     },
     { signal }
   );

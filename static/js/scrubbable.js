@@ -5,6 +5,35 @@ import { pauseSmoothScroll, resizeSmoothScroll, resumeSmoothScroll } from "./mot
 import { playTactileClick } from "./ui_engine.js";
 import { setWebGLParam } from "./webgl_engine.js";
 
+const SCRUB_PREFS_KEY = "la_scrub_prefs_v1";
+let scrubSaveTimer = 0;
+let scrubPrefsMem = null;
+
+function loadScrubPrefs() {
+  if (scrubPrefsMem) return scrubPrefsMem;
+  try {
+    const raw = localStorage.getItem(SCRUB_PREFS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    scrubPrefsMem = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    scrubPrefsMem = {};
+  }
+  return scrubPrefsMem;
+}
+
+function saveScrubPrefDebounced(key, value) {
+  const prefs = loadScrubPrefs();
+  prefs[key] = value;
+  if (scrubSaveTimer) clearTimeout(scrubSaveTimer);
+  scrubSaveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(SCRUB_PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      // ignore quota or blocked storage errors
+    }
+  }, 200);
+}
+
 function escapeHtmlLocal(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -429,6 +458,8 @@ export function enhanceScrubbableExample(
     if (key === "lam" || key === "l1") {
       setWebGLParam("lambda", values[key]);
     }
+    const secId = card.closest(".section-card")?.dataset.secId || "";
+    saveScrubPrefDebounced(`${templateKey || "universal"}::${secId}::${key}`, values[key]);
     window.dispatchEvent(
       new CustomEvent("la:scrubchange", {
         detail: {

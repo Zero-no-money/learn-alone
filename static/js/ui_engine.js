@@ -180,6 +180,70 @@ function isShortcutBlockedTarget() {
   return false;
 }
 
+export function hasHigherOverlayOpen(layer = "drawer") {
+  const popoverOpen = Boolean(
+    document.querySelector("#modes-popover-panel:not(.hidden), .pomo-pop:not(.hidden), .ambient-pop:not(.hidden)")
+  );
+  if (layer === "modal") return popoverOpen;
+  const modalOpen = Boolean(
+    document.getElementById("concept-graph-modal") ||
+      document.querySelector(".modal-backdrop:not(.hidden)") ||
+      document.querySelector("#search-palette:not(.hidden)") ||
+      document.querySelector("#lightbox:not(.hidden)")
+  );
+  return popoverOpen || modalOpen;
+}
+
+export function trapFocusIn(container, { initialFocus = null, onEscape = null } = {}) {
+  if (!container) return () => {};
+  const previousFocus = document.activeElement;
+  const focusableSelector =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  const getFocusable = () =>
+    Array.from(container.querySelectorAll(focusableSelector)).filter(
+      (el) => el.offsetParent !== null || el === document.activeElement
+    );
+
+  const onKeyDown = (e) => {
+    if (e.key === "Escape" && typeof onEscape === "function") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      onEscape();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = getFocusable();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  document.addEventListener("keydown", onKeyDown, true);
+  const target = initialFocus && typeof initialFocus.focus === "function" ? initialFocus : getFocusable()[0];
+  if (target) {
+    setTimeout(() => {
+      try { target.focus(); } catch {}
+    }, 0);
+  }
+
+  return () => {
+    document.removeEventListener("keydown", onKeyDown, true);
+    if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === "function") {
+      try { previousFocus.focus(); } catch {}
+    }
+  };
+}
+
 export function initUiEngine() {
   if (engineInitialized) return;
   engineInitialized = true;

@@ -16,6 +16,7 @@ import {
   notifyStateChange,
   setEffectsLock,
   setTactileSfx,
+  trapFocusIn,
 } from "./ui_engine.js";
 
 let indexEntries = null;
@@ -23,13 +24,37 @@ let indexPromise = null;
 let paletteEl = null;
 let activeIdx = 0;
 let currentResults = [];
+let queryDebounceTimer = 0;
+let releaseFocusTrap = null;
+
+function safeGetFocusMode() {
+  try {
+    return localStorage.getItem("la_focus_mode_v1") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function expandMathAliases(str) {
+  return String(str || "")
+    .replace(/λ/g, " lambda tri rieng gia tri rien ")
+    .replace(/∫/g, " tich phan integral ")
+    .replace(/∂/g, " dao ham rieng ")
+    .replace(/∞/g, " vo cuc infinity ")
+    .replace(/⊥/g, " truc giao vuong goc ")
+    .replace(/∑/g, " tong sigma ")
+    .replace(/√/g, " can bac hai ")
+    .replace(/≠/g, " khac ")
+    .replace(/≤|≥/g, " bat dang thuc ")
+    .replace(/\\det\b/g, " det dinh thuc ");
+}
 
 function normalizeVi(str) {
-  return String(str || "")
+  return expandMathAliases(str)
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
+    .replace(/Đ/g, "d")
     .toLowerCase();
 }
 
@@ -109,6 +134,10 @@ async function buildSearchIndex() {
           const href = `#/course/${encodeURIComponent(course.id)}/lesson/${encodeURIComponent(lesson.id)}?section=${encodeURIComponent(sec.id)}`;
           const tags = (sec.conceptTags || []).join(" ");
           const blockTexts = (sec.blocks || []).map((b) => b.markdown || "").join("\n");
+          const examTips = Array.isArray(sec.examTips) ? sec.examTips : [];
+          const recallText = Array.isArray(sec.activeRecall)
+            ? sec.activeRecall.map((r) => `${r.question || ""} ${r.hint || ""}`).join(" ")
+            : "";
           const h3Matches = Array.from(blockTexts.matchAll(/^###\s+(.+)$/gm)).map((m) => m[1].trim());
           const plainSnippet = stripMarkdownNoise(blockTexts).slice(0, 150);
 
@@ -117,9 +146,23 @@ async function buildSearchIndex() {
             title: prettifyInlineLatex(sec.title),
             subtitle: `${courseTitle} · ${cleanedLessonTitle}`,
             href,
-            keywords: normalizeVi(`${sec.title} ${tags} ${h3Matches.join(" ")} ${blockTexts} ${cleanedLessonTitle} ${courseTitle}`),
+            keywords: normalizeVi(`${sec.title} ${tags} ${h3Matches.join(" ")} ${blockTexts} ${examTips.join(" ")} ${recallText} ${cleanedLessonTitle} ${courseTitle}`),
             snippet: h3Matches.length ? h3Matches.slice(0, 3).map(prettifyInlineLatex).join(" · ") : plainSnippet,
           });
+
+          // Index exam traps (bẫy đi thi) individually for instant lookup
+          for (const tip of examTips) {
+            const cleanTip = stripMarkdownNoise(tip);
+            if (!cleanTip) continue;
+            entries.push({
+              kind: "trap",
+              title: cleanTip.length > 72 ? `${cleanTip.slice(0, 72)}…` : cleanTip,
+              subtitle: `Bẫy đi thi · ${prettifyInlineLatex(sec.title)}`,
+              href,
+              keywords: normalizeVi(`${tip} bay di thi loi sai ${sec.title} ${courseTitle}`),
+              snippet: cleanTip.slice(0, 140),
+            });
+          }
 
           // Index individual H3 concepts/theorems inside the section for pinpoint discovery
           for (const h3 of h3Matches) {
@@ -155,15 +198,18 @@ async function buildSearchIndex() {
       }
     }
 
-    indexEntries = entries;
-    return entries;
+    indexEntries = entries.map((e) => ({
+      ...e,
+      normTitle: normalizeVi(e.title),
+    }));
+    return indexEntries;
   })();
 
   return indexPromise;
 }
 
 function scoreEntry(entry, normQuery, tokens) {
-  const normTitle = normalizeVi(entry.title);
+  const normTitle = entry.normTitle || normalizeVi(entry.title);
   if (normTitle === normQuery) return 120;
   if (normTitle.startsWith(normQuery)) return 95;
   if (normTitle.includes(normQuery)) return 80;
@@ -189,6 +235,7 @@ function renderResultsList() {
     command: { label: "Lệnh nhanh", cls: "sp-kind-cmd" },
     section: { label: "Mục học", cls: "sp-kind-sec" },
     topic: { label: "Khái niệm / Định lý", cls: "sp-kind-topic" },
+    trap: { label: "Bẫy đi thi", cls: "sp-kind-trap" },
     compare: { label: "Đối chiếu", cls: "sp-kind-cmp" },
     exam: { label: "Đề thi", cls: "sp-kind-exam" },
   };
@@ -258,11 +305,11 @@ function getQuickCommands() {
     },
     {
       kind: "command",
-      title: `🎯 ${localStorage.getItem("la_focus_mode_v1") === "1" ? "Tắt" : "Bật"} Chế độ Tập trung (Checkpoints)`,
+      title: `🎯 ${safeGetFocusMode() ? "Tắt" : "Bật"} Chế độ Tập trung (Checkpoints)`,
       subtitle: "Mở khóa từng nhịp Khối 2–4 sau khi trả lời câu kiểm tra nhanh",
       keywords: normalizeVi("tap trung focus mode checkpoint mo khoa"),
       action: () => {
-        const next = localStorage.getItem("la_focus_mode_v1") !== "1";
+        const next = !safeGetFocusMode();
         try { localStorage.setItem("la_focus_mode_v1", next ? "1" : "0"); } catch {}
         notifyStateChange({ type: "focusMode", focusMode: next });
         toast(next ? "🎯 Đã bật Chế độ Tập trung" : "Đã tắt Chế độ Tập trung");
@@ -381,9 +428,7 @@ function ensurePaletteDom() {
                placeholder="Tìm khái niệm, định lý, công thức (vd: trị riêng, PageRank, đồng dạng, Markov)..." />
         <kbd class="sp-esc-kbd">Esc</kbd>
       </div>
-      <div id="search-palette-list" class="sp-list">
-        <div class="sp-empty">Đang lập chỉ mục bài học...</div>
-      </div>
+      <div id="search-palette-list" class="sp-list" data-lenis-prevent="true"></div>
       <div class="sp-footer">
         <span><kbd>↑</kbd> <kbd>↓</kbd> Di chuyển</span>
         <span><kbd>Enter</kbd> Nhảy tới bài</span>
@@ -397,7 +442,8 @@ function ensurePaletteDom() {
 
   const input = wrap.querySelector("#search-palette-input");
   input?.addEventListener("input", () => {
-    runQuery(input.value);
+    if (queryDebounceTimer) clearTimeout(queryDebounceTimer);
+    queryDebounceTimer = setTimeout(() => runQuery(input.value), 80);
   });
   input?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") {
@@ -435,14 +481,27 @@ export async function openSearchPalette() {
   const input = el.querySelector("#search-palette-input");
   if (input) {
     input.value = "";
-    input.focus();
   }
+  if (releaseFocusTrap) releaseFocusTrap();
+  releaseFocusTrap = trapFocusIn(el.querySelector(".sp-modal"), {
+    initialFocus: input,
+    onEscape: closeSearchPalette,
+  });
   await runQuery("");
 }
 
 export function closeSearchPalette() {
   if (!paletteEl) return;
+  if (queryDebounceTimer) {
+    clearTimeout(queryDebounceTimer);
+    queryDebounceTimer = 0;
+  }
   paletteEl.classList.add("hidden");
+  if (releaseFocusTrap) {
+    const rel = releaseFocusTrap;
+    releaseFocusTrap = null;
+    rel();
+  }
 }
 
 export function initGlobalSearchPalette() {
