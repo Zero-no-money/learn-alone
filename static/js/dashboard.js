@@ -13,6 +13,7 @@ import { escapeHtml } from "./renderer.js";
 import { cleanLessonTitle } from "./schema.js";
 import { getSrsDueSummary } from "./srs.js";
 import { groupCoursesBySubject } from "./subjects.js";
+import { attachSpecularBorders } from "./ui_engine.js";
 
 function buildHeroVectorSvg() {
   return `
@@ -223,7 +224,7 @@ function buildHeroHtml(courses, subjects) {
             ${sectionPillHtml}
             <span class="hero-progress progress-shimmer-track"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
             <span class="hero-foot">
-              <span>${done}/${total} mục · ${pct}%</span>
+              <span>${done}/${total} mục · ${pct}%${srs.dueCount > 0 ? `<span class="hero-srs-chip">🧠 ${srs.dueCount} thẻ cần ôn</span>` : ""}</span>
               <span class="hero-cta hero-cta-shimmer">${cta} →</span>
             </span>
           </div>
@@ -681,6 +682,7 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     }
 
     attachCardTiltSpotlight(root);
+    attachSpecularBorders(root);
   } catch (err) {
     root.innerHTML = `<div class="warning-banner">Lỗi tải danh sách môn học: ${escapeHtml(err.message)}</div>`;
   }

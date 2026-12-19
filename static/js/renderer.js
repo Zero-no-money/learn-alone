@@ -9,6 +9,7 @@ import { icon } from "./icons.js";
 import { initDotProductDiagrams, mountMathLabToolbar } from "./extras.js";
 import { enhanceScrubbableExample } from "./scrubbable.js";
 import { getDefaultCloze } from "./settings_modal.js";
+import { playTactileClick } from "./ui_engine.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
 
@@ -1303,9 +1304,28 @@ function initInteractiveEigenDiagrams(container) {
     presetBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         slider.value = String(btn.dataset.lam ?? "2");
+        playTactileClick("tick");
         onSliderChange();
       });
     });
+
+    // Live sync with Scrubbable Numbers (Bret Victor style) in the same section
+    const parentSecId = card.closest(".section-card")?.dataset.secId || "";
+    const handleScrubSync = (ev) => {
+      if (!document.body.contains(card)) {
+        window.removeEventListener("la:scrubchange", handleScrubSync);
+        return;
+      }
+      const d = ev?.detail || {};
+      if (d.sectionId && parentSecId && d.sectionId !== parentSecId) return;
+      if (d.paramKey !== "lam" && d.paramKey !== "l1") return;
+      const raw = Number(d.value);
+      if (!Number.isFinite(raw)) return;
+      const clamped = Math.max(-2, Math.min(3, Math.round(raw * 2) / 2));
+      slider.value = String(clamped);
+      onSliderChange();
+    };
+    window.addEventListener("la:scrubchange", handleScrubSync);
 
     // Sync initial visual state
     if (valEl) valEl.textContent = targetLam.toFixed(1);

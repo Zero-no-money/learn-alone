@@ -18,6 +18,13 @@ import { cleanLessonTitle, normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
 import { formatNextReviewBadge, getCardState, makeSrsKey, reviewSrsCard } from "./srs.js";
 import { getSubjectForCourse } from "./subjects.js";
+import {
+  attachSpecularBorders,
+  getEffectsLock,
+  getTactileSfx,
+  notifyStateChange,
+  playTactileClick,
+} from "./ui_engine.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
 const FOCUS_MODE_KEY = "la_focus_mode_v1";
@@ -153,6 +160,7 @@ export async function renderLessonView(
         const isOpen = expandedLessons.has(l.id);
         const secs = l.sections || [];
         const secsMastered = secs.filter((s) => getMastery(l.id, s.id) === "mastered").length;
+        const lessonEnergyRatio = secs.length ? Math.min(1, secsMastered / secs.length).toFixed(3) : "0";
         const subLinks = secs
           .map((s) => {
             const key = `${l.id}::${s.id}`;
@@ -199,7 +207,7 @@ export async function renderLessonView(
             </div>
             <div class="sb-sublist-collapse">
               <div class="sb-sublist-inner">
-                <div class="sb-sublist">${subLinks}</div>
+                <div class="sb-sublist" data-energy-lid="${escapeHtml(l.id)}" style="--lesson-energy-ratio:${lessonEnergyRatio}">${subLinks}</div>
               </div>
             </div>
           </div>
@@ -440,28 +448,30 @@ export async function renderLessonView(
                            data-sec-id="${escapeHtml(sec.id)}"
                            data-recall-id="${escapeHtml(cardId)}"
                            data-srs-key="${escapeHtml(srsKey)}">
-                        <div class="srs-card-face srs-front">
-                          <div class="srs-card-top">
-                            <span class="srs-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
-                            ${ar.hint ? `<button type="button" class="btn btn-ghost btn-xs srs-hint-btn">Gợi ý</button>` : ""}
+                        <div class="srs-flip-inner">
+                          <div class="srs-card-face srs-front">
+                            <div class="srs-card-top">
+                              <span class="srs-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
+                              ${ar.hint ? `<button type="button" class="btn btn-ghost btn-xs srs-hint-btn">Gợi ý</button>` : ""}
+                            </div>
+                            <div class="srs-question md-body">${renderMarkdownHtml(ar.question || "")}</div>
+                            ${ar.hint ? `<div class="srs-hint-box hidden md-body">${renderMarkdownHtml(ar.hint)}</div>` : ""}
+                            <div class="srs-front-foot">
+                              <button type="button" class="btn btn-secondary btn-xs srs-flip-btn">🔄 Lật xem đáp án</button>
+                            </div>
                           </div>
-                          <div class="srs-question md-body">${renderMarkdownHtml(ar.question || "")}</div>
-                          ${ar.hint ? `<div class="srs-hint-box hidden md-body">${renderMarkdownHtml(ar.hint)}</div>` : ""}
-                          <div class="srs-front-foot">
-                            <button type="button" class="btn btn-secondary btn-xs srs-flip-btn">🔄 Lật xem đáp án</button>
-                          </div>
-                        </div>
-                        <div class="srs-card-face srs-back hidden">
-                          <div class="srs-card-top">
-                            <span class="srs-answer-kicker">Đáp án cốt lõi</span>
-                            <button type="button" class="btn btn-ghost btn-xs srs-flip-back-btn">↺ Mặt trước</button>
-                          </div>
-                          <div class="srs-answer md-body">${renderMarkdownHtml(answerMd)}</div>
-                          <div class="srs-rate-prompt">Bạn nhớ kiến thức này ở mức nào?</div>
-                          <div class="srs-rate-bar">
-                            <button type="button" class="srs-rate-btn rate-forgot" data-rating="forgot">Quên</button>
-                            <button type="button" class="srs-rate-btn rate-hard" data-rating="hard">Nhớ mang máng</button>
-                            <button type="button" class="srs-rate-btn rate-easy" data-rating="easy">Thuộc lòng</button>
+                          <div class="srs-card-face srs-back">
+                            <div class="srs-card-top">
+                              <span class="srs-answer-kicker">Đáp án cốt lõi</span>
+                              <button type="button" class="btn btn-ghost btn-xs srs-flip-back-btn">↺ Mặt trước</button>
+                            </div>
+                            <div class="srs-answer md-body">${renderMarkdownHtml(answerMd)}</div>
+                            <div class="srs-rate-prompt">Bạn nhớ kiến thức này ở mức nào?</div>
+                            <div class="srs-rate-bar">
+                              <button type="button" class="srs-rate-btn rate-forgot" data-rating="forgot">Quên</button>
+                              <button type="button" class="srs-rate-btn rate-hard" data-rating="hard">Nhớ mang máng</button>
+                              <button type="button" class="srs-rate-btn rate-easy" data-rating="easy">Thuộc lòng</button>
+                            </div>
                           </div>
                         </div>
                       </div>`;
@@ -626,6 +636,26 @@ export async function renderLessonView(
                 <span>🎯 Tập trung</span>
               </button>
 
+              <button type="button" id="btn-cram-mode" class="btn btn-ghost btn-xs lesson-cram-btn ${cramMode ? "is-active" : ""}"
+                      title="Trước giờ G: xếp gọn Công thức + Thuật toán + Bẫy thành bảng 3 cột ôn nhanh"
+                      aria-pressed="${cramMode}">
+                <span>⚡ Trước giờ G</span>
+              </button>
+
+              <button type="button" id="btn-effects-lock" class="btn btn-ghost btn-xs lesson-effects-btn ${getEffectsLock() ? "is-active" : ""}"
+                      data-toggle-effects-lock="1"
+                      aria-pressed="${getEffectsLock()}"
+                      title="Khóa hiệu ứng để đọc & copy êm tuyệt đối (Phím L)">
+                <span>📖 Khóa hiệu ứng</span>
+              </button>
+
+              <button type="button" id="btn-tactile-sfx" class="btn btn-ghost btn-xs lesson-sfx-btn ${getTactileSfx() ? "is-active" : ""}"
+                      data-toggle-tactile-sfx="1"
+                      aria-pressed="${getTactileSfx()}"
+                      title="${getTactileSfx() ? "Âm thanh cơ học đang BẬT" : "Bật âm thanh cơ học siêu khẽ khi thao tác"}">
+                <span>${getTactileSfx() ? "🔊" : "🔇"}</span>
+              </button>
+
               <button type="button" id="btn-toggle-highlighter" class="btn btn-ghost btn-xs lesson-highlighter-btn"
                       title="Bật/tắt bút dạ quang để bấm tô sáng đoạn văn bản hoặc gạch đầu dòng"
                       aria-pressed="false">
@@ -731,6 +761,7 @@ export async function renderLessonView(
     `;
 
     enhanceAcademicDom(root);
+    attachSpecularBorders(root);
     await renderMermaidDiagrams(root);
 
     const workspace = root.querySelector("#lesson-workspace");
@@ -872,7 +903,17 @@ export async function renderLessonView(
       if (persist) setLearnOnly(enabled);
       workspace?.classList.toggle("cram-mode", enabled);
       cramBanner?.classList.toggle("hidden", !enabled);
+      const cramBtn = root.querySelector("#btn-cram-mode");
+      if (cramBtn) {
+        cramBtn.classList.toggle("is-active", enabled);
+        cramBtn.setAttribute("aria-pressed", String(enabled));
+      }
+      notifyStateChange({ type: "cramMode", cramMode: enabled });
     };
+
+    root.querySelector("#btn-cram-mode")?.addEventListener("click", () => {
+      applyCramMode(!cramMode);
+    });
 
     root.querySelector("#btn-exit-cram")?.addEventListener("click", () => {
       applyCramMode(false);
@@ -914,7 +955,12 @@ export async function renderLessonView(
       const fillEl = root.querySelector("#sb-mastery-fill");
       const trackEl = root.querySelector("#sb-mastery-track");
       if (pctEl) pctEl.textContent = `${stats.pct}% (${stats.mastered}/${stats.total})`;
-      if (fillEl) fillEl.style.width = `${stats.pct}%`;
+      if (fillEl) {
+        fillEl.style.width = `${stats.pct}%`;
+        fillEl.classList.remove("progress-pulse");
+        void fillEl.offsetWidth;
+        fillEl.classList.add("progress-pulse");
+      }
       [fillEl, pctEl].forEach((el) => {
         if (!el) return;
         el.classList.remove("mastery-bump");
@@ -927,9 +973,17 @@ export async function renderLessonView(
         ? lessonsList.filter((x) => x.id === changedLid)
         : lessonsList;
       targetLessons.forEach((l) => {
-        const masteredCnt = (l.sections || []).filter((s) => getMastery(l.id, s.id) === "mastered").length;
+        const secs = l.sections || [];
+        const masteredCnt = secs.filter((s) => getMastery(l.id, s.id) === "mastered").length;
         const cntEl = root.querySelector(`[data-count-lid="${CSS.escape(l.id)}"]`);
         if (cntEl) cntEl.textContent = `${masteredCnt}/${l.sectionCount}`;
+        const sublistEl = root.querySelector(`.sb-sublist[data-energy-lid="${CSS.escape(l.id)}"]`);
+        if (sublistEl) {
+          sublistEl.style.setProperty(
+            "--lesson-energy-ratio",
+            secs.length ? Math.min(1, masteredCnt / secs.length).toFixed(3) : "0"
+          );
+        }
       });
       return stats;
     };
@@ -1300,6 +1354,14 @@ export async function renderLessonView(
               }
             }
             applyLockState();
+            playTactileClick("unlock");
+            targets.forEach((el) => {
+              el.classList.remove("unlock-pulse");
+              void el.offsetWidth;
+              el.classList.add("unlock-pulse");
+              setTimeout(() => el.classList.remove("unlock-pulse"), 900);
+            });
+            notifyStateChange({ type: "checkpoint" });
             showToast("Đã mở khóa kiến thức tiếp theo!");
           } else {
             btn.classList.add("is-wrong");
@@ -1355,19 +1417,16 @@ export async function renderLessonView(
       }
     });
 
-    // Inline Spaced Repetition Flip Cards (Quantum Country style)
+    // Inline Spaced Repetition True 3D Flip Cards (Quantum Country style)
     root.querySelectorAll(".srs-flip-card").forEach((card) => {
       const front = card.querySelector(".srs-front");
-      const back = card.querySelector(".srs-back");
       const flipToBack = () => {
-        front?.classList.add("hidden");
-        back?.classList.remove("hidden");
         card.classList.add("is-flipped");
+        playTactileClick("flip");
       };
       const flipToFront = () => {
-        back?.classList.add("hidden");
-        front?.classList.remove("hidden");
         card.classList.remove("is-flipped");
+        playTactileClick("flip");
       };
 
       card.querySelector(".srs-hint-btn")?.addEventListener("click", (e) => {
@@ -1435,6 +1494,7 @@ export async function renderLessonView(
           }
 
           flipToFront();
+          notifyStateChange({ type: "srs", rating });
           showToast(
             rating === "forgot"
               ? "Đã đặt lịch ôn lại ngay hôm nay & lưu vào Sổ lỗi sai"
@@ -1466,8 +1526,11 @@ export async function renderLessonView(
     const handleStudyShortcuts = (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isSearchPaletteOpen()) return;
+      if (document.getElementById("concept-graph-modal")) return;
       const lb = document.getElementById("lightbox");
       if (lb && !lb.classList.contains("hidden")) return;
+      const spad = document.getElementById("scratchpad-panel");
+      if (spad && spad.classList.contains("open") && spad.contains(document.activeElement)) return;
       const tag = (document.activeElement?.tagName || "").toUpperCase();
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || document.activeElement?.isContentEditable) {
         return;
@@ -1526,6 +1589,28 @@ export async function renderLessonView(
     };
     window.addEventListener("uet:settingschange", handleSettingsChange);
 
+    const handleUiStateSync = (e) => {
+      const sfxBtn = root.querySelector("#btn-tactile-sfx");
+      if (sfxBtn) {
+        const sfxOn = getTactileSfx();
+        sfxBtn.classList.toggle("is-active", sfxOn);
+        sfxBtn.setAttribute("aria-pressed", String(sfxOn));
+        sfxBtn.innerHTML = `<span>${sfxOn ? "🔊" : "🔇"}</span>`;
+      }
+      if (e?.detail?.type === "focusMode") {
+        focusMode = loadFocusMode();
+        const fBtn = root.querySelector("#btn-focus-mode");
+        fBtn?.classList.toggle("is-active", focusMode);
+        fBtn?.setAttribute("aria-pressed", String(focusMode));
+        workspace?.classList.toggle("focus-mode-on", focusMode);
+        checkpointControllers.forEach((fn) => fn());
+      }
+      if (e?.detail?.type === "cramMode" && typeof e.detail.cramMode === "boolean" && e.detail.cramMode !== cramMode) {
+        applyCramMode(e.detail.cramMode, false);
+      }
+    };
+    window.addEventListener("la:statechange", handleUiStateSync);
+
     onCleanup?.(() => {
       cleanupFloatingHighlighter?.();
       document.body.classList.remove("in-lesson-view");
@@ -1537,6 +1622,7 @@ export async function renderLessonView(
       window.removeEventListener("uet:pintrap", handlePinTrap);
       window.removeEventListener("uet:themechange", handleThemeChange);
       window.removeEventListener("uet:settingschange", handleSettingsChange);
+      window.removeEventListener("la:statechange", handleUiStateSync);
     });
 
     if (targetSectionId) {

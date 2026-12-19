@@ -10,21 +10,21 @@ html {
 
 :root,
 [data-theme="dark"] {
-  --bg: #0b0c0e;
-  --surface: #141519;
-  --surface-elevated: #1b1d23;
-  --surface-subtle: #111216;
-  --surface-math: #0e1015;
-  --glass-bg: rgba(11, 12, 14, 0.84);
+  --bg: #05070d;
+  --surface: rgba(9, 13, 22, 0.94);
+  --surface-elevated: rgba(15, 22, 36, 0.96);
+  --surface-subtle: rgba(11, 16, 28, 0.94);
+  --surface-math: rgba(12, 18, 32, 0.98);
+  --glass-bg: rgba(5, 7, 13, 0.86);
 
   --border: rgba(255, 255, 255, 0.10);
   --border-strong: rgba(255, 255, 255, 0.18);
 
-  --text: #f4f4f6;
-  --text-secondary: #b4b8c2;
-  --text-muted: #8a8f98;
+  --text: #e5e7eb;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
-  /* Single disciplined cobalt accent */
+  /* Unified semantic palette */
   --primary: #3b82f6;
   --primary-bright: #60a5fa;
   --primary-hover: #2563eb;
@@ -32,15 +32,15 @@ html {
 
   /* High-contrast monochrome primary button (Vercel/Linear craft) */
   --cta-bg: #f4f4f5;
-  --cta-text: #09090b;
+  --cta-text: #05070d;
   --cta-hover: #ffffff;
 
   --success: #10b981;
   --success-bright: #34d399;
   --success-soft: rgba(16, 185, 129, 0.12);
-  --warning: #d97706;
+  --warning: #f59e0b;
   --warning-text: #fbbf24;
-  --warning-soft: rgba(245, 158, 11, 0.08);
+  --warning-soft: rgba(245, 158, 11, 0.09);
   --danger: #ef4444;
   --danger-soft: rgba(239, 68, 68, 0.12);
 
@@ -9653,4 +9653,403 @@ mark.la-text-hl.hl-pink   { background: rgba(244, 114, 182, 0.30); border-bottom
 .cg-hint {
   color: var(--primary-bright);
   font-weight: 600;
+}
+
+/* ==========================================================================
+   Spatial Evolution Suite v24 (Unreal / visionOS / Linear / Raycast)
+   Preserves ultra-crisp KaTeX readability & 3-theme harmony
+   ========================================================================== */
+
+/* 1. Multi-layer Spatial Backdrop (Dark Mode) */
+.spatial-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+[data-theme="light"] .spatial-backdrop,
+[data-theme="notebook"] .spatial-backdrop {
+  display: none;
+}
+.spatial-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(88px);
+  will-change: transform;
+}
+.spatial-orb.orb-blue {
+  top: -12%;
+  left: -8%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 740px;
+  max-height: 740px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.14), transparent 70%);
+  animation: spatialDriftA 26s ease-in-out infinite alternate;
+}
+.spatial-orb.orb-indigo {
+  top: -18%;
+  right: -10%;
+  width: 48vw;
+  height: 48vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12), transparent 70%);
+  animation: spatialDriftB 32s ease-in-out infinite alternate;
+}
+@keyframes spatialDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(38px, 24px, 0) scale(1.06); }
+}
+@keyframes spatialDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-32px, 34px, 0) scale(1.05); }
+}
+.spatial-grid-3d {
+  position: absolute;
+  inset: auto -15% -28% -15%;
+  height: 62vh;
+  background-image:
+    linear-gradient(to right, rgba(59, 130, 246, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.11) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(700px) rotateX(62deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at 50% 60%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 72% 78% at 50% 60%, #000 0%, transparent 72%);
+  opacity: 0.55;
+}
+.spatial-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* 2. Reading Discipline & KaTeX Crispness */
+.study-block p,
+.md-body p,
+.algo-step-content,
+.warning-body {
+  font-size: 15px;
+  line-height: 1.72;
+}
+.study-block .callout-body > p,
+.study-block .example-prompt > p,
+.study-block .warning-body > p,
+.feynman-text > p {
+  max-width: 65ch;
+}
+.katex-box {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-box .katex-display {
+  font-size: 1.1em;
+}
+[data-theme="dark"] .section-card,
+[data-theme="dark"] .study-block,
+[data-theme="dark"] .srs-deck,
+[data-theme="dark"] .comparison-card {
+  background-color: rgba(9, 13, 22, 0.94);
+}
+[data-theme="dark"] .katex-box {
+  background-color: rgba(12, 18, 32, 0.98);
+}
+
+/* 3. Specular Border Highlight (Pointer-following, rAF-throttled) */
+@media (hover: hover) and (pointer: fine) {
+  .specular-card,
+  .study-block,
+  .srs-deck {
+    position: relative;
+  }
+  [data-theme="dark"] .specular-card::after,
+  [data-theme="dark"] .study-block::after,
+  [data-theme="dark"] .srs-deck::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(96, 165, 250, 0.42),
+      transparent 65%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+  }
+  [data-theme="dark"] .specular-card:hover::after,
+  [data-theme="dark"] .study-block:hover::after,
+  [data-theme="dark"] .srs-deck:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Subject Card subtle 3D micro-tilt (Dark/Light, disabled on touch & Effects Lock) */
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .subject-card.tilt-card,
+  [data-theme="light"] .subject-card.tilt-card {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  [data-theme="dark"] .subject-card.tilt-card.is-tilting,
+  [data-theme="light"] .subject-card.tilt-card.is-tilting {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+}
+
+/* 4. GPU Depth Transitions */
+.page-enter,
+.lesson-canvas-animate {
+  animation: laSpatialEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes laSpatialEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* 5. Effects Lock Mode (Key L) — freezes motion/tilt/glow for effortless reading & copy */
+.effects-locked .spatial-orb,
+.effects-locked .hero-vector-float,
+.effects-locked .cg-pulse-ring,
+.effects-locked .streak-flame.is-lit,
+.effects-locked .progress-shimmer-track::after {
+  animation: none !important;
+}
+.effects-locked .tilt-card,
+.effects-locked .subject-card.tilt-card,
+.effects-locked .hero-continue.tilt-card {
+  transform: none !important;
+}
+.effects-locked .specular-card::after,
+.effects-locked .study-block::after,
+.effects-locked .srs-deck::after,
+.effects-locked .card-spotlight {
+  opacity: 0 !important;
+}
+.effects-locked .srs-flip-inner {
+  transition: none !important;
+}
+.effects-lock-top-btn.is-active,
+.lesson-effects-btn.is-active,
+.lesson-sfx-btn.is-active,
+.lesson-cram-btn.is-active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: var(--primary-bright);
+}
+.lesson-cram-btn.is-active {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+}
+
+/* 6. Floating Command Header Polish */
+.lesson-topbar-right {
+  gap: 6px;
+}
+.lesson-cram-btn,
+.lesson-effects-btn,
+.lesson-sfx-btn {
+  white-space: nowrap;
+}
+.lesson-sfx-btn {
+  min-width: 30px;
+  padding: 4px 8px;
+}
+
+/* 7. Tactical 3-Column "Trước giờ G" Cram Board */
+.lesson-workspace.cram-mode .srs-deck,
+.lesson-workspace.cram-mode .block-example {
+  display: none !important;
+}
+@media (min-width: 1080px) {
+  .lesson-workspace.cram-mode .topic-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .lesson-workspace.cram-mode .topic-group > .study-block {
+    margin: 0 !important;
+  }
+  .lesson-workspace.cram-mode .topic-group .katex-box .katex-display {
+    font-size: 0.96em;
+  }
+}
+
+/* 8. Sidebar Energy Progress Rail & Larger Mastery Dots */
+.sb-sublist {
+  position: relative;
+}
+.sb-sublist::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+}
+.sb-sublist::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  width: 2px;
+  border-radius: 999px;
+  height: calc((100% - 16px) * var(--lesson-energy-ratio, 0));
+  background: linear-gradient(180deg, #3b82f6 0%, #10b981 100%);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
+  transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mastery-dot-btn {
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+}
+.mastery-dot-btn:hover .mastery-dot {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+#sb-mastery-fill.progress-pulse {
+  animation: progressSweep 0.65s ease;
+}
+@keyframes progressSweep {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.65); }
+  100% { filter: brightness(1); }
+}
+
+/* 9. Scrubbable Floating Ruler & Checkpoint Unlock Emerald Pulse */
+.scrub-ruler {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  background: rgba(9, 13, 22, 0.96);
+  color: #e5e7eb;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 20;
+}
+.scrub-param.is-scrubbing .scrub-ruler {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.unlock-pulse {
+  animation: emeraldUnlockPulse 0.85s ease;
+}
+@keyframes emeraldUnlockPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); border-color: #10b981; }
+  60% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); border-color: #34d399; }
+  100% { box-shadow: none; }
+}
+
+/* 10. True 3D Flip Flashcards (Quantum Country style) */
+.srs-flip-card {
+  perspective: 1100px;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.srs-flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.srs-flip-card.is-flipped .srs-flip-inner {
+  transform: rotateY(180deg);
+}
+.srs-card-face {
+  grid-area: 1 / 1;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  padding: 14px 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: none !important;
+}
+.srs-flip-card:hover .srs-card-face {
+  border-color: var(--primary);
+}
+.srs-back {
+  transform: rotateY(180deg);
+}
+.srs-flip-card.is-flipped .srs-front {
+  pointer-events: none;
+}
+.srs-flip-card:not(.is-flipped) .srs-back {
+  pointer-events: none;
+}
+.effects-locked .srs-flip-card.is-flipped .srs-flip-inner {
+  transform: none;
+}
+.effects-locked .srs-flip-card.is-flipped .srs-front {
+  display: none;
+}
+.effects-locked .srs-flip-card:not(.is-flipped) .srs-back {
+  display: none;
+}
+.effects-locked .srs-back {
+  transform: none;
+}
+
+/* Hero inline SRS due badge */
+.hero-srs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+[data-theme="light"] .hero-srs-chip,
+[data-theme="notebook"] .hero-srs-chip {
+  color: #1d4ed8;
+}
+
+/* Command Palette Quick Action styling */
+.sp-kind-cmd {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+[data-theme="light"] .sp-kind-cmd,
+[data-theme="notebook"] .sp-kind-cmd {
+  color: #1d4ed8;
 }

@@ -1,6 +1,8 @@
 // Bret Victor & Nicky Case style Scrubbable Numbers for Examples
 // Integrates directly inside existing .block-example cards with zero heavy dependencies.
 
+import { playTactileClick } from "./ui_engine.js";
+
 function escapeHtmlLocal(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -308,11 +310,17 @@ export function enhanceScrubbableExample(
       incBtn.setAttribute("aria-label", `Tăng ${pMeta.label}`);
       incBtn.textContent = "+";
 
+      const ruler = document.createElement("span");
+      ruler.className = "scrub-ruler";
+      ruler.setAttribute("aria-hidden", "true");
+      ruler.textContent = `${pMeta.min} · ${values[pMeta.key]} · ${pMeta.max}`;
+
+      wrap.appendChild(ruler);
       wrap.appendChild(decBtn);
       wrap.appendChild(valSpan);
       wrap.appendChild(incBtn);
       pWrap.appendChild(wrap);
-      paramEls.set(pMeta.key, { wrap, valSpan, pMeta, decBtn, incBtn });
+      paramEls.set(pMeta.key, { wrap, valSpan, ruler, pMeta, decBtn, incBtn });
     } else if (part.type === "math" || part.type === "dynamic-text") {
       const span = document.createElement("span");
       span.className = "scrub-dynamic-slot";
@@ -348,6 +356,9 @@ export function enhanceScrubbableExample(
       if (!entry) return;
       entry.valSpan.textContent = formatParamDisplay(pMeta, values[pMeta.key]);
       entry.wrap.setAttribute("aria-valuenow", String(values[pMeta.key]));
+      if (entry.ruler) {
+        entry.ruler.textContent = `${pMeta.min} · ${values[pMeta.key]}${pMeta.unit || ""} · ${pMeta.max}`;
+      }
     });
 
     const hintTextEl = card.querySelector(".example-hint-text");
@@ -376,6 +387,21 @@ export function enhanceScrubbableExample(
   // Render initial KaTeX in prompt dynamic slots cleanly
   applyPartsUpdate(initialParts);
 
+  const emitScrubChange = (key) => {
+    playTactileClick("tick");
+    window.dispatchEvent(
+      new CustomEvent("la:scrubchange", {
+        detail: {
+          templateKey,
+          paramKey: key,
+          value: values[key],
+          values: { ...values },
+          sectionId: card.closest(".section-card")?.dataset.secId || "",
+        },
+      })
+    );
+  };
+
   const stepParam = (key, deltaSteps) => {
     const pMeta = tmpl.params.find((x) => x.key === key);
     if (!pMeta) return;
@@ -387,6 +413,7 @@ export function enhanceScrubbableExample(
       tmpl.normalize(values, key, deltaSteps);
     }
     applyPartsUpdate(tmpl.buildParts(values));
+    emitScrubChange(key);
   };
 
   paramEls.forEach(({ wrap, valSpan, pMeta, decBtn, incBtn }) => {
@@ -441,6 +468,7 @@ export function enhanceScrubbableExample(
           tmpl.normalize(values, pMeta.key, dir);
         }
         applyPartsUpdate(tmpl.buildParts(values));
+        emitScrubChange(pMeta.key);
       }
     });
 

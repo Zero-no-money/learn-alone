@@ -5,6 +5,7 @@
  */
 
 import { normalizeCourseThemeKey } from "./schema.js";
+import { getEffectsLock } from "./ui_engine.js";
 
 /* ---------- Subject colour themes (100% deterministic / schema-driven) ---------- */
 const THEME_PALETTE = [
@@ -815,15 +816,17 @@ export function attachCardTiltSpotlight(root) {
 
     const update = () => {
       rafId = 0;
+      if (getEffectsLock()) return;
       const rect = card.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const px = Math.min(1, Math.max(0, (lastX - rect.left) / rect.width));
       const py = Math.min(1, Math.max(0, (lastY - rect.top) / rect.height));
       card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
       card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-      if (!reduceMotion && !card.classList.contains("subject-card")) {
-        const rx = (0.5 - py) * 5.2; // subtle +-2.6deg
-        const ry = (px - 0.5) * 6.0; // subtle +-3.0deg
+      const isNotebook = document.documentElement.getAttribute("data-theme") === "notebook";
+      if (!reduceMotion && !(isNotebook && card.classList.contains("subject-card"))) {
+        const rx = (0.5 - py) * 7.2; // subtle +-3.6deg (<= +-4deg)
+        const ry = (px - 0.5) * 7.6; // subtle +-3.8deg (<= +-4deg)
         card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
         card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
         if (card.classList.contains("hero-continue")) {
@@ -842,6 +845,7 @@ export function attachCardTiltSpotlight(root) {
     };
 
     card.addEventListener("pointermove", (e) => {
+      if (getEffectsLock()) return;
       lastX = e.clientX;
       lastY = e.clientY;
       card.classList.add("is-tilting");

@@ -11,6 +11,7 @@ import { initGlobalSearchPalette } from "./search_palette.js";
 import { mountAmbientSound, mountPomodoro, recordVisit } from "./extras.js";
 import { initSettingsSystem } from "./settings_modal.js";
 import { renderSubjectView } from "./subject_view.js";
+import { initUiEngine } from "./ui_engine.js";
 
 let currentCleanup = null;
 let progressCleanup = null;
@@ -235,6 +236,10 @@ function boot() {
   window.__LEARN_ALONE_BOOTED__ = true;
 
   safeInit("settings", () => initSettingsSystem());
+  safeInit("ui-engine", () => initUiEngine());
+  window.addEventListener("la:toast", (ev) => {
+    if (ev?.detail) showToast(String(ev.detail));
+  });
   safeInit("lightbox", () => initLightbox());
   safeInit("search", () => initGlobalSearchPalette());
   safeInit("scratchpad", () => initFloatingScratchpad());

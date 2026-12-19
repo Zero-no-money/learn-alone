@@ -16,6 +16,13 @@ const BACKUP_KEYS = [
   "la_lesson_highlights_v1",
   "la_focus_sound_v1",
   "la_focus_sound_vol_v1",
+  "la_srs_cards_v1",
+  "la_last_visit_v1",
+  "la_streak_days_v1",
+  "la_focus_mode_v1",
+  "la_unlocked_checkpoints_v1",
+  "la_effects_lock_v1",
+  "la_tactile_sfx_v1",
 ];
 
 export function exportStudyData() {

@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Learn Alone</title>
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg" />
-  <meta name="theme-color" content="#0b0c0e" />
+  <link rel="apple-touch-icon" href="./static/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#05070d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css" />
-  <link rel="stylesheet" href="./static/styles.css?v=23" />
+  <link rel="stylesheet" href="./static/styles.css?v=24" />
 </head>
 <body>
+  <div class="spatial-backdrop" aria-hidden="true">
+    <div class="spatial-orb orb-blue"></div>
+    <div class="spatial-orb orb-indigo"></div>
+    <div class="spatial-grid-3d"></div>
+    <div class="spatial-grain"></div>
+  </div>
   <div class="desk-lamp-glow" aria-hidden="true"></div>
   <div class="bg-math-ambient" aria-hidden="true">
     <span class="math-glyph g1">λ</span>
@@ -43,6 +51,9 @@
         <a href="#/mistakes" class="nav-link" data-nav="mistakes">
           Sổ lỗi sai <span id="nav-mistake-badge" class="badge-pill hidden">0</span>
         </a>
+        <button type="button" class="icon-btn effects-lock-top-btn" data-toggle-effects-lock="1" aria-label="Khóa hiệu ứng (Phím L)" aria-pressed="false" title="Khóa hiệu ứng để đọc & copy êm tuyệt đối (Phím L)">
+          <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </button>
         <button id="btn-open-settings" class="icon-btn" type="button" data-open-settings="1" aria-label="Cài đặt" title="Cài đặt (Giao diện & Chế độ học)">
           <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -74,34 +85,35 @@
   <script type="importmap">
   {
     "imports": {
-      "./static/js/api.js": "./static/js/api.js?v=23",
-      "./static/js/backup.js": "./static/js/backup.js?v=23",
-      "./static/js/concept_graph.js": "./static/js/concept_graph.js?v=23",
-      "./static/js/dashboard.js": "./static/js/dashboard.js?v=23",
-      "./static/js/example_generators.js": "./static/js/example_generators.js?v=23",
-      "./static/js/exercises_view.js": "./static/js/exercises_view.js?v=23",
-      "./static/js/exam_view.js": "./static/js/exam_view.js?v=23",
-      "./static/js/extras.js": "./static/js/extras.js?v=23",
-      "./static/js/highlighter.js": "./static/js/highlighter.js?v=23",
-      "./static/js/icons.js": "./static/js/icons.js?v=23",
-      "./static/js/lesson_view.js": "./static/js/lesson_view.js?v=23",
-      "./static/js/main.js": "./static/js/main.js?v=23",
-      "./static/js/mistakes_view.js": "./static/js/mistakes_view.js?v=23",
-      "./static/js/new_modal.js": "./static/js/new_modal.js?v=23",
-      "./static/js/renderer.js": "./static/js/renderer.js?v=23",
-      "./static/js/schema.js": "./static/js/schema.js?v=23",
-      "./static/js/scratchpad.js": "./static/js/scratchpad.js?v=23",
-      "./static/js/scrubbable.js": "./static/js/scrubbable.js?v=23",
-      "./static/js/search_palette.js": "./static/js/search_palette.js?v=23",
-      "./static/js/settings_modal.js": "./static/js/settings_modal.js?v=23",
-      "./static/js/srs.js": "./static/js/srs.js?v=23",
-      "./static/js/subjects.js": "./static/js/subjects.js?v=23",
-      "./static/js/subject_view.js": "./static/js/subject_view.js?v=23"
+      "./static/js/api.js": "./static/js/api.js?v=24",
+      "./static/js/backup.js": "./static/js/backup.js?v=24",
+      "./static/js/concept_graph.js": "./static/js/concept_graph.js?v=24",
+      "./static/js/dashboard.js": "./static/js/dashboard.js?v=24",
+      "./static/js/example_generators.js": "./static/js/example_generators.js?v=24",
+      "./static/js/exercises_view.js": "./static/js/exercises_view.js?v=24",
+      "./static/js/exam_view.js": "./static/js/exam_view.js?v=24",
+      "./static/js/extras.js": "./static/js/extras.js?v=24",
+      "./static/js/highlighter.js": "./static/js/highlighter.js?v=24",
+      "./static/js/icons.js": "./static/js/icons.js?v=24",
+      "./static/js/lesson_view.js": "./static/js/lesson_view.js?v=24",
+      "./static/js/main.js": "./static/js/main.js?v=24",
+      "./static/js/mistakes_view.js": "./static/js/mistakes_view.js?v=24",
+      "./static/js/new_modal.js": "./static/js/new_modal.js?v=24",
+      "./static/js/renderer.js": "./static/js/renderer.js?v=24",
+      "./static/js/schema.js": "./static/js/schema.js?v=24",
+      "./static/js/scratchpad.js": "./static/js/scratchpad.js?v=24",
+      "./static/js/scrubbable.js": "./static/js/scrubbable.js?v=24",
+      "./static/js/search_palette.js": "./static/js/search_palette.js?v=24",
+      "./static/js/settings_modal.js": "./static/js/settings_modal.js?v=24",
+      "./static/js/srs.js": "./static/js/srs.js?v=24",
+      "./static/js/subjects.js": "./static/js/subjects.js?v=24",
+      "./static/js/subject_view.js": "./static/js/subject_view.js?v=24",
+      "./static/js/ui_engine.js": "./static/js/ui_engine.js?v=24"
     }
   }
   </script>
-  <script defer src="./content/manifest.js?v=23"></script>
-  <script type="module" src="./static/js/main.js?v=23"></script>
+  <script defer src="./content/manifest.js?v=24"></script>
+  <script type="module" src="./static/js/main.js?v=24"></script>
   <script>
     setTimeout(function () {
       if (window.__LEARN_ALONE_BOOTED__) return;

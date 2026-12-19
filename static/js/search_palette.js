@@ -5,9 +5,18 @@
  */
 
 import { api } from "./api.js";
+import { exportStudyData, importStudyDataFromFile } from "./backup.js";
 import { icon } from "./icons.js";
 import { escapeHtml } from "./renderer.js";
 import { cleanLessonTitle } from "./schema.js";
+import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
+import {
+  getEffectsLock,
+  getTactileSfx,
+  notifyStateChange,
+  setEffectsLock,
+  setTactileSfx,
+} from "./ui_engine.js";
 
 let indexEntries = null;
 let indexPromise = null;
@@ -177,6 +186,7 @@ function renderResultsList() {
   }
 
   const kindMeta = {
+    command: { label: "Lệnh nhanh", cls: "sp-kind-cmd" },
     section: { label: "Mục học", cls: "sp-kind-sec" },
     topic: { label: "Khái niệm / Định lý", cls: "sp-kind-topic" },
     compare: { label: "Đối chiếu", cls: "sp-kind-cmp" },
@@ -224,28 +234,126 @@ function selectResult(idx) {
   const item = currentResults[idx];
   if (!item) return;
   closeSearchPalette();
+  if (item.kind === "command" && typeof item.action === "function") {
+    item.action();
+    return;
+  }
   window.location.hash = item.href;
+}
+
+function getQuickCommands() {
+  const toast = (msg) => window.dispatchEvent(new CustomEvent("la:toast", { detail: msg }));
+  return [
+    {
+      kind: "command",
+      title: `⚡ ${getLearnOnly() ? "Tắt" : "Bật"} chế độ Trước giờ G (bảng 3 cột)`,
+      subtitle: "Ẩn lời giải & thẻ lật để ôn lướt nhanh trước khi thi",
+      keywords: normalizeVi("truoc gio g cram mode on nhanh learn only"),
+      action: () => {
+        const next = !getLearnOnly();
+        setLearnOnly(next);
+        notifyStateChange({ type: "cramMode", cramMode: next });
+        toast(next ? "⚡ Đã bật chế độ Trước giờ G" : "Đã tắt chế độ Trước giờ G");
+      },
+    },
+    {
+      kind: "command",
+      title: `🎯 ${localStorage.getItem("la_focus_mode_v1") === "1" ? "Tắt" : "Bật"} Chế độ Tập trung (Checkpoints)`,
+      subtitle: "Mở khóa từng nhịp Khối 2–4 sau khi trả lời câu kiểm tra nhanh",
+      keywords: normalizeVi("tap trung focus mode checkpoint mo khoa"),
+      action: () => {
+        const next = localStorage.getItem("la_focus_mode_v1") !== "1";
+        try { localStorage.setItem("la_focus_mode_v1", next ? "1" : "0"); } catch {}
+        notifyStateChange({ type: "focusMode", focusMode: next });
+        toast(next ? "🎯 Đã bật Chế độ Tập trung" : "Đã tắt Chế độ Tập trung");
+      },
+    },
+    {
+      kind: "command",
+      title: `📖 ${getEffectsLock() ? "Tắt" : "Bật"} Khóa hiệu ứng (Phím L)`,
+      subtitle: "Giữ tĩnh nền, tắt nghiêng 3D để bôi đen & copy LaTeX êm tuyệt đối",
+      keywords: normalizeVi("khoa hieu ung effects lock doc em tat chuyen dong"),
+      action: () => {
+        const next = setEffectsLock(!getEffectsLock());
+        toast(next ? "📖 Đã khóa hiệu ứng (Phím L)" : "✨ Đã bật lại hiệu ứng không gian");
+      },
+    },
+    {
+      kind: "command",
+      title: `${getTactileSfx() ? "🔇 Tắt" : "🔊 Bật"} Âm thanh cơ học`,
+      subtitle: "Tiếng click siêu khẽ bằng Web Audio API khi kéo số / lật thẻ",
+      keywords: normalizeVi("am thanh co hoc sfx click web audio"),
+      action: () => {
+        const next = setTactileSfx(!getTactileSfx());
+        toast(next ? "🔊 Đã bật âm thanh cơ học" : "🔇 Đã tắt âm thanh cơ học");
+      },
+    },
+    {
+      kind: "command",
+      title: "📝 Mở / Đóng Bảng nháp nhanh",
+      subtitle: "Cửa sổ nháp tính định thức & ma trận (tự động lưu)",
+      keywords: normalizeVi("nhap nhanh scratchpad bang nhap"),
+      action: () => {
+        document.getElementById("scratchpad-fab")?.click();
+      },
+    },
+    {
+      kind: "command",
+      title: "⬇️ Xuất dữ liệu học (JSON Backup)",
+      subtitle: "Tải về toàn bộ tiến độ, Sổ lỗi sai, lịch SRS & ghi chú nháp",
+      keywords: normalizeVi("xuat du lieu backup export json sao luu"),
+      action: () => {
+        const count = exportStudyData();
+        toast(`⬇️ Đã xuất ${count} mục dữ liệu học ra tệp JSON`);
+      },
+    },
+    {
+      kind: "command",
+      title: "⬆️ Khôi phục dữ liệu học (JSON Restore)",
+      subtitle: "Nhập tệp sao lưu .json để đồng bộ toàn bộ tiến độ",
+      keywords: normalizeVi("khoi phuc du lieu import restore json nhap"),
+      action: () => {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".json,application/json";
+        input.addEventListener("change", async () => {
+          const f = input.files?.[0];
+          if (!f) return;
+          try {
+            await importStudyDataFromFile(f);
+            toast("⬆️ Khôi phục thành công — đang làm mới trang...");
+            setTimeout(() => window.location.reload(), 650);
+          } catch (err) {
+            toast(`Lỗi khôi phục: ${err?.message || err}`);
+          }
+        });
+        input.click();
+      },
+    },
+  ];
 }
 
 async function runQuery(rawQuery) {
   const entries = await buildSearchIndex();
+  const commands = getQuickCommands();
   const q = normalizeVi(rawQuery).trim();
   if (!q) {
-    // Show quick featured sections by default
-    currentResults = entries.filter((e) => e.kind === "section").slice(0, 8);
+    currentResults = [
+      ...commands.slice(0, 4),
+      ...entries.filter((e) => e.kind === "section").slice(0, 6),
+    ];
   } else {
     const tokens = q.split(/\s+/).filter(Boolean);
     const scored = [];
-    for (const entry of entries) {
+    for (const entry of [...commands, ...entries]) {
       const s = scoreEntry(entry, q, tokens);
       if (s > 0) scored.push({ entry, s });
     }
     scored.sort((a, b) => b.s - a.s);
-    // Deduplicate identical href+title
     const seen = new Set();
     currentResults = [];
     for (const x of scored) {
-      const key = `${x.entry.href}::${x.entry.title}`;
+      const key = `${x.entry.href || "cmd"}::${x.entry.title}`;
       if (seen.has(key)) continue;
       seen.add(key);
       currentResults.push(x.entry);
