@@ -5,11 +5,13 @@ import {
   getInitialQuickCheck,
   matchExampleGenerator,
 } from "./example_generators.js";
+import { resolveFeynmanIntuition } from "./content_hydrator.js";
 import { icon } from "./icons.js";
 import { initDotProductDiagrams, mountMathLabToolbar } from "./extras.js";
 import { enhanceScrubbableExample } from "./scrubbable.js";
 import { getDefaultCloze } from "./settings_modal.js";
 import { playTactileClick } from "./ui_engine.js";
+import { setWebGLParam } from "./webgl_engine.js";
 
 const PINNED_TRAPS_STORAGE_KEY = "uet_pinned_traps";
 
@@ -398,7 +400,13 @@ function transformAcademicBlocks(container) {
       if (bType === "definition" || bType === "theorem") {
         const coreCard = document.createElement("div");
         coreCard.className = `study-block block-core callout-${bType}`;
-        const fText = pickFeynman(bTitle);
+        const fText =
+          pickFeynman(bTitle) ||
+          resolveFeynmanIntuition({
+            sec: { title: bTitle, feynmanIntuitions: feynmanMap, feynmanIntuition: secFeynmanSingle },
+            topicTitle: bTitle,
+            blockMarkdown: mdEl.textContent || "",
+          });
         if (fText) coreCard.dataset.feynman = fText;
         if (bTitle) coreCard.dataset.topicTitle = bTitle;
 
@@ -418,6 +426,115 @@ function transformAcademicBlocks(container) {
         coreCard.appendChild(coreHeader);
         coreCard.appendChild(coreBody);
         mdEl.appendChild(coreCard);
+      } else if (bType === "algorithm") {
+        const card = document.createElement("div");
+        card.className = "study-block block-algo";
+        const ol = mdEl.querySelector("ol, ul");
+        card.innerHTML = `<div class="study-block-header"><span class="study-block-title">${icon("listOrdered")} <span>${escapeHtml(bTitle || "Thuật toán giải nhanh")}</span></span><span class="study-block-tag">Quy trình</span></div>`;
+        if (ol) {
+          const pipe = document.createElement("div");
+          pipe.className = "algo-pipeline";
+          Array.from(ol.querySelectorAll(":scope > li")).forEach((li, i) => {
+            const row = document.createElement("div");
+            row.className = "algo-step";
+            row.innerHTML = `<span class="algo-step-badge">${i + 1}</span>`;
+            const c = document.createElement("div");
+            c.className = "algo-step-content";
+            while (li.firstChild) c.appendChild(li.firstChild);
+            row.appendChild(c);
+            pipe.appendChild(row);
+          });
+          card.appendChild(pipe);
+        } else {
+          const body = document.createElement("div");
+          body.className = "callout-body";
+          while (mdEl.firstChild) body.appendChild(mdEl.firstChild);
+          card.appendChild(body);
+        }
+        mdEl.innerHTML = "";
+        mdEl.appendChild(card);
+      } else if (bType === "example") {
+        const card = document.createElement("div");
+        card.className = "study-block block-example";
+        const rawTxt = mdEl.textContent || "";
+        const mLevel = /vận dụng|biện luận|nâng cao|chứng minh/i.test(rawTxt) ? "Mức 2: Vận dụng" : "Mức 1: Cơ bản";
+        card.innerHTML = `<div class="study-block-header"><span class="study-block-title">${icon("terminal")} <span>${escapeHtml(bTitle || "Ví dụ đặc trưng")}</span></span><div class="example-header-right"><span class="diff-badge ${mLevel.includes("2") ? "diff-l2" : "diff-l1"}">${mLevel}</span></div></div>`;
+        const pEls = Array.from(mdEl.childNodes);
+        const solIdx = pEls.findIndex((n) => n.textContent && /Lời giải chi tiết/i.test(n.textContent));
+        const hintIdx = pEls.findIndex((n) => n.textContent && /Gợi ý hướng đi/i.test(n.textContent));
+
+        const promptEl = document.createElement("div");
+        promptEl.className = "example-prompt";
+        const cut = hintIdx >= 0 ? hintIdx : solIdx >= 0 ? solIdx : pEls.length;
+        pEls.slice(0, cut).forEach((n) => promptEl.appendChild(n));
+        card.appendChild(promptEl);
+
+        const qcWrap = document.createElement("div");
+        qcWrap.className = "example-quickcheck hidden";
+        card.appendChild(qcWrap);
+
+        const actions = document.createElement("div");
+        actions.className = "example-actions";
+        actions.innerHTML = `<button type="button" class="btn-example-action btn-example-hint" aria-expanded="false">💡 Xem gợi ý hướng đi</button><button type="button" class="btn-example-action btn-example-sol" aria-expanded="false">📝 Xem lời giải chi tiết</button>`;
+        card.appendChild(actions);
+
+        const hintCollapse = document.createElement("div");
+        hintCollapse.className = "example-hint-collapse";
+        const hInner = document.createElement("div");
+        hInner.className = "example-hint-inner";
+        const hBox = document.createElement("div");
+        hBox.className = "example-hint-box";
+        hBox.innerHTML = `<span class="example-hint-label">Gợi ý hướng đi:</span> <span class="example-hint-text"></span>`;
+        const hSpan = hBox.querySelector(".example-hint-text");
+        if (hintIdx >= 0) {
+          const endHint = solIdx > hintIdx ? solIdx : pEls.length;
+          pEls.slice(hintIdx, endHint).forEach((n) => hSpan.appendChild(n));
+        } else {
+          hSpan.textContent = "Đọc kỹ giả thiết ở Khối 1 và áp dụng lần lượt các bước trong Khối 2.";
+        }
+        hInner.appendChild(hBox);
+        hintCollapse.appendChild(hInner);
+        card.appendChild(hintCollapse);
+
+        const solWrap = document.createElement("div");
+        solWrap.className = "example-solution-wrap";
+        const solCollapse = document.createElement("div");
+        solCollapse.className = "example-solution-collapse";
+        const solInner = document.createElement("div");
+        solInner.className = "example-solution-inner";
+        const solBody = document.createElement("div");
+        solBody.className = "example-solution";
+        solBody.innerHTML = `<div class="example-solution-label">Lời giải chi tiết</div>`;
+        const solContent = document.createElement("div");
+        solContent.className = "example-solution-content";
+        if (solIdx >= 0) {
+          pEls.slice(solIdx).forEach((n) => solContent.appendChild(n));
+        }
+        solBody.appendChild(solContent);
+        solInner.appendChild(solBody);
+        solCollapse.appendChild(solInner);
+        solWrap.appendChild(solCollapse);
+        const cramNote = document.createElement("div");
+        cramNote.className = "cram-hidden-note";
+        cramNote.textContent = "Đã ẩn lời giải chi tiết trong chế độ Trước giờ G";
+        solWrap.appendChild(cramNote);
+        card.appendChild(solWrap);
+
+        mdEl.innerHTML = "";
+        mdEl.appendChild(card);
+      } else if (bType === "pitfall") {
+        const trapKey = `${courseId}::${lessonId}::${secId}::pit-${blkIdx}`;
+        const pinnedMap = loadPinnedTraps();
+        const isPinned = Boolean(pinnedMap[trapKey]);
+        const card = document.createElement("div");
+        card.className = "study-block block-warning";
+        card.innerHTML = `<div class="study-block-header"><span class="study-block-title">${icon("alertTriangle")} <span>${escapeHtml(bTitle || "Bẫy hay gặp")}</span></span><button type="button" class="btn-pin-trap ${isPinned ? "is-pinned" : ""}" data-trap-key="${escapeHtml(trapKey)}" data-trap-title="${escapeHtml(bTitle || "Bẫy hay gặp")}" data-sec-id="${escapeHtml(secId)}" aria-pressed="${isPinned}">${icon(isPinned ? "check" : "pin")} <span>${isPinned ? "Đã ghim vào Sổ lỗi sai" : "+ Ghim vào Sổ lỗi sai"}</span></button></div>`;
+        const body = document.createElement("div");
+        body.className = "warning-body";
+        while (mdEl.firstChild) body.appendChild(mdEl.firstChild);
+        card.appendChild(body);
+        card.dataset.rawTrapText = body.textContent.trim();
+        mdEl.appendChild(card);
       }
       mdEl.dataset.calloutsDone = "1";
       return;
@@ -499,7 +616,13 @@ function transformAcademicBlocks(container) {
       // Block 1: Cốt lõi & Công thức
       const coreCard = document.createElement("div");
       coreCard.className = `study-block block-core callout-${meta.kind}`;
-      const fText = pickFeynman(topicTitleText);
+      const fText =
+        pickFeynman(topicTitleText) ||
+        resolveFeynmanIntuition({
+          sec: { title: topicTitleText, feynmanIntuitions: feynmanMap, feynmanIntuition: secFeynmanSingle },
+          topicTitle: topicTitleText,
+          blockMarkdown: topicNodes.map((n) => n.textContent || "").join(" "),
+        });
       if (fText) coreCard.dataset.feynman = fText;
       if (topicTitleText) coreCard.dataset.topicTitle = topicTitleText;
 
@@ -1288,6 +1411,7 @@ function initInteractiveEigenDiagrams(container) {
       if (valEl) valEl.textContent = targetLam.toFixed(1);
       syncPresets(targetLam);
       labToolbar.setBadge(formatEigenBadge(targetLam), Math.abs(targetLam) < 0.05);
+      setWebGLParam("lambda", targetLam);
       if (reduced || Math.abs(targetLam - currentLam) < 0.001) {
         currentLam = targetLam;
         renderFrame(currentLam, targetLam);

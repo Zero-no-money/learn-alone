@@ -13,6 +13,7 @@ import { openNewPromptModal } from "./new_modal.js";
 import { escapeHtml } from "./renderer.js";
 import { cleanLessonTitle } from "./schema.js";
 import { groupCoursesBySubject } from "./subjects.js";
+import { triggerPortalWarp } from "./webgl_engine.js";
 
 function gradeTagClass(letter) {
   if (!letter) return "tag";
@@ -227,6 +228,21 @@ export async function renderSubjectView(
         </div>
       </section>
 
+      <div class="portal-ring-strip" aria-label="Cổng dịch chuyển bài học 3D">
+        ${subject.chapters
+          .flatMap((ch) =>
+            (ch.lessons || []).map(
+              (l) =>
+                `<a class="portal-ring-btn" data-portal-launch="1" href="#/course/${encodeURIComponent(ch.id)}/lesson/${encodeURIComponent(l.id)}">
+                   <span class="portal-ring-orb" aria-hidden="true"></span>
+                   <span>${escapeHtml(cleanLessonTitle(l.title))}</span>
+                 </a>`
+            )
+          )
+          .slice(0, 8)
+          .join("")}
+      </div>
+
       <div class="subject-toolbar-row">
         <div class="subject-tabs" role="tablist" aria-label="Phân khu môn học">
           <button type="button" class="subject-tab-btn ${activeTab === "lessons" ? "is-active" : ""}" data-stab="lessons" role="tab" aria-selected="${activeTab === "lessons"}">
@@ -338,6 +354,10 @@ export async function renderSubjectView(
         root.querySelector("#subject-pane-exams")?.classList.toggle("hidden", activeTab !== "exams");
         root.querySelector("#subject-filter-bar")?.classList.toggle("hidden", activeTab !== "lessons");
       });
+    });
+
+    root.querySelectorAll("[data-portal-launch], .chapter-lesson-row").forEach((link) => {
+      link.addEventListener("click", () => triggerPortalWarp());
     });
 
     root.querySelector("#btn-subject-new")?.addEventListener("click", () => {

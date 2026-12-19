@@ -16,6 +16,11 @@ const VALID_THEMES = ["light", "dark", "notebook"];
 
 export function getTheme() {
   try {
+    if (!localStorage.getItem("la_webgl_v25_migrated")) {
+      localStorage.setItem("la_webgl_v25_migrated", "1");
+      localStorage.setItem(THEME_KEY, "dark");
+      return "dark";
+    }
     const saved = localStorage.getItem(THEME_KEY);
     if (VALID_THEMES.includes(saved)) return saved;
   } catch {
@@ -36,7 +41,7 @@ export function applyTheme(theme) {
   if (meta) {
     meta.setAttribute(
       "content",
-      next === "dark" ? "#0b0c0e" : next === "notebook" ? "#efece6" : "#f6f8fa"
+      next === "dark" ? "#04060c" : next === "notebook" ? "#efece6" : "#f6f8fa"
     );
   }
   window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));

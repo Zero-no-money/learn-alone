@@ -1,5 +1,6 @@
 // Obsidian-style Pure-SVG Mini Concept Graph Modal (zero external libraries)
 
+import { resolveConceptGraph } from "./content_hydrator.js";
 import { escapeHtml } from "./renderer.js";
 import { icon } from "./icons.js";
 
@@ -12,7 +13,7 @@ const GROUP_PALETTE = [
 ];
 
 export function hasValidConceptGraph(course) {
-  const g = course?.conceptGraph;
+  const g = resolveConceptGraph(course);
   return Boolean(g && Array.isArray(g.nodes) && g.nodes.length >= 2 && Array.isArray(g.edges));
 }
 
@@ -47,7 +48,8 @@ export function openConceptGraphModal({ course, currentLessonId = "", currentSec
   if (!hasValidConceptGraph(course)) return;
   document.getElementById("concept-graph-modal")?.remove();
 
-  const graph = course.conceptGraph;
+  const graph = resolveConceptGraph(course);
+  if (!graph) return;
   const positioned = layoutNodes(graph.nodes);
   const nodeById = Object.fromEntries(positioned.map((n) => [n.id, n]));
   const lessonIds = Array.from(new Set(positioned.map((n) => n.lessonId || "")));

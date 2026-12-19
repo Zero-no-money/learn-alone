@@ -10,17 +10,17 @@ html {
 
 :root,
 [data-theme="dark"] {
-  --bg: #05070d;
-  --surface: rgba(9, 13, 22, 0.94);
-  --surface-elevated: rgba(15, 22, 36, 0.96);
-  --surface-subtle: rgba(11, 16, 28, 0.94);
-  --surface-math: rgba(12, 18, 32, 0.98);
-  --glass-bg: rgba(5, 7, 13, 0.86);
+  --bg: #04060c;
+  --surface: rgba(6, 10, 20, 0.90);
+  --surface-elevated: rgba(11, 17, 32, 0.94);
+  --surface-subtle: rgba(8, 12, 24, 0.90);
+  --surface-math: rgba(8, 13, 26, 0.96);
+  --glass-bg: rgba(4, 6, 12, 0.78);
 
-  --border: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.20);
 
-  --text: #e5e7eb;
+  --text: #eef2ff;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
 
@@ -10052,4 +10052,373 @@ mark.la-text-hl.hl-pink   { background: rgba(244, 114, 182, 0.30); border-bottom
 [data-theme="light"] .sp-kind-cmd,
 [data-theme="notebook"] .sp-kind-cmd {
   color: #1d4ed8;
+}
+
+/* ==========================================================================
+   WebGL Real-Time 3D Engine Layer & Optical Glass HUD (v25)
+   ========================================================================== */
+
+/* Full-screen WebGL 3D Stage Canvas */
+.webgl-stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  z-index: -1;
+  display: block;
+  background: #04060c;
+  pointer-events: auto;
+  cursor: grab;
+}
+.webgl-stage-canvas:active {
+  cursor: grabbing;
+}
+.effects-locked .webgl-stage-canvas {
+  cursor: default;
+}
+
+/* Remove old 2D floating math glyphs & pastel/spatial overlays completely */
+.bg-math-ambient,
+.desk-lamp-glow,
+.spatial-backdrop {
+  display: none !important;
+}
+
+/* Transparent body so full-screen WebGL 3D world shines cleanly behind optical glass */
+html,
+body,
+[data-theme="dark"] body,
+[data-theme="light"] body,
+[data-theme="notebook"] body {
+  background: #04060c !important;
+}
+[data-theme="light"] .app-shell,
+[data-theme="notebook"] .app-shell {
+  background: transparent !important;
+}
+
+/* Cockpit HUD Breadcrumb */
+.hud-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.hud-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(6, 12, 26, 0.65);
+  color: #7dd3fc;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+.hud-breadcrumb:empty {
+  display: none;
+}
+
+/* 3D Stage Interactive Hint Strip on Dashboard */
+.stage-hud-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  background: rgba(6, 10, 20, 0.72);
+  backdrop-filter: blur(14px);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.stage-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22d3ee;
+  box-shadow: 0 0 10px #22d3ee;
+}
+
+/* Optical Frosted Glass Cards anchored over the 3D scene */
+.card,
+.hero-continue,
+.streak-card,
+.section-card,
+.study-block,
+.srs-deck,
+.comparison-card,
+.diagram-card,
+.chapter-group-card,
+.combined-empty-card,
+.topbar,
+.lesson-topbar,
+.lesson-sidebar {
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+.section-card,
+.study-block,
+.srs-deck,
+.comparison-card,
+.chapter-group-card {
+  background: rgba(6, 10, 20, 0.90) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #eef2ff !important;
+}
+.topbar,
+.lesson-topbar {
+  background: rgba(4, 6, 12, 0.78) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+.lesson-sidebar {
+  background: rgba(5, 9, 18, 0.88) !important;
+}
+.hero-continue,
+.streak-card,
+.subject-card,
+.ex-hub-card,
+.combined-empty-card,
+.add-subject-card {
+  background: rgba(6, 10, 20, 0.84) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #eef2ff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px -18px rgba(0, 0, 0, 0.75) !important;
+}
+.subject-card .course-title,
+.hero-title,
+.dashboard-section-title,
+.section-header h2,
+.lesson-header-title,
+.chapter-group-title,
+.ex-hub-subj-title,
+.subject-chapter-row {
+  color: #eef2ff !important;
+}
+.dashboard-section-sub,
+.hero-sub,
+.chapter-group-sub,
+.chapter-lesson-sub,
+.subject-stat-text,
+.streak-note {
+  color: #94a3b8 !important;
+}
+
+/* Fix Diagram & Caption Overflow Completely (Zero truncated footer text!) */
+.diagram-card {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(6, 10, 20, 0.92);
+}
+.diagram-body {
+  padding: 12px;
+}
+.svg-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.svg-subcard {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(9, 15, 28, 0.96);
+}
+.svg-canvas {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px;
+}
+.svg-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.diagram-footer,
+.schema-state-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* Cockpit HUD Unified "Chế độ ▾" Popover */
+.hud-modes-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.hud-modes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #eef2ff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hud-modes-btn:hover,
+.hud-modes-btn.is-open {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.16);
+}
+.hud-modes-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 268px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(6, 10, 20, 0.96);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  z-index: 950;
+}
+.hud-modes-popover.hidden {
+  display: none;
+}
+.hud-modes-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  padding: 2px 8px 6px;
+}
+.hud-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 9px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #eef2ff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.hud-mode-row:hover {
+  background: rgba(59, 130, 246, 0.14);
+}
+.hud-mode-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.hud-mode-meta small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+.hud-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  transition: background 0.18s ease;
+}
+.hud-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #f8fafc;
+  transition: transform 0.18s ease;
+}
+.hud-mode-row[aria-pressed="true"] .hud-switch {
+  background: #3b82f6;
+}
+.hud-mode-row[aria-pressed="true"] .hud-switch::after {
+  transform: translateX(15px);
+}
+
+/* 3D Portal Ring Strip on Subject View */
+.portal-ring-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 2px 14px;
+  margin-bottom: 12px;
+}
+.portal-ring-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgba(6, 12, 26, 0.8);
+  color: #e0f2fe;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: 0 0 18px -6px rgba(34, 211, 238, 0.45);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.portal-ring-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #22d3ee;
+  box-shadow: 0 0 24px -4px rgba(34, 211, 238, 0.7);
+}
+.portal-ring-orb {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+/* Mobile Layout Refinement: generous 3D peek window at top, cards stacked below */
+@media (max-width: 767px) {
+  .hud-breadcrumb {
+    display: none;
+  }
+  .stage-hud-caption {
+    font-size: 0.68rem;
+  }
+  .lesson-topbar-inner {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .lesson-topbar-title {
+    max-width: 130px;
+  }
 }

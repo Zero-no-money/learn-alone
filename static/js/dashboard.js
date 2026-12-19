@@ -561,6 +561,10 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     const heroHtml = buildHeroHtml(courses, subjects);
 
     root.innerHTML = `<div class="page-enter">
+      <div class="stage-hud-caption webgl-orbit-zone">
+        <span class="stage-hud-dot" aria-hidden="true"></span>
+        <span>Kéo nền trống để xoay 3D · Alt + cuộn để zoom · Giải tích 1: z = sin(r)/r · Đại số TT: Ma trận A(t)</span>
+      </div>
       ${heroHtml}
 
       <div class="dashboard-section-header">

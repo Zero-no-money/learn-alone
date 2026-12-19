@@ -13,6 +13,11 @@ import {
 import { isSearchPaletteOpen } from "./search_palette.js";
 import { celebrate, mountAmbientSound, mountPomodoro, recordVisit, touchStudyDay } from "./extras.js";
 import { hasValidConceptGraph, openConceptGraphModal } from "./concept_graph.js";
+import {
+  resolveCheckpoint,
+  resolveComparisonTable,
+  resolveFlashcards,
+} from "./content_hydrator.js";
 import { initFloatingTextHighlighter } from "./highlighter.js";
 import { cleanLessonTitle, normalizeInteractiveSpec } from "./schema.js";
 import { getLearnOnly, setLearnOnly } from "./settings_modal.js";
@@ -25,6 +30,7 @@ import {
   notifyStateChange,
   playTactileClick,
 } from "./ui_engine.js";
+import { setWebGLScene, triggerPortalWarp } from "./webgl_engine.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
 const FOCUS_MODE_KEY = "la_focus_mode_v1";
@@ -151,6 +157,22 @@ export async function renderLessonView(
     if (activeSectionId) {
       recordVisit({ courseId, lessonId: lesson.id, sectionId: activeSectionId });
     }
+    const lowerTitle = `${course.title || ""} ${lesson.title || ""}`.toLowerCase();
+    const glMode = /(giới hạn|liên tục|limit|epsilon|tiệm cận)/.test(lowerTitle)
+      ? "lesson-limit"
+      : /(trị riêng|vector riêng|chéo hóa|eigen|pagerank|markov|không gian|trực giao)/.test(lowerTitle)
+      ? "lesson-eigen"
+      : "lesson-calculus";
+    setWebGLScene({
+      mode: glMode,
+      subjectSlug: parentSubject?.slug || "",
+      courseId,
+      lessonId: lesson.id,
+      sectionId: activeSectionId,
+      title: lesson.title,
+    });
+    const hudCrumb = document.getElementById("hud-breadcrumb");
+    if (hudCrumb) hudCrumb.textContent = cleanLessonTitle(lesson.title).slice(0, 34);
 
     const initialMasteryStats = computeCourseMasteryStats();
 
@@ -406,12 +428,7 @@ export async function renderLessonView(
             </div>`
           : "";
 
-        const rawCards =
-          Array.isArray(sec.flashcards) && sec.flashcards.length
-            ? sec.flashcards
-            : Array.isArray(sec.activeRecall)
-            ? sec.activeRecall
-            : [];
+        const rawCards = resolveFlashcards({ sec, lesson });
 
         const recallHtml = rawCards.length
           ? `<div class="srs-deck" data-sec-id="${escapeHtml(sec.id)}">
@@ -520,24 +537,25 @@ export async function renderLessonView(
         </div>`
       : "";
 
+    const compTable = resolveComparisonTable(lesson);
     const comparisonTableHtml =
-      lesson.comparisonTable && Array.isArray(lesson.comparisonTable.rows) && lesson.comparisonTable.rows.length
-        ? `<section class="comparison-card" aria-label="${escapeHtml(cleanLessonTitle(lesson.comparisonTable.title) || "Bảng đối chiếu nhanh")}">
+      compTable && Array.isArray(compTable.rows) && compTable.rows.length
+        ? `<section class="comparison-card" aria-label="${escapeHtml(cleanLessonTitle(compTable.title) || "Bảng đối chiếu nhanh")}">
             <div class="comparison-header">
-              <div class="comparison-title">${icon("layers")} <span>${escapeHtml(cleanLessonTitle(lesson.comparisonTable.title) || "Bảng đối chiếu nhanh")}</span></div>
+              <div class="comparison-title">${icon("layers")} <span>${escapeHtml(cleanLessonTitle(compTable.title) || "Bảng đối chiếu nhanh")}</span></div>
               <span class="comparison-badge">Đối chiếu nhanh</span>
             </div>
             <div class="comparison-table-wrap">
               <table class="comparison-table">
                 <thead>
                   <tr>
-                    ${(lesson.comparisonTable.columns || ["Khái niệm", "Bản chất hình học", "Cách tìm nhanh"])
+                    ${(compTable.columns || ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết khi thi"])
                       .map((col) => `<th>${escapeHtml(col)}</th>`)
                       .join("")}
                   </tr>
                 </thead>
                 <tbody>
-                  ${lesson.comparisonTable.rows
+                  ${compTable.rows
                     .map(
                       (row) => `<tr>
                         ${row
@@ -630,37 +648,34 @@ export async function renderLessonView(
                 ${icon("search")} <span class="search-btn-text">Tìm kiếm</span> <kbd>Ctrl K</kbd>
               </button>
 
-              <button type="button" id="btn-focus-mode" class="btn btn-ghost btn-xs lesson-focus-btn ${focusMode ? "is-active" : ""}"
-                      title="Chế độ Tập trung (Mathigon): hoàn thành kiểm tra nhanh ở Khối 1 để mở khóa các khối tiếp theo"
-                      aria-pressed="${focusMode}">
-                <span>🎯 Tập trung</span>
-              </button>
-
-              <button type="button" id="btn-cram-mode" class="btn btn-ghost btn-xs lesson-cram-btn ${cramMode ? "is-active" : ""}"
-                      title="Trước giờ G: xếp gọn Công thức + Thuật toán + Bẫy thành bảng 3 cột ôn nhanh"
-                      aria-pressed="${cramMode}">
-                <span>⚡ Trước giờ G</span>
-              </button>
-
-              <button type="button" id="btn-effects-lock" class="btn btn-ghost btn-xs lesson-effects-btn ${getEffectsLock() ? "is-active" : ""}"
-                      data-toggle-effects-lock="1"
-                      aria-pressed="${getEffectsLock()}"
-                      title="Khóa hiệu ứng để đọc & copy êm tuyệt đối (Phím L)">
-                <span>📖 Khóa hiệu ứng</span>
-              </button>
-
-              <button type="button" id="btn-tactile-sfx" class="btn btn-ghost btn-xs lesson-sfx-btn ${getTactileSfx() ? "is-active" : ""}"
-                      data-toggle-tactile-sfx="1"
-                      aria-pressed="${getTactileSfx()}"
-                      title="${getTactileSfx() ? "Âm thanh cơ học đang BẬT" : "Bật âm thanh cơ học siêu khẽ khi thao tác"}">
-                <span>${getTactileSfx() ? "🔊" : "🔇"}</span>
-              </button>
-
-              <button type="button" id="btn-toggle-highlighter" class="btn btn-ghost btn-xs lesson-highlighter-btn"
-                      title="Bật/tắt bút dạ quang để bấm tô sáng đoạn văn bản hoặc gạch đầu dòng"
-                      aria-pressed="false">
-                ${icon("edit3")} <span>Dạ quang</span>
-              </button>
+              <div class="hud-modes-wrap">
+                <button type="button" id="btn-modes-popover" class="hud-modes-btn" aria-haspopup="true" aria-expanded="false">
+                  ${icon("sliders")} <span>Chế độ ▾</span>
+                </button>
+                <div id="modes-popover-panel" class="hud-modes-popover hidden" role="menu">
+                  <div class="hud-modes-title">Chế độ học &amp; Buồng lái 3D</div>
+                  <button type="button" id="btn-focus-mode" class="hud-mode-row ${focusMode ? "is-active" : ""}" aria-pressed="${focusMode}">
+                    <span class="hud-mode-meta"><span>🎯 Tập trung</span><small>Khóa Khối 2–4 tới khi qua Checkpoint</small></span>
+                    <span class="hud-switch" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" id="btn-cram-mode" class="hud-mode-row ${cramMode ? "is-active" : ""}" aria-pressed="${cramMode}">
+                    <span class="hud-mode-meta"><span>⚡ Trước giờ G</span><small>Bảng chiến thuật 3 cột ôn nhanh</small></span>
+                    <span class="hud-switch" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" id="btn-toggle-highlighter" class="hud-mode-row" aria-pressed="false">
+                    <span class="hud-mode-meta"><span>🖍️ Dạ quang</span><small>Bấm tô sáng đoạn văn bản</small></span>
+                    <span class="hud-switch" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" id="btn-tactile-sfx" class="hud-mode-row ${getTactileSfx() ? "is-active" : ""}" data-toggle-tactile-sfx="1" aria-pressed="${getTactileSfx()}">
+                    <span class="hud-mode-meta"><span>${getTactileSfx() ? "🔊" : "🔇"} Âm thanh cơ học</span><small>Tiếng click siêu khẽ Web Audio API</small></span>
+                    <span class="hud-switch" aria-hidden="true"></span>
+                  </button>
+                  <button type="button" id="btn-effects-lock" class="hud-mode-row ${getEffectsLock() ? "is-active" : ""}" data-toggle-effects-lock="1" aria-pressed="${getEffectsLock()}">
+                    <span class="hud-mode-meta"><span>📖 Khóa camera (Phím L)</span><small>Tĩnh nền để bôi đen &amp; copy KaTeX</small></span>
+                    <span class="hud-switch" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
 
               <a class="btn btn-gradient btn-sm btn-topbar-exam" href="#/course/${encodeURIComponent(courseId)}/exams">
                 ${icon("clipboard")} <span>Luyện đề thi</span>
@@ -1248,6 +1263,24 @@ export async function renderLessonView(
     };
     window.addEventListener("uet:pintrap", handlePinTrap);
 
+    // Cockpit "Chế độ ▾" popover toggle & outside-click close
+    const modesBtn = root.querySelector("#btn-modes-popover");
+    const modesPanel = root.querySelector("#modes-popover-panel");
+    const setModesOpen = (open) => {
+      modesPanel?.classList.toggle("hidden", !open);
+      modesBtn?.classList.toggle("is-open", open);
+      modesBtn?.setAttribute("aria-expanded", String(open));
+    };
+    modesBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setModesOpen(Boolean(modesPanel?.classList.contains("hidden")));
+    });
+    const handleModesOutsideClick = (e) => {
+      if (!modesPanel || modesPanel.classList.contains("hidden")) return;
+      if (!e.target.closest(".hud-modes-wrap")) setModesOpen(false);
+    };
+    document.addEventListener("click", handleModesOutsideClick);
+
     // Concept Graph Modal (Obsidian style)
     root.querySelector("#btn-open-concept-graph")?.addEventListener("click", () => {
       if (mobileDrawerOpen) setMobileDrawerOpen(false);
@@ -1256,6 +1289,7 @@ export async function renderLessonView(
         currentLessonId: lesson.id,
         currentSectionId: activeSectionId,
         onNavigate: (lid, sid) => {
+          triggerPortalWarp();
           window.location.hash = `#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(lid)}${
             sid ? `?section=${encodeURIComponent(sid)}` : ""
           }`;
@@ -1380,24 +1414,25 @@ export async function renderLessonView(
       const sec = secById[secId];
       if (!sec) return;
       const topicGroups = Array.from(secEl.querySelectorAll(".topic-group"));
-      if (topicGroups.length && sec.checkpoints && typeof sec.checkpoints === "object") {
+      if (topicGroups.length) {
         topicGroups.forEach((grp, gIdx) => {
           const core = grp.querySelector(":scope > .block-core");
           const tTitle = core?.dataset.topicTitle || "";
-          const cp = sec.checkpoints[tTitle] || (gIdx === 0 ? sec.checkpoints.default : null);
+          const cp = resolveCheckpoint({ sec, topicTitle: tTitle, idx: gIdx });
           if (!core || !cp) return;
           const targets = Array.from(grp.querySelectorAll(":scope > .block-algo, :scope > .block-example, :scope > .block-warning"));
           const cpKey = `${courseId}::${lesson.id}::${secId}::${tTitle || gIdx}`;
           setupCheckpointGate(core, cp, cpKey, targets);
         });
-      } else if (sec.checkpoint && typeof sec.checkpoint === "object") {
+      } else {
         const firstCore = secEl.querySelector(".block-core");
         if (firstCore) {
+          const cp = resolveCheckpoint({ sec, topicTitle: firstCore.dataset.topicTitle || "", idx: 0 });
           const targets = Array.from(
             secEl.querySelectorAll(".content-block[data-block-type='algorithm'], .content-block[data-block-type='example'], .content-block[data-block-type='pitfall'], .diagram-card")
           );
           const cpKey = `${courseId}::${lesson.id}::${secId}::main`;
-          setupCheckpointGate(firstCore, sec.checkpoint, cpKey, targets);
+          setupCheckpointGate(firstCore, cp, cpKey, targets);
         }
       }
     });
@@ -1595,7 +1630,8 @@ export async function renderLessonView(
         const sfxOn = getTactileSfx();
         sfxBtn.classList.toggle("is-active", sfxOn);
         sfxBtn.setAttribute("aria-pressed", String(sfxOn));
-        sfxBtn.innerHTML = `<span>${sfxOn ? "🔊" : "🔇"}</span>`;
+        const labelSpan = sfxBtn.querySelector(".hud-mode-meta > span");
+        if (labelSpan) labelSpan.textContent = `${sfxOn ? "🔊" : "🔇"} Âm thanh cơ học`;
       }
       if (e?.detail?.type === "focusMode") {
         focusMode = loadFocusMode();
@@ -1613,6 +1649,7 @@ export async function renderLessonView(
 
     onCleanup?.(() => {
       cleanupFloatingHighlighter?.();
+      document.removeEventListener("click", handleModesOutsideClick);
       document.body.classList.remove("in-lesson-view");
       document.body.classList.remove("mobile-drawer-locked");
       if (sectionObserver) sectionObserver.disconnect();
