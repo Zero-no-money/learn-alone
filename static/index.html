@@ -1,22 +1,19 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark" data-theme="dark" style="background:#04060C;color-scheme:dark">
+<html lang="vi" class="dark" data-theme="dark" style="background:#0B0F17;color-scheme:dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Learn Alone</title>
   <style>
-    html, body, #app { background: #04060C; color: #EEF2FF; margin: 0; }
+    html, body, #app { background: #0B0F17; color: #F1F5F9; margin: 0; min-height: 100dvh; overflow-x: clip; }
     .topbar, .lesson-topbar { height: 56px; }
-    #webgl-stage-canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 0; display: block; background: #04060C; pointer-events: none; }
   </style>
   <script>
     (function () {
       try {
         var r = document.documentElement;
-        var saved = localStorage.getItem("uet_study_theme");
-        var theme = saved === "light" || saved === "notebook" || saved === "dark" ? saved : "dark";
-        r.dataset.theme = theme;
-        r.classList.toggle("dark", theme === "dark");
+        r.dataset.theme = "dark";
+        r.classList.add("dark");
         if (localStorage.getItem("la_effects_lock_v1") === "1") {
           r.classList.add("effects-locked");
         }
@@ -26,16 +23,15 @@
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg" />
   <link rel="apple-touch-icon" href="./static/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#04060c" />
+  <meta name="theme-color" content="#0B0F17" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css" />
-  <link rel="stylesheet" href="./static/styles.css?v=31" />
+  <link rel="stylesheet" href="./static/styles.css?v=32" />
 </head>
 <body>
-  <canvas id="webgl-stage-canvas" class="webgl-stage-canvas" aria-hidden="true"></canvas>
   <div class="reading-progress-track" aria-hidden="true">
     <div id="reading-progress-bar" class="reading-progress-bar"></div>
   </div>
@@ -58,10 +54,10 @@
         <a href="#/mistakes" class="nav-link" data-nav="mistakes">
           Sổ lỗi sai <span id="nav-mistake-badge" class="badge-pill hidden">0</span>
         </a>
-        <button type="button" class="icon-btn effects-lock-top-btn" data-toggle-effects-lock="1" aria-label="Khóa camera (Phím L)" aria-pressed="false" title="Khóa camera để đọc & copy êm tuyệt đối (Phím L)">
+        <button type="button" class="icon-btn effects-lock-top-btn" data-toggle-effects-lock="1" aria-label="Giảm hiệu ứng chuyển động (Phím L)" aria-pressed="false" title="Giảm hiệu ứng chuyển động (Phím L)">
           <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </button>
-        <button id="btn-open-settings" class="icon-btn" type="button" data-open-settings="1" aria-label="Cài đặt" title="Cài đặt (Giao diện & Chế độ học)">
+        <button id="btn-open-settings" class="icon-btn" type="button" data-open-settings="1" aria-label="Cài đặt" title="Cài đặt (Chế độ học & Sao lưu)">
           <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </nav>
@@ -90,38 +86,38 @@
   <script type="importmap">
   {
     "imports": {
-      "./static/js/api.js": "./static/js/api.js?v=31",
-      "./static/js/backup.js": "./static/js/backup.js?v=31",
-      "./static/js/concept_graph.js": "./static/js/concept_graph.js?v=31",
-      "./static/js/content_hydrator.js": "./static/js/content_hydrator.js?v=31",
-      "./static/js/dashboard.js": "./static/js/dashboard.js?v=31",
-      "./static/js/example_generators.js": "./static/js/example_generators.js?v=31",
-      "./static/js/exercises_view.js": "./static/js/exercises_view.js?v=31",
-      "./static/js/exam_view.js": "./static/js/exam_view.js?v=31",
-      "./static/js/extras.js": "./static/js/extras.js?v=31",
-      "./static/js/highlighter.js": "./static/js/highlighter.js?v=31",
-      "./static/js/icons.js": "./static/js/icons.js?v=31",
-      "./static/js/lesson_view.js": "./static/js/lesson_view.js?v=31",
-      "./static/js/main.js": "./static/js/main.js?v=31",
-      "./static/js/mistakes_view.js": "./static/js/mistakes_view.js?v=31",
-      "./static/js/motion_clock.js": "./static/js/motion_clock.js?v=31",
-      "./static/js/new_modal.js": "./static/js/new_modal.js?v=31",
-      "./static/js/renderer.js": "./static/js/renderer.js?v=31",
-      "./static/js/schema.js": "./static/js/schema.js?v=31",
-      "./static/js/scratchpad.js": "./static/js/scratchpad.js?v=31",
-      "./static/js/scrubbable.js": "./static/js/scrubbable.js?v=31",
-      "./static/js/search_palette.js": "./static/js/search_palette.js?v=31",
-      "./static/js/settings_modal.js": "./static/js/settings_modal.js?v=31",
-      "./static/js/srs.js": "./static/js/srs.js?v=31",
-      "./static/js/subjects.js": "./static/js/subjects.js?v=31",
-      "./static/js/subject_view.js": "./static/js/subject_view.js?v=31",
-      "./static/js/ui_engine.js": "./static/js/ui_engine.js?v=31",
-      "./static/js/webgl_engine.js": "./static/js/webgl_engine.js?v=31"
+      "./static/js/api.js": "./static/js/api.js?v=32",
+      "./static/js/backup.js": "./static/js/backup.js?v=32",
+      "./static/js/concept_graph.js": "./static/js/concept_graph.js?v=32",
+      "./static/js/content_hydrator.js": "./static/js/content_hydrator.js?v=32",
+      "./static/js/dashboard.js": "./static/js/dashboard.js?v=32",
+      "./static/js/example_generators.js": "./static/js/example_generators.js?v=32",
+      "./static/js/exercises_view.js": "./static/js/exercises_view.js?v=32",
+      "./static/js/exam_view.js": "./static/js/exam_view.js?v=32",
+      "./static/js/extras.js": "./static/js/extras.js?v=32",
+      "./static/js/highlighter.js": "./static/js/highlighter.js?v=32",
+      "./static/js/icons.js": "./static/js/icons.js?v=32",
+      "./static/js/lesson_view.js": "./static/js/lesson_view.js?v=32",
+      "./static/js/main.js": "./static/js/main.js?v=32",
+      "./static/js/mistakes_view.js": "./static/js/mistakes_view.js?v=32",
+      "./static/js/motion_clock.js": "./static/js/motion_clock.js?v=32",
+      "./static/js/new_modal.js": "./static/js/new_modal.js?v=32",
+      "./static/js/renderer.js": "./static/js/renderer.js?v=32",
+      "./static/js/schema.js": "./static/js/schema.js?v=32",
+      "./static/js/scratchpad.js": "./static/js/scratchpad.js?v=32",
+      "./static/js/scrubbable.js": "./static/js/scrubbable.js?v=32",
+      "./static/js/search_palette.js": "./static/js/search_palette.js?v=32",
+      "./static/js/settings_modal.js": "./static/js/settings_modal.js?v=32",
+      "./static/js/srs.js": "./static/js/srs.js?v=32",
+      "./static/js/subjects.js": "./static/js/subjects.js?v=32",
+      "./static/js/subject_view.js": "./static/js/subject_view.js?v=32",
+      "./static/js/ui_engine.js": "./static/js/ui_engine.js?v=32",
+      "./static/js/webgl_engine.js": "./static/js/webgl_engine.js?v=32"
     }
   }
   </script>
-  <script defer src="./content/manifest.js?v=31"></script>
-  <script type="module" src="./static/js/main.js?v=31"></script>
+  <script defer src="./content/manifest.js?v=32"></script>
+  <script type="module" src="./static/js/main.js?v=32"></script>
   <script>
     setTimeout(function () {
       if (window.__LEARN_ALONE_BOOTED__) return;

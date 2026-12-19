@@ -13,7 +13,6 @@ import { initSettingsSystem } from "./settings_modal.js";
 import { renderSubjectView } from "./subject_view.js";
 import { initUiEngine } from "./ui_engine.js";
 import { initSmoothScroll } from "./motion_clock.js";
-import { initWebGLEngine, setWebGLScene } from "./webgl_engine.js";
 
 let currentCleanup = null;
 let progressCleanup = null;
@@ -131,7 +130,6 @@ async function route() {
     if (parts.length === 0) {
       setActiveNav("dashboard");
       setReadingProgressEnabled(false);
-      setWebGLScene({ mode: "home", subjectSlug: "" });
       await renderDashboard(app, shared);
       preloadAdjacentContentIdle({});
       return;
@@ -141,7 +139,6 @@ async function route() {
       setActiveNav("dashboard");
       setReadingProgressEnabled(false);
       const slug = parts[1];
-      setWebGLScene({ mode: "subject", subjectSlug: slug, portalCount: 5 });
       await renderSubjectView(app, {
         ...shared,
         subjectSlug: slug,
@@ -254,7 +251,6 @@ function boot() {
   safeInit("settings", () => initSettingsSystem());
   safeInit("ui-engine", () => initUiEngine());
   safeInit("motion-clock", () => initSmoothScroll());
-  safeInit("webgl-engine", () => initWebGLEngine());
   window.addEventListener("la:toast", (ev) => {
     if (ev?.detail) showToast(String(ev.detail));
   });

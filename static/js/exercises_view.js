@@ -62,16 +62,15 @@ export async function renderExercisesView(
                 .join("");
 
               return `
-                <article class="card ex-hub-card" style="--accent:${subj.theme.accent};--accent-rgb:${subj.theme.rgb}">
+                <article class="card ex-hub-card">
                   <div class="ex-hub-head">
                     <div class="ex-hub-title-row">
-                      <span class="ex-subject-dot" style="background:${subj.theme.accent}"></span>
                       <h2 class="ex-hub-subj-title">${escapeHtml(subj.title)}</h2>
                     </div>
                     ${badgeHtml}
                   </div>
                   <div class="progress-track" aria-hidden="true">
-                    <div class="progress-fill" style="width:${subj.exercisePct}%;background:${subj.theme.accent}"></div>
+                    <div class="progress-fill" style="width:${subj.exercisePct}%"></div>
                   </div>
                   <div class="ex-hub-chap-list">${chapRows}</div>
                   <div class="ex-hub-foot">
@@ -152,7 +151,7 @@ export async function renderExercisesView(
                     </div>
                     <div class="ex-chap-card-actions">
                       <div class="progress-track ex-chap-track" aria-hidden="true">
-                        <div class="progress-fill" style="width:${pct}%;background:${subject.theme.accent}"></div>
+                        <div class="progress-fill" style="width:${pct}%"></div>
                       </div>
                       ${
                         hasEx
@@ -181,7 +180,7 @@ export async function renderExercisesView(
         : `<div class="empty-box">Môn học này chưa có chương nào.</div>`;
 
       root.innerHTML = `<div class="page-enter">
-        <div class="subject-hero-card" style="--accent:${subject.theme.accent};--accent-rgb:${subject.theme.rgb}">
+        <div class="subject-hero-card">
           <div class="subject-hero-top">
             <div>
               <a class="subject-back-link" href="#/exercises">${icon("arrowLeft")} Kho Bài tập</a>
@@ -199,7 +198,7 @@ export async function renderExercisesView(
                 <span>Tiến độ bài tập</span>
                 <strong>${subject.exercisePct}%</strong>
                 <div class="progress-track" style="width:160px;">
-                  <div class="progress-fill" style="width:${subject.exercisePct}%;background:${subject.theme.accent}"></div>
+                  <div class="progress-fill" style="width:${subject.exercisePct}%"></div>
                 </div>
               </div>
               <a class="btn btn-secondary btn-sm" href="#/subject/${encodeURIComponent(subject.slug)}">
@@ -273,7 +272,7 @@ export async function renderExercisesView(
         : `#/subject/${encodeURIComponent(ownerSubject.slug)}`;
 
       const headerHtml = `
-        <div class="ex-hero-card" style="--accent:${ownerSubject.theme.accent};--accent-rgb:${ownerSubject.theme.rgb}">
+        <div class="ex-hero-card">
           ${breadcrumbHtml}
           <div class="ex-hero-top">
             <div>
@@ -290,7 +289,7 @@ export async function renderExercisesView(
               }
               <span class="ex-stat-big">${total > 0 ? `${done}/${total} bài (${pct}%)` : "0 bài tập"}</span>
               <div class="progress-track" style="width:170px;">
-                <div class="progress-fill" style="width:${pct}%;background:${ownerSubject.theme.accent}"></div>
+                <div class="progress-fill" style="width:${pct}%"></div>
               </div>
               <a class="btn btn-secondary btn-xs" href="${theoryHref}">
                 ${icon("book")} <span>Xem lý thuyết chương này</span>

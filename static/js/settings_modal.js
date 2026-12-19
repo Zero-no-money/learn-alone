@@ -1,50 +1,35 @@
 /**
- * Learn Alone — Extensible Settings System & Notebook Desk Ornament
+ * Learn Alone — Unified Settings Modal
+ * Locked to the single dark design-token system (#0B0F17 / #111827 / #161F30).
  * Tabs:
- *   1. Giao diện (Theme): Light Mode, Dark Mode, Notebook Mode
- *   2. Chế độ học (Learn Mode): Learn Only switch, Default Formula Cloze switch
- *   3. Mở rộng: Future feature placeholders
+ *   1. Chế độ học (Learn Mode): Learn Only switch, Default Formula Cloze switch, Reduce motion
+ *   2. Mở rộng: Future feature placeholders
  */
 
 import { icon } from "./icons.js";
+import { getEffectsLock, setEffectsLock } from "./ui_engine.js";
 
 const THEME_KEY = "uet_study_theme_v2";
 const CRAM_KEY = "uet_cram_mode";
 const DEFAULT_CLOZE_KEY = "la_default_cloze_v1";
 
-const VALID_THEMES = ["light", "dark", "notebook"];
-
 export function getTheme() {
-  try {
-    if (!localStorage.getItem("la_webgl_v25_migrated")) {
-      localStorage.setItem("la_webgl_v25_migrated", "1");
-      localStorage.setItem(THEME_KEY, "dark");
-      return "dark";
-    }
-    const saved = localStorage.getItem(THEME_KEY);
-    if (VALID_THEMES.includes(saved)) return saved;
-  } catch {
-    // ignore storage errors
-  }
   return "dark";
 }
 
-export function applyTheme(theme) {
-  const next = VALID_THEMES.includes(theme) ? theme : "dark";
-  document.documentElement.setAttribute("data-theme", next);
+export function applyTheme() {
+  document.documentElement.setAttribute("data-theme", "dark");
+  document.documentElement.classList.add("dark");
   try {
-    localStorage.setItem(THEME_KEY, next);
+    localStorage.setItem(THEME_KEY, "dark");
   } catch {
-    // ignore
+    // ignore storage errors
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute(
-      "content",
-      next === "dark" ? "#04060c" : next === "notebook" ? "#efece6" : "#f6f8fa"
-    );
+    meta.setAttribute("content", "#0B0F17");
   }
-  window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));
+  window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: "dark" } }));
 }
 
 export function getLearnOnly() {
@@ -92,21 +77,21 @@ let settingsInitialized = false;
 export function initSettingsSystem() {
   if (!settingsInitialized) {
     settingsInitialized = true;
-    applyTheme(getTheme());
+    applyTheme();
     document.getElementById("notebook-desk-ornament")?.remove();
     document.addEventListener("click", (e) => {
       const trigger = e.target.closest('[data-open-settings="1"]');
       if (trigger) {
         e.preventDefault();
-        openSettingsModal(trigger.dataset.settingsTab || "theme");
+        openSettingsModal(trigger.dataset.settingsTab || "learn");
       }
     });
   }
 }
 
-export function openSettingsModal(initialTab = "theme") {
+export function openSettingsModal(initialTab = "learn") {
   document.getElementById("la-settings-modal")?.remove();
-  let activeTab = ["theme", "learn", "extensions"].includes(initialTab) ? initialTab : "theme";
+  let activeTab = ["learn", "extensions"].includes(initialTab) ? initialTab : "learn";
 
   const overlay = document.createElement("div");
   overlay.id = "la-settings-modal";
@@ -124,72 +109,18 @@ export function openSettingsModal(initialTab = "theme") {
     const pane = overlay.querySelector("#settings-pane-body");
     if (!pane) return;
 
-    if (activeTab === "theme") {
-      const curTheme = getTheme();
-      const themes = [
-        {
-          id: "light",
-          title: "Light Mode",
-          desc: "Phong cách Notion & Stripe — nền xám ngọc trai #F6F8FA, thẻ trắng tinh sắc nét",
-          previewClass: "preview-light",
-        },
-        {
-          id: "dark",
-          title: "Dark Mode",
-          desc: "Phong cách Linear — nền đen ánh than #0B0C0E, quầng sáng chàm, viền mảnh",
-          previewClass: "preview-dark",
-        },
-        {
-          id: "notebook",
-          title: "Notebook Mode",
-          desc: "Phong cách Bear & Craft — giấy ngà xếp lớp #FAF8F5, gáy sổ Moleskine tinh tế",
-          previewClass: "preview-notebook",
-        },
-      ];
-
-      pane.innerHTML = `
-        <h3 class="settings-pane-title">Giao diện (Theme)</h3>
-        <p class="settings-pane-desc">Chọn không gian học tập phù hợp với mắt và thói quen ôn thi của bạn.</p>
-        <div class="theme-card-grid">
-          ${themes
-            .map(
-              (t) => `
-              <button type="button" class="theme-choice-card ${curTheme === t.id ? "is-selected" : ""}" data-pick-theme="${t.id}">
-                <div class="theme-preview ${t.previewClass}" aria-hidden="true">
-                  <span class="tp-bar"></span>
-                  <span class="tp-box"></span>
-                  <span class="tp-line"></span>
-                </div>
-                <div class="theme-choice-meta">
-                  <span class="theme-choice-name">${t.title}</span>
-                  <span class="theme-choice-desc">${t.desc}</span>
-                </div>
-                <span class="theme-choice-check">${icon("check")}</span>
-              </button>`
-            )
-            .join("")}
-        </div>`;
-
-      pane.querySelectorAll("[data-pick-theme]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyTheme(btn.dataset.pickTheme);
-          renderPane();
-        });
-      });
-      return;
-    }
-
     if (activeTab === "learn") {
       const cramOn = getLearnOnly();
       const clozeOn = getDefaultCloze();
+      const lockOn = getEffectsLock();
 
       pane.innerHTML = `
         <h3 class="settings-pane-title">Chế độ học (Learn Mode)</h3>
-        <p class="settings-pane-desc">Tùy biến mức độ hiển thị lời giải và công thức khi bước vào trang bài học.</p>
+        <p class="settings-pane-desc">Giao diện sử dụng bảng màu tối đồng nhất (#0B0F17 / #111827 / #161F30) để giảm mỏi mắt khi học lâu.</p>
         <div class="settings-switch-list">
           <label class="settings-switch-row" for="set-learn-only">
             <div class="settings-switch-info">
-              <strong>⚡ Learn Only</strong>
+              <strong>Learn Only</strong>
               <span>Ẩn lời giải chi tiết của ví dụ và khung minh họa hình học để ôn lướt nhanh công thức cốt lõi, thuật toán và bẫy hay gặp.</span>
             </div>
             <span class="la-toggle">
@@ -200,11 +131,22 @@ export function openSettingsModal(initialTab = "theme") {
 
           <label class="settings-switch-row" for="set-default-cloze">
             <div class="settings-switch-info">
-              <strong>👁️ Mặc định che công thức khi mới mở bài</strong>
+              <strong>Mặc định che công thức khi mới mở bài</strong>
               <span>Tự động phủ lớp kính mờ lên các hộp công thức KaTeX khi mở bài học, bấm vào từng công thức để lật mở kiểm tra trí nhớ.</span>
             </div>
             <span class="la-toggle">
               <input type="checkbox" id="set-default-cloze" ${clozeOn ? "checked" : ""} />
+              <span class="la-toggle-slider"></span>
+            </span>
+          </label>
+
+          <label class="settings-switch-row" for="set-effects-lock">
+            <div class="settings-switch-info">
+              <strong>Giảm hiệu ứng chuyển động (Phím L)</strong>
+              <span>Tắt hiệu ứng chuyển cảnh để tập trung đọc và sao chép công thức nhanh nhất.</span>
+            </div>
+            <span class="la-toggle">
+              <input type="checkbox" id="set-effects-lock" ${lockOn ? "checked" : ""} />
               <span class="la-toggle-slider"></span>
             </span>
           </label>
@@ -216,10 +158,12 @@ export function openSettingsModal(initialTab = "theme") {
       pane.querySelector("#set-default-cloze")?.addEventListener("change", (e) => {
         setDefaultCloze(e.target.checked);
       });
+      pane.querySelector("#set-effects-lock")?.addEventListener("change", (e) => {
+        setEffectsLock(e.target.checked);
+      });
       return;
     }
 
-    // Tab 3: Extensions placeholder
     pane.innerHTML = `
       <h3 class="settings-pane-title">Mở rộng</h3>
       <p class="settings-pane-desc">Các mô-đun nâng cao đang được chuẩn bị để bạn cắm thêm tính năng mới về sau.</p>
@@ -249,7 +193,7 @@ export function openSettingsModal(initialTab = "theme") {
           <span class="la-modal-badge">${icon("settings")}</span>
           <div>
             <h2 id="la-settings-title">Cài đặt Learn Alone</h2>
-            <p class="la-modal-sub">Tùy biến giao diện & phương pháp học cá nhân</p>
+            <p class="la-modal-sub">Tùy biến chế độ học & mở rộng cá nhân</p>
           </div>
         </div>
         <button type="button" class="icon-btn la-modal-close" aria-label="Đóng">${icon("x")}</button>
@@ -257,11 +201,8 @@ export function openSettingsModal(initialTab = "theme") {
 
       <div class="settings-shell">
         <aside class="settings-nav" role="tablist" aria-label="Danh mục cài đặt">
-          <button type="button" class="settings-nav-btn ${activeTab === "theme" ? "is-active" : ""}" data-stab="theme" role="tab">
-            ${icon("palette")} <span>Giao diện (Theme)</span>
-          </button>
           <button type="button" class="settings-nav-btn ${activeTab === "learn" ? "is-active" : ""}" data-stab="learn" role="tab">
-            ${icon("sliders")} <span>Chế độ học (Learn Mode)</span>
+            ${icon("sliders")} <span>Chế độ học</span>
           </button>
           <button type="button" class="settings-nav-btn ${activeTab === "extensions" ? "is-active" : ""}" data-stab="extensions" role="tab">
             ${icon("puzzle")} <span>Mở rộng</span>

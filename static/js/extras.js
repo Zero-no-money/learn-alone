@@ -8,55 +8,15 @@ import { normalizeCourseThemeKey } from "./schema.js";
 import { getEffectsLock } from "./ui_engine.js";
 
 /* ---------- Subject colour themes (100% deterministic / schema-driven) ---------- */
-const THEME_PALETTE = [
-  {
-    key: "indigo",
-    accent: "#4f46e5",
-    rgb: "79, 70, 229",
-    mesh: "radial-gradient(circle at 15% 20%, rgba(129, 140, 248, 0.72), transparent 55%), radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.65), transparent 55%), linear-gradient(135deg, #1e1b4b 0%, #3730a3 50%, #4f46e5 100%)",
-  },
-  {
-    key: "cyan",
-    accent: "#0891b2",
-    rgb: "8, 145, 178",
-    mesh: "radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.7), transparent 55%), radial-gradient(circle at 85% 70%, rgba(99, 102, 241, 0.62), transparent 55%), linear-gradient(135deg, #0f172a 0%, #1d4ed8 48%, #06b6d4 100%)",
-  },
-  {
-    key: "emerald",
-    accent: "#10b981",
-    rgb: "16, 185, 129",
-    mesh: "radial-gradient(circle at 18% 20%, rgba(52, 211, 153, 0.65), transparent 55%), radial-gradient(circle at 82% 80%, rgba(20, 184, 166, 0.6), transparent 55%), linear-gradient(135deg, #064e3b 0%, #059669 52%, #14b8a6 100%)",
-  },
-  {
-    key: "amber",
-    accent: "#f59e0b",
-    rgb: "245, 158, 11",
-    mesh: "radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(249, 115, 22, 0.6), transparent 55%), linear-gradient(135deg, #451a03 0%, #b45309 50%, #f59e0b 100%)",
-  },
-  {
-    key: "rose",
-    accent: "#f43f5e",
-    rgb: "244, 63, 94",
-    mesh: "radial-gradient(circle at 20% 20%, rgba(251, 113, 133, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.58), transparent 55%), linear-gradient(135deg, #4c0519 0%, #be123c 50%, #f43f5e 100%)",
-  },
-  {
-    key: "violet",
-    accent: "#a855f7",
-    rgb: "168, 85, 247",
-    mesh: "radial-gradient(circle at 20% 20%, rgba(192, 132, 252, 0.65), transparent 55%), radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.6), transparent 55%), linear-gradient(135deg, #2e1065 0%, #6d28d9 50%, #a855f7 100%)",
-  },
-];
+const UNIFIED_THEME = {
+  key: "unified",
+  accent: "#3B82F6",
+  rgb: "59, 130, 246",
+  mesh: "none",
+};
 
-export function getCourseTheme(course, index = 0) {
-  const explicit = normalizeCourseThemeKey(course);
-  if (explicit) {
-    const found = THEME_PALETTE.find((t) => t.key === explicit);
-    if (found) return found;
-  }
-  const seed = String(course?.slug || course?.id || course?.title || "");
-  let hash = 0;
-  for (const ch of seed) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  return THEME_PALETTE[(hash + index) % THEME_PALETTE.length];
+export function getCourseTheme() {
+  return UNIFIED_THEME;
 }
 
 /* ---------- Streak & last visit ---------- */
@@ -815,71 +775,9 @@ export function initDotProductDiagrams(container) {
   });
 }
 
-/* ---------- 3D Tilt & Cursor Spotlight on Cards ---------- */
-export function attachCardTiltSpotlight(root) {
-  if (!root || typeof window === "undefined") return;
-  const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  if (!finePointer) return;
-
-  root.querySelectorAll(".tilt-card").forEach((card) => {
-    let rafId = 0;
-    let lastX = 0;
-    let lastY = 0;
-
-    const update = () => {
-      rafId = 0;
-      if (getEffectsLock()) return;
-      const rect = card.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const px = Math.min(1, Math.max(0, (lastX - rect.left) / rect.width));
-      const py = Math.min(1, Math.max(0, (lastY - rect.top) / rect.height));
-      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-      const isNotebook = document.documentElement.getAttribute("data-theme") === "notebook";
-      if (!reduceMotion && !(isNotebook && card.classList.contains("subject-card"))) {
-        const rx = (0.5 - py) * 7.2; // subtle +-3.6deg (<= +-4deg)
-        const ry = (px - 0.5) * 7.6; // subtle +-3.8deg (<= +-4deg)
-        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-        if (card.classList.contains("hero-continue")) {
-          const hvRx = (0.5 - py) * 18;
-          const hvRy = (px - 0.5) * 24;
-          const hvRz = (px - 0.5) * 6;
-          const hvTx = (px - 0.5) * 10;
-          const hvTy = (py - 0.5) * 7;
-          card.style.setProperty("--hv-rx", `${hvRx.toFixed(2)}deg`);
-          card.style.setProperty("--hv-ry", `${hvRy.toFixed(2)}deg`);
-          card.style.setProperty("--hv-rz", `${hvRz.toFixed(2)}deg`);
-          card.style.setProperty("--hv-tx", `${hvTx.toFixed(1)}px`);
-          card.style.setProperty("--hv-ty", `${hvTy.toFixed(1)}px`);
-        }
-      }
-    };
-
-    card.addEventListener("pointermove", (e) => {
-      if (getEffectsLock()) return;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      card.classList.add("is-tilting");
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    });
-
-    card.addEventListener("pointerleave", () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      card.classList.remove("is-tilting");
-      card.style.removeProperty("--rx");
-      card.style.removeProperty("--ry");
-      card.style.removeProperty("--hv-rx");
-      card.style.removeProperty("--hv-ry");
-      card.style.removeProperty("--hv-rz");
-      card.style.removeProperty("--hv-tx");
-      card.style.removeProperty("--hv-ty");
-    });
-  });
+/* ---------- Disabled 3D Tilt & Cursor Spotlight (Unified Flat Tokens) ---------- */
+export function attachCardTiltSpotlight() {
+  // No-op in the unified single-token dark design system.
 }
 
 /* ---------- Desk Sticky Note Checklist Persistence ---------- */

@@ -118,7 +118,7 @@ export async function renderSubjectView(
                   </button>
                   <div class="chapter-group-actions">
                     <div class="progress-track chapter-mini-track" aria-hidden="true">
-                      <div class="progress-fill" style="width:${ch.pct}%;background:${subject.theme.accent}"></div>
+                      <div class="progress-fill" style="width:${ch.pct}%"></div>
                     </div>
                     <a class="btn btn-secondary btn-xs chapter-exam-quick-btn" href="${quickExamHref}" title="Mở đề luyện của chương này">
                       ${icon("clipboard")} <span>Đề luyện (${chExams.length})</span>
@@ -197,7 +197,7 @@ export async function renderSubjectView(
       })
       .join("");
 
-    root.innerHTML = `<div class="page-enter" style="--accent:${subject.theme.accent};--accent-rgb:${subject.theme.rgb}">
+    root.innerHTML = `<div class="page-enter">
       <div class="breadcrumb">
         <a href="#/">${icon("arrowLeft")} Trang chủ</a>
         <span>/</span>
@@ -210,7 +210,7 @@ export async function renderSubjectView(
           <h1 class="subject-hero-title">${escapeHtml(subject.title)}</h1>
           <div class="subject-hero-progress">
             <div class="progress-track" style="height:7px;flex:1;max-width:360px;">
-              <div class="progress-fill" style="width:${subject.pct}%;background:${subject.theme.accent}"></div>
+              <div class="progress-fill" style="width:${subject.pct}%"></div>
             </div>
             <span class="subject-hero-pct">${subject.completedSections}/${subject.totalSections} mục (${subject.pct}%)</span>
           </div>
