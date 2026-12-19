@@ -30,7 +30,7 @@ import {
   notifyStateChange,
   playTactileClick,
 } from "./ui_engine.js";
-import { pauseSmoothScroll, resumeSmoothScroll } from "./motion_clock.js";
+import { pauseSmoothScroll, resizeSmoothScroll, resumeSmoothScroll } from "./motion_clock.js";
 import { setWebGLScene, triggerPortalWarp } from "./webgl_engine.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
@@ -923,6 +923,7 @@ export async function renderLessonView(
         cramBtn.setAttribute("aria-pressed", String(enabled));
       }
       notifyStateChange({ type: "cramMode", cramMode: enabled });
+      resizeSmoothScroll();
     };
 
     root.querySelector("#btn-cram-mode")?.addEventListener("click", () => {
@@ -947,6 +948,7 @@ export async function renderLessonView(
         else expandedLessons.delete(lid);
         btn.setAttribute("aria-expanded", String(nowOpen));
         btn.setAttribute("aria-label", nowOpen ? "Thu gọn" : "Mở rộng");
+        resizeSmoothScroll();
       });
     });
 
@@ -1457,15 +1459,18 @@ export async function renderLessonView(
       const flipToBack = () => {
         card.classList.add("is-flipped");
         playTactileClick("flip");
+        resizeSmoothScroll();
       };
       const flipToFront = () => {
         card.classList.remove("is-flipped");
         playTactileClick("flip");
+        resizeSmoothScroll();
       };
 
       card.querySelector(".srs-hint-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();
         card.querySelector(".srs-hint-box")?.classList.toggle("hidden");
+        resizeSmoothScroll();
       });
       card.querySelector(".srs-flip-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();

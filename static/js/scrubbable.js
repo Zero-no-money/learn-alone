@@ -1,6 +1,7 @@
 // Bret Victor & Nicky Case style Scrubbable Numbers for Examples
 // Integrates directly inside existing .block-example cards with zero heavy dependencies.
 
+import { pauseSmoothScroll, resizeSmoothScroll, resumeSmoothScroll } from "./motion_clock.js";
 import { playTactileClick } from "./ui_engine.js";
 import { setWebGLParam } from "./webgl_engine.js";
 
@@ -236,6 +237,7 @@ export function matchScrubbableExample(topicTitle = "", promptText = "") {
 
 function renderKatexSubtree(el) {
   if (!el || typeof window.renderMathInElement !== "function") return;
+  if (!el.textContent?.includes("$")) return;
   try {
     window.renderMathInElement(el, {
       delimiters: [
@@ -479,14 +481,39 @@ export function enhanceScrubbableExample(
     let startX = 0;
     let startVal = 0;
     let activePointerId = null;
+    let dragRafId = 0;
+    let pendingTargetVal = values[pMeta.key];
+    let pendingPreviewVal = values[pMeta.key];
+    let lastCommittedVal = values[pMeta.key];
+
+    const flushDragFrame = () => {
+      dragRafId = 0;
+      if (pMeta.key === "lam" || pMeta.key === "l1") {
+        setWebGLParam("lambda", pendingPreviewVal);
+      }
+      if (pendingTargetVal !== lastCommittedVal) {
+        const dir = pendingTargetVal > lastCommittedVal ? 1 : -1;
+        lastCommittedVal = pendingTargetVal;
+        values[pMeta.key] = pendingTargetVal;
+        if (typeof tmpl.normalize === "function") {
+          tmpl.normalize(values, pMeta.key, dir);
+        }
+        applyPartsUpdate(tmpl.buildParts(values));
+        emitScrubChange(pMeta.key);
+      }
+    };
 
     valSpan.addEventListener("pointerdown", (e) => {
       if (e.button && e.button !== 0) return;
       e.preventDefault();
       startX = e.clientX;
       startVal = values[pMeta.key];
+      pendingTargetVal = startVal;
+      pendingPreviewVal = startVal;
+      lastCommittedVal = startVal;
       activePointerId = e.pointerId;
       wrap.classList.add("is-scrubbing");
+      pauseSmoothScroll("scrub");
       try {
         valSpan.setPointerCapture(e.pointerId);
       } catch {
@@ -497,23 +524,25 @@ export function enhanceScrubbableExample(
     valSpan.addEventListener("pointermove", (e) => {
       if (activePointerId !== e.pointerId) return;
       const dx = e.clientX - startX;
-      const deltaSteps = Math.trunc(dx / 18);
-      const targetVal = Math.max(pMeta.min, Math.min(pMeta.max, startVal + deltaSteps * pMeta.step));
-      if (targetVal !== values[pMeta.key]) {
-        const dir = targetVal > values[pMeta.key] ? 1 : -1;
-        values[pMeta.key] = targetVal;
-        if (typeof tmpl.normalize === "function") {
-          tmpl.normalize(values, pMeta.key, dir);
-        }
-        applyPartsUpdate(tmpl.buildParts(values));
-        emitScrubChange(pMeta.key);
+      const rawSteps = dx / 18;
+      const deltaSteps = Math.trunc(rawSteps);
+      pendingPreviewVal = Math.max(pMeta.min, Math.min(pMeta.max, startVal + rawSteps * pMeta.step));
+      pendingTargetVal = Math.max(pMeta.min, Math.min(pMeta.max, startVal + deltaSteps * pMeta.step));
+      if (!dragRafId) {
+        dragRafId = window.requestAnimationFrame(flushDragFrame);
       }
     });
 
     const endDrag = (e) => {
       if (activePointerId !== e.pointerId) return;
       activePointerId = null;
+      if (dragRafId) {
+        window.cancelAnimationFrame(dragRafId);
+        dragRafId = 0;
+      }
       wrap.classList.remove("is-scrubbing");
+      resumeSmoothScroll("scrub");
+      resizeSmoothScroll();
       try {
         if (valSpan.hasPointerCapture(e.pointerId)) {
           valSpan.releasePointerCapture(e.pointerId);
@@ -525,5 +554,6 @@ export function enhanceScrubbableExample(
 
     valSpan.addEventListener("pointerup", endDrag);
     valSpan.addEventListener("pointercancel", endDrag);
+    valSpan.addEventListener("lostpointercapture", endDrag);
   });
 }

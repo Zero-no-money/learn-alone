@@ -10,7 +10,7 @@
  *   - lesson-calculus : 3D paraboloid surface + tangent plane + revolution rings
  */
 
-import { getScrollProgress, registerMotionTask } from "./motion_clock.js";
+import { getScrollProgress, registerMotionTask, unregisterMotionTask } from "./motion_clock.js";
 import { getEffectsLock } from "./ui_engine.js";
 
 const BG_VERT = `
@@ -287,6 +287,8 @@ let splineApp = null;
 let splineLoadedKey = "";
 let stageInViewport = true;
 let needsStaticRender = true;
+let engineAbortCtrl = null;
+let stageObserver = null;
 let splineScenes = {
   "giai-tich-1": "",
   "dai-so-tuyen-tinh": "",
@@ -571,7 +573,12 @@ function populateSceneGeometry(t) {
 function resizeCanvas() {
   if (!canvasEl) return;
   state.isMobile = window.innerWidth < 768;
-  const maxDpr = state.isMobile ? 1.5 : 2.0;
+  const isLowPower =
+    state.isMobile ||
+    Boolean(window.matchMedia?.("(pointer: coarse)")?.matches) ||
+    (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+    (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
+  const maxDpr = isLowPower ? 1.5 : 2.0;
   const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
   const w = Math.max(1, Math.floor(window.innerWidth * dpr));
   const h = Math.max(1, Math.floor(window.innerHeight * dpr));
@@ -743,18 +750,32 @@ export function configureSplineScenes(urlMap = {}) {
   maybeLoadSplineForSubject(state.subjectSlug);
 }
 
+function disposeSplineApp() {
+  if (splineApp && typeof splineApp.dispose === "function") {
+    try {
+      splineApp.dispose();
+    } catch {
+      // ignore dispose error
+    }
+  }
+  splineApp = null;
+  splineLoadedKey = "";
+  if (splineCanvasEl) splineCanvasEl.classList.remove("is-loaded");
+}
+
 function maybeLoadSplineForSubject(subjectSlug) {
   const configured = { ...splineScenes, ...(window.__LEARN_ALONE_SPLINE_SCENES__ || {}) };
   const key = subjectSlug && configured[subjectSlug] ? subjectSlug : "";
   const url = key ? String(configured[key] || "").trim() : "";
   if (!url || !navigator.onLine || typeof window.SplineRuntime?.Application !== "function") {
-    if (splineCanvasEl) splineCanvasEl.classList.remove("is-loaded");
+    if (splineApp) disposeSplineApp();
     return;
   }
   if (splineLoadedKey === url && splineApp) {
     splineCanvasEl?.classList.add("is-loaded");
     return;
   }
+  disposeSplineApp();
   if (!splineCanvasEl) {
     splineCanvasEl = document.createElement("canvas");
     splineCanvasEl.id = "spline-stage-canvas";
@@ -771,10 +792,10 @@ function maybeLoadSplineForSubject(subjectSlug) {
         splineCanvasEl?.classList.add("is-loaded");
       })
       .catch(() => {
-        splineCanvasEl?.classList.remove("is-loaded");
+        disposeSplineApp();
       });
   } catch {
-    splineCanvasEl?.classList.remove("is-loaded");
+    disposeSplineApp();
   }
 }
 
@@ -836,6 +857,74 @@ export function getWebGLStatus() {
   };
 }
 
+function initGlResources() {
+  if (!canvasEl) return false;
+  try {
+    gl =
+      canvasEl.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" }) ||
+      canvasEl.getContext("experimental-webgl", { alpha: false, antialias: true });
+    if (!gl) return false;
+    bgProg = linkProgram(gl, BG_VERT, BG_FRAG);
+    geoProg = linkProgram(gl, GEO_VERT, GEO_FRAG);
+    quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    lineBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, lineData.byteLength, gl.DYNAMIC_DRAW);
+
+    pointBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, pointBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, pointData.byteLength, gl.DYNAMIC_DRAW);
+
+    state.backend = "webgl";
+    gl.viewport(0, 0, canvasEl.width, canvasEl.height);
+    return true;
+  } catch (err) {
+    console.warn("[Learn Alone] WebGL fallback to Canvas 2D:", err?.message || err);
+    gl = null;
+    return false;
+  }
+}
+
+function releaseGlResources() {
+  if (gl) {
+    try {
+      if (quadBuf) gl.deleteBuffer(quadBuf);
+      if (lineBuf) gl.deleteBuffer(lineBuf);
+      if (pointBuf) gl.deleteBuffer(pointBuf);
+      if (bgProg) gl.deleteProgram(bgProg);
+      if (geoProg) gl.deleteProgram(geoProg);
+    } catch {
+      // ignore lost-context delete errors
+    }
+  }
+  quadBuf = null;
+  lineBuf = null;
+  pointBuf = null;
+  bgProg = null;
+  geoProg = null;
+  gl = null;
+}
+
+export function disposeWebGLEngine() {
+  unregisterMotionTask("webgl-stage");
+  if (engineAbortCtrl) {
+    engineAbortCtrl.abort();
+    engineAbortCtrl = null;
+  }
+  if (stageObserver) {
+    stageObserver.disconnect();
+    stageObserver = null;
+  }
+  disposeSplineApp();
+  releaseGlResources();
+  ctx2d = null;
+  state.backend = "none";
+  state.initialized = false;
+}
+
 export function initWebGLEngine() {
   if (state.initialized) return getWebGLStatus();
   canvasEl = document.getElementById("webgl-stage-canvas");
@@ -847,38 +936,35 @@ export function initWebGLEngine() {
     document.body.prepend(canvasEl);
   }
 
+  engineAbortCtrl = new AbortController();
+  const { signal } = engineAbortCtrl;
+
   state.reducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
   resizeCanvas();
-  window.addEventListener("resize", resizeCanvas, { passive: true });
+  window.addEventListener("resize", resizeCanvas, { passive: true, signal });
+
+  canvasEl.addEventListener(
+    "webglcontextlost",
+    (e) => {
+      e.preventDefault();
+      unregisterMotionTask("webgl-stage");
+      releaseGlResources();
+    },
+    { signal }
+  );
+  canvasEl.addEventListener(
+    "webglcontextrestored",
+    () => {
+      if (initGlResources()) {
+        needsStaticRender = true;
+        registerMotionTask("webgl-stage", tick);
+      }
+    },
+    { signal }
+  );
 
   // Attempt pure WebGL1 context first
-  try {
-    gl = canvasEl.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" }) ||
-         canvasEl.getContext("experimental-webgl", { alpha: false, antialias: true });
-    if (gl) {
-      bgProg = linkProgram(gl, BG_VERT, BG_FRAG);
-      geoProg = linkProgram(gl, GEO_VERT, GEO_FRAG);
-      quadBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-
-      lineBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, lineData.byteLength, gl.DYNAMIC_DRAW);
-
-      pointBuf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, pointBuf);
-      gl.bufferData(gl.ARRAY_BUFFER, pointData.byteLength, gl.DYNAMIC_DRAW);
-
-      state.backend = "webgl";
-      gl.viewport(0, 0, canvasEl.width, canvasEl.height);
-    }
-  } catch (err) {
-    console.warn("[Learn Alone] WebGL fallback to Canvas 2D:", err?.message || err);
-    gl = null;
-  }
-
-  if (!gl) {
+  if (!initGlResources()) {
     ctx2d = canvasEl.getContext("2d");
     state.backend = ctx2d ? "canvas2d" : "none";
   }
@@ -889,28 +975,36 @@ export function initWebGLEngine() {
     el?.classList?.contains("app-shell") || el?.classList?.contains("page-enter") ||
     el?.closest?.(".webgl-orbit-zone");
 
-  window.addEventListener("pointerdown", (e) => {
-    if (getEffectsLock() || e.button !== 0 || !isOrbitTarget(e.target)) return;
-    state.dragging = true;
-    state.dragPtrId = e.pointerId;
-    state.dragX = e.clientX;
-    state.dragY = e.clientY;
-  });
-  window.addEventListener("pointermove", (e) => {
-    if (!state.dragging || e.pointerId !== state.dragPtrId || getEffectsLock()) return;
-    const dx = e.clientX - state.dragX;
-    const dy = e.clientY - state.dragY;
-    state.dragX = e.clientX;
-    state.dragY = e.clientY;
-    state.targetYaw -= dx * 0.0065;
-    state.targetPitch = Math.max(-0.25, Math.min(0.95, state.targetPitch + dy * 0.005));
-  });
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (getEffectsLock() || e.button !== 0 || !isOrbitTarget(e.target)) return;
+      state.dragging = true;
+      state.dragPtrId = e.pointerId;
+      state.dragX = e.clientX;
+      state.dragY = e.clientY;
+    },
+    { signal }
+  );
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!state.dragging || e.pointerId !== state.dragPtrId || getEffectsLock()) return;
+      const dx = e.clientX - state.dragX;
+      const dy = e.clientY - state.dragY;
+      state.dragX = e.clientX;
+      state.dragY = e.clientY;
+      state.targetYaw -= dx * 0.0065;
+      state.targetPitch = Math.max(-0.25, Math.min(0.95, state.targetPitch + dy * 0.005));
+    },
+    { signal }
+  );
   const endDrag = () => {
     state.dragging = false;
     state.dragPtrId = null;
   };
-  window.addEventListener("pointerup", endDrag);
-  window.addEventListener("pointercancel", endDrag);
+  window.addEventListener("pointerup", endDrag, { signal });
+  window.addEventListener("pointercancel", endDrag, { signal });
 
   window.addEventListener(
     "wheel",
@@ -919,32 +1013,41 @@ export function initWebGLEngine() {
       e.preventDefault();
       state.targetDist = Math.max(4.4, Math.min(14.0, state.targetDist + e.deltaY * 0.006));
     },
-    { passive: false }
+    { passive: false, signal }
   );
 
   // Sync live with Scrubbable Numbers & Effects Lock
-  window.addEventListener("la:scrubchange", (ev) => {
-    const d = ev?.detail || {};
-    if (d.paramKey === "lam" || d.paramKey === "l1") {
-      setWebGLParam("lambda", d.value);
-    }
-  });
-  window.addEventListener("la:statechange", (ev) => {
-    if (ev?.detail?.type === "effectsLock") {
-      if (ev.detail.effectsLock) {
-        state.targetYaw = 0;
-        state.targetPitch = 0.14;
+  window.addEventListener(
+    "la:scrubchange",
+    (ev) => {
+      const d = ev?.detail || {};
+      if (d.paramKey === "lam" || d.paramKey === "l1") {
+        setWebGLParam("lambda", d.value);
       }
-      needsStaticRender = true;
-    }
-  });
+    },
+    { signal }
+  );
+  window.addEventListener(
+    "la:statechange",
+    (ev) => {
+      if (ev?.detail?.type === "effectsLock") {
+        if (ev.detail.effectsLock) {
+          state.targetYaw = 0;
+          state.targetPitch = 0.14;
+        }
+        needsStaticRender = true;
+      }
+    },
+    { signal }
+  );
+  window.addEventListener("pagehide", disposeWebGLEngine, { signal });
 
   if ("IntersectionObserver" in window && canvasEl) {
     try {
-      const io = new IntersectionObserver((entries) => {
+      stageObserver = new IntersectionObserver((entries) => {
         stageInViewport = Boolean(entries[0]?.isIntersecting ?? true);
       });
-      io.observe(canvasEl);
+      stageObserver.observe(canvasEl);
     } catch {
       stageInViewport = true;
     }

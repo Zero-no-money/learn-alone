@@ -550,3 +550,54 @@ export const api = {
     return { weakTopics: open, topTags, prompt };
   },
 };
+
+let idlePreloadDoneKeys = new Set();
+
+export function preloadAdjacentContentIdle({ currentSubjectSlug = "", currentCourseId = "" } = {}) {
+  if (typeof navigator !== "undefined") {
+    if (!navigator.onLine) return;
+    if (navigator.connection?.saveData) return;
+  }
+  const key = `${currentSubjectSlug}::${currentCourseId}`;
+  if (idlePreloadDoneKeys.has(key)) return;
+  idlePreloadDoneKeys.add(key);
+
+  const run = async () => {
+    try {
+      const manifest = await loadManifest();
+      const courses = Array.isArray(manifest?.courses) ? manifest.courses : [];
+      if (!courses.length) return;
+      const targets = [];
+      const isAlgebra =
+        currentSubjectSlug.includes("dai-so") || currentCourseId.includes("dstt");
+      const isCalc =
+        currentSubjectSlug.includes("giai-tich") || currentCourseId.includes("gt1");
+
+      const firstAlgebra = courses.find((c) => c.id.includes("dstt") && c.lessons?.length);
+      const firstCalc = courses.find((c) => c.id.includes("gt1") && c.lessons?.length);
+
+      if (isAlgebra && firstCalc) {
+        targets.push(firstCalc);
+      } else if (isCalc && firstAlgebra) {
+        targets.push(firstAlgebra);
+      } else {
+        if (firstAlgebra) targets.push(firstAlgebra);
+        if (firstCalc) targets.push(firstCalc);
+      }
+
+      for (const c of targets.slice(0, 2)) {
+        const lid = c.lessons?.[0]?.id;
+        if (!lid) continue;
+        await fetchJson(`./content/courses/${c.id}/lessons/${lid}.json`, { retries: 0, timeoutMs: 6000 }).catch(() => null);
+      }
+    } catch {
+      // silent idle warmup
+    }
+  };
+
+  if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(() => { run(); }, { timeout: 2500 });
+  } else {
+    setTimeout(() => { run(); }, 1400);
+  }
+}

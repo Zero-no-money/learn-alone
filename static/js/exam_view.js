@@ -162,9 +162,20 @@ export async function renderExamRoom(
 ) {
   let timerHandle = null;
   let draftTimeout = null;
+  let handleTimerVisibility = null;
   const clearTimers = () => {
-    if (timerHandle) clearInterval(timerHandle);
-    if (draftTimeout) clearTimeout(draftTimeout);
+    if (timerHandle) {
+      clearInterval(timerHandle);
+      timerHandle = null;
+    }
+    if (draftTimeout) {
+      clearTimeout(draftTimeout);
+      draftTimeout = null;
+    }
+    if (handleTimerVisibility) {
+      document.removeEventListener("visibilitychange", handleTimerVisibility);
+      handleTimerVisibility = null;
+    }
   };
   onCleanup(clearTimers);
 
@@ -186,6 +197,15 @@ export async function renderExamRoom(
           ? draft.remainingSeconds
           : selectedTotalSeconds);
     let elapsedSeconds = Math.max(0, selectedTotalSeconds - remainingSeconds);
+    let deadlineAt = Date.now() + remainingSeconds * 1000;
+    let elapsedBase = elapsedSeconds;
+    let resumeStartedAt = Date.now();
+    const syncWallClock = () => {
+      if (phase !== "taking" || !timedMode || paused) return;
+      const now = Date.now();
+      remainingSeconds = Math.max(0, Math.ceil((deadlineAt - now) / 1000));
+      elapsedSeconds = elapsedBase + Math.max(0, Math.floor((now - resumeStartedAt) / 1000));
+    };
     const answers = { ...(draft?.answers || {}) };
     const flagged = new Set(draft?.flagged || []);
     const checkedRubric = {};
@@ -263,17 +283,27 @@ export async function renderExamRoom(
 
     const startTimer = () => {
       if (timerHandle) clearInterval(timerHandle);
-      timerHandle = setInterval(() => {
+      deadlineAt = Date.now() + remainingSeconds * 1000;
+      elapsedBase = elapsedSeconds;
+      resumeStartedAt = Date.now();
+      const tickWallClock = () => {
         if (phase !== "taking" || !timedMode || paused) return;
-        remainingSeconds = Math.max(0, remainingSeconds - 1);
-        elapsedSeconds += 1;
+        syncWallClock();
         updatePacingUi();
         if (remainingSeconds === 0) {
           clearTimers();
           showToast("Hết giờ làm bài! Chuyển sang bước chấm điểm & đối chiếu lời giải.");
           enterGradingPhase();
         }
-      }, 1000);
+      };
+      if (handleTimerVisibility) {
+        document.removeEventListener("visibilitychange", handleTimerVisibility);
+      }
+      handleTimerVisibility = () => {
+        if (!document.hidden) tickWallClock();
+      };
+      document.addEventListener("visibilitychange", handleTimerVisibility);
+      timerHandle = setInterval(tickWallClock, 500);
     };
 
     const computeLiveGrading = () => {
@@ -463,6 +493,9 @@ export async function renderExamRoom(
             selectedTotalSeconds = mins * 60;
             remainingSeconds = selectedTotalSeconds;
             elapsedSeconds = 0;
+            elapsedBase = 0;
+            deadlineAt = Date.now() + remainingSeconds * 1000;
+            resumeStartedAt = Date.now();
             timedMode = true;
             paused = false;
             saveDurationPref(mins);
@@ -489,11 +522,24 @@ export async function renderExamRoom(
           });
         });
         root.querySelector("#btn-toggle-pause")?.addEventListener("click", (e) => {
-          paused = !paused;
+          if (!paused) {
+            syncWallClock();
+            elapsedBase = elapsedSeconds;
+            paused = true;
+          } else {
+            deadlineAt = Date.now() + remainingSeconds * 1000;
+            resumeStartedAt = Date.now();
+            paused = false;
+          }
           e.currentTarget.innerHTML = `${icon(paused ? "play" : "pause")} ${paused ? "Tiếp tục" : "Tạm dừng"}`;
         });
         root.querySelector("#btn-toggle-mode")?.addEventListener("click", (e) => {
           timedMode = !timedMode;
+          if (timedMode && !paused) {
+            deadlineAt = Date.now() + remainingSeconds * 1000;
+            elapsedBase = elapsedSeconds;
+            resumeStartedAt = Date.now();
+          }
           e.currentTarget.textContent = timedMode ? "Tắt bấm giờ" : "Bật bấm giờ";
           updatePacingUi();
         });

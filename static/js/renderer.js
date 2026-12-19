@@ -8,6 +8,7 @@ import {
 import { resolveFeynmanIntuition } from "./content_hydrator.js";
 import { icon } from "./icons.js";
 import { initDotProductDiagrams, mountMathLabToolbar } from "./extras.js";
+import { resizeSmoothScroll } from "./motion_clock.js";
 import { enhanceScrubbableExample } from "./scrubbable.js";
 import { getDefaultCloze } from "./settings_modal.js";
 import { playTactileClick } from "./ui_engine.js";
@@ -64,10 +65,49 @@ function protectMath(markdown) {
   return { text, tokens };
 }
 
+const MAX_KATEX_CACHE = 1600;
+const katexHtmlCache = new Map();
+
+export function renderKatexCached(latex, displayMode = false) {
+  const src = String(latex ?? "").trim();
+  if (!src || typeof window.katex?.renderToString !== "function") {
+    return null;
+  }
+  const key = `${displayMode ? "D:" : "I:"}${src}`;
+  const hit = katexHtmlCache.get(key);
+  if (hit !== undefined) return hit;
+  try {
+    const html = window.katex.renderToString(src, {
+      displayMode: Boolean(displayMode),
+      throwOnError: false,
+      strict: "ignore",
+    });
+    if (katexHtmlCache.size >= MAX_KATEX_CACHE) {
+      const oldestKey = katexHtmlCache.keys().next().value;
+      if (oldestKey !== undefined) katexHtmlCache.delete(oldestKey);
+    }
+    katexHtmlCache.set(key, html);
+    return html;
+  } catch {
+    return null;
+  }
+}
+
 function restoreMath(html, tokens) {
   let out = html;
   tokens.forEach((raw, i) => {
-    out = out.replace(`@@MATH_TOKEN_${i}@@`, () => escapeHtml(raw));
+    out = out.replace(`@@MATH_TOKEN_${i}@@`, () => {
+      if (typeof window.katex?.renderToString === "function") {
+        if (raw.startsWith("$$") && raw.endsWith("$$") && raw.length >= 4) {
+          const rendered = renderKatexCached(raw.slice(2, -2), true);
+          if (rendered !== null) return rendered;
+        } else if (raw.startsWith("$") && raw.endsWith("$") && raw.length >= 2) {
+          const rendered = renderKatexCached(raw.slice(1, -1), false);
+          if (rendered !== null) return rendered;
+        }
+      }
+      return escapeHtml(raw);
+    });
   });
   return out;
 }
@@ -684,6 +724,7 @@ function transformAcademicBlocks(container) {
         hintBtn.setAttribute("aria-expanded", String(open));
         hintBtn.textContent = open ? "💡 Ẩn gợi ý" : "💡 Xem gợi ý hướng đi";
       }
+      resizeSmoothScroll();
     };
 
     const setSolOpen = (open) => {
@@ -692,6 +733,7 @@ function transformAcademicBlocks(container) {
         solBtn.setAttribute("aria-expanded", String(open));
         solBtn.textContent = open ? "📝 Ẩn lời giải chi tiết" : "📝 Xem lời giải chi tiết";
       }
+      resizeSmoothScroll();
     };
 
     hintBtn?.addEventListener("click", () => {
@@ -808,7 +850,7 @@ function transformAcademicBlocks(container) {
       setSolOpen(false);
 
       // Re-render KaTeX inside the regenerated Example Card
-      if (typeof window.renderMathInElement === "function") {
+      if (typeof window.renderMathInElement === "function" && card.textContent?.includes("$")) {
         try {
           window.renderMathInElement(card, {
             delimiters: [
@@ -892,7 +934,7 @@ export function enhanceAcademicDom(container) {
   upgradeSmoothAccordions(container);
 
   // KaTeX math rendering (graceful no-op if offline)
-  if (typeof window.renderMathInElement === "function") {
+  if (typeof window.renderMathInElement === "function" && container.textContent?.includes("$")) {
     try {
       window.renderMathInElement(container, {
         delimiters: [
@@ -1101,7 +1143,7 @@ function initFormulaClozeControls(container) {
       `;
       coreCard.appendChild(drawer);
 
-      if (typeof window.renderMathInElement === "function") {
+      if (typeof window.renderMathInElement === "function" && drawer.textContent?.includes("$")) {
         try {
           window.renderMathInElement(drawer, {
             delimiters: [
@@ -1119,6 +1161,7 @@ function initFormulaClozeControls(container) {
         const open = coreCard.classList.toggle("is-feynman-open");
         feynmanBtn.classList.toggle("is-active", open);
         feynmanBtn.setAttribute("aria-expanded", String(open));
+        resizeSmoothScroll();
       });
     }
 
@@ -1200,6 +1243,7 @@ function upgradeSmoothAccordions(container) {
     trigger.addEventListener("click", () => {
       const open = acc.classList.toggle("is-open");
       trigger.setAttribute("aria-expanded", String(open));
+      resizeSmoothScroll();
     });
   });
 }
@@ -1363,6 +1407,10 @@ function initInteractiveEigenDiagrams(container) {
     };
 
     const tick = (now) => {
+      if (!document.body.contains(card)) {
+        rafId = 0;
+        return;
+      }
       const elapsed = Math.max(0, now - animStartTime);
       const t = Math.min(1, elapsed / ANIM_DURATION_MS);
       // Smooth cubic-out easing — always completes in 180ms regardless of frame rate

@@ -1,4 +1,4 @@
-import { api } from "./api.js";
+import { api, preloadAdjacentContentIdle } from "./api.js";
 import { renderDashboard } from "./dashboard.js";
 import { renderExamListView, renderExamRoom } from "./exam_view.js";
 import { renderExercisesView } from "./exercises_view.js";
@@ -125,6 +125,7 @@ async function route() {
       setReadingProgressEnabled(false);
       setWebGLScene({ mode: "home", subjectSlug: "" });
       await renderDashboard(app, shared);
+      preloadAdjacentContentIdle({});
       return;
     }
 
@@ -138,6 +139,7 @@ async function route() {
         subjectSlug: slug,
         initialTab: params.get("tab") || "lessons",
       });
+      preloadAdjacentContentIdle({ currentSubjectSlug: slug });
       return;
     }
 
@@ -186,6 +188,7 @@ async function route() {
         targetSectionId: params.get("section") || "",
       });
       setReadingProgressEnabled(true);
+      preloadAdjacentContentIdle({ currentCourseId: parts[1] });
       return;
     }
 

@@ -152,6 +152,7 @@ if (pomo.day !== dayKey()) {
 const pomoMounts = new Set();
 let pomoTimer = 0;
 let pomoDocClickBound = false;
+let pomoVisBound = false;
 
 /* ---------- Focus Ambient Sound (Web Audio API, zero external files) ---------- */
 const FOCUS_SOUND_KEY = "la_focus_sound_v1";
@@ -335,6 +336,10 @@ function closeAllPomoPopovers() {
     m.querySelector(".pomo-btn")?.setAttribute("aria-expanded", "false");
   });
   ambientMounts.forEach((m) => {
+    if (!m.isConnected) {
+      ambientMounts.delete(m);
+      return;
+    }
     m.querySelector(".ambient-pop")?.classList.add("hidden");
     m.querySelector(".ambient-btn")?.setAttribute("aria-expanded", "false");
   });
@@ -416,6 +421,13 @@ export function mountPomodoro(host, { position = "append" } = {}) {
     pomoDocClickBound = true;
     document.addEventListener("click", closeAllPomoPopovers);
   }
+  if (!pomoVisBound) {
+    pomoVisBound = true;
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && pomo.running) pomoTick();
+    });
+  }
+  pomoMounts.forEach((m) => { if (!m.isConnected) pomoMounts.delete(m); });
   const wrap = document.createElement("div");
   wrap.className = "pomo-widget";
   wrap.innerHTML = `
@@ -574,6 +586,7 @@ export function mountAmbientSound(host, { position = "prepend" } = {}) {
     setFocusVolume(volSlider.value);
   });
 
+  ambientMounts.forEach((m) => { if (!m.isConnected) ambientMounts.delete(m); });
   ambientMounts.add(wrap);
   wrap.__render(true);
 }

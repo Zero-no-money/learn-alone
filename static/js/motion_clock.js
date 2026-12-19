@@ -185,6 +185,20 @@ export function resumeSmoothScroll(reason = "modal") {
   }
 }
 
+export function resizeSmoothScroll() {
+  if (lenisInstance && typeof lenisInstance.resize === "function") {
+    try {
+      lenisInstance.resize();
+    } catch {
+      // ignore
+    }
+  }
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  targetY = Math.max(0, Math.min(maxScroll, targetY));
+  currentY = Math.max(0, Math.min(maxScroll, currentY));
+  updateScrollMetrics();
+}
+
 export function getScrollProgress() {
   return scrollProgress;
 }
