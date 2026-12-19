@@ -10,7 +10,6 @@ const STATUS_LABELS = {
 };
 
 export async function renderMistakesView(root, { initialCourseId, showToast, refreshMistakeBadge }) {
-  root.innerHTML = `<div class="loading-box">Đang tải Sổ lỗi sai...</div>`;
   const filters = {
     courseId: initialCourseId || "",
     status: "",

@@ -10,6 +10,7 @@
  *   - lesson-calculus : 3D paraboloid surface + tangent plane + revolution rings
  */
 
+import { getScrollProgress, registerMotionTask } from "./motion_clock.js";
 import { getEffectsLock } from "./ui_engine.js";
 
 const BG_VERT = `
@@ -281,7 +282,15 @@ const state = {
 };
 
 let canvasEl = null;
-let rafId = 0;
+let splineCanvasEl = null;
+let splineApp = null;
+let splineLoadedKey = "";
+let stageInViewport = true;
+let needsStaticRender = true;
+let splineScenes = {
+  "giai-tich-1": "",
+  "dai-so-tuyen-tinh": "",
+};
 
 // WebGL handles
 let gl = null;
@@ -570,6 +579,7 @@ function resizeCanvas() {
     canvasEl.width = w;
     canvasEl.height = h;
     if (gl) gl.viewport(0, 0, w, h);
+    needsStaticRender = true;
   }
 }
 
@@ -618,20 +628,27 @@ function drawCanvas2DFallback(mvp) {
   }
 }
 
-function tick(ts) {
-  rafId = window.requestAnimationFrame(tick);
-  const dt = Math.min(0.05, Math.max(0.001, (ts - (state.lastTs || ts)) / 1000));
+function tick(ts, extDt) {
+  if (document.hidden || !stageInViewport) return;
+  const dt = Number.isFinite(extDt)
+    ? Math.min(0.05, Math.max(0.001, extDt))
+    : Math.min(0.05, Math.max(0.001, (ts - (state.lastTs || ts)) / 1000));
   state.lastTs = ts;
 
   const locked = getEffectsLock() || state.reducedMotion;
+  if (locked && !needsStaticRender) {
+    return;
+  }
   if (!locked) {
     state.time += dt;
   }
+  needsStaticRender = false;
 
-  // Damped spring physics
+  // Damped spring physics + subtle scroll parallax from single motion clock
+  const scrollOffset = locked ? 0 : getScrollProgress() * 0.14;
   const k = Math.min(1, dt * (locked ? 10 : 5.2));
   const ty = locked ? 0 : state.targetYaw;
-  const tp = locked ? 0.14 : state.targetPitch;
+  const tp = locked ? 0.14 : state.targetPitch + scrollOffset;
   state.yaw += (ty - state.yaw) * k;
   state.pitch += (tp - state.pitch) * k;
   state.dist += (state.targetDist - state.dist) * k;
@@ -639,6 +656,15 @@ function tick(ts) {
   state.ty += (state.targetTy - state.ty) * k;
   state.lambda += (state.targetLambda - state.lambda) * Math.min(1, dt * 8.5);
   state.warp = Math.max(0, state.warp - dt * 1.9);
+
+  if (splineApp && typeof splineApp.setVariable === "function") {
+    try {
+      splineApp.setVariable("lambda", state.lambda);
+      splineApp.setVariable("scrollProgress", getScrollProgress());
+    } catch {
+      // ignore if scene has no matching variable
+    }
+  }
 
   if (canvasEl && (canvasEl.width === 0 || canvasEl.height === 0)) resizeCanvas();
   const aspect = (canvasEl?.width || 1) / Math.max(1, canvasEl?.height || 1);
@@ -671,9 +697,10 @@ function tick(ts) {
     gl.uniform1f(gl.getUniformLocation(bgProg, "u_modeTint"), modeTint);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    // Pass 2: Additive 3D monuments & particles
+    // Pass 2: Additive 3D monuments & particles (slightly softer on lesson reading views)
+    const isLessonView = state.mode.startsWith("lesson-");
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.blendFunc(gl.SRC_ALPHA, isLessonView ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     gl.useProgram(geoProg);
     gl.uniformMatrix4fv(gl.getUniformLocation(geoProg, "u_mvp"), false, mvp);
 
@@ -711,14 +738,58 @@ function tick(ts) {
   }
 }
 
+export function configureSplineScenes(urlMap = {}) {
+  splineScenes = { ...splineScenes, ...(urlMap && typeof urlMap === "object" ? urlMap : {}) };
+  maybeLoadSplineForSubject(state.subjectSlug);
+}
+
+function maybeLoadSplineForSubject(subjectSlug) {
+  const configured = { ...splineScenes, ...(window.__LEARN_ALONE_SPLINE_SCENES__ || {}) };
+  const key = subjectSlug && configured[subjectSlug] ? subjectSlug : "";
+  const url = key ? String(configured[key] || "").trim() : "";
+  if (!url || !navigator.onLine || typeof window.SplineRuntime?.Application !== "function") {
+    if (splineCanvasEl) splineCanvasEl.classList.remove("is-loaded");
+    return;
+  }
+  if (splineLoadedKey === url && splineApp) {
+    splineCanvasEl?.classList.add("is-loaded");
+    return;
+  }
+  if (!splineCanvasEl) {
+    splineCanvasEl = document.createElement("canvas");
+    splineCanvasEl.id = "spline-stage-canvas";
+    splineCanvasEl.className = "spline-stage-canvas";
+    splineCanvasEl.setAttribute("aria-hidden", "true");
+    canvasEl?.after(splineCanvasEl);
+  }
+  try {
+    splineApp = new window.SplineRuntime.Application(splineCanvasEl);
+    splineApp
+      .load(url)
+      .then(() => {
+        splineLoadedKey = url;
+        splineCanvasEl?.classList.add("is-loaded");
+      })
+      .catch(() => {
+        splineCanvasEl?.classList.remove("is-loaded");
+      });
+  } catch {
+    splineCanvasEl?.classList.remove("is-loaded");
+  }
+}
+
 export function setWebGLScene(opts = {}) {
   if (opts.mode) state.mode = opts.mode;
   if (canvasEl) canvasEl.dataset.mode = state.mode;
-  if (typeof opts.subjectSlug === "string") state.subjectSlug = opts.subjectSlug;
+  if (typeof opts.subjectSlug === "string") {
+    state.subjectSlug = opts.subjectSlug;
+    maybeLoadSplineForSubject(opts.subjectSlug);
+  }
   if (typeof opts.portalCount === "number") state.portalCount = opts.portalCount;
   if (typeof opts.lambda === "number" && Number.isFinite(opts.lambda)) {
     state.targetLambda = Math.max(-2, Math.min(3, opts.lambda));
   }
+  needsStaticRender = true;
 
   // Smooth spherical camera choreography (650ms spring settle)
   if (state.mode === "home") {
@@ -747,6 +818,7 @@ export function setWebGLParam(key, value) {
   if (!Number.isFinite(num)) return;
   if (key === "lambda" || key === "lam" || key === "l1") {
     state.targetLambda = Math.max(-2.0, Math.min(3.0, num));
+    needsStaticRender = true;
   }
 }
 
@@ -858,17 +930,32 @@ export function initWebGLEngine() {
     }
   });
   window.addEventListener("la:statechange", (ev) => {
-    if (ev?.detail?.type === "effectsLock" && ev.detail.effectsLock) {
-      state.targetYaw = 0;
-      state.targetPitch = 0.14;
+    if (ev?.detail?.type === "effectsLock") {
+      if (ev.detail.effectsLock) {
+        state.targetYaw = 0;
+        state.targetPitch = 0.14;
+      }
+      needsStaticRender = true;
     }
   });
 
+  if ("IntersectionObserver" in window && canvasEl) {
+    try {
+      const io = new IntersectionObserver((entries) => {
+        stageInViewport = Boolean(entries[0]?.isIntersecting ?? true);
+      });
+      io.observe(canvasEl);
+    } catch {
+      stageInViewport = true;
+    }
+  }
+
   state.initialized = true;
+  needsStaticRender = true;
   if (canvasEl) {
     canvasEl.dataset.engine = state.backend;
     canvasEl.dataset.mode = state.mode;
   }
-  if (!rafId) rafId = window.requestAnimationFrame(tick);
+  registerMotionTask("webgl-stage", tick);
   return getWebGLStatus();
 }

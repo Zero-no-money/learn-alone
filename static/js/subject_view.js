@@ -27,7 +27,6 @@ export async function renderSubjectView(
   root,
   { subjectSlug, initialTab = "lessons", showToast, refreshMistakeBadge }
 ) {
-  root.innerHTML = `<div class="loading-box">Đang tải không gian môn học...</div>`;
   try {
     const { courses } = await api.listCourses();
     await refreshMistakeBadge?.();
@@ -227,21 +226,6 @@ export async function renderSubjectView(
           </button>
         </div>
       </section>
-
-      <div class="portal-ring-strip" aria-label="Cổng dịch chuyển bài học 3D">
-        ${subject.chapters
-          .flatMap((ch) =>
-            (ch.lessons || []).map(
-              (l) =>
-                `<a class="portal-ring-btn" data-portal-launch="1" href="#/course/${encodeURIComponent(ch.id)}/lesson/${encodeURIComponent(l.id)}">
-                   <span class="portal-ring-orb" aria-hidden="true"></span>
-                   <span>${escapeHtml(cleanLessonTitle(l.title))}</span>
-                 </a>`
-            )
-          )
-          .slice(0, 8)
-          .join("")}
-      </div>
 
       <div class="subject-toolbar-row">
         <div class="subject-tabs" role="tablist" aria-label="Phân khu môn học">

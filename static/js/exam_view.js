@@ -46,7 +46,6 @@ function vnuGradeFromScore(score10) {
 }
 
 export async function renderExamListView(root, { courseId }) {
-  root.innerHTML = `<div class="loading-box">Đang tải danh sách đề thi...</div>`;
   try {
     const course = await api.getCourse(courseId);
     const { courses: allCourses = [] } = await api.listCourses().catch(() => ({ courses: [] }));
@@ -161,7 +160,6 @@ export async function renderExamRoom(
   root,
   { courseId, examId, initialDurationMinutes = 0, showToast, refreshMistakeBadge, onCleanup }
 ) {
-  root.innerHTML = `<div class="loading-box">Đang mở đề thi...</div>`;
   let timerHandle = null;
   let draftTimeout = null;
   const clearTimers = () => {

@@ -30,6 +30,7 @@ import {
   notifyStateChange,
   playTactileClick,
 } from "./ui_engine.js";
+import { pauseSmoothScroll, resumeSmoothScroll } from "./motion_clock.js";
 import { setWebGLScene, triggerPortalWarp } from "./webgl_engine.js";
 
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
@@ -99,8 +100,6 @@ export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
 ) {
-  root.innerHTML = `<div class="loading-box" style="margin:28px auto;max-width:680px;">Đang tải bài học...</div>`;
-
   let sidebarCollapsed = localStorage.getItem("uet_sidebar_collapsed") === "1";
   let mobileDrawerOpen = false;
   let cramMode = localStorage.getItem("uet_cram_mode") === "1";
@@ -171,8 +170,6 @@ export async function renderLessonView(
       sectionId: activeSectionId,
       title: lesson.title,
     });
-    const hudCrumb = document.getElementById("hud-breadcrumb");
-    if (hudCrumb) hudCrumb.textContent = cleanLessonTitle(lesson.title).slice(0, 34);
 
     const initialMasteryStats = computeCourseMasteryStats();
 
@@ -653,7 +650,7 @@ export async function renderLessonView(
                   ${icon("sliders")} <span>Chế độ ▾</span>
                 </button>
                 <div id="modes-popover-panel" class="hud-modes-popover hidden" role="menu">
-                  <div class="hud-modes-title">Chế độ học &amp; Buồng lái 3D</div>
+                  <div class="hud-modes-title">Chế độ học tập</div>
                   <button type="button" id="btn-focus-mode" class="hud-mode-row ${focusMode ? "is-active" : ""}" aria-pressed="${focusMode}">
                     <span class="hud-mode-meta"><span>🎯 Tập trung</span><small>Khóa Khối 2–4 tới khi qua Checkpoint</small></span>
                     <span class="hud-switch" aria-hidden="true"></span>
@@ -677,7 +674,7 @@ export async function renderLessonView(
                 </div>
               </div>
 
-              <a class="btn btn-gradient btn-sm btn-topbar-exam" href="#/course/${encodeURIComponent(courseId)}/exams">
+              <a class="btn btn-primary btn-sm btn-topbar-exam" href="#/course/${encodeURIComponent(courseId)}/exams">
                 ${icon("clipboard")} <span>Luyện đề thi</span>
               </a>
 
@@ -692,7 +689,7 @@ export async function renderLessonView(
 
         <div class="lesson-body-grid">
           <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop" aria-hidden="true"></div>
-          <aside class="lesson-sidebar" id="lesson-sidebar" aria-label="Danh sách bài học">
+          <aside class="lesson-sidebar" id="lesson-sidebar" data-lenis-prevent="true" aria-label="Danh sách bài học">
             <div class="lesson-sidebar-inner">
               <div class="sb-header">
                 <span class="sb-course-name">${escapeHtml(course.title)}</span>
@@ -878,6 +875,8 @@ export async function renderLessonView(
       mobileDrawerOpen = Boolean(open);
       workspace?.classList.toggle("mobile-drawer-open", mobileDrawerOpen);
       document.body.classList.toggle("mobile-drawer-locked", mobileDrawerOpen);
+      if (mobileDrawerOpen) pauseSmoothScroll("drawer");
+      else resumeSmoothScroll("drawer");
       syncSidebarToggleUi();
     };
 
@@ -1652,6 +1651,7 @@ export async function renderLessonView(
       document.removeEventListener("click", handleModesOutsideClick);
       document.body.classList.remove("in-lesson-view");
       document.body.classList.remove("mobile-drawer-locked");
+      resumeSmoothScroll("drawer");
       if (sectionObserver) sectionObserver.disconnect();
       window.removeEventListener("resize", handleViewportResize);
       window.removeEventListener("keydown", handleDrawerKeydown);

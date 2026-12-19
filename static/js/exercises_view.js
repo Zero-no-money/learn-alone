@@ -26,8 +26,6 @@ export async function renderExercisesView(
   root,
   { viewMode = "hub", subjectSlug = "", courseId = "", showToast, refreshMistakeBadge }
 ) {
-  root.innerHTML = `<div class="loading-box">Đang tải kho bài tập...</div>`;
-
   try {
     const { courses } = await api.listCourses();
     const subjects = groupCoursesBySubject(courses);

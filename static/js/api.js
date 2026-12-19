@@ -11,6 +11,7 @@ const MASTERY_STORAGE_KEY = "uet_section_mastery";
 const MASTERY_VALID = new Set(["none", "urgent", "okay", "mastered"]);
 const RETRYABLE_HTTP_STATUS = new Set([429, 500, 502, 503, 504]);
 let manifestCache = null;
+const jsonCache = new Map();
 
 function loadMasteryMap() {
   try {
@@ -76,6 +77,9 @@ async function fetchJson(relativePath, { retries = 2, timeoutMs = 12000 } = {}) 
   const cleanPath = String(relativePath || "").trim().replace(/^\/+/, "");
   const normalizedRel = cleanPath.startsWith("./") ? cleanPath : `./${cleanPath}`;
   const url = new URL(normalizedRel, window.location.href).href;
+  if (jsonCache.has(url)) {
+    return jsonCache.get(url);
+  }
 
   let lastError = null;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
@@ -97,7 +101,9 @@ async function fetchJson(relativePath, { retries = 2, timeoutMs = 12000 } = {}) 
         throw err;
       }
       try {
-        return await resp.json();
+        const parsed = await resp.json();
+        jsonCache.set(url, parsed);
+        return parsed;
       } catch (parseErr) {
         const err = new Error(`Dữ liệu ${normalizedRel} không hợp lệ (${parseErr?.message || "JSON parse error"})`);
         if (attempt < retries) {

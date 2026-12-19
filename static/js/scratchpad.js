@@ -24,6 +24,7 @@ export function initFloatingScratchpad() {
 
   const panel = document.createElement("aside");
   panel.id = "scratchpad-panel";
+  panel.setAttribute("data-lenis-prevent", "true");
   panel.className = "scratchpad-panel";
   panel.setAttribute("aria-label", "Bảng nháp nhanh");
   panel.setAttribute("aria-hidden", "true");

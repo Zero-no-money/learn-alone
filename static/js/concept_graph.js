@@ -172,7 +172,7 @@ export function openConceptGraphModal({ course, currentLessonId = "", currentSec
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-label", "Bản đồ liên kết kiến thức");
   modal.innerHTML = `
-    <div class="cg-modal-card">
+    <div class="cg-modal-card" data-lenis-prevent="true">
       <div class="cg-modal-header">
         <div>
           <h2 class="cg-modal-title">🕸️ Bản đồ liên kết kiến thức</h2>

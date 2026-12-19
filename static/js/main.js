@@ -12,13 +12,8 @@ import { mountAmbientSound, mountPomodoro, recordVisit } from "./extras.js";
 import { initSettingsSystem } from "./settings_modal.js";
 import { renderSubjectView } from "./subject_view.js";
 import { initUiEngine } from "./ui_engine.js";
+import { initSmoothScroll } from "./motion_clock.js";
 import { initWebGLEngine, setWebGLScene } from "./webgl_engine.js";
-
-function setHudBreadcrumb(text) {
-  const el = document.getElementById("hud-breadcrumb");
-  if (!el) return;
-  el.textContent = text || "";
-}
 
 let currentCleanup = null;
 let progressCleanup = null;
@@ -128,7 +123,6 @@ async function route() {
     if (parts.length === 0) {
       setActiveNav("dashboard");
       setReadingProgressEnabled(false);
-      setHudBreadcrumb("3D Hub · Trang chủ");
       setWebGLScene({ mode: "home", subjectSlug: "" });
       await renderDashboard(app, shared);
       return;
@@ -138,7 +132,6 @@ async function route() {
       setActiveNav("dashboard");
       setReadingProgressEnabled(false);
       const slug = parts[1];
-      setHudBreadcrumb(slug.includes("dai-so") ? "Không gian Đại số 3D" : "Không gian Giải tích 3D");
       setWebGLScene({ mode: "subject", subjectSlug: slug, portalCount: 5 });
       await renderSubjectView(app, {
         ...shared,
@@ -249,6 +242,7 @@ function boot() {
 
   safeInit("settings", () => initSettingsSystem());
   safeInit("ui-engine", () => initUiEngine());
+  safeInit("motion-clock", () => initSmoothScroll());
   safeInit("webgl-engine", () => initWebGLEngine());
   window.addEventListener("la:toast", (ev) => {
     if (ev?.detail) showToast(String(ev.detail));

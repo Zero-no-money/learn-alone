@@ -10469,19 +10469,309 @@ body,
   }
 }
 
-/* Mobile Layout Refinement: generous 3D peek window at top, cards stacked below */
-@media (max-width: 767px) {
-  .hud-breadcrumb {
-    display: none;
+/* ==========================================================================
+   Unslop Design System, Zero CLS & Absolute Mobile Perfection (v27)
+   ========================================================================== */
+
+:root {
+  --ease-motion: cubic-bezier(0.22, 1, 0.36, 1);
+  --surface-read: rgba(7, 11, 20, 0.94);
+  --surface-dash: rgba(7, 11, 20, 0.80);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --accent-main: #3b82f6;
+  --accent-main-hover: #2563eb;
+}
+
+/* Remove dead breadcrumb / stage caption / portal strip styles */
+.hud-breadcrumb,
+.stage-hud-caption,
+.portal-ring-strip,
+.hero-hud-corners,
+.hero-hand-underline,
+.streak-hand-circle,
+.hero-bookmark-ribbon,
+.card-spotlight-wrap {
+  display: none !important;
+}
+
+/* Prevent horizontal overflow without breaking position:sticky */
+html,
+body,
+.app-shell {
+  overflow-x: clip;
+}
+
+/* Tabular numerals for stable counters & clocks */
+.pomo-time,
+.sb-mastery-pct,
+.subject-pct,
+.streak-count,
+.scrub-val,
+.sb-count,
+.chapter-lesson-prog,
+.hero-foot,
+.exam-timer,
+.subject-hero-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Disciplined Obsidian surfaces */
+.section-card,
+.study-block,
+.srs-deck,
+.comparison-card,
+.chapter-group-card {
+  background: var(--surface-read) !important;
+  border: 1px solid var(--hairline) !important;
+  color: #eef2ff !important;
+  box-shadow: 0 8px 24px -18px rgba(0, 0, 0, 0.65) !important;
+}
+
+.hero-continue,
+.streak-card,
+.subject-card,
+.ex-hub-card,
+.combined-empty-card,
+.add-subject-card {
+  background: var(--surface-dash) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  color: #eef2ff !important;
+  box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Remove AI-slop hover bounce, 3D tilt, and excessive glow on reading cards */
+.study-block:hover,
+.section-card:hover,
+.hero-continue:hover,
+.subject-card:hover,
+.tilt-card:hover {
+  transform: none !important;
+  border-color: rgba(59, 130, 246, 0.42) !important;
+  transition: border-color 180ms var(--ease-motion);
+}
+.hero-continue,
+.subject-card,
+.tilt-card {
+  transform: none !important;
+  transition: border-color 180ms var(--ease-motion), background 180ms var(--ease-motion);
+}
+.progress-shimmer-track::after,
+.hero-cta-shimmer::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Restrain subject card covers (remove neon rainbow waves) */
+.course-cover {
+  background: rgba(15, 23, 42, 0.62) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-top: 2px solid var(--accent-main) !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 10px 18px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.course-cover-grid {
+  display: none !important;
+}
+.course-cover-pill {
+  position: static !important;
+  background: rgba(59, 130, 246, 0.14) !important;
+  border: 1px solid rgba(59, 130, 246, 0.34) !important;
+  color: #93c5fd !important;
+}
+
+/* Solid restrained primary CTAs */
+.btn-primary,
+.btn-topbar-exam,
+.hero-cta {
+  background: var(--accent-main) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover,
+.btn-topbar-exam:hover,
+.hero-cta:hover {
+  background: var(--accent-main-hover) !important;
+  transform: none !important;
+}
+
+/* Reading typography discipline */
+.lesson-canvas .callout-body,
+.lesson-canvas .md-body p,
+.lesson-canvas .md-body li {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 65ch;
+}
+
+/* Zero-CLS fixed heights & aspect ratios */
+.topbar,
+.lesson-topbar {
+  height: 56px !important;
+  background: rgba(4, 6, 12, 0.86) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.svg-canvas {
+  aspect-ratio: 360 / 235;
+  min-height: 180px;
+}
+.katex-box {
+  min-height: 52px;
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.diagram-card {
+  min-height: 220px;
+}
+
+/* Optional Spline cross-fade canvas layer */
+.spline-stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms var(--ease-motion);
+}
+.spline-stage-canvas.is-loaded {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Absolute Tablet & Mobile Optimization (<= 960px / <= 767px / <= 560px)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .topbar-inner {
+    height: 56px;
+    padding: 0 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
   }
-  .stage-hud-caption {
-    font-size: 0.68rem;
+  .topnav .search-btn-text,
+  .topnav .search-trigger-btn kbd,
+  .topnav .ambient-btn-label,
+  .lesson-topbar .ambient-widget,
+  .lesson-topbar .sb-toggle-label,
+  .lesson-topbar .lesson-search-btn .search-btn-text,
+  .lesson-topbar .lesson-search-btn kbd,
+  .lesson-topbar-title,
+  .lesson-topbar .topbar-sep {
+    display: none !important;
   }
   .lesson-topbar-inner {
-    flex-wrap: nowrap;
+    padding: 0 10px;
     gap: 6px;
+    flex-wrap: nowrap;
   }
-  .lesson-topbar-title {
-    max-width: 130px;
+  .home-hero {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lesson-canvas {
+    padding: 16px 12px 84px !important;
+  }
+  .study-block {
+    padding: 14px !important;
+  }
+  .study-block-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .svg-subgrid {
+    grid-template-columns: 1fr !important;
+  }
+  .course-grid,
+  .ex-hub-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .dashboard-section-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .comparison-table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hud-modes-popover {
+    right: 0;
+    max-width: calc(100vw - 20px);
+  }
+  .scratchpad-fab {
+    bottom: 14px;
+    right: 14px;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+  .cg-modal-card,
+  .sp-dialog,
+  .settings-dialog,
+  .new-modal-dialog {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 88dvh !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .topnav .ambient-widget,
+  .topnav .pomo-widget,
+  .lesson-topbar .pomo-widget,
+  .hero-visual {
+    display: none !important;
+  }
+  .hero-grid-inner {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-continue,
+  .streak-card {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .lesson-back-btn .back-label-text {
+    display: none !important;
+  }
+  .lesson-back-btn {
+    padding: 6px 8px;
+  }
+  .brand-title {
+    display: none !important;
+  }
+  .topnav {
+    gap: 4px !important;
+  }
+  .nav-link {
+    padding: 5px 8px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap;
+  }
+  .icon-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .btn-topbar-exam {
+    padding: 5px 9px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap;
+  }
+  .hud-modes-btn {
+    padding: 5px 8px !important;
+    font-size: 0.74rem !important;
+  }
+  .lesson-topbar .lesson-search-btn {
+    display: none !important;
   }
 }

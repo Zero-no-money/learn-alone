@@ -1017,6 +1017,7 @@ function enhanceKatexBoxes(container) {
     const rawLatex = disp.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim() || "";
     const box = document.createElement("div");
     box.className = "katex-box";
+    box.setAttribute("data-lenis-prevent", "true");
     disp.parentNode?.insertBefore(box, disp);
     box.appendChild(disp);
 

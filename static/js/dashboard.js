@@ -205,27 +205,19 @@ function buildHeroHtml(courses, subjects) {
 
   return `
     <section class="home-hero" style="--accent:${theme.accent};--accent-rgb:${theme.rgb}">
-      <a class="hero-continue tilt-card" href="${href}">
-        <span class="card-spotlight-wrap" aria-hidden="true"><span class="card-spotlight"></span></span>
-        <span class="hero-bookmark-ribbon" aria-hidden="true"></span>
-        <span class="hero-hud-corners" aria-hidden="true">
-          <i class="hud-tl">+</i><i class="hud-tr">+</i><i class="hud-bl">+</i><i class="hud-br">+</i>
-        </span>
+      <a class="hero-continue" href="${href}">
         <div class="hero-grid-inner">
           <div class="hero-copy">
             <span class="hero-eyebrow">${eyebrow}</span>
             <span class="hero-title-wrap">
               <strong class="hero-title">${escapeHtml(lessonTitle)}</strong>
-              <svg class="hero-hand-underline" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M 3 8 Q 62 3 122 7 T 236 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-              </svg>
             </span>
             <span class="hero-sub">${escapeHtml(course.title)}</span>
             ${sectionPillHtml}
-            <span class="hero-progress progress-shimmer-track"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
+            <span class="hero-progress"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
             <span class="hero-foot">
               <span>${done}/${total} mục · ${pct}%${srs.dueCount > 0 ? `<span class="hero-srs-chip">🧠 ${srs.dueCount} thẻ cần ôn</span>` : ""}</span>
-              <span class="hero-cta hero-cta-shimmer">${cta} →</span>
+              <span class="hero-cta">${cta} →</span>
             </span>
           </div>
           <div class="hero-visual" aria-hidden="true">${buildHeroVectorSvg()}</div>
@@ -250,9 +242,6 @@ function buildHeroHtml(courses, subjects) {
             <div class="streak-heading-line">
               <span class="streak-count-wrap">
                 <strong class="streak-count">${streak.current}</strong>
-                <svg class="streak-hand-circle" viewBox="0 0 46 40" aria-hidden="true">
-                  <path d="M 24 4 C 37 3 44 12 42 22 C 40 33 27 37 16 35 C 5 33 2 22 6 12 C 10 4 21 3 31 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
               </span>
               <span class="streak-unit"> ngày liên tiếp</span>
             </div>
@@ -314,7 +303,6 @@ function gradeTagClass(letter) {
 }
 
 export async function renderDashboard(root, { showToast, refreshMistakeBadge }) {
-  root.innerHTML = `<div class="loading-box">Đang tải danh sách môn học...</div>`;
   try {
     const { courses, warnings } = await api.listCourses();
     await refreshMistakeBadge();
@@ -561,10 +549,6 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     const heroHtml = buildHeroHtml(courses, subjects);
 
     root.innerHTML = `<div class="page-enter">
-      <div class="stage-hud-caption webgl-orbit-zone">
-        <span class="stage-hud-dot" aria-hidden="true"></span>
-        <span>Kéo nền trống để xoay 3D · Alt + cuộn để zoom · Giải tích 1: z = sin(r)/r · Đại số TT: Ma trận A(t)</span>
-      </div>
       ${heroHtml}
 
       <div class="dashboard-section-header">
