@@ -79,9 +79,9 @@ void main() {
   float calcBoost = (u_modeTint > 0.5 && u_modeTint < 1.5) ? 1.25 : 0.85;
   float algBoost = (u_modeTint > 1.5) ? 1.25 : 0.85;
 
-  col += cyan * gA * 0.14 * calcBoost;
-  col += violet * gB * 0.14 * algBoost;
-  col += blue * gC * (0.09 + 0.03 * clamp(abs(u_lambda) / 3.0, 0.0, 1.0));
+  col += cyan * gA * 0.22 * calcBoost;
+  col += violet * gB * 0.22 * algBoost;
+  col += blue * gC * (0.14 + 0.04 * clamp(abs(u_lambda) / 3.0, 0.0, 1.0));
 
   // Diagonal light beams
   float beam1 = pow(max(0.0, 1.0 - abs(uv.x * 0.75 + uv.y * 0.65 + 0.15 + sin(t) * 0.06)), 6.0);
@@ -107,14 +107,14 @@ void main() {
       float fresnel = pow(1.0 - clamp(-rd.y, 0.0, 1.0), 3.0);
 
       vec3 floorCol = mix(blue, cyan, 0.45 + 0.35 * sin(hit.x * 0.15 + u_time * 0.3));
-      col += floorCol * (thinGrid * 0.22 + majorGrid * 0.36) * fog;
-      col += mix(cyan, violet, 0.5 + 0.5 * sin(hit.x * 0.1)) * fresnel * fog * 0.14;
+      col += floorCol * (thinGrid * 0.34 + majorGrid * 0.56) * fog;
+      col += mix(cyan, violet, 0.5 + 0.5 * sin(hit.x * 0.1)) * fresnel * fog * 0.24;
     }
   }
 
   // Horizon atmospheric glow
   float horizon = exp(-abs(rd.y + 0.06) * 9.0);
-  col += mix(blue, violet, 0.45) * horizon * 0.12;
+  col += mix(blue, violet, 0.45) * horizon * 0.18;
 
   // Portal warp radial speed flash
   if (u_warp > 0.001) {
@@ -336,7 +336,7 @@ function buildSincMonument(ox, oy, oz, scale, t, segs) {
       pushLine(
         ox + u * scale, oy + y0 * scale * 0.72, oz + v0 * scale,
         ox + u * scale, oy + y1 * scale * 0.72, oz + v1 * scale,
-        0.13 + c * 0.14, 0.58 + c * 0.3, 0.95, 0.28 + c * 0.48
+        0.13 + c * 0.14, 0.58 + c * 0.3, 0.95, Math.min(0.98, 0.44 + c * 0.48)
       );
       if (j % 1 === 0) {
         const x0 = v0, x1 = v1;
@@ -346,7 +346,7 @@ function buildSincMonument(ox, oy, oz, scale, t, segs) {
         pushLine(
           ox + x0 * scale, oy + wy0 * scale * 0.72, oz + u * scale,
           ox + x1 * scale, oy + wy1 * scale * 0.72, oz + u * scale,
-          0.13 + cw * 0.35, 0.78 - cw * 0.1, 0.96, 0.2 + cw * 0.42
+          0.13 + cw * 0.35, 0.78 - cw * 0.1, 0.96, Math.min(0.98, 0.36 + cw * 0.42)
         );
       }
     }
@@ -389,7 +389,7 @@ function buildEigenLattice(ox, oy, oz, scale, lam, t, dims = 2) {
       const p1 = transform(-1, u, v), p2 = transform(1, u, v);
       const q1 = transform(u, -1, v), q2 = transform(u, 1, v);
       const w1 = transform(u, v, -1), w2 = transform(u, v, 1);
-      const alpha = a === 0 && b === 0 ? 0.55 : 0.19;
+      const alpha = a === 0 && b === 0 ? 0.71 : 0.35;
       pushLine(p1[0], p1[1], p1[2], p2[0], p2[1], p2[2], 0.38, 0.45, 0.98, alpha);
       pushLine(q1[0], q1[1], q1[2], q2[0], q2[1], q2[2], 0.48, 0.28, 0.95, alpha);
       pushLine(w1[0], w1[1], w1[2], w2[0], w2[1], w2[2], 0.22, 0.65, 0.96, alpha);
@@ -403,14 +403,14 @@ function buildEigenLattice(ox, oy, oz, scale, lam, t, dims = 2) {
   const v2 = transform(-0.4, 1.1, 0.2);
   const v3 = transform(0.25, -0.35, 1.15);
 
-  pushLine(o0[0], o0[1], o0[2], vUnit[0], vUnit[1], vUnit[2], 0.20, 0.85, 0.60, 0.95);
+  pushLine(o0[0], o0[1], o0[2], vUnit[0], vUnit[1], vUnit[2], 0.20, 0.85, 0.60, 0.98);
   pushLine(o0[0], o0[1], o0[2], vEigen[0], vEigen[1], vEigen[2], 0.14, 0.83, 0.94, 0.98);
   pushPoint(vEigen[0], vEigen[1], vEigen[2], 0.14, 0.92, 0.98, 1.0, 5.5);
 
-  pushLine(o0[0], o0[1], o0[2], v2[0], v2[1], v2[2], 0.98, 0.72, 0.18, 0.88);
+  pushLine(o0[0], o0[1], o0[2], v2[0], v2[1], v2[2], 0.98, 0.72, 0.18, 0.98);
   pushPoint(v2[0], v2[1], v2[2], 0.98, 0.8, 0.28, 0.95, 4.4);
 
-  pushLine(o0[0], o0[1], o0[2], v3[0], v3[1], v3[2], 0.76, 0.42, 0.98, 0.88);
+  pushLine(o0[0], o0[1], o0[2], v3[0], v3[1], v3[2], 0.76, 0.42, 0.98, 0.98);
   pushPoint(v3[0], v3[1], v3[2], 0.82, 0.52, 1.0, 0.95, 4.4);
 }
 
@@ -430,7 +430,7 @@ function buildPortalRings(count, t) {
       pushLine(
         cx + Math.cos(a0) * rad, cy + Math.sin(a0) * rad, cz,
         cx + Math.cos(a1) * rad, cy + Math.sin(a1) * rad, cz,
-        0.14 + frac * 0.45, 0.82 - frac * 0.25, 0.96, 0.78
+        0.14 + frac * 0.45, 0.82 - frac * 0.25, 0.96, 0.94
       );
     }
     pushPoint(cx, cy, cz, 0.25, 0.9, 1.0, 0.9, 4.8);
@@ -449,7 +449,7 @@ function buildLimitFunnel(t, lam) {
       const d = Math.abs(u);
       return 0.75 + Math.sin(3.4 / d) * Math.min(0.95, d * 0.34);
     };
-    pushLine(u0 + targetA * 0.25, fn(u0), 0, u1 + targetA * 0.25, fn(u1), 0, 0.15, 0.82, 0.95, 0.82);
+    pushLine(u0 + targetA * 0.25, fn(u0), 0, u1 + targetA * 0.25, fn(u1), 0, 0.15, 0.82, 0.95, 0.98);
   }
   // 3D Funnel rings around the removable hole
   for (let rIdx = 0; rIdx < 10; rIdx++) {
@@ -462,7 +462,7 @@ function buildLimitFunnel(t, lam) {
       pushLine(
         Math.cos(a0) * rad, y, Math.sin(a0) * rad,
         Math.cos(a1) * rad, y, Math.sin(a1) * rad,
-        0.25, 0.55, 0.98, 0.22 + (1 - rIdx / 10) * 0.42
+        0.25, 0.55, 0.98, Math.min(0.98, 0.38 + (1 - rIdx / 10) * 0.42)
       );
     }
   }
@@ -483,7 +483,7 @@ function buildLimitFunnel(t, lam) {
     pushLine(
       Math.cos(a0) * 0.22, 0.75 + Math.sin(a0) * 0.22, 0,
       Math.cos(a1) * 0.22, 0.75 + Math.sin(a1) * 0.22, 0,
-      0.98, 0.98, 1.0, 0.92
+      0.98, 0.98, 1.0, 0.98
     );
   }
 }
@@ -498,8 +498,8 @@ function buildCalculusParaboloid(t, lam) {
     for (let j = 0; j < segs; j++) {
       const v0 = -1.0 + j * step;
       const v1 = v0 + step;
-      pushLine(u * 2.2, f(u, v0), v0 * 2.2, u * 2.2, f(u, v1), v1 * 2.2, 0.14, 0.78, 0.96, 0.34);
-      pushLine(v0 * 2.2, f(v0, u), u * 2.2, v1 * 2.2, f(v1, u), u * 2.2, 0.38, 0.56, 0.98, 0.28);
+      pushLine(u * 2.2, f(u, v0), v0 * 2.2, u * 2.2, f(u, v1), v1 * 2.2, 0.14, 0.78, 0.96, 0.50);
+      pushLine(v0 * 2.2, f(v0, u), u * 2.2, v1 * 2.2, f(v1, u), u * 2.2, 0.38, 0.56, 0.98, 0.44);
     }
   }
   // Floating tangent plane gliding across surface
@@ -517,7 +517,7 @@ function buildCalculusParaboloid(t, lam) {
   for (let c = 0; c < 4; c++) {
     const a = corners[c];
     const b = corners[(c + 1) % 4];
-    pushLine(a[0], a[1], a[2], b[0], b[1], b[2], 0.98, 0.76, 0.22, 0.92);
+    pushLine(a[0], a[1], a[2], b[0], b[1], b[2], 0.98, 0.76, 0.22, 0.98);
   }
   pushPoint(tx * 2.2, ty + 0.06, tz * 2.2, 0.98, 0.85, 0.3, 1.0, 6.0);
 }
@@ -640,6 +640,7 @@ function tick(ts) {
   state.lambda += (state.targetLambda - state.lambda) * Math.min(1, dt * 8.5);
   state.warp = Math.max(0, state.warp - dt * 1.9);
 
+  if (canvasEl && (canvasEl.width === 0 || canvasEl.height === 0)) resizeCanvas();
   const aspect = (canvasEl?.width || 1) / Math.max(1, canvasEl?.height || 1);
   const proj = mat4Perspective(Math.PI / 3.2, aspect, 0.2, 120.0);
   const view = mat4View(state.yaw, state.pitch, state.dist - state.warp * 3.0, state.tx, state.ty, 0);
@@ -648,6 +649,7 @@ function tick(ts) {
   populateSceneGeometry(state.time);
 
   if (state.backend === "webgl" && gl) {
+    gl.viewport(0, 0, canvasEl.width, canvasEl.height);
     gl.clearColor(0.015, 0.023, 0.047, 1.0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
@@ -711,6 +713,7 @@ function tick(ts) {
 
 export function setWebGLScene(opts = {}) {
   if (opts.mode) state.mode = opts.mode;
+  if (canvasEl) canvasEl.dataset.mode = state.mode;
   if (typeof opts.subjectSlug === "string") state.subjectSlug = opts.subjectSlug;
   if (typeof opts.portalCount === "number") state.portalCount = opts.portalCount;
   if (typeof opts.lambda === "number" && Number.isFinite(opts.lambda)) {
@@ -796,6 +799,7 @@ export function initWebGLEngine() {
       gl.bufferData(gl.ARRAY_BUFFER, pointData.byteLength, gl.DYNAMIC_DRAW);
 
       state.backend = "webgl";
+      gl.viewport(0, 0, canvasEl.width, canvasEl.height);
     }
   } catch (err) {
     console.warn("[Learn Alone] WebGL fallback to Canvas 2D:", err?.message || err);
@@ -861,6 +865,10 @@ export function initWebGLEngine() {
   });
 
   state.initialized = true;
+  if (canvasEl) {
+    canvasEl.dataset.engine = state.backend;
+    canvasEl.dataset.mode = state.mode;
+  }
   if (!rafId) rafId = window.requestAnimationFrame(tick);
   return getWebGLStatus();
 }

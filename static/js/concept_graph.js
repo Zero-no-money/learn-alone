@@ -18,30 +18,66 @@ export function hasValidConceptGraph(course) {
 }
 
 function layoutNodes(nodes) {
-  const W = 760;
-  const H = 460;
+  const W = 900;
+  const H = 560;
   const hasExplicit = nodes.every(
     (n) => typeof n.x === "number" && Number.isFinite(n.x) && typeof n.y === "number" && Number.isFinite(n.y)
   );
+  let pts;
   if (hasExplicit) {
-    return nodes.map((n) => ({
+    pts = nodes.map((n) => ({
       ...n,
-      px: Math.max(70, Math.min(W - 70, n.x <= 1 ? n.x * W : n.x)),
-      py: Math.max(52, Math.min(H - 52, n.y <= 1 ? n.y * H : n.y)),
+      px: Math.max(96, Math.min(W - 96, n.x <= 1 ? n.x * W : n.x)),
+      py: Math.max(46, Math.min(H - 46, n.y <= 1 ? n.y * H : n.y)),
     }));
+  } else {
+    const cx = W / 2;
+    const cy = H / 2;
+    const rx = 310;
+    const ry = 205;
+    pts = nodes.map((n, i) => {
+      const angle = (i / Math.max(1, nodes.length)) * Math.PI * 2 - Math.PI / 2;
+      return {
+        ...n,
+        px: Math.round(cx + rx * Math.cos(angle)),
+        py: Math.round(cy + ry * Math.sin(angle)),
+      };
+    });
   }
-  const cx = W / 2;
-  const cy = H / 2;
-  const rx = 265;
-  const ry = 165;
-  return nodes.map((n, i) => {
-    const angle = (i / Math.max(1, nodes.length)) * Math.PI * 2 - Math.PI / 2;
-    return {
-      ...n,
-      px: Math.round(cx + rx * Math.cos(angle)),
-      py: Math.round(cy + ry * Math.sin(angle)),
-    };
-  });
+
+  // Deterministic axis-aligned box repulsion pass so dense graphs never overlap
+  const minDx = 186;
+  const minDy = 56;
+  for (let iter = 0; iter < 28; iter++) {
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i];
+        const b = pts[j];
+        const dx = b.px - a.px;
+        const dy = b.py - a.py;
+        const overlapX = minDx - Math.abs(dx);
+        const overlapY = minDy - Math.abs(dy);
+        if (overlapX > 0 && overlapY > 0) {
+          if (overlapY <= overlapX * 0.6) {
+            const signY = dy === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dy);
+            const push = (overlapY + 1) * 0.52;
+            a.py -= signY * push;
+            b.py += signY * push;
+          } else {
+            const signX = dx === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dx);
+            const push = (overlapX + 1) * 0.52;
+            a.px -= signX * push;
+            b.px += signX * push;
+          }
+          a.px = Math.max(96, Math.min(W - 96, a.px));
+          a.py = Math.max(46, Math.min(H - 46, a.py));
+          b.px = Math.max(96, Math.min(W - 96, b.px));
+          b.py = Math.max(46, Math.min(H - 46, b.py));
+        }
+      }
+    }
+  }
+  return pts.map((n) => ({ ...n, px: Math.round(n.px), py: Math.round(n.py) }));
 }
 
 export function openConceptGraphModal({ course, currentLessonId = "", currentSectionId = "", onNavigate }) {
@@ -145,7 +181,7 @@ export function openConceptGraphModal({ course, currentLessonId = "", currentSec
         <button type="button" class="icon-btn cg-close-btn" aria-label="Đóng bản đồ">${icon("x")}</button>
       </div>
       <div class="cg-stage">
-        <svg class="cg-svg" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
+        <svg class="cg-svg" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
           <defs>
             <pattern id="cg-dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
               <circle cx="2" cy="2" r="1" fill="rgba(148, 163, 184, 0.18)" />
@@ -154,8 +190,8 @@ export function openConceptGraphModal({ course, currentLessonId = "", currentSec
               <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148, 163, 184, 0.72)" />
             </marker>
           </defs>
-          <rect width="760" height="460" fill="#0f172a" rx="14" />
-          <rect width="760" height="460" fill="url(#cg-dot-grid)" rx="14" />
+          <rect width="900" height="560" fill="#0f172a" rx="14" />
+          <rect width="900" height="560" fill="url(#cg-dot-grid)" rx="14" />
           <g class="cg-edges-layer">${edgesSvg}</g>
           <g class="cg-nodes-layer">${nodesSvg}</g>
         </svg>
