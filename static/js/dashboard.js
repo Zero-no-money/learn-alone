@@ -92,7 +92,7 @@ function buildHeroHtml(courses, subjects) {
 
   return `
     <section class="home-hero">
-      <a class="hero-continue" href="${href}">
+      <div class="hero-continue" role="link" tabindex="0" data-hero-href="${href}" aria-label="${escapeHtml(eyebrow)}: ${escapeHtml(lessonTitle)}">
         <div class="hero-grid-inner">
           <div class="hero-copy">
             <span class="hero-eyebrow">${eyebrow}</span>
@@ -104,11 +104,11 @@ function buildHeroHtml(courses, subjects) {
             <span class="hero-progress"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
             <span class="hero-foot">
               <span>${done}/${total} mục · ${pct}%${srs.dueCount > 0 ? `<span class="hero-srs-chip">🧠 ${srs.dueCount} thẻ cần ôn</span>` : ""}</span>
-              <span class="hero-cta">${cta} →</span>
+              <a class="hero-cta" href="${href}">${cta} →</a>
             </span>
           </div>
         </div>
-      </a>
+      </div>
       <div class="hero-desk-col">
         <div class="streak-card" aria-label="Chuỗi ngày học">
           <div class="streak-top">
@@ -452,6 +452,28 @@ export async function renderDashboard(root, { showToast, refreshMistakeBadge }) 
     root.querySelector("#btn-quick-combined")?.addEventListener("click", () => {
       openNewPromptModal({ courses, defaultTab: "combined", showToast });
     });
+
+    const heroCard = root.querySelector(".hero-continue[data-hero-href]");
+    if (heroCard) {
+      const goHero = () => {
+        const target = heroCard.dataset.heroHref;
+        if (target) window.location.hash = target;
+      };
+      heroCard.querySelector(".hero-cta")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+      heroCard.addEventListener("click", (e) => {
+        if (e.target.closest("a, button")) return;
+        goHero();
+      });
+      heroCard.addEventListener("keydown", (e) => {
+        if (e.target !== heroCard) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          goHero();
+        }
+      });
+    }
 
     // Make whole subject card clickable + capture book morph before navigation
     root.querySelectorAll(".subject-card[data-subject-href]").forEach((card) => {

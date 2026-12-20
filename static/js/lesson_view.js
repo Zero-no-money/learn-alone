@@ -615,7 +615,7 @@ export async function renderLessonView(
                       (r) =>
                         `<li style="margin-bottom:6px;">
                           <strong>${escapeHtml(r.title)}</strong>${r.authorOrOrg ? ` — ${escapeHtml(r.authorOrOrg)}` : ""}
-                          ${r.url ? ` · <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Mở nguồn ${icon("externalLink")}</a>` : ""}
+                          ${r.url ? ` · <a class="prose-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">Mở nguồn ${icon("externalLink")}</a>` : ""}
                         </li>`
                     )
                     .join("")}

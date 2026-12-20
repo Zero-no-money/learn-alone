@@ -125,11 +125,21 @@ pre,
 
 a {
   color: var(--primary-bright);
+}
+
+a,
+a:hover,
+a:visited,
+a:focus,
+a:focus-visible,
+button {
   text-decoration: none;
 }
 
-a:hover {
+.prose-link:hover,
+.md-body a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hidden {
@@ -8091,6 +8101,7 @@ mark.la-text-hl.hl-pink {
 
 .ex-breadcrumb a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .ex-chap-card {
@@ -10163,9 +10174,14 @@ body,
 .hero-continue {
   padding: 22px 24px;
   text-decoration: none;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+.hero-continue:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .hero-grid-inner {
   display: grid;
