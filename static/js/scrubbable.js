@@ -280,36 +280,11 @@ function renderKatexSubtree(el) {
   }
 }
 
-function buildUniversalScrubTemplate(promptText) {
-  const raw = String(promptText || "").trim();
-  if (!raw) return null;
-  const m = raw.match(/(λ|lambda|x|a|k|n|t|m)\s*=\s*(-?\d+(?:\.\d+)?)/i);
-  const paramLabel = m ? m[1].replace(/lambda/i, "λ") : "λ";
-  const initialVal = m ? Math.max(-4, Math.min(5, Math.round(Number(m[2])))) : 2;
-  return {
-    params: [
-      { key: "lam", label: paramLabel, prefix: `${paramLabel} = `, min: -4, max: 5, step: 0.5, initial: initialVal },
-    ],
-    buildParts(vals) {
-      const v = Number(vals.lam);
-      const disp = Number.isInteger(v) ? String(v) : v.toFixed(1);
-      const scaleTxt = v === 0 ? "suy biến về 0" : v > 0 ? `co giãn cùng chiều ${Math.abs(v)}×` : `đảo chiều và co giãn ${Math.abs(v)}×`;
-      return {
-        promptParts: [
-          { type: "text", value: raw.length > 180 ? `${raw.slice(0, 180)}… ` : `${raw} ` },
-          { type: "text", value: "· Thử tham số động: " },
-          { type: "param", key: "lam" },
-          { type: "dynamic-text", value: ` (${scaleTxt})` },
-        ],
-        hintMd: `Kéo ngang tham số $${paramLabel} = ${disp}$ để quan sát mô hình 3D nền biến đổi theo thời gian thực (**${scaleTxt}**).`,
-        quickCheck: null,
-        solutionStepsMd: [
-          `Với giá trị hiện tại $${paramLabel} = ${disp}$: hiệu ứng hình học tương ứng là **${scaleTxt}** (cập nhật đồng bộ trên sân khấu WebGL 3D nền).`,
-          `Áp dụng quy tắc ở Khối 2 (Thuật toán) và thay $${paramLabel} = ${disp}$ vào công thức gốc để đối chiếu kết quả.`,
-        ],
-      };
-    },
-  };
+function getCleanPlainText(el) {
+  if (!el) return "";
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll(".katex-mathml, annotation").forEach((n) => n.remove());
+  return (clone.textContent || "").replace(/\s+/g, " ").trim();
 }
 
 export function enhanceScrubbableExample(
@@ -320,15 +295,14 @@ export function enhanceScrubbableExample(
   const promptEl = card.querySelector(".example-prompt");
   if (!promptEl) return;
 
-  const topicTitle = card.closest(".topic-group")?.querySelector(".callout-title")?.textContent || "";
-  const templateKey = matchScrubbableExample(topicTitle, promptEl.textContent || "");
-  const tmpl = templateKey && SCRUB_TEMPLATES[templateKey]
-    ? SCRUB_TEMPLATES[templateKey]
-    : buildUniversalScrubTemplate(promptEl.textContent || "");
-  if (!tmpl) return;
+  const cleanPromptText = getCleanPlainText(promptEl);
+  const topicTitle = getCleanPlainText(card.closest(".topic-group")?.querySelector(".callout-title"));
+  const templateKey = matchScrubbableExample(topicTitle, cleanPromptText);
+  if (!templateKey || !SCRUB_TEMPLATES[templateKey]) return;
+  const tmpl = SCRUB_TEMPLATES[templateKey];
 
   card.dataset.scrubBound = "1";
-  card.dataset.scrubTemplate = templateKey || "universal";
+  card.dataset.scrubTemplate = templateKey;
 
   const values = {};
   tmpl.params.forEach((p) => {
@@ -459,11 +433,11 @@ export function enhanceScrubbableExample(
       setWebGLParam("lambda", values[key]);
     }
     const secId = card.closest(".section-card")?.dataset.secId || "";
-    saveScrubPrefDebounced(`${templateKey || "universal"}::${secId}::${key}`, values[key]);
+    saveScrubPrefDebounced(`${templateKey}::${secId}::${key}`, values[key]);
     window.dispatchEvent(
       new CustomEvent("la:scrubchange", {
         detail: {
-          templateKey: templateKey || "universal",
+          templateKey,
           paramKey: key,
           value: values[key],
           values: { ...values },

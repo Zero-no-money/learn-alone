@@ -3773,7 +3773,7 @@ from { opacity: 0.45; transform: translateY(4px); }
 .study-block {
   padding: 13px 13px;
   max-width: 100%;
-  overflow-x: auto;
+  overflow-x: visible;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -10606,6 +10606,51 @@ h1, h2, h3, h4,
 }
 
 /* Lesson Blocks: Semantic left borders on uniform dark surface */
+.section-card {
+  padding: 20px 22px 24px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.study-block {
+  padding: 18px 20px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible;
+}
+.study-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+.study-block-title {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.example-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.diff-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.block-example .example-prompt {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
 .block-core {
   border-left: 3px solid var(--accent);
 }
@@ -10850,8 +10895,11 @@ h1, h2, h3, h4,
   .lesson-canvas {
     padding: 16px 12px 84px;
   }
+  .section-card {
+    padding: 14px 14px 18px;
+  }
   .study-block {
-    padding: 14px;
+    padding: 14px 16px;
   }
   .study-block-header {
     flex-wrap: wrap;

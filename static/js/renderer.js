@@ -43,6 +43,13 @@ function savePinnedTraps(map) {
   }
 }
 
+export function getCleanPlainText(el) {
+  if (!el) return "";
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll(".katex-mathml, annotation").forEach((n) => n.remove());
+  return (clone.textContent || "").replace(/\s+/g, " ").trim();
+}
+
 function protectMath(markdown) {
   const tokens = [];
   const store = (match) => {
@@ -58,7 +65,9 @@ function protectMath(markdown) {
     return key;
   });
   text = text.replace(/\$\$[\s\S]+?\$\$/g, store);
+  text = text.replace(/\\\[[\s\S]+?\\\]/g, store);
   text = text.replace(/(?<!\\)\$(?!\s)([^\n$]+?)(?<!\s)\$/g, store);
+  text = text.replace(/\\\(([\s\S]+?)\\\)/g, store);
   codeTokens.forEach((raw, i) => {
     text = text.replace(`@@CODE_TOKEN_${i}@@`, () => raw);
   });
@@ -98,8 +107,14 @@ function restoreMath(html, tokens) {
   tokens.forEach((raw, i) => {
     out = out.replace(`@@MATH_TOKEN_${i}@@`, () => {
       if (typeof window.katex?.renderToString === "function") {
-        if (raw.startsWith("$$") && raw.endsWith("$$") && raw.length >= 4) {
+        if (
+          (raw.startsWith("$$") && raw.endsWith("$$") && raw.length >= 4) ||
+          (raw.startsWith("\\[") && raw.endsWith("\\]") && raw.length >= 4)
+        ) {
           const rendered = renderKatexCached(raw.slice(2, -2), true);
+          if (rendered !== null) return rendered;
+        } else if (raw.startsWith("\\(") && raw.endsWith("\\)") && raw.length >= 4) {
+          const rendered = renderKatexCached(raw.slice(2, -2), false);
           if (rendered !== null) return rendered;
         } else if (raw.startsWith("$") && raw.endsWith("$") && raw.length >= 2) {
           const rendered = renderKatexCached(raw.slice(1, -1), false);
@@ -257,7 +272,7 @@ function buildExampleBlock(li, leadStrong, topicTitle = "") {
     }
   });
 
-  const generatorKey = matchExampleGenerator(topicTitle, promptEl.textContent || "");
+  const generatorKey = matchExampleGenerator(topicTitle, getCleanPlainText(promptEl));
   const hintMd = getHintForExample(generatorKey, topicTitle);
   const initialQc = getInitialQuickCheck(generatorKey);
 
@@ -413,7 +428,7 @@ function buildWarningBlock(li, leadStrong, trapMeta) {
   }
 
   card.appendChild(body);
-  card.dataset.rawTrapText = body.textContent.trim();
+  card.dataset.rawTrapText = getCleanPlainText(body);
   return card;
 }
 
@@ -450,7 +465,7 @@ function transformAcademicBlocks(container) {
           resolveFeynmanIntuition({
             sec: { title: bTitle, feynmanIntuitions: feynmanMap, feynmanIntuition: secFeynmanSingle },
             topicTitle: bTitle,
-            blockMarkdown: mdEl.textContent || "",
+            blockMarkdown: getCleanPlainText(mdEl),
           });
         if (fText) coreCard.dataset.feynman = fText;
         if (bTitle) coreCard.dataset.topicTitle = bTitle;
@@ -501,7 +516,7 @@ function transformAcademicBlocks(container) {
       } else if (bType === "example") {
         const card = document.createElement("div");
         card.className = "study-block block-example";
-        const rawTxt = mdEl.textContent || "";
+        const rawTxt = getCleanPlainText(mdEl);
         const mLevel = /vận dụng|biện luận|nâng cao|chứng minh/i.test(rawTxt) ? "Mức 2: Vận dụng" : "Mức 1: Cơ bản";
         card.innerHTML = `<div class="study-block-header"><span class="study-block-title">${icon("terminal")} <span>${escapeHtml(bTitle || "Ví dụ đặc trưng")}</span></span><div class="example-header-right"><span class="diff-badge ${mLevel.includes("2") ? "diff-l2" : "diff-l1"}">${mLevel}</span></div></div>`;
         const pEls = Array.from(mdEl.childNodes);
@@ -578,7 +593,7 @@ function transformAcademicBlocks(container) {
         body.className = "warning-body";
         while (mdEl.firstChild) body.appendChild(mdEl.firstChild);
         card.appendChild(body);
-        card.dataset.rawTrapText = body.textContent.trim();
+        card.dataset.rawTrapText = getCleanPlainText(body);
         mdEl.appendChild(card);
       }
       mdEl.dataset.calloutsDone = "1";
@@ -666,7 +681,7 @@ function transformAcademicBlocks(container) {
         resolveFeynmanIntuition({
           sec: { title: topicTitleText, feynmanIntuitions: feynmanMap, feynmanIntuition: secFeynmanSingle },
           topicTitle: topicTitleText,
-          blockMarkdown: topicNodes.map((n) => n.textContent || "").join(" "),
+          blockMarkdown: topicNodes.map((n) => (n.nodeType === 1 ? getCleanPlainText(n) : n.textContent || "")).join(" "),
         });
       if (fText) coreCard.dataset.feynman = fText;
       if (topicTitleText) coreCard.dataset.topicTitle = topicTitleText;
@@ -713,7 +728,7 @@ function transformAcademicBlocks(container) {
     mdEl.appendChild(frag);
     mdEl.dataset.calloutsDone = "1";
     } catch {
-      const rawText = mdEl.textContent || "";
+      const rawText = getCleanPlainText(mdEl);
       mdEl.innerHTML = `<div class="block-error-fallback"><strong>Không thể hiển thị khối bài học này (đã giữ văn bản gốc):</strong><p>${escapeHtml(rawText)}</p></div>`;
       mdEl.dataset.calloutsDone = "1";
     }
