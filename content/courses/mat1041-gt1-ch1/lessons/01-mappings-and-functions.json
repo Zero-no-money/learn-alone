@@ -1,0 +1,358 @@
+{
+  "id": "01-mappings-and-functions",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Bài 1: Ánh xạ, Đơn ánh, Toàn ánh, Song ánh và Phép hợp",
+  "summary": "Nắm chắc định nghĩa ánh xạ, ảnh và nghịch ảnh của tập hợp, phân loại đơn ánh – toàn ánh – song ánh theo tập nguồn/đích và xác định miền hàm hợp.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phân biệt quy tắc là ánh xạ với quy tắc không phải ánh xạ qua sơ đồ mũi tên và biểu thức.",
+    "Tính chính xác ảnh $f(A)$ và nghịch ảnh $f^{-1}(B)$ kể cả khi hàm không có hàm ngược.",
+    "Xét đúng tính đơn ánh, toàn ánh, song ánh phụ thuộc vào cặp tập nguồn $X$ và tập đích $Y$.",
+    "Tìm miền xác định của tổng, hiệu, tích, thương và hàm hợp $g \\circ f$."
+  ],
+  "sections": [
+    {
+      "id": "sec-1-1-mappings-image-preimage",
+      "title": "Ánh xạ, Ảnh, Nghịch ảnh và Đồ thị",
+      "conceptTags": [
+        "Ánh xạ",
+        "Tập nguồn",
+        "Tập đích",
+        "Ảnh",
+        "Nghịch ảnh"
+      ],
+      "blocks": [
+        {
+          "id": "b11-def-mapping",
+          "type": "definition",
+          "title": "Định nghĩa Ánh xạ, Ảnh, Nghịch ảnh và Tích Descartes",
+          "markdown": "- **Ánh xạ:** Quy tắc $f : X \\to Y$ gán **mỗi** phần tử $x \\in X$ với **đúng một** phần tử $f(x) \\in Y$ (ký hiệu $x \\mapsto f(x)$).\n  + $X$ là **tập nguồn**, $Y$ là **tập đích**, $f(x)$ là **ảnh** của $x$ qua $f$.\n  + Hai đầu vào khác nhau được phép có chung một ảnh, nhưng một đầu vào **không** được sinh hai ảnh.\n- **Ảnh và nghịch ảnh của tập hợp** (với $A \\subseteq X$, $B \\subseteq Y$):\n\n$$f(A) = \\{f(x) : x \\in A\\}, \\qquad f^{-1}(B) = \\{x \\in X : f(x) \\in B\\}$$\n\n- **Đồ thị ánh xạ:** Tập con của tích Descartes $X \\times Y = \\{(x, y) : x \\in X,\\, y \\in Y\\}$ xác định bởi:\n\n$$\\Gamma_f = \\{(x, f(x)) : x \\in X\\} \\subseteq X \\times Y$$\n\n- **Bản chất trực quan:** Ảnh đi **xuôi** từ nguồn sang đích; nghịch ảnh đi **ngược** gom mọi đầu vào rơi vào $B$ mà **không đòi hỏi** $f$ có hàm ngược.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-algo-image-preimage",
+          "type": "algorithm",
+          "title": "Thuật toán tìm ảnh f(A) và nghịch ảnh f⁻¹(B)",
+          "markdown": "1. **Kiểm tra tính ánh xạ:** Xác nhận với mọi $x \\in X$ quy tắc chỉ trả về duy nhất một giá trị thuộc $Y$.\n2. **Tìm ảnh $f(A)$:** Cho $x$ chạy khắp tập $A$, xác định toàn bộ giá trị $y = f(x)$ đạt được (nếu $f$ đơn điệu liên tục trên đoạn $[a, b]$ thì chỉ cần lấy hai đầu mút).\n3. **Tìm nghịch ảnh $f^{-1}(B)$:** Giải điều kiện $f(x) \\in B$ kết hợp điều kiện $x \\in X$; hợp tất cả các nhánh nghiệm thu được.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-ex-image-preimage",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng về ảnh và nghịch ảnh của tập hợp\n\nCho ánh xạ $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Hãy tìm:\n(a) Ảnh $f(A)$ với $A = [1, 2]$.\n(b) Nghịch ảnh $f^{-1}(B)$ với $B = [4, 9]$.\n\n💡 **Gợi ý hướng đi:** Với ảnh, quét $x \\in [1, 2]$; với nghịch ảnh, giải bất đẳng thức kép $4 \\le x^2 \\le 9$ trên toàn bộ tập nguồn $\\mathbb{R}$.\n\n📝 **Lời giải chi tiết:**\n- **(a) Ảnh $f(A)$:** Trên $[1, 2]$, hàm $f(x) = x^2$ tăng nghiêm ngặt nên:\n\n$$f([1, 2]) = [f(1),\\, f(2)] = [1,\\, 4]$$\n\n- **(b) Nghịch ảnh $f^{-1}(B)$:** Tìm mọi $x \\in \\mathbb{R}$ sao cho $f(x) \\in [4, 9]$:\n\n$$4 \\le x^2 \\le 9 \\iff 2 \\le |x| \\le 3 \\iff x \\in [-3, -2] \\cup [2, 3]$$\n\n- Vậy $f^{-1}([4, 9]) = [-3, -2] \\cup [2, 3]$ dù $f(x) = x^2$ không có hàm ngược trên $\\mathbb{R}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-pitfall-preimage",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm ký hiệu nghịch ảnh $f^{-1}(B)$ với hàm ngược:** Nghịch ảnh luôn tồn tại với **mọi** ánh xạ (kể cả $f(x) = x^2$ hay hàm hằng); khi gặp $4 \\le x^2 \\le 9$ đừng bỏ quên nhánh âm $[-3, -2]$.\n- **Nhầm hai chiều mũi tên:** Một đầu vào $x = 2$ bắn tới cả $a$ lẫn $b$ **không phải ánh xạ**; ngược lại hai đầu vào $1, 2$ cùng bắn tới $a$ vẫn là ánh xạ hợp lệ.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-1-arrow",
+          "title": "Phân biệt quy tắc hợp lệ và ảnh – nghịch ảnh",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-1-arrow",
+              "title": "Sơ đồ ánh xạ và nghịch ảnh",
+              "caption": "Chuyển trạng thái để so sánh ánh xạ hợp lệ, quy tắc không là ánh xạ và nghịch ảnh của f(x) = x².",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<ellipse cx=\"105\" cy=\"112\" rx=\"46\" ry=\"70\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><ellipse cx=\"255\" cy=\"112\" rx=\"46\" ry=\"70\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><text x=\"105\" y=\"34\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">X (nguồn)</text><text x=\"255\" y=\"34\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">Y (đích)</text><circle cx=\"105\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"82\" fill=\"var(--svg-text)\" font-size=\"12\">1</text><circle cx=\"105\" cy=\"112\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"116\" fill=\"var(--svg-text)\" font-size=\"12\">2</text><circle cx=\"105\" cy=\"146\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"150\" fill=\"var(--svg-text)\" font-size=\"12\">3</text><circle cx=\"255\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"270\" y=\"82\" fill=\"var(--svg-text)\" font-size=\"12\">a</text><circle cx=\"255\" cy=\"112\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"270\" y=\"116\" fill=\"var(--svg-text)\" font-size=\"12\">b</text><circle cx=\"255\" cy=\"146\" r=\"4.5\" fill=\"var(--svg-text-muted)\"/><text x=\"270\" y=\"150\" fill=\"var(--svg-text-muted)\" font-size=\"12\">c</text><line x1=\"110\" y1=\"78\" x2=\"249\" y2=\"78\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><line x1=\"110\" y1=\"112\" x2=\"249\" y2=\"80\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><line x1=\"110\" y1=\"146\" x2=\"249\" y2=\"112\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" class=\"svg-draw\"/><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Mỗi phần tử nguồn có đúng một mũi tên đi ra</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Trạng thái ánh xạ",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Ánh xạ hợp lệ",
+                    "value": "Mỗi x → 1 y",
+                    "badge": "Hợp lệ",
+                    "caption": "Hai phần tử 1 và 2 cùng trỏ về a vẫn đúng định nghĩa ánh xạ.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<ellipse cx=\"105\" cy=\"112\" rx=\"46\" ry=\"70\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><ellipse cx=\"255\" cy=\"112\" rx=\"46\" ry=\"70\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><text x=\"105\" y=\"34\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">X (nguồn)</text><text x=\"255\" y=\"34\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">Y (đích)</text><circle cx=\"105\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"82\" fill=\"var(--svg-text)\" font-size=\"12\">1</text><circle cx=\"105\" cy=\"112\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"116\" fill=\"var(--svg-text)\" font-size=\"12\">2</text><circle cx=\"105\" cy=\"146\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"150\" fill=\"var(--svg-text)\" font-size=\"12\">3</text><circle cx=\"255\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"270\" y=\"82\" fill=\"var(--svg-text)\" font-size=\"12\">a</text><circle cx=\"255\" cy=\"112\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"270\" y=\"116\" fill=\"var(--svg-text)\" font-size=\"12\">b</text><circle cx=\"255\" cy=\"146\" r=\"4.5\" fill=\"var(--svg-text-muted)\"/><text x=\"270\" y=\"150\" fill=\"var(--svg-text-muted)\" font-size=\"12\">c</text><line x1=\"110\" y1=\"78\" x2=\"249\" y2=\"78\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><line x1=\"110\" y1=\"112\" x2=\"249\" y2=\"80\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" class=\"svg-draw\"/><line x1=\"110\" y1=\"146\" x2=\"249\" y2=\"112\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\" class=\"svg-draw\"/><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Mỗi phần tử nguồn có đúng một mũi tên đi ra</text>\n</svg>"
+                  },
+                  {
+                    "label": "Không là ánh xạ",
+                    "value": "x = 2 → {a, b}",
+                    "badge": "Vi phạm",
+                    "caption": "Phần tử 2 có hai mũi tên đi ra tới cả a và b nên không là ánh xạ.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<ellipse cx=\"105\" cy=\"112\" rx=\"46\" ry=\"70\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><ellipse cx=\"255\" cy=\"112\" rx=\"46\" ry=\"70\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\"/><text x=\"105\" y=\"34\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"12\" font-weight=\"700\">X</text><text x=\"255\" y=\"34\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"12\" font-weight=\"700\">Y</text><circle cx=\"105\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"82\" fill=\"var(--svg-text)\" font-size=\"12\">1</text><circle cx=\"105\" cy=\"112\" r=\"5.5\" fill=\"var(--svg-v)\"/><text x=\"86\" y=\"116\" fill=\"var(--svg-v)\" font-size=\"12\" font-weight=\"700\">2</text><circle cx=\"105\" cy=\"146\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"86\" y=\"150\" fill=\"var(--svg-text)\" font-size=\"12\">3</text><circle cx=\"255\" cy=\"86\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"270\" y=\"90\" fill=\"var(--svg-text)\" font-size=\"12\">a</text><circle cx=\"255\" cy=\"138\" r=\"4.5\" fill=\"var(--svg-text)\"/><text x=\"270\" y=\"142\" fill=\"var(--svg-text)\" font-size=\"12\">b</text><line x1=\"110\" y1=\"78\" x2=\"249\" y2=\"86\" stroke=\"var(--svg-axis)\" stroke-width=\"1.8\"/><line x1=\"111\" y1=\"111\" x2=\"249\" y2=\"87\" stroke=\"var(--svg-v)\" stroke-width=\"2.5\" class=\"svg-draw\"/><line x1=\"111\" y1=\"113\" x2=\"249\" y2=\"137\" stroke=\"var(--svg-v)\" stroke-width=\"2.5\" class=\"svg-draw\"/><line x1=\"110\" y1=\"146\" x2=\"249\" y2=\"138\" stroke=\"var(--svg-axis)\" stroke-width=\"1.8\"/><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-v)\" font-size=\"11\" font-weight=\"600\">Lỗi: đầu vào 2 tạo ra hai đầu ra khác nhau</text>\n</svg>"
+                  },
+                  {
+                    "label": "Nghịch ảnh f⁻¹([4,9])",
+                    "value": "[-3,-2] ∪ [2,3]",
+                    "badge": "2 nhánh",
+                    "caption": "Gom mọi x ∈ ℝ sao cho x² ∈ [4, 9] ta nhận hai đoạn đối xứng.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"42\" y1=\"168\" x2=\"322\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"188\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 80 42 Q 180 286 280 42\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.8\"/><line x1=\"180\" y1=\"62\" x2=\"180\" y2=\"118\" stroke=\"var(--svg-v)\" stroke-width=\"4.5\"/><path d=\"M 89 62 Q 100 94 118 118\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"3.2\" class=\"svg-draw\"/><path d=\"M 271 62 Q 260 94 242 118\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"3.2\" class=\"svg-draw\"/><line x1=\"89\" y1=\"168\" x2=\"118\" y2=\"168\" stroke=\"var(--svg-u)\" stroke-width=\"4.5\"/><line x1=\"242\" y1=\"168\" x2=\"271\" y2=\"168\" stroke=\"var(--svg-u)\" stroke-width=\"4.5\"/><line x1=\"89\" y1=\"62\" x2=\"271\" y2=\"62\" stroke=\"var(--svg-v)\" stroke-opacity=\"0.45\" stroke-dasharray=\"4 4\"/><line x1=\"118\" y1=\"118\" x2=\"242\" y2=\"118\" stroke=\"var(--svg-v)\" stroke-opacity=\"0.45\" stroke-dasharray=\"4 4\"/><text x=\"190\" y=\"66\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">9</text><text x=\"190\" y=\"121\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">4</text><text x=\"103\" y=\"184\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"10.5\">[-3,-2]</text><text x=\"256\" y=\"184\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"10.5\">[2,3]</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Nghịch ảnh luôn xác định cả khi hàm không đơn ánh</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Khi tính nghịch ảnh của khoảng $[c, d]$ qua hàm chẵn $x^2$, luôn vẽ nhanh parabol để không mất nửa miền âm.",
+        "Kiểm tra xem $x$ có bị ràng buộc trong tập nguồn $X$ hay không trước khi kết luận $f^{-1}(B)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-1-1",
+          "question": "Quy tắc gán $x \\in [-1, 1]$ với mọi cung $y \\in \\mathbb{R}$ thỏa $\\sin y = x$ có phải ánh xạ không?",
+          "answerMarkdown": "**Không**, vì chẳng hạn $x = \\frac{1}{2}$ tương ứng với vô số cung $y = \\frac{\\pi}{6} + 2k\\pi$ và $y = \\frac{5\\pi}{6} + 2k\\pi$ ($k \\in \\mathbb{Z}$)."
+        },
+        {
+          "id": "ar-1-1-2",
+          "question": "Với $f(x) = x^2$ trên $\\mathbb{R}$, hãy nêu $f^{-1}(\\{-4\\})$.",
+          "answerMarkdown": "Bằng **tập rỗng $\\varnothing$**, vì không có số thực nào thỏa $x^2 = -4$."
+        }
+      ],
+      "feynmanIntuition": "Hãy hình dung ánh xạ như một hàm lập trình có chữ ký `f(x: X) -> Y`: mỗi input hợp lệ bắt buộc trả về đúng một output duy nhất, nhưng hai input khác nhau vẫn có thể trả về cùng giá trị (giống hàm băm).",
+      "checkpoint": {
+        "question": "Với ánh xạ $f: \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$, tập nghịch ảnh $f^{-1}([0, 4])$ là:",
+        "options": [
+          "$[-2, 2]$",
+          "$[0, 2]$",
+          "$[0, 16]$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ta giải $0 \\le x^2 \\le 4 \\iff |x| \\le 2 \\iff x \\in [-2, 2]$."
+      }
+    },
+    {
+      "id": "sec-1-1-injective-surjective-bijective",
+      "title": "Đơn ánh, Toàn ánh, Song ánh và Ánh xạ ngược",
+      "conceptTags": [
+        "Đơn ánh",
+        "Toàn ánh",
+        "Song ánh",
+        "Tập nguồn",
+        "Tập đích"
+      ],
+      "blocks": [
+        {
+          "id": "b11-def-types",
+          "type": "definition",
+          "title": "Định nghĩa Đơn ánh, Toàn ánh và Song ánh",
+          "markdown": "- Cho ánh xạ $f : X \\to Y$:\n  + **Đơn ánh (injective):** $f(x_1) = f(x_2) \\implies x_1 = x_2$ với mọi $x_1, x_2 \\in X$ (phương trình $f(x) = y$ có **tối đa 1** nghiệm).\n  + **Toàn ánh (surjective):** $f(X) = Y$ (phương trình $f(x) = y$ có **ít nhất 1** nghiệm với mọi $y \\in Y$).\n  + **Song ánh (bijective):** Vừa đơn ánh vừa toàn ánh (mỗi $y \\in Y$ có **đúng 1** nghịch ảnh trong $X$).\n- **Định lý tồn tại ánh xạ ngược:** Nếu $f : X \\to Y$ song ánh thì tồn tại duy nhất $f^{-1} : Y \\to X$ thỏa:\n\n$$y = f(x) \\iff x = f^{-1}(y), \\qquad f^{-1} \\circ f = \\operatorname{id}_X, \\qquad f \\circ f^{-1} = \\operatorname{id}_Y$$\n\n- **Lưu ý cốt lõi:** Cùng một công thức (ví dụ $f(x) = x^2$), **đổi tập nguồn hoặc tập đích sẽ làm đổi hẳn** tính đơn ánh và toàn ánh.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-algo-classify",
+          "type": "algorithm",
+          "title": "Thuật toán xét đơn ánh, toàn ánh và song ánh",
+          "markdown": "1. **Xét đơn ánh:** Giả sử $f(x_1) = f(x_2)$ với $x_1, x_2 \\in X$; biến đổi xem có bắt buộc suy ra $x_1 = x_2$ không (hoặc tìm một phản ví dụ $x_1 \\ne x_2$ có cùng ảnh).\n2. **Xét toàn ánh:** Lấy $y \\in Y$ bất kỳ, giải phương trình $f(x) = y$ theo ẩn $x$; kiểm tra nghiệm có luôn tồn tại và nằm trong $X$ với **mọi** $y \\in Y$ hay không.\n3. **Kết luận song ánh và ánh xạ ngược:** Chỉ khi đạt cả hai bước trên mới kết luận song ánh, rồi rút trực tiếp biểu thức $x = f^{-1}(y)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-ex-square-domains",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng phân biệt vai trò của tập nguồn và tập đích\n\nCùng công thức $f(x) = x^2$, hãy xét tính đơn ánh, toàn ánh và song ánh của ba ánh xạ sau:\n(a) $f_1 : \\mathbb{R} \\to \\mathbb{R}$.\n(b) $f_2 : \\mathbb{R} \\to [0, +\\infty)$.\n(c) $f_3 : [0, +\\infty) \\to [0, +\\infty)$.\n\n💡 **Gợi ý hướng đi:** Kiểm tra phản ví dụ $x_1 = -2, x_2 = 2$ cho tính đơn ánh, và kiểm tra phương trình $x^2 = -1$ cho tính toàn ánh.\n\n📝 **Lời giải chi tiết:**\n- **(a) $f_1 : \\mathbb{R} \\to \\mathbb{R}$:** Không đơn ánh (vì $f_1(-2) = f_1(2) = 4$), không toàn ánh (vì $-1 \\in \\mathbb{R}$ vô nghiệm $x^2 = -1$) $\\implies$ **không song ánh**.\n- **(b) $f_2 : \\mathbb{R} \\to [0, +\\infty)$:** Không đơn ánh (vẫn có $f_2(-2) = f_2(2)$); nhưng **toàn ánh** vì với mọi $y \\ge 0$ luôn tồn tại $x = \\sqrt{y} \\in \\mathbb{R}$ để $x^2 = y$.\n- **(c) $f_3 : [0, +\\infty) \\to [0, +\\infty)$:** **Đơn ánh** (trên $[0,+\\infty)$, $x_1^2 = x_2^2 \\implies x_1 = x_2$) và **toàn ánh** ($x = \\sqrt{y} \\ge 0$) $\\implies$ **song ánh**, có ánh xạ ngược $f_3^{-1}(y) = \\sqrt{y}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-pitfall-codomain",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Chỉ nhìn công thức mà bỏ quên tập nguồn/đích:** Kết luận \"hàm $x^2$ không bao giờ có hàm ngược\" là sai — khi thu hẹp thành $[0, +\\infty) \\to [0, +\\infty)$ nó là song ánh hoàn hảo.\n- **Đánh đồng tập đích $Y$ với tập giá trị $f(X)$:** Toàn ánh chỉ xảy ra khi $f(X)$ lấp đầy 100% tập đích $Y$, không được bỏ sót dù chỉ 1 phần tử.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-1-bij",
+          "title": "Ba trạng thái của công thức f(x) = x² theo miền",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-1-bij",
+              "title": "Tác động của tập nguồn và tập đích",
+              "caption": "Chuyển trạng thái để thấy rõ đường thẳng ngang y = c cắt đồ thị bao nhiêu lần.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"185\" x2=\"180\" y2=\"25\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 85 38 Q 180 250 275 38\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/><line x1=\"58\" y1=\"78\" x2=\"302\" y2=\"78\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"114\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-v)\"/><circle cx=\"246\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-v)\"/><line x1=\"58\" y1=\"170\" x2=\"302\" y2=\"170\" stroke=\"var(--svg-av)\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><text x=\"292\" y=\"72\" text-anchor=\"end\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">y = 4 (2 nghiệm)</text><text x=\"292\" y=\"164\" text-anchor=\"end\" fill=\"var(--svg-av)\" font-size=\"10.5\">y = -1 (0 nghiệm)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">ℝ → ℝ: vừa không đơn ánh, vừa không toàn ánh</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn cặp miền (X → Y)",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "ℝ → ℝ",
+                    "value": "0 hoặc 2 nghiệm",
+                    "badge": "Không đơn · Không toàn",
+                    "caption": "Đường y = 4 cắt 2 điểm (mất đơn ánh); đường y = -1 không cắt (mất toàn ánh).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"185\" x2=\"180\" y2=\"25\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 85 38 Q 180 250 275 38\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/><line x1=\"58\" y1=\"78\" x2=\"302\" y2=\"78\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"114\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-v)\"/><circle cx=\"246\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-v)\"/><line x1=\"58\" y1=\"170\" x2=\"302\" y2=\"170\" stroke=\"var(--svg-av)\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><text x=\"292\" y=\"72\" text-anchor=\"end\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">y = 4 (2 nghiệm)</text><text x=\"292\" y=\"164\" text-anchor=\"end\" fill=\"var(--svg-av)\" font-size=\"10.5\">y = -1 (0 nghiệm)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">ℝ → ℝ: vừa không đơn ánh, vừa không toàn ánh</text>\n</svg>"
+                  },
+                  {
+                    "label": "ℝ → [0, +∞)",
+                    "value": "≥ 1 nghiệm",
+                    "badge": "Toàn ánh",
+                    "caption": "Mọi y ≥ 0 đều có nghiệm nhưng y > 0 có tới 2 nghiệm nên chưa đơn ánh.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<rect x=\"40\" y=\"24\" width=\"280\" height=\"121\" fill=\"var(--svg-plane-fill-a)\" opacity=\"0.55\"/><line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"185\" x2=\"180\" y2=\"25\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 85 38 Q 180 250 275 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/><line x1=\"58\" y1=\"78\" x2=\"302\" y2=\"78\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"114\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-v)\"/><circle cx=\"246\" cy=\"78\" r=\"4.5\" fill=\"var(--svg-v)\"/><text x=\"292\" y=\"72\" text-anchor=\"end\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">2 nghiệm (±2)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"11\">Phủ kín [0, +∞) nên là toàn ánh nhưng chưa song ánh</text>\n</svg>"
+                  },
+                  {
+                    "label": "[0, +∞) → [0, +∞)",
+                    "value": "Đúng 1 nghiệm",
+                    "badge": "Song ánh",
+                    "caption": "Thu hẹp nguồn về x ≥ 0 giúp mọi đường ngang y ≥ 0 cắt đúng 1 điểm.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<rect x=\"180\" y=\"24\" width=\"140\" height=\"121\" fill=\"var(--svg-plane-fill-a)\" opacity=\"0.65\"/><line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"185\" x2=\"180\" y2=\"25\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 180 145 Q 230 145 275 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"3\" class=\"svg-draw\"/><line x1=\"180\" y1=\"78\" x2=\"305\" y2=\"78\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"248\" cy=\"78\" r=\"5\" fill=\"var(--svg-au)\"/><text x=\"260\" y=\"72\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"700\">Duy nhất 1 điểm</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"11\" font-weight=\"600\">Song ánh ⇒ tồn tại hàm ngược f⁻¹(y) = √y</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Phủ định đơn ánh chỉ cần nêu **một cặp** $x_1 \\ne x_2$ có $f(x_1) = f(x_2)$; phủ định toàn ánh chỉ cần nêu **một giá trị** $y_0 \\in Y$ không có nghịch ảnh.",
+        "Mọi hàm thực đồng biến hoặc nghịch biến nghiêm ngặt trên $X$ đều tự động đơn ánh."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-1-3",
+          "question": "Ánh xạ phần nguyên $f : \\mathbb{R} \\to \\mathbb{Z}$, $f(x) = \\lfloor x \\rfloor$ có phải đơn ánh hoặc toàn ánh không?",
+          "answerMarkdown": "**Toàn ánh** (với mọi $n \\in \\mathbb{Z}$, chọn $x = n$ có $f(n) = n$), nhưng **không đơn ánh** (vì $f(1.2) = f(1.7) = 1$)."
+        },
+        {
+          "id": "ar-1-1-4",
+          "question": "Ánh xạ $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^3$ có song ánh không?",
+          "answerMarkdown": "**Có**, vì với mọi $y \\in \\mathbb{R}$, phương trình $x^3 = y$ có **duy nhất** nghiệm $x = \\sqrt[3]{y} \\in \\mathbb{R}$."
+        }
+      ],
+      "feynmanIntuition": "Đơn ánh nghĩa là **không đụng độ** (mỗi ổ khóa nhận tối đa một chìa); toàn ánh nghĩa là **không bỏ sót** (mọi ổ khóa đều có chìa mở); song ánh là **ghép cặp hoàn hảo 1–1**, cho phép đảo ngược hoàn toàn.",
+      "checkpoint": {
+        "question": "Ánh xạ $f : \\mathbb{R} \\to [0, +\\infty)$ cho bởi $f(x) = x^2$ có tính chất nào?",
+        "options": [
+          "Toàn ánh nhưng không đơn ánh",
+          "Đơn ánh nhưng không toàn ánh",
+          "Song ánh"
+        ],
+        "correctIndex": 0,
+        "explanation": "Mọi $y \\ge 0$ đều có $x = \\sqrt{y}$ nên toàn ánh, nhưng $f(-2) = f(2) = 4$ nên không đơn ánh."
+      }
+    },
+    {
+      "id": "sec-1-1-function-operations-composition",
+      "title": "Phép toán trên Hàm số và Hàm hợp",
+      "conceptTags": [
+        "Hàm hợp",
+        "Phép toán hàm",
+        "Miền xác định hàm hợp"
+      ],
+      "blocks": [
+        {
+          "id": "b11-def-comp",
+          "type": "definition",
+          "title": "Định nghĩa Phép toán và Phép hợp hai hàm số",
+          "markdown": "- Trên miền giao chung $D_f \\cap D_g$:\n\n$$(f \\pm g)(x) = f(x) \\pm g(x), \\qquad (fg)(x) = f(x)g(x), \\qquad \\left(\\frac{f}{g}\\right)(x) = \\frac{f(x)}{g(x)} \\; (g(x) \\ne 0)$$\n\n- **Hàm hợp:** Với $f : X \\to Y$ và $g : Y \\to Z$, hàm hợp $g \\circ f : X \\to Z$ (đọc: thực hiện $f$ trước, rồi đến $g$) được định nghĩa:\n\n$$(g \\circ f)(x) = g(f(x)), \\qquad D_{g \\circ f} = \\{x \\in D_f : f(x) \\in D_g\\}$$\n\n- **Tính chất quan trọng:** Phép hợp **không giao hoán** — nói chung $g \\circ f \\ne f \\circ g$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-algo-comp",
+          "type": "algorithm",
+          "title": "Thuật toán tính hàm hợp và miền xác định D(g ∘ f)",
+          "markdown": "1. **Xác định thứ tự tác động:** Với $(g \\circ f)(x) = g(f(x))$, hàm **trong** là $f$ (chạy trước), hàm **ngoài** là $g$ (chạy sau).\n2. **Thay công thức:** Đem toàn bộ biểu thức $f(x)$ thay vào vị trí biến của $g$, sau đó rút gọn.\n3. **Chốt miền xác định:** Giao hai điều kiện $x \\in D_f$ **và** $f(x) \\in D_g$ (tuyệt đối không chỉ nhìn công thức sau khi đã rút gọn!).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-ex-comp",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tính cả công thức lẫn miền xác định hàm hợp\n\nCho $f(x) = \\sqrt{x}$ và $g(x) = \\sqrt{2 - x}$. Tìm công thức và miền xác định của $f \\circ g$ và $g \\circ f$.\n\n💡 **Gợi ý hướng đi:** Giữ nguyên điều kiện của hàm trong $x \\in D_{\\text{trong}}$, rồi đặt biểu thức hàm trong vào điều kiện của hàm ngoài.\n\n📝 **Lời giải chi tiết:**\n- Ta có $D_f = [0, +\\infty)$ và $D_g = (-\\infty, 2]$.\n- **Với $(f \\circ g)(x) = f(g(x)) = \\sqrt{\\sqrt{2 - x}} = (2 - x)^{1/4}$:**\n  + Điều kiện: $2 - x \\ge 0$ và $\\sqrt{2 - x} \\ge 0$ (luôn đúng khi $x \\le 2$) $\\implies D_{f \\circ g} = (-\\infty, 2]$.\n- **Với $(g \\circ f)(x) = g(f(x)) = \\sqrt{2 - \\sqrt{x}}$:**\n  + Điều kiện: $x \\ge 0$ và $2 - \\sqrt{x} \\ge 0 \\iff \\sqrt{x} \\le 2 \\iff x \\le 4 \\implies D_{g \\circ f} = [0, 4]$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b11-pitfall-comp",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Đổi ngược thứ tự hàm hợp:** Viết $(f \\circ g)(x) = g(f(x))$ là sai; luôn đọc từ **phải sang trái** (hàm đứng sát $x$ chạy trước).\n- **Rút gọn trước khi tìm miền:** Ví dụ $f(x) = \\sqrt{x}$, $g(x) = x^2$ thì $(g \\circ f)(x) = (\\sqrt{x})^2 = x$ nhưng miền xác định vẫn chỉ là $[0, +\\infty)$, **không** phải $\\mathbb{R}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Khi tìm miền xác định của $f/g$, nhớ loại thêm các điểm $g(x) = 0$ sau khi đã giao $D_f \\cap D_g$.",
+        "Luôn kiểm tra $(g \\circ f)(x) = g(f(x))$ tại một điểm số cụ thể như $x = 0$ hoặc $x = 1$ để tránh đảo thứ tự."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-1-5",
+          "question": "Nếu $f(x) = 2x + 1$ và $g(x) = x^2$, hãy so sánh $(g \\circ f)(x)$ và $(f \\circ g)(x)$.",
+          "answerMarkdown": "$(g \\circ f)(x) = (2x+1)^2 = 4x^2 + 4x + 1$, còn $(f \\circ g)(x) = 2x^2 + 1$ (khác nhau rõ rệt)."
+        },
+        {
+          "id": "ar-1-1-6",
+          "question": "Miền xác định của $(f \\circ g)(x)$ với $f(x) = \\ln x$ và $g(x) = 4 - x^2$ là gì?",
+          "answerMarkdown": "Cần $g(x) > 0 \\iff 4 - x^2 > 0 \\iff x \\in (-2, 2)$."
+        }
+      ],
+      "feynmanIntuition": "Hàm hợp $g \\circ f$ giống như **đường ống xử lý dữ liệu (pipeline)** `g(f(x))`: đầu ra của trạm $f$ bắt buộc phải đúng định dạng đầu vào mà trạm $g$ chấp nhận.",
+      "checkpoint": {
+        "question": "Cho $f(x) = x^2$ và $g(x) = x - 3$. Công thức của $(f \\circ g)(x)$ là:",
+        "options": [
+          "$(x - 3)^2$",
+          "$x^2 - 3$",
+          "$x^2 - 3x$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hàm $g$ chạy trước cho $x - 3$, sau đó $f$ bình phương kết quả thành $(x - 3)^2$."
+      }
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh khái niệm Ánh xạ và Hàm hợp",
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
+    "rows": [
+      [
+        "Ánh xạ $f: X \\to Y$",
+        "Mỗi $x \\in X$ cho đúng 1 ảnh $f(x) \\in Y$",
+        "Không có giá trị $x$ nào sinh ra 2 giá trị $y$ khác nhau"
+      ],
+      [
+        "Đơn ánh",
+        "$f(x_1) = f(x_2) \\implies x_1 = x_2$",
+        "Phương trình $f(x) = y$ có tối đa 1 nghiệm; hàm đơn điệu ngặt"
+      ],
+      [
+        "Toàn ánh",
+        "$f(X) = Y$",
+        "Phương trình $f(x) = y$ luôn có nghiệm trong $X$ với mọi $y \\in Y$"
+      ],
+      [
+        "Song ánh",
+        "Vừa đơn ánh vừa toàn ánh",
+        "Mỗi $y \\in Y$ có đúng 1 nghịch ảnh; tồn tại $f^{-1}: Y \\to X$"
+      ],
+      [
+        "Nghịch ảnh $f^{-1}(B)$",
+        "$\\{x \\in X : f(x) \\in B\\}$",
+        "Giải $f(x) \\in B$, lấy đủ mọi nhánh (không cần có $f^{-1}$ hàm ngược)"
+      ],
+      [
+        "Hàm hợp $g \\circ f$",
+        "$(g \\circ f)(x) = g(f(x))$",
+        "Đọc phải sang trái; miền là $\\{x \\in D_f : f(x) \\in D_g\\}$"
+      ]
+    ]
+  }
+}

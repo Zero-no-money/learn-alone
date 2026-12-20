@@ -1,0 +1,138 @@
+{
+  "id": "mat1041-gt1-ch1",
+  "code": "MAT1041",
+  "title": "Giải tích 1 — Chương 1: Mô hình và Hàm số",
+  "themeKey": "emerald",
+  "credits": 4,
+  "semester": "",
+  "description": "",
+  "defaultMode": "scannable",
+  "examIds": [
+    "01-chapter1-uet-exam"
+  ],
+  "sourcePdfs": [
+    {
+      "id": "gt1-ch1-slides-uet",
+      "fileName": "Calculus1-chapter1-UET.pdf",
+      "title": "Bài giảng Chương 1: Hàm số và mô hình (Giải tích 1 UET)",
+      "role": "primary"
+    },
+    {
+      "id": "gt1-ch1-slides-supp-a",
+      "fileName": "GT1-Chuong1-HamSo-Full.pdf",
+      "title": "Bài giảng bổ sung Chương 1: Hàm số và Giới hạn nhập môn",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch1-slides-supp-b",
+      "fileName": "GT1-Chuong1-HamSo-RutGon.pdf",
+      "title": "Bài giảng bổ sung Chương 1: Hàm số, Lũy thừa, Mũ và Lượng giác ngược",
+      "role": "supplement"
+    },
+    {
+      "id": "gt1-ch1-exercises",
+      "fileName": "Phieu-bai-tap-Giai-Tich-1-Buoi-1.pdf",
+      "title": "Phiếu bài tập Giải tích 1 — Buổi 1",
+      "role": "exercise"
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-stewart-ch1",
+      "title": "James Stewart — Calculus: Early Transcendentals (Chapter 1: Functions and Models)",
+      "url": "https://www.stewartcalculus.com/",
+      "usage": "Chuẩn mực biểu diễn hàm số, phép biến đổi đồ thị, hàm mũ, logarit và hàm lượng giác ngược"
+    },
+    {
+      "id": "ref-mit1801-ch1",
+      "title": "MIT 18.01SC Single Variable Calculus — Functions, Graphs and Inverse Functions",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "usage": "Minh họa hình học hàm hợp, biến đổi đồ thị và ứng dụng mô hình hóa"
+    },
+    {
+      "id": "ref-ndtri-ch1",
+      "title": "Nguyễn Đình Trí (chủ biên) — Toán học cao cấp Tập 2, NXB Giáo dục",
+      "url": "https://nxbgd.vn/",
+      "usage": "Đối chiếu định nghĩa ánh xạ, đơn ánh, toàn ánh, song ánh và quy ước arccot theo giáo trình Việt Nam"
+    }
+  ],
+  "coverageMap": [
+    {
+      "topicId": "cov-1-1",
+      "topicTitle": "Ánh xạ, ảnh, nghịch ảnh, đơn ánh, toàn ánh, song ánh và phép hợp",
+      "slidePages": "Mục 1.1",
+      "lessonId": "01-mappings-and-functions",
+      "sectionIds": [
+        "sec-1-1-mappings-image-preimage",
+        "sec-1-1-injective-surjective-bijective",
+        "sec-1-1-function-operations-composition"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-1-2",
+      "topicTitle": "Bốn cách biểu diễn, miền xác định, hàm từng phần, đối xứng, tuần hoàn và đơn điệu",
+      "slidePages": "Mục 1.2",
+      "lessonId": "02-representations-properties",
+      "sectionIds": [
+        "sec-1-2-representations-domain",
+        "sec-1-2-symmetry-periodicity-monotonicity"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-1-3",
+      "topicTitle": "Mô hình tuyến tính, hồi quy, đa thức, nội suy Lagrange, hàm hữu tỉ, lũy thừa và lượng giác",
+      "slidePages": "Mục 1.3",
+      "lessonId": "03-elementary-functions-models",
+      "sectionIds": [
+        "sec-1-3-linear-regression",
+        "sec-1-3-polynomials-interpolation",
+        "sec-1-3-power-trigonometric"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-1-4",
+      "topicTitle": "Tịnh tiến, đối xứng, co giãn đồ thị và dựng đồ thị giá trị tuyệt đối, nghịch đảo",
+      "slidePages": "Mục 1.4",
+      "lessonId": "04-graph-transformations",
+      "sectionIds": [
+        "sec-1-4-shifts-reflections",
+        "sec-1-4-scaling-combined"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-1-5",
+      "topicTitle": "Hàm mũ, quy tắc số mũ, số e, chứng minh hội tụ và mô hình tăng trưởng, sigmoid",
+      "slidePages": "Mục 1.5",
+      "lessonId": "05-exponential-functions-number-e",
+      "sectionIds": [
+        "sec-1-5-exponential-properties",
+        "sec-1-5-number-e-applications"
+      ],
+      "status": "covered"
+    },
+    {
+      "topicId": "cov-1-6",
+      "topicTitle": "Hàm ngược, hàm logarit, công thức đổi cơ số và hàm lượng giác ngược",
+      "slidePages": "Mục 1.6",
+      "lessonId": "06-inverse-logarithm-inverse-trig",
+      "sectionIds": [
+        "sec-1-6-inverse-functions",
+        "sec-1-6-logarithms",
+        "sec-1-6-inverse-trig"
+      ],
+      "status": "covered"
+    }
+  ],
+  "lessonOrder": [
+    "01-mappings-and-functions",
+    "02-representations-properties",
+    "03-elementary-functions-models",
+    "04-graph-transformations",
+    "05-exponential-functions-number-e",
+    "06-inverse-logarithm-inverse-trig"
+  ]
+}

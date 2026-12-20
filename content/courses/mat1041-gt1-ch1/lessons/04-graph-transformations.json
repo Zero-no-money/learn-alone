@@ -1,0 +1,240 @@
+{
+  "id": "04-graph-transformations",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Bài 4: Phép biến đổi Đồ thị Hàm số",
+  "summary": "Thành thạo tịnh tiến đứng/ngang, đối xứng hai trục, co giãn đứng/ngang, công thức tổng hợp biến đổi tọa độ điểm và dựng nhanh đồ thị |f(x)|, 1/f(x).",
+  "estimatedMinutes": 30,
+  "objectives": [
+    "Viết đúng phương trình và mô tả chính xác phép tịnh tiến, đối xứng, co giãn từ đồ thị gốc $y = f(x)$.",
+    "Áp dụng công thức tổng hợp $g(x) = A f(B(x-h)) + k$ bằng quy tắc ánh xạ từng điểm $(u, v) \\mapsto (h + u/B,\\; k + Av)$.",
+    "Dựng nhanh đồ thị $|f(x)|$ và $1/f(x)$ từ đồ thị $y = f(x)$ đã biết."
+  ],
+  "sections": [
+    {
+      "id": "sec-1-4-shifts-reflections",
+      "title": "Tịnh tiến và Đối xứng qua Hai trục Tọa độ",
+      "conceptTags": [
+        "Tịnh tiến đồ thị",
+        "Đối xứng trục Ox",
+        "Đối xứng trục Oy"
+      ],
+      "blocks": [
+        {
+          "id": "b14-def-shift",
+          "type": "definition",
+          "title": "Quy tắc Tịnh tiến và Đối xứng đồ thị",
+          "markdown": "- **Tịnh tiến theo phương đứng ($c > 0$):**\n  + $y = f(x) + c$: dịch **lên trên** $c$ đơn vị — điểm $(x, y) \\mapsto (x, y + c)$.\n  + $y = f(x) - c$: dịch **xuống dưới** $c$ đơn vị — điểm $(x, y) \\mapsto (x, y - c)$.\n- **Tịnh tiến theo phương ngang ($a > 0$):**\n  + $y = f(x - a)$: dịch **sang phải** $a$ đơn vị — điểm $(x, y) \\mapsto (x + a, y)$.\n  + $y = f(x + a)$: dịch **sang trái** $a$ đơn vị — điểm $(x, y) \\mapsto (x - a, y)$.\n- **Đối xứng qua trục tọa độ:**\n\n$$y = -f(x) \\; (\\text{đối xứng qua } Ox), \\qquad y = f(-x) \\; (\\text{đối xứng qua } Oy)$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b14-algo-shift",
+          "type": "algorithm",
+          "title": "Cách kiểm tra chiều dịch ngang không bao giờ nhầm",
+          "markdown": "1. **Tìm mốc $0$ mới của đối số bên trong ngoặc:** Ví dụ với $f(x - 3)$, giải $x - 3 = 0 \\implies x = 3$.\n2. **So sánh với mốc cũ $x = 0$:** Mốc mới dời sang $+3$ tức là toàn bộ đồ thị dịch **sang phải $3$ đơn vị**.\n3. **Áp dụng tương tự cho hàm logarit, căn, mũ:** Dựng đồ thị gốc $y = \\ln x$ (tiệm cận $x = 0$, qua $(1, 0)$) rồi dịch sang phải $2$ và xuống $1$ ra $y = \\ln(x - 2) - 1$ (tiệm cận $x = 2$, qua $(3, -1)$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b14-ex-shift",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng biến đổi đồ thị hàm bậc hai và căn\n\n(a) Từ đồ thị $y = x^2$, nêu cách dựng đồ thị $f(x) = x^2 + 6x + 10$.\n(b) Từ đồ thị $y = e^x$, viết phương trình thu được khi đối xứng qua đường thẳng $x = 2$ và đường thẳng $y = 4$.\n\n💡 **Gợi ý hướng đi:** Với (a), hoàn thành bình phương; với (b), đối xứng của $(x, y)$ qua $x = 2$ là $(4 - x, y)$, qua $y = 4$ là $(x, 8 - y)$.\n\n📝 **Lời giải chi tiết:**\n- **(a)** $f(x) = (x + 3)^2 + 1$: dịch đồ thị $y = x^2$ **sang trái $3$ đơn vị** và **lên trên $1$ đơn vị** (đỉnh mới $(-3, 1)$).\n- **(b)** Đối xứng qua đường thẳng $y = 4$: thay $y$ bằng $8 - y \\implies 8 - y = e^x \\implies y = 8 - e^x$.\n- Đối xứng qua đường thẳng $x = 2$: thay $x$ bằng $4 - x \\implies y = e^{4 - x}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b14-pitfall-shift",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm dấu dịch ngang:** Tưởng $y = f(x + 2)$ dịch sang phải $2$ đơn vị — thực tế phải dịch **sang trái $2$ đơn vị**.\n- **Viết nhầm vị trí dấu trừ đối xứng:** $y = \\sqrt{-x}$ là đối xứng qua trục tung $Oy$ (miền $x \\le 0$), khác hẳn $y = -\\sqrt{x}$ đối xứng qua trục hoành $Ox$ (miền $x \\ge 0, y \\le 0$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-4-transform",
+          "title": "Phòng thí nghiệm biến đổi đồ thị f(x) = x²",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-4-transform",
+              "title": "Trượt tham số biến đổi",
+              "caption": "Kéo thanh trượt hoặc chọn phép biến đổi để quan sát đồ thị y = (x - h)² + k so với parabol gốc y = x².",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 100 32 Q 180 258 260 32\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"145\" r=\"5\" fill=\"var(--svg-u)\"/><text x=\"190\" y=\"160\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">(0, 0)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">y = x²</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Phép biến đổi",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Gốc y = x²",
+                    "value": "h=0, k=0",
+                    "badge": "Đỉnh (0, 0)",
+                    "caption": "Đồ thị chuẩn chưa biến đổi.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 100 32 Q 180 258 260 32\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"145\" r=\"5\" fill=\"var(--svg-u)\"/><text x=\"190\" y=\"160\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">(0, 0)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">y = x²</text>\n</svg>"
+                  },
+                  {
+                    "label": "Phải 2: (x-2)²",
+                    "value": "h=2, k=0",
+                    "badge": "Đỉnh (2, 0)",
+                    "caption": "Thay x bằng x - 2 kéo toàn bộ đồ thị sang phải 2 đơn vị.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 100 32 Q 180 258 260 32\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M 148 32 Q 228 258 308 32\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"228\" cy=\"145\" r=\"5\" fill=\"var(--svg-au)\"/><line x1=\"180\" y1=\"145\" x2=\"222\" y2=\"145\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/><text x=\"228\" y=\"162\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">(2, 0)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"11\">y = (x - 2)² dịch sang phải 2 đơn vị</text>\n</svg>"
+                  },
+                  {
+                    "label": "Trái 2, lên 1",
+                    "value": "h=-2, k=1",
+                    "badge": "Đỉnh (-2, 1)",
+                    "caption": "y = (x + 2)² + 1 dịch sang trái 2 và lên trên 1 đơn vị.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"145\" x2=\"320\" y2=\"145\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 100 32 Q 180 258 260 32\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M 56 26 Q 132 216 208 26\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"132\" cy=\"121\" r=\"5\" fill=\"var(--svg-v)\"/><text x=\"112\" y=\"137\" text-anchor=\"end\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">(-2, 1)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-v)\" font-size=\"11\">y = (x + 2)² + 1 dịch trái 2, lên 1</text>\n</svg>"
+                  },
+                  {
+                    "label": "Đối xứng Ox: -x²",
+                    "value": "A=-1",
+                    "badge": "Lật ngược",
+                    "caption": "Nhân -1 bên ngoài lật toàn bộ đồ thị qua trục hoành Ox.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"108\" x2=\"320\" y2=\"108\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"188\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 100 28 Q 180 188 260 28\" fill=\"none\" stroke=\"var(--svg-axis)\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><path d=\"M 100 188 Q 180 28 260 188\" fill=\"none\" stroke=\"var(--svg-av)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"108\" r=\"5\" fill=\"var(--svg-av)\"/><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-av)\" font-size=\"11\">y = -x² đối xứng qua trục hoành Ox</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Khi đối xứng qua đường thẳng ngang $y = k$, luôn thay $y \\mapsto 2k - y$; đối xứng qua đường thẳng đứng $x = h$, luôn thay $x \\mapsto 2h - x$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-4-1",
+          "question": "Đồ thị $y = -f(x) - 1$ thu được từ $y = f(x)$ qua hai bước theo thứ tự nào?",
+          "answerMarkdown": "1. Đối xứng qua trục hoành $Ox$ (được $-f(x)$). 2. Dịch xuống dưới $1$ đơn vị (được $-f(x) - 1$)."
+        },
+        {
+          "id": "ar-1-4-2",
+          "question": "Điểm $(1, 0)$ của $y = \\ln x$ đi tới điểm nào trên $y = \\ln(x - 2) - 1$?",
+          "answerMarkdown": "Tới điểm $(3, -1)$ (cộng $2$ vào hoành độ và trừ $1$ khỏi tung độ)."
+        }
+      ],
+      "feynmanIntuition": "Quy tắc vàng để nhớ dễ dàng: **thao tác bên ngoài $f$** tác động **trực tiếp, đúng chiều** lên trục $y$; **thao tác bên trong ngoặc** tác động **ngược chiều** lên trục $x$.",
+      "checkpoint": {
+        "question": "Đồ thị $y = \\sqrt{x - 2}$ thu được từ $y = \\sqrt{x}$ bằng phép biến đổi nào?",
+        "options": [
+          "Tịnh tiến sang phải $2$ đơn vị",
+          "Tịnh tiến sang trái $2$ đơn vị",
+          "Tịnh tiến xuống dưới $2$ đơn vị"
+        ],
+        "correctIndex": 0,
+        "explanation": "Thay $x$ bởi $x - 2$ dịch điểm đầu từ $(0, 0)$ sang $(2, 0)$ (sang phải $2$ đơn vị)."
+      }
+    },
+    {
+      "id": "sec-1-4-scaling-combined",
+      "title": "Co giãn đồ thị, Công thức Tổng hợp và |f(x)|, 1/f(x)",
+      "conceptTags": [
+        "Co giãn đứng",
+        "Co giãn ngang",
+        "Giá trị tuyệt đối",
+        "Nghịch đảo đồ thị"
+      ],
+      "blocks": [
+        {
+          "id": "b14-def-scale",
+          "type": "definition",
+          "title": "Co giãn đứng/ngang và Công thức biến đổi Tổng hợp",
+          "markdown": "- **Co giãn phương đứng ($a > 0$):** $y = af(x)$ ánh xạ $(x, y) \\mapsto (x, ay)$ ($a > 1$: kéo giãn; $0 < a < 1$: thu nhỏ).\n- **Co giãn phương ngang ($b > 0$):** $y = f(bx)$ ánh xạ $(x, y) \\mapsto (x/b,\\, y)$ ($b > 1$: **nén** ngang; $0 < b < 1$: **kéo giãn** ngang).\n- **Công thức tổng hợp** (với $A, B \\ne 0$):\n\n$$g(x) = A\\,f\\big(B(x - h)\\big) + k, \\qquad (u, v) \\longmapsto \\left(h + \\frac{u}{B},\\; k + Av\\right)$$\n\n- **Hai phép dựng đặc biệt:**\n  + $y = |f(x)|$: giữ nguyên phần đồ thị nằm **trên** $Ox$, lấy đối xứng phần **dưới** $Ox$ lên trên.\n  + $y = 1/f(x)$: nghiệm $f(x) = 0$ thành **tiệm cận đứng**; giữ nguyên dấu và mọi điểm có $|f(x)| = 1$; phần lớn hơn $1$ thu về $(0, 1)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b14-algo-scale",
+          "type": "algorithm",
+          "title": "Quy trình 3 bước vẽ chính xác g(x) = A f(B(x - h)) + k",
+          "markdown": "1. **Đưa nhân tử $B$ ra ngoài ngoặc:** Ví dụ viết $f(2x - 6)$ thành $f(2(x - 3))$ để đọc đúng $h = 3$, không phải $h = 6$.\n2. **Lập bảng 3–5 điểm then chốt $(u, v)$ trên $f$:** Áp dụng trực tiếp ánh xạ tọa độ $(u, v) \\mapsto (h + u/B,\\; k + Av)$.\n3. **Chú ý dấu của $A, B$:** $A < 0$ kèm lật qua $Ox$; $B < 0$ kèm lật qua $Oy$; nối mượt theo đúng dáng điệu đồ thị gốc.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b14-ex-scale",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng công thức tổng hợp và dựng đồ thị $|x^2 - 1|$\n\n(a) Giải thích cách thu được đồ thị $y = 8f\\left(\\frac{1}{8}x\\right)$ từ $y = f(x)$.\n(b) Nêu cách vẽ $y = |x^2 - 1|$ và $y = \\frac{1}{x^2 + 1}$ từ $y = x^2$.\n\n💡 **Gợi ý hướng đi:** Áp dụng quy tắc điểm $(u, v) \\mapsto (h + u/B, k + Av)$ và định nghĩa hàm trị tuyệt đối / nghịch đảo.\n\n📝 **Lời giải chi tiết:**\n- **(a)** Có $A = 8, B = 1/8$: **kéo giãn đứng $8$ lần** và **kéo giãn ngang $8$ lần** (điểm $(u, v) \\mapsto (8u, 8v)$).\n- **(b) Với $y = |x^2 - 1|$:** Dịch $y = x^2$ xuống $1$ đơn vị được $y = x^2 - 1$, giữ nguyên hai nhánh trên $Ox$ ($|x| \\ge 1$) và lật phần âm dưới $Ox$ ($-1 < x < 1$) lên trên (đỉnh mới $(0, 1)$).\n- **Với $y = \\frac{1}{x^2 + 1}$:** Dịch $y = x^2$ lên $1$ đơn vị (luôn $\\ge 1$, không có nghiệm nên không có tiệm cận đứng), lấy nghịch đảo được đường cong chuông đối xứng $Oy$ đạt đỉnh $(0, 1)$ và tiến về $0$ khi $x \\to \\pm\\infty$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b14-pitfall-scale",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên đặt nhân tử chung $B$ trong $f(Bx - c)$:** Nhầm độ dịch ngang của $f(2x - 6)$ là $6$ thay vì $3$.\n- **Hiểu ngược $f(2x)$ là kéo giãn ngang:** Thực chất $y = f(2x)$ (ví dụ $\\cos 2x$) **nén ngang** lại $2$ lần (chu kỳ giảm một nửa).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Kiểm tra nhanh bằng cách lấy 1 điểm trên đồ thị gốc (ví dụ $f(u) = v$), rồi thế $x = h + u/B$ vào $g(x)$ xem có ra đúng $k + Av$ không."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-4-3",
+          "question": "Chu kỳ cơ bản của hàm $y = \\cos(2x)$ thay đổi ra sao so với $y = \\cos x$?",
+          "answerMarkdown": "Bị nén ngang $2$ lần nên chu kỳ giảm từ $2\\pi$ xuống còn $\\pi$."
+        },
+        {
+          "id": "ar-1-4-4",
+          "question": "Tại điểm $x_0$ sao cho $f(x_0) = 0$ và $f$ đổi dấu, đồ thị $y = 1/f(x)$ xuất hiện gì?",
+          "answerMarkdown": "Xuất hiện **tiệm cận đứng** $x = x_0$, hai nhánh chạy ra $+\\infty$ và $-\\infty$."
+        }
+      ],
+      "feynmanIntuition": "Biến đổi $f(2x)$ giống như **tua nhanh video $2\\times$**: mọi đỉnh sóng xảy ra sớm gấp đôi nên đồ thị bị nén ngang lại một nửa.",
+      "checkpoint": {
+        "question": "Hàm $g(x) = f(2x - 4)$ được dịch ngang bao nhiêu đơn vị so với $f(2x)$?",
+        "options": [
+          "Sang phải $2$ đơn vị",
+          "Sang phải $4$ đơn vị",
+          "Sang trái $2$ đơn vị"
+        ],
+        "correctIndex": 0,
+        "explanation": "Viết $f(2x - 4) = f(2(x - 2))$ nên độ dịch ngang là $h = 2$ sang phải."
+      }
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh các Phép biến đổi Đồ thị",
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
+    "rows": [
+      [
+        "Tịnh tiến đứng",
+        "$y = f(x) + c$",
+        "$(x, y) \\mapsto (x, y + c)$; cộng dương lên trên, trừ xuống dưới"
+      ],
+      [
+        "Tịnh tiến ngang",
+        "$y = f(x - a)$",
+        "$(x, y) \\mapsto (x + a, y)$; dấu trừ dịch phải, dấu cộng dịch trái"
+      ],
+      [
+        "Đối xứng trục",
+        "$y = -f(x)$ / $y = f(-x)$",
+        "Trừ ngoài: lật qua $Ox$; trừ trong: lật qua $Oy$"
+      ],
+      [
+        "Co giãn ngang",
+        "$y = f(bx)$, $b > 0$",
+        "Hệ số hoành độ là $1/b$ ($b > 1$: nén; $0 < b < 1$: giãn)"
+      ],
+      [
+        "Đồ thị $|f(x)|$",
+        "Không âm tại mọi $x$",
+        "Giữ phần trên $Ox$, lật đối xứng phần dưới $Ox$ lên trên"
+      ]
+    ]
+  }
+}

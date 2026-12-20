@@ -1,0 +1,233 @@
+{
+  "id": "05-exponential-functions-number-e",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Bài 5: Hàm mũ, Số e và Mô hình Tăng trưởng, Sigmoid",
+  "summary": "Nắm vững hàm mũ cơ số tổng quát, chứng minh sự tồn tại số e, biểu diễn chuỗi của e và ba mô hình ứng dụng kinh điển: vi khuẩn, phóng xạ và hàm Sigmoid.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Phân biệt rạch ròi tính đơn điệu của $f(x) = a^x$ khi $a > 1$ và $0 < a < 1$.",
+    "Hiểu định nghĩa số $e = \\lim_{n\\to\\infty}(1+1/n)^n$, chứng minh tính tăng và bị chặn của dãy.",
+    "Xây dựng mô hình tăng trưởng vi khuẩn, phân rã phóng xạ và hàm kích hoạt Sigmoid trong học máy."
+  ],
+  "sections": [
+    {
+      "id": "sec-1-5-exponential-properties",
+      "title": "Hàm mũ, Đồ thị và Quy tắc Số mũ",
+      "conceptTags": [
+        "Hàm mũ",
+        "Cơ số",
+        "Tăng trưởng hàm mũ"
+      ],
+      "blocks": [
+        {
+          "id": "b15-def-exp",
+          "type": "definition",
+          "title": "Định nghĩa và Tính chất Hàm mũ",
+          "markdown": "- **Hàm mũ cơ số $a$:** $f(x) = a^x$ với $a > 0, a \\ne 1$. Miền xác định là $\\mathbb{R}$, tập giá trị là $(0, +\\infty)$, mọi đồ thị đi qua $(0, 1)$ và nhận $y = 0$ làm tiệm cận ngang.\n- **Tính đơn điệu:**\n  + Nếu $a > 1$: hàm **đồng biến** (ví dụ $y = 2^x$ tăng nhanh hơn mọi lũy thừa $x^n$ khi $x \\to +\\infty$).\n  + Nếu $0 < a < 1$: hàm **nghịch biến** (ví dụ $y = (1/2)^x = 2^{-x}$).\n- **Luật số mũ** (với $a, b > 0$ và $x, y \\in \\mathbb{R}$):\n\n$$b^{x+y} = b^x b^y, \\qquad b^{x-y} = \\frac{b^x}{b^y}, \\qquad (b^x)^y = b^{xy}, \\qquad (ab)^x = a^x b^x$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b15-algo-exp",
+          "type": "algorithm",
+          "title": "Các bước giải phương trình và bất phương trình mũ cơ bản",
+          "markdown": "1. **Đưa về cùng cơ số $a$:** Biến đổi hai vế thành dạng $a^{u(x)}$ và $a^{v(x)}$ (hoặc lấy $\\ln$ hai vế nếu khác cơ số).\n2. **Xét chiều bất đẳng thức theo cơ số $a$:** Nếu $a > 1$ thì **giữ nguyên chiều**; nếu $0 < a < 1$ thì **đổi chiều** bất đẳng thức.\n3. **Giải điều kiện xác định kèm theo:** Ví dụ với biểu thức $\\sqrt{10^t - 100}$, giải $10^t \\ge 10^2 \\implies t \\ge 2$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b15-ex-exp",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng áp dụng tính chất hàm mũ và biến đổi đồ thị\n\n(a) Tìm miền xác định của $g(t) = \\sqrt{10^t - 100}$ và $f(x) = \\frac{1 - e^{x^2}}{1 - e^{1 - x^2}}$.\n(b) Nêu dáng điệu và tiệm cận ngang của $y = 3 - 2^x$.\n\n💡 **Gợi ý hướng đi:** Chú ý $e^u = 1 \\iff u = 0$, và hàm $10^t$ đồng biến nên giữ nguyên chiều bất đẳng thức.\n\n📝 **Lời giải chi tiết:**\n- **(a)** $g(t)$: $10^t - 100 \\ge 0 \\iff 10^t \\ge 10^2 \\iff t \\ge 2 \\implies D_g = [2, +\\infty)$.\n  + $f(x)$: Mẫu $1 - e^{1 - x^2} \\ne 0 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1 \\implies D_f = \\mathbb{R} \\setminus \\{-1, 1\\}$.\n- **(b)** Từ $y = 2^x$, lật qua $Ox$ được $-2^x$ rồi dịch lên $3$ đơn vị: đồ thị **nghịch biến** trên $\\mathbb{R}$, cắt $Oy$ tại $(0, 2)$ và nhận $y = 3$ làm tiệm cận ngang khi $x \\to -\\infty$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b15-pitfall-exp",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên đổi chiều khi bỏ cơ số $0 < a < 1$:** Từ $(0.5)^x > (0.5)^3$ lại suy ra $x > 3$ thay vì $x < 3$.\n- **Tưởng hàm $e^x$ có thể bằng $0$:** Với mọi $x \\in \\mathbb{R}$, $e^x > 0$ nghiêm ngặt nên biểu thức $\\frac{1+x}{e^{\\cos x}}$ xác định trên toàn $\\mathbb{R}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-5-exp",
+          "title": "Đối chiếu hàm mũ đồng biến và nghịch biến",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-5-exp",
+              "title": "Ảnh hưởng của cơ số a lên y = aˣ",
+              "caption": "Chuyển trạng thái để so sánh cơ số a > 1, 0 < a < 1 và hàm Sigmoid σ(x).",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"162\" x2=\"320\" y2=\"162\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 50 160 Q 170 158 212 108 T 278 28\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"138\" r=\"4.8\" fill=\"var(--svg-u)\"/><text x=\"190\" y=\"136\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">(0, 1)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"11\">a &gt; 1: hàm đồng biến trên ℝ, tập giá trị (0, +∞)</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn hàm số",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "y = 2ˣ (a > 1)",
+                    "value": "a = 2 > 1",
+                    "badge": "Đồng biến",
+                    "caption": "Tăng nhanh về +∞ khi x → +∞; tiệm cận ngang y = 0 khi x → -∞.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"162\" x2=\"320\" y2=\"162\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 50 160 Q 170 158 212 108 T 278 28\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"138\" r=\"4.8\" fill=\"var(--svg-u)\"/><text x=\"190\" y=\"136\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">(0, 1)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"11\">a &gt; 1: hàm đồng biến trên ℝ, tập giá trị (0, +∞)</text>\n</svg>"
+                  },
+                  {
+                    "label": "y = (1/2)ˣ (0 < a < 1)",
+                    "value": "a = 0.5",
+                    "badge": "Nghịch biến",
+                    "caption": "Đối xứng với y = 2ˣ qua trục tung Oy.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"162\" x2=\"320\" y2=\"162\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 82 28 Q 148 108 180 138 T 310 160\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"138\" r=\"4.8\" fill=\"var(--svg-u)\"/><text x=\"190\" y=\"136\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">(0, 1)</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-v)\" font-size=\"11\">0 &lt; a &lt; 1: nghịch biến trên ℝ, qua (0, 1)</text>\n</svg>"
+                  },
+                  {
+                    "label": "Hàm Sigmoid σ(x)",
+                    "value": "1 / (1 + e⁻ˣ)",
+                    "badge": "0 < σ(x) < 1",
+                    "caption": "Ánh xạ toàn bộ trục thực ℝ vào khoảng xác suất (0, 1).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"166\" x2=\"320\" y2=\"166\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"44\" y1=\"54\" x2=\"316\" y2=\"54\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/><path d=\"M 48 163 C 122 162, 152 140, 180 110 C 208 80, 238 58, 312 56\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"180\" cy=\"110\" r=\"4.8\" fill=\"var(--svg-au)\"/><text x=\"190\" y=\"114\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">σ(0) = 0.5</text><text x=\"50\" y=\"48\" fill=\"var(--svg-text-muted)\" font-size=\"10\">y = 1</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"11\">Sigmoid dùng trong phân loại nhị phân (học máy)</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Kiểm tra nhanh giao điểm với $Oy$ của mọi hàm $a^x$ là $(0, 1)$ và tốc độ tăng của $2^x$ sẽ vượt xa $x^2$ khi $x > 4$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-5-1",
+          "question": "Tại sao $y = 1^x$ không được xếp vào họ hàm mũ chuẩn?",
+          "answerMarkdown": "Vì $1^x = 1$ là hàm hằng, không đơn ánh nên không có hàm ngược (logarit cơ số $1$ không tồn tại)."
+        },
+        {
+          "id": "ar-1-5-2",
+          "question": "Giá trị của $\\sigma(0)$ và khoảng giá trị của hàm Sigmoid $\\sigma(x) = \\frac{1}{1+e^{-x}}$ là gì?",
+          "answerMarkdown": "$\\sigma(0) = \\frac{1}{2}$ và tập giá trị là $(0, 1)$."
+        }
+      ],
+      "feynmanIntuition": "Hàm mũ là **cỗ máy nhân liên tục**: mỗi lần đầu vào cộng thêm $1$ đơn vị, đầu ra **nhân thêm** một hệ số cố định $a$ (gấp đôi, gấp ba, hoặc giảm một nửa).",
+      "checkpoint": {
+        "question": "Bất phương trình $(0.5)^x \\ge (0.5)^4$ tương đương với:",
+        "options": [
+          "$x \\le 4$",
+          "$x \\ge 4$",
+          "$0 < x \\le 4$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Vì cơ số $0.5 \\in (0, 1)$ nên hàm nghịch biến, bỏ cơ số phải đổi chiều bất đẳng thức."
+      }
+    },
+    {
+      "id": "sec-1-5-number-e-applications",
+      "title": "Số e, Chứng minh Hội tụ và Mô hình Ứng dụng",
+      "conceptTags": [
+        "Số e",
+        "Bất đẳng thức Bernoulli",
+        "Phân rã phóng xạ",
+        "Sigmoid"
+      ],
+      "blocks": [
+        {
+          "id": "b15-def-e",
+          "type": "definition",
+          "title": "Định nghĩa Số e, Biểu diễn chuỗi và Ba mô hình ứng dụng",
+          "markdown": "- **Số $e$ (hằng số Euler):** Giới hạn của dãy tăng và bị chặn trên $u_n = \\left(1 + \\frac{1}{n}\\right)^n$:\n\n$$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = \\sum_{k=0}^{\\infty} \\frac{1}{k!} \\approx 2.71828$$\n\n- **Ba mô hình kinh điển:**\n  + Tăng trưởng vi khuẩn (gấp đôi sau mỗi giờ): $p(t) = p_0 \\cdot 2^t$.\n  + Phân rã phóng xạ ($\\lambda > 0$): $N(t) = N_0 e^{-\\lambda t}$.\n  + Hàm Sigmoid (ước lượng xác suất nhị phân): $\\sigma(x) = \\frac{1}{1 + e^{-x}} \\in (0, 1)$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Chứng minh $u_n$ tăng (Bernoulli):** $\\frac{u_{n+1}}{u_n} = \\left(1 - \\frac{1}{(n+1)^2}\\right)^n \\left(1 + \\frac{1}{n+1}\\right) \\ge \\left(1 - \\frac{n}{(n+1)^2}\\right)\\left(1 + \\frac{1}{n+1}\\right) = 1 + \\frac{1}{(n+1)^3} > 1 \\implies u_{n+1} > u_n$.\n- **Chứng minh $u_n < 3$ (Nhị thức Newton):** $u_n = \\sum_{k=0}^n \\binom{n}{k}\\frac{1}{n^k} \\le \\sum_{k=0}^n \\frac{1}{k!} \\le 2 + \\sum_{k=2}^n \\left(\\frac{1}{k-1} - \\frac{1}{k}\\right) = 3 - \\frac{1}{n} < 3$.\n- Dãy đơn điệu tăng và bị chặn trên bởi $3$ nên có giới hạn hữu hạn $e \\in [2, 3]$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b15-algo-models",
+          "type": "algorithm",
+          "title": "Các bước giải bài toán mô hình mũ (tăng trưởng / phân rã)",
+          "markdown": "1. **Xác định giá trị ban đầu $N_0 = N(0)$:** Đọc tại mốc $t = 0$.\n2. **Tìm hằng số tốc độ $k$ hoặc $\\lambda$:** Thay cặp mốc $(t_1, N_1)$ vào công thức $N(t) = N_0 e^{kt}$ rồi lấy $\\ln$ hai vế.\n3. **Dự đoán hoặc tìm thời gian đạt ngưỡng:** Giải ngược $t$ bằng $\\ln$ và kiểm tra đơn vị thời gian.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b15-ex-decay",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng hàm mũ và hàm Sigmoid\n\nMột quần thể vi khuẩn bắt đầu từ $p(0) = 1000$ và tăng gấp đôi sau mỗi giờ.\n(a) Viết công thức $p(t)$ theo giờ $t$ và tính $p(5)$.\n(b) Tính thời gian $t$ để quần thể đạt $10\\,000$ vi khuẩn.\n\n💡 **Gợi ý hướng đi:** Sau $t$ giờ, số lượng nhân $2$ đúng $t$ lần; dùng $\\ln$ hoặc $\\log_2$ để rút $t$.\n\n📝 **Lời giải chi tiết:**\n- **(a)** $p(1) = 2 \\cdot 1000$, $p(2) = 2^2 \\cdot 1000 \\implies p(t) = 1000 \\cdot 2^t$. Do đó $p(5) = 1000 \\cdot 32 = 32\\,000$.\n- **(b)** $1000 \\cdot 2^t = 10\\,000 \\iff 2^t = 10 \\iff t = \\frac{\\ln 10}{\\ln 2} \\approx 3.32\\,\\text{giờ}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b15-pitfall-e",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Đoán sai $\\lim (1+1/n)^n = 1$:** Vì số mũ $n$ đồng thời tiến tới $+\\infty$, đây là dạng vô định $1^\\infty$ hội tụ về $e \\approx 2.71828$, không phải $1$.\n- **Nhầm mô hình tăng trưởng tuyến tính với tăng trưởng mũ:** \"Tăng gấp đôi mỗi giờ\" là hàm mũ $2^t$, không phải $+2t$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Trong chứng minh $u_n < 3$, bất đẳng thức then chốt là $k! \\ge k(k-1)$ với mọi $k \\ge 2$ để tạo tổng sai phân triệt tiêu."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-5-3",
+          "question": "Dãy $u_n = (1 + 1/n)^n$ bị chặn trên bởi số nguyên đơn giản nào?",
+          "answerMarkdown": "Bị chặn trên nghiêm ngặt bởi $3$ ($u_n \\le 3 - 1/n < 3$ với mọi $n \\ge 1$)."
+        },
+        {
+          "id": "ar-1-5-4",
+          "question": "Khi $\\lambda t = 1$ trong phân rã phóng xạ $N(t) = N_0 e^{-\\lambda t}$, lượng chất còn lại chiếm khoảng bao nhiêu phần trăm?",
+          "answerMarkdown": "Còn $e^{-1} \\approx 36.8\\%$ lượng chất ban đầu."
+        }
+      ],
+      "feynmanIntuition": "Số $e$ là **hệ số tăng trưởng khi bạn chia nhỏ lãi suất kép thành vô hạn lần trong một năm** (100%/năm ghép liên tục ra đúng $e \\approx 2.71828$).",
+      "checkpoint": {
+        "question": "Giá trị xấp xỉ đúng nhất của $e = \\lim_{n\\to\\infty}(1+1/n)^n$ là:",
+        "options": [
+          "$2.71828$",
+          "$1.00000$",
+          "$3.14159$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Dãy tăng từ $2$ (tại $n=1$), $2.5937$ ($n=10$), $2.7048$ ($n=100$) và hội tụ về $e \\approx 2.71828$."
+      }
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh Hàm mũ, Số e và Mô hình",
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
+    "rows": [
+      [
+        "Hàm mũ $a^x$ ($a > 1$)",
+        "Đồng biến trên $\\mathbb{R}$, qua $(0,1)$",
+        "Tăng rất nhanh khi $x \\to +\\infty$; bỏ cơ số giữ nguyên chiều"
+      ],
+      [
+        "Hàm mũ $a^x$ ($0 < a < 1$)",
+        "Nghịch biến trên $\\mathbb{R}$, qua $(0,1)$",
+        "Suy giảm về $0$ khi $x \\to +\\infty$; bỏ cơ số **đổi chiều**"
+      ],
+      [
+        "Số $e$",
+        "$\\lim (1+1/n)^n = \\sum 1/k!$",
+        "Chứng minh tồn tại bằng Bernoulli (tăng) và nhị thức Newton ($<3$)"
+      ],
+      [
+        "Phân rã phóng xạ",
+        "$N(t) = N_0 e^{-\\lambda t}$",
+        "Tốc độ giảm tỉ lệ lượng chất còn lại; giải $t$ bằng $\\ln$"
+      ],
+      [
+        "Hàm Sigmoid",
+        "$\\sigma(x) = \\frac{1}{1+e^{-x}}$",
+        "Miền $\\mathbb{R}$, tập giá trị $(0, 1)$, tâm đối xứng $(0, 0.5)$"
+      ]
+    ]
+  }
+}

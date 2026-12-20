@@ -1,0 +1,237 @@
+{
+  "id": "02-representations-properties",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Bài 2: Biểu diễn Hàm số, Miền xác định và Tính chất Đối xứng, Đơn điệu",
+  "summary": "Hệ thống 4 cách biểu diễn hàm số, phép thử đường thẳng đứng, ba điều kiện xác định chuẩn mực, hàm từng phần và phân loại chẵn – lẻ – tuần hoàn – đơn điệu.",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Chuyển đổi linh hoạt giữa công thức, bảng số, đồ thị và mô tả bằng lời.",
+    "Áp dụng thành thạo phép thử đường thẳng đứng và giao các điều kiện xác định của căn, phân thức, logarit.",
+    "Đánh giá chính xác hàm từng phần tại điểm nối nhánh (điểm đặc và điểm rỗng).",
+    "Kiểm tra tính chẵn, lẻ, tuần hoàn và phân biệt đồng biến/nghịch biến nghiêm ngặt với không nghiêm ngặt."
+  ],
+  "sections": [
+    {
+      "id": "sec-1-2-representations-domain",
+      "title": "Biểu diễn Hàm số, Tập xác định và Hàm từng phần",
+      "conceptTags": [
+        "Miền xác định",
+        "Đường thẳng đứng",
+        "Hàm từng phần",
+        "Heaviside"
+      ],
+      "blocks": [
+        {
+          "id": "b12-def-rep",
+          "type": "definition",
+          "title": "Bốn cách biểu diễn, Phép thử đường thẳng đứng và Ba điều kiện miền xác định",
+          "markdown": "- **Bốn cách biểu diễn hàm số:** Bằng **công thức**, bằng **bảng giá trị**, bằng **đồ thị** $\\Gamma_f = \\{(x, f(x)) : x \\in D\\}$ (chiếu lên trục $Ox$ cho miền xác định, chiếu lên trục $Oy$ cho tập giá trị), và bằng **mô tả lời**.\n- **Phép thử đường thẳng đứng:** Đường cong trong mặt phẳng $Oxy$ là đồ thị của một hàm số $y = f(x)$ $\\iff$ **không có** đường thẳng đứng nào cắt đồ thị tại nhiều hơn **1 điểm**.\n- **Ba điều kiện xác định thường gặp** (kết hợp bằng phép **giao** $\\cap$):\n\n$$\\sqrt[2k]{u(x)} : u(x) \\ge 0, \\qquad \\frac{1}{v(x)} : v(x) \\ne 0, \\qquad \\ln w(x) : w(x) > 0$$\n\n- **Hàm xác định từng phần:** Mỗi khoảng giá trị $x$ dùng một công thức riêng — điển hình là giá trị tuyệt đối $|x|$ và hàm bước nhảy Heaviside $H(t)$:\n\n$$|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases} \\qquad H(t) = \\begin{cases} 0, & t < 0 \\\\ 1, & t \\ge 0 \\end{cases}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b12-algo-domain",
+          "type": "algorithm",
+          "title": "Thuật toán tìm miền xác định của hàm số phức hợp",
+          "markdown": "1. **Liệt kê mọi biểu thức có điều kiện:** Đánh dấu tất cả mẫu số, căn bậc chẵn, logarit, hàm lượng giác $\\tan x$ ($\\cos x \\ne 0$), $\\cot x$ ($\\sin x \\ne 0$).\n2. **Chú ý căn bậc chẵn nằm ở mẫu:** Viết thẳng bất đẳng thức **nghiêm ngặt** $u(x) > 0$ (căn bậc lẻ $\\sqrt[3]{u(x)}$ xác định với mọi $u(x) \\in \\mathbb{R}$).\n3. **Giao toàn bộ điều kiện trên trục số:** Kết luận miền $D$ dưới dạng khoảng, nửa khoảng hoặc hiệu tập hợp $\\mathbb{R} \\setminus \\{\\dots\\}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b12-ex-domain-piecewise",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tìm miền xác định có căn lồng và hàm từng phần\n\n(a) Tìm miền xác định của $h(x) = \\frac{1}{\\sqrt[4]{x^2 - 5x}}$ và $F(p) = \\sqrt{2 - \\sqrt{p}}$.\n(b) Với $f(x) = \\begin{cases} 1 - x & \\text{nếu } x \\le 1 \\\\ x^2 & \\text{nếu } x > 1 \\end{cases}$, tính $f(0), f(1), f(2)$.\n\n💡 **Gợi ý hướng đi:** Với (a), căn bậc 4 ở mẫu đòi hỏi biểu thức dưới căn dương hẳn; với (b), nhìn dấu $\\le$ và $>$ tại mốc $x = 1$.\n\n📝 **Lời giải chi tiết:**\n- **(a) Miền xác định:**\n  + $h(x)$: $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\iff D_h = (-\\infty, 0) \\cup (5, +\\infty)$.\n  + $F(p)$: Cần đồng thời $p \\ge 0$ và $2 - \\sqrt{p} \\ge 0 \\iff 0 \\le \\sqrt{p} \\le 2 \\iff D_F = [0, 4]$.\n- **(b) Giá trị hàm từng phần:**\n  + $0 \\le 1 \\implies f(0) = 1 - 0 = 1$.\n  + $1 \\le 1 \\implies f(1) = 1 - 1 = 0$ (điểm đặc tại $(1, 0)$, nhánh $x^2$ có điểm rỗng tại $(1, 1)$).\n  + $2 > 1 \\implies f(2) = 2^2 = 4$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b12-pitfall-domain",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Đặt điều kiện $u(x) \\ge 0$ cho căn bậc chẵn ở mẫu:** Quên loại nghiệm làm mẫu bằng $0$ (như $x = 0, x = 5$ trong $\\frac{1}{\\sqrt[4]{x^2 - 5x}}$).\n- **Nhầm điểm rỗng và điểm đặc trên đồ thị hàm từng phần:** Tại $x = 1$, chỉ nhánh chứa dấu bằng mới nhận điểm đặc; đường đứng đi qua hai điểm đặc cùng $x = 1$ sẽ vi phạm định nghĩa hàm số.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-2-vlt",
+          "title": "Phép thử đường thẳng đứng và Hàm từng phần",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-2-vlt",
+              "title": "Kiểm tra đồ thị hàm số",
+              "caption": "So sánh parabol y = x², đường tròn x² + y² = 1 và hàm từng phần tại x = 1.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"168\" x2=\"320\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 85 38 Q 180 296 275 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><line x1=\"236\" y1=\"26\" x2=\"236\" y2=\"182\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><circle cx=\"236\" cy=\"96\" r=\"5\" fill=\"var(--svg-au)\"/><text x=\"246\" y=\"92\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">1 giao điểm</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"11\">Đồ thị hàm số hợp lệ y = x²</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Đường cong cần kiểm tra",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "y = x² (Là hàm)",
+                    "value": "Cắt 1 điểm",
+                    "badge": "Đạt phép thử",
+                    "caption": "Mỗi đường thẳng đứng cắt đồ thị tại nhiều nhất một điểm.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"168\" x2=\"320\" y2=\"168\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 85 38 Q 180 296 275 38\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><line x1=\"236\" y1=\"26\" x2=\"236\" y2=\"182\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><circle cx=\"236\" cy=\"96\" r=\"5\" fill=\"var(--svg-au)\"/><text x=\"246\" y=\"92\" fill=\"var(--svg-au)\" font-size=\"11\" font-weight=\"600\">1 giao điểm</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-u)\" font-size=\"11\">Đồ thị hàm số hợp lệ y = x²</text>\n</svg>"
+                  },
+                  {
+                    "label": "x² + y² = 1 (Không)",
+                    "value": "Cắt 2 điểm",
+                    "badge": "Không phải hàm",
+                    "caption": "Đường x = 0.5 cắt đường tròn tại 2 điểm phân biệt trên và dưới.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"112\" x2=\"320\" y2=\"112\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><circle cx=\"180\" cy=\"112\" r=\"64\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\" class=\"svg-draw\"/><line x1=\"214\" y1=\"26\" x2=\"214\" y2=\"184\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><circle cx=\"214\" cy=\"58\" r=\"4.8\" fill=\"var(--svg-v)\"/><circle cx=\"214\" cy=\"166\" r=\"4.8\" fill=\"var(--svg-v)\"/><text x=\"225\" y=\"54\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">y₁ &gt; 0</text><text x=\"225\" y=\"172\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">y₂ &lt; 0</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-v)\" font-size=\"11\">Không phải hàm số y(x): 1 x cho 2 y</text>\n</svg>"
+                  },
+                  {
+                    "label": "Hàm từng phần",
+                    "value": "Đặc vs Rỗng",
+                    "badge": "Hợp lệ",
+                    "caption": "Tại x = 1 chỉ có 1 điểm đặc (1, 0) và 1 điểm rỗng (1, 1) nên vẫn là hàm số.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"158\" x2=\"320\" y2=\"158\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"135\" y1=\"186\" x2=\"135\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"65\" y1=\"48\" x2=\"195\" y2=\"158\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><path d=\"M 195 108 Q 225 90 250 32\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\" class=\"svg-draw\"/><circle cx=\"195\" cy=\"158\" r=\"5\" fill=\"var(--svg-u)\"/><circle cx=\"195\" cy=\"108\" r=\"5\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/><text x=\"195\" y=\"176\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">1</text><text x=\"208\" y=\"112\" fill=\"var(--svg-au)\" font-size=\"10.5\">rỗng (không lấy)</text><text x=\"208\" y=\"152\" fill=\"var(--svg-u)\" font-size=\"10.5\">f(1) = 0</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Đường x = 1 vẫn chỉ cắt đồ thị đúng 1 điểm đặc</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Với bài toán tìm miền của biểu thức dạng $u(x) = \\frac{x+1}{1 + 1/(x+1)}$, phải kiểm tra **mọi** mẫu số trung gian ($x + 1 \\ne 0$ lẫn $1 + \\frac{1}{x+1} \\ne 0$).",
+        "Đường cong $x = y^2 - 2$ không là hàm theo $x$, nhưng nửa trên $y = \\sqrt{x+2}$ và nửa dưới $y = -\\sqrt{x+2}$ đều là hàm hợp lệ."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-2-1",
+          "question": "Miền xác định của $f(t) = \\sqrt[3]{2t - 1}$ là gì?",
+          "answerMarkdown": "Toàn bộ tập số thực $\\mathbb{R}$, vì căn bậc lẻ $n = 3$ xác định với mọi số thực âm, không và dương."
+        },
+        {
+          "id": "ar-1-2-2",
+          "question": "Viết công thức điện áp $V(t)$ bật tức thời lên $240\\,\\text{V}$ tại thời điểm $t = 5\\,\\text{s}$ theo hàm Heaviside $H(t)$.",
+          "answerMarkdown": "$V(t) = 240\\,H(t - 5)$ (tịnh tiến sang phải $5$ đơn vị và nhân biên độ $240$)."
+        }
+      ],
+      "feynmanIntuition": "Phép thử đường thẳng đứng chỉ là bài kiểm tra sự **nhất quán**: đứng ở bất kỳ mốc thời gian $x$ nào trên trục ngang, cảm biến chỉ được phép báo **một** giá trị đo $y$ duy nhất.",
+      "checkpoint": {
+        "question": "Miền xác định của hàm số $f(x) = \\sqrt{3 - x} - \\sqrt{2 + x}$ là:",
+        "options": [
+          "$[-2, 3]$",
+          "$(-2, 3)$",
+          "$[-3, 2]$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cần $3 - x \\ge 0$ ($x \\le 3$) và $2 + x \\ge 0$ ($x \\ge -2$), giao lại được $[-2, 3]$."
+      }
+    },
+    {
+      "id": "sec-1-2-symmetry-periodicity-monotonicity",
+      "title": "Hàm chẵn, Hàm lẻ, Hàm tuần hoàn và Tính đơn điệu",
+      "conceptTags": [
+        "Hàm chẵn",
+        "Hàm lẻ",
+        "Tuần hoàn",
+        "Đơn điệu"
+      ],
+      "blocks": [
+        {
+          "id": "b12-def-sym",
+          "type": "definition",
+          "title": "Định nghĩa Tính chẵn lẻ, Tuần hoàn và Đơn điệu",
+          "markdown": "- **Điều kiện đối xứng miền:** Trước khi xét chẵn/lẻ, tập xác định $D$ bắt buộc **đối xứng qua $0$** ($x \\in D \\implies -x \\in D$).\n  + **Hàm chẵn:** $f(-x) = f(x)$ với mọi $x \\in D$ $\\implies$ đồ thị đối xứng qua **trục tung $Oy$**.\n  + **Hàm lẻ:** $f(-x) = -f(x)$ với mọi $x \\in D$ $\\implies$ đồ thị đối xứng qua **gốc tọa độ $O$**.\n- **Hàm tuần hoàn:** Tồn tại $T > 0$ sao cho $D + T = D$ và $f(x + T) = f(x)$ với mọi $x \\in D$. Giá trị $T > 0$ nhỏ nhất (nếu có) gọi là **chu kỳ cơ bản**.\n- **Tính đơn điệu trên khoảng $I$** (với mọi $x_1 < x_2$ trong $I$):\n  + Tăng (không nghiêm ngặt): $f(x_1) \\le f(x_2)$; **tăng nghiêm ngặt:** $f(x_1) < f(x_2)$.\n  + Giảm (không nghiêm ngặt): $f(x_1) \\ge f(x_2)$; **giảm nghiêm ngặt:** $f(x_1) > f(x_2)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b12-algo-sym",
+          "type": "algorithm",
+          "title": "Quy trình kiểm tra chẵn lẻ và chứng minh tính đơn điệu",
+          "markdown": "1. **Xét chẵn/lẻ:** Tìm miền $D$ → kiểm tra $D$ có đối xứng qua $0$ không (nếu không thì kết luận ngay *không chẵn, không lẻ*).\n2. **Tính $f(-x)$:** So sánh trực tiếp $f(-x)$ với $f(x)$ và $-f(x)$; nếu đều khác nhau thì tìm một điểm số cụ thể $x_0$ chứng minh.\n3. **Chứng minh đơn điệu bằng định nghĩa:** Lấy $x_1 < x_2$ tùy ý trong $I$, xét dấu hiệu $f(x_2) - f(x_1)$ (ví dụ $x_2^3 - x_1^3 = (x_2 - x_1)\\frac{(x_1+x_2)^2 + x_1^2 + x_2^2}{2} > 0$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b12-ex-sym",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng và vận dụng xét tính chẵn lẻ\n\nXác định tính chẵn, lẻ của: (a) $f(x) = x^5 + x$, (b) $g(x) = 1 - x^4$, (c) $h(x) = 2x - x^2$.\n\n💡 **Gợi ý hướng đi:** Thay $-x$ vào từng hàm rồi so sánh với biểu thức gốc và số đối của nó.\n\n📝 **Lời giải chi tiết:**\n- Cả ba hàm đều có tập xác định $D = \\mathbb{R}$ (đối xứng qua $0$).\n- **(a)** $f(-x) = (-x)^5 + (-x) = -(x^5 + x) = -f(x) \\implies$ **hàm lẻ**.\n- **(b)** $g(-x) = 1 - (-x)^4 = 1 - x^4 = g(x) \\implies$ **hàm chẵn**.\n- **(c)** $h(-x) = -2x - x^2$; thử tại $x = 1$: $h(1) = 1$ và $h(-1) = -3$ nên $h(-1) \\ne h(1)$ và $h(-1) \\ne -h(1) \\implies$ **không chẵn, không lẻ**.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b12-pitfall-sym",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Quên kiểm tra miền đối xứng:** Cho rằng biểu thức chẵn thì luôn là hàm chẵn kể cả khi bị cắt miền thành $[0, +\\infty)$.\n- **Nói \"hàm $f(x) = x^2$ tăng\" mà thiếu khoảng:** Bắt buộc ghi rõ $x^2$ giảm trên $(-\\infty, 0]$ và tăng trên $[0, +\\infty)$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Mọi hàm số $f$ xác định trên $\\mathbb{R}$ đều phân tích duy nhất thành tổng một hàm chẵn và một hàm lẻ: $f(x) = \\frac{f(x)+f(-x)}{2} + \\frac{f(x)-f(-x)}{2}$.",
+        "Nếu $f$ là hàm lẻ và xác định tại $x = 0$ thì bắt buộc $f(0) = 0$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-2-3",
+          "question": "Nếu $f$ chẵn và $g$ lẻ thì tích $fg$ là hàm gì?",
+          "answerMarkdown": "$(fg)(-x) = f(-x)g(-x) = f(x)(-g(x)) = -(fg)(x)$, nên $fg$ là **hàm lẻ**."
+        },
+        {
+          "id": "ar-1-2-4",
+          "question": "Chu kỳ cơ bản của hàm $\\sin x$ và $\\tan x$ lần lượt là bao nhiêu?",
+          "answerMarkdown": "$\\sin x$ có chu kỳ cơ bản $2\\pi$; $\\tan x$ có chu kỳ cơ bản $\\pi$."
+        }
+      ],
+      "feynmanIntuition": "Hàm chẵn giống như **hình phản chiếu qua gương đặt ở trục tung**; hàm lẻ giống như **quay nửa vòng $180^\\circ$ quanh gốc $O$** mà hình không đổi.",
+      "checkpoint": {
+        "question": "Hàm số nào sau đây vừa chẵn, vừa xác định trên $\\mathbb{R}$?",
+        "options": [
+          "$g(x) = 1 - x^4$",
+          "$h(x) = 2x - x^2$",
+          "$f(x) = x|x|$"
+        ],
+        "correctIndex": 0,
+        "explanation": "$g(-x) = 1 - (-x)^4 = 1 - x^4 = g(x)$ với mọi $x \\in \\mathbb{R}$."
+      }
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh Biểu diễn và Tính chất Hàm số",
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
+    "rows": [
+      [
+        "Đường thẳng đứng",
+        "Mỗi $x$ chỉ có tối đa 1 $y$",
+        "Kẻ dọc cắt đồ thị $\\le 1$ điểm $\\implies$ là đồ thị hàm số"
+      ],
+      [
+        "Hàm chẵn",
+        "$D$ đối xứng; $f(-x) = f(x)$",
+        "Đồ thị đối xứng qua $Oy$; chỉ chứa bậc chẵn, $\\cos x, |x|$"
+      ],
+      [
+        "Hàm lẻ",
+        "$D$ đối xứng; $f(-x) = -f(x)$",
+        "Đồ thị đối xứng qua gốc $O$; nếu xác định tại $0$ thì $f(0) = 0$"
+      ],
+      [
+        "Hàm tuần hoàn",
+        "$D + T = D$; $f(x+T) = f(x)$",
+        "Lặp lại y nguyên sau mỗi bước $T > 0$ (ví dụ $\\sin x: T = 2\\pi$)"
+      ],
+      [
+        "Đơn điệu nghiêm ngặt",
+        "$x_1 < x_2 \\implies f(x_1) < f(x_2)$ (hoặc $>$)",
+        "Xét dấu $f(x_2) - f(x_1)$; tự động suy ra tính đơn ánh"
+      ]
+    ]
+  }
+}

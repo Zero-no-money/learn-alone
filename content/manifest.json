@@ -2,6 +2,314 @@
   "version": 1,
   "courses": [
     {
+      "id": "mat1041-gt1-ch1",
+      "dirName": "mat1041-gt1-ch1",
+      "code": "MAT1041",
+      "title": "Giải tích 1 — Chương 1: Mô hình và Hàm số",
+      "themeKey": "emerald",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-stewart-ch1",
+          "title": "James Stewart — Calculus: Early Transcendentals (Chapter 1: Functions and Models)",
+          "url": "https://www.stewartcalculus.com/",
+          "usage": "Chuẩn mực biểu diễn hàm số, phép biến đổi đồ thị, hàm mũ, logarit và hàm lượng giác ngược"
+        },
+        {
+          "id": "ref-mit1801-ch1",
+          "title": "MIT 18.01SC Single Variable Calculus — Functions, Graphs and Inverse Functions",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+          "usage": "Minh họa hình học hàm hợp, biến đổi đồ thị và ứng dụng mô hình hóa"
+        },
+        {
+          "id": "ref-ndtri-ch1",
+          "title": "Nguyễn Đình Trí (chủ biên) — Toán học cao cấp Tập 2, NXB Giáo dục",
+          "url": "https://nxbgd.vn/",
+          "usage": "Đối chiếu định nghĩa ánh xạ, đơn ánh, toàn ánh, song ánh và quy ước arccot theo giáo trình Việt Nam"
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "id": "gt1-ch1-slides-uet",
+          "fileName": "Calculus1-chapter1-UET.pdf",
+          "title": "Bài giảng Chương 1: Hàm số và mô hình (Giải tích 1 UET)",
+          "role": "primary"
+        },
+        {
+          "id": "gt1-ch1-slides-supp-a",
+          "fileName": "GT1-Chuong1-HamSo-Full.pdf",
+          "title": "Bài giảng bổ sung Chương 1: Hàm số và Giới hạn nhập môn",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch1-slides-supp-b",
+          "fileName": "GT1-Chuong1-HamSo-RutGon.pdf",
+          "title": "Bài giảng bổ sung Chương 1: Hàm số, Lũy thừa, Mũ và Lượng giác ngược",
+          "role": "supplement"
+        },
+        {
+          "id": "gt1-ch1-exercises",
+          "fileName": "Phieu-bai-tap-Giai-Tich-1-Buoi-1.pdf",
+          "title": "Phiếu bài tập Giải tích 1 — Buổi 1",
+          "role": "exercise"
+        }
+      ],
+      "coverageMap": [
+        {
+          "topicId": "cov-1-1",
+          "topicTitle": "Ánh xạ, ảnh, nghịch ảnh, đơn ánh, toàn ánh, song ánh và phép hợp",
+          "slidePages": "Mục 1.1",
+          "lessonId": "01-mappings-and-functions",
+          "sectionIds": [
+            "sec-1-1-mappings-image-preimage",
+            "sec-1-1-injective-surjective-bijective",
+            "sec-1-1-function-operations-composition"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-1-2",
+          "topicTitle": "Bốn cách biểu diễn, miền xác định, hàm từng phần, đối xứng, tuần hoàn và đơn điệu",
+          "slidePages": "Mục 1.2",
+          "lessonId": "02-representations-properties",
+          "sectionIds": [
+            "sec-1-2-representations-domain",
+            "sec-1-2-symmetry-periodicity-monotonicity"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-1-3",
+          "topicTitle": "Mô hình tuyến tính, hồi quy, đa thức, nội suy Lagrange, hàm hữu tỉ, lũy thừa và lượng giác",
+          "slidePages": "Mục 1.3",
+          "lessonId": "03-elementary-functions-models",
+          "sectionIds": [
+            "sec-1-3-linear-regression",
+            "sec-1-3-polynomials-interpolation",
+            "sec-1-3-power-trigonometric"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-1-4",
+          "topicTitle": "Tịnh tiến, đối xứng, co giãn đồ thị và dựng đồ thị giá trị tuyệt đối, nghịch đảo",
+          "slidePages": "Mục 1.4",
+          "lessonId": "04-graph-transformations",
+          "sectionIds": [
+            "sec-1-4-shifts-reflections",
+            "sec-1-4-scaling-combined"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-1-5",
+          "topicTitle": "Hàm mũ, quy tắc số mũ, số e, chứng minh hội tụ và mô hình tăng trưởng, sigmoid",
+          "slidePages": "Mục 1.5",
+          "lessonId": "05-exponential-functions-number-e",
+          "sectionIds": [
+            "sec-1-5-exponential-properties",
+            "sec-1-5-number-e-applications"
+          ],
+          "status": "covered"
+        },
+        {
+          "topicId": "cov-1-6",
+          "topicTitle": "Hàm ngược, hàm logarit, công thức đổi cơ số và hàm lượng giác ngược",
+          "slidePages": "Mục 1.6",
+          "lessonId": "06-inverse-logarithm-inverse-trig",
+          "sectionIds": [
+            "sec-1-6-inverse-functions",
+            "sec-1-6-logarithms",
+            "sec-1-6-inverse-trig"
+          ],
+          "status": "covered"
+        }
+      ],
+      "conceptGraph": null,
+      "lessonCount": 6,
+      "examCount": 1,
+      "exerciseCount": 33,
+      "exerciseIds": [
+        "gt1-ch1-ex1",
+        "gt1-ch1-ex2",
+        "gt1-ch1-ex3",
+        "gt1-ch1-ex4",
+        "gt1-ch1-ex5",
+        "gt1-ch1-ex6",
+        "gt1-ch1-ex7",
+        "gt1-ch1-ex8",
+        "gt1-ch1-ex9",
+        "gt1-ch1-ex10",
+        "gt1-ch1-ex11",
+        "gt1-ch1-ex12",
+        "gt1-ch1-ex13",
+        "gt1-ch1-ex14",
+        "gt1-ch1-ex15",
+        "gt1-ch1-ex16",
+        "gt1-ch1-ex17",
+        "gt1-ch1-ex18",
+        "gt1-ch1-ex19",
+        "gt1-ch1-ex20",
+        "gt1-ch1-ex21",
+        "gt1-ch1-ex22",
+        "gt1-ch1-ex23",
+        "gt1-ch1-ex24",
+        "gt1-ch1-ex25",
+        "gt1-ch1-ex26",
+        "gt1-ch1-ex27",
+        "gt1-ch1-ex28",
+        "gt1-ch1-ex29",
+        "gt1-ch1-ex30",
+        "gt1-ch1-ex31",
+        "gt1-ch1-ex32",
+        "gt1-ch1-ex33"
+      ],
+      "exercisesFile": "content/courses/mat1041-gt1-ch1/exercises.json",
+      "sectionCount": 15,
+      "firstLessonId": "01-mappings-and-functions",
+      "lessons": [
+        {
+          "id": "01-mappings-and-functions",
+          "title": "Bài 1: Ánh xạ, Đơn ánh, Toàn ánh, Song ánh và Phép hợp",
+          "summary": "Nắm chắc định nghĩa ánh xạ, ảnh và nghịch ảnh của tập hợp, phân loại đơn ánh – toàn ánh – song ánh theo tập nguồn/đích và xác định miền hàm hợp.",
+          "estimatedMinutes": 35,
+          "sectionCount": 3,
+          "sections": [
+            {
+              "id": "sec-1-1-mappings-image-preimage",
+              "title": "Ánh xạ, Ảnh, Nghịch ảnh và Đồ thị"
+            },
+            {
+              "id": "sec-1-1-injective-surjective-bijective",
+              "title": "Đơn ánh, Toàn ánh, Song ánh và Ánh xạ ngược"
+            },
+            {
+              "id": "sec-1-1-function-operations-composition",
+              "title": "Phép toán trên Hàm số và Hàm hợp"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch1/lessons/01-mappings-and-functions.json"
+        },
+        {
+          "id": "02-representations-properties",
+          "title": "Bài 2: Biểu diễn Hàm số, Miền xác định và Tính chất Đối xứng, Đơn điệu",
+          "summary": "Hệ thống 4 cách biểu diễn hàm số, phép thử đường thẳng đứng, ba điều kiện xác định chuẩn mực, hàm từng phần và phân loại chẵn – lẻ – tuần hoàn – đơn điệu.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-1-2-representations-domain",
+              "title": "Biểu diễn Hàm số, Tập xác định và Hàm từng phần"
+            },
+            {
+              "id": "sec-1-2-symmetry-periodicity-monotonicity",
+              "title": "Hàm chẵn, Hàm lẻ, Hàm tuần hoàn và Tính đơn điệu"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch1/lessons/02-representations-properties.json"
+        },
+        {
+          "id": "03-elementary-functions-models",
+          "title": "Bài 3: Mô hình Tuyến tính, Đa thức, Nội suy Lagrange và Hàm Lượng giác",
+          "summary": "Danh mục hàm cơ bản: hàm bậc nhất và hồi quy bình phương tối thiểu, đa thức – phép chia có dư – nội suy Lagrange, hàm hữu tỉ, lũy thừa và hệ thức lượng giác.",
+          "estimatedMinutes": 45,
+          "sectionCount": 3,
+          "sections": [
+            {
+              "id": "sec-1-3-linear-regression",
+              "title": "Mô hình Tuyến tính và Hồi quy Bình phương tối thiểu"
+            },
+            {
+              "id": "sec-1-3-polynomials-interpolation",
+              "title": "Đa thức, Nội suy Lagrange và Hàm hữu tỉ"
+            },
+            {
+              "id": "sec-1-3-power-trigonometric",
+              "title": "Hàm lũy thừa và Hàm lượng giác"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch1/lessons/03-elementary-functions-models.json"
+        },
+        {
+          "id": "04-graph-transformations",
+          "title": "Bài 4: Phép biến đổi Đồ thị Hàm số",
+          "summary": "Thành thạo tịnh tiến đứng/ngang, đối xứng hai trục, co giãn đứng/ngang, công thức tổng hợp biến đổi tọa độ điểm và dựng nhanh đồ thị |f(x)|, 1/f(x).",
+          "estimatedMinutes": 30,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-1-4-shifts-reflections",
+              "title": "Tịnh tiến và Đối xứng qua Hai trục Tọa độ"
+            },
+            {
+              "id": "sec-1-4-scaling-combined",
+              "title": "Co giãn đồ thị, Công thức Tổng hợp và |f(x)|, 1/f(x)"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch1/lessons/04-graph-transformations.json"
+        },
+        {
+          "id": "05-exponential-functions-number-e",
+          "title": "Bài 5: Hàm mũ, Số e và Mô hình Tăng trưởng, Sigmoid",
+          "summary": "Nắm vững hàm mũ cơ số tổng quát, chứng minh sự tồn tại số e, biểu diễn chuỗi của e và ba mô hình ứng dụng kinh điển: vi khuẩn, phóng xạ và hàm Sigmoid.",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-1-5-exponential-properties",
+              "title": "Hàm mũ, Đồ thị và Quy tắc Số mũ"
+            },
+            {
+              "id": "sec-1-5-number-e-applications",
+              "title": "Số e, Chứng minh Hội tụ và Mô hình Ứng dụng"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch1/lessons/05-exponential-functions-number-e.json"
+        },
+        {
+          "id": "06-inverse-logarithm-inverse-trig",
+          "title": "Bài 6: Hàm ngược, Hàm Logarit và Hàm Lượng giác ngược",
+          "summary": "Điều kiện tồn tại và thuật toán tìm hàm ngược, toàn bộ luật logarit kèm công thức đổi cơ số, khoảng giá trị chính và hệ thức lượng giác ngược.",
+          "estimatedMinutes": 45,
+          "sectionCount": 3,
+          "sections": [
+            {
+              "id": "sec-1-6-inverse-functions",
+              "title": "Hàm ngược và Phép thử Đường thẳng ngang"
+            },
+            {
+              "id": "sec-1-6-logarithms",
+              "title": "Hàm Logarit, Luật Logarit và Đổi cơ số"
+            },
+            {
+              "id": "sec-1-6-inverse-trig",
+              "title": "Hàm Lượng giác ngược và Hệ thức Rút gọn"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch1/lessons/06-inverse-logarithm-inverse-trig.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter1-uet-exam",
+          "title": "Đề thi thử UET — Giải tích 1 Chương 1 (Mô hình và Hàm số)",
+          "isCombined": false,
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 11,
+          "difficultyBreakdown": {
+            "foundation": 6,
+            "application": 4,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1041-gt1-ch1/exams/01-chapter1-uet-exam.json"
+        }
+      ]
+    },
+    {
       "id": "mat1041-gt1-ch2",
       "dirName": "mat1041-gt1-ch2",
       "code": "MAT1041",

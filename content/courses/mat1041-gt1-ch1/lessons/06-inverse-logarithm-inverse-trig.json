@@ -1,0 +1,306 @@
+{
+  "id": "06-inverse-logarithm-inverse-trig",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Bài 6: Hàm ngược, Hàm Logarit và Hàm Lượng giác ngược",
+  "summary": "Điều kiện tồn tại và thuật toán tìm hàm ngược, toàn bộ luật logarit kèm công thức đổi cơ số, khoảng giá trị chính và hệ thức lượng giác ngược.",
+  "estimatedMinutes": 45,
+  "objectives": [
+    "Áp dụng phép thử đường thẳng ngang và tìm công thức, miền xác định của hàm ngược $f^{-1}$.",
+    "Phân biệt rạch ròi hàm ngược $f^{-1}(x)$ với hàm nghịch đảo giá trị $1/f(x)$.",
+    "Sử dụng thành thạo luật logarit, công thức đổi cơ số và giải phương trình mũ/logarit.",
+    "Thuộc chính xác miền xác định, khoảng giá trị chính của $\\arcsin, \\arccos, \\arctan, \\operatorname{arccot}$ và rút gọn biểu thức hợp."
+  ],
+  "sections": [
+    {
+      "id": "sec-1-6-inverse-functions",
+      "title": "Hàm ngược và Phép thử Đường thẳng ngang",
+      "conceptTags": [
+        "Hàm ngược",
+        "Đường thẳng ngang",
+        "Đối xứng y = x"
+      ],
+      "blocks": [
+        {
+          "id": "b16-def-inv",
+          "type": "definition",
+          "title": "Định lý Tồn tại Hàm ngược và Đối xứng qua đường thẳng y = x",
+          "markdown": "- **Định lý tồn tại:** Xét $f : D \\to f(D)$. Hàm $f$ có hàm ngược $f^{-1} : f(D) \\to D$ **khi và chỉ khi** $f$ là **đơn ánh** ($f(x_1) = f(x_2) \\implies x_1 = x_2$).\n- **Phép thử đường thẳng ngang:** Đồ thị của $f$ có hàm ngược $\\iff$ không có đường thẳng ngang nào cắt đồ thị tại nhiều hơn **1 điểm**.\n- **Tính chất đối xứng & phân biệt ký hiệu:**\n  + Đồ thị $y = f^{-1}(x)$ đối xứng với đồ thị $y = f(x)$ qua đường phân giác **$y = x$** (vì $(a, b) \\mapsto (b, a)$).\n  + Ký hiệu $f^{-1}(x)$ **tuyệt đối không phải** là nghịch đảo giá trị $\\frac{1}{f(x)}$ (ví dụ với $f(x) = 2x+3$: $f^{-1}(x) = \\frac{x-3}{2}$ còn $\\frac{1}{f(x)} = \\frac{1}{2x+3}$).\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Chiều thuận:** Nếu tồn tại hàm ngược $g : f(D) \\to D$ và $f(x_1) = f(x_2)$, tác động $g$ vào hai vế được $x_1 = g(f(x_1)) = g(f(x_2)) = x_2$, nên $f$ đơn ánh.\n- **Chiều đảo:** Nếu $f$ đơn ánh, mỗi $y \\in f(D)$ có đúng một $x \\in D$ để $f(x) = y$. Đặt $g(y) = x$ thì $g(f(x)) = x$ và $f(g(y)) = y$, suy ra $g = f^{-1}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-algo-inv",
+          "type": "algorithm",
+          "title": "Thuật toán 3 bước tìm hàm ngược y = f⁻¹(x)",
+          "markdown": "1. **Viết phương trình $y = f(x)$** kèm rõ miền xác định $x \\in D$ và tập giá trị $y \\in f(D)$.\n2. **Giải rút $x$ theo $y$:** Kiểm tra chọn đúng dấu căn (dương hay âm) dựa trên miền $D$ ban đầu.\n3. **Đổi chỗ $x$ và $y$:** Kết luận công thức $y = f^{-1}(x)$ kèm **miền xác định mới chính là $f(D)$**.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-ex-inv",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tìm hàm ngược kèm miền xác định chính xác\n\nTìm hàm ngược và miền xác định của: (a) $f(x) = x^3 + 2$, (b) $g(x) = \\sqrt{-1 - x}$.\n\n💡 **Gợi ý hướng đi:** Với (b), ghi rõ miền $x \\le -1$ và tập giá trị $y \\ge 0$ ngay từ đầu để không mất điều kiện sau khi bình phương.\n\n📝 **Lời giải chi tiết:**\n- **(a)** $y = x^3 + 2 \\iff x^3 = y - 2 \\iff x = \\sqrt[3]{y - 2}$. Đổi $x, y$: $f^{-1}(x) = \\sqrt[3]{x - 2}$, miền $\\mathbb{R}$.\n- **(b)** $g$ có miền $D_g = (-\\infty, -1]$ và tập giá trị $g(D_g) = [0, +\\infty)$. Đặt $y = \\sqrt{-1 - x}$ ($y \\ge 0$), bình phương được $y^2 = -1 - x \\iff x = -y^2 - 1$.\n- Đổi chỗ $x, y$: $g^{-1}(x) = -x^2 - 1$ với **miền xác định $x \\ge 0$** (nửa phải của parabol úp).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-pitfall-inv",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm $f^{-1}(x)$ thành $1/f(x)$:** Ghi $(2x+3)^{-1}$ thay vì hàm ngược $\\frac{x-3}{2}$.\n- **Quên mang theo miền $f(D)$ khi bình phương tìm hàm ngược:** Với $g(x) = \\sqrt{-1-x}$, nếu thiếu điều kiện $x \\ge 0$ ở $g^{-1}(x) = -x^2 - 1$ thì kết quả sai vì parabol đầy đủ không đơn ánh.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Kiểm tra nhanh kết quả tìm hàm ngược: tính thử $f(f^{-1}(x))$ xem có rút gọn đúng về $x$ hay không."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-6-1",
+          "question": "Nếu đồ thị $y = f(x)$ đi qua điểm $(2, 7)$ và có hàm ngược thì đồ thị $y = f^{-1}(x)$ bắt buộc đi qua điểm nào?",
+          "answerMarkdown": "Đi qua điểm $(7, 2)$ (đổi chỗ hoành độ và tung độ)."
+        },
+        {
+          "id": "ar-1-6-2",
+          "question": "Vì sao $f^{-1}(x)$ luôn cùng tính đơn điệu với $f(x)$?",
+          "answerMarkdown": "Vì nếu $x_1 < x_2 \\implies f(x_1) < f(x_2)$, đặt $y_1 = f(x_1), y_2 = f(x_2)$ thì $y_1 < y_2 \\implies f^{-1}(y_1) < f^{-1}(y_2)$."
+        }
+      ],
+      "feynmanIntuition": "Hàm ngược $f^{-1}$ giống như **nút Ctrl+Z hoàn tác hoàn hảo**: nó chạy ngược lại đúng con đường $f$ vừa đi qua và lật hình ảnh qua tấm gương $y = x$.",
+      "checkpoint": {
+        "question": "Hàm ngược của $f(x) = x^3 + 2$ là:",
+        "options": [
+          "$f^{-1}(x) = \\sqrt[3]{x - 2}$",
+          "$f^{-1}(x) = \\frac{1}{x^3 + 2}$",
+          "$f^{-1}(x) = \\sqrt[3]{x} - 2$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Giải $y = x^3 + 2 \\implies x = \\sqrt[3]{y - 2}$, đổi chỗ $x$ và $y$."
+      }
+    },
+    {
+      "id": "sec-1-6-logarithms",
+      "title": "Hàm Logarit, Luật Logarit và Đổi cơ số",
+      "conceptTags": [
+        "Logarit",
+        "Logarit tự nhiên",
+        "Đổi cơ số"
+      ],
+      "blocks": [
+        {
+          "id": "b16-def-log",
+          "type": "definition",
+          "title": "Định nghĩa Logarit, Luật Logarit và Công thức Đổi cơ số",
+          "markdown": "- **Định nghĩa:** Với $a > 0, a \\ne 1$, hàm ngược của $a^x$ là **logarit cơ số $a$** (miền $(0, +\\infty)$, tập giá trị $\\mathbb{R}$, tiệm cận đứng $x = 0$, qua $(1, 0)$):\n\n$$y = \\log_a x \\iff a^y = x, \\qquad \\ln x = \\log_e x, \\qquad \\ln(e^t) = t \\; (t \\in \\mathbb{R}), \\qquad e^{\\ln x} = x \\; (x > 0)$$\n\n- **Ba luật logarit & công thức đổi cơ số** (với $u, v, x > 0$; $a > 0, a \\ne 1$; $r \\in \\mathbb{R}$):\n\n$$\\log_a(uv) = \\log_a u + \\log_a v, \\qquad \\log_a\\frac{u}{v} = \\log_a u - \\log_a v, \\qquad \\log_a(u^r) = r\\log_a u, \\qquad \\log_a x = \\frac{\\ln x}{\\ln a}$$\n\n- **Tốc độ tăng trưởng:** Với $a > 1$, $\\ln x$ đồng biến nhưng tăng **chậm hơn mọi lũy thừa dương $x^\\alpha$** ($\\alpha > 0$) khi $x \\to +\\infty$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- Đặt $p = \\log_a u, q = \\log_a v \\implies u = a^p, v = a^q$. Dùng luật lũy thừa: $uv = a^{p+q}$, $u/v = a^{p-q}$, $u^r = a^{pr}$. Lấy $\\log_a$ hai vế suy ra 3 luật logarit.\n- **Đổi cơ số:** Đặt $t = \\log_a x \\implies x = a^t$. Lấy $\\ln$ hai vế: $\\ln x = t\\ln a$. Vì $a \\ne 1$ nên $\\ln a \\ne 0$, chia xuống thu được $\\log_a x = \\frac{\\ln x}{\\ln a}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-algo-log",
+          "type": "algorithm",
+          "title": "Các bước giải phương trình mũ và logarit",
+          "markdown": "1. **Đặt điều kiện xác định trước tiên:** Mọi biểu thức nằm trong $\\log_a(\\cdot)$ đều phải **dương nghiêm ngặt** ($> 0$).\n2. **Khử hàm ngược:** Nếu gặp $\\ln(\\cdot) = c$ thì mũ hóa $e^c$; nếu gặp $e^{u(x)} = c > 0$ thì lấy $\\ln$ hai vế.\n3. **Đối chiếu điều kiện ở Bước 1** để loại nghiệm ngoại lai trước khi kết luận.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-ex-log",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng giải phương trình và đổi cơ số\n\n(a) Giải phương trình $e^{5 - 3x} = 10$.\n(b) Tính gần đúng $\\log_8 5$ bằng công thức đổi cơ số.\n\n💡 **Gợi ý hướng đi:** Áp dụng $\\ln(e^t) = t$ và $\\log_a x = \\frac{\\ln x}{\\ln a}$.\n\n📝 **Lời giải chi tiết:**\n- **(a)** Lấy $\\ln$ hai vế: $\\ln(e^{5 - 3x}) = \\ln 10 \\iff 5 - 3x = \\ln 10 \\iff x = \\frac{1}{3}(5 - \\ln 10)$.\n- **(b)** $\\log_8 5 = \\frac{\\ln 5}{\\ln 8} \\approx \\frac{1.609438}{2.079442} \\approx 0.773976$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-pitfall-log",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Tách sai tổng bên trong logarit:** **Không có** công thức $\\log_a(u + v) = \\log_a u + \\log_a v$!\n- **Nhầm miền xác định:** $\\ln x$ chỉ xác định khi $x > 0$ (không lấy $x = 0$ hay $x < 0$).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Khi đề yêu cầu viết $x^r$ dưới dạng hàm mũ cơ số $e$ (để lấy đạo hàm hoặc giới hạn), dùng ngay đồng nhất thức $x^r = e^{r\\ln x}$ ($x > 0$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-6-3",
+          "question": "Tìm nghiệm của phương trình $\\ln x = 5$.",
+          "answerMarkdown": "$x = e^5$ (vì $\\ln x = y \\iff e^y = x$)."
+        },
+        {
+          "id": "ar-1-6-4",
+          "question": "So sánh tốc độ tăng của $y = \\ln x$ và $y = \\sqrt{x}$ khi $x = 1000$?",
+          "answerMarkdown": "$\\ln(1000) \\approx 6.9$ nhỏ hơn rất nhiều so với $\\sqrt{1000} \\approx 31.6$; $\\ln x$ tăng chậm hơn mọi lũy thừa dương."
+        }
+      ],
+      "feynmanIntuition": "Nếu hàm mũ hỏi \"nhân $a$ lên $y$ lần được bao nhiêu?\", thì logarit $\\log_a x$ hỏi ngược lại \"cần nhân $a$ bao nhiêu lần mới chạm được $x$?\" — trong Khoa học Máy tính, đó chính là độ sâu của cây nhị phân $\\log_2 n$.",
+      "checkpoint": {
+        "question": "Đẳng thức nào sau đây đúng với mọi $u, v > 0$?",
+        "options": [
+          "$\\ln(u/v) = \\ln u - \\ln v$",
+          "$\\ln(u + v) = \\ln u + \\ln v$",
+          "$\\ln(u^r) = (\\ln u)^r$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Logarit biến thương thành hiệu; không có quy tắc tách tổng hay mũ hóa toàn bộ $\\ln u$."
+      }
+    },
+    {
+      "id": "sec-1-6-inverse-trig",
+      "title": "Hàm Lượng giác ngược và Hệ thức Rút gọn",
+      "conceptTags": [
+        "Hàm lượng giác ngược",
+        "arcsin",
+        "arccos",
+        "arctan",
+        "arccot"
+      ],
+      "blocks": [
+        {
+          "id": "b16-def-invtrig",
+          "type": "definition",
+          "title": "Miền xác định, Khoảng giá trị chính và Hệ thức Lượng giác ngược",
+          "markdown": "- Vì các hàm lượng giác tuần hoàn không đơn ánh trên toàn miền, ta **hạn chế vào khoảng chính** để được song ánh rồi lấy hàm ngược:\n  + $y = \\arcsin x$: miền $[-1, 1]$, tập giá trị $[-\\pi/2,\\, \\pi/2]$.\n  + $y = \\arccos x$: miền $[-1, 1]$, tập giá trị $[0,\\, \\pi]$.\n  + $y = \\arctan x$: miền $\\mathbb{R}$, tập giá trị $(-\\pi/2,\\, \\pi/2)$.\n  + $y = \\operatorname{arccot} x$: miền $\\mathbb{R}$, tập giá trị $(0,\\, \\pi)$ *(quy ước giáo trình)*.\n- **Phép hợp hai chiều và hệ thức cốt lõi:**\n\n$$\\sin(\\arcsin x) = x \\; (|x| \\le 1), \\qquad \\arcsin(\\sin x) = x \\; \\big(x \\in [-\\pi/2, \\pi/2]\\big)$$\n\n$$\\arcsin x + \\arccos x = \\frac{\\pi}{2} \\; (|x| \\le 1), \\qquad \\arctan x + \\operatorname{arccot} x = \\frac{\\pi}{2} \\; (x \\in \\mathbb{R})$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-algo-invtrig",
+          "type": "algorithm",
+          "title": "Thuật toán 3 bước rút gọn biểu thức lượng giác lồng hàm ngược",
+          "markdown": "1. **Đặt biến góc $\\theta$:** Đặt $\\theta = \\arctan x$ (hoặc $\\arcsin x, \\arccos x$) và ghi ngay **khoảng chính** của $\\theta$ để khóa dấu.\n2. **Dùng đẳng thức lượng giác cơ bản:** Tìm hàm lượng giác cần thiết (ví dụ $1 + \\tan^2\\theta = \\sec^2\\theta = 1/\\cos^2\\theta$).\n3. **Lấy đúng dấu căn theo khoảng chính:** Vì $\\theta \\in (-\\pi/2, \\pi/2)$ nên $\\cos\\theta > 0$ và $\\sec\\theta > 0$, chọn dấu dương.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-ex-invtrig",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng rút gọn biểu thức hợp lượng giác ngược\n\nRút gọn hai biểu thức: (a) $\\cos(\\arctan x)$ với $x \\in \\mathbb{R}$, (b) $\\cos(\\arcsin x)$ với $x \\in [-1, 1]$.\n\n💡 **Gợi ý hướng đi:** Đặt $\\theta$ bằng hàm ngược bên trong, kiểm tra dấu $\\cos\\theta$ trên khoảng chính.\n\n📝 **Lời giải chi tiết:**\n- **(a)** Đặt $\\theta = \\arctan x \\in (-\\pi/2, \\pi/2) \\implies \\tan\\theta = x$ và $\\sec\\theta > 0$.\n\n$$\\sec^2\\theta = 1 + \\tan^2\\theta = 1 + x^2 \\implies \\sec\\theta = \\sqrt{1 + x^2} \\implies \\cos(\\arctan x) = \\frac{1}{\\sec\\theta} = \\frac{1}{\\sqrt{1 + x^2}}$$\n\n- **(b)** Đặt $\\theta = \\arcsin x \\in [-\\pi/2, \\pi/2] \\implies \\sin\\theta = x$ và $\\cos\\theta \\ge 0$:\n\n$$\\cos(\\arcsin x) = \\sqrt{1 - \\sin^2\\theta} = \\sqrt{1 - x^2}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b16-pitfall-invtrig",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Rút gọn $\\arcsin(\\sin x) = x$ với mọi $x$:** Sai! Ví dụ $\\arcsin(\\sin\\pi) = \\arcsin 0 = 0 \\ne \\pi$; phải đưa góc về đúng khoảng chính $[-\\pi/2, \\pi/2]$.\n- **Nhầm $\\sin^{-1} x$ với $1/\\sin x$:** $\\sin^{-1} x = \\arcsin x$, còn $1/\\sin x$ là $\\csc x$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-6-invtrig",
+          "title": "Đồ thị các hàm ngược kinh điển",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-6-invtrig",
+              "title": "Đối xứng hàm mũ/logarit và đồ thị lượng giác ngược",
+              "caption": "Chuyển trạng thái để xem eˣ đối xứng ln x qua y = x, arcsin x, arccos x và arctan x.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"138\" x2=\"320\" y2=\"138\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"145\" y1=\"186\" x2=\"145\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"90\" y1=\"190\" x2=\"265\" y2=\"20\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/><path d=\"M 60 134 Q 140 132 175 96 T 208 26\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\" class=\"svg-draw\"/><path d=\"M 149 188 Q 156 122 204 94 T 308 72\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><text x=\"218\" y=\"38\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">y = eˣ</text><text x=\"275\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">y = ln x</text><text x=\"268\" y=\"34\" fill=\"var(--svg-text-muted)\" font-size=\"10\">y = x</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">ln(eᵗ) = t (t ∈ ℝ) và eˡⁿ ˣ = x (x &gt; 0)</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn cặp đồ thị",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "eˣ và ln x",
+                    "value": "Đối xứng y = x",
+                    "badge": "Đồng biến",
+                    "caption": "Hai hàm ngược đối xứng qua đường phân giác y = x.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"138\" x2=\"320\" y2=\"138\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"145\" y1=\"186\" x2=\"145\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"90\" y1=\"190\" x2=\"265\" y2=\"20\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/><path d=\"M 60 134 Q 140 132 175 96 T 208 26\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\" class=\"svg-draw\"/><path d=\"M 149 188 Q 156 122 204 94 T 308 72\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\" class=\"svg-draw\"/><text x=\"218\" y=\"38\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">y = eˣ</text><text x=\"275\" y=\"66\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">y = ln x</text><text x=\"268\" y=\"34\" fill=\"var(--svg-text-muted)\" font-size=\"10\">y = x</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">ln(eᵗ) = t (t ∈ ℝ) và eˡⁿ ˣ = x (x &gt; 0)</text>\n</svg>"
+                  },
+                  {
+                    "label": "y = arcsin x",
+                    "value": "[-1,1] → [-π/2,π/2]",
+                    "badge": "Hàm lẻ tăng",
+                    "caption": "Hai đầu mút là (-1, -π/2) và (1, π/2).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"48\" y1=\"112\" x2=\"312\" y2=\"112\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 102 170 C 110 128, 150 120, 180 112 C 210 104, 250 96, 258 54\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.8\" class=\"svg-draw\"/><circle cx=\"102\" cy=\"170\" r=\"4.5\" fill=\"var(--svg-au)\"/><circle cx=\"258\" cy=\"54\" r=\"4.5\" fill=\"var(--svg-au)\"/><text x=\"98\" y=\"185\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"10\">-1</text><text x=\"258\" y=\"128\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"10\">1</text><text x=\"190\" y=\"56\" fill=\"var(--svg-text-muted)\" font-size=\"10\">π/2</text><text x=\"190\" y=\"174\" fill=\"var(--svg-text-muted)\" font-size=\"10\">-π/2</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-au)\" font-size=\"11\">arcsin x nhận giá trị trong [-π/2, π/2]</text>\n</svg>"
+                  },
+                  {
+                    "label": "arctan & arccot",
+                    "value": "Tổng = π/2",
+                    "badge": "Tiệm cận ngang",
+                    "caption": "arctan x có tiệm cận ngang ±π/2; arccot x có tiệm cận ngang 0 và π.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"40\" y1=\"128\" x2=\"320\" y2=\"128\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"82\" x2=\"320\" y2=\"82\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/><line x1=\"40\" y1=\"174\" x2=\"320\" y2=\"174\" stroke=\"var(--svg-axis)\" stroke-dasharray=\"4 4\"/><path d=\"M 46 168 C 115 166, 152 150, 180 128 C 208 106, 245 90, 314 88\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/><path d=\"M 46 42 C 115 44, 152 60, 180 82 C 208 104, 245 120, 314 122\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\" class=\"svg-draw\"/><text x=\"275\" y=\"76\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">arctan x</text><text x=\"90\" y=\"58\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">arccot x</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">arctan x + arccot x = π/2 với mọi x ∈ ℝ</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Thuộc lòng 4 khoảng giá trị chính: $\\arcsin \\in [-\\pi/2, \\pi/2]$, $\\arccos \\in [0, \\pi]$, $\\arctan \\in (-\\pi/2, \\pi/2)$, $\\operatorname{arccot} \\in (0, \\pi)$.",
+        "Ghi nhớ bộ đôi $\\sin(\\arctan x) = \\frac{x}{\\sqrt{1+x^2}}$ và $\\cos(\\arctan x) = \\frac{1}{\\sqrt{1+x^2}}$ vì xuất hiện liên tục khi tích phân."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-6-5",
+          "question": "Giá trị của $\\arcsin\\big(\\sin(5\\pi/6)\\big)$ là bao nhiêu?",
+          "answerMarkdown": "Bằng $\\frac{\\pi}{6}$, vì $\\sin(5\\pi/6) = \\sin(\\pi/6) = 1/2$ và chỉ $\\pi/6$ nằm trong $[-\\pi/2, \\pi/2]$."
+        },
+        {
+          "id": "ar-1-6-6",
+          "question": "Tổng $\\arcsin(0.37) + \\arccos(0.37)$ bằng bao nhiêu?",
+          "answerMarkdown": "Bằng $\\frac{\\pi}{2}$ (vì $0.37 \\in [-1, 1]$)."
+        }
+      ],
+      "feynmanIntuition": "Các hàm lượng giác ngược là cách **chọn đúng một lát cắt đơn điệu** của sóng tuần hoàn để có thể đọc ngược lại góc duy nhất mà không bị lặp vô hạn.",
+      "checkpoint": {
+        "question": "Giá trị của biểu thức $\\cos(\\arctan 2)$ bằng:",
+        "options": [
+          "$\\frac{1}{\\sqrt{5}}$",
+          "$\\frac{2}{\\sqrt{5}}$",
+          "$\\sqrt{5}$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Áp dụng $\\cos(\\arctan x) = \\frac{1}{\\sqrt{1+x^2}}$ với $x = 2$ cho $\\frac{1}{\\sqrt{5}}$."
+      }
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh Hàm ngược, Logarit và Lượng giác ngược",
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
+    "rows": [
+      [
+        "Hàm ngược $f^{-1}(x)$",
+        "$f$ đơn ánh trên $D$; đối xứng $y = x$",
+        "Đổi chỗ $x, y$; miền mới chính là tập giá trị $f(D)$"
+      ],
+      [
+        "Nghịch đảo $1/f(x)$",
+        "Điều kiện $f(x) \\ne 0$",
+        "Khác hoàn toàn $f^{-1}(x)$ — chỉ lấy $1$ chia giá trị hàm"
+      ],
+      [
+        "$\\log_a x$ và $\\ln x$",
+        "$a > 0, a \\ne 1$, miền $x > 0$",
+        "Tiệm cận đứng $x = 0$, qua $(1, 0)$; đổi cơ số $\\ln x / \\ln a$"
+      ],
+      [
+        "$\\arcsin x$, $\\arccos x$",
+        "Miền $[-1, 1]$",
+        "Tập giá trị: $\\arcsin \\in [-\\pi/2, \\pi/2]$, $\\arccos \\in [0, \\pi]$"
+      ],
+      [
+        "$\\arctan x$, $\\operatorname{arccot} x$",
+        "Miền $\\mathbb{R}$",
+        "Tập giá trị: $\\arctan \\in (-\\pi/2, \\pi/2)$, $\\operatorname{arccot} \\in (0, \\pi)$"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "id": "01-chapter1-uet-exam",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Đề thi thử UET — Giải tích 1 Chương 1 (Mô hình và Hàm số)",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề thi chuẩn cấu trúc Đại học Công nghệ (UET): 6 câu trắc nghiệm nền tảng (3.0 điểm), 2 câu Đúng/Sai kèm giải thích (2.0 điểm), và 3 câu tự luận tổng hợp về ánh xạ – miền xác định – hàm hợp, biến đổi đồ thị – hàm ngược, và mô hình hóa – số e – lượng giác ngược (5.0 điểm).",
+  "questions": [
+    {
+      "id": "q1-ch1-mapping",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Ánh xạ",
+        "Song ánh"
+      ],
+      "relatedLessonId": "01-mappings-and-functions",
+      "relatedSectionId": "sec-1-1-injective-surjective-bijective",
+      "promptMarkdown": "Ánh xạ nào sau đây là **song ánh**?",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$f : \\mathbb{R} \\to \\mathbb{R},\\; f(x) = x^2$"
+        },
+        {
+          "id": "B",
+          "markdown": "$f : \\mathbb{R} \\to [0, +\\infty),\\; f(x) = x^2$"
+        },
+        {
+          "id": "C",
+          "markdown": "$f : [0, +\\infty) \\to [0, +\\infty),\\; f(x) = x^2$"
+        },
+        {
+          "id": "D",
+          "markdown": "$f : \\mathbb{R} \\to \\mathbb{Z},\\; f(x) = \\lfloor x \\rfloor$"
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionMarkdown": "Trên $[0, +\\infty) \\to [0, +\\infty)$, mỗi $y \\ge 0$ có duy nhất nghiệm $x = \\sqrt{y} \\ge 0$ nên $f$ vừa đơn ánh vừa toàn ánh.",
+      "rubric": [
+        {
+          "id": "r1-1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q2-ch1-domain",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Miền xác định",
+        "Căn bậc chẵn"
+      ],
+      "relatedLessonId": "02-representations-properties",
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "promptMarkdown": "Miền xác định của hàm số $h(x) = \\frac{1}{\\sqrt[4]{x^2 - 5x}}$ là:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$(-\\infty, 0] \\cup [5, +\\infty)$"
+        },
+        {
+          "id": "B",
+          "markdown": "$(-\\infty, 0) \\cup (5, +\\infty)$"
+        },
+        {
+          "id": "C",
+          "markdown": "$(0, 5)$"
+        },
+        {
+          "id": "D",
+          "markdown": "$\\mathbb{R} \\setminus \\{0, 5\\}$"
+        }
+      ],
+      "correctOptionId": "B",
+      "solutionMarkdown": "Căn bậc chẵn ở mẫu yêu cầu $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\iff x \\in (-\\infty, 0) \\cup (5, +\\infty)$.",
+      "rubric": [
+        {
+          "id": "r2-1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q3-ch1-parity",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Hàm chẵn",
+        "Hàm lẻ"
+      ],
+      "relatedLessonId": "02-representations-properties",
+      "relatedSectionId": "sec-1-2-symmetry-periodicity-monotonicity",
+      "promptMarkdown": "Hàm số nào sau đây là **hàm lẻ** trên $\\mathbb{R}$?",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$f(x) = x|x|$"
+        },
+        {
+          "id": "B",
+          "markdown": "$f(x) = 1 + 3x^2 - x^4$"
+        },
+        {
+          "id": "C",
+          "markdown": "$f(x) = 1 + 3x^3 - x^5$"
+        },
+        {
+          "id": "D",
+          "markdown": "$f(x) = 2x - x^2$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Với mọi $x \\in \\mathbb{R}$, $f(-x) = (-x)|-x| = -x|x| = -f(x)$ nên $f$ là hàm lẻ.",
+      "rubric": [
+        {
+          "id": "r3-1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q4-ch1-transform",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Biến đổi đồ thị",
+        "Tịnh tiến"
+      ],
+      "relatedLessonId": "04-graph-transformations",
+      "relatedSectionId": "sec-1-4-shifts-reflections",
+      "promptMarkdown": "Đồ thị của hàm số $y = \\ln(x - 2) - 1$ thu được từ đồ thị $y = \\ln x$ bằng cách:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "Dịch sang trái $2$ đơn vị và lên trên $1$ đơn vị"
+        },
+        {
+          "id": "B",
+          "markdown": "Dịch sang phải $2$ đơn vị và lên trên $1$ đơn vị"
+        },
+        {
+          "id": "C",
+          "markdown": "Dịch sang phải $2$ đơn vị và xuống dưới $1$ đơn vị"
+        },
+        {
+          "id": "D",
+          "markdown": "Dịch sang trái $2$ đơn vị và xuống dưới $1$ đơn vị"
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionMarkdown": "Thay $x$ bởi $x - 2$ dịch sang phải $2$ đơn vị (tiệm cận đứng $x = 2$); trừ $1$ bên ngoài dịch xuống dưới $1$ đơn vị.",
+      "rubric": [
+        {
+          "id": "r4-1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q5-ch1-exp-domain",
+      "number": 5,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Hàm mũ",
+        "Miền xác định"
+      ],
+      "relatedLessonId": "05-exponential-functions-number-e",
+      "relatedSectionId": "sec-1-5-exponential-properties",
+      "promptMarkdown": "Miền xác định của hàm số $f(x) = \\frac{1 - e^{x^2}}{1 - e^{1 - x^2}}$ là:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$\\mathbb{R}$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\mathbb{R} \\setminus \\{0\\}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\mathbb{R} \\setminus \\{-1, 1\\}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$(-1, 1)$"
+        }
+      ],
+      "correctOptionId": "C",
+      "solutionMarkdown": "Mẫu khác $0 \\iff e^{1-x^2} \\ne 1 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1$.",
+      "rubric": [
+        {
+          "id": "r5-1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q6-ch1-invtrig",
+      "number": 6,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "Hàm lượng giác ngược",
+        "arctan"
+      ],
+      "relatedLessonId": "06-inverse-logarithm-inverse-trig",
+      "relatedSectionId": "sec-1-6-inverse-trig",
+      "promptMarkdown": "Với mọi $x \\in \\mathbb{R}$, biểu thức $\\cos(\\arctan x)$ bằng:",
+      "options": [
+        {
+          "id": "A",
+          "markdown": "$\\frac{1}{\\sqrt{1 + x^2}}$"
+        },
+        {
+          "id": "B",
+          "markdown": "$\\frac{x}{\\sqrt{1 + x^2}}$"
+        },
+        {
+          "id": "C",
+          "markdown": "$\\sqrt{1 - x^2}$"
+        },
+        {
+          "id": "D",
+          "markdown": "$\\frac{1}{\\sqrt{1 - x^2}}$"
+        }
+      ],
+      "correctOptionId": "A",
+      "solutionMarkdown": "Đặt $\\theta = \\arctan x \\in (-\\pi/2, \\pi/2)$, khi đó $\\cos\\theta > 0$ và $\\frac{1}{\\cos^2\\theta} = 1 + \\tan^2\\theta = 1 + x^2 \\implies \\cos\\theta = \\frac{1}{\\sqrt{1 + x^2}}$.",
+      "rubric": [
+        {
+          "id": "r6-1",
+          "criterion": "Chọn đúng đáp án A",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q7-ch1-tf-composition",
+      "number": 7,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Hàm ngược",
+        "Nghịch đảo"
+      ],
+      "relatedLessonId": "06-inverse-logarithm-inverse-trig",
+      "relatedSectionId": "sec-1-6-inverse-functions",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích:** Với mọi hàm số $f$ đơn ánh và khác $0$, ký hiệu $f^{-1}(x)$ luôn bằng $\\frac{1}{f(x)}$.",
+      "solutionMarkdown": "**SAI.** Ký hiệu $f^{-1}$ chỉ **hàm ngược** thỏa $f^{-1}(f(x)) = x$, không phải nghịch đảo giá trị $\\frac{1}{f(x)}$.\n\n**Phản ví dụ:** Với $f(x) = 2x + 3$, ta có $f^{-1}(x) = \\frac{x - 3}{2}$, trong khi $\\frac{1}{f(x)} = \\frac{1}{2x + 3}$ (tại $x = 3$: $f^{-1}(3) = 0 \\ne \\frac{1}{9}$).",
+      "rubric": [
+        {
+          "id": "r7-1",
+          "criterion": "Kết luận chính xác SAI",
+          "points": 0.3
+        },
+        {
+          "id": "r7-2",
+          "criterion": "Giải thích bản chất hàm ngược và nêu phản ví dụ đúng",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q8-ch1-tf-arcsin",
+      "number": 8,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "Hàm lượng giác ngược",
+        "Khoảng giá trị chính"
+      ],
+      "relatedLessonId": "06-inverse-logarithm-inverse-trig",
+      "relatedSectionId": "sec-1-6-inverse-trig",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích:** Với mọi số thực $x \\in \\mathbb{R}$, đẳng thức $\\arcsin(\\sin x) = x$ luôn đúng.",
+      "solutionMarkdown": "**SAI.** Tập giá trị của $\\arcsin$ chỉ là khoảng chính $[-\\pi/2, \\pi/2]$, nên $\\arcsin(\\sin x) = x$ chỉ đúng khi $x \\in [-\\pi/2, \\pi/2]$.\n\n**Phản ví dụ:** Chọn $x = \\pi$, ta có $\\arcsin(\\sin \\pi) = \\arcsin 0 = 0 \\ne \\pi$.",
+      "rubric": [
+        {
+          "id": "r8-1",
+          "criterion": "Kết luận chính xác SAI",
+          "points": 0.3
+        },
+        {
+          "id": "r8-2",
+          "criterion": "Nêu đúng khoảng chính $[-\\pi/2, \\pi/2]$ và phản ví dụ",
+          "points": 0.7
+        }
+      ]
+    },
+    {
+      "id": "q9-ch1-essay-comp-inv",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Hàm hợp",
+        "Nghịch ảnh",
+        "Miền xác định"
+      ],
+      "relatedLessonId": "01-mappings-and-functions",
+      "relatedSectionId": "sec-1-1-function-operations-composition",
+      "promptMarkdown": "Cho $f(x) = \\sqrt{25 - x^2}$ và $g(x) = \\sqrt{x + 1}$.\n1. Tìm công thức và miền xác định của $\\left(\\frac{f}{g}\\right)(x)$.\n2. Tìm miền xác định của hàm hợp $(f \\circ g)(x)$.",
+      "solutionMarkdown": "**1. Thương $\\frac{f}{g}$:**\n- Ta có $D_f = [-5, 5]$ và $D_g = [-1, +\\infty)$.\n- Điều kiện $g(x) \\ne 0 \\iff x + 1 > 0 \\iff x > -1$.\n- Vậy $\\left(\\frac{f}{g}\\right)(x) = \\frac{\\sqrt{25 - x^2}}{\\sqrt{x + 1}}$ với miền xác định $D_{f/g} = (-1, 5]$.\n\n**2. Hàm hợp $f \\circ g$:**\n- $(f \\circ g)(x) = f(g(x)) = \\sqrt{25 - (x + 1)} = \\sqrt{24 - x}$.\n- Điều kiện $x \\in D_g$ và $g(x) \\in D_f$: $x \\ge -1$ và $0 \\le \\sqrt{x + 1} \\le 5 \\iff x + 1 \\le 25 \\iff x \\le 24$.\n- Vậy $D_{f \\circ g} = [-1, 24]$.",
+      "rubric": [
+        {
+          "id": "r9-1",
+          "criterion": "Tìm đúng $D_f = [-5, 5]$, $D_g = [-1, +\\infty)$",
+          "points": 0.4
+        },
+        {
+          "id": "r9-2",
+          "criterion": "Tìm đúng $f/g$ và loại $x = -1$ được $(-1, 5]$",
+          "points": 0.5
+        },
+        {
+          "id": "r9-3",
+          "criterion": "Tìm đúng công thức $(f \\circ g)(x)$ và miền $[-1, 24]$",
+          "points": 0.6
+        }
+      ]
+    },
+    {
+      "id": "q10-ch1-essay-inverse-interp",
+      "number": 10,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 1.5,
+      "conceptTags": [
+        "Hàm ngược",
+        "Nội suy đa thức"
+      ],
+      "relatedLessonId": "03-elementary-functions-models",
+      "relatedSectionId": "sec-1-3-polynomials-interpolation",
+      "promptMarkdown": "1. Tìm hàm ngược $g^{-1}(x)$ và miền xác định của $g(x) = \\sqrt{-1 - x}$.\n2. Tìm đa thức $P(x)$ bậc không quá $2$ đi qua ba điểm $(0, 1)$, $(1, 3)$, $(2, 9)$ và chứng minh tính duy nhất của $P(x)$.",
+      "solutionMarkdown": "**1. Hàm ngược của $g(x) = \\sqrt{-1 - x}$:**\n- Miền xác định $D_g = (-\\infty, -1]$, tập giá trị $g(D_g) = [0, +\\infty)$.\n- Hàm $g$ giảm nghiêm ngặt nên đơn ánh và có hàm ngược.\n- Từ $y = \\sqrt{-1 - x}$ ($y \\ge 0$), bình phương được $y^2 = -1 - x \\iff x = -y^2 - 1$.\n- Đổi chỗ $x, y$: $g^{-1}(x) = -x^2 - 1$ với miền xác định $[0, +\\infty)$.\n\n**2. Nội suy đa thức:**\n- Đặt $P(x) = ax^2 + bx + c$. Thay 3 điểm: $c = 1$; $a + b = 2$; $4a + 2b = 8 \\iff 2a + b = 4$.\n- Giải hệ được $a = 2, b = 0, c = 1 \\implies P(x) = 2x^2 + 1$.\n- **Duy nhất:** Nếu tồn tại $Q(x)$ bậc $\\le 2$ cũng qua 3 điểm đó thì $P - Q$ có ít nhất $3$ nghiệm phân biệt trong khi bậc $\\le 2$, buộc $P - Q \\equiv 0$.",
+      "rubric": [
+        {
+          "id": "r10-1",
+          "criterion": "Tìm đúng $g^{-1}(x) = -x^2 - 1$ và miền $[0, +\\infty)$",
+          "points": 0.7
+        },
+        {
+          "id": "r10-2",
+          "criterion": "Lập hệ và tìm đúng $P(x) = 2x^2 + 1$",
+          "points": 0.5
+        },
+        {
+          "id": "r10-3",
+          "criterion": "Chứng minh tính duy nhất bằng lập luận số nghiệm",
+          "points": 0.3
+        }
+      ]
+    },
+    {
+      "id": "q11-ch1-essay-proof-e-decomp",
+      "number": 11,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": [
+        "Hàm chẵn lẻ",
+        "Số e",
+        "Bất đẳng thức"
+      ],
+      "relatedLessonId": "05-exponential-functions-number-e",
+      "relatedSectionId": "sec-1-5-number-e-applications",
+      "promptMarkdown": "1. Chứng minh mọi hàm $f : \\mathbb{R} \\to \\mathbb{R}$ đều biểu diễn duy nhất dưới dạng tổng một hàm chẵn và một hàm lẻ. Áp dụng phân tích hàm $f(x) = 2^x + (x - 3)^2$.\n2. Chứng minh dãy $u_n = \\left(1 + \\frac{1}{n}\\right)^n$ bị chặn trên bởi $3$ với mọi số nguyên dương $n$.",
+      "solutionMarkdown": "**1. Phân tích chẵn – lẻ:**\n- Đặt $f_c(x) = \\frac{f(x) + f(-x)}{2}$ và $f_l(x) = \\frac{f(x) - f(-x)}{2}$.\n- Dễ kiểm tra $f_c(-x) = f_c(x)$ (chẵn), $f_l(-x) = -f_l(x)$ (lẻ) và $f_c(x) + f_l(x) = f(x)$.\n- **Duy nhất:** Nếu $f = E + O$ thì $f(-x) = E(x) - O(x)$, cộng trừ suy ra $E = f_c$ và $O = f_l$.\n- **Áp dụng** cho $f(x) = 2^x + x^2 - 6x + 9$:\n  + $f_c(x) = \\frac{2^x + 2^{-x}}{2} + x^2 + 9$.\n  + $f_l(x) = \\frac{2^x - 2^{-x}}{2} - 6x$.\n\n**2. Chứng minh $u_n < 3$:**\n- Khai triển nhị thức Newton:\n\n$$u_n = \\sum_{k=0}^{n} \\binom{n}{k} \\frac{1}{n^k} = 1 + 1 + \\sum_{k=2}^{n} \\frac{1}{k!}\\prod_{j=0}^{k-1}\\left(1 - \\frac{j}{n}\\right) \\le 2 + \\sum_{k=2}^{n} \\frac{1}{k!}$$\n\n- Với mọi $k \\ge 2$, có $k! \\ge k(k - 1) \\implies \\frac{1}{k!} \\le \\frac{1}{k - 1} - \\frac{1}{k}$.\n- Cộng dồn triệt tiêu: $u_n \\le 2 + \\sum_{k=2}^{n}\\left(\\frac{1}{k - 1} - \\frac{1}{k}\\right) = 2 + 1 - \\frac{1}{n} = 3 - \\frac{1}{n} < 3$.",
+      "rubric": [
+        {
+          "id": "r11-1",
+          "criterion": "Chứng minh tồn tại và duy nhất cách phân tích chẵn + lẻ",
+          "points": 0.6
+        },
+        {
+          "id": "r11-2",
+          "criterion": "Phân tích đúng $f_c(x)$ và $f_l(x)$ của $2^x + (x-3)^2$",
+          "points": 0.5
+        },
+        {
+          "id": "r11-3",
+          "criterion": "Khai triển nhị thức Newton và đánh giá $u_n \\le 2 + \\sum 1/k!$",
+          "points": 0.5
+        },
+        {
+          "id": "r11-4",
+          "criterion": "Dùng $k! \\ge k(k-1)$ và tổng sai phân kết luận $u_n < 3$",
+          "points": 0.4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "03-elementary-functions-models",
+  "courseId": "mat1041-gt1-ch1",
+  "title": "Bài 3: Mô hình Tuyến tính, Đa thức, Nội suy Lagrange và Hàm Lượng giác",
+  "summary": "Danh mục hàm cơ bản: hàm bậc nhất và hồi quy bình phương tối thiểu, đa thức – phép chia có dư – nội suy Lagrange, hàm hữu tỉ, lũy thừa và hệ thức lượng giác.",
+  "estimatedMinutes": 45,
+  "objectives": [
+    "Lập mô hình tuyến tính, giải thích ý nghĩa hệ số góc và áp dụng công thức hồi quy bình phương tối thiểu.",
+    "Sử dụng định lý phép chia đa thức, tiêu chuẩn nhân tử, đếm nghiệm bội và lập đa thức nội suy Lagrange.",
+    "Phân loại hàm lũy thừa, hàm hữu tỉ, hàm đại số và sử dụng chuẩn xác công thức lượng giác từ phép quay."
+  ],
+  "sections": [
+    {
+      "id": "sec-1-3-linear-regression",
+      "title": "Mô hình Tuyến tính và Hồi quy Bình phương tối thiểu",
+      "conceptTags": [
+        "Hàm bậc nhất",
+        "Hệ số góc",
+        "Hồi quy tuyến tính",
+        "Bình phương tối thiểu"
+      ],
+      "blocks": [
+        {
+          "id": "b13-def-linear",
+          "type": "definition",
+          "title": "Hàm bậc nhất và Đường hồi quy Bình phương tối thiểu",
+          "markdown": "- **Hàm tuyến tính (bậc nhất):** $y = f(x) = ax + b$, trong đó $a = \\frac{\\Delta y}{\\Delta x}$ là **hệ số góc** (tốc độ thay đổi của $y$ khi $x$ tăng 1 đơn vị) và $b = f(0)$ là **tung độ gốc**.\n- **Đường hồi quy bình phương tối thiểu:** Cho $n$ điểm $(x_i, y_i)$ (các $x_i$ không đồng thời bằng nhau). Đặt sai lệch đứng $e_i = y_i - (ax_i + b)$, tổng bình phương sai số $S(a, b) = \\sum_{i=1}^n e_i^2$ đạt **giá trị nhỏ nhất** tại:\n\n$$a = \\frac{\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_i (x_i - \\bar{x})^2}, \\qquad b = \\bar{y} - a\\bar{x}$$\n\nvới $\\bar{x} = \\frac{1}{n}\\sum_i x_i$, $\\bar{y} = \\frac{1}{n}\\sum_i y_i$. Đường hồi quy **luôn đi qua tâm dữ liệu $(\\bar{x}, \\bar{y})$**.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- Đặt $X_i = x_i - \\bar{x}$ và $Y_i = y_i - \\bar{y}$ (suy ra $\\sum_i X_i = 0$ và $\\sum_i Y_i = 0$).\n- Khai triển: $S(a, b) = \\sum_i \\big[(Y_i - aX_i) - (b + a\\bar{x} - \\bar{y})\\big]^2 = \\sum_i (Y_i - aX_i)^2 + n(b + a\\bar{x} - \\bar{y})^2$.\n- Với mỗi $a$ cố định, hạng tử thứ hai $\\ge 0$ và bằng $0$ khi và chỉ khi $b = \\bar{y} - a\\bar{x}$.\n- Hạng tử đầu là tam thức bậc hai theo $a$: $\\left(\\sum_i X_i^2\\right)a^2 - 2\\left(\\sum_i X_i Y_i\\right)a + \\sum_i Y_i^2$ với hệ số bậc hai dương, đạt cực tiểu đúng tại $a = \\frac{\\sum_i X_i Y_i}{\\sum_i X_i^2}$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-algo-linear",
+          "type": "algorithm",
+          "title": "Các bước lập mô hình tuyến tính và hồi quy",
+          "markdown": "1. **Lập đường thẳng qua 2 điểm:** Tính $a = \\frac{y_2 - y_1}{x_2 - x_1}$, sau đó suy ra $b = y_1 - a x_1$.\n2. **Nếu có nhiều điểm nhiễu (hồi quy):** Tính giá trị trung bình $\\bar{x}, \\bar{y}$, lập bảng $x_i - \\bar{x}$ và $y_i - \\bar{y}$ rồi áp dụng công thức $a, b$.\n3. **Diễn giải thực tế:** Nêu rõ đơn vị của $a$ (đơn vị $y$ trên mỗi đơn vị $x$) và phạm vi dữ liệu hợp lệ (cẩn trọng khi ngoại suy quá xa).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-ex-temp",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng lập mô hình tuyến tính và ý nghĩa hệ số góc\n\nKhi không khí khô bốc lên cao, nhiệt độ $T$ ($^\\circ\\text{C}$) theo độ cao $h$ (km) tuân theo mô hình tuyến tính. Biết mặt đất $T(0) = 20^\\circ\\text{C}$ và ở độ cao $1\\,\\text{km}$ là $T(1) = 10^\\circ\\text{C}$. Tìm $T(h)$, giải thích ý nghĩa hệ số góc và tính nhiệt độ tại $h = 2.5\\,\\text{km}$.\n\n💡 **Gợi ý hướng đi:** Gọi $T(h) = ah + b$, thay $h = 0$ tìm $b$ rồi thay $h = 1$ tìm $a$.\n\n📝 **Lời giải chi tiết:**\n- Từ $T(0) = 20 \\implies b = 20$.\n- Từ $T(1) = 10 \\implies a \\cdot 1 + 20 = 10 \\implies a = -10$.\n- Vậy $T(h) = -10h + 20$. Ý nghĩa: mỗi khi độ cao tăng thêm $1\\,\\text{km}$, nhiệt độ giảm $10^\\circ\\text{C}$.\n- Tại $h = 2.5\\,\\text{km}$: $T(2.5) = -10(2.5) + 20 = -5^\\circ\\text{C}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-pitfall-linear",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Đảo ngược tử và mẫu khi tính hệ số góc:** Nhầm $\\frac{\\Delta x}{\\Delta y}$ thay vì $\\frac{\\Delta y}{\\Delta x}$.\n- **Quên kiểm tra giả thiết mẫu số hồi quy:** Nếu tất cả các $x_i$ bằng nhau (đường thẳng đứng) thì $\\sum (x_i - \\bar{x})^2 = 0$, không tồn tại đường hồi quy hàm theo $x$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Luôn kiểm tra lại phương trình đường hồi quy bằng cách thế $x = \\bar{x}$ xem có ra đúng $y = \\bar{y}$ không.",
+        "Chu trình mô hình hóa toán học gồm 4 bước lặp: Thiết lập mô hình → Giải bài toán → Diễn giải kết quả → Kiểm chứng thực tế."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-3-1",
+          "question": "Đường hồi quy bình phương tối thiểu luôn đi qua điểm đặc biệt nào?",
+          "answerMarkdown": "Luôn đi qua điểm trung bình $(\\bar{x}, \\bar{y})$ vì $b = \\bar{y} - a\\bar{x} \\implies a\\bar{x} + b = \\bar{y}$."
+        },
+        {
+          "id": "ar-1-3-2",
+          "question": "Trong mô hình mực nước biển $f(x) \\approx 3.10x - 6178.33$ (đơn vị mm, $x$ là năm), con số $3.10$ có ý nghĩa gì?",
+          "answerMarkdown": "Trong giai đoạn quan sát, mực nước biển tăng trung bình khoảng $3.10\\,\\text{mm}$ mỗi năm."
+        }
+      ],
+      "feynmanIntuition": "Đường hồi quy giống như **thanh đòn bẩy cân bằng đặt giữa đám mây điểm**: nó xoay và dịch sao cho tổng bình phương chiều dài các dây kéo thẳng đứng nối từ từng điểm tới đường thẳng là nhỏ nhất.",
+      "checkpoint": {
+        "question": "Cho 3 điểm $(1, 2), (2, 4), (3, 6)$. Hệ số góc $a$ của đường hồi quy bình phương tối thiểu là:",
+        "options": [
+          "$2$",
+          "$1$",
+          "$3$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ba điểm thẳng hàng trên $y = 2x$ nên sai số bằng $0$ tại $a = 2, b = 0$."
+      }
+    },
+    {
+      "id": "sec-1-3-polynomials-interpolation",
+      "title": "Đa thức, Nội suy Lagrange và Hàm hữu tỉ",
+      "conceptTags": [
+        "Đa thức",
+        "Phép chia đa thức",
+        "Nội suy Lagrange",
+        "Hàm hữu tỉ"
+      ],
+      "blocks": [
+        {
+          "id": "b13-def-poly",
+          "type": "definition",
+          "title": "Đa thức, Phép chia có dư, Nội suy Lagrange và Hàm hữu tỉ",
+          "markdown": "- **Đa thức bậc $n$:** $P(x) = a_n x^n + \\dots + a_1 x + a_0$ ($a_n \\ne 0$, tập xác định $\\mathbb{R}$). Với $P, Q \\ne 0$: $\\deg(PQ) = \\deg P + \\deg Q$ và $\\deg(P+Q) \\le \\max\\{\\deg P, \\deg Q\\}$.\n- **Phép chia đa thức & tiêu chuẩn nhân tử:** Với $Q \\ne 0$, tồn tại **duy nhất** $A, R$ sao cho $P = QA + R$ ($R = 0$ hoặc $\\deg R < \\deg Q$). Đặc biệt số dư khi chia $P(x)$ cho $x - c$ là $P(c)$, do đó:\n\n$$P(c) = 0 \\iff (x - c) \\mid P(x)$$\n\n- **Định lý số nghiệm:** Đa thức khác $0$ bậc $n$ có **tối đa $n$** nghiệm thực phân biệt. Tại nghiệm bội lẻ đồ thị **cắt** trục hoành (đổi dấu); tại nghiệm bội chẵn đồ thị **tiếp xúc** (không đổi dấu).\n- **Định lý nội suy đa thức:** Với $n + 1$ điểm $(x_i, y_i)$ có hoành độ $x_i$ đôi một khác nhau, tồn tại **duy nhất** đa thức bậc không quá $n$ đi qua tất cả các điểm:\n\n$$P(x) = \\sum_{i=0}^{n} y_i L_i(x), \\qquad L_i(x) = \\prod_{j \\ne i} \\frac{x - x_j}{x_i - x_j}$$\n\n- **Hàm hữu tỉ:** $f(x) = \\frac{P(x)}{Q(x)}$ với $P, Q$ là đa thức ($Q \\not\\equiv 0$), miền xác định $D = \\{x \\in \\mathbb{R} : Q(x) \\ne 0\\}$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Duy nhất phép chia:** Nếu $P = QA + R = Q\\tilde{A} + \\tilde{R}$ thì $Q(A - \\tilde{A}) = \\tilde{R} - R$. Nếu $A \\ne \\tilde{A}$, bậc vế trái $\\ge \\deg Q$ trong khi vế phải bằng $0$ hoặc bậc $< \\deg Q$ (mâu thuẫn). Vậy $A = \\tilde{A}, R = \\tilde{R}$.\n- **Duy nhất đa thức nội suy:** Nếu $P$ và $Q$ (bậc $\\le n$) cùng đi qua $n + 1$ điểm phân biệt thì $P - Q$ có ít nhất $n + 1$ nghiệm mà bậc $\\le n$, buộc $P - Q \\equiv 0$.\n\n</details>",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-algo-lagrange",
+          "type": "algorithm",
+          "title": "Các bước tìm đa thức nội suy qua 3 điểm phân biệt",
+          "markdown": "1. **Cách 1 (hệ số bất định):** Đặt $P(x) = ax^2 + bx + c$, thay lần lượt 3 cặp $(x_i, y_i)$ để lập hệ phương trình tuyến tính 3 ẩn.\n2. **Cách 2 (Lagrange):** Tính từng đa thức cơ sở $L_i(x)$ (bằng $1$ tại $x_i$ và bằng $0$ tại hai mốc còn lại) rồi cộng $\\sum y_i L_i(x)$.\n3. **Kiểm chứng nhanh:** Thay lại cả 3 hoành độ $x_0, x_1, x_2$ vào kết quả để chắc chắn đúng giá trị $y_0, y_1, y_2$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-ex-lagrange",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Vận dụng tìm đa thức nội suy duy nhất và nghiệm bội\n\n(a) Tìm đa thức bậc không quá $2$ đi qua 3 điểm $(0, 1)$, $(1, 3)$ và $(2, 9)$.\n(b) Phân tích $P(x) = x^3 - 8x^2 + 21x - 18$ và mô tả dáng điệu tại các nghiệm.\n\n💡 **Gợi ý hướng đi:** Với (a), thay trực tiếp $(0, 1)$ suy ngay $c = 1$; với (b), thử nghiệm $x = 2$ rồi chia đa thức.\n\n📝 **Lời giải chi tiết:**\n- **(a)** Đặt $P(x) = ax^2 + bx + c$:\n  + $P(0) = 1 \\implies c = 1$.\n  + $P(1) = 3 \\implies a + b = 2$; $P(2) = 9 \\implies 4a + 2b + 1 = 9 \\iff 2a + b = 4$.\n  + Giải hệ được $a = 2, b = 0, c = 1 \\implies P(x) = 2x^2 + 1$.\n- **(b)** $P(2) = 0 \\implies$ chia cho $(x - 2)$ được $x^2 - 6x + 9 = (x - 3)^2$. Vậy $P(x) = (x - 2)(x - 3)^2$: **cắt** trục hoành tại $x = 2$ (bội 1, đổi dấu) và **tiếp xúc** tại $x = 3$ (bội 2, không đổi dấu).",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-pitfall-poly",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Khẳng định bậc của tổng luôn bằng $\\max(\\deg P, \\deg Q)$:** Sai khi hạng tử bậc cao triệt tiêu nhau (ví dụ $(x^2 + x) + (-x^2 + 1) = x + 1$ chỉ có bậc $1$).\n- **Rút gọn nhân tử ở hàm hữu tỉ rồi quên loại nghiệm mẫu:** Ví dụ $f(x) = \\frac{x^2 - 4}{x - 2}$ vẫn không xác định tại $x = 2$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Với $n + 1$ điểm nội suy, chú ý mệnh đề đúng là đa thức bậc **không quá $n$** (nếu các điểm thẳng hàng thì bậc thực sự có thể nhỏ hơn $n$).",
+        "Đa thức có bậc lẻ luôn có ít nhất một nghiệm thực (do hai đầu tiến về $-\\infty$ và $+\\infty$)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-3-3",
+          "question": "Số dư khi chia đa thức $P(x) = x^5 - 2x^3 + 7$ cho $x - 1$ bằng bao nhiêu?",
+          "answerMarkdown": "Bằng $P(1) = 1 - 2 + 7 = 6$ (không cần đặt phép chia)."
+        },
+        {
+          "id": "ar-1-3-4",
+          "question": "Tìm miền xác định của hàm hữu tỉ $f(x) = \\frac{2x^4 - x^2 + 1}{x^2 - 4}$.",
+          "answerMarkdown": "$x^2 - 4 \\ne 0 \\iff x \\ne \\pm 2$, vậy $D = \\mathbb{R} \\setminus \\{-2, 2\\}$."
+        }
+      ],
+      "feynmanIntuition": "Đa thức nội suy giống như **khóa chặt một đường cong mượt đi xuyên qua đúng mọi chốt dữ liệu** — vì mỗi đa thức cơ sở $L_i(x)$ bật đèn `1` ở đúng chốt thứ $i$ và tắt `0` ở tất cả các chốt còn lại.",
+      "checkpoint": {
+        "question": "Đa thức bậc $2$ duy nhất đi qua $(0, 1)$, $(1, 3)$, $(2, 9)$ là:",
+        "options": [
+          "$2x^2 + 1$",
+          "$x^2 + x + 1$",
+          "$3x^2 - x + 1$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Kiểm tra: $2(0)^2 + 1 = 1$, $2(1)^2 + 1 = 3$, $2(2)^2 + 1 = 9$."
+      }
+    },
+    {
+      "id": "sec-1-3-power-trigonometric",
+      "title": "Hàm lũy thừa và Hàm lượng giác",
+      "conceptTags": [
+        "Hàm lũy thừa",
+        "Hàm đại số",
+        "Hàm lượng giác",
+        "Công thức cộng góc"
+      ],
+      "blocks": [
+        {
+          "id": "b13-def-trig",
+          "type": "definition",
+          "title": "Hàm lũy thừa, Quy tắc số mũ và Hệ thức lượng giác cơ bản",
+          "markdown": "- **Hàm lũy thừa:** $f(x) = x^\\alpha$ ($\\alpha$ cố định, biến ở cơ số). Với $\\alpha \\in \\mathbb{R}$ bất kỳ dùng $x > 0$ (một số mũ đặc biệt như $x^2, \\sqrt{x}, \\sqrt[3]{x}, x^{-1}$ có miền rộng hơn).\n- **Quy tắc lũy thừa** (với $a, b > 0$ và $u, v \\in \\mathbb{R}$): $a^{u+v} = a^u a^v$, $a^{u-v} = a^u/a^v$, $(a^u)^v = a^{uv}$, $(ab)^u = a^u b^u$, $a^0 = 1$, $a^{-u} = 1/a^u$.\n- **Bốn hàm lượng giác cơ bản (góc đo bằng radian):** $\\sin x, \\cos x$ (miền $\\mathbb{R}$, tập giá trị $[-1, 1]$, chu kỳ $2\\pi$); $\\tan x = \\frac{\\sin x}{\\cos x}$ (loại $\\frac{\\pi}{2} + k\\pi$, chu kỳ $\\pi$); $\\cot x = \\frac{\\cos x}{\\sin x}$ (loại $k\\pi$, chu kỳ $\\pi$).\n- **Hai hàm nghịch đảo giá trị:** $\\sec x = \\frac{1}{\\cos x}$, $\\csc x = \\frac{1}{\\sin x}$ (tập giá trị chung $(-\\infty, -1] \\cup [1, +\\infty)$); đẳng thức $1 + \\tan^2 x = \\sec^2 x$, $1 + \\cot^2 x = \\csc^2 x$.\n- **Công thức cộng góc & biến đổi tổng thành tích:**\n\n$$\\sin(u+v) = \\sin u\\cos v + \\cos u\\sin v, \\qquad \\cos(u+v) = \\cos u\\cos v - \\sin u\\sin v$$\n\n$$\\sin u + \\sin v = 2\\sin\\frac{u+v}{2}\\cos\\frac{u-v}{2}, \\qquad \\cos u - \\cos v = -2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$$",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-algo-trig",
+          "type": "algorithm",
+          "title": "Cách suy diễn nhanh công thức cộng góc bằng phép quay",
+          "markdown": "1. **Đặt điểm trên đường tròn đơn vị:** $M(\\cos u, \\sin u)$ ứng với góc $u$ (radian).\n2. **Áp dụng phép quay góc $v$ quanh gốc $O$:** Điểm $(a, b)$ quay thành $(a\\cos v - b\\sin v,\\; a\\sin v + b\\cos v)$.\n3. **Đọc trực tiếp tọa độ ảnh:** Thay $a = \\cos u, b = \\sin u$ thu ngay $(\\cos(u+v), \\sin(u+v))$; cho $v = u$ thu công thức nhân đôi.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-ex-power",
+          "type": "example",
+          "title": "Ví dụ đặc trưng",
+          "markdown": "**Mức độ:** Nền tảng phân loại họ hàm số và miền xác định lượng giác\n\nPhân loại các hàm sau: (a) $r(t) = t^{\\sqrt{3}}$, (b) $v(t) = 8^t$, (c) $m(v) = \\frac{m_0}{\\sqrt{1 - v^2/c^2}}$ và tìm miền xác định của $m(v)$ ($v \\ge 0$).\n\n💡 **Gợi ý hướng đi:** Nhìn vị trí biến số (ở cơ số hay ở số mũ) và kiểm tra phép toán đại số (cộng, trừ, nhân, chia, khai căn).\n\n📝 **Lời giải chi tiết:**\n- **(a) $r(t) = t^{\\sqrt{3}}$:** Biến ở cơ số, số mũ thực cố định $\\implies$ **hàm lũy thừa** (miền $t > 0$).\n- **(b) $v(t) = 8^t$:** Cơ số cố định $8$, biến ở số mũ $\\implies$ **hàm mũ** (miền $\\mathbb{R}$).\n- **(c) $m(v)$:** Chỉ tạo từ phép toán đại số và căn bậc hai $\\implies$ **hàm đại số** (mô hình khối lượng tương đối tính). Điều kiện $1 - v^2/c^2 > 0 \\iff 0 \\le v < c$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        },
+        {
+          "id": "b13-pitfall-trig",
+          "type": "pitfall",
+          "title": "Bẫy hay gặp",
+          "markdown": "- **Nhầm lẫn hàm lũy thừa $x^\\alpha$ với hàm mũ $a^x$:** Khác nhau hoàn toàn ở vị trí biến số (ví dụ $x^2$ tăng chậm hơn rất nhiều so với $2^x$ khi $x$ lớn).\n- **Dùng sai dấu trừ trong $\\cos u - \\cos v$:** Công thức đúng bắt buộc có dấu trừ: $-2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$.",
+          "sourceType": "slide",
+          "slidePages": "internal"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-1-3-power",
+          "title": "Hình dáng đồ thị các họ hàm lũy thừa và lượng giác",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "id": "panel-1-3-power",
+              "title": "Đối chiếu hàm lũy thừa và đường tròn đơn vị",
+              "caption": "Chuyển trạng thái để so sánh hàm lũy thừa x^α (α > 1, 1/2, -1) và các hàm lượng giác.",
+              "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"48\" y1=\"172\" x2=\"322\" y2=\"172\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"68\" y1=\"186\" x2=\"68\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 68 172 Q 130 162 184 36\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\" class=\"svg-draw\"/><path d=\"M 68 172 Q 120 112 310 92\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><path d=\"M 88 30 Q 108 134 310 160\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"139\" cy=\"121\" r=\"5\" fill=\"var(--svg-origin)\"/><text x=\"150\" y=\"128\" fill=\"var(--svg-text)\" font-size=\"10.5\" font-weight=\"600\">(1, 1)</text><text x=\"190\" y=\"42\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">x²</text><text x=\"298\" y=\"85\" text-anchor=\"end\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">√x</text><text x=\"298\" y=\"152\" text-anchor=\"end\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">1/x</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Tất cả đều đi qua (1, 1) với tốc độ tăng khác nhau</text>\n</svg>",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn nhóm đồ thị",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Hàm lũy thừa (x > 0)",
+                    "value": "x², √x, 1/x",
+                    "badge": "Qua điểm (1, 1)",
+                    "caption": "Mọi hàm lũy thừa f(x) = x^α đều đi qua điểm cố định (1, 1).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"48\" y1=\"172\" x2=\"322\" y2=\"172\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"68\" y1=\"186\" x2=\"68\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 68 172 Q 130 162 184 36\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\" class=\"svg-draw\"/><path d=\"M 68 172 Q 120 112 310 92\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" class=\"svg-draw\"/><path d=\"M 88 30 Q 108 134 310 160\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.4\" class=\"svg-draw\"/><circle cx=\"139\" cy=\"121\" r=\"5\" fill=\"var(--svg-origin)\"/><text x=\"150\" y=\"128\" fill=\"var(--svg-text)\" font-size=\"10.5\" font-weight=\"600\">(1, 1)</text><text x=\"190\" y=\"42\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">x²</text><text x=\"298\" y=\"85\" text-anchor=\"end\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">√x</text><text x=\"298\" y=\"152\" text-anchor=\"end\" fill=\"var(--svg-v)\" font-size=\"10.5\" font-weight=\"600\">1/x</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Tất cả đều đi qua (1, 1) với tốc độ tăng khác nhau</text>\n</svg>"
+                  },
+                  {
+                    "label": "Đường tròn đơn vị",
+                    "value": "(cos θ, sin θ)",
+                    "badge": "cos² + sin² = 1",
+                    "caption": "Hoành độ là cos θ, tung độ là sin θ (góc đo theo radian).",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"60\" y1=\"112\" x2=\"300\" y2=\"112\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"186\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><circle cx=\"180\" cy=\"112\" r=\"64\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-axis)\" stroke-width=\"1.6\"/><line x1=\"180\" y1=\"112\" x2=\"225\" y2=\"67\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\" class=\"svg-draw\"/><line x1=\"225\" y1=\"67\" x2=\"225\" y2=\"112\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\" stroke-dasharray=\"4 3\"/><line x1=\"180\" y1=\"112\" x2=\"225\" y2=\"112\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><circle cx=\"225\" cy=\"67\" r=\"4.8\" fill=\"var(--svg-au)\"/><text x=\"234\" y=\"62\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">M(cos θ, sin θ)</text><text x=\"202\" y=\"128\" text-anchor=\"middle\" fill=\"var(--svg-v)\" font-size=\"10.5\">cos θ</text><text x=\"233\" y=\"94\" fill=\"var(--svg-u)\" font-size=\"10.5\">sin θ</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">Quay góc v biến (cos u, sin u) thành (cos(u+v), sin(u+v))</text>\n</svg>"
+                  },
+                  {
+                    "label": "y = sin x và y = cos x",
+                    "value": "Chu kỳ 2π",
+                    "badge": "Miền giá trị [-1, 1]",
+                    "caption": "Đồ thị cos x chính là đồ thị sin x dịch sang trái π/2 đơn vị.",
+                    "svg": "<svg viewBox=\"0 0 360 235\" class=\"w-full h-auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, system-ui, sans-serif\">\n<rect x=\"10\" y=\"10\" width=\"340\" height=\"215\" rx=\"12\" fill=\"var(--svg-card-bg)\" stroke=\"var(--svg-axis)\" stroke-opacity=\"0.28\"/>\n<line x1=\"36\" y1=\"112\" x2=\"324\" y2=\"112\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"60\" y1=\"182\" x2=\"60\" y2=\"32\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 60 112 C 92 42, 128 42, 160 112 C 192 182, 228 182, 260 112 C 280 68, 298 52, 316 58\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\" class=\"svg-draw\"/><path d=\"M 60 58 C 92 58, 110 112, 142 152 C 174 190, 210 130, 260 58 C 282 58, 300 84, 316 112\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.1\" stroke-dasharray=\"5 4\"/><text x=\"160\" y=\"128\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"10\">π</text><text x=\"260\" y=\"128\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"10\">2π</text><text x=\"295\" y=\"46\" fill=\"var(--svg-au)\" font-size=\"10.5\" font-weight=\"600\">sin x</text><text x=\"295\" y=\"126\" fill=\"var(--svg-u)\" font-size=\"10.5\" font-weight=\"600\">cos x</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" fill=\"var(--svg-text-muted)\" font-size=\"11\">sin x lẻ (qua O), cos x chẵn (đối xứng Oy)</text>\n</svg>"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "examTips": [
+        "Trong giải tích, **mọi** góc của hàm lượng giác mặc định đo bằng **radian** (không phải độ).",
+        "Phân biệt nhanh: $\\sec x = 1/\\cos x$ và $\\csc x = 1/\\sin x$ — chữ cái đầu tiên ngược nhau (`s` đi với `c`, `c` đi với `s`)."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-1-3-5",
+          "question": "Tập giá trị của $y = \\sec x$ và $y = \\csc x$ là gì?",
+          "answerMarkdown": "$(-\\infty, -1] \\cup [1, +\\infty)$, vì $|\\cos x| \\le 1$ và $|\\sin x| \\le 1$."
+        },
+        {
+          "id": "ar-1-3-6",
+          "question": "Công thức $\\sin x = \\cos(\\pi/2 - x)$ nói lên mối liên hệ nào giữa hai đồ thị?",
+          "answerMarkdown": "Đồ thị $\\sin x$ thu được bằng cách dịch đồ thị $\\cos x$ sang phải $\\pi/2$ đơn vị."
+        }
+      ],
+      "feynmanIntuition": "Đa thức là **xương sống tính toán** của máy tính (chỉ cần cộng và nhân), còn hàm lượng giác là **ngôn ngữ của mọi dao động, sóng âm và phép quay** trong không gian.",
+      "checkpoint": {
+        "question": "Hàm số nào sau đây là hàm lũy thừa (không phải hàm mũ)?",
+        "options": [
+          "$r(t) = t^{\\sqrt{3}}$",
+          "$v(t) = 8^t$",
+          "$h(r) = 2.3^r$"
+        ],
+        "correctIndex": 0,
+        "explanation": "Trong $t^{\\sqrt{3}}$, biến $t$ nằm ở cơ số và số mũ $\\sqrt{3}$ cố định."
+      }
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh các Họ hàm Cơ bản",
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
+    "rows": [
+      [
+        "Hàm tuyến tính",
+        "$y = ax + b$",
+        "Hệ số góc $a = \\Delta y / \\Delta x$ là tốc độ thay đổi không đổi"
+      ],
+      [
+        "Hồi quy tuyến tính",
+        "Tối thiểu hóa $\\sum (y_i - ax_i - b)^2$",
+        "Luôn đi qua $(\\bar{x}, \\bar{y})$; cần ít nhất hai $x_i$ khác nhau"
+      ],
+      [
+        "Đa thức nội suy",
+        "Bậc $\\le n$ qua $n+1$ điểm có $x_i$ phân biệt",
+        "Duy nhất; dùng hệ số bất định hoặc đa thức cơ sở Lagrange $L_i(x)$"
+      ],
+      [
+        "Hàm hữu tỉ",
+        "$f(x) = P(x)/Q(x)$, $Q \\not\\equiv 0$",
+        "Miền xác định loại toàn bộ nghiệm của đa thức mẫu $Q(x)$"
+      ],
+      [
+        "Lũy thừa vs Mũ",
+        "$x^\\alpha$ (biến dưới) vs $a^x$ (biến trên)",
+        "Chú ý điều kiện cơ số $x > 0$ (lũy thừa) và $a > 0, a \\ne 1$ (mũ)"
+      ]
+    ]
+  }
+}
