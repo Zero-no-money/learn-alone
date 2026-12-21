@@ -103,6 +103,8 @@ export function normalizeExercise(ex, fallback = {}) {
     difficulty: ["foundation", "application", "advanced"].includes(obj.difficulty)
       ? obj.difficulty
       : "application",
+    part: String(obj.part || "").trim(),
+    partTitle: String(obj.partTitle || "").trim(),
     conceptTags: Array.isArray(obj.conceptTags) ? obj.conceptTags.map(String) : [],
     relatedLessonId: String(obj.relatedLessonId || "").trim(),
     relatedSectionId: String(obj.relatedSectionId || "").trim(),

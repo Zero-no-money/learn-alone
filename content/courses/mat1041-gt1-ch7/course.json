@@ -25,6 +25,11 @@
       "filename": "Buổi_7-BT.pdf",
       "pagesCount": 5,
       "addedAt": "2026-12-18"
+    },
+    {
+      "filename": "Buoi_8-BT.pdf",
+      "pagesCount": 5,
+      "addedAt": "2026-12-21"
     }
   ],
   "references": [
@@ -131,9 +136,16 @@
     {
       "pdfFile": "Buổi_7-BT.pdf",
       "pageRange": "tr. 1–5 (Câu 1–9)",
-      "topic": "Toàn bộ 9 bài tập thực hành buổi 7 đã tách riêng và giải chi tiết trong kho Bài tập",
+      "topic": "Toàn bộ 9 bài tập thực hành buổi 7 đã tách riêng và giải chi tiết trong kho Bài tập (Phần 7.1)",
       "lessonId": "01-integration-by-parts",
       "sectionId": "sec-7-1-ibp-definite-reduction"
+    },
+    {
+      "pdfFile": "Buoi_8-BT.pdf",
+      "pageRange": "tr. 1–5 (Câu 1–9)",
+      "topic": "Toàn bộ 9 bài tập thực hành buổi 8 (Tích phân suy rộng, Độ dài cung, Diện tích mặt xoay) đã tách riêng và giải chi tiết trong kho Bài tập (Phần 7.2)",
+      "lessonId": "06-improper-integrals",
+      "sectionId": "sec-7-6-comparison-test"
     }
   ],
   "lessonOrder": [

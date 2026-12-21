@@ -210,6 +210,8 @@
         "solution": { "type": "string", "minLength": 1 },
         "isCompleted": { "type": "boolean" },
         "difficulty": { "type": "string", "enum": ["foundation", "application", "advanced"] },
+        "part": { "type": "string" },
+        "partTitle": { "type": "string" },
         "conceptTags": { "type": "array", "items": { "type": "string" } },
         "relatedLessonId": { "type": "string" },
         "relatedSectionId": { "type": "string" }

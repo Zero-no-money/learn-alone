@@ -251,12 +251,34 @@ export async function renderExercisesView(
     const openSolutions = new Set();
     const openHints = new Set();
     let statusFilter = "all"; // all | pending | done
+    let partFilter = "all"; // all | "7.1" | "7.2" | ...
 
     const paintChapter = () => {
       const allEx = pkg.exercises || [];
       const total = allEx.length;
       const done = allEx.filter((e) => e.isCompleted).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const partMap = new Map();
+      allEx.forEach((ex) => {
+        if (!ex.part) return;
+        if (!partMap.has(ex.part)) {
+          partMap.set(ex.part, {
+            key: ex.part,
+            title: ex.partTitle || `Phần ${ex.part}`,
+            total: 0,
+            done: 0,
+          });
+        }
+        const entry = partMap.get(ex.part);
+        entry.total += 1;
+        if (ex.isCompleted) entry.done += 1;
+      });
+      const parts = Array.from(partMap.values());
+      const hasMultipleParts = parts.length >= 2;
+      if (hasMultipleParts && partFilter !== "all" && !partMap.has(partFilter)) {
+        partFilter = "all";
+      }
 
       const breadcrumbHtml = `
         <nav class="ex-breadcrumb" aria-label="Đường dẫn">
@@ -299,6 +321,19 @@ export async function renderExercisesView(
           ${
             total > 0
               ? `<div class="ex-controls-bar">
+                   ${
+                     hasMultipleParts
+                       ? `<div class="ex-part-pills" role="group" aria-label="Lọc theo phần bài tập">
+                            <button type="button" class="ex-part-pill ${partFilter === "all" ? "is-active" : ""}" data-part="all">Tất cả phần (${total})</button>
+                            ${parts
+                              .map(
+                                (p) =>
+                                  `<button type="button" class="ex-part-pill ${partFilter === p.key ? "is-active" : ""}" data-part="${escapeHtml(p.key)}" title="${escapeHtml(p.title)}">${escapeHtml(p.key)} (${p.done}/${p.total})</button>`
+                              )
+                              .join("")}
+                          </div>`
+                       : ""
+                   }
                    <div class="ex-status-pills" role="group" aria-label="Lọc theo trạng thái">
                      <button type="button" class="ex-status-pill ${statusFilter === "all" ? "is-active" : ""}" data-status="all">Tất cả (${total})</button>
                      <button type="button" class="ex-status-pill ${statusFilter === "pending" ? "is-active" : ""}" data-status="pending">Chưa làm (${total - done})</button>
@@ -341,11 +376,13 @@ export async function renderExercisesView(
       }
 
       const filteredEx = allEx.filter((ex) => {
+        if (hasMultipleParts && partFilter !== "all" && ex.part !== partFilter) return false;
         if (statusFilter === "done") return ex.isCompleted;
         if (statusFilter === "pending") return !ex.isCompleted;
         return true;
       });
 
+      let lastPartKey = null;
       const cardsHtml = filteredEx.length
         ? filteredEx
             .map((ex) => {
@@ -354,11 +391,23 @@ export async function renderExercisesView(
               const isHintOpen = openHints.has(key);
               const dMeta = DIFF_META[ex.difficulty] || DIFF_META.application;
 
-              return `
+              let partHeadingHtml = "";
+              if (hasMultipleParts && partFilter === "all" && ex.part && ex.part !== lastPartKey) {
+                lastPartKey = ex.part;
+                const pMeta = partMap.get(ex.part);
+                partHeadingHtml = `
+                  <div class="ex-part-heading">
+                    <span class="ex-part-heading-title">${escapeHtml(pMeta?.title || `Phần ${ex.part}`)}</span>
+                    <span class="ex-part-heading-meta mono">${pMeta?.done ?? 0}/${pMeta?.total ?? 0} bài</span>
+                  </div>`;
+              }
+
+              return `${partHeadingHtml}
                 <article class="card exercise-card ${ex.isCompleted ? "is-completed" : ""}"
                          data-course-id="${escapeHtml(chapter.id)}" data-ex-id="${escapeHtml(ex.id)}">
                   <div class="ex-card-top">
                     <div class="ex-card-badges">
+                      ${ex.part ? `<span class="tag tag-primary mono">${escapeHtml(ex.part)}</span>` : ""}
                       <span class="tag ${dMeta.cls}">${escapeHtml(dMeta.label)}</span>
                       ${
                         ex.isCompleted
@@ -447,6 +496,13 @@ export async function renderExercisesView(
       </div>`;
 
       enhanceAcademicDom(root);
+
+      root.querySelectorAll(".ex-part-pill[data-part]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          partFilter = btn.dataset.part || "all";
+          paintChapter();
+        });
+      });
 
       root.querySelectorAll(".ex-status-pill[data-status]").forEach((btn) => {
         btn.addEventListener("click", () => {
