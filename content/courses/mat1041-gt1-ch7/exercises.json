@@ -20,7 +20,94 @@
       "relatedLessonId": "01-integration-by-parts",
       "relatedSectionId": "sec-7-1-ibp-core",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "Tính các tích phân sau bằng phương pháp tích phân từng phần:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int w\\ln w\\,dw$",
+          "solution": "Đặt $u = \\ln w \\implies du = \\frac{dw}{w}$; $dv = w\\,dw \\implies v = \\frac{w^2}{2}$:\n$$\\int w\\ln w\\,dw = \\frac{w^2}{2}\\ln w - \\int \\frac{w}{2}\\,dw = \\frac{w^2}{2}\\ln w - \\frac{w^2}{4} + C.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int \\frac{\\ln x}{x^2}\\,dx$",
+          "solution": "Đặt $u = \\ln x \\implies du = \\frac{dx}{x}$; $dv = x^{-2}dx \\implies v = -\\frac{1}{x}$:\n$$\\int \\frac{\\ln x}{x^2}\\,dx = -\\frac{\\ln x}{x} + \\int \\frac{dx}{x^2} = -\\frac{\\ln x + 1}{x} + C.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int (x^2 + 2x)\\cos x\\,dx$",
+          "solution": "Tích phân từng phần $2$ lần (hoặc dùng bảng đan dấu với $u = x^2+2x$, $dv = \\cos x\\,dx$):\n- Lần 1: $(x^2+2x)\\sin x - \\int (2x+2)\\sin x\\,dx$.\n- Lần 2: $\\int (2x+2)\\sin x\\,dx = -(2x+2)\\cos x + \\int 2\\cos x\\,dx = -(2x+2)\\cos x + 2\\sin x$.\n$$\\int (x^2+2x)\\cos x\\,dx = (x^2 + 2x - 2)\\sin x + (2x + 2)\\cos x + C.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int t^2\\sin(\\beta t)\\,dt$ ($\\beta \\ne 0$)",
+          "solution": "Với $u = t^2 \\to 2t \\to 2 \\to 0$ và nguyên hàm của $\\sin(\\beta t)$ lần lượt là $-\\frac{\\cos(\\beta t)}{\\beta}$, $-\\frac{\\sin(\\beta t)}{\\beta^2}$, $\\frac{\\cos(\\beta t)}{\\beta^3}$:\n$$\\int t^2\\sin(\\beta t)\\,dt = -\\frac{t^2\\cos(\\beta t)}{\\beta} + \\frac{2t\\sin(\\beta t)}{\\beta^2} + \\frac{2\\cos(\\beta t)}{\\beta^3} + C.$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\int \\cos^{-1} x\\,dx$",
+          "solution": "Đặt $u = \\arccos x \\implies du = -\\frac{dx}{\\sqrt{1-x^2}}$; $dv = dx \\implies v = x$:\n$$\\int \\arccos x\\,dx = x\\arccos x + \\int \\frac{x\\,dx}{\\sqrt{1-x^2}} = x\\arccos x - \\sqrt{1-x^2} + C.$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\int \\ln\\sqrt{x}\\,dx$",
+          "solution": "Viết $\\ln\\sqrt{x} = \\frac{1}{2}\\ln x$, đặt $u = \\ln x, dv = dx$:\n$$\\int \\ln\\sqrt{x}\\,dx = \\frac{1}{2}(x\\ln x - x) + C.$$"
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\int t^4\\ln t\\,dt$",
+          "solution": "Đặt $u = \\ln t, dv = t^4 dt \\implies v = \\frac{t^5}{5}$:\n$$\\int t^4\\ln t\\,dt = \\frac{t^5}{5}\\ln t - \\frac{t^5}{25} + C.$$"
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\int \\tan^{-1}(2y)\\,dy$",
+          "solution": "Đặt $u = \\arctan(2y) \\implies du = \\frac{2\\,dy}{1+4y^2}$; $dv = dy \\implies v = y$:\n$$\\int \\arctan(2y)\\,dy = y\\arctan(2y) - \\int \\frac{2y\\,dy}{1+4y^2} = y\\arctan(2y) - \\frac{1}{4}\\ln(1 + 4y^2) + C.$$"
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\int t\\csc^2 t\\,dt$",
+          "solution": "Đặt $u = t \\implies du = dt$; $dv = \\csc^2 t\\,dt \\implies v = -\\cot t$:\n$$\\int t\\csc^2 t\\,dt = -t\\cot t + \\int \\cot t\\,dt = -t\\cot t + \\ln|\\sin t| + C.$$"
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\int x\\cosh(ax)\\,dx$ ($a \\ne 0$)",
+          "solution": "Đặt $u = x, dv = \\cosh(ax)dx \\implies v = \\frac{\\sinh(ax)}{a}$:\n$$\\int x\\cosh(ax)\\,dx = \\frac{x\\sinh(ax)}{a} - \\frac{\\cosh(ax)}{a^2} + C.$$"
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\int (\\ln x)^2\\,dx$",
+          "solution": "Đặt $u = (\\ln x)^2 \\implies du = \\frac{2\\ln x}{x}dx$; $dv = dx \\implies v = x$:\n$$\\int (\\ln x)^2\\,dx = x(\\ln x)^2 - 2\\int \\ln x\\,dx = x(\\ln x)^2 - 2x\\ln x + 2x + C.$$"
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\int \\frac{z}{10^z}\\,dz$",
+          "solution": "Viết $\\frac{z}{10^z} = z\\cdot 10^{-z}$, đặt $u = z$, $dv = 10^{-z}dz \\implies v = -\\frac{10^{-z}}{\\ln 10}$:\n$$\\int \\frac{z}{10^z}\\,dz = -\\frac{z}{10^z\\ln 10} + \\frac{1}{\\ln 10}\\int 10^{-z}dz = -\\frac{1}{10^z}\\left(\\frac{z}{\\ln 10} + \\frac{1}{(\\ln 10)^2}\\right) + C.$$"
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$\\int e^{3x}\\cos x\\,dx$",
+          "solution": "Quay vòng $2$ lần với $I = \\int e^{3x}\\cos x\\,dx$ (chọn $u = \\cos x \\to -\\sin x$, $dv = e^{3x}dx$):\n$$I = \\frac{e^{3x}\\cos x}{3} + \\frac{1}{3}\\int e^{3x}\\sin x\\,dx = \\frac{e^{3x}\\cos x}{3} + \\frac{1}{3}\\left(\\frac{e^{3x}\\sin x}{3} - \\frac{1}{3}I\\right) \\implies \\frac{10}{9}I = \\frac{e^{3x}(3\\cos x + \\sin x)}{9}$$\n$$\\implies I = \\frac{e^{3x}(3\\cos x + \\sin x)}{10} + C.$$"
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$\\int e^x\\sin(\\pi x)\\,dx$",
+          "solution": "Quay vòng $2$ lần với $I = \\int e^x\\sin(\\pi x)\\,dx$ (chọn $u = \\sin(\\pi x)$, $dv = e^x dx$):\n$$I = e^x\\sin(\\pi x) - \\pi\\int e^x\\cos(\\pi x)\\,dx = e^x\\sin(\\pi x) - \\pi\\big(e^x\\cos(\\pi x) + \\pi I\\big)$$\n$$\\implies (1 + \\pi^2)I = e^x\\big(\\sin(\\pi x) - \\pi\\cos(\\pi x)\\big) \\implies I = \\frac{e^x\\big(\\sin(\\pi x) - \\pi\\cos(\\pi x)\\big)}{1 + \\pi^2} + C.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex2",
@@ -40,7 +127,34 @@
       "relatedLessonId": "01-integration-by-parts",
       "relatedSectionId": "sec-7-1-ibp-definite-reduction",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh công thức truy hồi: với mọi $n \\ge 2$,\n$$\\int_0^{\\pi/2} \\sin^n x\\,dx = \\frac{n-1}{n}\\int_0^{\\pi/2} \\sin^{n-2} x\\,dx.$$",
+          "solution": "Ký hiệu $I_n = \\int_0^{\\pi/2}\\sin^n x\\,dx$. Tách $\\sin^n x = \\sin^{n-1}x\\cdot\\sin x$ và đặt $u = \\sin^{n-1}x \\implies du = (n-1)\\sin^{n-2}x\\cos x\\,dx$, $dv = \\sin x\\,dx \\implies v = -\\cos x$:\n$$I_n = \\Big[-\\cos x\\sin^{n-1} x\\Big]_0^{\\pi/2} + (n-1)\\int_0^{\\pi/2}\\sin^{n-2} x \\cos^2 x\\,dx$$\nVì $\\cos(\\pi/2) = 0$ và $\\sin 0 = 0$ nên phần biên bằng $0$. Thay $\\cos^2 x = 1 - \\sin^2 x$:\n$$I_n = (n-1)\\big(I_{n-2} - I_n\\big) \\implies n I_n = (n-1)I_{n-2} \\implies I_n = \\frac{n-1}{n}I_{n-2}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Áp dụng kết quả câu (a) để tính $\\int_0^{\\pi/2}\\sin^3 x\\,dx$ và $\\int_0^{\\pi/2}\\sin^5 x\\,dx$.",
+          "solution": "Tính cơ sở $I_1 = \\int_0^{\\pi/2}\\sin x\\,dx = [-\\cos x]_0^{\\pi/2} = 1$:\n- $I_3 = \\frac{2}{3}I_1 = \\frac{2}{3}$.\n- $I_5 = \\frac{4}{5}I_3 = \\frac{4}{5}\\cdot\\frac{2}{3} = \\frac{8}{15}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Chứng minh công thức đối với số mũ lẻ:\n$$\\int_0^{\\pi/2} \\sin^{2n+1} x\\,dx = \\frac{2\\cdot 4\\cdot 6\\cdots (2n)}{3\\cdot 5\\cdot 7\\cdots (2n+1)}.$$",
+          "solution": "Lặp công thức truy hồi liên tiếp từ $2n+1$ lùi về $I_1 = 1$:\n$$I_{2n+1} = \\frac{2n}{2n+1}\\cdot\\frac{2n-2}{2n-1}\\cdots\\frac{2}{3}\\cdot I_1 = \\frac{2\\cdot 4\\cdot 6\\cdots (2n)}{3\\cdot 5\\cdot 7\\cdots (2n+1)}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Chứng minh công thức đối với số mũ chẵn:\n$$\\int_0^{\\pi/2} \\sin^{2n} x\\,dx = \\frac{1\\cdot 3\\cdot 5\\cdots (2n-1)}{2\\cdot 4\\cdot 6\\cdots (2n)}\\cdot\\frac{\\pi}{2}.$$",
+          "solution": "Với $I_0 = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2}$, lặp công thức truy hồi từ $2n$ lùi về $I_0$:\n$$I_{2n} = \\frac{2n-1}{2n}\\cdot\\frac{2n-3}{2n-2}\\cdots\\frac{1}{2}\\cdot I_0 = \\frac{1\\cdot 3\\cdot 5\\cdots (2n-1)}{2\\cdot 4\\cdot 6\\cdots (2n)}\\cdot\\frac{\\pi}{2}.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex3",
@@ -60,7 +174,34 @@
       "relatedLessonId": "01-integration-by-parts",
       "relatedSectionId": "sec-7-1-ibp-definite-reduction",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "Đặt $I_n = \\int_0^{\\pi/2}\\sin^n x\\,dx$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh $I_{2n+2} \\le I_{2n+1} \\le I_{2n}$.",
+          "solution": "Trên $[0, \\frac{\\pi}{2}]$, ta có $0 \\le \\sin x \\le 1$. Nhân cả ba vế với $\\sin^{2n} x \\ge 0$:\n$$0 \\le \\sin^{2n+2} x \\le \\sin^{2n+1} x \\le \\sin^{2n} x$$\nLấy tích phân trên $[0, \\frac{\\pi}{2}]$ bảo toàn chiều bất đẳng thức $\\implies I_{2n+2} \\le I_{2n+1} \\le I_{2n}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chứng minh $\\frac{I_{2n+2}}{I_{2n}} = \\frac{2n+1}{2n+2}$.",
+          "solution": "Theo Câu 2(a) áp dụng cho chỉ số $2n+2$:\n$$I_{2n+2} = \\frac{2n+1}{2n+2} I_{2n} \\implies \\frac{I_{2n+2}}{I_{2n}} = \\frac{2n+1}{2n+2}.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Chứng minh $\\frac{2n+1}{2n+2} \\le \\frac{I_{2n+1}}{I_{2n}} \\le 1$, từ đó suy ra $\\lim_{n\\to\\infty}\\frac{I_{2n+1}}{I_{2n}} = 1$.",
+          "solution": "Chia ba vế của $I_{2n+2} \\le I_{2n+1} \\le I_{2n}$ cho $I_{2n} > 0$:\n$$\\frac{I_{2n+2}}{I_{2n}} \\le \\frac{I_{2n+1}}{I_{2n}} \\le 1 \\implies \\frac{2n+1}{2n+2} \\le \\frac{I_{2n+1}}{I_{2n}} \\le 1$$\nVì $\\lim_{n\\to\\infty}\\frac{2n+1}{2n+2} = 1$, theo Định lý Kẹp suy ra $\\lim_{n\\to\\infty}\\frac{I_{2n+1}}{I_{2n}} = 1$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Sử dụng câu (c) và công thức ở Câu 2 để suy ra tích Wallis:\n$$\\frac{\\pi}{2} = \\lim_{n\\to\\infty}\\frac{2}{1}\\cdot\\frac{2}{3}\\cdot\\frac{4}{3}\\cdot\\frac{4}{5}\\cdot\\frac{6}{5}\\cdot\\frac{6}{7}\\cdots\\frac{2n}{2n-1}\\cdot\\frac{2n}{2n+1}.$$",
+          "solution": "Thay kết quả Câu 2(c) và 2(d) vào tỉ số $\\frac{I_{2n}}{I_{2n+1}} \\to 1$:\n$$\\frac{I_{2n}}{I_{2n+1}} = \\frac{\\pi}{2}\\cdot\\frac{1\\cdot 3\\cdot 5\\cdots(2n-1)}{2\\cdot 4\\cdot 6\\cdots(2n)}\\cdot\\frac{3\\cdot 5\\cdot 7\\cdots(2n+1)}{2\\cdot 4\\cdot 6\\cdots(2n)} \\xrightarrow{n\\to\\infty} 1$$\nChuyển cụm phân số sang vế phải (nghịch đảo lại từng phân tử):\n$$\\frac{\\pi}{2} = \\lim_{n\\to\\infty}\\left(\\frac{2\\cdot 4\\cdot 6\\cdots(2n)}{1\\cdot 3\\cdot 5\\cdots(2n-1)}\\cdot\\frac{2\\cdot 4\\cdot 6\\cdots(2n)}{3\\cdot 5\\cdot 7\\cdots(2n+1)}\\right) = \\lim_{n\\to\\infty}\\frac{2}{1}\\cdot\\frac{2}{3}\\cdot\\frac{4}{3}\\cdot\\frac{4}{5}\\cdots\\frac{2n}{2n-1}\\cdot\\frac{2n}{2n+1}.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex4",
@@ -80,7 +221,70 @@
       "relatedLessonId": "02-trigonometric-integrals",
       "relatedSectionId": "sec-7-2-sin-cos-powers",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "Tính các tích phân lượng giác sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int \\sin^3 x \\cos^2 x\\,dx$",
+          "solution": "Đặt $u = \\cos x \\implies du = -\\sin x\\,dx$:\n$$\\int (1 - \\cos^2 x)\\cos^2 x \\sin x\\,dx = -\\int (u^2 - u^4)\\,du = -\\frac{\\cos^3 x}{3} + \\frac{\\cos^5 x}{5} + C.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int \\cos^6 y \\sin^3 y\\,dy$",
+          "solution": "Đặt $u = \\cos y \\implies du = -\\sin y\\,dy$:\n$$\\int \\cos^6 y (1 - \\cos^2 y)\\sin y\\,dy = -\\int (u^6 - u^8)\\,du = -\\frac{\\cos^7 y}{7} + \\frac{\\cos^9 y}{9} + C.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_0^{\\pi/2} \\cos^9 x \\sin^5 x\\,dx$",
+          "solution": "Đặt $u = \\cos x \\implies du = -\\sin x\\,dx$ ($x = 0 \\to u = 1$; $x = \\frac{\\pi}{2} \\to u = 0$):\n$$\\int_0^1 u^9(1 - u^2)^2\\,du = \\int_0^1 (u^9 - 2u^{11} + u^{13})\\,du = \\frac{1}{10} - \\frac{2}{12} + \\frac{1}{14} = \\frac{1}{210}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int_0^{\\pi/4} \\sin^5 x\\,dx$",
+          "solution": "Đặt $u = \\cos x \\implies du = -\\sin x\\,dx$ ($x = 0 \\to u = 1$; $x = \\frac{\\pi}{4} \\to u = \\frac{\\sqrt{2}}{2}$):\n$$\\int_{\\sqrt{2}/2}^1 (1 - u^2)^2\\,du = \\left[u - \\frac{2}{3}u^3 + \\frac{1}{5}u^5\\right]_{\\sqrt{2}/2}^1 = \\left(1 - \\frac{2}{3} + \\frac{1}{5}\\right) - \\sqrt{2}\\left(\\frac{1}{2} - \\frac{1}{6} + \\frac{1}{40}\\right) = \\frac{8}{15} - \\frac{43\\sqrt{2}}{120}.$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\int \\sin^5(2t)\\cos^2(2t)\\,dt$",
+          "solution": "Đặt $u = \\cos(2t) \\implies du = -2\\sin(2t)\\,dt$:\n$$-\\frac{1}{2}\\int (1 - u^2)^2 u^2\\,du = -\\frac{1}{2}\\int (u^2 - 2u^4 + u^6)\\,du = -\\frac{\\cos^3(2t)}{6} + \\frac{\\cos^5(2t)}{5} - \\frac{\\cos^7(2t)}{14} + C.$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\int \\cos^3\\left(\\frac{t}{2}\\right)\\sin^2\\left(\\frac{t}{2}\\right)dt$",
+          "solution": "Đặt $u = \\sin(t/2) \\implies du = \\frac{1}{2}\\cos(t/2)\\,dt$:\n$$2\\int (1 - u^2)u^2\\,du = 2\\left(\\frac{u^3}{3} - \\frac{u^5}{5}\\right) + C = \\frac{2}{3}\\sin^3\\left(\\frac{t}{2}\\right) - \\frac{2}{5}\\sin^5\\left(\\frac{t}{2}\\right) + C.$$"
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\int_0^{\\pi/2} \\cos^2\\theta\\,d\\theta$",
+          "solution": "Hạ bậc:\n$$\\int_0^{\\pi/2}\\frac{1 + \\cos(2\\theta)}{2}\\,d\\theta = \\frac{1}{2}\\left[\\theta + \\frac{\\sin(2\\theta)}{2}\\right]_0^{\\pi/2} = \\frac{\\pi}{4}.$$"
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\int_0^{\\pi/4} \\sin^2(2\\theta)\\,d\\theta$",
+          "solution": "Hạ bậc:\n$$\\int_0^{\\pi/4}\\frac{1 - \\cos(4\\theta)}{2}\\,d\\theta = \\frac{1}{2}\\left[\\theta - \\frac{\\sin(4\\theta)}{4}\\right]_0^{\\pi/4} = \\frac{\\pi}{8}.$$"
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\int_0^\\pi \\cos^4(2t)\\,dt$",
+          "solution": "Hạ bậc hai lần $\\cos^4(2t) = \\left(\\frac{1 + \\cos(4t)}{2}\\right)^2 = \\frac{1}{4}\\left(1 + 2\\cos(4t) + \\frac{1 + \\cos(8t)}{2}\\right)$:\n$$\\int_0^\\pi \\left(\\frac{3}{8} + \\frac{1}{2}\\cos(4t) + \\frac{1}{8}\\cos(8t)\\right)dt = \\frac{3\\pi}{8}.$$"
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\int_0^\\pi \\sin^2 t \\cos^4 t\\,dt$",
+          "solution": "Ghép $\\sin^2 t\\cos^2 t = \\frac{1}{4}\\sin^2(2t)$ và dùng $\\cos^2 t = \\frac{1 + \\cos(2t)}{2}$:\n$$\\frac{1}{8}\\int_0^\\pi \\sin^2(2t)\\big(1 + \\cos(2t)\\big)\\,dt = \\frac{1}{8}\\int_0^\\pi \\frac{1 - \\cos(4t)}{2}\\,dt + \\frac{1}{8}\\left[\\frac{\\sin^3(2t)}{6}\\right]_0^\\pi = \\frac{\\pi}{16}.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex5",
@@ -100,7 +304,28 @@
       "relatedLessonId": "02-trigonometric-integrals",
       "relatedSectionId": "sec-7-2-sin-cos-powers",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "Với $m$ và $n$ là các số nguyên dương, chứng minh các đẳng thức trực giao sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int_{-\\pi}^{\\pi} \\sin(mx)\\cos(nx)\\,dx = 0$.",
+          "solution": "Đặt $f(x) = \\sin(mx)\\cos(nx)$. Vì $f(-x) = \\sin(-mx)\\cos(-nx) = -\\sin(mx)\\cos(nx) = -f(x)$ là **hàm lẻ** liên tục trên đoạn đối xứng $[-\\pi, \\pi]$, suy ra $\\int_{-\\pi}^{\\pi} \\sin(mx)\\cos(nx)\\,dx = 0$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int_{-\\pi}^{\\pi} \\sin(mx)\\sin(nx)\\,dx = \\begin{cases} 0 & \\text{nếu } m \\ne n \\\\ \\pi & \\text{nếu } m = n \\end{cases}$.",
+          "solution": "Sử dụng $\\sin(mx)\\sin(nx) = \\frac{1}{2}\\big[\\cos((m-n)x) - \\cos((m+n)x)\\big]$:\n- **Trường hợp $m \\ne n$** (khi đó $m - n \\ne 0$ và $m + n > 0$ là các số nguyên khác $0$):\n$$\\frac{1}{2}\\left[\\frac{\\sin((m-n)x)}{m-n} - \\frac{\\sin((m+n)x)}{m+n}\\right]_{-\\pi}^{\\pi} = 0 \\qquad (\\text{vì }\\sin(k\\pi) = 0,\\ \\forall k \\in \\mathbb{Z}).$$\n- **Trường hợp $m = n$:**\n$$\\int_{-\\pi}^{\\pi}\\sin^2(mx)\\,dx = \\int_{-\\pi}^{\\pi}\\frac{1 - \\cos(2mx)}{2}\\,dx = \\left[\\frac{x}{2} - \\frac{\\sin(2mx)}{4m}\\right]_{-\\pi}^{\\pi} = \\pi.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_{-\\pi}^{\\pi} \\cos(mx)\\cos(nx)\\,dx = \\begin{cases} 0 & \\text{nếu } m \\ne n \\\\ \\pi & \\text{nếu } m = n \\end{cases}$.",
+          "solution": "Sử dụng $\\cos(mx)\\cos(nx) = \\frac{1}{2}\\big[\\cos((m-n)x) + \\cos((m+n)x)\\big]$:\n- **Trường hợp $m \\ne n$:**\n$$\\frac{1}{2}\\left[\\frac{\\sin((m-n)x)}{m-n} + \\frac{\\sin((m+n)x)}{m+n}\\right]_{-\\pi}^{\\pi} = 0.$$\n- **Trường hợp $m = n$:**\n$$\\int_{-\\pi}^{\\pi}\\cos^2(mx)\\,dx = \\int_{-\\pi}^{\\pi}\\frac{1 + \\cos(2mx)}{2}\\,dx = \\left[\\frac{x}{2} + \\frac{\\sin(2mx)}{4m}\\right]_{-\\pi}^{\\pi} = \\pi.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex6",
@@ -140,7 +365,82 @@
       "relatedLessonId": "03-trigonometric-substitution",
       "relatedSectionId": "sec-7-3-trig-sub",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "Tính các tích phân sau (kiểm tra kỹ điều kiện xác định của căn thức và tích phân suy rộng nếu có):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int_2^3 \\frac{dx}{(x^2 - 1)^{3/2}}$",
+          "solution": "Đặt $x = \\sec\\theta \\implies dx = \\sec\\theta\\tan\\theta\\,d\\theta$, $x^2-1 = \\tan^2\\theta$:\n$$\\int \\frac{\\sec\\theta\\tan\\theta\\,d\\theta}{\\tan^3\\theta} = \\int \\frac{\\cos\\theta}{\\sin^2\\theta}\\,d\\theta = -\\frac{1}{\\sin\\theta} = -\\frac{x}{\\sqrt{x^2 - 1}} \\implies \\left[-\\frac{x}{\\sqrt{x^2-1}}\\right]_2^3 = \\frac{2}{\\sqrt{3}} - \\frac{3}{2\\sqrt{2}}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int_0^{2/3} \\sqrt{4 - 9x^2}\\,dx$",
+          "solution": "Đặt $3x = 2\\sin\\theta \\implies dx = \\frac{2}{3}\\cos\\theta\\,d\\theta$, cận $0 \\to \\frac{\\pi}{2}$:\n$$\\int_0^{\\pi/2} 2\\cos\\theta\\cdot\\frac{2}{3}\\cos\\theta\\,d\\theta = \\frac{4}{3}\\int_0^{\\pi/2}\\frac{1+\\cos(2\\theta)}{2}\\,d\\theta = \\frac{\\pi}{3}.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_0^{1/2} x\\sqrt{1 - 4x^2}\\,dx$",
+          "solution": "Đổi biến thường $u = 1 - 4x^2 \\implies du = -8x\\,dx$, cận $x=0 \\to u=1$; $x=\\frac{1}{2} \\to u=0$:\n$$\\frac{1}{8}\\int_0^1 \\sqrt{u}\\,du = \\frac{1}{8}\\cdot\\frac{2}{3} = \\frac{1}{12}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int_0^2 \\frac{dt}{\\sqrt{4 + t^2}}$",
+          "solution": "Dùng công thức Euler hoặc $t = 2\\tan\\theta$:\n$$\\int_0^2 \\frac{dt}{\\sqrt{4 + t^2}} = \\Big[\\ln\\big(t + \\sqrt{4 + t^2}\\big)\\Big]_0^2 = \\ln(2 + 2\\sqrt{2}) - \\ln 2 = \\ln(1 + \\sqrt{2}).$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\int_1^3 \\frac{\\sqrt{x^2 - 9}}{x^3}\\,dx$ *(chú ý miền xác định trên $[1, 3)$)*",
+          "solution": "**Lưu ý lỗi miền xác định thực:** Với $x \\in [1, 3)$, $x^2 - 9 < 0$ nên hàm lấy tích phân **không xác định trong $\\mathbb{R}$** trên $[1, 3]$ (đề gốc nhiều khả năng in nhầm từ $\\sqrt{9 - x^2}$ hoặc cận $x \\ge 3$). Trên miền hợp lệ $x \\ge 3$, đặt $x = 3\\sec\\theta$:\n$$\\int \\frac{\\sqrt{x^2 - 9}}{x^3}\\,dx = \\frac{1}{6}\\operatorname{arcsec}\\left(\\frac{x}{3}\\right) - \\frac{\\sqrt{x^2 - 9}}{2x^2} + C.$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\int_0^1 \\frac{dx}{(x^2 + 1)^2}$",
+          "solution": "Đặt $x = \\tan\\theta \\implies dx = \\sec^2\\theta\\,d\\theta$, $x^2+1 = \\sec^2\\theta$, cận $0 \\to \\frac{\\pi}{4}$:\n$$\\int_0^{\\pi/4}\\cos^2\\theta\\,d\\theta = \\frac{1}{2}\\left[\\theta + \\frac{\\sin(2\\theta)}{2}\\right]_0^{\\pi/4} = \\frac{\\pi}{8} + \\frac{1}{4}.$$"
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\int_0^a x^2\\sqrt{a^2 - x^2}\\,dx$ ($a > 0$)",
+          "solution": "Đặt $x = a\\sin\\theta \\implies dx = a\\cos\\theta\\,d\\theta$, cận $0 \\to \\frac{\\pi}{2}$:\n$$a^4\\int_0^{\\pi/2}\\sin^2\\theta\\cos^2\\theta\\,d\\theta = \\frac{a^4}{4}\\int_0^{\\pi/2}\\frac{1-\\cos(4\\theta)}{2}\\,d\\theta = \\frac{\\pi a^4}{16}.$$"
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\int_{1/4}^{\\sqrt{3}/4} \\sqrt{1 - 4x^2}\\,dx$",
+          "solution": "Đặt $2x = \\sin\\theta \\implies dx = \\frac{1}{2}\\cos\\theta\\,d\\theta$. Với $x = \\frac{1}{4} \\to \\theta = \\frac{\\pi}{6}$; $x = \\frac{\\sqrt{3}}{4} \\to \\theta = \\frac{\\pi}{3}$:\n$$\\frac{1}{2}\\int_{\\pi/6}^{\\pi/3}\\cos^2\\theta\\,d\\theta = \\frac{1}{4}\\left[\\theta + \\frac{\\sin(2\\theta)}{2}\\right]_{\\pi/6}^{\\pi/3} = \\frac{1}{4}\\left(\\frac{\\pi}{6} + \\frac{\\sqrt{3}}{4} - \\frac{\\sqrt{3}}{4}\\right) = \\frac{\\pi}{24}.$$"
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\int_0^1 \\frac{x}{\\sqrt{x^2 - 7}}\\,dx$ *(chú ý miền xác định trên $[0, 1]$)*",
+          "solution": "**Lưu ý lỗi miền xác định thực:** Với $x \\in [0, 1]$, $x^2 - 7 < 0$ nên tích phân **không xác định trong $\\mathbb{R}$** (có thể đề in nhầm từ $\\sqrt{x^2+7}$ hoặc $\\sqrt{7-x^2}$). Trên miền hợp lệ $|x| > \\sqrt{7}$, nguyên hàm bất định là $\\sqrt{x^2 - 7} + C$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\int_0^1 \\frac{x}{\\sqrt{1 + x^2}}\\,dx$",
+          "solution": "Đổi biến thường $u = 1 + x^2 \\implies du = 2x\\,dx$:\n$$\\frac{1}{2}\\int_1^2 \\frac{du}{\\sqrt{u}} = \\Big[\\sqrt{u}\\Big]_1^2 = \\sqrt{2} - 1.$$"
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\int_0^1 \\frac{\\sqrt{1 + x^2}}{x}\\,dx$",
+          "solution": "**Tích phân suy rộng phân kỳ:** Tại $x \\to 0^+$, $\\frac{\\sqrt{1+x^2}}{x} > \\frac{1}{x} > 0$, mà $\\int_0^1 \\frac{dx}{x} = +\\infty$ phân kỳ nên $\\int_0^1 \\frac{\\sqrt{1+x^2}}{x}\\,dx$ **phân kỳ ra $+\\infty$**. (Nguyên hàm bất định trên $x > 0$ tìm bằng đặt $x = \\tan\\theta$ hoặc $u = \\sqrt{1+x^2}$ là $\\sqrt{1+x^2} - \\ln\\frac{1+\\sqrt{1+x^2}}{x} + C$.)"
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\int_0^{0.3} \\frac{x}{(9 - 25x^2)^{3/2}}\\,dx$",
+          "solution": "Đổi biến thường $u = 9 - 25x^2 \\implies du = -50x\\,dx$, cận $x = 0 \\to u = 9$; $x = 0.3 = \\frac{3}{10} \\to u = \\frac{27}{4}$:\n$$\\frac{1}{50}\\int_{27/4}^{9} u^{-3/2}\\,du = \\frac{1}{25}\\left[-u^{-1/2}\\right]_{27/4}^{9} = \\frac{1}{25}\\left(\\frac{2}{3\\sqrt{3}} - \\frac{1}{3}\\right) = \\frac{2\\sqrt{3} - 3}{225}.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex8",
@@ -160,7 +460,106 @@
       "relatedLessonId": "04-partial-fractions",
       "relatedSectionId": "sec-7-4-partial-frac-linear",
       "part": "7.1",
-      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân"
+      "partTitle": "Phần 7.1 — Kỹ thuật tính tích phân",
+      "stem": "Tính các tích phân hàm hữu tỉ sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int \\frac{5}{(x - 1)(x + 4)}\\,dx$",
+          "solution": "$\\frac{5}{(x-1)(x+4)} = \\frac{1}{x-1} - \\frac{1}{x+4} \\implies \\ln\\left|\\frac{x-1}{x+4}\\right| + C$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int \\frac{x - 12}{x^2 - 4x}\\,dx$",
+          "solution": "$\\frac{x-12}{x(x-4)} = \\frac{3}{x} - \\frac{2}{x-4} \\implies 3\\ln|x| - 2\\ln|x-4| + C$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int \\frac{5x + 1}{(2x + 1)(x - 1)}\\,dx$",
+          "solution": "$\\frac{5x+1}{(2x+1)(x-1)} = \\frac{1}{2x+1} + \\frac{2}{x-1} \\implies \\frac{1}{2}\\ln|2x+1| + 2\\ln|x-1| + C$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int \\frac{y}{(y + 4)(2y - 1)}\\,dy$",
+          "solution": "$\\frac{y}{(y+4)(2y-1)} = \\frac{4/9}{y+4} + \\frac{1/9}{2y-1} \\implies \\frac{4}{9}\\ln|y+4| + \\frac{1}{18}\\ln|2y-1| + C$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\int_0^1 \\frac{2}{2x^2 + 3x + 1}\\,dx$",
+          "solution": "$\\frac{2}{(2x+1)(x+1)} = \\frac{4}{2x+1} - \\frac{2}{x+1} \\implies \\big[2\\ln(2x+1) - 2\\ln(x+1)\\big]_0^1 = 2\\ln\\left(\\frac{3}{2}\\right)$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\int_0^1 \\frac{x - 4}{x^2 - 5x + 6}\\,dx$",
+          "solution": "$\\frac{x-4}{(x-2)(x-3)} = \\frac{2}{x-2} - \\frac{1}{x-3} \\implies \\big[2\\ln|x-2| - \\ln|x-3|\\big]_0^1 = -\\ln 2 - (2\\ln 2 - \\ln 3) = \\ln\\left(\\frac{3}{8}\\right)$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\int \\frac{1}{x(x - a)}\\,dx$ ($a \\ne 0$)",
+          "solution": "$\\frac{1}{x(x-a)} = \\frac{1}{a}\\left(\\frac{1}{x-a} - \\frac{1}{x}\\right) \\implies \\frac{1}{a}\\ln\\left|\\frac{x-a}{x}\\right| + C$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\int \\frac{1}{(x + a)(x + b)}\\,dx$ ($a \\ne b$)",
+          "solution": "$\\frac{1}{(x+a)(x+b)} = \\frac{1}{b-a}\\left(\\frac{1}{x+a} - \\frac{1}{x+b}\\right) \\implies \\frac{1}{b-a}\\ln\\left|\\frac{x+a}{x+b}\\right| + C$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\int \\frac{x^2}{x - 1}\\,dx$",
+          "solution": "Chia đa thức $\\frac{x^2}{x-1} = x + 1 + \\frac{1}{x-1} \\implies \\frac{x^2}{2} + x + \\ln|x-1| + C$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\int \\frac{3t - 2}{t + 1}\\,dt$",
+          "solution": "Chia đa thức $\\frac{3t-2}{t+1} = 3 - \\frac{5}{t+1} \\implies 3t - 5\\ln|t+1| + C$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\int_1^2 \\frac{4y^2 - 7y - 12}{y(y + 2)(y - 3)}\\,dy$",
+          "solution": "$\\frac{4y^2-7y-12}{y(y+2)(y-3)} = \\frac{2}{y} + \\frac{9/5}{y+2} + \\frac{1/5}{y-3} \\implies \\left[2\\ln|y| + \\frac{9}{5}\\ln|y+2| + \\frac{1}{5}\\ln|y-3|\\right]_1^2 = \\frac{27}{5}\\ln 2 - \\frac{9}{5}\\ln 3$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\int_1^2 \\frac{3x^2 + 6x + 2}{x^2 + 3x + 2}\\,dx$",
+          "solution": "Chia đa thức: $3 - \\frac{3x+4}{(x+1)(x+2)} = 3 - \\frac{1}{x+1} - \\frac{2}{x+2}$:\n$$\\Big[3x - \\ln(x+1) - 2\\ln(x+2)\\Big]_1^2 = (6 - \\ln 3 - 2\\ln 4) - (3 - \\ln 2 - 2\\ln 3) = 3 + \\ln\\left(\\frac{3}{8}\\right).$$"
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$\\int_0^1 \\frac{x^2 + x + 1}{(x + 1)^2(x + 2)}\\,dx$",
+          "solution": "Tách $\\frac{-2}{x+1} + \\frac{1}{(x+1)^2} + \\frac{3}{x+2}$:\n$$\\left[-2\\ln(x+1) - \\frac{1}{x+1} + 3\\ln(x+2)\\right]_0^1 = \\left(-2\\ln 2 - \\frac{1}{2} + 3\\ln 3\\right) - (-1 + 3\\ln 2) = \\frac{1}{2} + \\ln\\left(\\frac{27}{32}\\right).$$"
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$\\int_2^3 \\frac{x(3 - 5x)}{(3x - 1)(x - 1)^2}\\,dx$",
+          "solution": "Tách $\\frac{1}{3x-1} - \\frac{2}{x-1} - \\frac{1}{(x-1)^2}$:\n$$\\left[\\frac{1}{3}\\ln(3x-1) - 2\\ln(x-1) + \\frac{1}{x-1}\\right]_2^3 = \\left(\\ln 2 - 2\\ln 2 + \\frac{1}{2}\\right) - \\left(\\frac{1}{3}\\ln 5 + 1\\right) = -\\ln 2 - \\frac{1}{3}\\ln 5 - \\frac{1}{2}.$$"
+        },
+        {
+          "id": "sub-o",
+          "label": "(o)",
+          "prompt": "$\\int \\frac{dt}{(t^2 - 1)^2}$",
+          "solution": "Phân tích $(t^2-1)^2 = (t-1)^2(t+1)^2$:\n$$\\frac{1}{(t^2-1)^2} = \\frac{1/4}{(t-1)^2} - \\frac{1/4}{t-1} + \\frac{1/4}{(t+1)^2} + \\frac{1/4}{t+1} \\implies -\\frac{1}{4(t-1)} - \\frac{1}{4(t+1)} + \\frac{1}{4}\\ln\\left|\\frac{t+1}{t-1}\\right| + C.$$"
+        },
+        {
+          "id": "sub-p",
+          "label": "(p)",
+          "prompt": "$\\int \\frac{3x^2 + 12x - 20}{x^4 - 8x^2 + 16}\\,dx$",
+          "solution": "Phân tích $x^4 - 8x^2 + 16 = (x-2)^2(x+2)^2$, tìm hệ số được $\\frac{1}{x-2} + \\frac{1}{(x-2)^2} - \\frac{1}{x+2} - \\frac{2}{(x+2)^2}$:\n$$\\int \\frac{3x^2 + 12x - 20}{(x-2)^2(x+2)^2}\\,dx = \\ln\\left|\\frac{x-2}{x+2}\\right| - \\frac{1}{x-2} + \\frac{2}{x+2} + C.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-ex9",
@@ -199,7 +598,34 @@
         "type-2"
       ],
       "relatedLessonId": "06-improper-integrals",
-      "relatedSectionId": "sec-7-6-type1-type2"
+      "relatedSectionId": "sec-7-6-type1-type2",
+      "stem": "Xét xem các tích phân sau có phải là **tích phân suy rộng** hay không (nếu có, nêu rõ loại và điểm kỳ dị / cận vô hạn):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int_1^4 \\frac{dx}{x - 3}$",
+          "solution": "Có — Tích phân suy rộng Loại II:** Hàm $f(x) = \\frac{1}{x-3}$ có tiệm cận đứng (gián đoạn vô hạn) tại $x = 3 \\in (1, 4)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int_3^{\\infty} \\frac{dx}{x^2 - 4}$",
+          "solution": "Có — Tích phân suy rộng Loại I:** Có cận trên $+\\infty$. Trên $[3, \\infty)$ ta có $x^2 - 4 \\ge 5 > 0$ nên không có điểm gián đoạn hữu hạn."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_0^1 \\tan(\\pi x)\\,dx$",
+          "solution": "Có — Tích phân suy rộng Loại II:** Hàm $f(x) = \\tan(\\pi x) = \\frac{\\sin(\\pi x)}{\\cos(\\pi x)}$ không bị chặn tại $x = \\frac{1}{2} \\in (0, 1)$ (nơi $\\cos(\\pi x) = 0$)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int_{-\\infty}^{-1} \\frac{e^x}{x}\\,dx$",
+          "solution": "Có — Tích phân suy rộng Loại I:** Có cận dưới $-\\infty$. Trên $(-\\infty, -1]$ ta có $x \\le -1 < 0$ nên hàm $f(x) = \\frac{e^x}{x}$ liên tục trên toàn bộ khoảng lấy tích phân."
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex2",
@@ -220,7 +646,166 @@
         "type-2"
       ],
       "relatedLessonId": "06-improper-integrals",
-      "relatedSectionId": "sec-7-6-type1-type2"
+      "relatedSectionId": "sec-7-6-type1-type2",
+      "stem": "Xét sự hội tụ, phân kỳ (và tính giá trị nếu hội tụ) của các tích phân sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int_1^{\\infty} 2x^{-3}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[-x^{-2}\\right]_1^b = \\lim_{b\\to\\infty}\\left(1 - \\frac{1}{b^2}\\right) = 1$ ⇒ **Hội tụ** (bằng $1$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int_{-\\infty}^{-1} \\frac{1}{\\sqrt[3]{x}}\\,dx$",
+          "solution": "$\\lim_{a\\to -\\infty}\\left[\\frac{3}{2}x^{2/3}\\right]_a^{-1} = \\lim_{a\\to -\\infty}\\left(\\frac{3}{2} - \\frac{3}{2}a^{2/3}\\right) = -\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_0^{\\infty} e^{-2x}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[-\\frac{1}{2}e^{-2x}\\right]_0^b = 0 - \\left(-\\frac{1}{2}\\right) = \\frac{1}{2}$ ⇒ **Hội tụ** (bằng $\\frac{1}{2}$)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int_1^{\\infty} \\left(\\frac{1}{3}\\right)^x dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[-\\frac{3^{-x}}{\\ln 3}\\right]_1^b = \\frac{1}{3\\ln 3}$ ⇒ **Hội tụ** (bằng $\\frac{1}{3\\ln 3}$)."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\int_{-2}^{\\infty} \\frac{1}{x+4}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\big[\\ln(x+4)\\big]_{-2}^b = \\lim_{b\\to\\infty}\\big(\\ln(b+4) - \\ln 2\\big) = +\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\int_1^{\\infty} \\frac{1}{x^2+4}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[\\frac{1}{2}\\arctan\\frac{x}{2}\\right]_1^b = \\frac{\\pi}{4} - \\frac{1}{2}\\arctan\\left(\\frac{1}{2}\\right)$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\int_3^{\\infty} \\frac{1}{(x-2)^{3/2}}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[-\\frac{2}{\\sqrt{x-2}}\\right]_3^b = 0 - (-2) = 2$ ⇒ **Hội tụ** (bằng $2$)."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\int_0^{\\infty} \\frac{1}{\\sqrt[4]{1+x}}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[\\frac{4}{3}(1+x)^{3/4}\\right]_0^b = +\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\int_0^{\\infty} \\frac{x}{(x^2+1)^3}\\,dx$",
+          "solution": "Đặt $u = x^2 + 1 \\implies du = 2x\\,dx$: $\\frac{1}{2}\\lim_{b\\to\\infty}\\left[-\\frac{1}{2u^2}\\right]_1^{b^2+1} = \\frac{1}{4}$ ⇒ **Hội tụ** (bằng $\\frac{1}{4}$)."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\int_{-\\infty}^{-3} \\frac{1}{4-x^2}\\,dx$",
+          "solution": "Phân thức $\\frac{1}{4-x^2} = \\frac{1}{4}\\left(\\frac{1}{2+x} + \\frac{1}{2-x}\\right)$: $\\lim_{a\\to -\\infty}\\left[\\frac{1}{4}\\ln\\left|\\frac{2+x}{2-x}\\right|\\right]_a^{-3} = \\frac{1}{4}\\ln\\left(\\frac{1}{5}\\right) - 0 = -\\frac{1}{4}\\ln 5$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\int_1^{\\infty} \\frac{x^2+x+1}{x^4}\\,dx$",
+          "solution": "$\\int_1^{\\infty}\\left(x^{-2} + x^{-3} + x^{-4}\\right)dx = \\lim_{b\\to\\infty}\\left[-\\frac{1}{x} - \\frac{1}{2x^2} - \\frac{1}{3x^3}\\right]_1^b = 1 + \\frac{1}{2} + \\frac{1}{3} = \\frac{11}{6}$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\int_1^{\\infty} \\frac{x}{\\sqrt{x^2-1}}\\,dx$",
+          "solution": "Tách tại $c = 2$ (vì $x=1$ cũng là điểm kỳ dị): trên $[2, \\infty)$, $\\lim_{b\\to\\infty}\\big[\\sqrt{x^2-1}\\big]_2^b = +\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$\\int_0^{\\infty} \\frac{e^x}{(1+e^x)^2}\\,dx$",
+          "solution": "Đặt $u = 1 + e^x \\implies du = e^x\\,dx$: $\\lim_{b\\to\\infty}\\left[-\\frac{1}{1+e^x}\\right]_0^b = 0 - \\left(-\\frac{1}{2}\\right) = \\frac{1}{2}$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$\\int_{-\\infty}^{\\infty} \\frac{1-x^2}{x^3}\\,dx$",
+          "solution": "Suy rộng tại $-\\infty$, $0$ và $+\\infty$. Xét riêng nhánh $[1, \\infty)$: $\\int_1^b \\left(x^{-3} - x^{-1}\\right)dx = \\left[-\\frac{1}{2x^2} - \\ln x\\right]_1^b \\to -\\infty$ ⇒ **Phân kỳ** (tuyệt đối không gán bằng $0$ dù hàm lẻ!)."
+        },
+        {
+          "id": "sub-o",
+          "label": "(o)",
+          "prompt": "$\\int_{-\\infty}^{\\infty} x e^{-x^2}\\,dx$",
+          "solution": "Tách tại $0$: $\\int_0^{\\infty} x e^{-x^2}\\,dx = \\lim_{b\\to\\infty}\\left[-\\frac{1}{2}e^{-x^2}\\right]_0^b = \\frac{1}{2}$ (hội tụ); $\\int_{-\\infty}^0 x e^{-x^2}\\,dx = -\\frac{1}{2}$ (hội tụ) ⇒ Tổng bằng $-\\frac{1}{2} + \\frac{1}{2} = 0$ ⇒ **Hội tụ** (bằng $0$)."
+        },
+        {
+          "id": "sub-p",
+          "label": "(p)",
+          "prompt": "$\\int_0^{\\infty} \\frac{x}{x^2+1}\\,dx$",
+          "solution": "$\\lim_{b\\to\\infty}\\left[\\frac{1}{2}\\ln(x^2+1)\\right]_0^b = +\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-q",
+          "label": "(q)",
+          "prompt": "$\\int_0^{\\infty} \\cos 2t\\,dt$",
+          "solution": "$\\lim_{b\\to\\infty}\\frac{\\sin(2b)}{2}$ không tồn tại (dao động trong $[-\\frac{1}{2}, \\frac{1}{2}]$) ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-r",
+          "label": "(r)",
+          "prompt": "$\\int_1^{\\infty} \\frac{e^{-1/x}}{x^2}\\,dx$",
+          "solution": "Đặt $u = -\\frac{1}{x} \\implies du = \\frac{dx}{x^2}$: $\\lim_{b\\to\\infty}\\left[e^{-1/x}\\right]_1^b = e^0 - e^{-1} = 1 - e^{-1}$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-s",
+          "label": "(s)",
+          "prompt": "$\\int_0^{\\pi} \\sin^2\\alpha\\,d\\alpha$",
+          "solution": "Tích phân xác định thông thường (không suy rộng): $\\int_0^{\\pi}\\frac{1-\\cos 2\\alpha}{2}\\,d\\alpha = \\frac{\\pi}{2}$ ⇒ **Hội tụ** (bằng $\\frac{\\pi}{2}$)."
+        },
+        {
+          "id": "sub-t",
+          "label": "(t)",
+          "prompt": "$\\int_0^{\\pi} \\sin\\theta\\,e^{\\cos\\theta}\\,d\\theta$",
+          "solution": "Tích phân xác định thông thường (đặt $u = \\cos\\theta$): $\\big[-e^{\\cos\\theta}\\big]_0^{\\pi} = e - e^{-1}$ ⇒ **Hội tụ** (bằng $e - e^{-1}$)."
+        },
+        {
+          "id": "sub-u",
+          "label": "(u)",
+          "prompt": "$\\int_1^{\\infty} \\frac{1}{x^2+x}\\,dx$",
+          "solution": "$\\frac{1}{x(x+1)} = \\frac{1}{x} - \\frac{1}{x+1}$: $\\lim_{b\\to\\infty}\\left[\\ln\\frac{x}{x+1}\\right]_1^b = 0 - \\ln\\left(\\frac{1}{2}\\right) = \\ln 2$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-v",
+          "label": "(v)",
+          "prompt": "$\\int_2^{\\infty} \\frac{dv}{v^2+2v-3}$",
+          "solution": "$\\frac{1}{(v+3)(v-1)} = \\frac{1}{4}\\left(\\frac{1}{v-1} - \\frac{1}{v+3}\\right)$: $\\lim_{b\\to\\infty}\\left[\\frac{1}{4}\\ln\\frac{v-1}{v+3}\\right]_2^b = 0 - \\frac{1}{4}\\ln\\left(\\frac{1}{5}\\right) = \\frac{1}{4}\\ln 5$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-w",
+          "label": "(w)",
+          "prompt": "$\\int_{-\\infty}^{\\infty} z e^{z^2}\\,dz$",
+          "solution": "Tách tại $0$: $\\int_0^{\\infty} z e^{z^2}\\,dz = \\lim_{b\\to\\infty}\\frac{1}{2}\\big(e^{b^2} - 1\\big) = +\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-x",
+          "label": "(x)",
+          "prompt": "$\\int_2^{\\infty} y e^{-3y}\\,dy$",
+          "solution": "Từng phần ($u = y,\\, dv = e^{-3y}dy$): $\\lim_{b\\to\\infty}\\left[-\\frac{y}{3}e^{-3y} - \\frac{1}{9}e^{-3y}\\right]_2^b = \\left(\\frac{2}{3} + \\frac{1}{9}\\right)e^{-6} = \\frac{7}{9}e^{-6}$ ⇒ **Hội tụ**."
+        },
+        {
+          "id": "sub-y",
+          "label": "(y)",
+          "prompt": "$\\int_1^{\\infty} \\frac{\\ln x}{x}\\,dx$",
+          "solution": "Đặt $u = \\ln x \\implies du = \\frac{dx}{x}$: $\\lim_{b\\to\\infty}\\left[\\frac{(\\ln x)^2}{2}\\right]_1^b = +\\infty$ ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-z",
+          "label": "(z)",
+          "prompt": "$\\int_0^{\\infty} \\frac{\\ln x}{x^2}\\,dx$",
+          "solution": "Tách tại $1$ (vì $x=0$ là điểm kỳ dị Loại II): nhánh $[1, \\infty)$ từng phần được $\\lim_{b\\to\\infty}\\left[-\\frac{\\ln x + 1}{x}\\right]_1^b = 1$ (hội tụ), nhưng nhánh $(0, 1]$ cho $\\lim_{a\\to 0^+}\\left(-1 + \\frac{\\ln a + 1}{a}\\right) = -\\infty$ ⇒ **Phân kỳ**."
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex3",
@@ -240,7 +825,58 @@
         "p-integral"
       ],
       "relatedLessonId": "06-improper-integrals",
-      "relatedSectionId": "sec-7-6-comparison-test"
+      "relatedSectionId": "sec-7-6-comparison-test",
+      "stem": "Sử dụng **Định lý So sánh** để xác định xem các tích phân sau là hội tụ hay phân kỳ:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int_0^{\\infty} \\frac{x}{x^3 + 1}\\,dx$",
+          "solution": "Hội tụ:** Tách $\\int_0^1$ (liên tục, hữu hạn) và $\\int_1^{\\infty}$. Với $x \\ge 1$: $0 \\le \\frac{x}{x^3+1} < \\frac{x}{x^3} = \\frac{1}{x^2}$. Vì $\\int_1^{\\infty}\\frac{dx}{x^2}$ hội tụ ($p=2>1$) nên tích phân **hội tụ**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int_1^{\\infty} \\frac{1 + \\sin^2 x}{\\sqrt{x}}\\,dx$",
+          "solution": "Phân kỳ:** Với $x \\ge 1$: $\\sin^2 x \\ge 0 \\implies \\frac{1 + \\sin^2 x}{\\sqrt{x}} \\ge \\frac{1}{\\sqrt{x}} > 0$. Vì $\\int_1^{\\infty}\\frac{dx}{x^{1/2}}$ phân kỳ ($p = \\frac{1}{2} \\le 1$) nên tích phân **phân kỳ**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_2^{\\infty} \\frac{1}{x - \\ln x}\\,dx$",
+          "solution": "Phân kỳ:** Với $x \\ge 2$: $\\ln x > 0 \\implies 0 < x - \\ln x < x \\implies \\frac{1}{x - \\ln x} > \\frac{1}{x}$. Vì $\\int_2^{\\infty}\\frac{dx}{x}$ phân kỳ ($p = 1$) nên tích phân **phân kỳ**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int_0^{\\infty} \\frac{\\arctan x}{2 + e^x}\\,dx$",
+          "solution": "Hội tụ:** Với $x \\ge 0$: $0 \\le \\arctan x < \\frac{\\pi}{2}$ và $2 + e^x > e^x \\implies 0 \\le \\frac{\\arctan x}{2 + e^x} < \\frac{\\pi}{2}e^{-x}$. Vì $\\int_0^{\\infty}\\frac{\\pi}{2}e^{-x}\\,dx = \\frac{\\pi}{2}$ hội tụ nên tích phân **hội tụ**."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\int_1^{\\infty} \\frac{x + 1}{\\sqrt{x^4 - x}}\\,dx$",
+          "solution": "Phân kỳ:** Tách tại $c = 2$ (lưu ý $x = 1$ cũng là điểm kỳ dị Loại II). Với $x \\ge 2$: $\\frac{x + 1}{\\sqrt{x^4 - x}} > \\frac{x}{\\sqrt{x^4}} = \\frac{1}{x} > 0$. Vì $\\int_2^{\\infty}\\frac{dx}{x}$ phân kỳ nên tích phân **phân kỳ**."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\int_1^{\\infty} \\frac{2 + \\cos x}{\\sqrt{x^4 + x^2}}\\,dx$",
+          "solution": "Hội tụ:** Với $x \\ge 1$: $0 < 2 + \\cos x \\le 3$ và $\\sqrt{x^4 + x^2} > \\sqrt{x^4} = x^2 \\implies 0 < \\frac{2 + \\cos x}{\\sqrt{x^4 + x^2}} < \\frac{3}{x^2}$. Vì $\\int_1^{\\infty}\\frac{3}{x^2}\\,dx = 3$ hội tụ nên tích phân **hội tụ**."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\int_0^1 \\frac{\\sec^2 x}{x\\sqrt{x}}\\,dx$",
+          "solution": "Phân kỳ:** Với $x \\in (0, 1]$: $\\cos x \\in (0, 1] \\implies \\sec^2 x = \\frac{1}{\\cos^2 x} \\ge 1 \\implies \\frac{\\sec^2 x}{x\\sqrt{x}} \\ge \\frac{1}{x^{3/2}} > 0$. Vì $\\int_0^1\\frac{dx}{x^{3/2}}$ phân kỳ (Loại II, $p = \\frac{3}{2} \\ge 1$) nên tích phân **phân kỳ**."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\int_0^{\\pi} \\frac{\\sin^2 x}{\\sqrt{x}}\\,dx$",
+          "solution": "Hội tụ:** Với $x \\in (0, \\pi]$: $0 \\le \\sin^2 x \\le 1 \\implies 0 \\le \\frac{\\sin^2 x}{\\sqrt{x}} \\le \\frac{1}{\\sqrt{x}}$. Vì $\\int_0^{\\pi}\\frac{dx}{\\sqrt{x}} = 2\\sqrt{\\pi}$ hội tụ (Loại II, $p = \\frac{1}{2} < 1$) nên tích phân **hội tụ**."
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex4",
@@ -260,7 +896,34 @@
         "trig-substitution"
       ],
       "relatedLessonId": "06-improper-integrals",
-      "relatedSectionId": "sec-7-6-type1-type2"
+      "relatedSectionId": "sec-7-6-type1-type2",
+      "stem": "Tách mỗi tích phân thành tổng của một tích phân suy rộng Loại II và một tích phân suy rộng Loại I tại một điểm trung gian $c > a$, rồi tính giá trị nếu chúng hội tụ:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\int_0^{\\infty} \\frac{1}{x^2}\\,dx$",
+          "solution": "Phân kỳ:** Tách tại $c = 1$: nhánh Loại II $\\int_0^1 \\frac{dx}{x^2} = \\lim_{a\\to 0^+}\\left(\\frac{1}{a} - 1\\right) = +\\infty$ phân kỳ (dù nhánh $\\int_1^{\\infty}\\frac{dx}{x^2} = 1$ hội tụ) ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\int_0^{\\infty} \\frac{1}{\\sqrt{x}}\\,dx$",
+          "solution": "Phân kỳ:** Tách tại $c = 1$: nhánh Loại I $\\int_1^{\\infty} \\frac{dx}{\\sqrt{x}} = \\lim_{b\\to\\infty}\\big(2\\sqrt{b} - 2\\big) = +\\infty$ phân kỳ (dù nhánh $\\int_0^1\\frac{dx}{\\sqrt{x}} = 2$ hội tụ) ⇒ **Phân kỳ**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\int_0^{\\infty} \\frac{1}{\\sqrt{x}(1+x)}\\,dx$",
+          "solution": "Hội tụ (bằng $\\pi$):** Tách tại $c = 1$ và đặt $u = \\sqrt{x} \\implies \\frac{dx}{\\sqrt{x}} = 2\\,du$:\n  - $\\int_0^1 \\frac{dx}{\\sqrt{x}(1+x)} = \\lim_{a\\to 0^+}\\big[2\\arctan\\sqrt{x}\\big]_a^1 = 2\\cdot\\frac{\\pi}{4} - 0 = \\frac{\\pi}{2}$.\n  - $\\int_1^{\\infty} \\frac{dx}{\\sqrt{x}(1+x)} = \\lim_{b\\to\\infty}\\big[2\\arctan\\sqrt{x}\\big]_1^b = 2\\cdot\\frac{\\pi}{2} - \\frac{\\pi}{2} = \\frac{\\pi}{2}$.\n  - Tổng: $\\frac{\\pi}{2} + \\frac{\\pi}{2} = \\pi$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\int_2^{\\infty} \\frac{1}{x\\sqrt{x^2-4}}\\,dx$",
+          "solution": "Hội tụ (bằng $\\frac{\\pi}{4}$):** Tách tại $c = 4$, dùng nguyên hàm $\\int\\frac{dx}{x\\sqrt{x^2-4}} = \\frac{1}{2}\\operatorname{arcsec}\\left(\\frac{x}{2}\\right) + C$ (đặt $x = 2\\sec\\theta$):\n  - $\\int_2^4 \\frac{dx}{x\\sqrt{x^2-4}} = \\lim_{a\\to 2^+}\\left[\\frac{1}{2}\\operatorname{arcsec}\\frac{x}{2}\\right]_a^4 = \\frac{1}{2}\\cdot\\frac{\\pi}{3} - 0 = \\frac{\\pi}{6}$.\n  - $\\int_4^{\\infty} \\frac{dx}{x\\sqrt{x^2-4}} = \\lim_{b\\to\\infty}\\left[\\frac{1}{2}\\operatorname{arcsec}\\frac{x}{2}\\right]_4^b = \\frac{1}{2}\\cdot\\frac{\\pi}{2} - \\frac{\\pi}{6} = \\frac{\\pi}{12}$.\n  - Tổng: $\\frac{\\pi}{6} + \\frac{\\pi}{12} = \\frac{\\pi}{4}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex5",
@@ -300,7 +963,58 @@
         "hyperbolic-identities"
       ],
       "relatedLessonId": "05-strategy-numerical-integration",
-      "relatedSectionId": "sec-7-5-strategy-table"
+      "relatedSectionId": "sec-7-5-strategy-table",
+      "stem": "Tính độ dài các đường cong sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$y = \\frac{2}{3}x^{3/2},\\quad 0 \\le x \\le 2$",
+          "solution": "$y' = \\sqrt{x} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + x}$:\n$$L = \\int_0^2 \\sqrt{1 + x}\\,dx = \\left[\\frac{2}{3}(1 + x)^{3/2}\\right]_0^2 = 2\\sqrt{3} - \\frac{2}{3}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$y = (x + 4)^{3/2},\\quad 0 \\le x \\le 4$",
+          "solution": "$y' = \\frac{3}{2}\\sqrt{x + 4} \\implies 1 + (y')^2 = \\frac{9}{4}x + 10$:\n$$L = \\int_0^4 \\sqrt{\\frac{9}{4}x + 10}\\,dx = \\frac{8}{27}\\left[\\left(\\frac{9}{4}x + 10\\right)^{3/2}\\right]_0^4 = \\frac{8}{27}\\big(19\\sqrt{19} - 10\\sqrt{10}\\big).$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$y = \\frac{2}{3}(1 + x^2)^{3/2},\\quad 0 \\le x \\le 1$",
+          "solution": "$y' = 2x\\sqrt{1 + x^2} \\implies 1 + (y')^2 = 1 + 4x^2 + 4x^4 = (1 + 2x^2)^2$:\n$$L = \\int_0^1 (1 + 2x^2)\\,dx = \\left[x + \\frac{2}{3}x^3\\right]_0^1 = \\frac{5}{3}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$36y^2 = (x^2 - 4)^3,\\quad 2 \\le x \\le 3,\\ y \\ge 0$",
+          "solution": "Vì $y \\ge 0$, rút $y = \\frac{1}{6}(x^2 - 4)^{3/2} \\implies y' = \\frac{1}{2}x\\sqrt{x^2 - 4}$. Ta có $1 + (y')^2 = \\frac{1}{4}x^4 - x^2 + 1 = \\left(\\frac{x^2}{2} - 1\\right)^2$. Trên $[2, 3]$, $\\frac{x^2}{2} - 1 \\ge 1 > 0$:\n$$L = \\int_2^3 \\left(\\frac{x^2}{2} - 1\\right)dx = \\left[\\frac{x^3}{6} - x\\right]_2^3 = \\left(\\frac{9}{2} - 3\\right) - \\left(\\frac{4}{3} - 2\\right) = \\frac{13}{6}.$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$y = \\frac{x^3}{3} + \\frac{1}{4x},\\quad 1 \\le x \\le 2$",
+          "solution": "$y' = x^2 - \\frac{1}{4x^2} \\implies \\sqrt{1 + (y')^2} = x^2 + \\frac{1}{4x^2}$:\n$$L = \\int_1^2 \\left(x^2 + \\frac{1}{4x^2}\\right)dx = \\left[\\frac{x^3}{3} - \\frac{1}{4x}\\right]_1^2 = \\frac{7}{3} + \\frac{1}{8} = \\frac{59}{24}.$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$x = \\frac{y^4}{8} + \\frac{1}{4y^2},\\quad 1 \\le y \\le 2$ *(phiếu gốc in nhầm biến trái là $y$)*",
+          "solution": "*Lưu ý lỗi đánh máy đề gốc:* phương trình chuẩn là $x = \\frac{y^4}{8} + \\frac{1}{4y^2}$. Tính $x'(y) = \\frac{y^3}{2} - \\frac{1}{2y^3} \\implies \\sqrt{1 + (x')^2} = \\frac{y^3}{2} + \\frac{1}{2y^3}$:\n$$L = \\int_1^2 \\left(\\frac{y^3}{2} + \\frac{1}{2y^3}\\right)dy = \\left[\\frac{y^4}{8} - \\frac{1}{4y^2}\\right]_1^2 = \\frac{31}{16} + \\frac{2}{16} = \\frac{33}{16}.$$"
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$y = \\frac{1}{2}\\ln(\\sin 2x),\\quad \\frac{\\pi}{8} \\le x \\le \\frac{\\pi}{6}$",
+          "solution": "$y' = \\cot(2x) \\implies \\sqrt{1 + \\cot^2(2x)} = \\csc(2x)$ (dương trên $[\\frac{\\pi}{8}, \\frac{\\pi}{6}]$):\n$$L = \\int_{\\pi/8}^{\\pi/6} \\csc(2x)\\,dx = \\frac{1}{2}\\Big[\\ln|\\csc(2x) - \\cot(2x)|\\Big]_{\\pi/8}^{\\pi/6} = \\frac{1}{2}\\ln\\left(\\frac{1/\\sqrt{3}}{\\sqrt{2}-1}\\right) = \\frac{1}{2}\\ln\\left(\\frac{\\sqrt{2}+1}{\\sqrt{3}}\\right).$$"
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$y = \\ln(\\cos x),\\quad 0 \\le x \\le \\frac{\\pi}{3}$",
+          "solution": "$y' = -\\tan x \\implies \\sqrt{1 + \\tan^2 x} = \\sec x$ (dương trên $[0, \\frac{\\pi}{3}]$):\n$$L = \\int_0^{\\pi/3} \\sec x\\,dx = \\Big[\\ln|\\sec x + \\tan x|\\Big]_0^{\\pi/3} = \\ln(2 + \\sqrt{3}).$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex7",
@@ -320,7 +1034,34 @@
         "numerical-integration"
       ],
       "relatedLessonId": "05-strategy-numerical-integration",
-      "relatedSectionId": "sec-7-5-strategy-table"
+      "relatedSectionId": "sec-7-5-strategy-table",
+      "stem": "Một sợi dây đồng nhất treo giữa hai điểm tạo thành đường cong **catenary** $y = a\\cosh\\left(\\frac{x}{a}\\right)$ ($a > 0$):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm độ dài cung $L$ của đường catenary trên đoạn $[c, d]$.",
+          "solution": "Ta có $y' = \\sinh\\left(\\frac{x}{a}\\right) \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\sinh^2\\left(\\frac{x}{a}\\right)} = \\cosh\\left(\\frac{x}{a}\\right) > 0$:\n$$L = \\int_c^d \\cosh\\left(\\frac{x}{a}\\right)dx = \\left[a\\sinh\\left(\\frac{x}{a}\\right)\\right]_c^d = a\\left[\\sinh\\left(\\frac{d}{a}\\right) - \\sinh\\left(\\frac{c}{a}\\right)\\right].$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chứng minh rằng trên bất kỳ đoạn $[c, d]$ nào, tỉ số giữa diện tích dưới đường catenary và độ dài cung của nó luôn bằng $a$.",
+          "solution": "Diện tích dưới đường cong trên $[c, d]$ (do $y > 0$):\n$$S = \\int_c^d a\\cosh\\left(\\frac{x}{a}\\right)dx = a^2\\left[\\sinh\\left(\\frac{d}{a}\\right) - \\sinh\\left(\\frac{c}{a}\\right)\\right] = aL \\implies \\frac{S}{L} = a.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Dây điện thoại treo giữa hai cột $x = -25$ và $x = 25$ có phương trình $y = c + a\\cosh\\left(\\frac{x}{a}\\right)$. Biết chiều dài dây là $51\\text{ ft}$ và điểm thấp nhất cao $20\\text{ ft}$ so với mặt đất. Tìm chiều cao gắn dây lên mỗi cột.",
+          "solution": "Điểm thấp nhất tại $x = 0$: $y(0) = c + a = 20 \\implies c = 20 - a$. Chiều dài dây trên $[-25, 25]$:\n$$L = 2a\\sinh\\left(\\frac{25}{a}\\right) = 51.$$\nGiải số phương trình $2a\\sinh\\left(\\frac{25}{a}\\right) = 51$ (ví dụ bằng phương pháp chia đôi) thu được $a \\approx 72.3843\\text{ ft}$. Do đó chiều cao gắn dây ở mỗi cột $x = \\pm 25$ là:\n$$y(25) = 20 - a + a\\cosh\\left(\\frac{25}{a}\\right) = 20 + a\\left[\\cosh\\left(\\frac{25}{a}\\right) - 1\\right] \\approx 24.36\\text{ ft}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Vòm Gateway Arch (St. Louis) có đường cong trung tâm $y = 211.49 - 20.96\\cosh(0.03291765x)$ ($x, y$ tính bằng mét, $|x| \\le 91.20$). Lập tích phân độ dài cung và ước lượng giá trị làm tròn đến mét gần nhất.",
+          "solution": "Tính đạo hàm $y' = -20.96 \\times 0.03291765\\,\\sinh(0.03291765x) \\approx -0.68995394\\,\\sinh(0.03291765x)$. Do tính đối xứng chẵn:\n$$L = 2\\int_0^{91.20} \\sqrt{1 + \\big(0.68995394\\,\\sinh(0.03291765x)\\big)^2}\\,dx.$$\nÁp dụng quy tắc Simpson tính gần đúng thu được $L \\approx 451.14\\text{ m} \\approx \\mathbf{451\\text{ m}}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex8",
@@ -340,7 +1081,46 @@
         "trig-substitution"
       ],
       "relatedLessonId": "05-strategy-numerical-integration",
-      "relatedSectionId": "sec-7-5-strategy-table"
+      "relatedSectionId": "sec-7-5-strategy-table",
+      "stem": "Tìm diện tích mặt tròn xoay thu được khi quay mỗi đường cong sau quanh trục hoành ($Ox$):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$y = x^3,\\quad 0 \\le x \\le 2$",
+          "solution": "$y' = 3x^2$. Đặt $u = 1 + 9x^4 \\implies du = 36x^3\\,dx$ ($x = 0 \\to u = 1;\\ x = 2 \\to u = 145$):\n$$S = 2\\pi\\int_0^2 x^3\\sqrt{1 + 9x^4}\\,dx = \\frac{\\pi}{18}\\int_1^{145} u^{1/2}\\,du = \\frac{\\pi}{27}\\big(145\\sqrt{145} - 1\\big).$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$y = \\sqrt{5 - x},\\quad 3 \\le x \\le 5$",
+          "solution": "$y' = -\\frac{1}{2\\sqrt{5-x}} \\implies y\\sqrt{1 + (y')^2} = \\sqrt{5 - x + \\frac{1}{4}} = \\sqrt{\\frac{21}{4} - x}$:\n$$S = 2\\pi\\int_3^5 \\sqrt{\\frac{21}{4} - x}\\,dx = 2\\pi\\left[-\\frac{2}{3}\\left(\\frac{21}{4} - x\\right)^{3/2}\\right]_3^5 = \\frac{4\\pi}{3}\\left(\\frac{27}{8} - \\frac{1}{8}\\right) = \\frac{13\\pi}{3}.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$y^2 = x + 1,\\quad 0 \\le x \\le 3$",
+          "solution": "Lấy nhánh trên $y = \\sqrt{x + 1}$ (quay quanh $Ox$ tạo cùng mặt tròn xoay): $y\\sqrt{1 + (y')^2} = \\sqrt{x + 1 + \\frac{1}{4}} = \\sqrt{x + \\frac{5}{4}}$:\n$$S = 2\\pi\\int_0^3 \\sqrt{x + \\frac{5}{4}}\\,dx = \\frac{4\\pi}{3}\\left[\\left(x + \\frac{5}{4}\\right)^{3/2}\\right]_0^3 = \\frac{\\pi}{6}\\big(17\\sqrt{17} - 5\\sqrt{5}\\big).$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$y = \\sqrt{1 + e^x},\\quad 0 \\le x \\le 1$",
+          "solution": "$y' = \\frac{e^x}{2\\sqrt{1+e^x}} \\implies y\\sqrt{1 + (y')^2} = \\sqrt{1 + e^x + \\frac{e^{2x}}{4}} = 1 + \\frac{e^x}{2}$:\n$$S = 2\\pi\\int_0^1 \\left(1 + \\frac{e^x}{2}\\right)dx = 2\\pi\\left[x + \\frac{e^x}{2}\\right]_0^1 = \\pi(e + 1).$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$y = \\cos\\left(\\frac{1}{2}x\\right),\\quad 0 \\le x \\le \\pi$",
+          "solution": "$y' = -\\frac{1}{2}\\sin\\left(\\frac{x}{2}\\right)$. Đặt $u = \\frac{1}{2}\\sin\\left(\\frac{x}{2}\\right) \\implies \\cos\\left(\\frac{x}{2}\\right)dx = 4\\,du$ ($u \\in [0, \\frac{1}{2}]$):\n$$S = 8\\pi\\int_0^{1/2}\\sqrt{1 + u^2}\\,du = 4\\pi\\left[u\\sqrt{1+u^2} + \\ln\\big(u + \\sqrt{1+u^2}\\big)\\right]_0^{1/2} = \\pi\\sqrt{5} + 4\\pi\\ln\\left(\\frac{1 + \\sqrt{5}}{2}\\right).$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$y = \\frac{x^3}{6} + \\frac{1}{2x},\\quad \\frac{1}{2} \\le x \\le 1$",
+          "solution": "$y' = \\frac{x^2}{2} - \\frac{1}{2x^2} \\implies \\sqrt{1 + (y')^2} = \\frac{x^2}{2} + \\frac{1}{2x^2}$. Nhân vào:\n$$y\\sqrt{1 + (y')^2} = \\left(\\frac{x^3}{6} + \\frac{1}{2x}\\right)\\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right) = \\frac{x^5}{12} + \\frac{x}{3} + \\frac{1}{4x^3}$$\n$$S = 2\\pi\\left[\\frac{x^6}{72} + \\frac{x^2}{6} - \\frac{1}{8x^2}\\right]_{1/2}^1 = 2\\pi\\cdot\\frac{263}{512} = \\frac{263\\pi}{256}.$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch7-2-ex9",

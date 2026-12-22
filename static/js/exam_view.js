@@ -595,7 +595,7 @@ export async function renderExamRoom(
                 </div>
                 ${
                   q.relatedLessonId
-                    ? `<a class="btn btn-ghost btn-xs" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(q.relatedLessonId)}?section=${encodeURIComponent(q.relatedSectionId || "")}">${icon("book")} Xem lý thuyết</a>`
+                    ? `<a class="btn btn-ghost btn-xs" data-theory-ref="1" data-course-id="${escapeHtml(courseId)}" data-lesson-id="${escapeHtml(q.relatedLessonId)}" data-section-id="${escapeHtml(q.relatedSectionId || "")}" href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(q.relatedLessonId)}?section=${encodeURIComponent(q.relatedSectionId || "")}">${icon("book")} Xem lý thuyết</a>`
                     : ""
                 }
               </div>

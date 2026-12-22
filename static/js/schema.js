@@ -97,6 +97,19 @@ export function normalizeExercise(ex, fallback = {}) {
     chapterId: String(obj.chapterId || fallback.chapterId || "").trim(),
     title: String(obj.title || "Bài tập").trim(),
     problem: String(obj.problem || ""),
+    stem: String(obj.stem || ""),
+    subQuestions: Array.isArray(obj.subQuestions)
+      ? obj.subQuestions
+          .filter((sq) => sq && typeof sq === "object")
+          .map((sq, idx) => ({
+            id: String(sq.id || `sub-${idx + 1}`).trim(),
+            label: String(sq.label || `(${String.fromCharCode(97 + idx)})`).trim(),
+            prompt: String(sq.prompt || "").trim(),
+            hint: String(sq.hint || "").trim(),
+            solution: String(sq.solution || "").trim(),
+          }))
+          .filter((sq) => sq.prompt && sq.solution)
+      : [],
     hint: String(obj.hint || ""),
     solution: String(obj.solution || ""),
     isCompleted: Boolean(obj.isCompleted),

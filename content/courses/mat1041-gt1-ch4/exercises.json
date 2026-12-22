@@ -18,7 +18,88 @@
         "Điểm tới hạn"
       ],
       "relatedLessonId": "01-extrema-closed-interval",
-      "relatedSectionId": "sec-4-1-closed-interval"
+      "relatedSectionId": "sec-4-1-closed-interval",
+      "stem": "Tìm cực trị toàn cục của các hàm số trên các khoảng đóng cho trước:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = 12 + 4x - x^2$, $[0, 5]$",
+          "solution": "$f'(x) = 4 - 2x = 0 \\Rightarrow x = 2 \\in (0, 5)$. Có $f(0) = 12, f(2) = 16, f(5) = 7$.\n  $\\implies \\max = 16$ tại $x=2$, $\\min = 7$ tại $x=5$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = 5 + 54x - 2x^3$, $[0, 4]$",
+          "solution": "$f'(x) = 54 - 6x^2 = 0 \\Rightarrow x = 3 \\in (0, 4)$ ($-3 \\notin [0,4]$). Có $f(0) = 5, f(3) = 113, f(4) = 93$.\n  $\\implies \\max = 113$ tại $x=3$, $\\min = 5$ tại $x=0$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = 2x^3 - 3x^2 - 12x + 1$, $[-2, 3]$",
+          "solution": "$f'(x) = 6(x^2 - x - 2) = 0 \\Rightarrow x = -1, 2 \\in (-2, 3)$. Có $f(-2) = -3, f(-1) = 8, f(2) = -19, f(3) = -8$.\n  $\\implies \\max = 8$ tại $x=-1$, $\\min = -19$ tại $x=2$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = x^3 - 6x^2 + 5$, $[-3, 5]$",
+          "solution": "$f'(x) = 3x(x - 4) = 0 \\Rightarrow x = 0, 4 \\in (-3, 5)$. Có $f(-3) = -76, f(0) = 5, f(4) = -27, f(5) = -20$.\n  $\\implies \\max = 5$ tại $x=0$, $\\min = -76$ tại $x=-3$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f(x) = 3x^4 - 4x^3 - 12x^2 + 1$, $[-2, 3]$",
+          "solution": "$f'(x) = 12x(x^2 - x - 2) = 0 \\Rightarrow x = -1, 0, 2 \\in (-2, 3)$. Có $f(-2) = 33, f(-1) = -4, f(0) = 1, f(2) = -31, f(3) = 28$.\n  $\\implies \\max = 33$ tại $x=-2$, $\\min = -31$ tại $x=2$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(t) = (t^2 - 4)^3$, $[-2, 3]$",
+          "solution": "$f'(t) = 6t(t^2 - 4)^2 = 0 \\Rightarrow t = 0 \\in (-2, 3)$ (còn $\\pm 2$ là biên hoặc ngoài khoảng mở). Có $f(-2) = 0, f(0) = -64, f(3) = 125$.\n  $\\implies \\max = 125$ tại $t=3$, $\\min = -64$ tại $t=0$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f(x) = x + \\frac{1}{x}$, $[0.2, 4]$",
+          "solution": "$f'(x) = 1 - x^{-2} = 0 \\Rightarrow x = 1 \\in (0.2, 4)$. Có $f(0.2) = 5.2, f(1) = 2, f(4) = 4.25$.\n  $\\implies \\max = 5.2$ tại $x=0.2$, $\\min = 2$ tại $x=1$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$f(x) = \\frac{x}{x^2 - x + 1}$, $[0, 3]$",
+          "solution": "$f'(x) = \\frac{1 - x^2}{(x^2 - x + 1)^2} = 0 \\Rightarrow x = 1 \\in (0, 3)$. Có $f(0) = 0, f(1) = 1, f(3) = \\frac{3}{7}$.\n  $\\implies \\max = 1$ tại $x=1$, $\\min = 0$ tại $x=0$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$f(t) = t - \\sqrt[3]{t}$, $[-1, 4]$",
+          "solution": "$f'(t) = 1 - \\frac{1}{3}t^{-2/3}$. Điểm tới hạn trong $(-1, 4)$ là $t = 0$ (không khả vi) và $t = \\pm 3^{-3/2}$. Có $f(-1) = 0, f(-3^{-3/2}) = \\frac{2}{3\\sqrt{3}}, f(0) = 0, f(3^{-3/2}) = -\\frac{2}{3\\sqrt{3}}, f(4) = 4 - \\sqrt[3]{4} \\approx 2.4126$.\n  $\\implies \\max = 4 - \\sqrt[3]{4}$ tại $t=4$, $\\min = -\\frac{2}{3\\sqrt{3}}$ tại $t = \\frac{1}{3\\sqrt{3}}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$f(x) = \\frac{e^x}{1 + x^2}$, $[0, 3]$",
+          "solution": "$f'(x) = \\frac{e^x(1+x^2) - 2xe^x}{(1+x^2)^2} = \\frac{e^x(x-1)^2}{(1+x^2)^2} \\ge 0$ trên $[0, 3]$ (dừng tại $x=1$ nhưng không đổi dấu, luôn tăng). Có $f(0) = 1, f(3) = \\frac{e^3}{10}$.\n  $\\implies \\max = \\frac{e^3}{10}$ tại $x=3$, $\\min = 1$ tại $x=0$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$f(t) = 2\\cos t + \\sin 2t$, $[0, \\pi/2]$",
+          "solution": "$f'(t) = -2\\sin t + 2\\cos 2t = -2\\sin t + 2(1 - 2\\sin^2 t) = -2(2\\sin t - 1)(\\sin t + 1) = 0$. Trên $(0, \\pi/2)$ có $\\sin t = \\frac{1}{2} \\Rightarrow t = \\frac{\\pi}{6}$. Có $f(0) = 2, f(\\pi/6) = \\frac{3\\sqrt{3}}{2} \\approx 2.598, f(\\pi/2) = 0$.\n  $\\implies \\max = \\frac{3\\sqrt{3}}{2}$ tại $t = \\frac{\\pi}{6}$, $\\min = 0$ tại $t = \\frac{\\pi}{2}$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$f(\\theta) = 1 + \\cos^2\\theta$, $[\\pi/4, \\pi]$",
+          "solution": "$f'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta = 0 \\Rightarrow \\theta = \\frac{\\pi}{2} \\in (\\pi/4, \\pi)$. Có $f(\\pi/4) = 1.5, f(\\pi/2) = 1, f(\\pi) = 2$.\n  $\\implies \\max = 2$ tại $\\theta=\\pi$, $\\min = 1$ tại $\\theta=\\frac{\\pi}{2}$."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$f(x) = x^{-2}\\ln x$, $\\left[\\frac{1}{2}, 4\\right]$",
+          "solution": "$f'(x) = \\frac{1 - 2\\ln x}{x^3} = 0 \\Rightarrow \\ln x = \\frac{1}{2} \\Rightarrow x = \\sqrt{e} \\in (1/2, 4)$. Có $f(1/2) = -4\\ln 2 \\approx -2.7726$, $f(\\sqrt{e}) = \\frac{1}{2e} \\approx 0.1839$, $f(4) = \\frac{\\ln 4}{16} \\approx 0.0866$.\n  $\\implies \\max = \\frac{1}{2e}$ tại $x=\\sqrt{e}$, $\\min = -4\\ln 2$ tại $x=\\frac{1}{2}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex2",
@@ -122,7 +203,58 @@
         "Bảng xét dấu f'"
       ],
       "relatedLessonId": "03-curve-sketching-concavity",
-      "relatedSectionId": "sec-4-3-monotonicity-concavity"
+      "relatedSectionId": "sec-4-3-monotonicity-concavity",
+      "stem": "Tìm các khoảng mà trên đó $f$ đồng biến hoặc nghịch biến, và tìm các giá trị cực đại, cực tiểu địa phương của $f$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = 2x^3 - 15x^2 + 24x - 5$",
+          "solution": "$f'(x) = 6(x-1)(x-4)$. Đồng biến trên $(-\\infty, 1)$ và $(4, +\\infty)$; nghịch biến trên $(1, 4)$. CĐ địa phương $f(1) = 6$; CT địa phương $f(4) = -21$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = x^3 - 6x^2 - 135x$",
+          "solution": "$f'(x) = 3(x^2 - 4x - 45) = 3(x+5)(x-9)$. Đồng biến trên $(-\\infty, -5)$ và $(9, +\\infty)$; nghịch biến trên $(-5, 9)$. CĐ địa phương $f(-5) = 400$; CT địa phương $f(9) = -972$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = 6x^4 - 16x^3 + 1$",
+          "solution": "$f'(x) = 24x^2(x - 2)$. Nghịch biến trên $(-\\infty, 0)$ và $(0, 2)$ (tức toàn $(-\\infty, 2)$); đồng biến trên $(2, +\\infty)$. $x=0$ không đổi dấu; CT địa phương $f(2) = -31$, không có CĐ địa phương."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = x^{2/3}(x - 3)$",
+          "solution": "$f'(x) = \\frac{5x - 6}{3x^{1/3}}$. Đồng biến trên $(-\\infty, 0)$ và $(6/5, +\\infty)$; nghịch biến trên $(0, 6/5)$. CĐ địa phương $f(0) = 0$; CT địa phương $f(6/5) = -\\frac{9}{5}(6/5)^{2/3}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f(x) = \\frac{x^2 - 24}{x - 5}$",
+          "solution": "$D = \\mathbb{R} \\setminus \\{5\\}$, $f'(x) = \\frac{(x-4)(x-6)}{(x-5)^2}$. Đồng biến trên $(-\\infty, 4)$ và $(6, +\\infty)$; nghịch biến trên $(4, 5)$ và $(5, 6)$. CĐ địa phương $f(4) = 8$; CT địa phương $f(6) = 12$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(x) = x + \\frac{4}{x^2}$",
+          "solution": "$D = \\mathbb{R} \\setminus \\{0\\}$, $f'(x) = 1 - \\frac{8}{x^3} = \\frac{x^3 - 8}{x^3}$. Đồng biến trên $(-\\infty, 0)$ và $(2, +\\infty)$; nghịch biến trên $(0, 2)$. CT địa phương $f(2) = 3$, không có CĐ địa phương."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f(x) = \\sin x + \\cos x$, $0 \\le x \\le 2\\pi$",
+          "solution": "$f'(x) = \\cos x - \\sin x = 0 \\Leftrightarrow x = \\frac{\\pi}{4}, \\frac{5\\pi}{4}$ trên $[0, 2\\pi]$. Đồng biến trên $(0, \\pi/4)$ và $(5\\pi/4, 2\\pi)$; nghịch biến trên $(\\pi/4, 5\\pi/4)$. CĐ địa phương $f(\\pi/4) = \\sqrt{2}$; CT địa phương $f(5\\pi/4) = -\\sqrt{2}$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$f(x) = x^4 e^{-x}$",
+          "solution": "$f'(x) = x^3(4 - x)e^{-x}$. Đồng biến trên $(0, 4)$; nghịch biến trên $(-\\infty, 0)$ và $(4, +\\infty)$. CT địa phương $f(0) = 0$; CĐ địa phương $f(4) = 256 e^{-4}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex8",
@@ -140,7 +272,46 @@
         "Điểm uốn"
       ],
       "relatedLessonId": "03-curve-sketching-concavity",
-      "relatedSectionId": "sec-4-3-monotonicity-concavity"
+      "relatedSectionId": "sec-4-3-monotonicity-concavity",
+      "stem": "Tìm các khoảng mà trên đó $f$ là lồi hoặc lõm, và tìm các điểm uốn của $f$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = x^3 - 3x^2 - 9x + 4$",
+          "solution": "$f''(x) = 6x - 6$. Lõm xuống ($f'' < 0$, hàm lõm) trên $(-\\infty, 1)$; lõm lên ($f'' > 0$, hàm lồi) trên $(1, +\\infty)$. Điểm uốn: $(1, -7)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = 2x^3 - 9x^2 + 12x - 3$",
+          "solution": "$f''(x) = 12x - 18$. Lõm xuống ($f'' < 0$) trên $(-\\infty, 3/2)$; lõm lên ($f'' > 0$) trên $(3/2, +\\infty)$. Điểm uốn: $\\left(\\frac{3}{2}, \\frac{3}{2}\\right)$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = \\sin^2 x - \\cos 2x$, $0 \\le x \\le \\pi$",
+          "solution": "Rút gọn $f(x) = \\frac{1-\\cos 2x}{2} - \\cos 2x = \\frac{1}{2} - \\frac{3}{2}\\cos 2x \\Rightarrow f'(x) = 3\\sin 2x \\Rightarrow f''(x) = 6\\cos 2x$. Trên $[0, \\pi]$: lõm lên ($f'' > 0$) trên $(0, \\pi/4)$ và $(3\\pi/4, \\pi)$; lõm xuống ($f'' < 0$) trên $(\\pi/4, 3\\pi/4)$. Điểm uốn: $\\left(\\frac{\\pi}{4}, \\frac{1}{2}\\right)$ và $\\left(\\frac{3\\pi}{4}, \\frac{1}{2}\\right)$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = \\ln(2 + \\sin x)$, $0 \\le x \\le 2\\pi$",
+          "solution": "$f'(x) = \\frac{\\cos x}{2 + \\sin x} \\Rightarrow f''(x) = \\frac{-\\sin x(2+\\sin x) - \\cos^2 x}{(2+\\sin x)^2} = \\frac{-(2\\sin x + 1)}{(2+\\sin x)^2}$. Trên $[0, 2\\pi]$: $f''(x) = 0 \\Leftrightarrow \\sin x = -\\frac{1}{2} \\Leftrightarrow x = \\frac{7\\pi}{6}, \\frac{11\\pi}{6}$. Lõm xuống ($f'' < 0$) trên $(0, 7\\pi/6)$ và $(11\\pi/6, 2\\pi)$; lõm lên ($f'' > 0$) trên $(7\\pi/6, 11\\pi/6)$. Điểm uốn: $\\left(\\frac{7\\pi}{6}, \\ln\\frac{3}{2}\\right)$ và $\\left(\\frac{11\\pi}{6}, \\ln\\frac{3}{2}\\right)$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f(x) = \\ln(x^2 + 5)$",
+          "solution": "$f''(x) = \\frac{10 - 2x^2}{(x^2+5)^2}$. Lõm lên ($f'' > 0$) trên $(-\\sqrt{5}, \\sqrt{5})$; lõm xuống ($f'' < 0$) trên $(-\\infty, -\\sqrt{5})$ và $(\\sqrt{5}, +\\infty)$. Điểm uốn: $(-\\sqrt{5}, \\ln 10)$ và $(\\sqrt{5}, \\ln 10)$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(x) = \\frac{e^x}{e^x + 2}$",
+          "solution": "$f''(x) = \\frac{2e^x(2 - e^x)}{(e^x+2)^3}$. Lõm lên ($f'' > 0$) trên $(-\\infty, \\ln 2)$; lõm xuống ($f'' < 0$) trên $(\\ln 2, +\\infty)$. Điểm uốn: $\\left(\\ln 2, \\frac{1}{2}\\right)$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex9",
@@ -192,7 +363,166 @@
         "Dạng ∞/∞"
       ],
       "relatedLessonId": "04-lhospital-indeterminate-forms",
-      "relatedSectionId": "sec-4-4-lhospital-quotients"
+      "relatedSectionId": "sec-4-4-lhospital-quotients",
+      "stem": "Dùng quy tắc L'Hospital để tính các giới hạn sau. Giải thích nếu không áp dụng được quy tắc L'Hospital:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sqrt{x}}{1 + e^x}$",
+          "solution": "Dạng $\\frac{\\infty}{\\infty}$: $\\lim_{x\\to\\infty}\\frac{\\frac{1}{2\\sqrt{x}}}{e^x} = \\lim_{x\\to\\infty}\\frac{1}{2\\sqrt{x}e^x} = 0$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{x + x^2}{1 - 2x^2}$",
+          "solution": "Dạng $\\frac{\\infty}{-\\infty}$: L'Hospital $2$ lần $\\lim_{x\\to\\infty}\\frac{1+2x}{-4x} = \\lim_{x\\to\\infty}\\frac{2}{-4} = -\\frac{1}{2}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\lim_{x \\to 0^+} \\frac{\\ln x}{x}$",
+          "solution": "**Không áp dụng được L'Hospital** vì khi $x \\to 0^+$ biểu thức có dạng $\\frac{-\\infty}{0^+}$. Kết quả trực tiếp là $-\\infty$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{\\ln\\sqrt{x}}{x^2}$",
+          "solution": "Viết $\\frac{\\frac{1}{2}\\ln x}{x^2}$ (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{1/(2x)}{2x} = \\lim_{x\\to\\infty}\\frac{1}{4x^2} = 0$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\lim_{x \\to 3} \\frac{\\ln(x/3)}{3 - x}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 3}\\frac{1/x}{-1} = -\\frac{1}{3}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\lim_{t \\to 0} \\frac{8^t - 5^t}{t}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{t\\to 0}\\frac{8^t\\ln 8 - 5^t\\ln 5}{1} = \\ln 8 - \\ln 5 = \\ln\\left(\\frac{8}{5}\\right)$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sqrt{1 + 2x} - \\sqrt{1 - 4x}}{x}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\left(\\frac{1}{\\sqrt{1+2x}} + \\frac{2}{\\sqrt{1-4x}}\\right) = 1 + 2 = 3$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\lim_{u \\to \\infty} \\frac{e^{u/10}}{u^3}$",
+          "solution": "Dạng $\\frac{\\infty}{\\infty}$, L'Hospital $3$ lần: $\\lim_{u\\to\\infty}\\frac{\\frac{1}{1000}e^{u/10}}{6} = +\\infty$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2}{e^x - x - 1}$",
+          "solution": "Dạng $\\frac{0}{0}$, L'Hospital $2$ lần: $\\lim_{x\\to 0}\\frac{e^x - e^{-x}}{e^x - 1} = \\lim_{x\\to 0}\\frac{e^x + e^{-x}}{e^x} = 2$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sinh x - x}{x^3}$",
+          "solution": "Dạng $\\frac{0}{0}$, L'Hospital $3$ lần: $\\lim_{x\\to 0}\\frac{\\cosh x - 1}{3x^2} = \\lim_{x\\to 0}\\frac{\\sinh x}{6x} = \\lim_{x\\to 0}\\frac{\\cosh x}{6} = \\frac{1}{6}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\tanh x}{\\tan x}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{\\operatorname{sech}^2 x}{\\sec^2 x} = \\frac{1}{1} = 1$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{x - \\sin x}{x - \\tan x}$",
+          "solution": "Dạng $\\frac{0}{0}$, L'Hospital $3$ lần: $\\lim_{x\\to 0}\\frac{1-\\cos x}{1-\\sec^2 x} = \\lim_{x\\to 0}\\frac{\\sin x}{-2\\sec^2 x\\tan x} = \\lim_{x\\to 0}\\frac{\\cos^3 x}{-2} = -\\frac{1}{2}$ (hoặc đạo hàm $3$ lần cho $\\frac{1}{-2} = -\\frac{1}{2}$)."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sin^{-1} x}{x}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{1/\\sqrt{1-x^2}}{1} = 1$."
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{(\\ln x)^2}{x}$",
+          "solution": "Dạng $\\frac{\\infty}{\\infty}$, L'Hospital $2$ lần: $\\lim_{x\\to\\infty}\\frac{2\\ln x/x}{1} = \\lim_{x\\to\\infty}\\frac{2}{x} = 0$."
+        },
+        {
+          "id": "sub-o",
+          "label": "(o)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{x3^x}{3^x - 1}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{3^x + x3^x\\ln 3}{3^x\\ln 3} = \\frac{1}{\\ln 3}$."
+        },
+        {
+          "id": "sub-p",
+          "label": "(p)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2\\cos x}{x\\sin x}$",
+          "solution": "Dạng $\\frac{0}{0}$, L'Hospital $2$ lần: $\\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} = \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{4}{2} = 2$."
+        },
+        {
+          "id": "sub-q",
+          "label": "(q)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{\\cos x + e^x - 1}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{1/(1+x)}{-\\sin x + e^x} = \\frac{1}{1} = 1$."
+        },
+        {
+          "id": "sub-r",
+          "label": "(r)",
+          "prompt": "$\\lim_{x \\to 1} \\frac{x\\sin(x - 1)}{2x^2 - x - 1}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 1}\\frac{\\sin(x-1) + x\\cos(x-1)}{4x - 1} = \\frac{1}{3}$."
+        },
+        {
+          "id": "sub-s",
+          "label": "(s)",
+          "prompt": "$\\lim_{x \\to 0^+} \\frac{\\arctan 2x}{\\ln x}$",
+          "solution": "**Không áp dụng được L'Hospital** vì khi $x \\to 0^+$ tử $\\to 0$ và mẫu $\\to -\\infty$ (dạng $\\frac{0}{-\\infty}$). Giới hạn bằng $0$."
+        },
+        {
+          "id": "sub-t",
+          "label": "(t)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{x^2\\sin x}{\\sin x - x}$",
+          "solution": "Dạng $\\frac{0}{0}$: rút gọn $x^2\\sin x$: đạo hàm $3$ lần:\n  Lần 1: $\\frac{2x\\sin x + x^2\\cos x}{\\cos x - 1}$ ($\\frac{0}{0}$); Lần 2: $\\frac{2\\sin x + 4x\\cos x - x^2\\sin x}{-\\sin x}$ ($\\frac{0}{0}$); Lần 3: $\\frac{6\\cos x - 6x\\sin x - x^2\\cos x}{-\\cos x} \\to -6$."
+        },
+        {
+          "id": "sub-u",
+          "label": "(u)",
+          "prompt": "$\\lim_{x \\to 1} \\frac{x^a - 1}{x^b - 1}$ ($b \\ne 0$)",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 1}\\frac{ax^{a-1}}{bx^{b-1}} = \\frac{a}{b}$."
+        },
+        {
+          "id": "sub-v",
+          "label": "(v)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{e^{-x}}{\\frac{\\pi}{2} - \\tan^{-1} x}$",
+          "solution": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to\\infty}\\frac{-e^{-x}}{-1/(1+x^2)} = \\lim_{x\\to\\infty}\\frac{1+x^2}{e^x} = \\lim_{x\\to\\infty}\\frac{2x}{e^x} = \\lim_{x\\to\\infty}\\frac{2}{e^x} = 0$."
+        },
+        {
+          "id": "sub-w",
+          "label": "(w)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\cos x - 1 + \\frac{1}{2}x^2}{x^4}$",
+          "solution": "Dạng $\\frac{0}{0}$, L'Hospital $4$ lần:\n  $\\lim_{x\\to 0}\\frac{-\\sin x + x}{4x^3} = \\lim_{x\\to 0}\\frac{-\\cos x + 1}{12x^2} = \\lim_{x\\to 0}\\frac{\\sin x}{24x} = \\frac{1}{24}$."
+        },
+        {
+          "id": "sub-x",
+          "label": "(x)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{x - \\sin x}{x\\sin(x^2)}$",
+          "solution": "Dạng $\\frac{0}{0}$: Lần 1: $\\lim_{x\\to 0}\\frac{1-\\cos x}{\\sin(x^2)+2x^2\\cos(x^2)}$; Lần 2: $\\frac{\\sin x}{2x\\cos(x^2)+4x\\cos(x^2)-4x^3\\sin(x^2)} = \\lim_{x\\to 0}\\frac{\\sin x}{6x\\cos(x^2)-4x^3\\sin(x^2)} = \\frac{1}{6}$."
+        },
+        {
+          "id": "sub-y",
+          "label": "(y)",
+          "prompt": "$\\lim_{x \\to \\infty} x\\sin\\left(\\frac{\\pi}{x}\\right)$",
+          "solution": "Đưa $0 \\cdot \\infty$ về $\\frac{\\sin(\\pi/x)}{1/x}$ (dạng $\\frac{0}{0}$): $\\lim_{x\\to\\infty}\\frac{\\cos(\\pi/x)\\cdot(-\\pi/x^2)}{-1/x^2} = \\pi$."
+        },
+        {
+          "id": "sub-z",
+          "label": "(z)",
+          "prompt": "$\\lim_{x \\to \\infty} \\sqrt{x}e^{-x/2}$",
+          "solution": "Viết $\\frac{\\sqrt{x}}{e^{x/2}}$ (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{\\frac{1}{2\\sqrt{x}}}{\\frac{1}{2}e^{x/2}} = \\lim_{x\\to\\infty}\\frac{1}{\\sqrt{x}e^{x/2}} = 0$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex12",
@@ -211,7 +541,166 @@
         "Dạng 0^0, 1^∞, ∞^0"
       ],
       "relatedLessonId": "04-lhospital-indeterminate-forms",
-      "relatedSectionId": "sec-4-4-products-powers"
+      "relatedSectionId": "sec-4-4-products-powers",
+      "stem": "Dùng quy tắc L'Hospital để tính các giới hạn sau. Giải thích nếu không áp dụng được quy tắc L'Hospital:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to 0} \\sin 5x \\csc 3x$",
+          "solution": "$\\lim_{x\\to 0}\\frac{\\sin 5x}{\\sin 3x} = \\lim_{x\\to 0}\\frac{5\\cos 5x}{3\\cos 3x} = \\frac{5}{3}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to -\\infty} x\\ln\\left(1 - \\frac{1}{x}\\right)$",
+          "solution": "$\\lim_{x\\to -\\infty}\\frac{\\ln(1 - 1/x)}{1/x} = \\lim_{x\\to -\\infty}\\frac{\\frac{1/x^2}{1-1/x}}{-1/x^2} = \\lim_{x\\to -\\infty}\\frac{-1}{1 - 1/x} = -1$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\lim_{x \\to \\infty} x^3 e^{-x^2}$",
+          "solution": "$\\lim_{x\\to\\infty}\\frac{x^3}{e^{x^2}} = \\lim_{x\\to\\infty}\\frac{3x^2}{2xe^{x^2}} = \\lim_{x\\to\\infty}\\frac{3}{2e^{x^2}} = 0$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{x \\to \\infty} x^{3/2}\\sin\\left(\\frac{1}{x}\\right)$",
+          "solution": "Viết $\\frac{\\sin(1/x)}{x^{-3/2}}$ (dạng $\\frac{0}{0}$): $\\lim_{x\\to\\infty}\\frac{\\cos(1/x)(-x^{-2})}{-\\frac{3}{2}x^{-5/2}} = \\lim_{x\\to\\infty}\\frac{2}{3}\\sqrt{x}\\cos(1/x) = +\\infty$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\lim_{x \\to 1^+} \\ln x \\tan\\left(\\frac{\\pi x}{2}\\right)$",
+          "solution": "$\\lim_{x\\to 1^+}\\frac{\\ln x}{\\cot(\\pi x/2)} = \\lim_{x\\to 1^+}\\frac{1/x}{-\\frac{\\pi}{2}\\csc^2(\\pi x/2)} = -\\frac{2}{\\pi}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\lim_{x \\to (\\pi/2)^-} \\cos x \\sec 5x$",
+          "solution": "Viết $\\frac{\\cos x}{\\cos 5x}$ (dạng $\\frac{0}{0}$ khi $x \\to (\\pi/2)^-$): $\\lim_{x\\to(\\pi/2)^-}\\frac{-\\sin x}{-5\\sin 5x} = \\frac{1}{5\\sin(5\\pi/2)} = \\frac{1}{5}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\lim_{x \\to 1} \\left(\\frac{x}{x - 1} - \\frac{1}{\\ln x}\\right)$",
+          "solution": "$\\lim_{x\\to 1}\\frac{x\\ln x - x + 1}{(x-1)\\ln x} = \\lim_{x\\to 1}\\frac{x\\ln x}{x\\ln x + x - 1} = \\lim_{x\\to 1}\\frac{\\ln x + 1}{\\ln x + 2} = \\frac{1}{2}$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\lim_{x \\to 0} (\\csc x - \\cot x)$",
+          "solution": "$\\lim_{x\\to 0}\\frac{1 - \\cos x}{\\sin x} = \\lim_{x\\to 0}\\frac{\\sin x}{\\cos x} = 0$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\frac{1}{e^x - 1}\\right)$",
+          "solution": "$\\lim_{x\\to 0^+}\\frac{e^x - 1 - x}{x(e^x - 1)} = \\lim_{x\\to 0^+}\\frac{e^x - 1}{e^x - 1 + xe^x} = \\lim_{x\\to 0^+}\\frac{e^x}{2e^x + xe^x} = \\frac{1}{2}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\frac{1}{\\tan^{-1} x}\\right)$",
+          "solution": "$\\lim_{x\\to 0^+}\\frac{\\arctan x - x}{x\\arctan x} = \\lim_{x\\to 0^+}\\frac{\\frac{1}{1+x^2}-1}{\\arctan x + \\frac{x}{1+x^2}} = \\lim_{x\\to 0^+}\\frac{-x^2}{(1+x^2)\\arctan x + x} = \\lim_{x\\to 0^+}\\frac{-2x}{2x\\arctan x + 2} = 0$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\frac{1}{\\tan x}\\right)$",
+          "solution": "$\\lim_{x\\to 0^+}\\frac{\\tan x - x}{x\\tan x} = \\lim_{x\\to 0^+}\\frac{\\sec^2 x - 1}{\\tan x + x\\sec^2 x} = \\lim_{x\\to 0^+}\\frac{2\\sec^2 x\\tan x}{2\\sec^2 x + 2x\\sec^2 x\\tan x} = 0$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\lim_{x \\to \\infty} (x - \\ln x)$",
+          "solution": "Đặt $x$ làm nhân tử chung: $\\lim_{x\\to\\infty} x\\left(1 - \\frac{\\ln x}{x}\\right)$. Dùng L'Hospital cho $\\frac{\\ln x}{x} \\to \\lim \\frac{1/x}{1} = 0$, nên kết quả bằng $+\\infty(1 - 0) = +\\infty$ (không dùng L'Hospital trực tiếp cho hiệu mà tách nhân tử)."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$\\lim_{x \\to 0^+} x^{\\sqrt{x}}$",
+          "solution": "$\\ln y = \\frac{\\ln x}{x^{-1/2}} \\xrightarrow{\\text{L'H}} -2\\sqrt{x} \\to 0 \\implies e^0 = 1$."
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$\\lim_{x \\to 0^+} (\\tan 2x)^x$",
+          "solution": "$\\ln y = \\frac{\\ln(\\tan 2x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{2\\sec^2 2x/\\tan 2x}{-1/x^2} = \\frac{-2x^2}{\\sin 2x\\cos 2x} \\to 0 \\implies e^0 = 1$."
+        },
+        {
+          "id": "sub-o",
+          "label": "(o)",
+          "prompt": "$\\lim_{x \\to 0} (1 - 2x)^{1/x}$",
+          "solution": "$\\ln y = \\frac{\\ln(1-2x)}{x} \\xrightarrow{\\text{L'H}} -2 \\implies e^{-2}$."
+        },
+        {
+          "id": "sub-p",
+          "label": "(p)",
+          "prompt": "$\\lim_{x \\to \\infty} \\left(1 + \\frac{a}{x}\\right)^{bx}$",
+          "solution": "$\\ln y = \\frac{b\\ln(1+a/x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{b(-a/x^2)/(1+a/x)}{-1/x^2} \\to ab \\implies e^{ab}$."
+        },
+        {
+          "id": "sub-q",
+          "label": "(q)",
+          "prompt": "$\\lim_{x \\to 1^+} x^{1/(1 - x)}$",
+          "solution": "$\\ln y = \\frac{\\ln x}{1 - x} \\xrightarrow{\\text{L'H}} -1 \\implies e^{-1}$."
+        },
+        {
+          "id": "sub-r",
+          "label": "(r)",
+          "prompt": "$\\lim_{x \\to \\infty} (e^x + 10x)^{1/x}$",
+          "solution": "$\\ln y = \\frac{\\ln(e^x + 10x)}{x} \\xrightarrow{\\text{L'H}} \\frac{e^x + 10}{e^x + 10x} = \\frac{1 + 10e^{-x}}{1 + 10xe^{-x}} \\to 1 \\implies e^1 = e$."
+        },
+        {
+          "id": "sub-s",
+          "label": "(s)",
+          "prompt": "$\\lim_{x \\to \\infty} x^{1/x}$",
+          "solution": "$\\ln y = \\frac{\\ln x}{x} \\xrightarrow{\\text{L'H}} \\frac{1}{x} \\to 0 \\implies e^0 = 1$."
+        },
+        {
+          "id": "sub-t",
+          "label": "(t)",
+          "prompt": "$\\lim_{x \\to \\infty} xe^{-x}$",
+          "solution": "Viết $\\frac{x}{e^x}$ ($\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{1}{e^x} = 0$."
+        },
+        {
+          "id": "sub-u",
+          "label": "(u)",
+          "prompt": "$\\lim_{x \\to 0^+} (4x + 1)^{\\cot x}$",
+          "solution": "$\\ln y = \\frac{\\ln(4x+1)}{\\tan x} \\xrightarrow{\\text{L'H}} \\frac{4/(4x+1)}{\\sec^2 x} \\to 4 \\implies e^4$."
+        },
+        {
+          "id": "sub-v",
+          "label": "(v)",
+          "prompt": "$\\lim_{x \\to 0^+} (1 - \\cos x)^{\\sin x}$",
+          "solution": "$\\ln y = \\frac{\\ln(1-\\cos x)}{\\csc x} \\xrightarrow{\\text{L'H}} \\frac{\\sin x/(1-\\cos x)}{-\\csc x\\cot x} = -\\frac{\\sin^3 x}{\\cos x(1-\\cos x)} = -\\frac{\\sin x(1+\\cos x)}{\\cos x} \\to 0 \\implies e^0 = 1$."
+        },
+        {
+          "id": "sub-w",
+          "label": "(w)",
+          "prompt": "$\\lim_{x \\to 0^+} (1 + \\sin 3x)^{1/x}$",
+          "solution": "$\\ln y = \\frac{\\ln(1+\\sin 3x)}{x} \\xrightarrow{\\text{L'H}} \\frac{3\\cos 3x}{1+\\sin 3x} \\to 3 \\implies e^3$."
+        },
+        {
+          "id": "sub-x",
+          "label": "(x)",
+          "prompt": "$\\lim_{x \\to 0} (\\cos x)^{1/x^2}$",
+          "solution": "$\\ln y = \\frac{\\ln(\\cos x)}{x^2} \\xrightarrow{\\text{L'H}} \\frac{-\\tan x}{2x} \\to -\\frac{1}{2} \\implies e^{-1/2}$."
+        },
+        {
+          "id": "sub-y",
+          "label": "(y)",
+          "prompt": "$\\lim_{x \\to 0^+} \\frac{x^x - 1}{\\ln x + x - 1}$",
+          "solution": "**Không áp dụng được L'Hospital** vì khi $x \\to 0^+$ ta có $x^x \\to 1 \\Rightarrow$ tử $\\to 0$, trong khi $\\ln x \\to -\\infty \\Rightarrow$ mẫu $\\to -\\infty$. Biểu thức có dạng $\\frac{0}{-\\infty}$, giới hạn trực tiếp bằng $0$."
+        },
+        {
+          "id": "sub-z",
+          "label": "(z)",
+          "prompt": "$\\lim_{x \\to \\infty} \\left(\\frac{2x - 3}{2x + 5}\\right)^{2x + 1}$",
+          "solution": "$\\ln y = (2x+1)\\ln\\left(\\frac{2x-3}{2x+5}\\right) = \\frac{\\ln(2x-3)-\\ln(2x+5)}{1/(2x+1)}$. Áp dụng L'Hospital:\n  $\\lim_{x\\to\\infty}\\frac{\\frac{2}{2x-3}-\\frac{2}{2x+5}}{-2/(2x+1)^2} = \\lim_{x\\to\\infty}\\frac{-8(2x+1)^2}{(2x-3)(2x+5)} = -8 \\implies \\text{kết quả bằng } e^{-8}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex13",
@@ -313,7 +802,28 @@
         "Xấp xỉ nghiệm"
       ],
       "relatedLessonId": "05-optimization-newton-method",
-      "relatedSectionId": "sec-4-6-newton-method"
+      "relatedSectionId": "sec-4-6-newton-method",
+      "stem": "Sử dụng phương pháp Newton với giá trị gần đúng ban đầu $x_1$ để tìm $x_3$ (làm tròn chính xác đến bốn chữ số thập phân):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$2x^3 - 3x^2 + 2 = 0$, $x_1 = -1$",
+          "solution": "$f(x) = 2x^3 - 3x^2 + 2$, $f'(x) = 6x^2 - 6x$.\n  + $x_1 = -1 \\Rightarrow f(-1) = -3, f'(-1) = 12 \\Rightarrow x_2 = -1 - \\frac{-3}{12} = -\\frac{3}{4} = -0.75$.\n  + $f(-3/4) = -\\frac{17}{32}, f'(-3/4) = \\frac{63}{8} \\Rightarrow x_3 = -\\frac{3}{4} + \\frac{17}{252} = -\\frac{43}{63} \\approx -0.6825$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\frac{2}{x} - x^2 + 1 = 0$, $x_1 = 2$",
+          "solution": "$f(x) = \\frac{2}{x} - x^2 + 1$, $f'(x) = -\\frac{2}{x^2} - 2x$.\n  + $x_1 = 2 \\Rightarrow f(2) = -2, f'(2) = -\\frac{9}{2} \\Rightarrow x_2 = 2 - \\frac{-2}{-9/2} = \\frac{14}{9} \\approx 1.555556$.\n  + $f(14/9) = \\frac{9}{7} - \\frac{196}{81} + 1 = -\\frac{76}{567}$, $f'(14/9) = -\\frac{81}{98} - \\frac{28}{9} = -\\frac{3473}{882}$.\n  + $x_3 = \\frac{14}{9} - \\frac{-76/567}{-3473/882} = \\frac{47558}{31257} \\approx 1.5215$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$x^5 = x^2 + 1$, $x_1 = 1$",
+          "solution": "Đưa về $f(x) = x^5 - x^2 - 1 = 0$, $f'(x) = 5x^4 - 2x$.\n  + $x_1 = 1 \\Rightarrow f(1) = -1, f'(1) = 3 \\Rightarrow x_2 = 1 - \\frac{-1}{3} = \\frac{4}{3} \\approx 1.333333$.\n  + $f(4/3) = \\frac{349}{243}$, $f'(4/3) = \\frac{1064}{81} \\Rightarrow x_3 = \\frac{4}{3} - \\frac{349/243}{1064/81} = \\frac{3907}{3192} \\approx 1.2240$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex19",
@@ -330,7 +840,64 @@
         "Giá trị ban đầu"
       ],
       "relatedLessonId": "06-antiderivatives-kinematics",
-      "relatedSectionId": "sec-4-7-antiderivatives-table"
+      "relatedSectionId": "sec-4-7-antiderivatives-table",
+      "stem": "Tìm $f$ biết rằng:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f''(x) = 24x$",
+          "solution": "$f'(x) = 12x^2 + C_1 \\implies f(x) = 4x^3 + C_1 x + C_2$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f''(t) = t^2 - 4$",
+          "solution": "$f'(t) = \\frac{t^3}{3} - 4t + C_1 \\implies f(t) = \\frac{t^4}{12} - 2t^2 + C_1 t + C_2$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f''(x) = 4x^3 + 24x - 1$",
+          "solution": "$f'(x) = x^4 + 12x^2 - x + C_1 \\implies f(x) = \\frac{x^5}{5} + 4x^3 - \\frac{x^2}{2} + C_1 x + C_2$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f''(x) = 6x - x^4 + 3x^5$",
+          "solution": "$f'(x) = 3x^2 - \\frac{x^5}{5} + \\frac{x^6}{2} + C_1 \\implies f(x) = x^3 - \\frac{x^6}{30} + \\frac{x^7}{14} + C_1 x + C_2$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f''(x) = 2x + 3e^x$",
+          "solution": "$f'(x) = x^2 + 3e^x + C_1 \\implies f(x) = \\frac{x^3}{3} + 3e^x + C_1 x + C_2$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f''(x) = \\frac{1}{x^2}$, $x > 0$",
+          "solution": "$f'(x) = -x^{-1} + C_1 \\implies f(x) = -\\ln x + C_1 x + C_2$ (với $x > 0$)."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f'''(t) = 12 + \\sin t$",
+          "solution": "$f''(t) = 12t - \\cos t + A_1 \\implies f'(t) = 6t^2 - \\sin t + A_1 t + A_2 \\implies f(t) = 2t^3 + \\cos t + C_1 t^2 + C_2 t + C_3$ (với $C_1 = A_1/2, C_2 = A_2$)."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$f'''(t) = \\sqrt{t} - 2\\cos t$",
+          "solution": "$f''(t) = \\frac{2}{3}t^{3/2} - 2\\sin t + A_1 \\implies f'(t) = \\frac{4}{15}t^{5/2} + 2\\cos t + A_1 t + A_2 \\implies f(t) = \\frac{8}{105}t^{7/2} + 2\\sin t + C_1 t^2 + C_2 t + C_3$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$f'(x) = 8x^3 + \\frac{1}{x}$, $x > 0$, $f(1) = -3$",
+          "solution": "$f(x) = 2x^4 + \\ln x + C$ (do $x > 0$). Từ $f(1) = 2 + 0 + C = -3 \\Rightarrow C = -5 \\implies f(x) = 2x^4 + \\ln x - 5$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex20",
@@ -347,7 +914,46 @@
         "Bài toán giá trị ban đầu"
       ],
       "relatedLessonId": "06-antiderivatives-kinematics",
-      "relatedSectionId": "sec-4-7-ivp-motion"
+      "relatedSectionId": "sec-4-7-ivp-motion",
+      "stem": "Một hạt chuyển động với dữ liệu đã cho. Hãy tìm phương trình thể hiện vị trí $s(t)$ của hạt:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$v(t) = 2\\cos t + 4\\sin t$, $s(0) = 3$",
+          "solution": "$s(t) = 2\\sin t - 4\\cos t + C$. Thay $s(0) = -4 + C = 3 \\Rightarrow C = 7 \\implies s(t) = 2\\sin t - 4\\cos t + 7$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$v(t) = t^2 - 3\\sqrt{t}$, $s(4) = 8$",
+          "solution": "$s(t) = \\frac{t^3}{3} - 2t^{3/2} + C$. Thay $s(4) = \\frac{64}{3} - 16 + C = \\frac{16}{3} + C = 8 \\Rightarrow C = \\frac{8}{3} \\implies s(t) = \\frac{t^3}{3} - 2t^{3/2} + \\frac{8}{3}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$a(t) = 2t + 1$, $s(0) = 3$, $v(0) = -2$",
+          "solution": "$v(t) = t^2 + t + C_1$, $v(0) = -2 \\Rightarrow C_1 = -2$. Tiếp tục $s(t) = \\frac{t^3}{3} + \\frac{t^2}{2} - 2t + C_2$, $s(0) = 3 \\Rightarrow C_2 = 3 \\implies s(t) = \\frac{t^3}{3} + \\frac{t^2}{2} - 2t + 3$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$a(t) = 3\\cos t - 2\\sin t$, $s(0) = 0$, $v(0) = 4$",
+          "solution": "$v(t) = 3\\sin t + 2\\cos t + C_1$, $v(0) = 2 + C_1 = 4 \\Rightarrow C_1 = 2$. Tiếp tục $s(t) = -3\\cos t + 2\\sin t + 2t + C_2$, $s(0) = -3 + C_2 = 0 \\Rightarrow C_2 = 3 \\implies s(t) = -3\\cos t + 2\\sin t + 2t + 3$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$a(t) = \\sin t - \\cos t$, $s(0) = 0$, $s(\\pi) = 6$",
+          "solution": "$v(t) = -\\cos t - \\sin t + C_1 \\Rightarrow s(t) = -\\sin t + \\cos t + C_1 t + C_2$. Từ $s(0) = 1 + C_2 = 0 \\Rightarrow C_2 = -1$. Từ $s(\\pi) = -1 + C_1\\pi - 1 = 6 \\Rightarrow C_1 = \\frac{8}{\\pi}$. Vậy $s(t) = -\\sin t + \\cos t + \\frac{8}{\\pi}t - 1$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$a(t) = t^2 - 4t + 6$, $s(0) = 0$, $s(1) = 20$",
+          "solution": "$v(t) = \\frac{t^3}{3} - 2t^2 + 6t + C_1 \\Rightarrow s(t) = \\frac{t^4}{12} - \\frac{2}{3}t^3 + 3t^2 + C_1 t + C_2$. Từ $s(0) = 0 \\Rightarrow C_2 = 0$; từ $s(1) = \\frac{1}{12} - \\frac{2}{3} + 3 + C_1 = 20 \\Rightarrow C_1 = \\frac{211}{12}$. Vậy $s(t) = \\frac{t^4}{12} - \\frac{2}{3}t^3 + 3t^2 + \\frac{211}{12}t$."
+        }
+      ]
     },
     {
       "id": "gt1-ch4-ex21",

@@ -464,6 +464,43 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                         errors.append(
                             _err(rel, f"{epath}.problem", "Unescaped control character found inside LaTeX math")
                         )
+                    stem = ex.get("stem")
+                    if stem is not None:
+                        if not isinstance(stem, str):
+                            errors.append(_err(rel, f"{epath}.stem", "Field 'stem' must be a string"))
+                        elif MATH_CONTROL_CHAR_RE.search(stem):
+                            errors.append(
+                                _err(rel, f"{epath}.stem", "Unescaped control character found inside LaTeX math")
+                            )
+                    sub_qs = ex.get("subQuestions")
+                    if sub_qs is not None:
+                        if not isinstance(sub_qs, list):
+                            errors.append(_err(rel, f"{epath}.subQuestions", "Field 'subQuestions' must be an array"))
+                        else:
+                            for sq_idx, sq in enumerate(sub_qs):
+                                sqpath = f"{epath}.subQuestions[{sq_idx}]"
+                                if not isinstance(sq, dict):
+                                    errors.append(_err(rel, sqpath, "subQuestion item must be an object"))
+                                    continue
+                                _require_non_empty_str(sq, "label", rel, sqpath, errors)
+                                sq_prob = _require_non_empty_str(sq, "prompt", rel, sqpath, errors)
+                                if sq_prob and MATH_CONTROL_CHAR_RE.search(sq_prob):
+                                    errors.append(
+                                        _err(rel, f"{sqpath}.prompt", "Unescaped control character found inside LaTeX math")
+                                    )
+                                sq_hint = sq.get("hint")
+                                if sq_hint is not None:
+                                    if not isinstance(sq_hint, str):
+                                        errors.append(_err(rel, f"{sqpath}.hint", "Field 'hint' must be a string"))
+                                    elif MATH_CONTROL_CHAR_RE.search(sq_hint):
+                                        errors.append(
+                                            _err(rel, f"{sqpath}.hint", "Unescaped control character found inside LaTeX math")
+                                        )
+                                sq_sol = _require_non_empty_str(sq, "solution", rel, sqpath, errors)
+                                if sq_sol and MATH_CONTROL_CHAR_RE.search(sq_sol):
+                                    errors.append(
+                                        _err(rel, f"{sqpath}.solution", "Unescaped control character found inside LaTeX math")
+                                    )
                     hint = ex.get("hint")
                     if not isinstance(hint, str):
                         errors.append(_err(rel, f"{epath}.hint", "Field 'hint' must be a string"))

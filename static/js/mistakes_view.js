@@ -48,7 +48,7 @@ export async function renderMistakesView(root, { initialCourseId, showToast, ref
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                       ${
                         canJump
-                          ? `<a class="btn btn-secondary btn-xs" href="#/course/${encodeURIComponent(m.courseId)}/lesson/${encodeURIComponent(m.lessonId)}?section=${encodeURIComponent(m.sectionId || "")}">${icon("book")} Xem lý thuyết</a>`
+                          ? `<a class="btn btn-secondary btn-xs" data-theory-ref="1" data-course-id="${escapeHtml(m.courseId)}" data-lesson-id="${escapeHtml(m.lessonId)}" data-section-id="${escapeHtml(m.sectionId || "")}" href="#/course/${encodeURIComponent(m.courseId)}/lesson/${encodeURIComponent(m.lessonId)}?section=${encodeURIComponent(m.sectionId || "")}">${icon("book")} Xem lý thuyết</a>`
                           : `<span class="tag" title="Bài học gốc không còn tồn tại">Không tìm thấy bài gốc</span>`
                       }
                       <select class="select-input mistake-status-sel" data-mid="${m.id}" style="width:auto;padding:5px 10px;font-size:0.8rem;">

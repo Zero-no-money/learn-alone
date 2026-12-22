@@ -153,7 +153,22 @@
         "Gián đoạn vô cực"
       ],
       "relatedLessonId": "04-continuity-ivt-weierstrass",
-      "relatedSectionId": "sec-2-4-continuity-discontinuity"
+      "relatedSectionId": "sec-2-4-continuity-discontinuity",
+      "stem": "Giải thích vì sao các hàm số sau gián đoạn tại $a = -2$ (nêu rõ điều kiện liên tục nào bị vi phạm):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\frac{1}{x + 2}$",
+          "solution": "Tại $x = -2$, mẫu số bằng $0$ nên $f(-2)$ **không xác định** (vi phạm điều kiện 1). Ngoài ra $\\lim_{x\\to -2^\\pm} f(x) = \\pm\\infty$, nên đây là gián đoạn vô cực (loại 2)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\begin{cases} \\frac{1}{x + 2} & \\text{nếu } x \\ne -2 \\\\ 1 & \\text{nếu } x = -2 \\end{cases}$",
+          "solution": "Hàm đã có $f(-2) = 1$ (thỏa điều kiện 1), nhưng $\\lim_{x \\to -2^-} f(x) = -\\infty$ và $\\lim_{x \\to -2^+} f(x) = +\\infty$ nên $\\lim_{x \\to -2} f(x)$ **không tồn tại hữu hạn** (vi phạm điều kiện 2)."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex10",
@@ -272,7 +287,82 @@
         "Bẫy dấu căn bậc chẵn"
       ],
       "relatedLessonId": "05-limits-at-infinity-number-e",
-      "relatedSectionId": "sec-2-5-limits-infinity"
+      "relatedSectionId": "sec-2-5-limits-infinity",
+      "stem": "Tìm các giới hạn sau (hoặc chỉ ra chúng tiến tới $+\\infty$ / $-\\infty$):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{4x + 3}{5x - 1}$",
+          "solution": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{4 + 3/x}{5 - 1/x} = \\frac{4}{5}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{-2}{3x + 7}$",
+          "solution": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{-2/x}{3 + 7/x} = 0$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\lim_{t \\to \\infty} \\frac{3t^2 + t}{t^3 - 4t + 1}$",
+          "solution": "Bậc tử ($2$) $<$ bậc mẫu ($3$): chia $t^3 \\implies \\frac{0}{1} = 0$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{t \\to -\\infty} \\frac{6t^2 + t - 5}{9 - 2t^2}$",
+          "solution": "Chia $t^2$: $\\lim_{t \\to -\\infty} \\frac{6 + 1/t - 5/t^2}{9/t^2 - 2} = \\frac{6}{-2} = -3$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\lim_{r \\to \\infty} \\frac{r - r^3}{2 - r^2 + 3r^3}$",
+          "solution": "Chia $r^3$: $\\lim_{r \\to \\infty} \\frac{1/r^2 - 1}{2/r^3 - 1/r + 3} = -\\frac{1}{3}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{3x^3 - 8x + 2}{4x^3 - 5x^2 - 2}$",
+          "solution": "Chia $x^3$: $\\frac{3}{4}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{4 - \\sqrt{x}}{2 + \\sqrt{x}}$",
+          "solution": "Chia $\\sqrt{x}$: $\\lim_{x \\to \\infty} \\frac{4/\\sqrt{x} - 1}{2/\\sqrt{x} + 1} = -1$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\lim_{u \\to -\\infty} \\frac{(u^2 + 1)(2u^2 - 1)}{(u^2 + 2)^2}$",
+          "solution": "Chia $u^4$: $\\lim_{u \\to -\\infty} \\frac{(1 + u^{-2})(2 - u^{-2})}{(1 + 2u^{-2})^2} = 2$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sqrt{x} + 3x^2}{4x - 1}$",
+          "solution": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{x^{-1/2} + 3x}{4 - 1/x} = +\\infty$ (bậc tử $2 > 1$)."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\lim_{t \\to \\infty} \\frac{t + 3}{\\sqrt{2t^2 - 1}}$",
+          "solution": "Với $t > 0$, $\\sqrt{t^2} = t$: chia $t$ được $\\lim_{t \\to \\infty} \\frac{1 + 3/t}{\\sqrt{2 - 1/t^2}} = \\frac{1}{\\sqrt{2}}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$",
+          "solution": "Với $x \\to +\\infty$, $\\sqrt{x^6} = x^3$: chia $x^3$ được $\\frac{\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{2}{-1} = -2$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\lim_{x \\to -\\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$",
+          "solution": "Với $x \\to -\\infty$, $x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$: chia $x^3$ được $\\frac{-\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{-2}{-1} = 2$."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex17",
@@ -306,7 +396,34 @@
         "Định nghĩa đạo hàm"
       ],
       "relatedLessonId": "06-derivative-tangent-velocity",
-      "relatedSectionId": "sec-2-7-tangent-velocity-rates"
+      "relatedSectionId": "sec-2-7-tangent-velocity-rates",
+      "stem": "Một tảng đá được ném thẳng đứng lên trên từ bề mặt Sao Hỏa với vận tốc ban đầu $10\\text{ m/s}$, độ cao sau $t$ giây là $H(t) = 10t - 1.86t^2$ (mét).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm vận tốc của tảng đá sau $1$ giây.",
+          "solution": "**Công thức vận tốc tức thời:** $v(t) = \\lim_{h \\to 0} \\frac{H(t+h) - H(t)}{h}$.\n\nTính tại $t = 1$ (có $H(1) = 10 - 1.86 = 8.14$):\n\n$$v(1) = \\lim_{h \\to 0} \\frac{[10(1+h) - 1.86(1+h)^2] - 8.14}{h} = \\lim_{h \\to 0} (6.28 - 1.86h) = 6.28\\text{ m/s}$$\n\n⇒ **Kết luận:** Sau $1$ giây, tảng đá đang đi lên với vận tốc **$6.28\\text{ m/s}$**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm vận tốc của tảng đá tại thời điểm $t = a$.",
+          "solution": "**Công thức:** $v(a) = \\lim_{h \\to 0} \\frac{H(a+h) - H(a)}{h}$.\n\nKhai triển tử số:\n$$H(a+h) - H(a) = 10h - 1.86(2ah + h^2) = h(10 - 3.72a - 1.86h)$$\n\nRút gọn $h$ rồi lấy giới hạn khi $h \\to 0$:\n\n$$v(a) = \\lim_{h \\to 0} (10 - 3.72a - 1.86h) = 10 - 3.72a\\text{ (m/s)}$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Khi nào tảng đá chạm lại bề mặt Sao Hỏa?",
+          "solution": "**Điều kiện chạm đất:** $H(t) = 0$ với $t > 0$ (bỏ nghiệm $t = 0$ là lúc mới ném).\n\n$$10t - 1.86t^2 = 0 \\iff t(10 - 1.86t) = 0 \\implies t = \\frac{10}{1.86} = \\frac{500}{93} \\approx 5.38\\text{ s}$$\n\n⇒ **Kết luận:** Tảng đá chạm lại bề mặt sau khoảng **$5.38$ giây**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Vận tốc của tảng đá khi chạm đất là bao nhiêu?",
+          "solution": "**Thay thời điểm chạm đất** $t = \\frac{10}{1.86}$ vào công thức vận tốc $v(t) = 10 - 3.72t$ ở ý (b):\n\n$$v\\left(\\frac{500}{93}\\right) = 10 - 3.72 \\cdot \\frac{10}{1.86} = 10 - 20 = -10\\text{ m/s}$$\n\n⇒ **Kết luận:** Vận tốc khi chạm đất là **$-10\\text{ m/s}$** (cùng độ lớn, ngược chiều lúc ném lên)."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex19",
@@ -323,7 +440,28 @@
         "Sai phân trung tâm"
       ],
       "relatedLessonId": "06-derivative-tangent-velocity",
-      "relatedSectionId": "sec-2-7-tangent-velocity-rates"
+      "relatedSectionId": "sec-2-7-tangent-velocity-rates",
+      "stem": "Bảng số lượng cửa hàng $N(t)$ của một chuỗi cà phê qua các năm: $N(2008) = 16680$, $N(2010) = 16858$, $N(2012) = 18066$, $N(2014) = 21366$, $N(2016) = 25085$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm tốc độ tăng trưởng trung bình trong các giai đoạn: *(i)* $2008$–$2010$; *(ii)* $2010$–$2012$.",
+          "solution": "*(i)* Giai đoạn $[2008, 2010]$: $\\frac{16858 - 16680}{2010 - 2008} = \\frac{178}{2} = 89\\text{ cửa hàng/năm}$.\n   - *(ii)* Giai đoạn $[2010, 2012]$: $\\frac{18066 - 16858}{2012 - 2010} = \\frac{1208}{2} = 604\\text{ cửa hàng/năm}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Ước lượng tốc độ tăng tức thời tại năm $2010$ bằng trung bình cộng hai độ dốc kề bên.",
+          "solution": "Ước lượng tại $t = 2010$ theo sai phân trung tâm (trung bình hai cát tuyến trái và phải):\n\n$$N'(2010) \\approx \\frac{89 + 604}{2} = 346.5\\text{ cửa hàng/năm}$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Ước lượng độ dốc tiếp tuyến $N'(2010)$ từ nhận xét đường cong trơn đi qua các điểm.",
+          "solution": "Do đồ thị tăng chậm ở giai đoạn 2008–2010 rồi bứt tốc mạnh từ 2010–2012 (lõm lên), độ dốc tiếp tuyến tại $2010$ ước lượng trong khoảng $300\\text{–}350\\text{ cửa hàng/năm}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex20",
@@ -374,7 +512,82 @@
         "Miền xác định"
       ],
       "relatedLessonId": "06-derivative-tangent-velocity",
-      "relatedSectionId": "sec-2-6-derivative-differentiability"
+      "relatedSectionId": "sec-2-6-derivative-differentiability",
+      "stem": "Dùng định nghĩa giới hạn tìm đạo hàm của các hàm số sau và nêu tập xác định của hàm lẫn của đạo hàm:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = 3x - 8$",
+          "solution": "$f'(x) = \\lim_{h\\to 0} \\frac{3h}{h} = 3$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = mx + b$",
+          "solution": "$f'(x) = m$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(t) = 2.5t^2 + 6t$",
+          "solution": "$f'(t) = \\lim_{h\\to 0} \\frac{2.5(2th + h^2) + 6h}{h} = 5t + 6$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = 4 + 8x - 5x^2$",
+          "solution": "$f'(x) = 8 - 10x$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f(p) = 4p^3 + 3p$",
+          "solution": "$f'(p) = \\lim_{h\\to 0} (12p^2 + 12ph + 4h^2 + 3) = 12p^2 + 3$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(t) = t^3 - 5t + 1$",
+          "solution": "$f'(t) = 3t^2 - 5$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$g(x) = \\frac{1}{x^2 - 4}$",
+          "solution": "$g'(x) = \\lim_{h\\to 0} \\frac{-(2xh+h^2)}{h((x+h)^2-4)(x^2-4)} = -\\frac{2x}{(x^2 - 4)^2}$; $D_g = D_{g'} = \\mathbb{R} \\setminus \\{\\pm 2\\}$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$f(v) = \\frac{v}{v + 2}$",
+          "solution": "$f'(v) = \\lim_{h\\to 0} \\frac{2h}{h(v+h+2)(v+2)} = \\frac{2}{(v + 2)^2}$; $D_f = D_{f'} = \\mathbb{R} \\setminus \\{-2\\}$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$f(u) = \\frac{u + 1}{4u - 1}$",
+          "solution": "$f'(u) = \\lim_{h\\to 0} \\frac{-5h}{h(4u+4h-1)(4u-1)} = -\\frac{5}{(4u - 1)^2}$; $D_f = D_{f'} = \\mathbb{R} \\setminus \\{1/4\\}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$f(x) = x^4$",
+          "solution": "$f'(x) = \\lim_{h\\to 0} (4x^3 + 6x^2h + 4xh^2 + h^3) = 4x^3$; $D_f = D_{f'} = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$f(x) = \\frac{1}{\\sqrt{1 + x}}$",
+          "solution": "$f'(x) = \\lim_{h\\to 0} \\frac{-h}{h\\sqrt{1+x+h}\\sqrt{1+x}(\\sqrt{1+x}+\\sqrt{1+x+h})} = -\\frac{1}{2(1 + x)^{3/2}}$; $D_f = D_{f'} = (-1, +\\infty)$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$g(x) = \\frac{1}{1 + \\sqrt{x}}$",
+          "solution": "Với $x > 0$: $g'(x) = \\lim_{h\\to 0} \\frac{-\\sqrt{x+h}+\\sqrt{x}}{h(1+\\sqrt{x+h})(1+\\sqrt{x})} = -\\frac{1}{2\\sqrt{x}(1 + \\sqrt{x})^2}$. Tại $x = 0$: $g(0) = 1$ xác định nhưng $g'_+(0) = -\\infty$. Vậy $D_g = [0, +\\infty)$, còn $D_{g'} = (0, +\\infty)$."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex23",
@@ -391,7 +604,34 @@
         "Ước lượng bảng số liệu"
       ],
       "relatedLessonId": "06-derivative-tangent-velocity",
-      "relatedSectionId": "sec-2-7-tangent-velocity-rates"
+      "relatedSectionId": "sec-2-7-tangent-velocity-rates",
+      "stem": "Số ca phẫu thuật thẩm mỹ $N(t)$ (đơn vị: nghìn ca) qua các năm: $(2000, 5500)$, $(2002, 4897)$, $(2004, 7470)$, $(2006, 9138)$, $(2008, 10897)$, $(2010, 11561)$, $(2012, 13035)$, $(2014, 13945)$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Ý nghĩa và đơn vị của $N'(t)$ là gì?",
+          "solution": "$N'(t)$ biểu diễn **tốc độ thay đổi số ca phẫu thuật mỗi năm**, đơn vị là **nghìn ca/năm** (ví dụ $N'(t) > 0$ nghĩa là số ca đang tăng)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Lập bảng ước lượng giá trị $N'(t)$ tại các mốc năm đã cho.",
+          "solution": "Tính tốc độ trên từng khoảng $2$ năm:**\n   - $2000\\text{–}2002$: $-301.5$; $\\;2002\\text{–}2004$: $+1286.5$; $\\;2004\\text{–}2006$: $+834.0$; $\\;2006\\text{–}2008$: $+879.5$; $\\;2008\\text{–}2010$: $+332.0$; $\\;2010\\text{–}2012$: $+737.0$; $\\;2012\\text{–}2014$: $+455.0$.\n   - Lấy trung bình hai phía cho các năm giữa (còn đầu mút giữ nguyên độ dốc biên):\n     + $N'(2000) \\approx -301.5$, $\\;N'(2002) \\approx 492.5$, $\\;N'(2004) \\approx 1060.25$, $\\;N'(2006) \\approx 856.75$,\n     + $N'(2008) \\approx 605.75$, $\\;N'(2010) \\approx 534.5$, $\\;N'(2012) \\approx 596.0$, $\\;N'(2014) \\approx 455.0$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Phác họa dáng điệu đồ thị $N(t)$ và $N'(t)$.",
+          "solution": "Đồ thị $N(t)$ giảm nhẹ rồi tăng liên tục, mạnh nhất quanh năm $2004$; đồ thị $N'(t)$ chủ yếu dương và đạt cực đại quanh $2004$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Làm thế nào để thu được ước lượng $N'(t)$ chính xác hơn?",
+          "solution": "Thu thập số liệu dày hơn (theo **từng năm, từng quý hoặc từng tháng**) thay vì cách quãng $2$ năm."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex24",
@@ -408,7 +648,22 @@
         "Kiểm tra khả vi"
       ],
       "relatedLessonId": "06-derivative-tangent-velocity",
-      "relatedSectionId": "sec-2-6-derivative-differentiability"
+      "relatedSectionId": "sec-2-6-derivative-differentiability",
+      "stem": "Tìm đạo hàm trái $f'_-(0)$ và đạo hàm phải $f'_+(0)$ để xét xem hai hàm sau có khả vi tại $x = 0$ không:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\begin{cases} 0 & \\text{nếu } x \\le 0 \\\\ x & \\text{nếu } x > 0 \\end{cases}$",
+          "solution": "Hàm liên tục tại $0$ ($f(0)=0$). Tính hai đạo hàm một phía:\n  + $f'_-(0) = \\lim_{h \\to 0^-} \\frac{0 - 0}{h} = 0$.\n  + $f'_+(0) = \\lim_{h \\to 0^+} \\frac{h - 0}{h} = 1$.\n  + Vì $f'_-(0) \\ne f'_+(0)$ nên hàm **không khả vi** tại $x = 0$ (điểm gãy góc)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\begin{cases} 0 & \\text{nếu } x \\le 0 \\\\ x^2 & \\text{nếu } x > 0 \\end{cases}$",
+          "solution": "Hàm liên tục tại $0$. Tính hai đạo hàm một phía:\n  + $f'_-(0) = \\lim_{h \\to 0^-} \\frac{0 - 0}{h} = 0$.\n  + $f'_+(0) = \\lim_{h \\to 0^+} \\frac{h^2 - 0}{h} = \\lim_{h \\to 0^+} h = 0$.\n  + Vì $f'_-(0) = f'_+(0) = 0$ hữu hạn, hàm **khả vi** tại $x = 0$ với $f'(0) = 0$."
+        }
+      ]
     },
     {
       "id": "gt1-ch2-ex25",

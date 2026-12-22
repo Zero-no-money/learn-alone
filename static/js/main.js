@@ -11,6 +11,7 @@ import { initGlobalSearchPalette } from "./search_palette.js";
 import { mountAmbientSound, mountPomodoro, recordVisit } from "./extras.js";
 import { initSettingsSystem } from "./settings_modal.js";
 import { renderSubjectView } from "./subject_view.js";
+import { closeTheoryPanel, initTheoryPanel } from "./theory_panel.js";
 import { initUiEngine } from "./ui_engine.js";
 import { initSmoothScroll } from "./motion_clock.js";
 
@@ -97,6 +98,7 @@ function setActiveNav(key) {
 }
 
 async function route() {
+  closeTheoryPanel();
   if (typeof currentCleanup === "function") {
     currentCleanup();
     currentCleanup = null;
@@ -257,6 +259,7 @@ function boot() {
   safeInit("lightbox", () => initLightbox());
   safeInit("search", () => initGlobalSearchPalette());
   safeInit("scratchpad", () => initFloatingScratchpad());
+  safeInit("theory-panel", () => initTheoryPanel());
   safeInit("pomodoro", () => mountPomodoro(document.querySelector(".topnav"), { position: "prepend" }));
   safeInit("ambient", () => mountAmbientSound(document.querySelector(".topnav"), { position: "after-pomo" }));
   refreshMistakeBadge();

@@ -249,6 +249,7 @@ export async function renderExercisesView(
     }
 
     const openSolutions = new Set();
+    const openSubSolutions = new Set();
     const openHints = new Set();
     let statusFilter = "all"; // all | pending | done
     let partFilter = "all"; // all | "7.1" | "7.2" | ...
@@ -313,7 +314,9 @@ export async function renderExercisesView(
               <div class="progress-track" style="width:170px;">
                 <div class="progress-fill" style="width:${pct}%"></div>
               </div>
-              <a class="btn btn-secondary btn-xs" href="${theoryHref}">
+              <a class="btn btn-secondary btn-xs"
+                 ${chapter.firstLessonId ? `data-theory-ref="1" data-course-id="${escapeHtml(chapter.id)}" data-lesson-id="${escapeHtml(chapter.firstLessonId)}"` : ""}
+                 href="${theoryHref}">
                 ${icon("book")} <span>Xem lý thuyết chương này</span>
               </a>
             </div>
@@ -402,6 +405,74 @@ export async function renderExercisesView(
                   </div>`;
               }
 
+              const subQs = Array.isArray(ex.subQuestions) ? ex.subQuestions : [];
+              const hasSubQs = subQs.length > 0;
+              const allSubsOpen = hasSubQs && subQs.every((sq) => openSubSolutions.has(`${key}::${sq.id}`));
+
+              const bodyHtml = hasSubQs
+                ? `
+                  ${ex.stem ? `<div class="ex-card-stem md-body">${renderMarkdownHtml(ex.stem)}</div>` : ""}
+                  <div class="ex-subq-list">
+                    ${subQs
+                      .map((sq) => {
+                        const subKey = `${key}::${sq.id}`;
+                        const isSubOpen = openSubSolutions.has(subKey);
+                        return `
+                          <div class="ex-subq-item" data-subq-key="${escapeHtml(subKey)}">
+                            <div class="ex-subq-head">
+                              <span class="ex-subq-badge mono">${escapeHtml(sq.label)}</span>
+                              <div class="ex-subq-prompt md-body">${renderMarkdownHtml(sq.prompt)}</div>
+                            </div>
+                            <div class="ex-subq-actions">
+                              <button type="button"
+                                      class="btn btn-ghost btn-xs btn-subq-sol ${isSubOpen ? "is-open" : ""}"
+                                      data-subq-key="${escapeHtml(subKey)}"
+                                      data-subq-label="${escapeHtml(sq.label)}"
+                                      data-parent-key="${escapeHtml(key)}"
+                                      aria-expanded="${isSubOpen ? "true" : "false"}">
+                                ${icon("fileText")} <span>${isSubOpen ? `Ẩn lời giải ý ${escapeHtml(sq.label)}` : `Xem lời giải ý ${escapeHtml(sq.label)}`}</span>
+                              </button>
+                            </div>
+                            <div class="ex-collapse ${isSubOpen ? "is-open" : ""}" data-subq-panel="${escapeHtml(subKey)}">
+                              <div class="ex-collapse-inner">
+                                <div class="ex-solution-box ex-subq-solution-box">
+                                  <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải ý ${escapeHtml(sq.label)}</span></div>
+                                  <div class="md-body">${renderMarkdownHtml(sq.solution)}</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>`;
+                      })
+                      .join("")}
+                  </div>`
+                : `<div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>`;
+
+              const solToggleBtnHtml = hasSubQs
+                ? `<button type="button"
+                           class="btn btn-primary btn-xs btn-ex-solution-all ${allSubsOpen ? "is-open" : ""}"
+                           data-key="${escapeHtml(key)}"
+                           data-sub-count="${subQs.length}"
+                           aria-expanded="${allSubsOpen ? "true" : "false"}">
+                     ${icon("fileText")} <span>${allSubsOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${subQs.length} ý)`}</span>
+                   </button>`
+                : `<button type="button"
+                           class="btn btn-primary btn-xs btn-ex-solution ${isSolOpen ? "is-open" : ""}"
+                           data-key="${escapeHtml(key)}"
+                           aria-expanded="${isSolOpen ? "true" : "false"}">
+                     ${icon("fileText")} <span>${isSolOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}</span>
+                   </button>`;
+
+              const bottomSolHtml = hasSubQs
+                ? ""
+                : `<div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
+                     <div class="ex-collapse-inner">
+                       <div class="ex-solution-box">
+                         <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải chi tiết từng bước</span></div>
+                         <div class="md-body">${renderMarkdownHtml(ex.solution)}</div>
+                       </div>
+                     </div>
+                   </div>`;
+
               return `${partHeadingHtml}
                 <article class="card exercise-card ${ex.isCompleted ? "is-completed" : ""}"
                          data-course-id="${escapeHtml(chapter.id)}" data-ex-id="${escapeHtml(ex.id)}">
@@ -430,7 +501,7 @@ export async function renderExercisesView(
                   </div>
 
                   <h3 class="ex-card-title">${escapeHtml(ex.title)}</h3>
-                  <div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>
+                  ${bodyHtml}
 
                   <div class="ex-card-actions">
                     ${
@@ -443,12 +514,7 @@ export async function renderExercisesView(
                            </button>`
                         : ""
                     }
-                    <button type="button"
-                            class="btn btn-primary btn-xs btn-ex-solution ${isSolOpen ? "is-open" : ""}"
-                            data-key="${escapeHtml(key)}"
-                            aria-expanded="${isSolOpen ? "true" : "false"}">
-                      ${icon("fileText")} <span>${isSolOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}</span>
-                    </button>
+                    ${solToggleBtnHtml}
                     <button type="button"
                             class="btn btn-xs ${ex.isPinned ? "btn-warning" : "btn-ghost"} btn-ex-pin"
                             data-course-id="${escapeHtml(chapter.id)}"
@@ -458,6 +524,10 @@ export async function renderExercisesView(
                     ${
                       ex.relatedLessonId
                         ? `<a class="btn btn-ghost btn-xs ex-theory-link"
+                              data-theory-ref="1"
+                              data-course-id="${escapeHtml(chapter.id)}"
+                              data-lesson-id="${escapeHtml(ex.relatedLessonId)}"
+                              data-section-id="${escapeHtml(ex.relatedSectionId || "")}"
                               href="#/course/${encodeURIComponent(chapter.id)}/lesson/${encodeURIComponent(ex.relatedLessonId)}${ex.relatedSectionId ? `?section=${encodeURIComponent(ex.relatedSectionId)}` : ""}">
                              ${icon("book")} <span>Xem lý thuyết</span>
                            </a>`
@@ -477,14 +547,7 @@ export async function renderExercisesView(
                       : ""
                   }
 
-                  <div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
-                    <div class="ex-collapse-inner">
-                      <div class="ex-solution-box">
-                        <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải chi tiết từng bước</span></div>
-                        <div class="md-body">${renderMarkdownHtml(ex.solution)}</div>
-                      </div>
-                    </div>
-                  </div>
+                  ${bottomSolHtml}
                 </article>`;
             })
             .join("")
@@ -523,6 +586,58 @@ export async function renderExercisesView(
           btn.setAttribute("aria-expanded", String(nowOpen));
           const span = btn.querySelector("span");
           if (span) span.textContent = nowOpen ? "Ẩn gợi ý" : "Xem gợi ý";
+        });
+      });
+
+      const syncAllToggleBtn = (parentKey) => {
+        const allBtn = root.querySelector(`.btn-ex-solution-all[data-key="${CSS.escape(parentKey)}"]`);
+        if (!allBtn) return;
+        const subBtns = Array.from(root.querySelectorAll(`.btn-subq-sol[data-parent-key="${CSS.escape(parentKey)}"]`));
+        const allOpen = subBtns.length > 0 && subBtns.every((b) => openSubSolutions.has(b.dataset.subqKey));
+        allBtn.classList.toggle("is-open", allOpen);
+        allBtn.setAttribute("aria-expanded", String(allOpen));
+        const span = allBtn.querySelector("span");
+        if (span) {
+          span.textContent = allOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${allBtn.dataset.subCount || subBtns.length} ý)`;
+        }
+      };
+
+      root.querySelectorAll(".btn-subq-sol").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const subKey = btn.dataset.subqKey;
+          const label = btn.dataset.subqLabel || "";
+          const parentKey = btn.dataset.parentKey || "";
+          const panel = root.querySelector(`.ex-collapse[data-subq-panel="${CSS.escape(subKey)}"]`);
+          const nowOpen = !openSubSolutions.has(subKey);
+          if (nowOpen) openSubSolutions.add(subKey);
+          else openSubSolutions.delete(subKey);
+          panel?.classList.toggle("is-open", nowOpen);
+          btn.classList.toggle("is-open", nowOpen);
+          btn.setAttribute("aria-expanded", String(nowOpen));
+          const span = btn.querySelector("span");
+          if (span) span.textContent = nowOpen ? `Ẩn lời giải ý ${label}` : `Xem lời giải ý ${label}`;
+          if (parentKey) syncAllToggleBtn(parentKey);
+        });
+      });
+
+      root.querySelectorAll(".btn-ex-solution-all").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parentKey = btn.dataset.key || "";
+          const subBtns = Array.from(root.querySelectorAll(`.btn-subq-sol[data-parent-key="${CSS.escape(parentKey)}"]`));
+          const nextOpen = !subBtns.every((b) => openSubSolutions.has(b.dataset.subqKey));
+          subBtns.forEach((sb) => {
+            const sk = sb.dataset.subqKey;
+            const lbl = sb.dataset.subqLabel || "";
+            const panel = root.querySelector(`.ex-collapse[data-subq-panel="${CSS.escape(sk)}"]`);
+            if (nextOpen) openSubSolutions.add(sk);
+            else openSubSolutions.delete(sk);
+            panel?.classList.toggle("is-open", nextOpen);
+            sb.classList.toggle("is-open", nextOpen);
+            sb.setAttribute("aria-expanded", String(nextOpen));
+            const sSpan = sb.querySelector("span");
+            if (sSpan) sSpan.textContent = nextOpen ? `Ẩn lời giải ý ${lbl}` : `Xem lời giải ý ${lbl}`;
+          });
+          syncAllToggleBtn(parentKey);
         });
       });
 

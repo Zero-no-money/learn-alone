@@ -18,7 +18,58 @@
         "Miền giá trị"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Cho đồ thị của hai hàm số $f$ (đường đỏ, đi qua $(-4,-2), (-3,-1), (-2,1), (0,3), (2,2), (4,-1)$) và $g$ (đường xanh, đi qua $(-4,3), (-2,1), (0,0.5), (2,2), (3,4)$) trên lưới tọa độ đơn vị. Hãy xác định:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Giá trị $f(-4)$ và $g(3)$.",
+          "solution": "Gióng $x = -4$ tới đường $f$: $f(-4) = -2$. Gióng $x = 3$ tới đường $g$: $g(3) = 4$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Giá trị nào lớn hơn, $f(-3)$ hay $g(-3)$?",
+          "solution": "Tại $x = -3$, đường xanh nằm cao hơn đường đỏ: $g(-3) \\approx 2 > f(-3) = -1$, nên $g(-3)$ lớn hơn."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Với những giá trị nào của $x$ thì $f(x) = g(x)$?",
+          "solution": "Hai đường cắt nhau tại $(-2,\\, 1)$ và $(2,\\, 2)$, nên $f(x) = g(x)$ khi $x = -2$ hoặc $x = 2$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Trên khoảng (các khoảng) nào thì $f(x) \\le g(x)$?",
+          "solution": "Trên miền chung $[-4, 3]$, đường đỏ nằm dưới hoặc trùng đường xanh tại $[-4, -2] \\cup [2, 3]$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Nghiệm của phương trình $f(x) = -1$.",
+          "solution": "Đường thẳng ngang $y = -1$ cắt đồ thị $f$ tại hai điểm có hoành độ $x = -3$ và $x = 4$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "Trên khoảng nào thì hàm $g$ đang giảm?",
+          "solution": "Đọc từ trái sang phải, đường xanh đi xuống trên khoảng $[-4, 0]$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "Miền xác định và miền giá trị của $f$.",
+          "solution": "Miền xác định $D_f = [-4, 4]$; miền giá trị $R_f = [-2, 3]$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "Miền xác định và miền giá trị của $g$.",
+          "solution": "Miền xác định $D_g = [-4, 3]$; miền giá trị $R_g = [0.5, 4]$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex2",
@@ -35,7 +86,58 @@
         "Kiểm tra duy nhất"
       ],
       "relatedLessonId": "01-mappings-and-functions",
-      "relatedSectionId": "sec-1-1-mappings-image-preimage"
+      "relatedSectionId": "sec-1-1-mappings-image-preimage",
+      "stem": "Xác định xem mỗi phương trình hoặc bảng dưới đây có định nghĩa $y$ là một hàm số của $x$ hay không:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$3x - 5y = 7$",
+          "solution": "$y = \\frac{3x - 7}{5}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$3x^2 - 2y = 5$",
+          "solution": "$y = \\frac{3x^2 - 5}{2}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$x^2 + (y - 3)^2 = 5$",
+          "solution": "$y = 3 \\pm \\sqrt{5 - x^2}$: ví dụ $x = 0$ cho hai giá trị $y = 3 \\pm \\sqrt{5}$ ⇒ **Không là hàm số**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$2xy + 5y^2 = 4$",
+          "solution": "Phương trình bậc hai theo $y$: $5y^2 + 2xy - 4 = 0$ có $\\Delta' = x^2 + 20 > 0$ với mọi $x$, nên mỗi $x$ sinh ra 2 nghiệm $y$ phân biệt ⇒ **Không là hàm số**."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$(y + 3)^3 + 1 = 2x$",
+          "solution": "$y = \\sqrt[3]{2x - 1} - 3$: căn bậc ba xác định duy nhất với mọi số thực ⇒ **Là hàm số**."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$2x - |y| = 0$",
+          "solution": "$|y| = 2x \\implies y = \\pm 2x$ (với $x > 0$ có hai giá trị $y$, ví dụ $x = 1 \\Rightarrow y = \\pm 2$) ⇒ **Không là hàm số**."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "Bảng chiều cao – cỡ giày: $(72, 12),\\, (60, 8),\\, (60, 7),\\, (63, 9),\\, (70, 10)$.",
+          "solution": "Giá trị đầu vào $x = 60$ cho hai đầu ra khác nhau $y = 8$ và $y = 7$ ⇒ **Không là hàm số**."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "Bảng năm – học phí: $(2016, 10900),\\, (2017, 11000),\\, (2018, 11200),\\, (2019, 11200),\\, (2020, 11300)$.",
+          "solution": "Mỗi năm (giá trị $x$) chỉ tương ứng đúng một mức học phí (hai năm khác nhau có cùng học phí $11200$ vẫn hợp lệ) ⇒ **Là hàm số**."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex3",
@@ -53,7 +155,34 @@
         "Hàm bậc thang"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Dựa vào 4 đồ thị (a), (b), (c), (d) trong phiếu bài tập, hãy xác định xem mỗi đường cong có phải là đồ thị của một hàm số theo $x$ hay không. Nếu có, nêu miền xác định và miền giá trị của hàm số:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Đường cong hình chữ S đứng quanh trục tung (cắt trục tung tại 3 điểm).",
+          "solution": "Trục tung $x = 0$ cắt đường cong tại 3 điểm phân biệt ⇒ **Không phải hàm số**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Đường cong liên tục đi từ chấm đặc $(-2, 1)$, qua cực tiểu khoảng $(0, -0.5)$, lên chấm đặc $(2, 2)$.",
+          "solution": "Mọi đường thẳng đứng cắt đồ thị tối đa 1 điểm ⇒ **Là hàm số**. Miền xác định $D = [-2, 2]$; miền giá trị $R \\approx [-0.5, 2]$ (đọc gần đúng theo lưới, hoặc $[-1, 2]$ tùy làm tròn)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Đường cong từ $(-3, -3)$ đến vòng rỗng $(-2, -2)$, nhảy lên chấm đặc $(-2, -1)$ rồi tăng lên đỉnh $y = 3$ và kết thúc ở $(2, 2.5)$.",
+          "solution": "Tại $x = -2$ có một chấm đặc $(-2, -1)$ và một vòng tròn rỗng $(-2, -2)$ (không lấy), nên đường $x = -2$ chỉ cắt đồ thị tại đúng 1 điểm ⇒ **Là hàm số**. Miền xác định $D = [-3, 2]$; miền giá trị $R = [-3, -2) \\cup [-1, 3]$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Đồ thị hàm bậc thang (kiểu phần nguyên $\\lfloor x \\rfloor$) trên lưới tọa độ.",
+          "solution": "Với mỗi bước nhảy của hàm bậc thang, một đầu là chấm đặc và đầu kia là vòng tròn rỗng, nên mỗi đường thẳng đứng chỉ cắt 1 điểm ⇒ **Là hàm số**. Miền xác định là $\\mathbb{R}$ (hoặc đoạn hiển thị $[-3, 3]$); miền giá trị là $\\mathbb{Z}$ (hoặc $\\{-3,-2,-1,0,1,2,3\\}$ trên lưới)."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex4",
@@ -70,7 +199,22 @@
         "Nội suy đồ thị"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Nhiệt độ $T$ ($^\\circ\\text{F}$) tại thành phố Atlanta theo thời gian $t$ (giờ kể từ nửa đêm) được cho bởi bảng:\n\n| $t$ | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ | $14$ |\n|---|---|---|---|---|---|---|---|---|\n| $T$ | $74$ | $69$ | $68$ | $66$ | $70$ | $78$ | $82$ | $86$ |",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Phác thảo đồ thị gần đúng của $T$ theo $t$.",
+          "solution": "Vẽ 8 điểm dữ liệu $(0, 74), (2, 69), (4, 68), (6, 66), (8, 70), (10, 78), (12, 82), (14, 86)$ trên mặt phẳng $(t, T)$ với $t \\in [0, 14]$, $T \\in [65, 90]$, sau đó nối trơn: nhiệt độ giảm nhẹ từ nửa đêm tới mức thấp nhất $66^\\circ\\text{F}$ lúc 6:00 sáng, sau đó tăng đều tới $86^\\circ\\text{F}$ lúc 2:00 chiều."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Ước lượng nhiệt độ vào lúc 9:00 sáng.",
+          "solution": "Lúc 9:00 sáng ứng với $t = 9$. Nội suy tuyến tính giữa $(8, 70)$ và $(10, 78)$:\n\n$$T(9) \\approx \\frac{70 + 78}{2} = 74^\\circ\\text{F}$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex5",
@@ -87,7 +231,34 @@
         "Biến đổi đại số"
       ],
       "relatedLessonId": "01-mappings-and-functions",
-      "relatedSectionId": "sec-1-1-mappings-image-preimage"
+      "relatedSectionId": "sec-1-1-mappings-image-preimage",
+      "stem": "Tính thương sai phân (difference quotient) cho mỗi hàm số sau và rút gọn tối đa:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = 4 + 3x - x^2,\\quad \\dfrac{f(3+h) - f(3)}{h}$",
+          "solution": "$f(3) = 4 + 9 - 9 = 4$ và $f(3+h) = 4 + 3(3+h) - (9 + 6h + h^2) = 4 - 3h - h^2$. Do đó:\n\n$$\\frac{f(3+h) - f(3)}{h} = \\frac{-3h - h^2}{h} = -3 - h \\quad (h \\ne 0)$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = x^3,\\quad \\dfrac{f(a+h) - f(a)}{h}$",
+          "solution": "Khai triển $(a+h)^3 = a^3 + 3a^2 h + 3ah^2 + h^3$:\n\n$$\\frac{(a+h)^3 - a^3}{h} = \\frac{3a^2 h + 3ah^2 + h^3}{h} = 3a^2 + 3ah + h^2 \\quad (h \\ne 0)$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = \\dfrac{1}{x},\\quad \\dfrac{f(x) - f(a)}{x - a}$",
+          "solution": "Quy đồng mẫu số trên tử ($x \\ne 0,\\, a \\ne 0,\\, x \\ne a$):\n\n$$\\frac{\\frac{1}{x} - \\frac{1}{a}}{x - a} = \\frac{a - x}{ax(x - a)} = -\\frac{1}{ax}$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = \\sqrt{x} + 2,\\quad \\dfrac{f(x) - f(1)}{x - 1}$",
+          "solution": "Ta có $f(1) = \\sqrt{1} + 2 = 3$. Tách nhân tử $x - 1 = (\\sqrt{x} - 1)(\\sqrt{x} + 1)$ ($x \\ge 0,\\, x \\ne 1$):\n\n$$\\frac{\\sqrt{x} - 1}{x - 1} = \\frac{1}{\\sqrt{x} + 1}$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex6",
@@ -105,7 +276,58 @@
         "Phân thức tầng"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Tìm miền xác định tự nhiên của mỗi hàm số sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\dfrac{x+4}{x^2 - 9}$",
+          "solution": "$x^2 - 9 \\ne 0 \\iff x \\ne \\pm 3 \\implies D = \\mathbb{R} \\setminus \\{-3, 3\\}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\dfrac{x^2 + 1}{x^2 + 4x - 21}$",
+          "solution": "$x^2 + 4x - 21 = (x + 7)(x - 3) \\ne 0 \\implies D = \\mathbb{R} \\setminus \\{-7, 3\\}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(t) = \\sqrt[3]{2t - 1}$",
+          "solution": "Căn bậc 3 (lẻ) xác định với mọi số thực $\\implies D = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$g(t) = \\sqrt{3 - t} - \\sqrt{2 + t}$",
+          "solution": "$\\begin{cases} 3 - t \\ge 0 \\\\ 2 + t \\ge 0 \\end{cases} \\iff -2 \\le t \\le 3 \\implies D = [-2, 3]$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$h(x) = \\dfrac{1}{\\sqrt[4]{x^2 - 5x}}$",
+          "solution": "Căn bậc 4 dưới mẫu đòi hỏi $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\implies D = (-\\infty, 0) \\cup (5, +\\infty)$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(u) = \\dfrac{u + 1}{1 + \\frac{1}{u + 1}}$",
+          "solution": "Cần $u + 1 \\ne 0$ (mẫu phụ) và $1 + \\frac{1}{u+1} = \\frac{u+2}{u+1} \\ne 0 \\iff u \\ne -2$. Vậy $D = \\mathbb{R} \\setminus \\{-2, -1\\}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$F(p) = \\sqrt{2 - \\sqrt{p}}$",
+          "solution": "Cần $p \\ge 0$ và $2 - \\sqrt{p} \\ge 0 \\iff \\sqrt{p} \\le 2 \\iff p \\le 4$. Vậy $D = [0, 4]$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$h(x) = \\sqrt{x^2 - 4x - 5}$",
+          "solution": "$x^2 - 4x - 5 = (x - 5)(x + 1) \\ge 0 \\implies D = (-\\infty, -1] \\cup [5, +\\infty)$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex7",
@@ -122,7 +344,34 @@
         "Phác thảo đồ thị"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Tính $f(-3)$, $f(0)$, $f(2)$ và mô tả cách phác thảo đồ thị của 4 hàm từng đoạn sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\begin{cases} x^2 + 2, & x < 0 \\\\ x, & x \\ge 0 \\end{cases}$",
+          "solution": "$f(-3) = (-3)^2 + 2 = 11$; $f(0) = 0$; $f(2) = 2$. Đồ thị: nhánh trái parabol $y = x^2 + 2$ dừng ở vòng rỗng $(0, 2)$; nhánh phải tia $y = x$ bắt đầu từ chấm đặc $(0, 0)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\begin{cases} 5, & x < 2 \\\\ \\frac{1}{2}x - 3, & x \\ge 2 \\end{cases}$",
+          "solution": "$f(-3) = 5$; $f(0) = 5$; $f(2) = \\frac{1}{2}(2) - 3 = -2$. Đồ thị: tia ngang $y = 5$ dừng ở vòng rỗng $(2, 5)$; tia $y = \\frac{1}{2}x - 3$ bắt đầu từ chấm đặc $(2, -2)$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = \\begin{cases} x + 1, & x \\le -1 \\\\ x^2, & x > -1 \\end{cases}$",
+          "solution": "$f(-3) = -2$; $f(0) = 0$; $f(2) = 4$. Đồ thị: tia $y = x + 1$ kết thúc tại chấm đặc $(-1, 0)$; parabol $y = x^2$ bắt đầu từ vòng rỗng $(-1, 1)$ đi qua $(0, 0)$ và tăng về $+\\infty$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f_{52}(x) = \\begin{cases} -1, & x \\le 1 \\\\ 7 - 2x, & x > 1 \\end{cases}$",
+          "solution": "$f_{52}(-3) = -1$; $f_{52}(0) = -1$; $f_{52}(2) = 7 - 4 = 3$. Đồ thị: tia ngang $y = -1$ kết thúc tại chấm đặc $(1, -1)$; tia $y = 7 - 2x$ bắt đầu từ vòng rỗng $(1, 5)$ đi xuống qua $(3.5, 0)$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex8",
@@ -140,7 +389,46 @@
         "Miền thực tế"
       ],
       "relatedLessonId": "03-elementary-functions-models",
-      "relatedSectionId": "sec-1-3-polynomials-interpolation"
+      "relatedSectionId": "sec-1-3-polynomials-interpolation",
+      "stem": "Tìm công thức cho hàm số được mô tả và nêu miền xác định thực tế của nó:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Hình chữ nhật chu vi $20\\text{ m}$: diện tích $A$ theo độ dài một cạnh $x$.",
+          "solution": "Gọi cạnh còn lại là $y$. Ta có $2(x + y) = 20 \\implies y = 10 - x$. Do $x > 0$ và $y > 0$:\n\n$$A(x) = x(10 - x) = 10x - x^2, \\quad D = (0, 10)$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Hình chữ nhật diện tích $16\\text{ m}^2$: chu vi $P$ theo độ dài một cạnh $x$.",
+          "solution": "Từ $xy = 16 \\implies y = \\frac{16}{x}$ ($x > 0$):\n\n$$P(x) = 2\\left(x + \\frac{16}{x}\\right), \\quad D = (0, +\\infty)$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tam giác đều: diện tích $A$ theo độ dài cạnh $x$.",
+          "solution": "Chiều cao tam giác đều cạnh $x$ là $\\frac{\\sqrt{3}}{2}x$:\n\n$$A(x) = \\frac{1}{2} \\cdot x \\cdot \\frac{\\sqrt{3}}{2}x = \\frac{\\sqrt{3}}{4}x^2, \\quad D = (0, +\\infty)$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Hộp chữ nhật kín thể tích $8\\text{ ft}^3$, chiều dài gấp đôi chiều rộng $w$: chiều cao $h$ theo $w$.",
+          "solution": "Chiều dài $l = 2w$, thể tích $V = l \\cdot w \\cdot h = 2w^2 h = 8$:\n\n$$h(w) = \\frac{4}{w^2}, \\quad D = (0, +\\infty)$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Hộp chữ nhật hở (không nắp) thể tích $2\\text{ m}^3$, đáy vuông cạnh $x$: diện tích bề mặt $S$ theo $x$.",
+          "solution": "Thể tích $x^2 h = 2 \\implies h = \\frac{2}{x^2}$. Diện tích gồm 1 đáy vuông và 4 mặt bên:\n\n$$S(x) = x^2 + 4xh = x^2 + \\frac{8}{x}, \\quad D = (0, +\\infty)$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "Hình trụ tròn đứng thể tích $25\\text{ in}^3$: bán kính $r$ theo chiều cao $h$.",
+          "solution": "Thể tích $\\pi r^2 h = 25 \\implies r^2 = \\frac{25}{\\pi h}$:\n\n$$r(h) = \\sqrt{\\frac{25}{\\pi h}} = \\frac{5}{\\sqrt{\\pi h}}, \\quad D = (0, +\\infty)$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex9",
@@ -158,7 +446,34 @@
         "Đoạn thẳng"
       ],
       "relatedLessonId": "03-elementary-functions-models",
-      "relatedSectionId": "sec-1-3-linear-regression"
+      "relatedSectionId": "sec-1-3-linear-regression",
+      "stem": "Tìm công thức và miền xác định cho hàm số có đồ thị là:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Đoạn thẳng nối hai điểm $(1, -3)$ và $(5, 7)$.",
+          "solution": "$m = \\frac{7 - (-3)}{5 - 1} = \\frac{5}{2}$. Phương trình: $y + 3 = \\frac{5}{2}(x - 1) \\implies f(x) = \\frac{5}{2}x - \\frac{11}{2}$, với $1 \\le x \\le 5$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Đoạn thẳng nối hai điểm $(-5, 10)$ và $(7, -10)$.",
+          "solution": "$m = \\frac{-10 - 10}{7 - (-5)} = -\\frac{5}{3}$. Phương trình: $y - 10 = -\\frac{5}{3}(x + 5) \\implies f(x) = -\\frac{5}{3}x + \\frac{5}{3}$, với $-5 \\le x \\le 7$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Nửa dưới của parabol $x + (y - 1)^2 = 0$.",
+          "solution": "$(y - 1)^2 = -x$ đòi hỏi $x \\le 0$. Do lấy nửa dưới ($y \\le 1$), chọn dấu trừ:\n\n$$f(x) = 1 - \\sqrt{-x}, \\quad x \\le 0$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Nửa trên của đường tròn $x^2 + (y - 2)^2 = 4$.",
+          "solution": "$(y - 2)^2 = 4 - x^2$ đòi hỏi $|x| \\le 2$. Do lấy nửa trên ($y \\ge 2$), chọn dấu cộng:\n\n$$f(x) = 2 + \\sqrt{4 - x^2}, \\quad -2 \\le x \\le 2$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex10",
@@ -175,7 +490,46 @@
         "Miền đối xứng"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-symmetry-periodicity-monotonicity"
+      "relatedSectionId": "sec-1-2-symmetry-periodicity-monotonicity",
+      "stem": "Xác định xem mỗi hàm số $f$ sau là hàm chẵn, hàm lẻ hay không chẵn không lẻ:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\dfrac{x}{x^2 + 1}$",
+          "solution": "Miền $\\mathbb{R}$. $f(-x) = \\frac{-x}{(-x)^2 + 1} = -f(x)$ ⇒ **Hàm lẻ**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\dfrac{x^2}{x^4 + 1}$",
+          "solution": "Miền $\\mathbb{R}$. $f(-x) = \\frac{(-x)^2}{(-x)^4 + 1} = f(x)$ ⇒ **Hàm chẵn**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = \\dfrac{x}{x + 1}$",
+          "solution": "Miền $\\mathbb{R} \\setminus \\{-1\\}$ **không đối xứng** (chứa $1$ nhưng không chứa $-1$) ⇒ **Không chẵn, không lẻ**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = x|x|$",
+          "solution": "Miền $\\mathbb{R}$. $f(-x) = (-x)|-x| = -x|x| = -f(x)$ ⇒ **Hàm lẻ**."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f(x) = 1 + 3x^2 - x^4$",
+          "solution": "Miền $\\mathbb{R}$. $f(-x) = 1 + 3(-x)^2 - (-x)^4 = f(x)$ ⇒ **Hàm chẵn**."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(x) = 1 + 3x^3 - x^5$",
+          "solution": "Miền $\\mathbb{R}$. $f(1) = 3$, $f(-1) = 1 - 3 + 1 = -1$ ($f(-1) \\ne f(1)$ và $f(-1) \\ne -f(1)$) ⇒ **Không chẵn, không lẻ**."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex11",
@@ -228,7 +582,82 @@
         "Hàm sơ cấp"
       ],
       "relatedLessonId": "03-elementary-functions-models",
-      "relatedSectionId": "sec-1-3-power-trigonometric"
+      "relatedSectionId": "sec-1-3-power-trigonometric",
+      "stem": "Phân loại mỗi hàm số sau vào nhóm phù hợp (lũy thừa, căn, đa thức kèm bậc, hữu tỉ, đại số, lượng giác, mũ, logarit):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = x^3 + 3x^2$",
+          "solution": "**Đa thức bậc 3** (cũng là hàm hữu tỉ, đại số)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$g(t) = \\cos^2 t - \\sin t$",
+          "solution": "**Hàm lượng giác**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$r(t) = t^{\\sqrt{3}}$",
+          "solution": "**Hàm lũy thừa** (số mũ thực $\\sqrt{3}$)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$v(t) = 8^t$",
+          "solution": "**Hàm mũ** (cơ số $8$)."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$y = \\dfrac{\\sqrt{x}}{x^2 + 1}$",
+          "solution": "**Hàm đại số** (không phải hữu tỉ vì chứa $\\sqrt{x}$)."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$g(u) = \\log_{10} u$",
+          "solution": "**Hàm logarit** (cơ số $10$)."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f(t) = \\dfrac{3t^2 + 2}{t}$",
+          "solution": "**Hàm hữu tỉ** (tỉ số hai đa thức, cũng là đại số)."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$h(r) = 2.3^r$",
+          "solution": "**Hàm mũ** (cơ số $2.3$)."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$s(t) = \\sqrt{t + 4}$",
+          "solution": "**Hàm đại số** (dạng căn của đa thức bậc 1)."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$y = x^4 + 5$",
+          "solution": "**Đa thức bậc 4** (cũng là hàm hữu tỉ, đại số)."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$g(x) = \\sqrt[3]{x}$",
+          "solution": "**Hàm căn** (đồng thời là hàm lũy thừa $x^{1/3}$ và hàm đại số)."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$y = \\dfrac{1}{x^2}$",
+          "solution": "**Hàm hữu tỉ** (đồng thời là hàm lũy thừa $x^{-2}$ và hàm đại số)."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex14",
@@ -245,7 +674,22 @@
         "Ý nghĩa hệ số góc"
       ],
       "relatedLessonId": "03-elementary-functions-models",
-      "relatedSectionId": "sec-1-3-linear-regression"
+      "relatedSectionId": "sec-1-3-linear-regression",
+      "stem": "Một mô hình tuyến tính biểu diễn nhiệt độ bề mặt trung bình của Trái Đất bởi $T = 0.02t + 8.50$, trong đó $T$ tính bằng $^\\circ\\text{C}$ và $t$ là số năm kể từ năm $1900$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Hệ số góc và tung độ gốc biểu thị điều gì?",
+          "solution": "**Hệ số góc $m = 0.02\\ (^\\circ\\text{C/năm})$:** nhiệt độ bề mặt trung bình tăng khoảng $0.02^\\circ\\text{C}$ mỗi năm (tương đương $2^\\circ\\text{C}$ mỗi thế kỷ). **Tung độ gốc $b = 8.50\\ (^\\circ\\text{C})$:** nhiệt độ trung bình ước tính tại năm gốc $1900$ ($t = 0$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Dự đoán nhiệt độ bề mặt trung bình của Trái Đất vào năm $2100$.",
+          "solution": "Năm $2100$ ứng với $t = 2100 - 1900 = 200$:\n\n$$T(200) = 0.02(200) + 8.50 = 4.00 + 8.50 = 12.50^\\circ\\text{C}$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex15",
@@ -262,7 +706,28 @@
         "Kinh tế học"
       ],
       "relatedLessonId": "03-elementary-functions-models",
-      "relatedSectionId": "sec-1-3-linear-regression"
+      "relatedSectionId": "sec-1-3-linear-regression",
+      "stem": "Một xưởng gỗ có chi phí sản xuất $2200\\text{ USD}$ cho $100$ chiếc ghế/ngày và $4800\\text{ USD}$ cho $300$ chiếc ghế/ngày. Giả sử quan hệ là tuyến tính:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Biểu diễn chi phí $C$ theo số ghế $x$.",
+          "solution": "Tính hệ số góc:\n\n$$m = \\frac{4800 - 2200}{300 - 100} = \\frac{2600}{200} = 13$$\n\nPhương trình đường thẳng qua $(100, 2200)$:\n\n$$C(x) = 13(x - 100) + 2200 = 13x + 900 \\quad (x \\ge 0)$$\n\nĐồ thị là tia bắt đầu từ $(0, 900)$, đi qua $(100, 2200)$ và $(300, 4800)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Hệ số góc của đồ thị là gì và biểu thị điều gì?",
+          "solution": "Hệ số góc $m = 13\\text{ USD/ghế}$ biểu thị **chi phí biến đổi (chi phí biên)**: để sản xuất thêm 1 chiếc ghế cần thêm $13\\text{ USD}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tung độ gốc $C(0)$ là gì và biểu thị điều gì?",
+          "solution": "Tung độ gốc $C(0) = 900\\text{ USD}$ biểu thị **chi phí cố định** hằng ngày (tiền thuê xưởng, khấu hao máy móc...) ngay cả khi không sản xuất chiếc ghế nào."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex16",
@@ -280,7 +745,58 @@
         "Đối xứng"
       ],
       "relatedLessonId": "04-graph-transformations",
-      "relatedSectionId": "sec-1-4-shifts-reflections"
+      "relatedSectionId": "sec-1-4-shifts-reflections",
+      "stem": "Cho đồ thị hàm số $y = f(x)$. Viết phương trình đồ thị thu được sau mỗi phép biến đổi sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tịnh tiến lên trên $3$ đơn vị.",
+          "solution": "**Quy tắc:** Tịnh tiến dọc lên $k > 0$ đơn vị thay $y$ bởi $y - k$, tức là cộng $k$ ra **ngoài** hàm.\n\n$$y = f(x) + 3$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tịnh tiến xuống dưới $3$ đơn vị.",
+          "solution": "**Quy tắc:** Tịnh tiến dọc xuống $k > 0$ đơn vị trừ $k$ ra **ngoài** hàm.\n\n$$y = f(x) - 3$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tịnh tiến sang phải $3$ đơn vị.",
+          "solution": "**Quy tắc:** Tịnh tiến ngang sang phải $h > 0$ đơn vị thay $x$ bởi $x - h$ **bên trong** đối số.\n\n$$y = f(x - 3)$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tịnh tiến sang trái $3$ đơn vị.",
+          "solution": "**Quy tắc:** Tịnh tiến ngang sang trái $h > 0$ đơn vị thay $x$ bởi $x + h$ **bên trong** đối số.\n\n$$y = f(x + 3)$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Đối xứng qua trục hoành ($Ox$).",
+          "solution": "**Quy tắc:** Phép đối xứng qua $Ox$ giữ nguyên hoành độ và đổi dấu tung độ $(x, y) \\mapsto (x, -y)$, tức $-y = f(x)$.\n\n$$y = -f(x)$$"
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "Đối xứng qua trục tung ($Oy$).",
+          "solution": "**Quy tắc:** Phép đối xứng qua $Oy$ đổi dấu hoành độ và giữ nguyên tung độ $(x, y) \\mapsto (-x, y)$.\n\n$$y = f(-x)$$"
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "Kéo giãn theo phương thẳng đứng với hệ số $3$.",
+          "solution": "**Quy tắc:** Nhân toàn bộ tung độ với $c = 3 > 1$ ở **bên ngoài** hàm.\n\n$$y = 3f(x)$$"
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "Thu nhỏ (co) theo phương thẳng đứng với hệ số $3$.",
+          "solution": "**Quy tắc:** Chia toàn bộ tung độ cho $3$ (tức nhân với $\\frac{1}{3}$) ở **bên ngoài** hàm.\n\n$$y = \\frac{1}{3}f(x)$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex17",
@@ -298,7 +814,46 @@
         "Thứ tự biến đổi"
       ],
       "relatedLessonId": "04-graph-transformations",
-      "relatedSectionId": "sec-1-4-scaling-combined"
+      "relatedSectionId": "sec-1-4-scaling-combined",
+      "stem": "Giải thích cách thu được mỗi đồ thị sau từ đồ thị gốc $y = f(x)$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$y = f(x) + 8$",
+          "solution": "**Nhận diện:** Cộng hằng số $+8$ ở **bên ngoài** hàm làm tăng mọi tung độ thêm $8$.\n\n⇒ **Kết luận:** Tịnh tiến đồ thị **lên trên** $8$ đơn vị."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$y = f(x + 8)$",
+          "solution": "**Nhận diện:** Thay $x$ bởi $x + 8 = x - (-8)$ ở **bên trong** hàm nên điểm có cùng tung độ dịch sang trái $8$.\n\n⇒ **Kết luận:** Tịnh tiến đồ thị **sang trái** $8$ đơn vị."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$y = 8f(x)$",
+          "solution": "**Nhận diện:** Nhân hệ số $c = 8 > 1$ ở **bên ngoài** hàm làm mọi tung độ tăng gấp $8$ lần.\n\n⇒ **Kết luận:** **Kéo giãn đứng** với hệ số $8$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$y = f(8x)$",
+          "solution": "**Nhận diện:** Nhân hệ số $c = 8 > 1$ **bên trong** đối số làm hoành độ tương ứng bị chia cho $8$.\n\n⇒ **Kết luận:** **Co (nén) ngang** với hệ số $8$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$y = -f(x) - 1$",
+          "solution": "**Bước 1:** Dấu trừ trước $f(x)$ tạo $y = -f(x)$ (đối xứng qua $Ox$).\n**Bước 2:** Trừ thêm $1$ ngoài hàm tạo $y = -f(x) - 1$ (dịch xuống $1$ đơn vị).\n\n⇒ **Kết luận:** Lấy **đối xứng qua $Ox$**, sau đó **tịnh tiến xuống** $1$ đơn vị."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$y = 8f\\left(\\frac{1}{8}x\\right)$",
+          "solution": "**Bước 1:** Thay $x \\mapsto \\frac{1}{8}x$ bên trong hàm làm hoành độ nhân $8$ (kéo giãn ngang hệ số $8$).\n**Bước 2:** Nhân $8$ bên ngoài hàm làm tung độ nhân $8$ (kéo giãn đứng hệ số $8$).\n\n⇒ **Kết luận:** **Kéo giãn ngang hệ số $8$** và **kéo giãn đứng hệ số $8$**."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex18",
@@ -315,7 +870,22 @@
         "Miền xác định"
       ],
       "relatedLessonId": "01-mappings-and-functions",
-      "relatedSectionId": "sec-1-1-function-operations-composition"
+      "relatedSectionId": "sec-1-1-function-operations-composition",
+      "stem": "Tìm $f + g$, $f - g$, $fg$, $f/g$ và miền xác định của từng biểu thức:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\sqrt{25 - x^2},\\quad g(x) = \\sqrt{x + 1}$",
+          "solution": "$D_f = [-5, 5]$, $D_g = [-1, +\\infty) \\implies D_f \\cap D_g = [-1, 5]$.\n  - $(f+g)(x) = \\sqrt{25 - x^2} + \\sqrt{x + 1}$, miền $[-1, 5]$.\n  - $(f-g)(x) = \\sqrt{25 - x^2} - \\sqrt{x + 1}$, miền $[-1, 5]$.\n  - $(fg)(x) = \\sqrt{(25 - x^2)(x + 1)}$, miền $[-1, 5]$.\n  - $(f/g)(x) = \\sqrt{\\frac{25 - x^2}{x + 1}}$, cần thêm $x + 1 \\ne 0 \\implies$ miền $(-1, 5]$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\dfrac{1}{x - 1},\\quad g(x) = \\dfrac{1}{x} - 2$",
+          "solution": "$D_f = \\mathbb{R} \\setminus \\{1\\}$, $D_g = \\mathbb{R} \\setminus \\{0\\} \\implies D_f \\cap D_g = \\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f+g)(x) = \\frac{1}{x-1} + \\frac{1 - 2x}{x} = \\frac{-2x^2 + 4x - 1}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f-g)(x) = \\frac{1}{x-1} - \\frac{1 - 2x}{x} = \\frac{2x^2 - 2x + 1}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(fg)(x) = \\frac{1 - 2x}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f/g)(x) = \\frac{x}{(x - 1)(1 - 2x)}$, loại thêm nghiệm $g(x) = 0 \\iff x = \\frac{1}{2} \\implies$ miền $\\mathbb{R} \\setminus \\left\\{0,\\, \\frac{1}{2},\\, 1\\right\\}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex19",
@@ -332,7 +902,34 @@
         "Biểu diễn bảng"
       ],
       "relatedLessonId": "01-mappings-and-functions",
-      "relatedSectionId": "sec-1-1-function-operations-composition"
+      "relatedSectionId": "sec-1-1-function-operations-composition",
+      "stem": "Cho bảng giá trị:\n\n| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n|---|---|---|---|---|---|---|\n| $f(x)$ | $3$ | $1$ | $5$ | $6$ | $2$ | $4$ |\n| $g(x)$ | $5$ | $3$ | $4$ | $1$ | $3$ | $2$ |\n\nTính:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(g(3))$",
+          "solution": "$g(3) = 4 \\implies f(g(3)) = f(4) = 6$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$g(f(2))$",
+          "solution": "$f(2) = 1 \\implies g(f(2)) = g(1) = 5$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$(f \\circ g)(5)$",
+          "solution": "$(f \\circ g)(5) = f(g(5)) = f(3) = 5$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$(g \\circ f)(5)$.",
+          "solution": "$(g \\circ f)(5) = g(f(5)) = g(2) = 3$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex20",
@@ -350,7 +947,28 @@
         "Ứng dụng kỹ thuật"
       ],
       "relatedLessonId": "04-graph-transformations",
-      "relatedSectionId": "sec-1-4-shifts-reflections"
+      "relatedSectionId": "sec-1-4-shifts-reflections",
+      "stem": "Hàm Heaviside được định nghĩa bởi $H(t) = \\begin{cases} 0, & t < 0 \\\\ 1, & t \\ge 0 \\end{cases}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Phác thảo đồ thị của $H(t)$.",
+          "solution": "Tia ngang $y = 0$ với $t < 0$ kết thúc ở vòng rỗng $(0, 0)$; tia ngang $y = 1$ với $t \\ge 0$ bắt đầu tại chấm đặc $(0, 1)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Công tắc bật tại $t = 0$ cấp điện áp $120\\text{ V}$ tức thời. Viết $V(t)$ theo $H(t)$.",
+          "solution": "$V(t) = 120H(t)$ (nhảy từ $0\\text{ V}$ lên $120\\text{ V}$ tại $t = 0$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Công tắc bật tại $t = 5\\text{ s}$ cấp điện áp $240\\text{ V}$ tức thời. Viết $V(t)$ theo $H(t)$.",
+          "solution": "$V(t) = 240H(t - 5)$ (bằng $0$ khi $t < 5$ và nhảy lên $240\\text{ V}$ khi $t \\ge 5$)."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex21",
@@ -403,7 +1021,34 @@
         "Chứng minh"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-symmetry-periodicity-monotonicity"
+      "relatedSectionId": "sec-1-2-symmetry-periodicity-monotonicity",
+      "stem": "Cho $f$ xác định trên toàn bộ $\\mathbb{R}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh $E(x) = f(x) + f(-x)$ là hàm chẵn.",
+          "solution": "$E(-x) = f(-x) + f(-(-x)) = f(-x) + f(x) = E(x)$ ⇒ $E$ **chẵn**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chứng minh $O(x) = f(x) - f(-x)$ là hàm lẻ.",
+          "solution": "$O(-x) = f(-x) - f(-(-x)) = -(f(x) - f(-x)) = -O(x)$ ⇒ $O$ **lẻ**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Chứng minh mọi hàm $f$ đều viết được thành tổng của một hàm chẵn và một hàm lẻ.",
+          "solution": "Đặt $f_e(x) = \\frac{f(x) + f(-x)}{2}$ (chẵn) và $f_o(x) = \\frac{f(x) - f(-x)}{2}$ (lẻ). Rõ ràng:\n\n$$f_e(x) + f_o(x) = \\frac{2f(x)}{2} = f(x)$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Áp dụng cho $f(x) = 2^x + (x - 3)^2$.",
+          "solution": "Với $f(x) = 2^x + (x - 3)^2 = 2^x + x^2 - 6x + 9$, ta có $f(-x) = 2^{-x} + x^2 + 6x + 9$:\n\n$$f_e(x) = \\frac{2^x + 2^{-x}}{2} + x^2 + 9 \\quad (\\text{chẵn}), \\qquad f_o(x) = \\frac{2^x - 2^{-x}}{2} - 6x \\quad (\\text{lẻ})$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex24",
@@ -420,7 +1065,40 @@
         "Biến đổi đồ thị"
       ],
       "relatedLessonId": "05-exponential-functions-number-e",
-      "relatedSectionId": "sec-1-5-number-e-applications"
+      "relatedSectionId": "sec-1-5-number-e-applications",
+      "stem": "Bắt đầu từ đồ thị hàm mũ $y = e^x$, viết phương trình đồ thị thu được sau mỗi phép biến đổi:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tịnh tiến xuống dưới $2$ đơn vị.",
+          "solution": "**Quy tắc:** Tịnh tiến dọc xuống $k = 2$ đơn vị bằng cách trừ $2$ ngoài hàm (tiệm cận ngang dịch từ $y = 0$ xuống $y = -2$).\n\n$$y = e^x - 2$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tịnh tiến sang phải $2$ đơn vị.",
+          "solution": "**Quy tắc:** Thay $x$ bởi $x - 2$ bên trong đối số của hàm $f(x) = e^x$.\n\n$$y = e^{x - 2}$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Đối xứng qua trục hoành ($Ox$).",
+          "solution": "**Quy tắc:** Đổi dấu tung độ $(x, y) \\mapsto (x, -y)$, tức nhân $-1$ bên ngoài hàm (đồ thị nằm hoàn toàn dưới trục hoành).\n\n$$y = -e^x$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Đối xứng qua trục tung ($Oy$).",
+          "solution": "**Quy tắc:** Đổi dấu hoành độ $(x, y) \\mapsto (-x, y)$, biến hàm mũ tăng thành hàm mũ giảm.\n\n$$y = e^{-x}$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Đối xứng qua trục hoành rồi tiếp tục đối xứng qua trục tung.",
+          "solution": "**Bước 1 (Qua $Ox$):** $y = e^x \\longrightarrow y = -e^x$.\n**Bước 2 (Qua $Oy$):** Thay $x$ bởi $-x$ ta thu được:\n\n$$y = -e^{-x}$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex25",
@@ -437,7 +1115,22 @@
         "Đối xứng tổng quát"
       ],
       "relatedLessonId": "05-exponential-functions-number-e",
-      "relatedSectionId": "sec-1-5-number-e-applications"
+      "relatedSectionId": "sec-1-5-number-e-applications",
+      "stem": "Bắt đầu từ đồ thị hàm mũ $y = e^x$, tìm phương trình đường cong thu được qua các phép đối xứng tổng quát sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Lấy đối xứng qua đường thẳng ngang $y = 4$.",
+          "solution": "**Công thức đối xứng:** Điểm $(x, y)$ đối xứng qua đường $y = c$ có ảnh $(x, 2c - y)$. Với $c = 4$, thay $y$ bởi $8 - y$:\n\n$$8 - y = e^x \\iff y = 8 - e^x$$\n\n*(Kiểm tra: trung bình tung độ $\\frac{y + (8-y)}{2} = 4$; tiệm cận ngang dịch từ $y=0$ sang $y=8$.)*"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Lấy đối xứng qua đường thẳng đứng $x = 2$.",
+          "solution": "**Công thức đối xứng:** Điểm $(x, y)$ đối xứng qua đường $x = a$ có ảnh $(2a - x, y)$. Với $a = 2$, thay $x$ bởi $4 - x$:\n\n$$y = e^{4 - x}$$\n\n*(Kiểm tra: giao điểm gốc $(0, 1)$ chuyển sang $(4, 1)$ và điểm cố định $(2, e^2)$ đứng yên.)*"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex26",
@@ -454,7 +1147,34 @@
         "Miền xác định"
       ],
       "relatedLessonId": "05-exponential-functions-number-e",
-      "relatedSectionId": "sec-1-5-exponential-properties"
+      "relatedSectionId": "sec-1-5-exponential-properties",
+      "stem": "Tìm miền xác định của mỗi hàm số sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\dfrac{1 - e^{x^2}}{1 - e^{1 - x^2}}$",
+          "solution": "Mẫu số khác $0 \\iff e^{1 - x^2} \\ne 1 = e^0 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1$. Vậy $D = \\mathbb{R} \\setminus \\{-1, 1\\}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\dfrac{1 + x}{e^{\\cos x}}$",
+          "solution": "Vì $e^{\\cos x} > 0$ với mọi $x \\in \\mathbb{R}$ nên mẫu không bao giờ bằng $0$. Vậy $D = \\mathbb{R}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$g(t) = \\sqrt{10^t - 100}$",
+          "solution": "Cần $10^t - 100 \\ge 0 \\iff 10^t \\ge 10^2 \\iff t \\ge 2$ (do $10 > 1$). Vậy $D = [2, +\\infty)$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$g(t) = \\sin(e^t - 1)$",
+          "solution": "Cả $e^t - 1$ lẫn $\\sin(\\cdot)$ đều xác định trên toàn $\\mathbb{R}$. Vậy $D = \\mathbb{R}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex27",
@@ -471,7 +1191,64 @@
         "Phép thử đường ngang"
       ],
       "relatedLessonId": "06-inverse-logarithm-inverse-trig",
-      "relatedSectionId": "sec-1-6-inverse-functions"
+      "relatedSectionId": "sec-1-6-inverse-functions",
+      "stem": "Xác định xem mỗi hàm số sau có phải là **đơn ánh** (one-to-one) hay không:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Bảng: $(1, 1.5), (2, 2.0), (3, 3.6), (4, 5.3), (5, 2.8), (6, 2.0)$.",
+          "solution": "**Không đơn ánh**, vì $f(2) = f(6) = 2.0$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Bảng: $(1, 1.0), (2, 1.9), (3, 2.8), (4, 3.5), (5, 3.1), (6, 2.9)$.",
+          "solution": "**Có thể đơn ánh** (trên tập hữu hạn đã cho, cả 6 giá trị đầu ra đều đôi một phân biệt: $1.0, 1.9, 2.8, 3.5, 3.1, 2.9$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Đồ thị hình chuông (tăng rồi giảm đối xứng qua trục $Oy$).",
+          "solution": "**Không đơn ánh** (đường ngang cắt 2 điểm)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Đồ thị hàm mũ luôn đồng biến tăng.",
+          "solution": "**Đơn ánh** (tăng ngặt nên mọi đường ngang cắt tối đa 1 điểm)."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Đồ thị bậc ba có một cực đại và một cực tiểu.",
+          "solution": "**Không đơn ánh** (giữa cực đại và cực tiểu có đường ngang cắt 3 điểm)."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(x) = 2x + 3$",
+          "solution": "**Đơn ánh**, vì $2x_1 + 3 = 2x_2 + 3 \\implies x_1 = x_2$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f(x) = x^4 - 16$",
+          "solution": "**Không đơn ánh**, vì $f(-1) = f(1) = -15$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$f(x) = 1 - \\sin x$",
+          "solution": "**Không đơn ánh**, vì $f(0) = f(\\pi) = 1$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$f(x) = \\sqrt{x},\\quad x \\ge 0$",
+          "solution": "**Đơn ánh** trên $[0, +\\infty)$, vì $\\sqrt{x_1} = \\sqrt{x_2} \\implies x_1 = x_2$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex28",
@@ -489,7 +1266,22 @@
         "Liên hệ Chương 2"
       ],
       "relatedLessonId": "03-elementary-functions-models",
-      "relatedSectionId": "sec-1-3-linear-regression"
+      "relatedSectionId": "sec-1-3-linear-regression",
+      "stem": "Bảng số bước đi ghi nhận sau $t$ phút kể từ 3:00 chiều:\n\n| $t$ (phút) | $0$ | $10$ | $20$ | $30$ | $40$ |\n|---|---|---|---|---|---|\n| Số bước $S(t)$ | $3438$ | $4559$ | $5622$ | $6536$ | $7398$ |",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tính hệ số góc dây cung (tốc độ đi bộ trung bình) trên các khoảng: (i) $[0, 40]$, (ii) $[10, 20]$, (iii) $[20, 30]$.",
+          "solution": "Các hệ số góc biểu diễn **tốc độ đi bộ trung bình** (bước/phút) trong từng khoảng thời gian:\n  - (i) $[0, 40]$: $\\frac{7398 - 3438}{40 - 0} = \\frac{3960}{40} = 99$ bước/phút.\n  - (ii) $[10, 20]$: $\\frac{5622 - 4559}{20 - 10} = \\frac{1063}{10} = 106.3$ bước/phút.\n  - (iii) $[20, 30]$: $\\frac{6536 - 5622}{30 - 20} = \\frac{914}{10} = 91.4$ bước/phút."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Ước tính tốc độ đi bộ tại 3:20 chiều ($t = 20$) bằng trung bình hai hệ số góc ở (ii) và (iii).",
+          "solution": "Ước lượng tốc độ tại 3:20 chiều ($t = 20$):\n\n$$v(20) \\approx \\frac{106.3 + 91.4}{2} = 98.85 \\text{ bước/phút}$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex29",
@@ -507,7 +1299,34 @@
         "Liên hệ Chương 2"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Dựa vào đồ thị hàm số $g(x)$ trong phiếu bài tập (có lỗ thủng tại $x = -3$; tại $x = 0$ nhánh trái kết thúc bằng chấm đặc $(0, 0.5)$ và nhánh phải bắt đầu bằng vòng rỗng $(0, -1)$; quanh $x = 4$ hàm dao động nhanh giữa $0$ và $3$), hãy tìm số $a$ thỏa mãn:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to a} g(x)$ không tồn tại nhưng $g(a)$ xác định.",
+          "solution": "**$a = 0$** (bước nhảy, $g(0) \\approx 0.5$ xác định) hoặc **$a = 4$** (dao động không có giới hạn nhưng hàm vẫn nhận giá trị)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to a} g(x)$ tồn tại nhưng $g(a)$ không xác định.",
+          "solution": "**$a = -3$** (lỗ thủng: giới hạn hai phía đều tiến về cùng tung độ, nhưng vòng tròn rỗng nên $g(-3)$ không xác định)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Cả hai giới hạn một phía tại $a$ tồn tại nhưng $\\lim_{x \\to a} g(x)$ không tồn tại.",
+          "solution": "**$a = 0$** ($\\lim_{x \\to 0^-} g(x) \\approx 0.5$ và $\\lim_{x \\to 0^+} g(x) \\approx -1$ đều tồn tại nhưng khác nhau)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{x \\to a^+} g(x) = g(a)$ nhưng $\\lim_{x \\to a^-} g(x) \\ne g(a)$.",
+          "solution": "**Lưu ý đối chiếu hình vẽ:** trên đồ thị in trong phiếu, tại $a = 0$ nhánh trái kết thúc bằng **chấm đặc** còn nhánh phải bắt đầu bằng **vòng rỗng**, nên thực tế $\\lim_{x \\to 0^-} g(x) = g(0) \\ne \\lim_{x \\to 0^+} g(x)$ (ngược chiều trái/phải so với câu hỏi). Không có điểm nào khác trên hình thỏa mãn chính xác (d); nếu đề bài đảo vị trí chấm đặc ở nhánh phải thì đáp án dự định là $a = 0$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex30",
@@ -543,7 +1362,82 @@
         "Lượng giác"
       ],
       "relatedLessonId": "06-inverse-logarithm-inverse-trig",
-      "relatedSectionId": "sec-1-6-logarithms"
+      "relatedSectionId": "sec-1-6-logarithms",
+      "stem": "Xác định 12 giới hạn vô cực sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to 5^+} \\frac{x+1}{x-5}$",
+          "solution": "Tử $\\to 6 > 0$, mẫu $\\to 0^+$ ⇒ **$+\\infty$**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to 5^-} \\frac{x+1}{x-5}$",
+          "solution": "Tử $\\to 6 > 0$, mẫu $\\to 0^-$ ⇒ **$-\\infty$**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\lim_{x \\to 2} \\frac{x^2}{(x-2)^2}$",
+          "solution": "Tử $\\to 4 > 0$, mẫu $(x-2)^2 \\to 0^+$ ⇒ **$+\\infty$**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{x \\to 3^-} \\frac{\\sqrt{x}}{(x-3)^5}$",
+          "solution": "Tử $\\to \\sqrt{3} > 0$, mẫu $(x-3)^5 \\to 0^-$ (mũ lẻ) ⇒ **$-\\infty$**."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\lim_{x \\to 1^+} \\ln(\\sqrt{x} - 1)$",
+          "solution": "Khi $x \\to 1^+$, $\\sqrt{x} - 1 \\to 0^+$ ⇒ $\\ln(\\sqrt{x} - 1) \\to$ **$-\\infty$**."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\lim_{x \\to 0^+} \\ln(\\sin x)$",
+          "solution": "Khi $x \\to 0^+$, $\\sin x \\to 0^+$ ⇒ $\\ln(\\sin x) \\to$ **$-\\infty$**."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\lim_{x \\to (\\pi/2)^+} \\frac{1}{x}\\sec x$",
+          "solution": "Khi $x \\to (\\pi/2)^+$, $\\frac{1}{x} \\to \\frac{2}{\\pi} > 0$ và $\\cos x \\to 0^- \\implies \\sec x \\to -\\infty$ ⇒ **$-\\infty$**."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\lim_{x \\to \\pi^-} x\\cot x$",
+          "solution": "Khi $x \\to \\pi^-$, $x \\to \\pi > 0$, $\\cos x \\to -1$, $\\sin x \\to 0^+ \\implies \\cot x \\to -\\infty$ ⇒ **$-\\infty$**."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\lim_{x \\to 1} \\frac{x^2 + 2x}{x^2 - 2x + 1}$",
+          "solution": "$\\frac{x^2 + 2x}{(x-1)^2}$: tử $\\to 3 > 0$, mẫu $\\to 0^+$ ⇒ **$+\\infty$**."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\lim_{x \\to 3^-} \\frac{x^2 + 4x}{x^2 - 2x - 3}$",
+          "solution": "$\\frac{x(x+4)}{(x-3)(x+1)}$: khi $x \\to 3^-$, tử $\\to 21 > 0$, $x+1 \\to 4 > 0$, $x-3 \\to 0^-$ ⇒ **$-\\infty$**."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\lim_{x \\to 0} (\\ln x^2 - x^{-2})$",
+          "solution": "Khi $x \\to 0$: $x^2 \\to 0^+ \\implies \\ln x^2 \\to -\\infty$, đồng thời $-x^{-2} = -\\frac{1}{x^2} \\to -\\infty$ ⇒ tổng **$-\\infty$**."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\ln x\\right)$",
+          "solution": "Khi $x \\to 0^+$: $\\frac{1}{x} \\to +\\infty$, đồng thời $-\\ln x \\to +\\infty$ ⇒ tổng **$+\\infty$**."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex32",
@@ -560,7 +1454,22 @@
         "Giới hạn một phía"
       ],
       "relatedLessonId": "02-representations-properties",
-      "relatedSectionId": "sec-1-2-representations-domain"
+      "relatedSectionId": "sec-1-2-representations-domain",
+      "stem": "Cho hàm signum: $\\operatorname{sgn} x = \\begin{cases} -1, & x < 0 \\\\ 0, & x = 0 \\\\ 1, & x > 0 \\end{cases}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Phác thảo đồ thị.",
+          "solution": "Đồ thị gồm tia ngang $y = -1$ ($x < 0$) dừng ở vòng rỗng $(0, -1)$, điểm cô lập đặc $(0, 0)$, và tia ngang $y = 1$ ($x > 0$) bắt đầu từ vòng rỗng $(0, 1)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tính (hoặc giải thích không tồn tại): (i) $\\lim_{x \\to 0^+} \\operatorname{sgn} x$, (ii) $\\lim_{x \\to 0^-} \\operatorname{sgn} x$, (iii) $\\lim_{x \\to 0} \\operatorname{sgn} x$, (iv) $\\lim_{x \\to 0} |\\operatorname{sgn} x|$.",
+          "solution": "- (i) $\\lim_{x \\to 0^+} \\operatorname{sgn} x = 1$.\n  - (ii) $\\lim_{x \\to 0^-} \\operatorname{sgn} x = -1$.\n  - (iii) $\\lim_{x \\to 0} \\operatorname{sgn} x$ **không tồn tại** vì hai giới hạn một phía khác nhau ($1 \\ne -1$).\n  - (iv) Với mọi $x \\ne 0$, $|\\operatorname{sgn} x| = 1$, nên $\\lim_{x \\to 0} |\\operatorname{sgn} x| = 1$."
+        }
+      ]
     },
     {
       "id": "gt1-ch1-ex33",

@@ -69,7 +69,28 @@
         "Đạo hàm cấp 1 và cấp 2"
       ],
       "relatedLessonId": "06-higher-order-linearization",
-      "relatedSectionId": "sec-3-8-higher-order-leibniz"
+      "relatedSectionId": "sec-3-8-higher-order-leibniz",
+      "stem": "Phương trình chuyển động của chất điểm là $s = t^3 - 3t$, với $s$ tính theo $\\text{m}$, và $t$ tính theo $\\text{s}$. Tìm:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Phương trình biểu diễn vận tốc và gia tốc.",
+          "solution": "Vận tốc: $v(t) = s'(t) = 3t^2 - 3\\text{ (m/s)}$; gia tốc: $a(t) = v'(t) = 6t\\text{ (m/s}^2)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Gia tốc tại $t = 2$.",
+          "solution": "Tại $t = 2\\text{ s}$: $a(2) = 6(2) = 12\\text{ m/s}^2$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Gia tốc khi vận tốc bằng $0$.",
+          "solution": "Khi $v(t) = 0 \\Leftrightarrow 3t^2 - 3 = 0 \\Leftrightarrow t = 1\\text{ s}$ (với $t \\ge 0$). Gia tốc khi đó là $a(1) = 6(1) = 6\\text{ m/s}^2$ (nếu xét cả $t = -1$ thì $a(-1) = -6\\text{ m/s}^2$)."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex5",
@@ -154,7 +175,22 @@
         "Đạo hàm một phía"
       ],
       "relatedLessonId": "01-basic-rules-polynomials-exp",
-      "relatedSectionId": "sec-3-1-differentiability-rules"
+      "relatedSectionId": "sec-3-1-differentiability-rules",
+      "stem": "",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Với những giá trị nào của $x$ thì hàm số $f(x) = |x^2 - 9|$ khả vi? Hãy tìm công thức cho $f'$.",
+          "solution": "Ta có $f(x) = \\begin{cases} x^2 - 9 & \\text{nếu } x \\le -3 \\text{ hoặc } x \\ge 3 \\\\ 9 - x^2 & \\text{nếu } -3 < x < 3 \\end{cases}$.\n  Tại $x = 3$: $f'_-(3) = (-2x)|_{x=3} = -6 \\ne 6 = f'_+(3)$. Tương tự tại $x = -3$: $f'_(-3)^- = -6 \\ne 6 = f'_+(-3)$.\n  Vậy $f$ khả vi với mọi **$x \\in \\mathbb{R} \\setminus \\{-3, 3\\}$**, và:\n\n$$f'(x) = \\begin{cases} 2x & \\text{nếu } |x| > 3 \\\\ -2x & \\text{nếu } |x| < 3 \\end{cases} = \\frac{2x(x^2 - 9)}{|x^2 - 9|}$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Mô tả đồ thị của $f$ và $f'$.",
+          "solution": "Đồ thị $f$ lật phần parabol âm trong $(-3, 3)$ lên phía trên trục hoành tạo hai góc nhọn tại $(\\pm 3, 0)$; đồ thị $f'$ gồm ba đoạn thẳng đứt đoạn nhảy bước tại $x = -3$ (từ $-6$ lên $6$) và tại $x = 3$ (từ $-6$ lên $6$)."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex10",
@@ -316,7 +352,7 @@
       "title": "Câu 19: Tính đạo hàm của f(x)/x tại x = 2",
       "problem": "Giả sử $f(2) = 4$ và $f'(2) = -3$. Tính $\\left.\\frac{d}{dx}\\left(\\frac{f(x)}{x}\\right)\\right|_{x=2}$.",
       "hint": "Áp dụng quy tắc thương $\\left(\\frac{f(x)}{x}\\right)' = \\frac{x f'(x) - f(x)}{x^2}$.",
-      "solution": "$$\\left.\\frac{d}{dx}\\left(\\frac{f(x)}{x}\\right)\\right|_{x=2} = \\frac{2 f'(2) - f(2)}{2^2} = \\frac{2(-3) - 4}{4} = -\\frac{10}{4} = -\\frac{5}{2}$$",
+      "solution": "**Áp dụng quy tắc thương (Quotient Rule):** $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$ với $u(x) = f(x)$ và $v(x) = x$.\n\n1. Tính đạo hàm tổng quát:\n\n$$g'(x) = \\frac{f'(x)\\cdot x - f(x)\\cdot 1}{x^2}$$\n\n2. Thay $x = 2$ cùng giả thiết $f(2) = -3$ và $f'(2) = 4$:\n\n$$g'(2) = \\frac{4 \\cdot 2 - (-3)}{2^2} = \\frac{8 + 3}{4} = \\frac{11}{4}$$\n\n⇒ **Kết luận:** $g'(2) = \\mathbf{\\frac{11}{4}}$.",
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -340,7 +376,70 @@
         "sin u / u → 1"
       ],
       "relatedLessonId": "02-trigonometric-chain-rule",
-      "relatedSectionId": "sec-3-3-trig-derivatives"
+      "relatedSectionId": "sec-3-3-trig-derivatives",
+      "stem": "Tính các giới hạn:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sin x - \\sin x\\cos x}{x^2}$",
+          "solution": "$\\lim_{x\\to 0}\\frac{\\sin x}{x}\\cdot\\frac{1-\\cos x}{x} = 1 \\cdot 0 = 0$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{1 - \\sec x}{2x}$",
+          "solution": "$\\lim_{x\\to 0}\\frac{\\cos x - 1}{2x\\cos x} = \\frac{1}{2}\\lim_{x\\to 0}\\frac{\\cos x - 1}{x}\\cdot\\frac{1}{\\cos x} = \\frac{1}{2}\\cdot 0\\cdot 1 = 0$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\tan 2x}{x}$",
+          "solution": "$\\lim_{x\\to 0} 2\\cdot\\frac{\\sin 2x}{2x}\\cdot\\frac{1}{\\cos 2x} = 2\\cdot 1\\cdot 1 = 2$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\tan 7\\theta}$",
+          "solution": "$\\lim_{\\theta\\to 0}\\frac{\\sin\\theta}{\\theta}\\cdot\\frac{7\\theta}{\\sin 7\\theta}\\cdot\\frac{\\cos 7\\theta}{7} = \\frac{1}{7}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sin 3x}{5x^3 - 4x}$",
+          "solution": "$\\lim_{x\\to 0}\\frac{\\sin 3x}{3x}\\cdot\\frac{3}{5x^2 - 4} = 1\\cdot\\frac{3}{-4} = -\\frac{3}{4}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sin 3x \\sin 5x}{x^2}$",
+          "solution": "$\\lim_{x\\to 0} 15\\cdot\\frac{\\sin 3x}{3x}\\cdot\\frac{\\sin 5x}{5x} = 15$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\theta + \\tan\\theta}$",
+          "solution": "Chia tử và mẫu cho $\\theta$: $\\lim_{\\theta\\to 0}\\frac{\\sin\\theta/\\theta}{1 + \\frac{\\sin\\theta}{\\theta}\\cdot\\frac{1}{\\cos\\theta}} = \\frac{1}{1+1} = \\frac{1}{2}$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\lim_{x \\to 0} \\csc x \\cdot \\sin(\\sin x)$",
+          "solution": "Viết $\\frac{\\sin(\\sin x)}{\\sin x} \\to 1$ khi $x \\to 0$ (do $\\sin x \\to 0$)."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$\\lim_{\\theta \\to 0} \\frac{\\cos\\theta - 1}{2\\theta^2}$",
+          "solution": "Nhân liên hợp $\\cos\\theta + 1$: $\\lim_{\\theta\\to 0}\\frac{-\\sin^2\\theta}{2\\theta^2(\\cos\\theta+1)} = -\\frac{1}{2(2)} = -\\frac{1}{4}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\lim_{x \\to 0} \\frac{\\sin(x^2)}{x}$",
+          "solution": "$\\lim_{x\\to 0}\\frac{\\sin(x^2)}{x^2}\\cdot x = 1\\cdot 0 = 0$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex21",
@@ -375,7 +474,94 @@
         "Đạo hàm cấp 2"
       ],
       "relatedLessonId": "02-trigonometric-chain-rule",
-      "relatedSectionId": "sec-3-4-chain-related-rates"
+      "relatedSectionId": "sec-3-4-chain-related-rates",
+      "stem": "Tính đạo hàm cấp $1$ và cấp $2$ các hàm sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = (2x^3 - 5x^2 + 4)^5$",
+          "solution": "$f'(x) = 5(2x^3-5x^2+4)^4(6x^2-10x)$;\n  $f''(x) = 20(2x^3-5x^2+4)^3(6x^2-10x)^2 + 5(2x^3-5x^2+4)^4(12x-10)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = (x^5 + 3x^2 - x)^{50}$",
+          "solution": "$f'(x) = 50(x^5+3x^2-x)^{49}(5x^4+6x-1)$;\n  $f''(x) = 2450(x^5+3x^2-x)^{48}(5x^4+6x-1)^2 + 50(x^5+3x^2-x)^{49}(20x^3+6)$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = \\sqrt{5x + 1}$",
+          "solution": "$f'(x) = \\frac{5}{2\\sqrt{5x+1}}$; $\\quad f''(x) = -\\frac{25}{4(5x+1)^{3/2}}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = \\frac{1}{\\sqrt[3]{x^2 - 1}}$",
+          "solution": "$f(x) = (x^2-1)^{-1/3} \\Rightarrow f'(x) = -\\frac{2x}{3(x^2-1)^{4/3}}$;\n  $f''(x) = -\\frac{2}{3}\\cdot\\frac{(x^2-1)^{4/3} - x\\cdot\\frac{8x}{3}(x^2-1)^{1/3}}{(x^2-1)^{8/3}} = \\frac{10x^2 + 6}{9(x^2-1)^{7/3}}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$g(t) = \\frac{1}{(2t + 1)^2}$",
+          "solution": "$g(t) = (2t+1)^{-2} \\Rightarrow g'(t) = -4(2t+1)^{-3}$; $\\quad g''(t) = 24(2t+1)^{-4}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$F(t) = \\left(\\frac{1}{2t + 1}\\right)^4$",
+          "solution": "$F(t) = (2t+1)^{-4} \\Rightarrow F'(t) = -8(2t+1)^{-5}$; $\\quad F''(t) = 80(2t+1)^{-6}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f(\\theta) = \\cos(\\theta^2)$",
+          "solution": "$f'(\\theta) = -2\\theta\\sin(\\theta^2)$; $\\quad f''(\\theta) = -2\\sin(\\theta^2) - 4\\theta^2\\cos(\\theta^2)$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$g(\\theta) = \\cos^2\\theta$",
+          "solution": "$g'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta$; $\\quad g''(\\theta) = -2\\cos 2\\theta$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$g(x) = e^{x^2 - x}$",
+          "solution": "$g'(x) = (2x-1)e^{x^2-x}$; $\\quad g''(x) = [(2x-1)^2 + 2]e^{x^2-x} = (4x^2-4x+3)e^{x^2-x}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$y = 5^{\\sqrt{x}}$",
+          "solution": "$y' = \\frac{5^{\\sqrt{x}}\\ln 5}{2\\sqrt{x}}$; $\\quad y'' = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x^{3/2}}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$y = x^2 e^{-3x}$",
+          "solution": "$y' = (2x - 3x^2)e^{-3x}$; $\\quad y'' = (9x^2 - 12x + 2)e^{-3x}$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$f(t) = t\\sin(\\pi t)$",
+          "solution": "$f'(t) = \\sin(\\pi t) + \\pi t\\cos(\\pi t)$; $\\quad f''(t) = 2\\pi\\cos(\\pi t) - \\pi^2 t\\sin(\\pi t)$."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$f(t) = e^{at}\\sin(bt)$",
+          "solution": "$f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$; $\\quad f''(t) = e^{at}[(a^2 - b^2)\\sin(bt) + 2ab\\cos(bt)]$."
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$A(r) = \\sqrt{r}\\cdot e^{r^2 + 1}$",
+          "solution": "$A'(r) = e^{r^2+1}\\left(\\frac{1}{2\\sqrt{r}} + 2r^{3/2}\\right) = \\frac{4r^2+1}{2\\sqrt{r}}e^{r^2+1}$;\n  $A''(r) = e^{r^2+1}\\cdot\\frac{16r^4 + 16r^2 - 1}{4r^{3/2}}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex23",
@@ -384,7 +570,7 @@
       "title": "Câu 23: Tính đạo hàm hàm hợp h'(1) và k'(1) từ bảng giá trị",
       "problem": "Cho bảng giá trị: $x=1: f(1)=3, g(1)=2, f'(1)=4, g'(1)=6$; $x=2: f(2)=1, g(2)=8, f'(2)=5, g'(2)=7$; $x=3: f(3)=7, g(3)=2, f'(3)=7, g'(3)=9$. Tính $h'(1)$ và $k'(1)$ với $h = f \\circ g$ và $k = g \\circ f$.",
       "hint": "Dùng $(f \\circ g)'(1) = f'(g(1)) g'(1)$ và $(g \\circ f)'(1) = g'(f(1)) f'(1)$.",
-      "solution": "1. $h'(1) = f'(g(1))\\cdot g'(1) = f'(2)\\cdot g'(1) = 5 \\cdot 6 = 30$.\n2. $k'(1) = g'(f(1))\\cdot f'(1) = g'(3)\\cdot f'(1) = 9 \\cdot 4 = 36$.",
+      "solution": "**Áp dụng quy tắc dây chuyền (Chain Rule):** $(u \\circ v)'(x) = u'(v(x))\\cdot v'(x)$.\n\n1. **Tính $h'(1)$ với $h(x) = f(g(x))$:**\n   - Từ đề bài: $g(1) = 2$, $g'(1) = 6$, $f'(2) = 5$.\n\n$$h'(1) = f'(g(1))\\cdot g'(1) = f'(2)\\cdot g'(1) = 5 \\cdot 6 = 30$$\n\n2. **Tính $k'(1)$ với $k(x) = g(f(x))$:**\n   - Từ đề bài: $f(1) = 3$, $f'(1) = 4$, $g'(3) = 9$.\n\n$$k'(1) = g'(f(1))\\cdot f'(1) = g'(3)\\cdot f'(1) = 9 \\cdot 4 = 36$$\n\n⇒ **Kết luận:** $h'(1) = \\mathbf{30}$ và $k'(1) = \\mathbf{36}$.",
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -409,7 +595,22 @@
         "Hàm lượng giác ứng dụng"
       ],
       "relatedLessonId": "02-trigonometric-chain-rule",
-      "relatedSectionId": "sec-3-4-chain-related-rates"
+      "relatedSectionId": "sec-3-4-chain-related-rates",
+      "stem": "Độ sáng của ngôi sao Delta Cephei tại thời điểm $t$ (tính bằng ngày) được mô hình hóa bởi $B(t) = 4.0 + 0.35\\sin\\left(\\frac{2\\pi t}{5.4}\\right)$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm tốc độ thay đổi độ sáng sau $t$ ngày.",
+          "solution": "$B'(t) = 0.35\\cdot\\frac{2\\pi}{5.4}\\cos\\left(\\frac{2\\pi t}{5.4}\\right) = \\frac{7\\pi}{54}\\cos\\left(\\frac{2\\pi t}{5.4}\\right)$ (đơn vị độ sáng/ngày)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tính tốc độ tăng sau $1$ ngày (làm tròn hai chữ số thập phân).",
+          "solution": "Tại $t = 1$:\n\n$$B'(1) = \\frac{7\\pi}{54}\\cos\\left(\\frac{2\\pi}{5.4}\\right) \\approx 0.1613 \\approx 0.16\\text{ (cấp sáng/ngày)}$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex25",
@@ -427,7 +628,34 @@
         "Cát tuyến vs Tiếp tuyến"
       ],
       "relatedLessonId": "01-basic-rules-polynomials-exp",
-      "relatedSectionId": "sec-3-2-power-exp-tangent"
+      "relatedSectionId": "sec-3-2-power-exp-tangent",
+      "stem": "Bảng dân số nước Mỹ theo thập kỷ: $1790: 3{,}929{,}000$; $1800: 5{,}308{,}000$; $1810: 7{,}240{,}000$; $1820: 9{,}639{,}000$; $1830: 12{,}861{,}000$; $1840: 17{,}063{,}000$; $1850: 23{,}192{,}000$; $1860: 31{,}443{,}000$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Khớp một hàm mũ $P(t) = P_0 e^{kt}$ (với $t = \\text{năm} - 1790$) và đánh giá độ khớp.",
+          "solution": "Đặt $t = \\text{năm} - 1790$. Hồi quy bình phương tối thiểu cho $\\ln P$ theo $t$ cho mô hình hàm mũ:\n\n$$P(t) \\approx 3,956,172\\,e^{0.02951t}$$\n\n  Mô hình khớp rất sát với dữ liệu thực tế giai đoạn 1790–1860 (tỉ lệ tăng ổn định khoảng $2.97\\%/\\text{năm}$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Ước lượng tốc độ tăng trưởng vào năm $1800$ và $1850$ bằng trung bình hệ số góc hai dây cung lân cận.",
+          "solution": "Trung bình hệ số góc hai dây cung kề nhau:\n  + Năm 1800: $\\frac{1}{2}\\left(\\frac{5{,}308{,}000 - 3{,}929{,}000}{10} + \\frac{7{,}240{,}000 - 5{,}308{,}000}{10}\\right) = 165,550$ người/năm.\n  + Năm 1850: $\\frac{1}{2}\\left(\\frac{23{,}192{,}000 - 17{,}063{,}000}{10} + \\frac{31{,}443{,}000 - 23{,}192{,}000}{10}\\right) = 719,000$ người/năm."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Dùng đạo hàm $P'(t)$ của mô hình hàm mũ ước lượng tốc độ năm $1800$ và $1850$ rồi so sánh với (b).",
+          "solution": "Từ $P'(t) = k P(t)$:\n  + Năm 1800 ($t = 10$): $P'(10) \\approx 156,849$ người/năm (khá sát dây cung $165,550$).\n  + Năm 1850 ($t = 60$): $P'(60) \\approx 686,071$ người/năm (gần với $719,000$)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Dự đoán dân số năm $1870$, so sánh với thực tế $38{,}558{,}000$ và giải thích sự chênh lệch.",
+          "solution": "Dự đoán năm 1870 ($t = 80$): $P(80) \\approx 41,946,568$ người, cao hơn thực tế $38{,}558{,}000$ hơn $3.4$ triệu người do tác động của cuộc **Nội chiến Hoa Kỳ (1861–1865)** làm giảm mạnh tỷ lệ tăng trưởng và nhập cư."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex26",
@@ -461,7 +689,94 @@
         "Quy tắc tích và dây chuyền"
       ],
       "relatedLessonId": "03-implicit-inverse-trig",
-      "relatedSectionId": "sec-3-5-implicit-parametric"
+      "relatedSectionId": "sec-3-5-implicit-parametric",
+      "stem": "Sử dụng công thức đạo hàm hàm ẩn để tính $dy/dx$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\frac{x^2}{x + y} = y^2 + 1$",
+          "solution": "Viết $x^2 = (y^2+1)(x+y)$ rồi đạo hàm: $2x = 2yy'(x+y) + (y^2+1)(1+y') \\implies y' = \\frac{2x - y^2 - 1}{2y(x+y) + y^2 + 1}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$xe^y = x - y$",
+          "solution": "$e^y + xe^y y' = 1 - y' \\implies y' = \\frac{1 - e^y}{xe^y + 1}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\sin x + \\cos y = 2x - 3y$",
+          "solution": "$\\cos x - (\\sin y)y' = 2 - 3y' \\implies y' = \\frac{2 - \\cos x}{3 - \\sin y}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$e^x\\sin y = x + y$",
+          "solution": "$e^x\\sin y + e^x\\cos y\\cdot y' = 1 + y' \\implies y' = \\frac{1 - e^x\\sin y}{e^x\\cos y - 1}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\sin(x + y) = \\cos x + \\cos y$",
+          "solution": "$\\cos(x+y)(1 + y') = -\\sin x - \\sin y\\cdot y' \\implies y' = -\\frac{\\sin x + \\cos(x+y)}{\\cos(x+y) + \\sin y}$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\tan(x - y) = 2xy^3 + 1$",
+          "solution": "$\\sec^2(x-y)(1 - y') = 2y^3 + 6xy^2 y' \\implies y' = \\frac{\\sec^2(x-y) - 2y^3}{6xy^2 + \\sec^2(x-y)}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$y\\cos x = x^2 + y^2$",
+          "solution": "$y'\\cos x - y\\sin x = 2x + 2yy' \\implies y' = \\frac{2x + y\\sin x}{\\cos x - 2y}$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\sin(xy) = \\cos(x + y)$",
+          "solution": "$\\cos(xy)(y + xy') = -\\sin(x+y)(1 + y') \\implies y' = -\\frac{y\\cos(xy) + \\sin(x+y)}{x\\cos(xy) + \\sin(x+y)}$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$2xe^y + ye^x = 3$",
+          "solution": "$2e^y + 2xe^y y' + y'e^x + ye^x = 0 \\implies y' = -\\frac{2e^y + ye^x}{2xe^y + e^x}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$\\sin x\\cos y = x^2 - 5y$",
+          "solution": "$\\cos x\\cos y - \\sin x\\sin y\\cdot y' = 2x - 5y' \\implies y' = \\frac{2x - \\cos x\\cos y}{5 - \\sin x\\sin y}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$\\sqrt{x + y} = x^4 + y^4$",
+          "solution": "$\\frac{1 + y'}{2\\sqrt{x+y}} = 4x^3 + 4y^3 y' \\implies y' = \\frac{8x^3\\sqrt{x+y} - 1}{1 - 8y^3\\sqrt{x+y}}$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$xy = \\sqrt{x^2 + y^2}$",
+          "solution": "$y + xy' = \\frac{x + yy'}{\\sqrt{x^2+y^2}} \\implies y' = \\frac{x - y\\sqrt{x^2+y^2}}{x\\sqrt{x^2+y^2} - y}$."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$e^{x/y} = x - y$",
+          "solution": "$e^{x/y}\\cdot\\frac{y - xy'}{y^2} = 1 - y' \\implies y'\\left(1 - \\frac{xe^{x/y}}{y^2}\\right) = 1 - \\frac{e^{x/y}}{y} \\implies y' = \\frac{y^2 - ye^{x/y}}{y^2 - xe^{x/y}}$."
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$\\cos(x^2 + y^2) = xe^y$",
+          "solution": "$-\\sin(x^2+y^2)(2x + 2yy') = e^y + xe^y y' \\implies y' = -\\frac{e^y + 2x\\sin(x^2+y^2)}{xe^y + 2y\\sin(x^2+y^2)}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex28",
@@ -496,7 +811,124 @@
         "Quy tắc dây chuyền"
       ],
       "relatedLessonId": "04-logarithmic-differentiation",
-      "relatedSectionId": "sec-3-6-log-derivatives"
+      "relatedSectionId": "sec-3-6-log-derivatives",
+      "stem": "Tính đạo hàm các hàm sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$g(t) = \\ln(3 + t^2)$",
+          "solution": "$g'(t) = \\frac{2t}{3 + t^2}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = \\ln(x^2 + 3x + 5)$",
+          "solution": "$f'(x) = \\frac{2x + 3}{x^2 + 3x + 5}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$f(x) = x\\ln x - x$",
+          "solution": "$f'(x) = \\ln x + 1 - 1 = \\ln x$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$f(x) = \\sin(\\ln x)$",
+          "solution": "$f'(x) = \\frac{\\cos(\\ln x)}{x}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$f(x) = \\ln(\\sin^2 x)$",
+          "solution": "$f'(x) = \\frac{2\\sin x\\cos x}{\\sin^2 x} = 2\\cot x$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$f(x) = \\ln\\frac{1}{x}$",
+          "solution": "$\\ln(1/x) = -\\ln x \\implies f'(x) = -\\frac{1}{x}$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$y = \\frac{1}{\\ln x}$",
+          "solution": "$y' = -\\frac{1}{x(\\ln x)^2}$."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$g(x) = \\ln(xe^{-2x})$",
+          "solution": "$g(x) = \\ln x - 2x \\implies g'(x) = \\frac{1}{x} - 2$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$g(t) = \\sqrt{1 + \\ln t}$",
+          "solution": "$g'(t) = \\frac{1}{2t\\sqrt{1 + \\ln t}}$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$F(t) = (\\ln t)^2 \\sin t$",
+          "solution": "$F'(t) = \\frac{2\\ln t\\sin t}{t} + (\\ln t)^2\\cos t$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$p(t) = \\ln\\sqrt{t^2 + 1}$",
+          "solution": "$p(t) = \\frac{1}{2}\\ln(t^2 + 1) \\implies p'(t) = \\frac{t}{t^2 + 1}$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$y = \\log_8(x^2 + 3x)$",
+          "solution": "$y' = \\frac{2x + 3}{(x^2 + 3x)\\ln 8}$."
+        },
+        {
+          "id": "sub-m",
+          "label": "(m)",
+          "prompt": "$y = \\log_{10}\\sec x$",
+          "solution": "$y' = \\frac{\\sec x\\tan x}{\\sec x\\ln 10} = \\frac{\\tan x}{\\ln 10}$."
+        },
+        {
+          "id": "sub-n",
+          "label": "(n)",
+          "prompt": "$F(s) = \\ln(\\ln s)$",
+          "solution": "$F'(s) = \\frac{1}{s\\ln s}$."
+        },
+        {
+          "id": "sub-o",
+          "label": "(o)",
+          "prompt": "$P(v) = \\ln\\frac{v}{1 - v}$",
+          "solution": "$P(v) = \\ln v - \\ln(1 - v) \\implies P'(v) = \\frac{1}{v} + \\frac{1}{1 - v} = \\frac{1}{v(1 - v)}$."
+        },
+        {
+          "id": "sub-p",
+          "label": "(p)",
+          "prompt": "$T(z) = 2^z \\log_{10} z$",
+          "solution": "$T'(z) = 2^z\\ln 2\\log_{10} z + \\frac{2^z}{z\\ln 10}$."
+        },
+        {
+          "id": "sub-q",
+          "label": "(q)",
+          "prompt": "$g(t) = \\ln\\frac{t(t^2 + 1)^4}{\\sqrt[3]{2t - 1}}$",
+          "solution": "$g(t) = \\ln t + 4\\ln(t^2+1) - \\frac{1}{3}\\ln(2t-1) \\implies g'(t) = \\frac{1}{t} + \\frac{8t}{t^2+1} - \\frac{2}{3(2t-1)}$."
+        },
+        {
+          "id": "sub-r",
+          "label": "(r)",
+          "prompt": "$y = \\ln|3 - 2x^5|$",
+          "solution": "$y' = \\frac{-10x^4}{3 - 2x^5} = \\frac{10x^4}{2x^5 - 3}$."
+        },
+        {
+          "id": "sub-s",
+          "label": "(s)",
+          "prompt": "$y = \\ln(\\csc x - \\cot x)$",
+          "solution": "$y' = \\frac{-\\csc x\\cot x + \\csc^2 x}{\\csc x - \\cot x} = \\csc x$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex30",
@@ -650,7 +1082,28 @@
         "Mô hình logistic"
       ],
       "relatedLessonId": "02-trigonometric-chain-rule",
-      "relatedSectionId": "sec-3-4-chain-related-rates"
+      "relatedSectionId": "sec-3-4-chain-related-rates",
+      "stem": "Tốc độ thay đổi quần thể cá được cho bởi $\\frac{dP}{dt} = r_0\\left(1 - \\frac{P(t)}{P_c}\\right)P(t) - \\beta P(t)$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Giá trị nào của $\\frac{dP}{dt}$ ứng với quần thể ổn định?",
+          "solution": "Quần thể ổn định khi tốc độ thay đổi bằng $0$, tức $\\frac{dP}{dt} = 0$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Nếu $P_c = 10{,}000$ con, $r_0 = 5\\% = 0.05$, $\\beta = 4\\% = 0.04$, tìm mức quần thể ổn định.",
+          "solution": "Giải $\\frac{dP}{dt} = 0$:\n\n$$0.05\\left(1 - \\frac{P}{10000}\\right)P - 0.04P = 0 \\iff P\\left(0.05 - \\frac{0.05P}{10000} - 0.04\\right) = 0$$\n\n  Ngoài nghiệm tầm thường $P = 0$ (cạn cá), nghiệm cân bằng dương là:\n\n$$0.01 = \\frac{0.05P}{10000} \\implies P = 2000\\text{ con cá}$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Điều gì xảy ra nếu $\\beta$ tăng lên $5\\%$?",
+          "solution": "Khi $\\beta = 0.05 = r_0$, phương trình $\\frac{dP}{dt} = -\\frac{0.05}{10000}P^2 < 0$ với mọi $P > 0$. Mức ổn định dương thu về $P = 0$, nghĩa là **quần thể cá bị suy giảm dần đến tuyệt chủng**."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex49",
@@ -667,7 +1120,28 @@
         "Tốc độ biến thiên"
       ],
       "relatedLessonId": "02-trigonometric-chain-rule",
-      "relatedSectionId": "sec-3-4-chain-related-rates"
+      "relatedSectionId": "sec-3-4-chain-related-rates",
+      "stem": "Đường cong quên lãng được mô hình bởi $R(t) = a + b(1 + ct)^{-\\beta}$ ($0 < a, b, c < 1$, $\\beta > 0$, $R(0) = 1$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tốc độ thay đổi khả năng ghi nhớ $t$ ngày sau khi học là bao nhiêu?",
+          "solution": "Tốc độ thay đổi tại ngày $t$:\n\n$$R'(t) = -bc\\beta(1 + ct)^{-\\beta - 1}$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Bạn quên nhanh hơn ngay sau khi học hay lâu sau khi đã học?",
+          "solution": "Vì $b, c, \\beta > 0$, độ lớn tốc độ quên $|R'(t)| = \\frac{bc\\beta}{(1+ct)^{\\beta + 1}}$ đạt **lớn nhất tại $t = 0$** và giảm dần khi $t$ tăng. Vậy bạn quên **nhanh hơn ngay sau khi học**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Phần ký ức nào là vĩnh viễn?",
+          "solution": "Vì $\\beta > 0$ nên $\\lim_{t \\to +\\infty}(1 + ct)^{-\\beta} = 0$, suy ra $\\lim_{t \\to +\\infty} R(t) = a$. Phần ký ức lưu giữ vĩnh viễn là tỉ lệ **$a$** (mà từ $R(0)=1 \\Rightarrow a + b = 1 \\Leftrightarrow a = 1 - b$)."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex50",
@@ -701,7 +1175,22 @@
         "Định lý Pythagore"
       ],
       "relatedLessonId": "02-trigonometric-chain-rule",
-      "relatedSectionId": "sec-3-4-chain-related-rates"
+      "relatedSectionId": "sec-3-4-chain-related-rates",
+      "stem": "Một sân bóng chày là hình vuông cạnh $90\\text{ ft}$. Vận động viên chạy từ *home* đến *first base* với vận tốc $24\\text{ ft/s}$. Tại thời điểm đang ở **nửa đường** đến *first base*:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Khoảng cách của anh ta đến *second base* giảm với tốc độ bao nhiêu?",
+          "solution": "Với $x(t)$ tính từ *home* ($x = 45$ tại nửa đường, $dx/dt = 24$):\n\n$$D_2^2 = (90 - x)^2 + 90^2 \\implies 2D_2\\frac{dD_2}{dt} = -2(90 - x)\\frac{dx}{dt}$$\n\n  Tại $x = 45$: $D_2 = \\sqrt{45^2 + 90^2} = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_2}{dt} = -\\frac{45}{45\\sqrt{5}}(24) = -\\frac{24}{\\sqrt{5}} \\approx -10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *second base* **giảm** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Khoảng cách của anh ta đến *third base* tăng với tốc độ bao nhiêu?",
+          "solution": "Khoảng cách đến *third base* thỏa $D_3^2 = x^2 + 90^2 \\implies 2D_3\\frac{dD_3}{dt} = 2x\\frac{dx}{dt}$.\n  Tại $x = 45$: $D_3 = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_3}{dt} = \\frac{45}{45\\sqrt{5}}(24) = \\frac{24}{\\sqrt{5}} \\approx 10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *third base* **tăng** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex52",
@@ -735,7 +1224,34 @@
         "Số gia thực Δy"
       ],
       "relatedLessonId": "06-higher-order-linearization",
-      "relatedSectionId": "sec-3-9-linearization-differentials"
+      "relatedSectionId": "sec-3-9-linearization-differentials",
+      "stem": "Tính $\\Delta y, dy$ tại $x, dx$ với $\\Delta x = dx$ cho trước:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$y = e^{x/10}$, $x = 0$, $dx = 0.1$",
+          "solution": "$y' = \\frac{1}{10}e^{x/10} \\implies dy = 0.1(0.1) = 0.010000$; $\\Delta y = e^{0.01} - 1 \\approx 0.010050$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$y = \\cos\\pi x$, $x = \\frac{1}{3}$, $dx = -0.02$",
+          "solution": "$y' = -\\pi\\sin(\\pi x) \\implies dy = -\\pi\\sin\\left(\\frac{\\pi}{3}\\right)(-0.02) \\approx 0.054414$; $\\Delta y = \\cos(0.31333\\pi) - \\cos(\\pi/3) \\approx 0.053392$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$y = \\sqrt{3 + x^2}$, $x = 1$, $dx = -0.1$",
+          "solution": "$y' = \\frac{x}{\\sqrt{3+x^2}} \\implies dy = \\frac{1}{2}(-0.1) = -0.050000$; $\\Delta y = \\sqrt{3 + 0.81} - 2 \\approx -0.048078$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$y = \\frac{x + 1}{x - 1}$, $x = 2$, $dx = 0.05$",
+          "solution": "$y' = -\\frac{2}{(x-1)^2} \\implies dy = -2(0.05) = -0.100000$; $\\Delta y = \\frac{3.05}{1.05} - 3 \\approx -0.095238$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex54",
@@ -753,7 +1269,22 @@
         "Đổi đơn vị radian"
       ],
       "relatedLessonId": "06-higher-order-linearization",
-      "relatedSectionId": "sec-3-9-linearization-differentials"
+      "relatedSectionId": "sec-3-9-linearization-differentials",
+      "stem": "Một cạnh của tam giác vuông dài $20\\text{ cm}$ và góc đối diện đo được là $30^\\circ$, với sai số có thể là $\\pm 1^\\circ$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Sử dụng vi phân để ước lượng sai số khi tính độ dài cạnh huyền.",
+          "solution": "Ta có $c(\\theta) = 20\\csc\\theta$. Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$, cạnh huyền chuẩn là $c = 40\\text{ cm}$ và $|d\\theta| = \\frac{\\pi}{180}\\text{ rad}$.\n  Lấy vi phân: $dc = -20\\csc\\theta\\cot\\theta\\,d\\theta$.\n  Sai số ước lượng tối đa:\n\n$$|dc| = 20\\cdot\\csc\\left(\\frac{\\pi}{6}\\right)\\cot\\left(\\frac{\\pi}{6}\\right)\\cdot\\frac{\\pi}{180} = 20(2)(\\sqrt{3})\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Phần trăm sai số là bao nhiêu?",
+          "solution": "Phần trăm sai số:\n\n$$\\frac{|dc|}{c}\\times 100\\% = \\frac{2\\sqrt{3}\\pi / 9}{40}\\times 100\\% = \\frac{\\sqrt{3}\\pi}{180}\\times 100\\% \\approx 3.02\\%$$"
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex55",
@@ -770,7 +1301,58 @@
         "Giới hạn"
       ],
       "relatedLessonId": "05-hyperbolic-functions",
-      "relatedSectionId": "sec-3-7-hyperbolic-defs"
+      "relatedSectionId": "sec-3-7-hyperbolic-defs",
+      "stem": "Sử dụng định nghĩa của các hàm hyperbolic để tìm các giới hạn sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\lim_{x \\to \\infty} \\tanh x$",
+          "solution": "$\\lim_{x\\to\\infty}\\frac{e^x-e^{-x}}{e^x+e^{-x}} = \\lim_{x\\to\\infty}\\frac{1-e^{-2x}}{1+e^{-2x}} = 1$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\lim_{x \\to -\\infty} \\tanh x$",
+          "solution": "$\\lim_{x\\to-\\infty}\\frac{e^{2x}-1}{e^{2x}+1} = -1$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\lim_{x \\to \\infty} \\sinh x$",
+          "solution": "$\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2} = +\\infty$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\lim_{x \\to -\\infty} \\sinh x$",
+          "solution": "$\\lim_{x\\to-\\infty}\\frac{e^x - e^{-x}}{2} = -\\infty$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\lim_{x \\to \\infty} \\coth x$",
+          "solution": "$\\lim_{x\\to\\infty}\\frac{1}{\\tanh x} = 1$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$\\lim_{x \\to 0^+} \\coth x$",
+          "solution": "$\\lim_{x\\to 0^+}\\frac{\\cosh x}{\\sinh x} = +\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^+$)."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$\\lim_{x \\to 0^-} \\coth x$",
+          "solution": "$\\lim_{x\\to 0^-}\\frac{\\cosh x}{\\sinh x} = -\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^-$)."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sinh x}{e^x}$",
+          "solution": "$\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2e^x} = \\lim_{x\\to\\infty}\\frac{1 - e^{-2x}}{2} = \\frac{1}{2}$."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex56",
@@ -787,7 +1369,82 @@
         "Đạo hàm hyperbolic ngược"
       ],
       "relatedLessonId": "05-hyperbolic-functions",
-      "relatedSectionId": "sec-3-7-inverse-hyperbolic"
+      "relatedSectionId": "sec-3-7-inverse-hyperbolic",
+      "stem": "Tính đạo hàm các hàm sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$f(x) = \\cosh(3x)$",
+          "solution": "$f'(x) = 3\\sinh(3x)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$f(x) = e^x \\cosh x$",
+          "solution": "$f'(x) = e^x(\\cosh x + \\sinh x) = e^{2x}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$h(x) = \\sinh(x^2)$",
+          "solution": "$h'(x) = 2x\\cosh(x^2)$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$g(x) = \\sinh^2 x$",
+          "solution": "$g'(x) = 2\\sinh x\\cosh x = \\sinh 2x$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$G(t) = \\sinh(\\ln t)$",
+          "solution": "$G'(t) = \\frac{\\cosh(\\ln t)}{t} = \\frac{1}{2}\\left(1 + \\frac{1}{t^2}\\right)$ ($t > 0$)."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$F(t) = \\ln(\\sinh t)$",
+          "solution": "$F'(t) = \\frac{\\cosh t}{\\sinh t} = \\coth t$ ($t > 0$)."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$f(x) = \\tanh(\\sqrt{x})$",
+          "solution": "$f'(x) = \\frac{\\operatorname{sech}^2(\\sqrt{x})}{2\\sqrt{x}}$ ($x > 0$)."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$H(v) = e^{\\tanh 2v}$",
+          "solution": "$H'(v) = 2\\operatorname{sech}^2(2v)\\,e^{\\tanh 2v}$."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$g(t) = t\\coth(\\sqrt{t^2 + 1})$",
+          "solution": "$g'(t) = \\coth(\\sqrt{t^2+1}) - \\frac{t^2}{\\sqrt{t^2+1}}\\operatorname{csch}^2(\\sqrt{t^2+1})$."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$f(t) = \\frac{1 + \\sinh t}{1 - \\sinh t}$",
+          "solution": "$f'(t) = \\frac{(1-\\sinh t)\\cosh t - (1+\\sinh t)(-\\cosh t)}{(1-\\sinh t)^2} = \\frac{2\\cosh t}{(1-\\sinh t)^2}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$f(x) = \\sinh^{-1}(-2x)$",
+          "solution": "$f'(x) = -\\frac{2}{\\sqrt{1 + 4x^2}}$."
+        },
+        {
+          "id": "sub-l",
+          "label": "(l)",
+          "prompt": "$g(x) = \\tanh^{-1}(x^3)$",
+          "solution": "$g'(x) = \\frac{3x^2}{1 - x^6}$ ($|x| < 1$)."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex57",
@@ -805,7 +1462,34 @@
         "Đạo hàm"
       ],
       "relatedLessonId": "05-hyperbolic-functions",
-      "relatedSectionId": "sec-3-7-hyperbolic-defs"
+      "relatedSectionId": "sec-3-7-hyperbolic-defs",
+      "stem": "Cổng vòm Gateway ở St. Louis dựa trên phương trình $y = 211.49 - 20.96\\cosh(0.03291765x)$ ($x, y$ tính theo $\\text{m}$, $|x| \\le 91.20$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Mô tả hình dáng đồ thị đường cong trung tâm.",
+          "solution": "Đồ thị nhận trục tung làm trục đối xứng (vì $\\cosh$ hàm chẵn), úp ngược dạng vòm catenary lộn ngược đạt đỉnh cao nhất tại $x = 0$ và chạm đất hai chân cổng tại $x \\approx \\pm 91.20\\text{ m}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chiều cao của vòm tại tâm bằng bao nhiêu?",
+          "solution": "Chiều cao tại tâm ($x = 0$): $y(0) = 211.49 - 20.96(1) = 190.53\\text{ m}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tại những điểm nào thì chiều cao bằng $100\\text{ m}$?",
+          "solution": "Giải $y = 100$:\n\n$$\\cosh(0.03291765x) = \\frac{211.49 - 100}{20.96} = \\frac{111.49}{20.96} \\approx 5.319179 \\implies x = \\pm\\frac{\\cosh^{-1}(5.319179)}{0.03291765} \\approx \\pm 71.56\\text{ m}$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Hệ số góc của tiếp tuyến với vòm tại các điểm trong (c) là bao nhiêu?",
+          "solution": "Đạo hàm $y'(x) = -20.96(0.03291765)\\sinh(0.03291765x)$. Tại hai điểm $(\\pm 71.56, 100)$, hệ số góc tiếp tuyến lần lượt là $\\mp 3.6046$ (tức $3.60$ tại nhánh trái và $-3.60$ tại nhánh phải)."
+        }
+      ]
     },
     {
       "id": "gt1-ch3-ex58",
@@ -823,7 +1507,22 @@
         "Tiếp tuyến"
       ],
       "relatedLessonId": "05-hyperbolic-functions",
-      "relatedSectionId": "sec-3-7-hyperbolic-defs"
+      "relatedSectionId": "sec-3-7-hyperbolic-defs",
+      "stem": "Một đường dây điện thoại treo giữa hai cột cách nhau $14\\text{ m}$ có dạng dây xích $y = 20\\cosh\\left(\\frac{x}{20}\\right) - 15$ ($x, y$ theo $\\text{m}$, $x \\in [-7, 7]$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm hệ số góc (slope) của tiếp tuyến tại vị trí tiếp xúc cột bên phải ($x = 7$).",
+          "solution": "Đạo hàm $y'(x) = 20\\sinh\\left(\\frac{x}{20}\\right)\\cdot\\frac{1}{20} = \\sinh\\left(\\frac{x}{20}\\right)$.\n  Tại cột bên phải ($x = 7$): $m = y'(7) = \\sinh(0.35) \\approx 0.3572$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm góc $\\theta$ giữa sợi dây và cột thẳng đứng.",
+          "solution": "Góc giữa tiếp tuyến và trục nằm ngang là $\\alpha = \\arctan(m) \\approx 19.66^\\circ$. Vì cột đứng vuông góc với phương ngang nên góc giữa sợi dây và cột là:\n\n$$\\theta = 90^\\circ - \\arctan(\\sinh 0.35) \\approx 70.34^\\circ \\quad (\\approx 1.2277\\text{ rad})$$"
+        }
+      ]
     }
   ]
 }

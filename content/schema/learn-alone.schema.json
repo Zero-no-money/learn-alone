@@ -206,6 +206,21 @@
         "chapterId": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 },
         "problem": { "type": "string", "minLength": 1 },
+        "stem": { "type": "string" },
+        "subQuestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "prompt", "solution"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string", "minLength": 1 },
+              "prompt": { "type": "string", "minLength": 1 },
+              "hint": { "type": "string" },
+              "solution": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
         "hint": { "type": "string" },
         "solution": { "type": "string", "minLength": 1 },
         "isCompleted": { "type": "boolean" },

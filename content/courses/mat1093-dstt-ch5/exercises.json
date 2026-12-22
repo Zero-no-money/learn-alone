@@ -18,7 +18,22 @@
         "kiểm tra Ax = λx"
       ],
       "relatedLessonId": "01-eigenvalues-characteristic",
-      "relatedSectionId": "sec-5-1-eigen"
+      "relatedSectionId": "sec-5-1-eigen",
+      "stem": "Kiểm tra $\\lambda_i$ là giá trị riêng và $\\mathbf{x}_i$ là vector riêng tương ứng của các ma trận sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix},\\; \\lambda_1 = 1,\\; \\mathbf{x}_1 = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix},\\; \\lambda_2 = -1,\\; \\mathbf{x}_2 = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$",
+          "solution": "$A\\mathbf{x}_1 = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} = 1\\cdot\\mathbf{x}_1$ (với $\\mathbf{x}_1 \\ne \\mathbf{0}$) $\\implies \\lambda_1 = 1$ và $\\mathbf{x}_1$ đúng là cặp trị riêng – vector riêng.\n- $A\\mathbf{x}_2 = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ -1 \\end{bmatrix} = (-1)\\cdot\\mathbf{x}_2$ ($\\mathbf{x}_2 \\ne \\mathbf{0}$) $\\implies$ đúng."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} 2 & 3 & 1 \\\\ 0 & -1 & 2 \\\\ 0 & 0 & 3 \\end{bmatrix},\\; \\lambda_1 = 2,\\; \\mathbf{x}_1 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\lambda_2 = -1,\\; \\mathbf{x}_2 = \\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix},\\; \\lambda_3 = 3,\\; \\mathbf{x}_3 = \\begin{bmatrix} 5 \\\\ 1 \\\\ 2 \\end{bmatrix}$",
+          "solution": "$A\\mathbf{x}_1 = \\begin{bmatrix} 2 & 3 & 1 \\\\ 0 & -1 & 2 \\\\ 0 & 0 & 3 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 0 \\\\ 0 \\end{bmatrix} = 2\\mathbf{x}_1 \\implies$ đúng.\n- $A\\mathbf{x}_2 = \\begin{bmatrix} 2 & 3 & 1 \\\\ 0 & -1 & 2 \\\\ 0 & 0 & 3 \\end{bmatrix}\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 1 \\\\ 0 \\end{bmatrix} = (-1)\\mathbf{x}_2 \\implies$ đúng.\n- $A\\mathbf{x}_3 = \\begin{bmatrix} 2 & 3 & 1 \\\\ 0 & -1 & 2 \\\\ 0 & 0 & 3 \\end{bmatrix}\\begin{bmatrix} 5 \\\\ 1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 10+3+2 \\\\ -1+4 \\\\ 6 \\end{bmatrix} = \\begin{bmatrix} 15 \\\\ 3 \\\\ 6 \\end{bmatrix} = 3\\mathbf{x}_3 \\implies$ đúng."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p1-q2",
@@ -35,7 +50,22 @@
         "nhận diện vector riêng"
       ],
       "relatedLessonId": "01-eigenvalues-characteristic",
-      "relatedSectionId": "sec-5-1-eigen"
+      "relatedSectionId": "sec-5-1-eigen",
+      "stem": "Xác định những vector $\\mathbf{x}_i$ nào là vector riêng của $A$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 7 & 2 \\\\ 2 & 4 \\end{bmatrix},\\; \\mathbf{x}_1 = \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix},\\; \\mathbf{x}_2 = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix},\\; \\mathbf{x}_3 = \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix},\\; \\mathbf{x}_4 = \\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix}$",
+          "solution": "$A\\mathbf{x}_1 = \\begin{bmatrix} 11 \\\\ 10 \\end{bmatrix}$ không tỉ lệ với $\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix} \\implies$ **không phải**.\n- $A\\mathbf{x}_2 = \\begin{bmatrix} 16 \\\\ 8 \\end{bmatrix} = 8\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} \\implies$ **là vector riêng** (ứng với $\\lambda = 8$).\n- $A\\mathbf{x}_3 = \\begin{bmatrix} 3 \\\\ -6 \\end{bmatrix} = 3\\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix} \\implies$ **là vector riêng** (ứng với $\\lambda = 3$).\n- $A\\mathbf{x}_4 = \\begin{bmatrix} -7 \\\\ -2 \\end{bmatrix}$ không tỉ lệ với $\\begin{bmatrix} -1 \\\\ 0 \\end{bmatrix} \\implies$ **không phải**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} -1 & -1 & 1 \\\\ -2 & 0 & -2 \\\\ 3 & -3 & 1 \\end{bmatrix},\\; \\mathbf{x}_1 = \\begin{bmatrix} 2 \\\\ -4 \\\\ 6 \\end{bmatrix},\\; \\mathbf{x}_2 = \\begin{bmatrix} 2 \\\\ 0 \\\\ 6 \\end{bmatrix},\\; \\mathbf{x}_3 = \\begin{bmatrix} 2 \\\\ 2 \\\\ 0 \\end{bmatrix},\\; \\mathbf{x}_4 = \\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\end{bmatrix}$",
+          "solution": "$A\\mathbf{x}_1 = \\begin{bmatrix} 8 \\\\ -16 \\\\ 24 \\end{bmatrix} = 4\\begin{bmatrix} 2 \\\\ -4 \\\\ 6 \\end{bmatrix} \\implies$ **là vector riêng** (ứng với $\\lambda = 4$).\n- $A\\mathbf{x}_2 = \\begin{bmatrix} 4 \\\\ -16 \\\\ 12 \\end{bmatrix}$ không tỉ lệ với $\\begin{bmatrix} 2 \\\\ 0 \\\\ 6 \\end{bmatrix} \\implies$ **không phải**.\n- $A\\mathbf{x}_3 = \\begin{bmatrix} -4 \\\\ -4 \\\\ 0 \\end{bmatrix} = (-2)\\begin{bmatrix} 2 \\\\ 2 \\\\ 0 \\end{bmatrix} \\implies$ **là vector riêng** (ứng với $\\lambda = -2$).\n- $A\\mathbf{x}_4 = \\begin{bmatrix} 2 \\\\ 0 \\\\ -2 \\end{bmatrix} = (-2)\\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\end{bmatrix} \\implies$ **là vector riêng** (ứng với $\\lambda = -2$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p1-q3",
@@ -53,7 +83,34 @@
         "không gian riêng"
       ],
       "relatedLessonId": "01-eigenvalues-characteristic",
-      "relatedSectionId": "sec-5-2-charpoly"
+      "relatedSectionId": "sec-5-2-charpoly",
+      "stem": "Tìm phương trình đặc trưng, các giá trị riêng, các vector riêng và số chiều của không gian riêng tương ứng của các ma trận sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 6 & -3 \\\\ -2 & 1 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = (6-\\lambda)(1-\\lambda) - 6 = \\lambda^2 - 7\\lambda = 0 \\implies \\lambda_1 = 0,\\; \\lambda_2 = 7$.\n- $\\lambda_1 = 0$: $(A-0I)\\mathbf{x}=\\mathbf{0} \\implies 2x_1 - x_2 = 0$, cơ sở $E_0 = \\left\\{\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\\right\\}$, $\\dim E_0 = 1$ (vector riêng $t(1,2)^T, t\\ne 0$).\n- $\\lambda_2 = 7$: $(A-7I)\\mathbf{x}=\\mathbf{0} \\implies x_1 + 3x_2 = 0$, cơ sở $E_7 = \\left\\{\\begin{bmatrix} -3 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim E_7 = 1$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} 2 & 0 & 1 \\\\ 0 & 3 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$",
+          "solution": "Ma trận tam giác trên: $(2-\\lambda)(3-\\lambda)(1-\\lambda) = 0 \\implies \\lambda \\in \\{1, 2, 3\\}$.\n- $\\lambda = 1$: cơ sở $\\left\\{\\begin{bmatrix} -1 \\\\ -2 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim = 1$.\n- $\\lambda = 2$: cơ sở $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}\\right\\}$, $\\dim = 1$.\n- $\\lambda = 3$: cơ sở $\\left\\{\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}\\right\\}$, $\\dim = 1$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$A = \\begin{bmatrix} 2 & -2 & 3 \\\\ 0 & 3 & -2 \\\\ 0 & -1 & 2 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = (2-\\lambda)\\left[(3-\\lambda)(2-\\lambda)-2\\right] = (2-\\lambda)(\\lambda^2-5\\lambda+4) = (2-\\lambda)(\\lambda-1)(\\lambda-4) = 0 \\implies \\lambda \\in \\{1, 2, 4\\}$.\n- $\\lambda = 1$: cơ sở $\\left\\{\\begin{bmatrix} -1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim = 1$.\n- $\\lambda = 2$: cơ sở $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}\\right\\}$, $\\dim = 1$.\n- $\\lambda = 4$: cơ sở $\\left\\{\\begin{bmatrix} 7 \\\\ -4 \\\\ 2 \\end{bmatrix}\\right\\}$, $\\dim = 1$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$A = \\begin{bmatrix} 1 & 2 & -2 \\\\ -2 & 5 & -2 \\\\ -6 & 6 & -3 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = -\\lambda^3 + 3\\lambda^2 + 9\\lambda - 27 = -(\\lambda-3)^2(\\lambda+3) = 0 \\implies \\lambda_1 = 3$ (bội $2$), $\\lambda_2 = -3$ (bội $1$).\n- $\\lambda = 3$: $A - 3I = \\begin{bmatrix} -2 & 2 & -2 \\\\ -2 & 2 & -2 \\\\ -6 & 6 & -6 \\end{bmatrix} \\implies x_1 - x_2 + x_3 = 0$. Cơ sở $E_3 = \\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim E_3 = 2$.\n- $\\lambda = -3$: $\\operatorname{RREF}(A+3I) = \\begin{bmatrix} 1 & 0 & -1/3 \\\\ 0 & 1 & -1/3 \\\\ 0 & 0 & 0 \\end{bmatrix}$, cơ sở $E_{-3} = \\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 3 \\end{bmatrix}\\right\\}$, $\\dim E_{-3} = 1$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p1-q4",
@@ -71,7 +128,28 @@
         "lũy thừa ma trận"
       ],
       "relatedLessonId": "01-eigenvalues-characteristic",
-      "relatedSectionId": "sec-5-1-eigen"
+      "relatedSectionId": "sec-5-1-eigen",
+      "stem": "Cho ma trận vuông $M$ cấp $3$ với các giá trị riêng $1, 2, 3$. Tìm các giá trị riêng của các ma trận sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$M^{-1}$",
+          "solution": "$M^{-1}$** (tồn tại vì $0$ không là trị riêng): các trị riêng là $\\frac{1}{1} = 1,\\; \\frac{1}{2},\\; \\frac{1}{3}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$M^2$",
+          "solution": "$M^2$:** các trị riêng là $1^2 = 1,\\; 2^2 = 4,\\; 3^2 = 9$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$M + I_3$",
+          "solution": "$M + I_3$:** các trị riêng là $1 + 1 = 2,\\; 2 + 1 = 3,\\; 3 + 1 = 4$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p1-q5",
@@ -210,7 +288,22 @@
         "ma trận đồng dạng"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-3-diag"
+      "relatedSectionId": "sec-5-3-diag",
+      "stem": "Kiểm tra ma trận $A$ là chéo hóa được bằng cách tính $P^{-1}AP$, với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 1 & 3 \\\\ -1 & 5 \\end{bmatrix},\\quad P = \\begin{bmatrix} 3 & 1 \\\\ 1 & 1 \\end{bmatrix}$",
+          "solution": "$\\det P = 3 - 1 = 2 \\implies P^{-1} = \\frac{1}{2}\\begin{bmatrix} 1 & -1 \\\\ -1 & 3 \\end{bmatrix}$.\n$$P^{-1}AP = \\frac{1}{2}\\begin{bmatrix} 1 & -1 \\\\ -1 & 3 \\end{bmatrix}\\begin{bmatrix} 1 & 3 \\\\ -1 & 5 \\end{bmatrix}\\begin{bmatrix} 3 & 1 \\\\ 1 & 1 \\end{bmatrix} = \\frac{1}{2}\\begin{bmatrix} 1 & -1 \\\\ -1 & 3 \\end{bmatrix}\\begin{bmatrix} 6 & 4 \\\\ 2 & 4 \\end{bmatrix} = \\begin{bmatrix} 2 & 0 \\\\ 0 & 4 \\end{bmatrix}.$$\nDo $P^{-1}AP$ là ma trận đường chéo nên $A$ chéo hóa được."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} -1 & 1 & 0 \\\\ 0 & 3 & 0 \\\\ 4 & -2 & 5 \\end{bmatrix},\\quad P = \\begin{bmatrix} 0 & 1 & -3 \\\\ 0 & 4 & 0 \\\\ 1 & 2 & 2 \\end{bmatrix}$",
+          "solution": "Khai triển theo cột $1$ của $P$: $\\det P = 1\\cdot(0 - (-12)) = 12 \\ne 0$, suy ra:\n$$P^{-1} = \\frac{1}{12}\\begin{bmatrix} 8 & -8 & 12 \\\\ 0 & 3 & 0 \\\\ -4 & 1 & 0 \\end{bmatrix}.$$\nTính $AP = \\begin{bmatrix} 0 & 3 & 3 \\\\ 0 & 12 & 0 \\\\ 5 & 6 & -2 \\end{bmatrix}$, suy ra:\n$$P^{-1}AP = \\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 3 & 0 \\\\ 0 & 0 & -1 \\end{bmatrix}.$$\nVậy $A$ chéo hóa được."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p2-q2",
@@ -228,7 +321,34 @@
         "bội hình học"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-3-diag"
+      "relatedSectionId": "sec-5-3-diag",
+      "stem": "Chứng minh các ma trận sau đây không chéo hóa được:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 0 & 0 \\\\ 2 & 0 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = \\lambda^2 = 0 \\implies \\lambda = 0$ (bội đại số $2$).\n  Nhưng $A - 0I = \\begin{bmatrix} 0 & 0 \\\\ 2 & 0 \\end{bmatrix}$ có hạng $1 \\implies \\dim E_0(A) = 2 - 1 = 1 < 2$. Vậy $A$ **không chéo hóa được**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} 1 & 1/2 \\\\ -2 & -1 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = (1-\\lambda)(-1-\\lambda) + 1 = \\lambda^2 = 0 \\implies \\lambda = 0$ (bội đại số $2$).\n  Do $A \\ne O$ ($\\operatorname{rank} A = 1$), ta có $\\dim E_0(A) = 2 - 1 = 1 < 2$. Vậy $A$ **không chéo hóa được**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$A = \\begin{bmatrix} 1 & -2 & 1 \\\\ 0 & 1 & 4 \\\\ 0 & 0 & 2 \\end{bmatrix}$",
+          "solution": "Ma trận tam giác trên có $\\lambda_1 = 1$ (bội đại số $2$) và $\\lambda_2 = 2$ (bội $1$).\n  Xét $A - I = \\begin{bmatrix} 0 & -2 & 1 \\\\ 0 & 0 & 4 \\\\ 0 & 0 & 1 \\end{bmatrix}$ có hạng $2$ (cột $2$ và $3$ độc lập tuyến tính) $\\implies \\dim E_1(A) = 3 - 2 = 1 < 2$. Vậy $A$ **không chéo hóa được**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$A = \\begin{bmatrix} 2 & 1 & -1 \\\\ 0 & -1 & 2 \\\\ 0 & 0 & -1 \\end{bmatrix}$",
+          "solution": "Ma trận tam giác trên có $\\lambda_1 = -1$ (bội đại số $2$) và $\\lambda_2 = 2$ (bội $1$).\n  Xét $A + I = \\begin{bmatrix} 3 & 1 & -1 \\\\ 0 & 0 & 2 \\\\ 0 & 0 & 0 \\end{bmatrix}$ có hạng $2$ (hàng $1$ và $2$ độc lập tuyến tính) $\\implies \\dim E_{-1}(A) = 3 - 2 = 1 < 2$. Vậy $A$ **không chéo hóa được**."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p2-q3",
@@ -245,7 +365,34 @@
         "cơ sở vector riêng"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-3-diag"
+      "relatedSectionId": "sec-5-3-diag",
+      "stem": "Với mỗi ma trận $A$ sau đây, tìm (nếu tồn tại) ma trận $P$ chéo hóa ma trận $A$ (tức $P^{-1}AP$ là ma trận đường chéo), viết ma trận $P^{-1}AP$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 7 & 2 \\\\ 2 & 4 \\end{bmatrix}$",
+          "solution": "$\\lambda^2 - 11\\lambda + 24 = (\\lambda-3)(\\lambda-8) = 0 \\implies \\lambda \\in \\{3, 8\\}$.\n- $\\lambda = 3$: $\\mathbf{v}_1 = (-1, 2)^T$; $\\lambda = 8$: $\\mathbf{v}_2 = (2, 1)^T$.\n- Chọn $P = \\begin{bmatrix} -1 & 2 \\\\ 2 & 1 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} 3 & 0 \\\\ 0 & 8 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} -5 & 0 & 0 \\\\ 3 & 7 & 0 \\\\ 4 & -2 & 3 \\end{bmatrix}$",
+          "solution": "Ma trận tam giác dưới có $3$ trị riêng phân biệt $\\lambda \\in \\{-5, 7, 3\\}$:\n- $\\lambda = -5$: $\\mathbf{v}_1 = (-16, 4, 9)^T$; $\\lambda = 7$: $\\mathbf{v}_2 = (0, -2, 1)^T$; $\\lambda = 3$: $\\mathbf{v}_3 = (0, 0, 1)^T$.\n- Chọn $P = \\begin{bmatrix} -16 & 0 & 0 \\\\ 4 & -2 & 0 \\\\ 9 & 1 & 1 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} -5 & 0 & 0 \\\\ 0 & 7 & 0 \\\\ 0 & 0 & 3 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$A = \\begin{bmatrix} 3 & 2 & 1 \\\\ 0 & 0 & 2 \\\\ 0 & 2 & 0 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = (3-\\lambda)(\\lambda^2-4) = (3-\\lambda)(\\lambda-2)(\\lambda+2) = 0 \\implies \\lambda \\in \\{3, 2, -2\\}$.\n- $\\lambda = 3$: $\\mathbf{v}_1 = (1, 0, 0)^T$; $\\lambda = 2$: $\\mathbf{v}_2 = (-3, 1, 1)^T$; $\\lambda = -2$: $\\mathbf{v}_3 = (1, -5, 5)^T$.\n- Chọn $P = \\begin{bmatrix} 1 & -3 & 1 \\\\ 0 & 1 & -5 \\\\ 0 & 1 & 5 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} 3 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & -2 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$A = \\begin{bmatrix} 3 & 2 & -3 \\\\ -3 & -4 & 9 \\\\ -1 & -2 & 5 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = -\\lambda^3 + 4\\lambda^2 - 4\\lambda = -\\lambda(\\lambda-2)^2 = 0 \\implies \\lambda = 2$ (bội $2$), $\\lambda = 0$ (bội $1$).\n- $\\lambda = 2$: $A-2I$ có hạng $1 \\implies \\mathbf{v}_1 = (-2, 1, 0)^T$, $\\mathbf{v}_2 = (3, 0, 1)^T$.\n- $\\lambda = 0$: $\\mathbf{v}_3 = (-1, 3, 1)^T$.\n- Chọn $P = \\begin{bmatrix} -2 & 3 & -1 \\\\ 1 & 0 & 3 \\\\ 0 & 1 & 1 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p2-q4",
@@ -280,7 +427,22 @@
         "tham số"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-3-diag"
+      "relatedSectionId": "sec-5-3-diag",
+      "stem": "Cho ma trận $A = \\begin{bmatrix} -1 & a & -1 \\\\ -3 & 5 & -1 \\\\ -3 & 3 & 1 \\end{bmatrix}$, trong đó $a$ là một số thực.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng với mọi số thực $a$ ta luôn có $2$ là một giá trị riêng của $A$.",
+          "solution": "Xét ma trận $A - 2I = \\begin{bmatrix} -3 & a & -1 \\\\ -3 & 3 & -1 \\\\ -3 & 3 & -1 \\end{bmatrix}$.\nHàng $2$ và hàng $3$ của $A - 2I$ giống hệt nhau $\\begin{bmatrix} -3 & 3 & -1 \\end{bmatrix}$ với mọi $a \\in \\mathbb{R}$, suy ra $\\det(A - 2I) = 0$ ($\\forall a \\in \\mathbb{R}$).\nDo đó $2$ luôn là một giá trị riêng của $A$ với mọi $a \\in \\mathbb{R}$ *(chẳng hạn với vector riêng $(1, 0, -3)^T$)*."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Khi $a = 3$, tìm một ma trận $P$ khả nghịch (nếu có) sao cho $P^{-1}AP$ là một ma trận đường chéo. Viết ma trận đường chéo nhận được.",
+          "solution": "Khi $a = 3$, $A = \\begin{bmatrix} -1 & 3 & -1 \\\\ -3 & 5 & -1 \\\\ -3 & 3 & 1 \\end{bmatrix}$:\n- $\\det(A - \\lambda I) = -(\\lambda-1)(\\lambda-2)^2 = 0 \\implies \\lambda_1 = 1$ (bội $1$), $\\lambda_2 = 2$ (bội $2$).\n- Với $\\lambda_1 = 1$: cơ sở $E_1 = \\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$.\n- Với $\\lambda_2 = 2$: $A - 2I = \\begin{bmatrix} -3 & 3 & -1 \\\\ -3 & 3 & -1 \\\\ -3 & 3 & -1 \\end{bmatrix}$ có hạng $1 \\implies \\dim E_2 = 2$, cơ sở $E_2 = \\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -1 \\\\ 0 \\\\ 3 \\end{bmatrix}\\right\\}$.\nChọn $P = \\begin{bmatrix} 1 & 1 & -1 \\\\ 1 & 1 & 0 \\\\ 1 & 0 & 3 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 2 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p2-q6",
@@ -297,7 +459,22 @@
         "bội hình học"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-3-diag"
+      "relatedSectionId": "sec-5-3-diag",
+      "stem": "Cho ma trận $A = \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & a & 0 \\\\ a^2 & 0 & 1 \\end{pmatrix}$, trong đó $a$ là một số thực.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm tất cả các giá trị riêng của ma trận $A$. Chứng minh rằng khi $a = 0$ thì ma trận $A$ không chéo hóa được.",
+          "solution": "Khai triển theo hàng $2$:\n$$\\det(A - \\lambda I) = (a - \\lambda)\\left[(1-\\lambda)^2 - a^2\\right] = (a - \\lambda)(1 - a - \\lambda)(1 + a - \\lambda) = 0.$$\nVậy các giá trị riêng của $A$ là: $\\lambda_1 = a$, $\\lambda_2 = 1 + a$, $\\lambda_3 = 1 - a$.\nKhi $a = 0$: $A = \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$ có các trị riêng $\\lambda = 0$ (bội $1$) và $\\lambda = 1$ (bội đại số $2$).\nNhưng $A - I = \\begin{pmatrix} 0 & 0 & 1 \\\\ 0 & -1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$ có hạng $2 \\implies \\dim E_1(A) = 3 - 2 = 1 < 2$. Do bội hình học nhỏ hơn bội đại số nên khi $a = 0$, $A$ **không chéo hóa được**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Khi $a = \\frac{1}{2}$, tìm một ma trận khả nghịch $P$ sao cho $P^{-1}AP$ là một ma trận đường chéo. Viết ma trận đường chéo nhận được.",
+          "solution": "Khi $a = \\frac{1}{2}$, $A$ có trị riêng $\\lambda_1 = \\frac{1}{2}$ (bội $2$) và $\\lambda_2 = \\frac{3}{2}$ (bội $1$):\n- Với $\\lambda = \\frac{1}{2}$: $A - \\frac{1}{2}I = \\begin{bmatrix} 1/2 & 0 & 1 \\\\ 0 & 0 & 0 \\\\ 1/4 & 0 & 1/2 \\end{bmatrix}$ có hạng $1 \\implies \\dim E_{1/2} = 2$, cơ sở $\\left\\{\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -2 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$.\n- Với $\\lambda = \\frac{3}{2}$: cơ sở $E_{3/2} = \\left\\{\\begin{bmatrix} 2 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$.\nChọn $P = \\begin{bmatrix} 0 & -2 & 2 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 1 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} 1/2 & 0 & 0 \\\\ 0 & 1/2 & 0 \\\\ 0 & 0 & 3/2 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p2-q7",
@@ -314,7 +491,22 @@
         "chéo hóa"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-3-diag"
+      "relatedSectionId": "sec-5-3-diag",
+      "stem": "Cho ma trận $A = \\begin{bmatrix} 0 & -3a & 0 \\\\ 1 & 2a & 0 \\\\ 1 & -3 & 1 \\end{bmatrix}$, trong đó $a$ là một số thực.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Viết đa thức đặc trưng của $A$. Chứng minh rằng với mọi $a$ ta luôn có $\\lambda = 1$ là một giá trị riêng của $A$.",
+          "solution": "Khai triển $\\det(A - \\lambda I)$ theo cột $3$:\n$$\\det(A - \\lambda I) = (1 - \\lambda)\\det\\begin{bmatrix} -\\lambda & -3a \\\\ 1 & 2a - \\lambda \\end{bmatrix} = (1 - \\lambda)\\left[\\lambda^2 - 2a\\lambda + 3a\\right].$$\n(Hoặc $p_A(\\lambda) = (\\lambda - 1)(\\lambda^2 - 2a\\lambda + 3a)$ nếu lấy $\\det(\\lambda I - A)$).\nVì nhân tử $(1 - \\lambda)$ xuất hiện với mọi $a \\in \\mathbb{R}$, thay $\\lambda = 1$ ta luôn có $\\det(A - I) = 0$. Vậy $\\lambda = 1$ luôn là giá trị riêng của $A$ với mọi $a \\in \\mathbb{R}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Khi $a = -1$, tìm một ma trận $P$ khả nghịch (nếu có) sao cho $P^{-1}AP$ là một ma trận đường chéo. Viết ma trận đường chéo nhận được.",
+          "solution": "Khi $a = -1$: đa thức đặc trưng là $(1-\\lambda)(\\lambda^2 + 2\\lambda - 3) = (1-\\lambda)(\\lambda-1)(\\lambda+3) = 0 \\implies \\lambda = 1$ (bội $2$) và $\\lambda = -3$ (bội $1$).\n- Với $\\lambda = 1$: $A - I = \\begin{bmatrix} -1 & 3 & 0 \\\\ 1 & -3 & 0 \\\\ 1 & -3 & 0 \\end{bmatrix}$ có hạng $1 \\implies \\dim E_1 = 2$, cơ sở $\\left\\{\\begin{bmatrix} 3 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$.\n- Với $\\lambda = -3$: $A + 3I = \\begin{bmatrix} 3 & 3 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & -3 & 4 \\end{bmatrix}$, cơ sở $E_{-3} = \\left\\{\\begin{bmatrix} -1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$.\nChọn $P = \\begin{bmatrix} 3 & 0 & -1 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{bmatrix} \\implies P^{-1}AP = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & -3 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p2-q8",
@@ -366,7 +558,22 @@
         "chuyển cơ sở"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-4-linmap"
+      "relatedSectionId": "sec-5-4-linmap",
+      "stem": "Cho ánh xạ tuyến tính $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ xác định bởi $T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x + y + z \\\\ -x + 2y + 3z \\\\ 2x - y + z \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm ma trận của $T$ trong cơ sở chính tắc (chuẩn tắc) của $\\mathbb{R}^3$.",
+          "solution": "Ma trận của $T$ trong cơ sở chính tắc:\n$$A = \\begin{bmatrix} 1 & 1 & 1 \\\\ -1 & 2 & 3 \\\\ 2 & -1 & 1 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm ma trận của $T$ trong cơ sở $B = \\left\\{ \\mathbf{b}_1 = \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix},\\; \\mathbf{b}_2 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\mathbf{b}_3 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix} \\right\\}$ của $\\mathbb{R}^3$.",
+          "solution": "Đặt $P = \\begin{bmatrix} 1 & 1 & 0 \\\\ 2 & 0 & 1 \\\\ -1 & 0 & 0 \\end{bmatrix} \\implies P^{-1} = \\begin{bmatrix} 0 & 0 & -1 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}$.\nTính $T(\\mathbf{b}_1) = \\begin{bmatrix} 2 \\\\ 0 \\\\ -1 \\end{bmatrix},\\; T(\\mathbf{b}_2) = \\begin{bmatrix} 1 \\\\ -1 \\\\ 2 \\end{bmatrix},\\; T(\\mathbf{b}_3) = \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix}$, rồi lấy tọa độ trong $B$ (tức $P^{-1}AP$):\n$$[T]_B = P^{-1}AP = \\begin{bmatrix} 0 & 0 & -1 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 2 \\end{bmatrix}\\begin{bmatrix} 2 & 1 & 1 \\\\ 0 & -1 & 2 \\\\ -1 & 2 & -1 \\end{bmatrix} = \\begin{bmatrix} 1 & -2 & 1 \\\\ 1 & 3 & 0 \\\\ -2 & 3 & 0 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p3-q3",
@@ -384,7 +591,22 @@
         "hạt nhân"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-4-linmap"
+      "relatedSectionId": "sec-5-4-linmap",
+      "stem": "Gọi $V$ là không gian tất cả các đa thức hệ số thực biến $x$ với bậc nhỏ hơn hay bằng $2$. Xét ánh xạ $T: V \\to \\mathbb{R}^3$ cho bởi: với $p = a_0 + a_1 x + a_2 x^2 \\in V$ thì\n$$T(p) = (p(1), p(2), p(3)) = (a_0 + a_1 + a_2,\\; a_0 + 2a_1 + 4a_2,\\; a_0 + 3a_1 + 9a_2).$$",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $T$ là một ánh xạ tuyến tính. Tìm ma trận của $T$ đối với cơ sở $\\mathcal{B} = \\{1, x, x^2\\}$ của $V$ và cơ sở chính tắc (chuẩn tắc) của $\\mathbb{R}^3$.",
+          "solution": "**Tính tuyến tính:** Với mọi $p, q \\in V$ và $c \\in \\mathbb{R}$:\n  $$T(p+q) = \\big((p+q)(1), (p+q)(2), (p+q)(3)\\big) = \\big(p(1)+q(1), p(2)+q(2), p(3)+q(3)\\big) = T(p) + T(q),$$\n  $$T(cp) = \\big(cp(1), cp(2), cp(3)\\big) = cT(p).$$\n- **Ma trận của $T$ đối với $\\mathcal{B} = \\{1, x, x^2\\}$ và cơ sở chính tắc $\\mathcal{E}$ của $\\mathbb{R}^3$:**\n  Tính $T(1) = (1, 1, 1)^T$, $T(x) = (1, 2, 3)^T$, $T(x^2) = (1, 4, 9)^T$:\n  $$A = \\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 4 \\\\ 1 & 3 & 9 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm hạt nhân (hay không gian hạch) của $T$.",
+          "solution": "$\\det(A) = (2-1)(3-1)(3-2) = 2 \\ne 0$ (định thức Vandermonde), suy ra $A\\mathbf{a} = \\mathbf{0} \\iff a_0 = a_1 = a_2 = 0$.\n(Hoặc do đa thức bậc $\\le 2$ có $3$ nghiệm phân biệt $1, 2, 3$ nên đồng nhất bằng $0$).\nVậy $\\ker(T) = \\{\\mathbf{0}\\}$ (chỉ chứa đa thức không $p(x) \\equiv 0$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p3-q4",
@@ -401,7 +623,22 @@
         "đồng dạng"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-4-linmap"
+      "relatedSectionId": "sec-5-4-linmap",
+      "stem": "Cho $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ là ánh xạ tuyến tính cho bởi: $T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x + 16y - 12z \\\\ 2x + 5y - 2z \\\\ -z \\end{bmatrix}$. Cho $B$ là cơ sở chính tắc (chuẩn tắc) của $\\mathbb{R}^3$ và $B' = \\left\\{ \\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -1 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -2 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $B'$ là một cơ sở của $\\mathbb{R}^3$.",
+          "solution": "Xếp $3$ vector của $B'$ làm $3$ cột của ma trận $P$:\n$$P = \\begin{bmatrix} 2 & -1 & -2 \\\\ 1 & 1 & 1 \\\\ 0 & 0 & 1 \\end{bmatrix} \\implies \\det P = 1\\cdot\\det\\begin{bmatrix} 2 & -1 \\\\ 1 & 1 \\end{bmatrix} = 3 \\ne 0.$$\nVì $3$ vector của $B'$ độc lập tuyến tính trong $\\mathbb{R}^3$, $B'$ là một cơ sở của $\\mathbb{R}^3$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm ma trận của $T$ đối với cơ sở $B$, và ma trận của $T$ đối với cơ sở $B'$.",
+          "solution": "Ma trận của $T$ trong cơ sở chính tắc $B$:\n  $$A = [T]_B = \\begin{bmatrix} 1 & 16 & -12 \\\\ 2 & 5 & -2 \\\\ 0 & 0 & -1 \\end{bmatrix}.$$\n- Tìm $P^{-1} = \\frac{1}{3}\\begin{bmatrix} 1 & 1 & 1 \\\\ -1 & 2 & -4 \\\\ 0 & 0 & 3 \\end{bmatrix}$, suy ra ma trận của $T$ đối với cơ sở $B'$:\n  $$[T]_{B'} = P^{-1}AP = \\begin{bmatrix} 9 & 6 & 0 \\\\ 0 & -3 & 0 \\\\ 0 & 0 & -1 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p3-q5",
@@ -418,7 +655,22 @@
         "cơ sở vector riêng"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-4-linmap"
+      "relatedSectionId": "sec-5-4-linmap",
+      "stem": "Tìm cơ sở $B$ sao cho ma trận của ánh xạ tuyến tính $T$ trong $B$ là ma trận đường chéo:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$T: \\mathbb{R}^2 \\to \\mathbb{R}^2,\\; T\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} x+y \\\\ x+y \\end{bmatrix}$",
+          "solution": "Ma trận chuẩn tắc $A = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$ có đa thức đặc trưng $\\lambda^2 - 2\\lambda = 0 \\implies \\lambda_1 = 0,\\; \\lambda_2 = 2$:\n- $\\lambda_1 = 0 \\implies \\mathbf{v}_1 = \\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}$; $\\lambda_2 = 2 \\implies \\mathbf{v}_2 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$.\nChọn cơ sở $B = \\left\\{\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}\\right\\}$, khi đó $[T]_B = \\begin{bmatrix} 0 & 0 \\\\ 0 & 2 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^3,\\; T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} -2x + 2y - 3z \\\\ 2x + y - 6z \\\\ -x - 2y \\end{bmatrix}$",
+          "solution": "Ma trận chuẩn tắc $A = \\begin{bmatrix} -2 & 2 & -3 \\\\ 2 & 1 & -6 \\\\ -1 & -2 & 0 \\end{bmatrix}$:\n- Tính $\\det(A-\\lambda I) = -(\\lambda-5)(\\lambda+3)^2 = 0 \\implies \\lambda_1 = 5$ (bội $1$), $\\lambda_2 = -3$ (bội $2$).\n- $\\lambda_1 = 5 \\implies \\mathbf{v}_1 = \\begin{bmatrix} -1 \\\\ -2 \\\\ 1 \\end{bmatrix}$.\n- $\\lambda_2 = -3$: $A + 3I = \\begin{bmatrix} 1 & 2 & -3 \\\\ 2 & 4 & -6 \\\\ -1 & -2 & 3 \\end{bmatrix}$ có hạng $1 \\implies \\mathbf{v}_2 = \\begin{bmatrix} -2 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\mathbf{v}_3 = \\begin{bmatrix} 3 \\\\ 0 \\\\ 1 \\end{bmatrix}$.\nChọn cơ sở $B = \\left\\{\\begin{bmatrix} -1 \\\\ -2 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} -2 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 3 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$, khi đó $[T]_B = \\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & -3 & 0 \\\\ 0 & 0 & -3 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p4-q1",
@@ -435,7 +687,28 @@
         "công thức P^-1AP"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-4-linmap"
+      "relatedSectionId": "sec-5-4-linmap",
+      "stem": "Tìm ma trận $A'$ của ánh xạ tuyến tính $T$ trong cơ sở $B'$, sau đó chỉ ra rằng $A'$ đồng dạng với ma trận $A$ của $T$ trong cơ sở chuẩn tắc $B$ (Tìm ma trận $P$ chuyển cơ sở từ $B'$ sang $B$, tìm $P^{-1}$ rồi kiểm tra $A' = P^{-1}AP$):",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$T: \\mathbb{R}^2 \\to \\mathbb{R}^2,\\; T\\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 2x - y \\\\ -x + y \\end{bmatrix},\\quad B' = \\left\\{\\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 3 \\end{bmatrix}\\right\\}$",
+          "solution": "$A = \\begin{bmatrix} 2 & -1 \\\\ -1 & 1 \\end{bmatrix}$, $P = \\begin{bmatrix} 1 & 0 \\\\ -2 & 3 \\end{bmatrix}$, $P^{-1} = \\begin{bmatrix} 1 & 0 \\\\ 2/3 & 1/3 \\end{bmatrix}$.\n- $A' = P^{-1}AP = \\begin{bmatrix} 1 & 0 \\\\ 2/3 & 1/3 \\end{bmatrix}\\begin{bmatrix} 2 & -1 \\\\ -1 & 1 \\end{bmatrix}\\begin{bmatrix} 1 & 0 \\\\ -2 & 3 \\end{bmatrix} = \\begin{bmatrix} 4 & -3 \\\\ 5/3 & -1 \\end{bmatrix}$.\n*(Kiểm tra trực tiếp: $T(1,-2)^T = (4,-3)^T = 4(1,-2)^T + \\frac{5}{3}(0,3)^T$ và $T(0,3)^T = (-3,3)^T = -3(1,-2)^T - (0,3)^T$, khớp chính xác cột của $A'$!)*"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^3,\\; T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix},\\quad B' = \\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$",
+          "solution": "Đây là ánh xạ đồng nhất $T = I$, nên $A = I_3$. Với $P = \\begin{bmatrix} 1 & 1 & 0 \\\\ 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{bmatrix}$, $P^{-1} = \\frac{1}{2}\\begin{bmatrix} 1 & 1 & -1 \\\\ 1 & -1 & 1 \\\\ -1 & 1 & 1 \\end{bmatrix}$:\n- $A' = P^{-1} I_3 P = I_3 = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^3,\\; T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x \\\\ x + 2y \\\\ x + y + 3z \\end{bmatrix},\\quad B' = \\left\\{\\begin{bmatrix} 1 \\\\ -1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ -1 \\end{bmatrix}\\right\\}$",
+          "solution": "$A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 2 & 0 \\\\ 1 & 1 & 3 \\end{bmatrix}$, $P = \\begin{bmatrix} 1 & 0 & 0 \\\\ -1 & 0 & 1 \\\\ 0 & 1 & -1 \\end{bmatrix}$, $P^{-1} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 1 \\\\ 1 & 1 & 0 \\end{bmatrix}$.\n- $A' = P^{-1}AP = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 3 & 0 \\\\ 0 & 0 & 2 \\end{bmatrix}$ (chú ý ba vector của $B'$ chính là ba vector riêng ứng với $\\lambda = 1, 3, 2$!)."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p4-q2",
@@ -453,7 +726,34 @@
         "tọa độ ảnh"
       ],
       "relatedLessonId": "02-diagonalization-linear-maps",
-      "relatedSectionId": "sec-5-4-linmap"
+      "relatedSectionId": "sec-5-4-linmap",
+      "stem": "Cho $B = \\left\\{\\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix},\\; \\begin{bmatrix} -2 \\\\ -2 \\end{bmatrix}\\right\\}$ và $B' = \\left\\{\\begin{bmatrix} -12 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} -4 \\\\ 4 \\end{bmatrix}\\right\\}$ là các cơ sở của $\\mathbb{R}^2$ và cho $A = \\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}$ là ma trận của $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ trong cơ sở $B$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm ma trận chuyển $P$ cơ sở từ $B'$ sang $B$.",
+          "solution": "$P = B^{-1}B' = \\frac{1}{4}\\begin{bmatrix} -2 & 2 \\\\ -3 & 1 \\end{bmatrix}\\begin{bmatrix} -12 & -4 \\\\ 0 & 4 \\end{bmatrix} = \\begin{bmatrix} 6 & 4 \\\\ 9 & 4 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Dùng $A$ và $P$ để tìm $[\\mathbf{v}]_B$ và $[T(\\mathbf{v})]_B$ với $[\\mathbf{v}]_{B'} = \\begin{bmatrix} -1 \\\\ 2 \\end{bmatrix}$ (dùng $[\\mathbf{v}]_B = P[\\mathbf{v}]_{B'}$, $[T(\\mathbf{v})]_B = A[\\mathbf{v}]_B$).",
+          "solution": "$[\\mathbf{v}]_B = P[\\mathbf{v}]_{B'} = \\begin{bmatrix} 6 & 4 \\\\ 9 & 4 \\end{bmatrix}\\begin{bmatrix} -1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix}$.\n- $[T(\\mathbf{v})]_B = A[\\mathbf{v}]_B = \\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 4 \\\\ -4 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tìm $P^{-1}$ và ma trận $A'$ của $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ trong cơ sở $B'$.",
+          "solution": "$\\det P = -12 \\implies P^{-1} = \\begin{bmatrix} -1/3 & 1/3 \\\\ 3/4 & -1/2 \\end{bmatrix}$.\n$$A' = P^{-1}AP = \\begin{bmatrix} -1/3 & 1/3 \\\\ 3/4 & -1/2 \\end{bmatrix}\\begin{bmatrix} 3 & 2 \\\\ 0 & 4 \\end{bmatrix}\\begin{bmatrix} 6 & 4 \\\\ 9 & 4 \\end{bmatrix} = \\begin{bmatrix} 0 & -4/3 \\\\ 9 & 7 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tìm $[T(\\mathbf{v})]_{B'}$ theo hai cách: $[T(\\mathbf{v})]_{B'} = A'[\\mathbf{v}]_{B'}$ và $[T(\\mathbf{v})]_{B'} = P^{-1}[T(\\mathbf{v})]_B$.",
+          "solution": "**Cách 1:** $[T(\\mathbf{v})]_{B'} = A'[\\mathbf{v}]_{B'} = \\begin{bmatrix} 0 & -4/3 \\\\ 9 & 7 \\end{bmatrix}\\begin{bmatrix} -1 \\\\ 2 \\end{bmatrix} = \\begin{bmatrix} -8/3 \\\\ 5 \\end{bmatrix}$.\n- **Cách 2:** $[T(\\mathbf{v})]_{B'} = P^{-1}[T(\\mathbf{v})]_B = \\begin{bmatrix} -1/3 & 1/3 \\\\ 3/4 & -1/2 \\end{bmatrix}\\begin{bmatrix} 4 \\\\ -4 \\end{bmatrix} = \\begin{bmatrix} -8/3 \\\\ 5 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p4-q3",
@@ -573,7 +873,22 @@
         "dạng chuẩn thực PCP^-1"
       ],
       "relatedLessonId": "03-complex-eigenvalues",
-      "relatedSectionId": "sec-5-5-complex"
+      "relatedSectionId": "sec-5-5-complex",
+      "stem": "Mỗi ma trận sau đều tác động trên $\\mathbb{C}^2$, tìm các trị riêng và một cơ sở cho mỗi không gian riêng tương ứng trong $\\mathbb{C}^2$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 1 & -2 \\\\ 1 & 3 \\end{bmatrix}$",
+          "solution": "$\\det(A-\\lambda I) = (1-\\lambda)(3-\\lambda)+2 = \\lambda^2 - 4\\lambda + 5 = 0 \\implies \\lambda = 2 \\pm i$.\n- Với $\\lambda_1 = 2 - i$: $A - (2-i)I = \\begin{bmatrix} -1+i & -2 \\\\ 1 & 1+i \\end{bmatrix} \\implies \\mathbf{v}_1 = \\begin{bmatrix} -1-i \\\\ 1 \\end{bmatrix}$ (cơ sở $E_{2-i}$).\n- Với $\\lambda_2 = 2 + i$: $\\mathbf{v}_2 = \\overline{\\mathbf{v}_1} = \\begin{bmatrix} -1+i \\\\ 1 \\end{bmatrix}$ (cơ sở $E_{2+i}$).\n- Tách thực – ảo từ $\\mathbf{v}_1$ (ứng với $a - bi = 2 - 1\\cdot i$, tức $a = 2, b = 1$):\n  $$P = \\begin{bmatrix} \\operatorname{Re}\\mathbf{v}_1 & \\operatorname{Im}\\mathbf{v}_1 \\end{bmatrix} = \\begin{bmatrix} -1 & -1 \\\\ 1 & 0 \\end{bmatrix},\\quad C = \\begin{bmatrix} 2 & -1 \\\\ 1 & 2 \\end{bmatrix} \\implies A = PCP^{-1}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} 4 & 3 \\\\ -3 & 4 \\end{bmatrix}$\n\nTìm một ma trận khả nghịch $P$ và một ma trận $C$ có dạng $\\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix}$ sao cho $A = PCP^{-1}$.",
+          "solution": "$\\det(A-\\lambda I) = (4-\\lambda)^2 + 9 = 0 \\implies \\lambda = 4 \\pm 3i$.\n- Với $\\lambda_1 = 4 - 3i$: $A - (4-3i)I = \\begin{bmatrix} 3i & 3 \\\\ -3 & 3i \\end{bmatrix} \\implies \\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ -i \\end{bmatrix}$ (cơ sở $E_{4-3i}$).\n- Với $\\lambda_2 = 4 + 3i$: $\\mathbf{v}_2 = \\begin{bmatrix} 1 \\\\ i \\end{bmatrix}$ (cơ sở $E_{4+3i}$).\n- Lấy $\\mathbf{v}_1$ ứng với $a - bi = 4 - 3i$ ($a=4, b=3$):\n  $$P = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix},\\quad C = \\begin{bmatrix} 4 & -3 \\\\ 3 & 4 \\end{bmatrix} \\implies A = PCP^{-1}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p5-q2",
@@ -590,7 +905,22 @@
         "trị riêng phức"
       ],
       "relatedLessonId": "03-complex-eigenvalues",
-      "relatedSectionId": "sec-5-5-complex"
+      "relatedSectionId": "sec-5-5-complex",
+      "stem": "Sử dụng kết quả ý (b) của Câu 1 để liệt kê các trị riêng của $A$, với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} \\sqrt{3} & -1 \\\\ 1 & \\sqrt{3} \\end{bmatrix}$",
+          "solution": "Đặt $a = \\sqrt{3},\\; b = 1$ (ứng với cột $1$ là $(a, b)^T = (\\sqrt{3}, 1)^T$):\n  - Trị riêng: $\\lambda = \\sqrt{3} \\pm i$.\n  - Hệ số co giãn: $r = \\sqrt{(\\sqrt{3})^2 + 1^2} = 2$.\n  - Góc quay $\\varphi$: $\\cos\\varphi = \\frac{\\sqrt{3}}{2},\\; \\sin\\varphi = \\frac{1}{2} \\implies \\varphi = \\frac{\\pi}{6}$ (ngược chiều kim đồng hồ $30^\\circ$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} \\sqrt{3} & 3 \\\\ -3 & \\sqrt{3} \\end{bmatrix}$\n\nTrong mỗi trường hợp, phép biến đổi $\\mathbf{x} \\mapsto A\\mathbf{x}$ là hợp của một phép quay và một phép co giãn. Tính góc quay $\\varphi$ với $-\\pi < \\varphi \\le \\pi$ và hệ số co giãn $r$.",
+          "solution": "Đặt $a = \\sqrt{3},\\; b = -3$ (vì ma trận có dạng $\\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = \\begin{bmatrix} \\sqrt{3} & 3 \\\\ -3 & \\sqrt{3} \\end{bmatrix}$):\n  - Trị riêng: $\\lambda = \\sqrt{3} \\pm 3i$.\n  - Hệ số co giãn: $r = \\sqrt{(\\sqrt{3})^2 + (-3)^2} = \\sqrt{12} = 2\\sqrt{3}$.\n  - Góc quay $\\varphi$: $\\cos\\varphi = \\frac{\\sqrt{3}}{2\\sqrt{3}} = \\frac{1}{2},\\; \\sin\\varphi = \\frac{-3}{2\\sqrt{3}} = -\\frac{\\sqrt{3}}{2} \\implies \\varphi = -\\frac{\\pi}{3}$ (cùng chiều kim đồng hồ $60^\\circ$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p5-q3",
@@ -658,7 +988,22 @@
         "trị riêng phức"
       ],
       "relatedLessonId": "03-complex-eigenvalues",
-      "relatedSectionId": "sec-5-5-complex"
+      "relatedSectionId": "sec-5-5-complex",
+      "stem": "Cho $A$ là một ma trận thực $2 \\times 2$ với một trị riêng phức $\\lambda = a - bi$ ($b \\ne 0$) và một vector riêng $\\mathbf{v}$ trong $\\mathbb{C}^2$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng:\n  $$A(\\operatorname{Re}\\mathbf{v}) = a\\operatorname{Re}\\mathbf{v} + b\\operatorname{Im}\\mathbf{v}, \\qquad A(\\operatorname{Im}\\mathbf{v}) = -b\\operatorname{Re}\\mathbf{v} + a\\operatorname{Im}\\mathbf{v}.$$",
+          "solution": "Từ $A\\mathbf{v} = \\lambda\\mathbf{v} = (a - bi)(\\operatorname{Re}\\mathbf{v} + i\\operatorname{Im}\\mathbf{v})$, khai triển vế phải:\n$$A\\mathbf{v} = (a\\operatorname{Re}\\mathbf{v} + b\\operatorname{Im}\\mathbf{v}) + i(-b\\operatorname{Re}\\mathbf{v} + a\\operatorname{Im}\\mathbf{v}).$$\nMặt khác theo Câu 5, vì $A$ là ma trận thực nên $A\\mathbf{v} = A(\\operatorname{Re}\\mathbf{v}) + iA(\\operatorname{Im}\\mathbf{v})$.\nĐồng nhất phần thực và phần ảo hai vế thu được:\n$$A(\\operatorname{Re}\\mathbf{v}) = a\\operatorname{Re}\\mathbf{v} + b\\operatorname{Im}\\mathbf{v}, \\qquad A(\\operatorname{Im}\\mathbf{v}) = -b\\operatorname{Re}\\mathbf{v} + a\\operatorname{Im}\\mathbf{v}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Kiểm tra rằng nếu $P = [\\operatorname{Re}\\mathbf{v}\\ \\operatorname{Im}\\mathbf{v}]$ và $C = \\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix}$ thì $AP = PC$.",
+          "solution": "So sánh từng cột của $AP$ và $PC$:\n$$AP = \\begin{bmatrix} A(\\operatorname{Re}\\mathbf{v}) & A(\\operatorname{Im}\\mathbf{v}) \\end{bmatrix} = \\begin{bmatrix} a\\operatorname{Re}\\mathbf{v} + b\\operatorname{Im}\\mathbf{v} & -b\\operatorname{Re}\\mathbf{v} + a\\operatorname{Im}\\mathbf{v} \\end{bmatrix},$$\n$$PC = \\begin{bmatrix} \\operatorname{Re}\\mathbf{v} & \\operatorname{Im}\\mathbf{v} \\end{bmatrix}\\begin{bmatrix} a & -b \\\\ b & a \\end{bmatrix} = \\begin{bmatrix} a\\operatorname{Re}\\mathbf{v} + b\\operatorname{Im}\\mathbf{v} & -b\\operatorname{Re}\\mathbf{v} + a\\operatorname{Im}\\mathbf{v} \\end{bmatrix}.$$\nDo hai ma trận bằng nhau từng cột nên $AP = PC$. $\\quad\\square$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q1",
@@ -675,7 +1020,22 @@
         "vector riêng"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-6-dynamical"
+      "relatedSectionId": "sec-5-6-dynamical",
+      "stem": "Cho $A$ là một ma trận $2 \\times 2$ có các trị riêng $3$ và $1/3$ với các vector riêng tương ứng $\\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix},\\; \\mathbf{v}_2 = \\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}$. Cho $\\{\\mathbf{x}_k\\}$ là nghiệm của phương trình sai phân $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$, $\\mathbf{x}_0 = \\begin{bmatrix} 9 \\\\ 1 \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tính $\\mathbf{x}_1 = A\\mathbf{x}_0$ (không cần biết chính xác ma trận $A$).",
+          "solution": "Tính $\\mathbf{x}_1 = A\\mathbf{x}_0$:\n$$\\mathbf{x}_1 = 5A\\mathbf{v}_1 - 4A\\mathbf{v}_2 = 5(3\\mathbf{v}_1) - 4\\left(\\frac{1}{3}\\mathbf{v}_2\\right) = 15\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} - \\frac{4}{3}\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 49/3 \\\\ 41/3 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm công thức cho $\\mathbf{x}_k$ theo $k$ và các vector riêng $\\mathbf{v}_1, \\mathbf{v}_2$.",
+          "solution": "Công thức tổng quát cho $\\mathbf{x}_k$ ($k \\ge 0$):\n$$\\mathbf{x}_k = 5\\cdot 3^k \\mathbf{v}_1 - 4\\cdot\\left(\\frac{1}{3}\\right)^k \\mathbf{v}_2 = 5\\cdot 3^k\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} - 4\\cdot 3^{-k}\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q2",
@@ -693,7 +1053,22 @@
         "giá trị riêng trội"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-6-dynamical"
+      "relatedSectionId": "sec-5-6-dynamical",
+      "stem": "Giả sử các trị riêng của một ma trận $3 \\times 3$ $A$ là $3,\\; \\frac{4}{5},\\; \\frac{3}{5}$, với các vector riêng tương ứng $\\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ 0 \\\\ -3 \\end{bmatrix},\\; \\mathbf{v}_2 = \\begin{bmatrix} 2 \\\\ 1 \\\\ -5 \\end{bmatrix},\\; \\mathbf{v}_3 = \\begin{bmatrix} -3 \\\\ -3 \\\\ 7 \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Cho $\\mathbf{x}_0 = \\begin{bmatrix} -2 \\\\ -5 \\\\ 3 \\end{bmatrix}$. Tìm nghiệm của phương trình $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ với $\\mathbf{x}_0$ đã cho, và mô tả điều gì xảy ra khi $k \\to \\infty$.",
+          "solution": "Giải hệ $\\begin{cases} c_1 + 2c_2 - 3c_3 = -2 \\\\ c_2 - 3c_3 = -5 \\\\ -3c_1 - 5c_2 + 7c_3 = 3 \\end{cases} \\implies c_1 = 2,\\; c_2 = 1,\\; c_3 = 2$.\nNghiệm tổng quát:\n$$\\mathbf{x}_k = 2(3)^k\\begin{bmatrix} 1 \\\\ 0 \\\\ -3 \\end{bmatrix} + \\left(\\frac{4}{5}\\right)^k\\begin{bmatrix} 2 \\\\ 1 \\\\ -5 \\end{bmatrix} + 2\\left(\\frac{3}{5}\\right)^k\\begin{bmatrix} -3 \\\\ -3 \\\\ 7 \\end{bmatrix}.$$\nKhi $k \\to \\infty$: hai số hạng sau tiến về $\\mathbf{0}$, nên $\\mathbf{x}_k \\approx 2(3)^k \\mathbf{v}_1$ tăng vô hạn theo phương đường thẳng sinh bởi $\\mathbf{v}_1 = (1, 0, -3)^T$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Xác định bản chất của gốc tọa độ (là hút, đẩy hay điểm yên ngựa) đối với hệ động lực $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$. Tìm các hướng có lực hút mạnh nhất hoặc lực đẩy mạnh nhất.",
+          "solution": "Vì $A$ có $|\\lambda_1| = 3 > 1$ và $|\\lambda_2| = 0.8 < 1$, $|\\lambda_3| = 0.6 < 1$, gốc tọa độ là **điểm yên ngựa (saddle point)**:\n- **Hướng có lực đẩy mạnh nhất** (tương ứng $|\\lambda|$ lớn nhất $> 1$): phương của $\\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ 0 \\\\ -3 \\end{bmatrix}$ ($\\lambda_1 = 3$).\n- **Hướng có lực hút mạnh nhất** (tương ứng $|\\lambda|$ nhỏ nhất $< 1$): phương của $\\mathbf{v}_3 = \\begin{bmatrix} -3 \\\\ -3 \\\\ 7 \\end{bmatrix}$ ($\\lambda_3 = 3/5$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q3",
@@ -711,7 +1086,22 @@
         "trị riêng trội"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-6-dynamical"
+      "relatedSectionId": "sec-5-6-dynamical",
+      "stem": "Cú mèo nâu là loài sinh sản phổ biến ở châu Âu, thức ăn chủ yếu là chuột. Giả sử ma trận “con mồi–kẻ săn mồi” cho hai quần thể này là $A = \\begin{bmatrix} 0.5 & 0.4 \\\\ -p & 1.2 \\end{bmatrix}$ (hàng $1$: cú mèo, hàng $2$: chuột).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng nếu tham số săn mồi $p = 0.15$, thì cả hai quần thể đều tăng trưởng. Ước lượng tốc độ tăng trưởng dài hạn và tỉ lệ cuối cùng giữa số lượng cú mèo và chuột.",
+          "solution": "Với $p = 0.15$:**\nPhương trình đặc trưng: $\\lambda^2 - 1.7\\lambda + 0.66 = 0 \\iff \\lambda_1 = 1.1,\\; \\lambda_2 = 0.6$.\n- Vì $\\lambda_1 = 1.1 > 1$ là trị riêng trội và các thành phần vector riêng ứng với $\\lambda_1$ cùng dấu:\n  $$(A - 1.1I)\\mathbf{v}_1 = \\begin{bmatrix} -0.6 & 0.4 \\\\ -0.15 & 0.1 \\end{bmatrix}\\mathbf{v}_1 = \\mathbf{0} \\implies \\mathbf{v}_1 = \\begin{bmatrix} 2 \\\\ 3 \\end{bmatrix}.$$\n- Với trạng thái ban đầu $\\mathbf{x}_0$ có tọa độ dương trên $\\mathbf{v}_1$, $\\mathbf{x}_k \\approx c_1 (1.1)^k \\begin{bmatrix} 2 \\\\ 3 \\end{bmatrix}$, cả hai quần thể tăng trưởng dài hạn với **tốc độ $10\\%$ mỗi năm** (hệ số $1.1$) và **tỉ lệ cú mèo : chuột tiến tới $2 : 3$**."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chứng minh rằng nếu tham số săn mồi $p = 0.3$, thì cả cú mèo lẫn chuột cuối cùng sẽ tuyệt diệt. Tìm một giá trị $p$ sao cho quần thể cú mèo và chuột tiến tới mức hằng số. Khi đó, tỉ lệ về số lượng của chúng là bao nhiêu?",
+          "solution": "Với $p = 0.3$ và điều kiện tiến tới mức hằng số:**\n- Khi $p = 0.3$: $\\lambda^2 - 1.7\\lambda + 0.72 = 0 \\iff \\lambda_1 = 0.9,\\; \\lambda_2 = 0.8$.\n  Do cả hai trị riêng đều có trị tuyệt đối nhỏ hơn $1$ ($|\\lambda_i| < 1$), $\\mathbf{x}_k = A^k\\mathbf{x}_0 \\to \\mathbf{0}$ khi $k \\to \\infty$, tức **cả cú mèo lẫn chuột sẽ tuyệt diệt** (giảm $10\\%$ mỗi kỳ dài hạn).\n- Để quần thể tiến tới mức hằng số khác $0$, cần trị riêng trội bằng $1$ (trị riêng còn lại $|\\lambda_2| < 1$):\n  Thay $\\lambda = 1$ vào phương trình đặc trưng: $1 - 1.7 + 0.6 + 0.4p = 0 \\iff 0.4p = 0.1 \\iff p = 0.25$ (khi đó $\\lambda_2 = 0.7$).\n  Vector riêng ứng với $\\lambda_1 = 1$: $(0.5 - 1)v_1 + 0.4v_2 = 0 \\implies v_1 : v_2 = 4 : 5$.\n  Vậy tại **$p = 0.25$**, quần thể tiến tới mức ổn định với tỉ lệ **cú mèo : chuột = $4 : 5$**."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q4",
@@ -729,7 +1119,28 @@
         "điểm yên ngựa"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-6-dynamical"
+      "relatedSectionId": "sec-5-6-dynamical",
+      "stem": "Phân loại gốc tọa độ là hút, đẩy hay điểm yên ngựa của hệ động lực $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ và tìm các hướng có lực hút và/hoặc lực đẩy mạnh nhất, với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 1.7 & -0.3 \\\\ -1.2 & 0.8 \\end{bmatrix}$",
+          "solution": "$\\lambda^2 - 2.5\\lambda + 1 = 0 \\implies \\lambda_1 = 2 > 1,\\; \\lambda_2 = 0.5 < 1 \\implies$ **điểm yên ngựa**.\n  - Hướng có lực đẩy mạnh nhất ($\\lambda_1 = 2$): $\\operatorname{Span}\\left\\{\\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}\\right\\}$.\n  - Hướng có lực hút mạnh nhất ($\\lambda_2 = 0.5$): $\\operatorname{Span}\\left\\{\\begin{bmatrix} 1 \\\\ 4 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} 0.3 & 0.4 \\\\ -0.3 & 1.1 \\end{bmatrix}$",
+          "solution": "$\\lambda^2 - 1.4\\lambda + 0.45 = 0 \\implies \\lambda_1 = 0.9 < 1,\\; \\lambda_2 = 0.5 < 1 \\implies$ **điểm hút (attractor)**.\n  - Vì $|\\lambda_2| = 0.5$ nhỏ hơn $|\\lambda_1| = 0.9$, co nhanh nhất theo hướng có lực hút mạnh nhất là $\\operatorname{Span}\\left\\{\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}\\right\\}$ (còn khi $k$ lớn, quỹ đạo tiến về $\\mathbf{0}$ dọc theo hướng chậm hơn $\\operatorname{Span}\\left\\{\\begin{bmatrix} 2 \\\\ 3 \\end{bmatrix}\\right\\}$ ứng với $\\lambda_1 = 0.9$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$A = \\begin{bmatrix} 0.8 & 0.3 \\\\ -0.4 & 1.5 \\end{bmatrix}$",
+          "solution": "$\\lambda^2 - 2.3\\lambda + 1.32 = 0 \\implies \\lambda_1 = 1.2 > 1,\\; \\lambda_2 = 1.1 > 1 \\implies$ **điểm đẩy (repeller)**.\n  - Hướng có lực đẩy mạnh nhất ($\\lambda_1 = 1.2$): $\\operatorname{Span}\\left\\{\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}\\right\\}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q5",
@@ -765,7 +1176,22 @@
         "trị riêng trội"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-6-dynamical"
+      "relatedSectionId": "sec-5-6-dynamical",
+      "stem": "Xây dựng một mô hình ma trận giai đoạn (stage-matrix model) cho một loài động vật có hai giai đoạn sống: còn non (dưới $1$ năm tuổi) và trưởng thành. Giả sử trung bình mỗi con cái trưởng thành sinh $1.6$ con non cái mỗi năm. Mỗi năm, $30\\%$ con non sống sót để trở thành trưởng thành và $80\\%$ trưởng thành sống sót. Với $k \\ge 0$, đặt $\\mathbf{x}_k = (j_k, a_k)^T$, trong đó các thành phần của $\\mathbf{x}_k$ lần lượt là số lượng con non và trưởng thành cái trong năm $k$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Xây dựng ma trận giai đoạn $A$ sao cho $\\mathbf{x}_{k+1} = A\\mathbf{x}_k$ với $k \\ge 0$.",
+          "solution": "Từ giả thiết mô hình chuyển giữa các năm:\n$$\\begin{cases} j_{k+1} = 0\\cdot j_k + 1.6\\,a_k \\\\ a_{k+1} = 0.3\\,j_k + 0.8\\,a_k \\end{cases} \\implies A = \\begin{bmatrix} 0 & 1.6 \\\\ 0.3 & 0.8 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chứng minh rằng quần thể đang tăng trưởng, tính tốc độ tăng trưởng dài hạn, và cho tỉ lệ cuối cùng giữa số lượng con non và trưởng thành.",
+          "solution": "Giải phương trình đặc trưng:\n$$\\det(A - \\lambda I) = \\lambda(\\lambda - 0.8) - 0.48 = \\lambda^2 - 0.8\\lambda - 0.48 = (\\lambda - 1.2)(\\lambda + 0.4) = 0.$$\nHai trị riêng là $\\lambda_1 = 1.2$ và $\\lambda_2 = -0.4$.\n- Vì trị riêng trội $\\lambda_1 = 1.2 > 1 > |\\lambda_2|$ và vector riêng ứng với $\\lambda_1 = 1.2$ thỏa:\n  $$-1.2 j + 1.6 a = 0 \\iff 3j = 4a \\implies \\mathbf{v}_1 = \\begin{bmatrix} 4 \\\\ 3 \\end{bmatrix}$$\n  nên với mọi $\\mathbf{x}_0 \\ne \\mathbf{0}$ không âm, thành phần trên $\\mathbf{v}_1$ khác $0$, quần thể tăng trưởng theo $\\mathbf{x}_k \\approx c_1 (1.2)^k \\begin{bmatrix} 4 \\\\ 3 \\end{bmatrix}$.\n- **Tốc độ tăng trưởng dài hạn:** $20\\%$ mỗi năm (tăng gấp $1.2$ lần mỗi năm).\n- **Tỉ lệ cuối cùng:** $\\frac{\\text{số lượng con non}}{\\text{số lượng trưởng thành}} \\to \\frac{4}{3}$ (cứ $4$ con non thì có $3$ con trưởng thành)."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q7",
@@ -782,7 +1208,40 @@
         "trạng thái dừng"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Một ngôi làng nhận các chương trình phát thanh từ hai đài phát thanh: một đài tin tức ($N$) và một đài nhạc ($M$). Trong số những người nghe đang theo dõi đài tin tức, $70\\%$ sẽ tiếp tục nghe tin tức sau giờ nghỉ diễn ra mỗi nửa giờ, trong khi $30\\%$ sẽ chuyển sang đài nhạc tại giờ nghỉ. Trong số những người nghe đang theo dõi đài nhạc, $60\\%$ sẽ chuyển sang đài tin tức tại giờ nghỉ, trong khi $40\\%$ sẽ tiếp tục nghe nhạc. Giả sử rằng mọi người đều nghe tin tức lúc $8:15$ sáng.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Viết ma trận ngẫu nhiên mô tả cách mà thính giả có xu hướng thay đổi kênh phát thanh sau mỗi giờ nghỉ (ghi nhãn các hàng và cột).",
+          "solution": "Với thứ tự hàng và cột là $[N\\ (\\text{Tin tức}),\\; M\\ (\\text{Nhạc})]$:\n$$P = \\begin{array}{c|cc} & N & M \\\\ \\hline N & 0.7 & 0.6 \\\\ M & 0.3 & 0.4 \\end{array} = \\begin{bmatrix} 0.7 & 0.6 \\\\ 0.3 & 0.4 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Viết vector trạng thái ban đầu.",
+          "solution": "Lúc $8:15$ sáng ($100\\%$ nghe tin tức): $\\mathbf{x}_0 = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Bao nhiêu phần trăm thính giả sẽ nghe đài nhạc vào lúc $9:25$ sáng (sau các giờ nghỉ lúc $8:30$ và $9:00$)?",
+          "solution": "Sau giờ nghỉ $8:30$: $\\mathbf{x}_1 = P\\mathbf{x}_0 = \\begin{bmatrix} 0.7 \\\\ 0.3 \\end{bmatrix}$.\nSau giờ nghỉ $9:00$ (lúc $9:25$): $\\mathbf{x}_2 = P\\mathbf{x}_1 = \\begin{bmatrix} 0.7 & 0.6 \\\\ 0.3 & 0.4 \\end{bmatrix}\\begin{bmatrix} 0.7 \\\\ 0.3 \\end{bmatrix} = \\begin{bmatrix} 0.67 \\\\ 0.33 \\end{bmatrix}$.\nVậy có **$33\\%$** thính giả nghe đài nhạc lúc $9:25$ sáng."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tìm vector trạng thái dừng.",
+          "solution": "Giải $(P - I)\\mathbf{q} = \\mathbf{0}$ cùng $q_1 + q_2 = 1$:\n$$\\begin{bmatrix} -0.3 & 0.6 \\\\ 0.3 & -0.6 \\end{bmatrix}\\begin{bmatrix} q_1 \\\\ q_2 \\end{bmatrix} = \\mathbf{0} \\implies q_1 = 2q_2 \\implies \\mathbf{q} = \\begin{bmatrix} 2/3 \\\\ 1/3 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Vào một thời điểm nào đó muộn trong ngày, bao nhiêu phần trăm thính giả sẽ nghe tin tức?",
+          "solution": "Vì mọi phần tử của $P$ đều dương ($P$ chính quy), $\\mathbf{x}_k \\to \\mathbf{q}$, nên muộn trong ngày sẽ có **$\\frac{2}{3} \\approx 66.67\\%$** thính giả nghe tin tức."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q8",
@@ -799,7 +1258,40 @@
         "ma trận chính quy"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Vào mỗi ngày bất kỳ, một sinh viên hoặc là khỏe mạnh hoặc là ốm. Trong số các sinh viên khỏe mạnh hôm nay, $95\\%$ sẽ khỏe mạnh vào ngày mai. Trong số các sinh viên ốm hôm nay, $55\\%$ sẽ vẫn còn ốm vào ngày mai.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Ma trận ngẫu nhiên cho tình huống này là gì?",
+          "solution": "Với thứ tự $(H: \\text{Khỏe},\\; S: \\text{Ốm})$:\n$$P = \\begin{bmatrix} 0.95 & 0.45 \\\\ 0.05 & 0.55 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Giả sử $20\\%$ sinh viên bị ốm vào thứ Hai. Tỉ lệ hoặc phần trăm sinh viên có khả năng bị ốm vào thứ Ba là bao nhiêu? Vào thứ Tư thì sao?",
+          "solution": "Thứ Hai: $\\mathbf{x}_0 = \\begin{bmatrix} 0.80 \\\\ 0.20 \\end{bmatrix}$:\n- Thứ Ba: $\\mathbf{x}_1 = P\\mathbf{x}_0 = \\begin{bmatrix} 0.85 \\\\ 0.15 \\end{bmatrix} \\implies$ **$15\\%$** bị ốm.\n- Thứ Tư: $\\mathbf{x}_2 = P\\mathbf{x}_1 = \\begin{bmatrix} 0.875 \\\\ 0.125 \\end{bmatrix} \\implies$ **$12.5\\%$** bị ốm."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Nếu một sinh viên khỏe mạnh hôm nay, xác suất để sinh viên đó khỏe mạnh sau hai ngày nữa là bao nhiêu?",
+          "solution": "Sinh viên khỏe mạnh hôm nay ($\\mathbf{y}_0 = (1, 0)^T$), sau $2$ ngày là cột $1$ của $P^2$:\n$$P^2 = \\begin{bmatrix} 0.925 & 0.675 \\\\ 0.075 & 0.325 \\end{bmatrix} \\implies \\text{xác suất khỏe mạnh là } 0.925\\ (92.5\\%).$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tìm vector trạng thái dừng.",
+          "solution": "Giải $(P - I)\\mathbf{q} = \\mathbf{0} \\implies -0.05q_1 + 0.45q_2 = 0 \\implies q_1 = 9q_2$. Kết hợp $q_1 + q_2 = 1$:\n$$\\mathbf{q} = \\begin{bmatrix} 0.9 \\\\ 0.1 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Xác suất để sau nhiều ngày một sinh viên cụ thể bị ốm là bao nhiêu? Liệu có quan trọng không nếu sinh viên đó bị ốm hôm nay?",
+          "solution": "Vì $P$ có tất cả phần tử dương ($P$ chính quy), phân bố sau nhiều ngày hội tụ về $\\mathbf{q} = (0.9, 0.1)^T$ bất kể trạng thái ban đầu $\\mathbf{x}_0$. Vậy xác suất sinh viên đó bị ốm về lâu dài là **$0.1$ ($10\\%$)**, và **không quan trọng** việc hôm nay sinh viên đó khỏe hay ốm."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q9",
@@ -817,7 +1309,34 @@
         "trạng thái dừng"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Thời tiết ở Edinburgh có thể tốt ($G$), trung bình ($F$), hoặc xấu ($B$) vào bất kỳ ngày nào. Nếu thời tiết hôm nay tốt, có xác suất $50\\%$ ngày mai vẫn tốt, $30\\%$ trung bình, và $20\\%$ xấu. Nếu hôm nay trung bình, ngày mai sẽ tốt với xác suất $0.20$ và trung bình với xác suất $0.70$. Cuối cùng, nếu hôm nay xấu, ngày mai sẽ tốt với xác suất $0.10$ và trung bình với xác suất $0.30$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Ma trận ngẫu nhiên cho mô hình này là gì?",
+          "solution": "Với thứ tự $(G:\\text{Tốt},\\; F:\\text{Trung bình},\\; B:\\text{Xấu})$:\n$$P = \\begin{bmatrix} 0.5 & 0.2 & 0.1 \\\\ 0.3 & 0.7 & 0.3 \\\\ 0.2 & 0.1 & 0.6 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Giả sử hôm nay có $30\\%$ khả năng thời tiết xấu và $70\\%$ khả năng thời tiết trung bình. Xác suất để thời tiết ngày mai tốt là bao nhiêu?",
+          "solution": "Hôm nay $\\mathbf{x}_0 = (0, 0.7, 0.3)^T$:\n$$\\mathbf{x}_1 = P\\mathbf{x}_0 = \\begin{bmatrix} 0.2(0.7) + 0.1(0.3) \\\\ 0.7(0.7) + 0.3(0.3) \\\\ 0.1(0.7) + 0.6(0.3) \\end{bmatrix} = \\begin{bmatrix} 0.17 \\\\ 0.58 \\\\ 0.25 \\end{bmatrix}.$$\nXác suất ngày mai tốt là **$0.17$ ($17\\%$)**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Giả sử dự báo thời tiết cho thứ Sáu là $50\\%$ trung bình và $50\\%$ tốt. Vậy xác suất để Chủ Nhật thời tiết xấu là bao nhiêu?",
+          "solution": "Thứ Sáu $\\mathbf{y}_0 = (0.5, 0.5, 0)^T$:\n- Thứ Bảy: $\\mathbf{y}_1 = P\\mathbf{y}_0 = (0.35,\\; 0.50,\\; 0.15)^T$.\n- Chủ Nhật: $\\mathbf{y}_2 = P\\mathbf{y}_1 = (0.29,\\; 0.50,\\; 0.21)^T$.\nXác suất Chủ Nhật thời tiết xấu là **$0.21$ ($21\\%$)**."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Về lâu dài, khả năng thời tiết ở Edinburgh là tốt vào một ngày bất kỳ là bao nhiêu?",
+          "solution": "Giải $(P - I)\\mathbf{q} = \\mathbf{0}$:\n$$\\begin{bmatrix} -0.5 & 0.2 & 0.1 \\\\ 0.3 & -0.3 & 0.3 \\\\ 0.2 & 0.1 & -0.4 \\end{bmatrix}\\mathbf{q} = \\mathbf{0} \\implies q_1 = q_3,\\; q_2 = 2q_3.$$\nCùng điều kiện $q_1 + q_2 + q_3 = 1 \\implies \\mathbf{q} = \\begin{bmatrix} 0.25 \\\\ 0.50 \\\\ 0.25 \\end{bmatrix}$.\nVậy về lâu dài, xác suất thời tiết tốt vào một ngày bất kỳ là **$0.25$ ($25\\%$)**."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q10",
@@ -834,7 +1353,22 @@
         "chuỗi Markov"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Tìm vector trạng thái dừng (steady-state vector) $\\mathbf{q}$ của các ma trận ngẫu nhiên sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$P = \\begin{bmatrix} 0.1 & 0.6 \\\\ 0.9 & 0.4 \\end{bmatrix}$",
+          "solution": "$(P - I)\\mathbf{q} = \\begin{bmatrix} -0.9 & 0.6 \\\\ 0.9 & -0.6 \\end{bmatrix}\\begin{bmatrix} q_1 \\\\ q_2 \\end{bmatrix} = \\mathbf{0} \\implies 0.9q_1 = 0.6q_2 \\implies q_1 = \\frac{2}{3}q_2$.\nKết hợp $q_1 + q_2 = 1 \\implies \\frac{5}{3}q_2 = 1 \\implies \\mathbf{q} = \\begin{bmatrix} 2/5 \\\\ 3/5 \\end{bmatrix} = \\begin{bmatrix} 0.4 \\\\ 0.6 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$P = \\begin{bmatrix} 0.7 & 0.1 & 0.1 \\\\ 0.2 & 0.8 & 0.2 \\\\ 0.1 & 0.1 & 0.7 \\end{bmatrix}$",
+          "solution": "$(P - I)\\mathbf{q} = \\begin{bmatrix} -0.3 & 0.1 & 0.1 \\\\ 0.2 & -0.2 & 0.2 \\\\ 0.1 & 0.1 & -0.3 \\end{bmatrix}\\mathbf{q} = \\mathbf{0}$.\nKhử Gauss cho thấy $q_1 = q_3$ và $q_2 = 2q_3$. Từ $q_1 + q_2 + q_3 = 1 \\implies 4q_3 = 1$:\n$$\\mathbf{q} = \\begin{bmatrix} 1/4 \\\\ 1/2 \\\\ 1/4 \\end{bmatrix} = \\begin{bmatrix} 0.25 \\\\ 0.50 \\\\ 0.25 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q11",
@@ -851,7 +1385,22 @@
         "Markov"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Xác định xem các ma trận sau có phải là ma trận ngẫu nhiên chính quy hay không?",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$P = \\begin{bmatrix} 0.7 & 0 \\\\ 0.3 & 1 \\end{bmatrix}$",
+          "solution": "Không chính quy.** Với mọi số nguyên dương $k \\ge 1$, cột $2$ của $P^k$ luôn bằng $\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$ (vì phần tử $(1,2)$ luôn bằng $0$: trạng thái $2$ là trạng thái hấp thụ). Do đó không có lũy thừa nào gồm toàn số dương."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$P = \\begin{bmatrix} 0 & 0.7 \\\\ 1 & 0.3 \\end{bmatrix}$",
+          "solution": "Chính quy.** Tính $P^2$:\n  $$P^2 = \\begin{bmatrix} 0 & 0.7 \\\\ 1 & 0.3 \\end{bmatrix}\\begin{bmatrix} 0 & 0.7 \\\\ 1 & 0.3 \\end{bmatrix} = \\begin{bmatrix} 0.7 & 0.21 \\\\ 0.3 & 0.79 \\end{bmatrix}.$$\n  Mọi phần tử của $P^2$ đều $> 0$, nên $P$ là ma trận ngẫu nhiên chính quy."
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q12",
@@ -869,7 +1418,34 @@
         "chứng minh"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Cho $P$ là một ma trận ngẫu nhiên $n \\times n$. Lập luận sau đây cho thấy phương trình $P\\mathbf{x} = \\mathbf{x}$ có nghiệm khác không. Chứng minh từng khẳng định sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Nếu tất cả các hàng khác của $P - I$ được cộng vào hàng cuối cùng, ta có một hàng bằng $\\mathbf{0}$.",
+          "solution": "Ở mỗi cột thứ $j$ ($1 \\le j \\le n$) của ma trận $P = [p_{ij}]$, do là ma trận ngẫu nhiên nên $\\sum_{i=1}^n p_{ij} = 1$.\nTrên ma trận $P - I$, tổng toàn bộ các phần tử ở cột $j$ là:\n$$\\sum_{i=1}^n (P - I)_{ij} = \\left(\\sum_{i=1}^n p_{ij}\\right) - 1 = 1 - 1 = 0.$$\nKhi cộng tất cả các hàng $1, 2, \\dots, n-1$ vào hàng thứ $n$, phần tử cột $j$ của hàng cuối trở thành tổng cột $j$, tức bằng $0$ với mọi $j \\implies$ thu được hàng bằng $\\mathbf{0}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Các hàng của $P - I$ phụ thuộc tuyến tính.",
+          "solution": "Phép cộng các hàng khác vào hàng cuối là phép biến đổi sơ cấp theo dòng giữ nguyên sự phụ thuộc/độc lập tuyến tính (hay trực tiếp hơn: $1\\cdot R_1 + 1\\cdot R_2 + \\dots + 1\\cdot R_n = \\mathbf{0}$ với các hệ số đều bằng $1 \\ne 0$). Vậy các hàng của $P - I$ phụ thuộc tuyến tính."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Số chiều của không gian hàng của $P - I$ nhỏ hơn $n$.",
+          "solution": "Có $n$ hàng trong $\\mathbb{R}^n$ phụ thuộc tuyến tính nên hạng dòng $\\operatorname{rank}(P - I) = \\dim \\operatorname{Row}(P - I) < n$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$P - I$ có không gian nghiệm khác không.",
+          "solution": "Theo Định lý Hạng – Số chiều:\n$$\\dim \\operatorname{Nul}(P - I) = n - \\operatorname{rank}(P - I) > 0.$$\nVậy không gian nghiệm của $(P - I)\\mathbf{x} = \\mathbf{0}$ chứa vô số nghiệm khác $\\mathbf{0}$, tức $P\\mathbf{x} = \\mathbf{x}$ luôn có nghiệm khác $\\mathbf{0}$. $\\quad\\square$"
+        }
+      ]
     },
     {
       "id": "dstt-ch5-p6-q13",
@@ -905,7 +1481,34 @@
         "chứng minh"
       ],
       "relatedLessonId": "04-dynamical-systems-markov",
-      "relatedSectionId": "sec-5-7-markov"
+      "relatedSectionId": "sec-5-7-markov",
+      "stem": "Cho $S$ là ma trận hàng $1 \\times n$ với mỗi cột đều bằng $1$, $S = \\begin{bmatrix} 1 & 1 & \\cdots & 1 \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Giải thích tại sao một vector $\\mathbf{x}$ trong $\\mathbb{R}^n$ là vector xác suất khi và chỉ khi các phần tử của nó không âm và $S\\mathbf{x} = 1$.",
+          "solution": "Tích $S\\mathbf{x} = \\begin{bmatrix} 1 & \\cdots & 1 \\end{bmatrix}\\begin{bmatrix} x_1 \\\\ \\vdots \\\\ x_n \\end{bmatrix} = x_1 + x_2 + \\dots + x_n$. Theo định nghĩa, $\\mathbf{x}$ là vector xác suất $\\iff x_i \\ge 0$ ($\\forall i$) và $\\sum_{i=1}^n x_i = 1$, tức là $\\mathbf{x} \\ge \\mathbf{0}$ và $S\\mathbf{x} = 1$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Cho $P$ là một ma trận ngẫu nhiên $n \\times n$. Giải thích tại sao $SP = S$.",
+          "solution": "Phần tử thứ $j$ của ma trận hàng $SP$ là tích vô hướng của $S$ với cột $j$ của $P$, bằng đúng tổng các phần tử trên cột $j$ của $P$. Vì $P$ là ma trận ngẫu nhiên nên tổng mỗi cột đều bằng $1 \\implies SP = \\begin{bmatrix} 1 & 1 & \\cdots & 1 \\end{bmatrix} = S$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Cho $P$ là một ma trận ngẫu nhiên $n \\times n$, và cho $\\mathbf{x}$ là một vector xác suất. Chứng minh rằng $P\\mathbf{x}$ cũng là một vector xác suất.",
+          "solution": "Vì các phần tử của $P$ và $\\mathbf{x}$ đều không âm nên mọi phần tử của $P\\mathbf{x}$ cũng không âm. Hơn nữa theo (a) và (b):\n$$S(P\\mathbf{x}) = (SP)\\mathbf{x} = S\\mathbf{x} = 1.$$\nTheo (a), $P\\mathbf{x}$ là một vector xác suất."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Chứng minh rằng nếu $P$ là một ma trận ngẫu nhiên $n \\times n$, thì $P^2$ cũng là ma trận ngẫu nhiên.",
+          "solution": "Vì mọi phần tử của $P$ không âm nên mọi phần tử của $P^2 = P\\cdot P$ cũng không âm. Đồng thời:\n$$S(P^2) = (SP)P = SP = S,$$\nnghĩa là tổng các phần tử trên mỗi cột của $P^2$ đều bằng $1$. Do đó $P^2$ là ma trận ngẫu nhiên (tương tự bằng quy nạp, mọi $P^k$ đều là ma trận ngẫu nhiên). $\\quad\\square$"
+        }
+      ]
     }
   ]
 }

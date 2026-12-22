@@ -17,7 +17,28 @@
         "vector R3"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "Cho các vector $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}$, $\\mathbf{v} = \\begin{bmatrix} 2 \\\\ 2 \\\\ -1 \\end{bmatrix}$, và $\\mathbf{w} = \\begin{bmatrix} 4 \\\\ 0 \\\\ -4 \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm $\\mathbf{v}-\\mathbf{u}$, $\\mathbf{u}-\\mathbf{v}+2\\mathbf{w}$, $2\\mathbf{u}+4\\mathbf{v}-\\mathbf{w}$, $5\\mathbf{u}-3\\mathbf{v}-\\frac{1}{2}\\mathbf{w}$.",
+          "solution": "Các tổ hợp tuyến tính:**\n\n- $\\mathbf{v} - \\mathbf{u} = \\begin{bmatrix} 2-1 \\\\ 2-2 \\\\ -1-3 \\end{bmatrix} = \\begin{bmatrix} 1 \\\\ 0 \\\\ -4 \\end{bmatrix}$.\n- $\\mathbf{u} - \\mathbf{v} + 2\\mathbf{w} = \\begin{bmatrix} 1-2+8 \\\\ 2-2+0 \\\\ 3-(-1)-8 \\end{bmatrix} = \\begin{bmatrix} 7 \\\\ 0 \\\\ -4 \\end{bmatrix}$.\n- $2\\mathbf{u} + 4\\mathbf{v} - \\mathbf{w} = \\begin{bmatrix} 2+8-4 \\\\ 4+8-0 \\\\ 6-4-(-4) \\end{bmatrix} = \\begin{bmatrix} 6 \\\\ 12 \\\\ 6 \\end{bmatrix}$.\n- $5\\mathbf{u} - 3\\mathbf{v} - \\frac{1}{2}\\mathbf{w} = \\begin{bmatrix} 5-6-2 \\\\ 10-6-0 \\\\ 15-(-3)-(-2) \\end{bmatrix} = \\begin{bmatrix} -3 \\\\ 4 \\\\ 20 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm $\\mathbf{z}$ sao cho $2\\mathbf{z} - 3\\mathbf{u} = \\mathbf{w}$.",
+          "solution": "Giải $2\\mathbf{z} - 3\\mathbf{u} = \\mathbf{w}$:**\n$$\\mathbf{z} = \\frac{1}{2}(3\\mathbf{u} + \\mathbf{w}) = \\frac{1}{2}\\left(\\begin{bmatrix} 3 \\\\ 6 \\\\ 9 \\end{bmatrix} + \\begin{bmatrix} 4 \\\\ 0 \\\\ -4 \\end{bmatrix}\\right) = \\frac{1}{2}\\begin{bmatrix} 7 \\\\ 6 \\\\ 5 \\end{bmatrix} = \\begin{bmatrix} 7/2 \\\\ 3 \\\\ 5/2 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tìm $\\mathbf{z}$ sao cho $2\\mathbf{u} + \\mathbf{v} - \\mathbf{w} + 3\\mathbf{z} = \\mathbf{0}$.",
+          "solution": "Giải $2\\mathbf{u} + \\mathbf{v} - \\mathbf{w} + 3\\mathbf{z} = \\mathbf{0}$:**\n$$3\\mathbf{z} = \\mathbf{w} - 2\\mathbf{u} - \\mathbf{v} = \\begin{bmatrix} 4-2-2 \\\\ 0-4-2 \\\\ -4-6-(-1) \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ -6 \\\\ -9 \\end{bmatrix} \\implies \\mathbf{z} = \\begin{bmatrix} 0 \\\\ -2 \\\\ -3 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q2",
@@ -35,7 +56,28 @@
         "phần tử đối"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "Xác định vector không $\\mathbf{0}_V$ và phần tử đối $-\\mathbf{x}$ của một phần tử $\\mathbf{x} \\in V$ trong các không gian vector sau với phép cộng và phép nhân thông thường:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\mathbb{R}^4$",
+          "solution": "Không gian $\\mathbb{R}^4$:**\n- Vector không: $\\mathbf{0} = (0, 0, 0, 0)^T$.\n- Phần tử đối của $\\mathbf{x} = (x_1, x_2, x_3, x_4)^T$ là $-\\mathbf{x} = (-x_1, -x_2, -x_3, -x_4)^T$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$M_{2,3}$",
+          "solution": "Không gian ma trận $M_{2,3}$:**\n- Vector không: $O_{2\\times 3} = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}$.\n- Phần tử đối của $A = [a_{ij}]_{2\\times 3}$ là $-A = [-a_{ij}]_{2\\times 3}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\mathbb{P}_3$ (với $\\mathbb{P}_3$ là không gian các đa thức có bậc bị chặn bởi $3$).",
+          "solution": "Không gian đa thức $\\mathbb{P}_3$:**\n- Vector không: đa thức hằng không $\\mathbf{0}(x) = 0 + 0x + 0x^2 + 0x^3 \\equiv 0$.\n- Phần tử đối của $p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3$ là $-p(x) = -a_0 - a_1 x - a_2 x^2 - a_3 x^3$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q3",
@@ -53,7 +95,52 @@
         "phản ví dụ"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "Với phép cộng và phép nhân thông thường, trong các tập hợp sau, tập nào là không gian vector:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tập các đa thức bậc $1$ có dạng $f(x) = ax + b$",
+          "solution": "**Là không gian vector** nếu hiểu \"dạng $ax+b$ với $a,b \\in \\mathbb{R}$\" ($\\mathbb{P}_1$: chứa $0(x)=0$, đóng với cộng và nhân vô hướng). *(Lưu ý: nếu hiểu \"đúng bậc $1$\", tức $a \\ne 0$, thì **không** vì không chứa đa thức $0$ và $(x+1)+(-x)=1$ bậc $0$.)*"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tập các đa thức bậc $1$ có dạng $f(x) = ax$ với $a \\ne 0$",
+          "solution": "Không.** Không chứa vector không ($a=0$ bị loại) và không đóng với phép cộng: $x + (-x) = 0$ không thuộc tập."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\{(x, y) \\in \\mathbb{R}^2 : x \\ge 0,\\, y \\ge 0\\}$",
+          "solution": "Không.** Không đóng với phép nhân vô hướng âm: $(1, 1)$ thuộc tập nhưng $(-1)(1, 1) = (-1, -1)$ không thuộc tập."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tập các ma trận có dạng $\\begin{bmatrix} a & b \\\\ c & 0 \\end{bmatrix}$",
+          "solution": "Là không gian vector.** Tập có dạng $\\operatorname{Span}\\left\\{\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}, \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}, \\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}\\right\\}$, nên là không gian con của $M_{2,2}$ ($\\dim = 3$)."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "Tập các ma trận có dạng $\\begin{bmatrix} a & b \\\\ c & 1 \\end{bmatrix}$",
+          "solution": "Không.** Không chứa ma trận không $O_{2,2}$ (phần tử $(2,2)$ luôn bằng $1 \\ne 0$) và không đóng với phép cộng/nhân vô hướng."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "Tập các ma trận $3 \\times 3$ có định thức bằng $0$",
+          "solution": "Không.** Chứa $O$ nhưng không đóng với phép cộng. Phản ví dụ:\n$$A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix},\\; B = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} \\implies \\det A = \\det B = 0,\\text{ nhưng } \\det(A+B) = \\det I_3 = 1 \\ne 0.$$"
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "Tập các ma trận $3 \\times 3$ có định thức khác $0$.",
+          "solution": "Không.** Không chứa ma trận không $O$ (vì $\\det O = 0$) và không đóng với phép cộng ($I_3 + (-I_3) = O$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q4",
@@ -70,7 +157,34 @@
         "phép toán lạ"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "$\\mathbb{R}^2$ với một trong các cặp phép toán $(\\uplus, *)$ sau có phải không gian vector không?",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\begin{bmatrix} x_1 \\\\ y_1 \\end{bmatrix} \\uplus \\begin{bmatrix} x_2 \\\\ y_2 \\end{bmatrix} = \\begin{bmatrix} x_1+x_2 \\\\ y_1+y_2 \\end{bmatrix}$ và $c * \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} cx \\\\ y \\end{bmatrix}$",
+          "solution": "Không.** Vi phạm tiên đề phân phối với phép cộng vô hướng: với $\\mathbf{u} = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$ và $c = d = 1$:\n$$(1 + 1) * \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\ne \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\uplus \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 2 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\begin{bmatrix} x_1 \\\\ y_1 \\end{bmatrix} \\uplus \\begin{bmatrix} x_2 \\\\ y_2 \\end{bmatrix} = \\begin{bmatrix} x_1+x_2 \\\\ y_1+y_2 \\end{bmatrix}$ và $c * \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} \\sqrt{cx} \\\\ \\sqrt{cy} \\end{bmatrix}$",
+          "solution": "Không.** Không đóng với phép nhân vô hướng: lấy $c = -1$, $\\mathbf{u} = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$ thì $\\sqrt{-1} \\notin \\mathbb{R}$ nên kết quả không nằm trong $\\mathbb{R}^2$ (cũng vi phạm $1 * \\mathbf{u} = \\mathbf{u}$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\begin{bmatrix} x_1 \\\\ y_1 \\end{bmatrix} \\uplus \\begin{bmatrix} x_2 \\\\ y_2 \\end{bmatrix} = \\begin{bmatrix} x_1 \\\\ 0 \\end{bmatrix}$ và $c * \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} cx \\\\ cy \\end{bmatrix}$",
+          "solution": "Không.** Không có tính giao hoán của $\\uplus$ (nếu $x_1 \\ne x_2$) và không tồn tại vector không: mọi tổng đều có thành phần thứ hai bằng $0$, nên với $\\mathbf{u} = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$ không thể có $\\mathbf{u} \\uplus \\mathbf{0}_V = \\mathbf{u}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\begin{bmatrix} x_1 \\\\ y_1 \\end{bmatrix} \\uplus \\begin{bmatrix} x_2 \\\\ y_2 \\end{bmatrix} = \\begin{bmatrix} x_1 x_2 \\\\ y_1 y_2 \\end{bmatrix}$ và $c * \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} cx \\\\ cy \\end{bmatrix}$.",
+          "solution": "Không.** Vector không đối với $\\uplus$ buộc phải là $\\mathbf{e} = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$, nhưng khi đó vector $\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix}$ không có phần tử đối (vì $\\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\uplus \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\ne \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$). Mặt khác cũng vi phạm $c*(\\mathbf{u} \\uplus \\mathbf{v}) = (c*\\mathbf{u}) \\uplus (c*\\mathbf{v})$ khi $c \\ne 0, 1$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q5",
@@ -87,7 +201,22 @@
         "phép toán lạ"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "$\\mathbb{R}^3$ với một trong các cặp phép toán $(\\uplus, *)$ sau có phải không gian vector không?",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\begin{bmatrix} x_1 \\\\ y_1 \\\\ z_1 \\end{bmatrix} \\uplus \\begin{bmatrix} x_2 \\\\ y_2 \\\\ z_2 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix}$ và $c * \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} cx \\\\ cy \\\\ cz \\end{bmatrix}$",
+          "solution": "Không.** Với $\\mathbf{u} = (1, 0, 0)^T$, bất kỳ phần tử $\\mathbf{0}_V$ nào cũng cho $\\mathbf{u} \\uplus \\mathbf{0}_V = (0, 0, 0)^T \\ne \\mathbf{u}$. Do đó không tồn tại phần tử trung hòa (vector không)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\begin{bmatrix} x_1 \\\\ y_1 \\\\ z_1 \\end{bmatrix} \\uplus \\begin{bmatrix} x_2 \\\\ y_2 \\\\ z_2 \\end{bmatrix} = \\begin{bmatrix} x_1+x_2+1 \\\\ y_1+y_2+1 \\\\ z_1+z_2+1 \\end{bmatrix}$ và $c * \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} cx \\\\ cy \\\\ cz \\end{bmatrix}$.",
+          "solution": "Không.** Vector không ứng với $\\uplus$ phải là $\\mathbf{0}_V = (-1, -1, -1)^T$. Tuy nhiên phép nhân thông thường vi phạm tiên đề phân phối (ví dụ với $c = 2$, $\\mathbf{u} = \\mathbf{v} = (0, 0, 0)^T$):\n$$2 * (\\mathbf{0} \\uplus \\mathbf{0}) = 2 * \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 2 \\\\ 2 \\end{bmatrix}, \\quad (2 * \\mathbf{0}) \\uplus (2 * \\mathbf{0}) = \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} \\ne \\begin{bmatrix} 2 \\\\ 2 \\\\ 2 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q6",
@@ -105,7 +234,76 @@
         "tính đóng"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "Với phép cộng và phép nhân thông thường, $W$ có là không gian con của $V$ không với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in V = \\mathbb{R}^3 : z = 2x + 3y \\right\\}$",
+          "solution": "Có.** $W = \\left\\{ x\\begin{bmatrix} 1 \\\\ 0 \\\\ 2 \\end{bmatrix} + y\\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\end{bmatrix} : x,y \\in \\mathbb{R} \\right\\} = \\operatorname{Span}\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\end{bmatrix}\\right\\}$, là không gian con của $\\mathbb{R}^3$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 0 & b \\\\ a & 0 \\end{bmatrix} \\in V = M_{2,2} : a, b \\in \\mathbb{R} \\right\\}$",
+          "solution": "Có.** $W = \\operatorname{Span}\\left\\{\\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix}, \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}\\right\\} \\subset M_{2,2}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} a & b \\\\ a+b & 0 \\\\ 0 & c \\end{bmatrix} \\in V = M_{3,2} : a, b, c \\in \\mathbb{R} \\right\\}$",
+          "solution": "Có.** $W = \\operatorname{Span}\\left\\{\\begin{bmatrix} 1 & 0 \\\\ 1 & 0 \\\\ 0 & 0 \\end{bmatrix}, \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\\\ 0 & 0 \\end{bmatrix}, \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\\\ 0 & 1 \\end{bmatrix}\\right\\} \\subset M_{3,2}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in V = \\mathbb{R}^3 : z = 1 \\right\\}$",
+          "solution": "Không.** $\\mathbf{0} = (0,0,0)^T \\notin W$ (vì $z = 0 \\ne 1$)."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in V = \\mathbb{R}^3 : x, y, z \\in \\mathbb{Z} \\right\\}$",
+          "solution": "Không.** Với $\\mathbf{u} = (1,0,0)^T \\in W$ và $c = \\frac{1}{2} \\in \\mathbb{R}$, $c\\mathbf{u} = (1/2, 0, 0)^T \\notin W$."
+        },
+        {
+          "id": "sub-f",
+          "label": "(f)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in V = \\mathbb{R}^3 : x, y, z \\in \\mathbb{Q} \\right\\}$",
+          "solution": "Không.** Với không gian vector trên trường $\\mathbb{R}$, lấy $\\mathbf{u} = (1,0,0)^T \\in W$ và $c = \\sqrt{2} \\in \\mathbb{R}$, thì $c\\mathbf{u} = (\\sqrt{2}, 0, 0)^T \\notin W$."
+        },
+        {
+          "id": "sub-g",
+          "label": "(g)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\end{bmatrix} \\in V = \\mathbb{R}^2 : y = x^2 \\right\\}$",
+          "solution": "Không.** $\\mathbf{u} = (1,1)^T \\in W$ nhưng $2\\mathbf{u} = (2,2)^T \\notin W$ (vì $2 \\ne 2^2$)."
+        },
+        {
+          "id": "sub-h",
+          "label": "(h)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in V = \\mathbb{R}^3 : z = 1/x,\\; x \\ne 0 \\right\\}$",
+          "solution": "Không.** Không chứa $\\mathbf{0} = (0,0,0)^T$ (vì $x \\ne 0$)."
+        },
+        {
+          "id": "sub-i",
+          "label": "(i)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} \\in V = \\mathbb{R}^3 : x^2 + y^2 = z^2 \\right\\}$",
+          "solution": "Không.** Không đóng với phép cộng: $\\mathbf{u} = (1,0,1)^T \\in W$ ($1^2+0^2=1^2$) và $\\mathbf{v} = (0,1,1)^T \\in W$, nhưng $\\mathbf{u}+\\mathbf{v} = (1,1,2)^T \\notin W$ (vì $1^2+1^2 = 2 \\ne 4$)."
+        },
+        {
+          "id": "sub-j",
+          "label": "(j)",
+          "prompt": "$W = \\{ \\mathbf{x} \\in V = \\mathbb{R}^n : A\\mathbf{x} = \\mathbf{0} \\}$ với $A$ là một ma trận cỡ $m \\times n$ cho trước",
+          "solution": "Có.** Đây chính là $\\operatorname{Nul}(A)$: $A\\mathbf{0} = \\mathbf{0}$; $A(\\mathbf{u}+\\mathbf{v}) = A\\mathbf{u}+A\\mathbf{v} = \\mathbf{0}$; $A(c\\mathbf{u}) = c(A\\mathbf{u}) = \\mathbf{0}$."
+        },
+        {
+          "id": "sub-k",
+          "label": "(k)",
+          "prompt": "$W = \\{ \\mathbf{x} \\in V = \\mathbb{R}^n : A\\mathbf{x} = \\mathbf{b} \\ne \\mathbf{0} \\}$ với $A$ là một ma trận cỡ $m \\times n$ cho trước.",
+          "solution": "Không.** Vì $A\\mathbf{0} = \\mathbf{0} \\ne \\mathbf{b}$ nên $\\mathbf{0} \\notin W$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q7",
@@ -140,7 +338,22 @@
         "chứng minh"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-1-spaces"
+      "relatedSectionId": "sec-4-1-spaces",
+      "stem": "Cho $H$ và $K$ là các không gian con của một không gian vector $V$. Tổng của $H$ và $K$, ký hiệu $H + K$, là tập hợp tất cả các vector trong $V$ có thể viết dưới dạng tổng của hai vector, một thuộc $H$ và một thuộc $K$; tức là\n$$H + K = \\{\\mathbf{w} : \\mathbf{w} = \\mathbf{u} + \\mathbf{v} \\text{ với } \\mathbf{u} \\in H,\\; \\mathbf{v} \\in K\\}.$$",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $H + K$ là một không gian con của $V$.",
+          "solution": "Chứng minh $H + K$ là không gian con của $V$:**\n\n- **Chứa $\\mathbf{0}$:** Vì $\\mathbf{0} \\in H$ và $\\mathbf{0} \\in K$, nên $\\mathbf{0} = \\mathbf{0} + \\mathbf{0} \\in H + K$.\n- **Đóng với phép cộng:** Lấy $\\mathbf{w}_1 = \\mathbf{u}_1 + \\mathbf{v}_1$ và $\\mathbf{w}_2 = \\mathbf{u}_2 + \\mathbf{v}_2$ với $\\mathbf{u}_i \\in H, \\mathbf{v}_i \\in K$. Khi đó:\n  $$\\mathbf{w}_1 + \\mathbf{w}_2 = (\\mathbf{u}_1 + \\mathbf{u}_2) + (\\mathbf{v}_1 + \\mathbf{v}_2) \\in H + K$$\n  do $\\mathbf{u}_1 + \\mathbf{u}_2 \\in H$ và $\\mathbf{v}_1 + \\mathbf{v}_2 \\in K$.\n- **Đóng với phép nhân vô hướng:** Với $c \\in \\mathbb{R}$ và $\\mathbf{w} = \\mathbf{u} + \\mathbf{v} \\in H + K$:\n  $$c\\mathbf{w} = c\\mathbf{u} + c\\mathbf{v} \\in H + K$$\n  do $c\\mathbf{u} \\in H$ và $c\\mathbf{v} \\in K$.\n\nVậy $H + K$ là không gian con của $V$. $\\quad\\square$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Chứng minh rằng $H$ và $K$ là các không gian con của $H + K$.",
+          "solution": "Chứng minh $H$ và $K$ là các không gian con của $H + K$:**\n\nVới mọi $\\mathbf{u} \\in H$, vì $\\mathbf{0} \\in K$ nên $\\mathbf{u} = \\mathbf{u} + \\mathbf{0} \\in H + K \\implies H \\subseteq H + K$. Bản thân $H$ lại là không gian con của $V$ nên $H$ là không gian con của $H + K$.\nHoàn toàn tương tự, mọi $\\mathbf{v} \\in K$ viết được thành $\\mathbf{v} = \\mathbf{0} + \\mathbf{v} \\in H + K \\implies K \\subseteq H + K$, nên $K$ cũng là không gian con của $H + K$. $\\quad\\square$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p1-q9",
@@ -176,7 +389,34 @@
         "biện luận tham số"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Với giá trị $t$ nào thì mỗi tập sau đây là độc lập tuyến tính:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} t \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ t \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ t \\end{bmatrix} \\right\\}$",
+          "solution": "Tính định thức ma trận cột:\n$$\\det \\begin{bmatrix} t & 1 & 1 \\\\ 1 & t & 1 \\\\ 1 & 1 & t \\end{bmatrix} = t(t^2-1) - (t-1) + (1-t) = (t-1)^2(t+2).$$\nTập độc lập tuyến tính $\\iff \\det \\ne 0 \\iff t \\ne 1$ và $t \\ne -2$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} t \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 3t \\end{bmatrix} \\right\\}$",
+          "solution": "Tính định thức:\n$$\\det \\begin{bmatrix} t & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 3t \\end{bmatrix} = -t - (3t - 1) + 1 = -4t + 2.$$\nTập độc lập tuyến tính $\\iff -4t + 2 \\ne 0 \\iff t \\ne \\frac{1}{2}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} t \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "Ma trận đường chéo có $\\det \\begin{bmatrix} t & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} = t$.\nTập độc lập tuyến tính $\\iff t \\ne 0$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} t \\\\ t \\\\ t \\end{bmatrix}, \\begin{bmatrix} t \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} t \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "Tính định thức:\n$$\\det \\begin{bmatrix} t & t & t \\\\ t & 1 & 0 \\\\ t & 0 & 1 \\end{bmatrix} = t\\det \\begin{bmatrix} 1 & 1 & 1 \\\\ t & 1 & 0 \\\\ t & 0 & 1 \\end{bmatrix} = t(1 - 2t).$$\nTập độc lập tuyến tính $\\iff t \\ne 0$ và $t \\ne \\frac{1}{2}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p2-q2",
@@ -193,7 +433,34 @@
         "ma trận M22"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Cho $A = \\begin{bmatrix} 2 & -3 \\\\ 4 & 1 \\end{bmatrix}$, $B = \\begin{bmatrix} 0 & 5 \\\\ 1 & -2 \\end{bmatrix}$. Trong các ma trận sau, ma trận nào là tổ hợp tuyến tính của $A$ và $B$?",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\begin{bmatrix} 6 & 2 \\\\ 9 & 11 \\end{bmatrix}$",
+          "solution": "$2c_1 = 6 \\implies c_1 = 3$; $4c_1 + c_2 = 9 \\implies c_2 = -3$. Kiểm tra phần tử $(1,2)$: $-3(3)+5(-3) = -24 \\ne 2$. Vậy **không phải** tổ hợp tuyến tính."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$",
+          "solution": "Chọn $c_1 = 0, c_2 = 0$: $0A + 0B = O$. Vậy **có** (tổ hợp tuyến tính tầm thường)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\begin{bmatrix} 6 & -19 \\\\ 10 & 7 \\end{bmatrix}$",
+          "solution": "$2c_1 = 6 \\implies c_1 = 3$; $4(3) + c_2 = 10 \\implies c_2 = -2$. Kiểm tra phần tử $(1,2) = -9 - 10 = -19$, phần tử $(2,2) = 3 + 4 = 7$ (đều đúng). Vậy **có**: $3A - 2B$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\begin{bmatrix} -2 & 28 \\\\ 1 & -11 \\end{bmatrix}$",
+          "solution": "$2c_1 = -2 \\implies c_1 = -1$; $4(-1) + c_2 = 1 \\implies c_2 = 5$. Kiểm tra $(1,2) = 3 + 25 = 28$, $(2,2) = -1 - 10 = -11$ (đúng). Vậy **có**: $-A + 5B$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p2-q3",
@@ -227,7 +494,34 @@
         "không gian đa thức P2"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Trong các tập sau, xác định tập nào độc lập tuyến tính, tập nào phụ thuộc tuyến tính trong $\\mathbb{P}_2$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\{2 - x,\\, 2x - x^2,\\, 6 - 5x + x^2\\}$",
+          "solution": "Phụ thuộc tuyến tính.** Ma trận tọa độ $\\begin{bmatrix} 2 & 0 & 6 \\\\ -1 & 2 & -5 \\\\ 0 & -1 & 1 \\end{bmatrix}$ có định thức $2(2-5) + 6(1) = 0$. Ta thấy ngay $3(2 - x) - (2x - x^2) = 6 - 5x + x^2$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\{x^2 - 1,\\, 2x + 5\\}$",
+          "solution": "Độc lập tuyến tính.** Chỉ có 2 đa thức khác $0$ và bậc khác nhau ($x^2-1$ không phải bội của $2x+5$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\{x^2 + 3x + 1,\\, 2x^2 + x - 1,\\, 4x\\}$",
+          "solution": "Độc lập tuyến tính.** Tính định thức ma trận tọa độ:\n  $$\\det \\begin{bmatrix} 1 & -1 & 0 \\\\ 3 & 1 & 4 \\\\ 1 & 2 & 0 \\end{bmatrix} = -4\\det \\begin{bmatrix} 1 & -1 \\\\ 1 & 2 \\end{bmatrix} = -4(3) = -12 \\ne 0.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\{x^2,\\, x^2 + 1\\}$",
+          "solution": "Độc lập tuyến tính.** Chỉ có 2 đa thức khác $0$ và không tỉ lệ với nhau."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p2-q5",
@@ -381,7 +675,28 @@
         "số chiều"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Viết cơ sở chính tắc của các không gian sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\mathbb{R}^4$",
+          "solution": "Cơ sở chính tắc của $\\mathbb{R}^4$ ($\\dim = 4$):**\n$$\\mathcal{E}_4 = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$M_{2,3}$",
+          "solution": "Cơ sở chính tắc của $M_{2,3}$ ($\\dim = 6$):**\n$$\\left\\{ \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 & 0 \\\\ 1 & 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 1 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix} \\right\\}.$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$M_{2,2}$",
+          "solution": "Cơ sở chính tắc của $M_{2,2}$ ($\\dim = 4$):**\n$$\\left\\{ \\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 \\\\ 1 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix} \\right\\}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q2",
@@ -398,7 +713,34 @@
         "số chiều"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Xác định tập nào trong các tập sau là cơ sở của $\\mathbb{R}^2$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "Không.** Có $3 > 2 = \\dim\\mathbb{R}^2$ vector nên chắc chắn phụ thuộc tuyến tính."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "Không.** Chỉ có $1 < 2$ vector nên không thể sinh được toàn bộ $\\mathbb{R}^2$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} -4 \\\\ 5 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\right\\}$",
+          "solution": "Không.** Chứa vector $\\mathbf{0}$ nên phụ thuộc tuyến tính."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix} \\right\\}$",
+          "solution": "Là cơ sở của $\\mathbb{R}^2$.** Có đúng $2$ vector và $\\det\\begin{bmatrix} 1 & 3 \\\\ 2 & 4 \\end{bmatrix} = 4 - 6 = -2 \\ne 0$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q3",
@@ -415,7 +757,28 @@
         "định thức"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Xác định tập nào trong các tập sau là cơ sở của $\\mathbb{R}^3$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 3 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 4 \\\\ 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} -2 \\\\ 5 \\\\ -2 \\end{bmatrix} \\right\\}$",
+          "solution": "Không.** Tính định thức:\n  $$\\det\\begin{bmatrix} 1 & 4 & -2 \\\\ 3 & 1 & 5 \\\\ 0 & 2 & -2 \\end{bmatrix} = 1(-2 - 10) - 3(-8 + 4) = -12 + 12 = 0.$$\n  (Nhận xét: $2\\mathbf{v}_1 - \\mathbf{v}_2 = \\mathbf{v}_3$, nên hệ phụ thuộc tuyến tính)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix} \\right\\}$",
+          "solution": "Không.** Chỉ có $2 < 3 = \\dim\\mathbb{R}^3$ vector, không thể sinh toàn bộ $\\mathbb{R}^3$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 5 \\\\ 3 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 6 \\end{bmatrix} \\right\\}$",
+          "solution": "Là cơ sở của $\\mathbb{R}^3$.** Ma trận tam giác dưới có $\\det\\begin{bmatrix} 1 & 0 & 0 \\\\ 5 & 1 & 0 \\\\ 3 & 2 & 6 \\end{bmatrix} = 1 \\cdot 1 \\cdot 6 = 6 \\ne 0$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q4",
@@ -431,7 +794,34 @@
         "cơ sở đa thức P2"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Xác định tập nào trong các tập sau là cơ sở của $\\mathbb{P}_2$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\{1,\\; 2x,\\; x^2 - 4,\\; 5x\\}$",
+          "solution": "Không.** Có $4 > 3$ phần tử (ví dụ $5x = \\frac{5}{2}(2x)$), phụ thuộc tuyến tính."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\{1 - x,\\; 1 - x^2,\\; 3x^2 - 2x - 1\\}$",
+          "solution": "Không.** Có $2(1-x) - 3(1-x^2) = 3x^2 - 2x - 1$, nên phụ thuộc tuyến tính ($\\det = 0$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\{6x - 3,\\; 3x^2,\\; 1 - 2x - x^2\\}$",
+          "solution": "Không.** Có $1 - 2x - x^2 = -\\frac{1}{3}(6x-3) - \\frac{1}{3}(3x^2)$, nên phụ thuộc tuyến tính ($\\det = 0$)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\{x - 1,\\; x^2 - 1,\\; 1 - 2x - x^2\\}$",
+          "solution": "Là cơ sở của $\\mathbb{P}_2$.** Tính định thức ma trận tọa độ theo $\\{1, x, x^2\\}$:\n  $$\\det\\begin{bmatrix} -1 & -1 & 1 \\\\ 1 & 0 & -2 \\\\ 0 & 1 & -1 \\end{bmatrix} = -1(2) - 1(1 - 1) = -2 \\ne 0.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q5",
@@ -448,7 +838,28 @@
         "tọa độ vector"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Chứng minh các tập sau là cơ sở của $\\mathbb{R}^3$ và biểu diễn $\\mathbf{u} = \\begin{bmatrix} 8 \\\\ 3 \\\\ 8 \\end{bmatrix}$ qua cơ sở đó:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 4 \\\\ 3 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 3 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 2 \\end{bmatrix} \\right\\}$",
+          "solution": "Ma trận tam giác dưới có $\\det = 4\\cdot 3\\cdot 2 = 24 \\ne 0 \\implies$ là cơ sở.\nGiải $4c_1 = 8 \\implies c_1 = 2$; $3(2)+3c_2 = 3 \\implies c_2 = -1$; $2(2)+2(-1)+2c_3 = 8 \\implies c_3 = 3$.\nBiểu diễn: $\\mathbf{u} = 2\\mathbf{v}_1 - \\mathbf{v}_2 + 3\\mathbf{v}_3$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix} \\right\\}$",
+          "solution": "Ma trận tam giác phụ có $\\det = -1 \\ne 0 \\implies$ là cơ sở.\nGiải $c_1 = 8$; $c_1+c_2 = 3 \\implies c_2 = -5$; $c_1+c_2+c_3 = 8 \\implies c_3 = 5$.\nBiểu diễn: $\\mathbf{u} = 8\\mathbf{v}_1 - 5\\mathbf{v}_2 + 5\\mathbf{v}_3$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 4 \\\\ 7 \\end{bmatrix}, \\begin{bmatrix} 3 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 1 \\\\ 2 \\end{bmatrix} \\right\\}$",
+          "solution": "$\\det\\begin{bmatrix} 1 & 3 & 2 \\\\ 4 & 0 & 1 \\\\ 7 & 1 & 2 \\end{bmatrix} = 1(-1) - 3(8-7) + 2(4) = 4 \\ne 0 \\implies$ là cơ sở.\nGiải $\\begin{cases} c_1 + 3c_2 + 2c_3 = 8 \\\\ 4c_1 + c_3 = 3 \\\\ 7c_1 + c_2 + 2c_3 = 8 \\end{cases} \\implies c_1 = 1,\\; c_2 = 3,\\; c_3 = -1$.\nBiểu diễn: $\\mathbf{u} = \\mathbf{v}_1 + 3\\mathbf{v}_2 - \\mathbf{v}_3$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q6",
@@ -464,7 +875,22 @@
         "cơ sở M22"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Xác định tập nào trong các tập sau là cơ sở của $M_{2,2}$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 2 & 0 \\\\ 0 & 3 \\end{bmatrix},\\; \\begin{bmatrix} 1 & 4 \\\\ 0 & 1 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 1 \\\\ 3 & 2 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 1 \\\\ 2 & 0 \\end{bmatrix} \\right\\}$",
+          "solution": "Là cơ sở của $M_{2,2}$.** Xếp 4 ma trận theo cột $[a_{11}, a_{12}, a_{21}, a_{22}]^T$:\n$$\\det\\begin{bmatrix} 2 & 1 & 0 & 0 \\\\ 0 & 4 & 1 & 1 \\\\ 0 & 0 & 3 & 2 \\\\ 3 & 1 & 2 & 0 \\end{bmatrix} = 2\\det\\begin{bmatrix} 4 & 1 & 1 \\\\ 0 & 3 & 2 \\\\ 1 & 2 & 0 \\end{bmatrix} - 3\\det\\begin{bmatrix} 1 & 0 & 0 \\\\ 4 & 1 & 1 \\\\ 0 & 3 & 2 \\end{bmatrix} = 2(-4 - 7) - 3(-1) = -19 \\ne 0.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 & 2 \\\\ -5 & 4 \\end{bmatrix},\\; \\begin{bmatrix} 2 & -7 \\\\ 6 & 2 \\end{bmatrix},\\; \\begin{bmatrix} 4 & -9 \\\\ 10 & 12 \\end{bmatrix},\\; \\begin{bmatrix} 3 & -7 \\\\ 1 & 2 \\end{bmatrix} \\right\\}$",
+          "solution": "Không.** Xếp $4$ ma trận thành $4$ cột vector trong $\\mathbb{R}^4$:\n$$\\begin{bmatrix} 1 & 2 & 4 & 3 \\\\ 2 & -7 & -9 & -7 \\\\ -5 & 6 & 10 & 1 \\\\ 4 & 2 & 12 & 2 \\end{bmatrix}$$\nKhử Gauss cho thấy ma trận chỉ có $3$ cột trụ (hạng $= 3 < 4$, định thức $= 0$): thực chất $33A_1 + 59A_2 - 16A_3 - 29A_4 = O_{2,2}$. Do hệ phụ thuộc tuyến tính nên **không phải cơ sở**."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q7",
@@ -586,7 +1012,22 @@
         "mô tả hình học"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Tìm một cơ sở, số chiều và mô tả hình học các không gian con của $\\mathbb{R}^2$ sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 2t \\\\ t \\end{bmatrix} : t \\in \\mathbb{R} \\right\\}$",
+          "solution": "$W = \\left\\{ t\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix} : t \\in \\mathbb{R} \\right\\} \\implies$ một cơ sở là $\\left\\{\\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim W = 1$. Về hình học, $W$ là đường thẳng $x = 2y$ (hay $y = \\frac{1}{2}x$) đi qua gốc tọa độ $O(0,0)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 0 \\\\ t \\end{bmatrix} : t \\in \\mathbb{R} \\right\\}$",
+          "solution": "$W = \\left\\{ t\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} : t \\in \\mathbb{R} \\right\\} \\implies$ một cơ sở là $\\left\\{\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim W = 1$. Về hình học, $W$ chính là trục tung $Oy$ (đường thẳng $x = 0$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q14",
@@ -604,7 +1045,22 @@
         "mô tả hình học"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Tìm một cơ sở, số chiều và mô tả hình học các không gian con của $\\mathbb{R}^3$ sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 2t \\\\ t \\\\ -t \\end{bmatrix} : t \\in \\mathbb{R} \\right\\}$",
+          "solution": "$W = \\operatorname{Span}\\left\\{\\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}\\right\\} \\implies$ cơ sở $\\left\\{\\begin{bmatrix} 2 \\\\ 1 \\\\ -1 \\end{bmatrix}\\right\\}$, $\\dim W = 1$. Về hình học, $W$ là **đường thẳng** trong $\\mathbb{R}^3$ đi qua gốc tọa độ $O(0,0,0)$ với vector chỉ phương $(2, 1, -1)^T$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 2s - t \\\\ s \\\\ t \\end{bmatrix} : t, s \\in \\mathbb{R} \\right\\}$",
+          "solution": "$\\begin{bmatrix} 2s - t \\\\ s \\\\ t \\end{bmatrix} = s\\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\end{bmatrix} + t\\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\end{bmatrix}$. Hai vector $\\mathbf{v}_1 = (2,1,0)^T$, $\\mathbf{v}_2 = (-1,0,1)^T$ không tỉ lệ nên là cơ sở, $\\dim W = 2$. Về hình học, $W$ là **mặt phẳng** qua gốc tọa độ có phương trình $x - 2y + z = 0$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q15",
@@ -622,7 +1078,28 @@
         "R4"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Tìm một cơ sở, số chiều của các không gian con của $\\mathbb{R}^4$ sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 2s - t \\\\ s \\\\ t \\\\ s \\end{bmatrix} : t, s \\in \\mathbb{R} \\right\\}$",
+          "solution": "Viết $s\\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\\\ 1 \\end{bmatrix} + t\\begin{bmatrix} -1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{bmatrix}$. Hai vector có hai vị trí $(0,1)$ ở hàng $2$ và $(1,0)$ ở hàng $3$ nên độc lập tuyến tính. Cơ sở: $\\left\\{(2,1,0,1)^T, (-1,0,1,0)^T\\right\\}$, $\\dim W = 2$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} 5t \\\\ -3t \\\\ t \\\\ t \\end{bmatrix} : t \\in \\mathbb{R} \\right\\}$",
+          "solution": "Viết $t(5, -3, 1, 1)^T$. Cơ sở: $\\left\\{(5, -3, 1, 1)^T\\right\\}$, $\\dim W = 1$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$W = \\left\\{ \\begin{bmatrix} t \\\\ 2s - 3t \\\\ w \\\\ t \\end{bmatrix} : t, s, w \\in \\mathbb{R} \\right\\}$",
+          "solution": "Viết $t(1, -3, 0, 1)^T + s(0, 2, 0, 0)^T + w(0, 0, 1, 0)^T$. Ma trận $3$ vector có $\\begin{bmatrix} 1 & 0 & 0 \\\\ -3 & 2 & 0 \\\\ 0 & 0 & 1 \\\\ 1 & 0 & 0 \\end{bmatrix}$ hạng $3$. Cơ sở: $\\left\\{(1,-3,0,1)^T, (0,2,0,0)^T, (0,0,1,0)^T\\right\\}$, $\\dim W = 3$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q16",
@@ -640,7 +1117,40 @@
         "không gian cột"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-5-dim-rank"
+      "relatedSectionId": "sec-4-5-dim-rank",
+      "stem": "Tìm hạng, $1$ cơ sở cho không gian dòng và $1$ cơ sở cho không gian cột của các ma trận sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\begin{bmatrix} 2 & -3 & 1 \\\\ 5 & 10 & 6 \\\\ 8 & -7 & 5 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 0 & 4/5 \\\\ 0 & 1 & 1/5 \\\\ 0 & 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 2$).\n- $\\operatorname{rank}(A) = 2$.\n- Cơ sở $\\operatorname{Row}(A)$: $\\{(1, 0, 4/5),\\; (0, 1, 1/5)\\}$ (hoặc hai hàng đầu của $A$).\n- Cơ sở $\\operatorname{Col}(A)$: $\\left\\{\\begin{bmatrix} 2 \\\\ 5 \\\\ 8 \\end{bmatrix},\\; \\begin{bmatrix} -3 \\\\ 10 \\\\ -7 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\begin{bmatrix} 1 & 2 & 3 \\\\ 1 & -3 & 2 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 13/5 \\\\ 0 & 1 & 1/5 \\end{bmatrix}$ (cột trụ: $1, 2$).\n- $\\operatorname{rank} = 2$.\n- Cơ sở không gian dòng: $\\{(1, 2, 3),\\; (1, -3, 2)\\}$.\n- Cơ sở không gian cột: $\\left\\{\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} 2 \\\\ -3 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}$",
+          "solution": "Ma trận $[1\\ 2\\ 3]$ đã ở dạng bậc thang (cột trụ: $1$):\n- $\\operatorname{rank} = 1$; Cơ sở không gian dòng: $\\{(1, 2, 3)\\}$; Cơ sở không gian cột: $\\{[1]\\}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\begin{bmatrix} -2 & -4 & 4 & 5 \\\\ 3 & 6 & -6 & -4 \\\\ -2 & -4 & 4 & 9 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 2 & -2 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 4$).\n- $\\operatorname{rank} = 2$.\n- Cơ sở không gian dòng: $\\{(1, 2, -2, 0),\\; (0, 0, 0, 1)\\}$.\n- Cơ sở không gian cột: $\\left\\{\\begin{bmatrix} -2 \\\\ 3 \\\\ -2 \\end{bmatrix},\\; \\begin{bmatrix} 5 \\\\ -4 \\\\ 9 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\begin{bmatrix} 2 & 4 & -3 & -6 \\\\ 7 & 14 & -6 & -3 \\\\ -2 & -4 & 1 & -2 \\\\ 2 & 4 & -2 & -2 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 2 & 0 & 3 \\\\ 0 & 0 & 1 & 4 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 3$).\n- $\\operatorname{rank} = 2$.\n- Cơ sở không gian dòng: $\\{(1, 2, 0, 3),\\; (0, 0, 1, 4)\\}$.\n- Cơ sở không gian cột: $\\left\\{\\begin{bmatrix} 2 \\\\ 7 \\\\ -2 \\\\ 2 \\end{bmatrix},\\; \\begin{bmatrix} -3 \\\\ -6 \\\\ 1 \\\\ -2 \\end{bmatrix}\\right\\}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q17",
@@ -657,7 +1167,34 @@
         "cột trụ"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-5-dim-rank"
+      "relatedSectionId": "sec-4-5-dim-rank",
+      "stem": "Tìm một cơ sở cho không gian con của $\\mathbb{R}^3$ sinh bởi $S$ với $S$ là một trong các tập sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 2 \\\\ 4 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ 3 \\\\ 4 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 3 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "Ma trận ghép $3$ cột có $\\operatorname{RREF} = I_3$ ($3$ cột trụ: $1, 2, 3$). Cơ sở chính là cả $3$ vector của $S$: $\\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 4 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ 3 \\\\ 4 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 3 \\\\ 1 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 4 \\\\ 2 \\\\ -1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 2 \\\\ -8 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 2 \\end{bmatrix} \\right\\}$",
+          "solution": "Ma trận ghép $3$ cột có $\\operatorname{RREF} = I_3$ ($3$ cột trụ: $1, 2, 3$). Cơ sở chính là cả $3$ vector của $S$: $\\left\\{\\begin{bmatrix} 4 \\\\ 2 \\\\ -1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 2 \\\\ -8 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 2 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 4 \\\\ 4 \\\\ 8 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 4 & 0 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 3$, vì vector 2 gấp $4$ lần vector 1). Cơ sở: $\\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 1 \\\\ 2 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 1/2 \\\\ 0 & 1 & -1/2 \\\\ 0 & 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 2$). Cơ sở: $\\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ 0 \\\\ 0 \\end{bmatrix}\\right\\}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q18",
@@ -675,7 +1212,22 @@
         "RREF"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-5-dim-rank"
+      "relatedSectionId": "sec-4-5-dim-rank",
+      "stem": "Tìm một cơ sở cho không gian con của $\\mathbb{R}^4$ sinh bởi $S$ với $S$ là một trong các tập sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 2 \\\\ 9 \\\\ -2 \\\\ 53 \\end{bmatrix}, \\begin{bmatrix} -3 \\\\ 2 \\\\ 3 \\\\ -2 \\end{bmatrix}, \\begin{bmatrix} 8 \\\\ -3 \\\\ -8 \\\\ 17 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ -3 \\\\ 0 \\\\ 15 \\end{bmatrix} \\right\\}$",
+          "solution": "Khử Gauss cho ma trận cột:\n$$\\begin{bmatrix} 2 & -3 & 8 & 0 \\\\ 9 & 2 & -3 & -3 \\\\ -2 & 3 & -8 & 0 \\\\ 53 & -2 & 17 & 15 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\begin{bmatrix} 1 & 0 & 7/31 & 0 \\\\ 0 & 1 & -78/31 & 0 \\\\ 0 & 0 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}.$$\nCác cột trụ là cột $1, 2, 4$, nên cơ sở là $\\left\\{\\begin{bmatrix} 2 \\\\ 9 \\\\ -2 \\\\ 53 \\end{bmatrix}, \\begin{bmatrix} -3 \\\\ 2 \\\\ 3 \\\\ -2 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ -3 \\\\ 0 \\\\ 15 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\left\\{ \\begin{bmatrix} 2 \\\\ 5 \\\\ -3 \\\\ -2 \\end{bmatrix}, \\begin{bmatrix} -2 \\\\ -3 \\\\ 2 \\\\ -5 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 3 \\\\ -2 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ -5 \\\\ 3 \\\\ 5 \\end{bmatrix} \\right\\}$",
+          "solution": "Khử Gauss cho ma trận cột:\n$$\\begin{bmatrix} 2 & -2 & 1 & -1 \\\\ 5 & -3 & 3 & -5 \\\\ -3 & 2 & -2 & 3 \\\\ -2 & -5 & 2 & 5 \\end{bmatrix} \\xrightarrow{\\text{RREF}} \\begin{bmatrix} 1 & 0 & 0 & -1 \\\\ 0 & 1 & 0 & -1 \\\\ 0 & 0 & 1 & -1 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}.$$\n(Chú ý: $\\mathbf{v}_1 + \\mathbf{v}_2 + \\mathbf{v}_3 + \\mathbf{v}_4 = \\mathbf{0}$). Các cột trụ là cột $1, 2, 3$, nên cơ sở là $\\left\\{\\begin{bmatrix} 2 \\\\ 5 \\\\ -3 \\\\ -2 \\end{bmatrix}, \\begin{bmatrix} -2 \\\\ -3 \\\\ 2 \\\\ -5 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 3 \\\\ -2 \\\\ 2 \\end{bmatrix}\\right\\}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q19",
@@ -693,7 +1245,40 @@
         "số chiều"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-5-dim-rank"
+      "relatedSectionId": "sec-4-5-dim-rank",
+      "stem": "Tìm một cơ sở và chiều của không gian nghiệm của $A\\mathbf{x} = \\mathbf{0}$ với $A$ là một trong các ma trận sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\begin{bmatrix} 1 & 4 & 2 \\end{bmatrix}$",
+          "solution": "$x_1 = -4x_2 - 2x_3 \\implies \\mathbf{x} = x_2(-4, 1, 0)^T + x_3(-2, 0, 1)^T$. Cơ sở: $\\left\\{\\begin{bmatrix} -4 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -2 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim = 2$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}$",
+          "solution": "$\\det A = 7 \\ne 0 \\implies \\mathbf{x} = \\mathbf{0}$. Cơ sở: $\\emptyset$, $\\dim = 0$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\begin{bmatrix} 1 & 2 & 3 \\\\ 1 & 0 & 0 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 3/2 \\end{bmatrix} \\implies x_1 = 0, x_2 = -\\frac{3}{2}x_3$. Chọn $x_3 = 2$: cơ sở $\\left\\{\\begin{bmatrix} 0 \\\\ -3 \\\\ 2 \\end{bmatrix}\\right\\}$, $\\dim = 1$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\begin{bmatrix} 1 & 2 & -3 \\\\ 2 & -1 & 4 \\\\ 4 & 3 & -2 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 1 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 0 \\end{bmatrix} \\implies x_1 = -x_3, x_2 = 2x_3$. Cơ sở: $\\left\\{\\begin{bmatrix} -1 \\\\ 2 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim = 1$."
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$\\begin{bmatrix} 1 & 3 & -2 & 4 \\\\ 0 & 1 & -1 & 2 \\\\ -2 & -6 & 4 & -8 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 1 & -2 \\\\ 0 & 1 & -1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\implies x_1 = -x_3 + 2x_4,\\; x_2 = x_3 - 2x_4$. Cơ sở: $\\left\\{\\begin{bmatrix} -1 \\\\ 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ -2 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim = 2$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q20",
@@ -710,7 +1295,34 @@
         "không gian nghiệm"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-5-dim-rank"
+      "relatedSectionId": "sec-4-5-dim-rank",
+      "stem": "Tìm một cơ sở và chiều của không gian nghiệm của các hệ phương trình tuyến tính thuần nhất sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\begin{cases} -x + y + z = 0 \\\\ 3x - y = 0 \\\\ 2x - 4y - 5z = 0 \\end{cases}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 1/2 \\\\ 0 & 1 & 3/2 \\\\ 0 & 0 & 0 \\end{bmatrix} \\implies x = -\\frac{1}{2}z, y = -\\frac{3}{2}z$. Chọn $z = 2$: cơ sở $\\left\\{\\begin{bmatrix} -1 \\\\ -3 \\\\ 2 \\end{bmatrix}\\right\\}$, $\\dim = 1$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\begin{cases} 4x - y + 2z = 0 \\\\ 2x + 3y - z = 0 \\\\ 3x + y + z = 0 \\end{cases}$",
+          "solution": "$\\det\\begin{bmatrix} 4 & -1 & 2 \\\\ 2 & 3 & -1 \\\\ 3 & 1 & 1 \\end{bmatrix} = 4(4) + 1(5) + 2(-7) = 7 \\ne 0$, hệ chỉ có nghiệm tầm thường $(0,0,0)^T$. Cơ sở: $\\emptyset$, $\\dim = 0$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\begin{cases} x - 2y + 3z = 0 \\\\ -3x + 6y - 9z = 0 \\end{cases}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & -2 & 3 \\\\ 0 & 0 & 0 \\end{bmatrix} \\implies x = 2y - 3z$. Cơ sở: $\\left\\{\\begin{bmatrix} 2 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -3 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim = 2$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\begin{cases} 3x + 3y + 15z + 11t = 0 \\\\ x - 3y + z + t = 0 \\\\ 2x + 3y + 11z + 8t = 0 \\end{cases}$",
+          "solution": "$\\operatorname{RREF} = \\begin{bmatrix} 1 & 0 & 4 & 3 \\\\ 0 & 1 & 1 & 2/3 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix} \\implies x = -4z - 3t,\\; y = -z - \\frac{2}{3}t$. Cơ sở: $\\left\\{\\begin{bmatrix} -4 \\\\ -1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -9 \\\\ -2 \\\\ 0 \\\\ 3 \\end{bmatrix}\\right\\}$ (nhân $3$ để khử phân số), $\\dim = 2$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q21",
@@ -727,7 +1339,22 @@
         "bẫy khái niệm"
       ],
       "relatedLessonId": "02-independence-basis-dimension",
-      "relatedSectionId": "sec-4-3-indep-basis"
+      "relatedSectionId": "sec-4-3-indep-basis",
+      "stem": "Cho $\\mathbf{v}_1 = \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}$, $\\mathbf{v}_2 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}$, $\\mathbf{v}_3 = \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}$, và đặt $H$ là tập hợp các vector trong $\\mathbb{R}^3$ có phần tử thứ hai và thứ ba bằng nhau.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng mọi vector trong $H$ đều có thể biểu diễn một cách duy nhất thành tổ hợp tuyến tính của $\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3$.",
+          "solution": "Dễ thấy $\\det[\\mathbf{v}_1\\ \\mathbf{v}_2\\ \\mathbf{v}_3] = \\det\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 0 \\end{bmatrix} = -1 \\ne 0$, nên $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\}$ là một cơ sở của toàn bộ $\\mathbb{R}^3$. Vì $H \\subset \\mathbb{R}^3$, mọi vector $\\mathbf{x} = (x_1, x_2, x_2)^T \\in H$ đều biểu diễn duy nhất được qua $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\}$ (cụ thể: $\\mathbf{x} = x_1\\mathbf{v}_1 + (x_2 - x_1)\\mathbf{v}_2 + x_1\\mathbf{v}_3$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tập $\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3\\}$ có phải là một cơ sở của $H$ không? Vì sao có hoặc không?",
+          "solution": "**Không.** Một tập là cơ sở của $H$ trước hết phải là tập con của $H$, nhưng $\\mathbf{v}_1 = (1, 0, 1)^T \\notin H$ (tọa độ thứ hai $0 \\ne 1$) và $\\mathbf{v}_3 = (0, 1, 0)^T \\notin H$ (tọa độ $1 \\ne 0$). Hơn nữa $\\dim H = 2$ (vì $H = \\operatorname{Span}\\{(1,0,0)^T, (0,1,1)^T\\}$) nên cơ sở của $H$ chỉ có $2$ vector chứ không phải $3$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p3-q22",
@@ -762,7 +1389,28 @@
         "ma trận"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Trong các ánh xạ sau, ánh xạ nào là ánh xạ tuyến tính:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$T: M_{2,2} \\to \\mathbb{R}$, $T(A) = |A| = \\det A$",
+          "solution": "Không phải ánh xạ tuyến tính.** Với $A = I_2$ và $c = 2$: $T(2I_2) = \\det(2I_2) = 4 \\ne 2 = 2\\det(I_2) = 2T(I_2)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$T: M_{3,3} \\to M_{3,3}$, $T(A) = \\begin{bmatrix} 0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\end{bmatrix} A$",
+          "solution": "Là ánh xạ tuyến tính.** Đặt $M = \\begin{bmatrix} 0 & 0 & 1 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\end{bmatrix}$. Nhờ tính phân phối và kết hợp của phép nhân ma trận:\n  $$T(A+B) = M(A+B) = MA + MB = T(A) + T(B),\\quad T(cA) = M(cA) = c(MA) = cT(A).$$"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$T: M_{2,2} \\to M_{2,2}$, $T(A) = A^T$",
+          "solution": "Là ánh xạ tuyến tính.** Vì $(A+B)^T = A^T + B^T = T(A)+T(B)$ và $(cA)^T = cA^T = cT(A)$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q2",
@@ -780,7 +1428,22 @@
         "nghịch ảnh"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Cho $V$ và $W$ là các không gian vector, và $T: V \\to W$ là một ánh xạ tuyến tính.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Cho $U$ là một không gian con của $V$, ký hiệu $T(U)$ là tập hợp tất cả các ảnh có dạng $T(\\mathbf{x})$ với $\\mathbf{x} \\in U$. Chứng minh rằng $T(U)$ là một không gian con của $W$.",
+          "solution": "Chứng minh $T(U)$ là không gian con của $W$:**\n- $\\mathbf{0}_V \\in U \\implies \\mathbf{0}_W = T(\\mathbf{0}_V) \\in T(U)$.\n- Lấy $\\mathbf{w}_1 = T(\\mathbf{x}_1), \\mathbf{w}_2 = T(\\mathbf{x}_2) \\in T(U)$ (với $\\mathbf{x}_1, \\mathbf{x}_2 \\in U$). Vì $\\mathbf{x}_1+\\mathbf{x}_2 \\in U$ nên $\\mathbf{w}_1+\\mathbf{w}_2 = T(\\mathbf{x}_1+\\mathbf{x}_2) \\in T(U)$.\n- Với $c \\in \\mathbb{R}$, $c\\mathbf{x}_1 \\in U \\implies c\\mathbf{w}_1 = cT(\\mathbf{x}_1) = T(c\\mathbf{x}_1) \\in T(U)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Cho $Z$ là một không gian con của $W$. Chứng minh rằng $U = \\{\\mathbf{x} \\in V : T(\\mathbf{x}) \\in Z\\}$ là một không gian con của $V$.",
+          "solution": "Chứng minh $U = T^{-1}(Z)$ là không gian con của $V$:**\n- $T(\\mathbf{0}_V) = \\mathbf{0}_W \\in Z \\implies \\mathbf{0}_V \\in U$.\n- Lấy $\\mathbf{x}_1, \\mathbf{x}_2 \\in U$, tức $T(\\mathbf{x}_1), T(\\mathbf{x}_2) \\in Z$. Vì $Z$ là không gian con nên $T(\\mathbf{x}_1+\\mathbf{x}_2) = T(\\mathbf{x}_1)+T(\\mathbf{x}_2) \\in Z \\implies \\mathbf{x}_1+\\mathbf{x}_2 \\in U$.\n- Với $c \\in \\mathbb{R}$ và $\\mathbf{x} \\in U$, $T(c\\mathbf{x}) = cT(\\mathbf{x}) \\in Z \\implies c\\mathbf{x} \\in U$. $\\quad\\square$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q3",
@@ -797,7 +1460,22 @@
         "R3"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Tìm hạch (hạt nhân) của các ánh xạ tuyến tính sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^3,\\quad T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x \\\\ 0 \\\\ z \\end{bmatrix}$",
+          "solution": "$T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} \\iff \\begin{cases} x = 0 \\\\ z = 0 \\end{cases}$, còn $y \\in \\mathbb{R}$ tùy ý.\n  Vậy $\\ker T = \\left\\{ \\begin{bmatrix} 0 \\\\ y \\\\ 0 \\end{bmatrix} : y \\in \\mathbb{R} \\right\\} = \\operatorname{Span}\\left\\{\\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}\\right\\}$ (trục $Oy$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^3,\\quad T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} z \\\\ y \\\\ x \\end{bmatrix}$",
+          "solution": "$T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} \\iff z = y = x = 0$.\n  Vậy $\\ker T = \\left\\{ \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\end{bmatrix} \\right\\}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q4",
@@ -815,7 +1493,34 @@
         "hạng ánh xạ tuyến tính"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Tìm một cơ sở của $\\ker T$ và một cơ sở của $\\operatorname{im} T$ với $T$ là ánh xạ tuyến tính cho bởi $T(\\mathbf{v}) = A\\mathbf{v}$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$A = \\begin{bmatrix} 1 & -1 & 2 \\\\ 0 & 1 & 2 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 0 & 4 \\\\ 0 & 1 & 2 \\end{bmatrix}$ (cột trụ: $1, 2$):\n- Cơ sở $\\ker T$: $\\left\\{\\begin{bmatrix} -4 \\\\ -2 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim(\\ker T) = 1$.\n- Cơ sở $\\operatorname{im} T$: $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -1 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\operatorname{rank}(T) = 2$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$A = \\begin{bmatrix} 1 & 2 \\\\ -1 & -2 \\\\ 1 & 1 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 2$):\n- Cơ sở $\\ker T$: $\\emptyset$, $\\dim(\\ker T) = 0$.\n- Cơ sở $\\operatorname{im} T$: $\\left\\{\\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ -2 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\operatorname{rank}(T) = 2$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$A = \\begin{bmatrix} 4 & 1 \\\\ 0 & 0 \\\\ 2 & -3 \\end{bmatrix}$",
+          "solution": "$\\operatorname{RREF}(A) = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 0 & 0 \\end{bmatrix}$ (cột trụ: $1, 2$):\n- Cơ sở $\\ker T$: $\\emptyset$, $\\dim(\\ker T) = 0$.\n- Cơ sở $\\operatorname{im} T$: $\\left\\{\\begin{bmatrix} 4 \\\\ 0 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ -3 \\end{bmatrix}\\right\\}$, $\\operatorname{rank}(T) = 2$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$A = \\begin{bmatrix} 1 & 1 & 0 & 0 \\\\ 0 & 0 & 1 & 1 \\end{bmatrix}$\n\nXác định số chiều của $\\ker T$ và hạng của $T$ trong từng trường hợp.",
+          "solution": "$A$ đã ở dạng $\\operatorname{RREF}$ (cột trụ: $1, 3$):\n- Cơ sở $\\ker T$: $\\left\\{\\begin{bmatrix} -1 \\\\ 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ -1 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\dim(\\ker T) = 2$.\n- Cơ sở $\\operatorname{im} T$: $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\right\\}$, $\\operatorname{rank}(T) = 2$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q5",
@@ -850,7 +1555,34 @@
         "im T"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Cho ánh xạ tuyến tính $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ xác định bởi $T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x - 4y + 3z \\\\ -x + 3y - z \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm ma trận của $T$ đối với các cơ sở chính tắc (chuẩn tắc) của $\\mathbb{R}^3$ và $\\mathbb{R}^2$.",
+          "solution": "Ma trận chuẩn tắc của $T$:\n$$A = \\begin{bmatrix} 1 & -4 & 3 \\\\ -1 & 3 & -1 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm một cơ sở của không gian hạch (hạt nhân) $\\ker T$ của $T$.",
+          "solution": "Đưa $A$ về RREF:\n$$\\begin{bmatrix} 1 & -4 & 3 \\\\ -1 & 3 & -1 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & -4 & 3 \\\\ 0 & -1 & 2 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & 0 & -5 \\\\ 0 & 1 & -2 \\end{bmatrix}.$$\nGiải $A\\mathbf{v} = \\mathbf{0} \\implies x = 5z, y = 2z$. Cơ sở của $\\ker T$: $\\left\\{\\begin{bmatrix} 5 \\\\ 2 \\\\ 1 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tìm số chiều của không gian ảnh $\\operatorname{im}(T) = T(\\mathbb{R}^3)$.",
+          "solution": "Vì $A$ có $2$ cột trụ nên $\\dim(\\operatorname{im} T) = \\operatorname{rank}(A) = 2$ (suy ra $T(\\mathbb{R}^3) = \\mathbb{R}^2$)."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tập $\\left\\{ \\mathbf{v} \\in \\mathbb{R}^3 \\mid T(\\mathbf{v}) = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\right\\}$ có phải là không gian con của $\\mathbb{R}^3$ không? Tại sao?",
+          "solution": "**Không.** Vì $T(\\mathbf{0}) = \\begin{bmatrix} 0 \\\\ 0 \\end{bmatrix} \\ne \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$, nên vector $\\mathbf{0}$ không thuộc tập này."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q7",
@@ -868,7 +1600,28 @@
         "ma trận chuẩn tắc"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Cho ánh xạ tuyến tính $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ xác định bởi $T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x + 2y - z \\\\ 2x + 3y + z \\\\ 4x + 7y - z \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm ma trận của $T$ đối với các cơ sở chính tắc (chuẩn tắc) của $\\mathbb{R}^3$.",
+          "solution": "Ma trận chuẩn tắc:\n$$A = \\begin{bmatrix} 1 & 2 & -1 \\\\ 2 & 3 & 1 \\\\ 4 & 7 & -1 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Xác định xem $\\begin{bmatrix} 0 \\\\ 3 \\\\ 3 \\end{bmatrix}$ có nằm trong ảnh của $T$ hay không?",
+          "solution": "Giải hệ mở rộng $[A \\mid \\mathbf{b}]$ với $\\mathbf{b} = (0, 3, 3)^T$:\n$$\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 0 \\\\ 2 & 3 & 1 & 3 \\\\ 4 & 7 & -1 & 3 \\end{array}\\right] \\sim \\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 0 \\\\ 0 & -1 & 3 & 3 \\\\ 0 & -1 & 3 & 3 \\end{array}\\right] \\sim \\left[\\begin{array}{ccc|c} 1 & 0 & 5 & 6 \\\\ 0 & 1 & -3 & -3 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right].$$\nHệ có nghiệm (chẳng hạn $\\mathbf{v} = (6, -3, 0)^T \\implies T(\\mathbf{v}) = (0, 3, 3)^T$). Vậy vector $(0, 3, 3)^T$ **có nằm trong ảnh của $T$**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tìm một cơ sở của không gian ảnh $\\operatorname{im}(T)$ của $T$.",
+          "solution": "Hai cột trụ của $A$ là cột $1$ và cột $2$, nên một cơ sở của $\\operatorname{im}(T) = \\operatorname{Col}(A)$ là $\\left\\{\\begin{bmatrix} 1 \\\\ 2 \\\\ 4 \\end{bmatrix},\\; \\begin{bmatrix} 2 \\\\ 3 \\\\ 7 \\end{bmatrix}\\right\\}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q8",
@@ -886,7 +1639,28 @@
         "im T"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Cho ánh xạ tuyến tính $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ được xác định như sau: $T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x - z \\\\ 2x - y - 2z \\\\ -x + 2y + z \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm ma trận chính tắc (chuẩn tắc) của $T$.",
+          "solution": "Ma trận chuẩn tắc:\n$$A = \\begin{bmatrix} 1 & 0 & -1 \\\\ 2 & -1 & -2 \\\\ -1 & 2 & 1 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm một cơ sở của không gian hạch (hạt nhân) $\\ker T$. Ánh xạ $T$ có phải là đơn cấu không? Vì sao?",
+          "solution": "Đưa $A$ về RREF:\n$$\\begin{bmatrix} 1 & 0 & -1 \\\\ 2 & -1 & -2 \\\\ -1 & 2 & 1 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & 0 & -1 \\\\ 0 & -1 & 0 \\\\ 0 & 2 & 0 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & 0 & -1 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}.$$\nTừ đó $x = z, y = 0 \\implies$ cơ sở của $\\ker T$ là $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$.\nVì $\\ker T \\ne \\{\\mathbf{0}\\}$ ($\\dim \\ker T = 1$), $T$ **không phải là đơn cấu**."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Vector $\\begin{bmatrix} 0 \\\\ -1 \\\\ 1 \\end{bmatrix}$ có thuộc không gian ảnh $\\operatorname{im}(T) = T(\\mathbb{R}^3)$ hay không? Vì sao?",
+          "solution": "Khử Gauss $[A \\mid \\mathbf{b}]$ với $\\mathbf{b} = (0, -1, 1)^T$:\n$$\\left[\\begin{array}{ccc|c} 1 & 0 & -1 & 0 \\\\ 2 & -1 & -2 & -1 \\\\ -1 & 2 & 1 & 1 \\end{array}\\right] \\sim \\left[\\begin{array}{ccc|c} 1 & 0 & -1 & 0 \\\\ 0 & -1 & 0 & -1 \\\\ 0 & 2 & 0 & 1 \\end{array}\\right] \\sim \\left[\\begin{array}{ccc|c} 1 & 0 & -1 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & -1 \\end{array}\\right].$$\nHàng cuối có dạng $0 = -1$ (vô nghiệm), nên vector $\\begin{bmatrix} 0 \\\\ -1 \\\\ 1 \\end{bmatrix}$ **không thuộc** $\\operatorname{im}(T)$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q9",
@@ -904,7 +1678,28 @@
         "im T"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Cho ánh xạ tuyến tính $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ xác định bởi $T\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\begin{bmatrix} x + 2z \\\\ x - y + 2z \\\\ 2x + y + 4z \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm ma trận chính tắc (chuẩn tắc) của $T$.",
+          "solution": "Ma trận chuẩn tắc:\n$$A = \\begin{bmatrix} 1 & 0 & 2 \\\\ 1 & -1 & 2 \\\\ 2 & 1 & 4 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm một cơ sở của không gian hạch (hạt nhân) $\\ker T$.",
+          "solution": "Đưa $A$ về RREF:\n$$\\begin{bmatrix} 1 & 0 & 2 \\\\ 1 & -1 & 2 \\\\ 2 & 1 & 4 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & 0 & 2 \\\\ 0 & -1 & 0 \\\\ 0 & 1 & 0 \\end{bmatrix} \\sim \\begin{bmatrix} 1 & 0 & 2 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}.$$\nDo $x = -2z, y = 0$, một cơ sở của $\\ker T$ là $\\left\\{\\begin{bmatrix} -2 \\\\ 0 \\\\ 1 \\end{bmatrix}\\right\\}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tìm số chiều và một cơ sở của không gian ảnh $\\operatorname{im}(T) = T(\\mathbb{R}^3)$. $T$ có phải là toàn cấu không? Vì sao?",
+          "solution": "Vì $A$ có $2$ cột trụ là cột $1$ và cột $2$:\n- $\\dim(\\operatorname{im} T) = 2$.\n- Một cơ sở của $\\operatorname{im} T$: $\\left\\{\\begin{bmatrix} 1 \\\\ 1 \\\\ 2 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ -1 \\\\ 1 \\end{bmatrix}\\right\\}$.\n- Vì $\\dim(\\operatorname{im} T) = 2 < 3 = \\dim(\\mathbb{R}^3)$, $\\operatorname{im}(T) \\ne \\mathbb{R}^3$ nên $T$ **không phải là toàn cấu**."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q10",
@@ -922,7 +1717,22 @@
         "im T"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Định nghĩa $T: \\mathbb{P}_2 \\to \\mathbb{R}^2$ bởi $T(p) = \\begin{bmatrix} p(0) \\\\ p(1) \\end{bmatrix}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $T$ là một ánh xạ tuyến tính.",
+          "solution": "Chứng minh $T$ tuyến tính:**\nVới mọi $p, q \\in \\mathbb{P}_2$ và $\\alpha \\in \\mathbb{R}$:\n$$T(p+q) = \\begin{bmatrix} (p+q)(0) \\\\ (p+q)(1) \\end{bmatrix} = \\begin{bmatrix} p(0) \\\\ p(1) \\end{bmatrix} + \\begin{bmatrix} q(0) \\\\ q(1) \\end{bmatrix} = T(p) + T(q),$$\n$$T(\\alpha p) = \\begin{bmatrix} (\\alpha p)(0) \\\\ (\\alpha p)(1) \\end{bmatrix} = \\alpha \\begin{bmatrix} p(0) \\\\ p(1) \\end{bmatrix} = \\alpha T(p).$$\nVậy $T$ là ánh xạ tuyến tính. $\\quad\\square$"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm một cơ sở của $\\ker(T)$ và một cơ sở $\\operatorname{im}(T)$.",
+          "solution": "Cơ sở của $\\ker(T)$ và $\\operatorname{im}(T)$:**\nĐặt $p(x) = a + bx + cx^2$:\n- **$\\ker(T)$:** $T(p) = \\mathbf{0} \\iff a = 0$ và $a+b+c = 0 \\iff a = 0, b = -c$. Khi đó $p(x) = c(x^2 - x)$.\n  Vậy cơ sở của $\\ker(T)$ là $\\{x^2 - x\\}$ ($\\dim \\ker T = 1$).\n- **$\\operatorname{im}(T)$:** $T(1) = \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}$ và $T(x) = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$ độc lập tuyến tính trong $\\mathbb{R}^2$, suy ra $\\operatorname{im}(T) = \\mathbb{R}^2$.\n  Một cơ sở của $\\operatorname{im}(T)$ là $\\left\\{\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\right\\}$ (hoặc $\\left\\{\\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\right\\}$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p4-q11",
@@ -958,7 +1768,34 @@
         "ma trận phản đối xứng"
       ],
       "relatedLessonId": "01-vector-spaces-subspaces",
-      "relatedSectionId": "sec-4-2-null-col-row-maps"
+      "relatedSectionId": "sec-4-2-null-col-row-maps",
+      "stem": "Gọi $M_{2\\times 2}$ là không gian vector các ma trận $2 \\times 2$, và định nghĩa\n$$T: M_{2\\times 2} \\to M_{2\\times 2},\\qquad T(A) = A + A^T,\\quad \\text{với } A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}.$$",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $T$ là một ánh xạ tuyến tính.",
+          "solution": "Với $A, C \\in M_{2\\times 2}$ và $k \\in \\mathbb{R}$:\n- $T(A+C) = (A+C) + (A+C)^T = (A+A^T) + (C+C^T) = T(A) + T(C)$.\n- $T(kA) = kA + (kA)^T = k(A + A^T) = kT(A)$.\nVậy $T$ tuyến tính."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Cho $B \\in M_{2\\times 2}$ thỏa $B^T = B$. Hãy tìm một $A \\in M_{2\\times 2}$ sao cho $T(A) = B$.",
+          "solution": "Vì $B^T = B$, chọn $A = \\frac{1}{2}B$. Khi đó $T(A) = \\frac{1}{2}B + \\left(\\frac{1}{2}B\\right)^T = \\frac{1}{2}B + \\frac{1}{2}B = B$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Chứng minh rằng ảnh của $T$ là tập hợp tất cả các $B \\in M_{2\\times 2}$ thỏa $B^T = B$.",
+          "solution": "Đặt $\\mathcal{S} = \\{B \\in M_{2\\times 2} : B^T = B\\}$.\n- Mọi phần tử của $\\operatorname{im}(T)$ đều có dạng $B = A + A^T \\implies B^T = A^T + A = B \\implies \\operatorname{im}(T) \\subseteq \\mathcal{S}$.\n- Ngược lại, theo (b), mọi $B \\in \\mathcal{S}$ đều có tạo ảnh $A = \\frac{1}{2}B$ nên $\\mathcal{S} \\subseteq \\operatorname{im}(T)$. Vậy $\\operatorname{im}(T) = \\mathcal{S}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "Tìm một cơ sở của $\\ker(T)$ và một cơ sở $\\operatorname{im}(T)$.",
+          "solution": "**Cơ sở của $\\ker(T)$:** $A + A^T = \\begin{bmatrix} 2a & b+c \\\\ b+c & 2d \\end{bmatrix} = O \\iff a = d = 0$ và $c = -b$. Suy ra $A = b\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$, nên cơ sở của $\\ker(T)$ là $\\left\\{\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\right\\}$ ($\\dim \\ker T = 1$).\n- **Cơ sở của $\\operatorname{im}(T) = \\mathcal{S}$:** gồm $3$ ma trận đối xứng cơ sở $\\left\\{\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix},\\; \\begin{bmatrix} 0 & 0 \\\\ 0 & 1 \\end{bmatrix}\\right\\}$ ($\\dim \\operatorname{im} T = 3$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p5-q1",
@@ -975,7 +1812,34 @@
         "cơ sở chính tắc P2"
       ],
       "relatedLessonId": "03-coordinates-change-of-basis",
-      "relatedSectionId": "sec-4-4-coordinates"
+      "relatedSectionId": "sec-4-4-coordinates",
+      "stem": "Tìm tọa độ của các đa thức sau trong cơ sở chính tắc của $\\mathbb{P}_2$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$p = x^2 + 11x + 4$",
+          "solution": "$[p]_{\\mathcal{E}} = \\begin{bmatrix} 4 \\\\ 11 \\\\ 1 \\end{bmatrix}$ *(nếu dùng $\\{x^2, x, 1\\}$: $(1, 11, 4)^T$)*."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$p = 3x^2 + 114x + 13$",
+          "solution": "$[p]_{\\mathcal{E}} = \\begin{bmatrix} 13 \\\\ 114 \\\\ 3 \\end{bmatrix}$ *(nếu dùng $\\{x^2, x, 1\\}$: $(3, 114, 13)^T$)*."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$p = -2x^2 + 5x + 1$",
+          "solution": "$[p]_{\\mathcal{E}} = \\begin{bmatrix} 1 \\\\ 5 \\\\ -2 \\end{bmatrix}$ *(nếu dùng $\\{x^2, x, 1\\}$: $(-2, 5, 1)^T$)*."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$p = 4x^2 - 3x - 2$",
+          "solution": "$[p]_{\\mathcal{E}} = \\begin{bmatrix} -2 \\\\ -3 \\\\ 4 \\end{bmatrix}$ *(nếu dùng $\\{x^2, x, 1\\}$: $(4, -3, -2)^T$)*."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p5-q2",
@@ -992,7 +1856,28 @@
         "ma trận chuyển cơ sở"
       ],
       "relatedLessonId": "03-coordinates-change-of-basis",
-      "relatedSectionId": "sec-4-4-coordinates"
+      "relatedSectionId": "sec-4-4-coordinates",
+      "stem": "Tìm tọa độ của $\\mathbf{x}$ trong cơ sở chính tắc từ tọa độ của $\\mathbf{x}$ trong cơ sở $B$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_B = \\begin{bmatrix} 4 \\\\ 1 \\end{bmatrix}$",
+          "solution": "$\\mathbf{x} = 4\\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix} + 1\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 8 \\\\ -3 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_B = \\begin{bmatrix} 2 \\\\ 3 \\\\ 1 \\end{bmatrix}$",
+          "solution": "$\\mathbf{x} = 2\\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix} + 3\\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix} + 1\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 5 \\\\ 4 \\\\ 3 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_B = \\begin{bmatrix} 1 \\\\ -2 \\\\ 3 \\\\ -1 \\end{bmatrix}$",
+          "solution": "$\\mathbf{x} = 1\\begin{bmatrix} 0 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix} - 2\\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\\\ 1 \\end{bmatrix} + 3\\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix} - 1\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} -1 \\\\ 2 \\\\ 0 \\\\ 1 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p5-q3",
@@ -1009,7 +1894,28 @@
         "khử Gauss"
       ],
       "relatedLessonId": "03-coordinates-change-of-basis",
-      "relatedSectionId": "sec-4-4-coordinates"
+      "relatedSectionId": "sec-4-4-coordinates",
+      "stem": "Tìm tọa độ của $\\mathbf{x}$ trong cơ sở $B$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} -6 \\\\ 7 \\end{bmatrix}, \\begin{bmatrix} 4 \\\\ -3 \\end{bmatrix} \\right\\},\\; \\mathbf{x} = \\begin{bmatrix} -26 \\\\ 32 \\end{bmatrix}$",
+          "solution": "Giải $\\begin{cases} -6c_1 + 4c_2 = -26 \\\\ 7c_1 - 3c_2 = 32 \\end{cases} \\implies [\\mathbf{x}]_B = \\begin{bmatrix} 5 \\\\ 1 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 8 \\\\ 11 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 7 \\\\ 0 \\\\ 10 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 4 \\\\ 6 \\end{bmatrix} \\right\\},\\; \\mathbf{x} = \\begin{bmatrix} 3 \\\\ 19 \\\\ 2 \\end{bmatrix}$",
+          "solution": "Khử Gauss $\\left[\\begin{array}{ccc|c} 8 & 7 & 1 & 3 \\\\ 11 & 0 & 4 & 19 \\\\ 0 & 10 & 6 & 2 \\end{array}\\right] \\sim \\left[\\begin{array}{ccc|c} 1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & -1 \\\\ 0 & 0 & 1 & 2 \\end{array}\\right] \\implies [\\mathbf{x}]_B = \\begin{bmatrix} 1 \\\\ -1 \\\\ 2 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 9 \\\\ -3 \\\\ 15 \\\\ 4 \\end{bmatrix}, \\begin{bmatrix} 3 \\\\ 0 \\\\ 0 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ -5 \\\\ 6 \\\\ 8 \\end{bmatrix}, \\begin{bmatrix} 3 \\\\ -4 \\\\ 2 \\\\ -3 \\end{bmatrix} \\right\\},\\; \\mathbf{x} = \\begin{bmatrix} 0 \\\\ -20 \\\\ 7 \\\\ 15 \\end{bmatrix}$",
+          "solution": "Khử Gauss $\\left[\\begin{array}{cccc|c} 9 & 3 & 0 & 3 & 0 \\\\ -3 & 0 & -5 & -4 & -20 \\\\ 15 & 0 & 6 & 2 & 7 \\\\ 4 & 1 & 8 & -3 & 15 \\end{array}\\right] \\sim \\left[\\begin{array}{cccc|c} 1 & 0 & 0 & 0 & -1 \\\\ 0 & 1 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 & 3 \\\\ 0 & 0 & 0 & 1 & 2 \\end{array}\\right] \\implies [\\mathbf{x}]_B = \\begin{bmatrix} -1 \\\\ 1 \\\\ 3 \\\\ 2 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p5-q4",
@@ -1026,7 +1932,34 @@
         "phần bù đại số"
       ],
       "relatedLessonId": "03-coordinates-change-of-basis",
-      "relatedSectionId": "sec-4-6-change-basis"
+      "relatedSectionId": "sec-4-6-change-basis",
+      "stem": "Không dùng Gauss-Jordan, tìm ma trận chuyển cơ sở từ $B$ sang $B'$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 2 \\\\ 4 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix} \\right\\}$",
+          "solution": "$\\det(B') = 6 - 4 = 2 \\implies P_{B' \\leftarrow B} = (B')^{-1}I_2 = \\frac{1}{2}\\begin{bmatrix} 3 & -1 \\\\ -4 & 2 \\end{bmatrix} = \\begin{bmatrix} 3/2 & -1/2 \\\\ -2 & 1 \\end{bmatrix}$. *(Ngược lại: $B^{-1}B' = \\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix}$.)*"
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} \\right\\}$",
+          "solution": "Vì $B' = I_2$, ta có trực tiếp:\n  $$P_{B' \\leftarrow B} = (I_2)^{-1} B = \\begin{bmatrix} 1 & 1 \\\\ 1 & 0 \\end{bmatrix}.$$\n  *(Còn $Q = B^{-1}B' = \\begin{bmatrix} 0 & 1 \\\\ 1 & -1 \\end{bmatrix}$.)*"
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 2 \\\\ 8 \\end{bmatrix}, \\begin{bmatrix} 6 \\\\ 0 \\\\ 12 \\end{bmatrix} \\right\\}$",
+          "solution": "Tính $(B')^{-1}$ bằng phần bù đại số: $\\det(B') = 2\\cdot 12 = 24$, $\\operatorname{adj}(B') = \\begin{bmatrix} 24 & 48 & -12 \\\\ 0 & 12 & 0 \\\\ 0 & -8 & 2 \\end{bmatrix}$:\n  $$P_{B' \\leftarrow B} = (B')^{-1} = \\begin{bmatrix} 1 & 2 & -1/2 \\\\ 0 & 1/2 & 0 \\\\ 0 & -1/3 & 1/12 \\end{bmatrix}.$$"
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 1 \\\\ 3 \\\\ -1 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 7 \\\\ -4 \\end{bmatrix}, \\begin{bmatrix} 2 \\\\ 9 \\\\ -7 \\end{bmatrix} \\right\\}$",
+          "solution": "Khai triển định thức theo cột $1$: $\\det(B') = 1(-49+36) - 3(-14+8) + (-1)(18-14) = -13 + 18 - 4 = 1$. Vì $\\det(B') = 1$, ta có $P_{B'\\leftarrow B} = \\operatorname{adj}(B')$:\n  $$P_{B' \\leftarrow B} = (B')^{-1} = \\begin{bmatrix} -13 & 6 & 4 \\\\ 12 & -5 & -3 \\\\ -5 & 2 & 1 \\end{bmatrix}.$$"
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p5-q5",
@@ -1044,7 +1977,34 @@
         "tọa độ"
       ],
       "relatedLessonId": "03-coordinates-change-of-basis",
-      "relatedSectionId": "sec-4-6-change-basis"
+      "relatedSectionId": "sec-4-6-change-basis",
+      "stem": "Tìm ma trận chuyển cơ sở $P$ từ $B$ sang $B'$ và ma trận chuyển cơ sở $Q$ từ $B'$ sang $B$, kiểm tra lại $P = Q^{-1}$ và tìm $[\\mathbf{x}]_B$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix}, \\begin{bmatrix} -2 \\\\ -2 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} -12 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} -4 \\\\ 4 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_{B'} = \\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix}$",
+          "solution": "$P = (B')^{-1}B = \\begin{bmatrix} -1/3 & 1/3 \\\\ 3/4 & -1/2 \\end{bmatrix},\\quad Q = B^{-1}B' = \\begin{bmatrix} 6 & 4 \\\\ 9 & 4 \\end{bmatrix}$.\n- Kiểm tra $PQ = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} \\implies P = Q^{-1}$.\n- $[\\mathbf{x}]_B = Q[\\mathbf{x}]_{B'} = \\begin{bmatrix} 6 & 4 \\\\ 9 & 4 \\end{bmatrix}\\begin{bmatrix} -1 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 6 \\\\ 3 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 2 \\\\ -2 \\end{bmatrix}, \\begin{bmatrix} 6 \\\\ 3 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 32 \\\\ 31 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_{B'} = \\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix}$",
+          "solution": "$P = (B')^{-1}B = \\begin{bmatrix} -126 & -90 \\\\ 4 & 3 \\end{bmatrix},\\quad Q = B^{-1}B' = \\begin{bmatrix} -1/6 & -5 \\\\ 2/9 & 7 \\end{bmatrix}$.\n- Kiểm tra $PQ = I_2 \\implies P = Q^{-1}$.\n- $[\\mathbf{x}]_B = Q[\\mathbf{x}]_{B'} = \\begin{bmatrix} -1/6 & -5 \\\\ 2/9 & 7 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ -1 \\end{bmatrix} = \\begin{bmatrix} 14/3 \\\\ -59/9 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 0 \\\\ 2 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 3 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 2 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 2 \\\\ 1 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_{B'} = \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix}$",
+          "solution": "$P = (B')^{-1}B = \\begin{bmatrix} 4 & 5 & 1 \\\\ -7 & -10 & -1 \\\\ -2 & -2 & 0 \\end{bmatrix},\\quad Q = B^{-1}B' = \\begin{bmatrix} 1/2 & 1/2 & -5/4 \\\\ -1/2 & -1/2 & 3/4 \\\\ 3/2 & 1/2 & 5/4 \\end{bmatrix}$.\n- Kiểm tra $PQ = I_3 \\implies P = Q^{-1}$.\n- $[\\mathbf{x}]_B = Q[\\mathbf{x}]_{B'} = \\begin{bmatrix} 11/4 \\\\ -9/4 \\\\ 5/4 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$B = \\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ -1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\},\\; B' = \\left\\{ \\begin{bmatrix} 2 \\\\ 2 \\\\ 0 \\end{bmatrix}, \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix}, \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix} \\right\\},\\; [\\mathbf{x}]_{B'} = \\begin{bmatrix} 2 \\\\ 3 \\\\ 1 \\end{bmatrix}$",
+          "solution": "$P = (B')^{-1}B = \\begin{bmatrix} 1/4 & -1/4 & -1/4 \\\\ 1/2 & -1/2 & 1/2 \\\\ 1/2 & 3/2 & 1/2 \\end{bmatrix},\\quad Q = B^{-1}B' = \\begin{bmatrix} 2 & 1/2 & 1/2 \\\\ 0 & -1/2 & 1/2 \\\\ -2 & 1 & 0 \\end{bmatrix}$.\n- Kiểm tra $PQ = I_3 \\implies P = Q^{-1}$.\n- $[\\mathbf{x}]_B = Q[\\mathbf{x}]_{B'} = \\begin{bmatrix} 2 & 1/2 & 1/2 \\\\ 0 & -1/2 & 1/2 \\\\ -2 & 1 & 0 \\end{bmatrix}\\begin{bmatrix} 2 \\\\ 3 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 6 \\\\ -1 \\\\ -1 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p5-q6",
@@ -1061,7 +2021,34 @@
         "cơ sở"
       ],
       "relatedLessonId": "03-coordinates-change-of-basis",
-      "relatedSectionId": "sec-4-4-coordinates"
+      "relatedSectionId": "sec-4-4-coordinates",
+      "stem": "Tìm tọa độ của $X$ trong cơ sở $B = \\left\\{ \\begin{bmatrix} 1 \\\\ 1 \\\\ 0 \\end{bmatrix},\\; \\begin{bmatrix} 1 \\\\ 0 \\\\ 1 \\end{bmatrix},\\; \\begin{bmatrix} 0 \\\\ 1 \\\\ 1 \\end{bmatrix} \\right\\}$ của $M_{3,1}$ với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$X = \\begin{bmatrix} 0 \\\\ 3 \\\\ 2 \\end{bmatrix}$",
+          "solution": "$[X]_B = \\frac{1}{2}\\begin{bmatrix} 0+3-2 \\\\ 0-3+2 \\\\ -0+3+2 \\end{bmatrix} = \\begin{bmatrix} 1/2 \\\\ -1/2 \\\\ 5/2 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$X = \\begin{bmatrix} 2 \\\\ -1 \\\\ 4 \\end{bmatrix}$",
+          "solution": "$[X]_B = \\frac{1}{2}\\begin{bmatrix} 2-1-4 \\\\ 2+1+4 \\\\ -2-1+4 \\end{bmatrix} = \\begin{bmatrix} -3/2 \\\\ 7/2 \\\\ 1/2 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$X = \\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix}$",
+          "solution": "$[X]_B = \\frac{1}{2}\\begin{bmatrix} 1+2+1 \\\\ 1-2-1 \\\\ -1+2-1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ -1 \\\\ 0 \\end{bmatrix}$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$X = \\begin{bmatrix} 1 \\\\ 0 \\\\ -4 \\end{bmatrix}$",
+          "solution": "$[X]_B = \\frac{1}{2}\\begin{bmatrix} 1+0+4 \\\\ 1-0-4 \\\\ -1+0-4 \\end{bmatrix} = \\begin{bmatrix} 5/2 \\\\ -3/2 \\\\ -5/2 \\end{bmatrix}$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p6-q1",
@@ -1078,7 +2065,34 @@
         "cộng tín hiệu"
       ],
       "relatedLessonId": "04-digital-signal-processing",
-      "relatedSectionId": "sec-4-7-dsp"
+      "relatedSectionId": "sec-4-7-dsp",
+      "stem": "Xét các tín hiệu chuẩn trong Bảng 1 của không gian tín hiệu rời rạc $\\mathbb{S}$:\n- $\\chi = \\{c_k\\}$ với $c_k = 1$ ($\\forall k$) — tín hiệu hằng\n- $\\alpha = \\{a_k\\}$ với $a_k = (-1)^k$ — tín hiệu luân phiên\n- $\\nu = \\{u_k\\}$ với $u_k = 1$ nếu $k \\ge 0$, $u_k = 0$ nếu $k < 0$ — tín hiệu bước đơn vị\n\nTìm tổng của các tín hiệu sau:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$\\chi + \\alpha$",
+          "solution": "$(\\chi + \\alpha)_k = 1 + (-1)^k = \\begin{cases} 2 & \\text{nếu } k \\text{ chẵn} \\\\ 0 & \\text{nếu } k \\text{ lẻ} \\end{cases}$, tức $(\\dots, 2, 0, 2, 0, 2, 0, \\dots)$."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$\\chi - \\alpha$",
+          "solution": "$(\\chi - \\alpha)_k = 1 - (-1)^k = \\begin{cases} 0 & \\text{nếu } k \\text{ chẵn} \\\\ 2 & \\text{nếu } k \\text{ lẻ} \\end{cases}$, tức $(\\dots, 0, 2, 0, 2, 0, 2, \\dots)$."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$\\nu + 2\\alpha$",
+          "solution": "$(\\nu + 2\\alpha)_k = u_k + 2(-1)^k$:\n- Với $k < 0$: $0 + 2(-1)^k = \\begin{cases} 2 & \\text{nếu } k \\text{ chẵn} \\\\ -2 & \\text{nếu } k \\text{ lẻ} \\end{cases}$.\n- Với $k \\ge 0$: $1 + 2(-1)^k = \\begin{cases} 3 & \\text{nếu } k \\text{ chẵn} \\\\ -1 & \\text{nếu } k \\text{ lẻ} \\end{cases}$.\nDãy vector: $(\\dots, 2, -2, 2, -2, \\mathbf{3}, -1, 3, -1, \\dots)$."
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$\\nu - 3\\alpha$",
+          "solution": "$(\\nu - 3\\alpha)_k = u_k - 3(-1)^k$:\n- Với $k < 0$: $-3(-1)^k = \\begin{cases} -3 & \\text{nếu } k \\text{ chẵn} \\\\ 3 & \\text{nếu } k \\text{ lẻ} \\end{cases}$.\n- Với $k \\ge 0$: $1 - 3(-1)^k = \\begin{cases} -2 & \\text{nếu } k \\text{ chẵn} \\\\ 4 & \\text{nếu } k \\text{ lẻ} \\end{cases}$.\nDãy vector: $(\\dots, -3, 3, -3, 3, \\mathbf{-2}, 4, -2, 4, \\dots)$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p6-q2",
@@ -1096,7 +2110,28 @@
         "tín hiệu số"
       ],
       "relatedLessonId": "04-digital-signal-processing",
-      "relatedSectionId": "sec-4-7-dsp"
+      "relatedSectionId": "sec-4-7-dsp",
+      "stem": "Xét các tín hiệu chuẩn trong Bảng 1: delta $\\delta = \\{d_k\\}$, bước đơn vị $\\nu = \\{u_k\\}$, hằng $\\chi = \\{1\\}$, luân phiên $\\alpha = \\{(-1)^k\\}$, Fibonacci $F = \\{f_k\\}$ (với $f_k = f_{k-1}+f_{k-2}$ với mọi $k \\in \\mathbb{Z}$), và tín hiệu mũ $\\epsilon_c = \\{c^k\\}$. Với toán tử đồng nhất $I(\\{x_k\\}) = \\{x_k\\}$ và toán tử dịch trễ $S(\\{x_k\\}) = \\{x_{k-1}\\}$:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Những tín hiệu nào trong Bảng 1 thuộc hạt nhân của $I + S$?",
+          "solution": "$(I + S)(\\{x_k\\}) = \\mathbf{0} \\iff x_k + x_{k-1} = 0 \\iff x_k = (-1)^k x_0$ ($\\forall k \\in \\mathbb{Z}$).\n- Kiểm tra: $\\alpha_k + \\alpha_{k-1} = (-1)^k + (-1)^{k-1} = 0$ ($\\forall k$); đồng thời nếu $\\epsilon_c$ xét với $c = -1$ thì $\\epsilon_{-1} = \\alpha$.\nVậy tín hiệu trong Bảng 1 thuộc $\\ker(I+S)$ là **luân phiên $\\alpha$** (và $\\epsilon_{-1} = \\alpha$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Những tín hiệu nào trong Bảng 1 thuộc hạt nhân của $I - cS$ với một vô hướng $c \\ne 0, c \\ne 1$ cố định?",
+          "solution": "$(I - cS)(\\{x_k\\}) = \\mathbf{0} \\iff x_k - c x_{k-1} = 0 \\iff x_k = c^k x_0$ ($\\forall k \\in \\mathbb{Z}$).\n- Kiểm tra: với $\\epsilon_c = \\{c^k\\}$ ta có $c^k - c\\cdot c^{k-1} = 0$ ($\\forall k$). Không còn tín hiệu nào khác trong bảng thỏa mãn khi $c \\ne 0, 1$ (lưu ý nếu $c = -1$ thì $\\epsilon_{-1} = \\alpha$).\nVậy tín hiệu thuộc $\\ker(I - cS)$ là **tín hiệu mũ $\\epsilon_c$** (cùng $\\alpha$ nếu $c = -1$)."
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Những tín hiệu nào trong Bảng 1 thuộc hạt nhân của $I - S - S^2$?",
+          "solution": "$(I - S - S^2)(\\{x_k\\}) = \\mathbf{0} \\iff x_k - x_{k-1} - x_{k-2} = 0 \\iff x_k = x_{k-1} + x_{k-2}$ ($\\forall k \\in \\mathbb{Z}$).\n- Kiểm tra: dãy **Fibonacci $F$** thỏa công thức truy hồi trên mọi $k \\in \\mathbb{Z}$.\n- Ngoài ra với tín hiệu mũ $\\epsilon_c = \\{c^k\\}$, phương trình đặc trưng $c^2 - c - 1 = 0$ cho **$\\epsilon_{(1+\\sqrt{5})/2}$** và **$\\epsilon_{(1-\\sqrt{5})/2}$** cũng nằm trong $\\ker(I - S - S^2)$."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p6-q3",
@@ -1115,7 +2150,22 @@
         "im T"
       ],
       "relatedLessonId": "04-digital-signal-processing",
-      "relatedSectionId": "sec-4-7-dsp"
+      "relatedSectionId": "sec-4-7-dsp",
+      "stem": "Chứng minh rằng $T$ là ánh xạ tuyến tính bất biến theo thời gian, tìm một tín hiệu khác không trong hạt nhân của $T$ và một tín hiệu khác không trong ảnh của $T$, với:",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$T(\\{x_k\\}) = \\{x_k - x_{k-1}\\}$",
+          "solution": "Với $T(\\{x_k\\}) = \\{x_k - x_{k-1}\\}$:**\n- **Tuyến tính & bất biến thời gian:** Vì $T = I - S$ là tổ hợp tuyến tính của $I$ và toán tử dịch $S$, nên $T$ là ánh xạ tuyến tính và $T(S\\{x_k\\}) = (I-S)S\\{x_k\\} = S(I-S)\\{x_k\\} = S(T\\{x_k\\})$, suy ra $T$ bất biến thời gian.\n- **Một tín hiệu $\\ne \\mathbf{0}$ trong $\\ker T$:** Tín hiệu hằng $\\chi = \\{1\\}$ (vì $1 - 1 = 0$ mọi $k$).\n- **Một tín hiệu $\\ne \\mathbf{0}$ trong $\\operatorname{im} T$:** Lấy $T(\\delta) = \\{d_k - d_{k-1}\\} = (\\dots, 0, \\mathbf{1}, -1, 0, \\dots) \\ne \\mathbf{0}$ (hoặc $T(\\nu) = \\delta$)."
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$T(\\{x_k\\}) = \\left\\{\\frac{1}{3}(x_{k-2} + x_{k-1} + x_k)\\right\\}$",
+          "solution": "Với $T(\\{x_k\\}) = \\left\\{\\frac{1}{3}(x_{k-2} + x_{k-1} + x_k)\\right\\}$:**\n- **Tuyến tính & bất biến thời gian:** Do $T = \\frac{1}{3}(I + S + S^2)$ là đa thức theo toán tử $S$, nên $T$ tuyến tính và giao hoán với $S$ ($TS = ST$), tức bất biến theo thời gian.\n- **Một tín hiệu $\\ne \\mathbf{0}$ trong $\\ker T$:** Tìm nghiệm dạng $\\{e^{ik\\theta}\\}$ với $1 + e^{-i\\theta} + e^{-2i\\theta} = 0$, chọn $\\theta = \\frac{2\\pi}{3}$. Dãy tuần hoàn chu kỳ $3$:\n  $$x_k = \\cos\\left(\\frac{2\\pi k}{3}\\right) \\implies (\\dots, 1, -1/2, -1/2, 1, -1/2, -1/2, \\dots) \\ne \\mathbf{0}$$\n  có tổng $3$ phần tử liên tiếp bất kỳ luôn bằng $0$, nên $\\mathbf{x} \\in \\ker T$.\n- **Một tín hiệu $\\ne \\mathbf{0}$ trong $\\operatorname{im} T$:** Tín hiệu hằng $\\chi = \\{1\\} = T(\\chi)$ (vì $\\frac{1}{3}(1+1+1) = 1$)."
+        }
+      ]
     },
     {
       "id": "dstt-ch4-p6-q4",
