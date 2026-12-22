@@ -24,11 +24,11 @@
             "content": "- Trên $[-2, 1]$, đường trên là $y = \\frac{2}{3}x + \\frac{16}{3}$, đường dưới là $y = x^2$.\n- Trên $[1, 2]$, đường trên là $y = -2x + 8$, đường dưới là $y = x^2$.\n\n$$A = \\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx + \\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx$$"
           },
           {
-            "stepTitle": "Tính tích phân từng phần",
-            "content": "$$\\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx = \\left[\\frac{x^2}{3} + \\frac{16}{3}x - \\frac{x^3}{3}\\right]_{-2}^{1} = \\left(\\frac{1}{3} + \\frac{16}{3} - \\frac{1}{3}\\right) - \\left(\\frac{4}{3} - \\frac{32}{3} + \\frac{8}{3}\\right) = \\frac{16}{3} + \\frac{20}{3} = 12.$$\n\n$$\\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx = \\left[-x^2 + 8x - \\frac{x^3}{3}\\right]_{1}^{2} = \\left(-4 + 16 - \\frac{8}{3}\\right) - \\left(-1 + 8 - \\frac{1}{3}\\right) = \\frac{28}{3} - \\frac{20}{3} = \\frac{8}{3}.$$\n\n**Đáp số:** $A = 12 + \\frac{8}{3} = \\frac{44}{3}$."
+            "stepTitle": "Tính diện tích hai miền",
+            "content": "$$\\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx = \\left[\\frac{x^2}{3} + \\frac{16}{3}x - \\frac{x^3}{3}\\right]_{-2}^{1} = \\left(\\frac{1}{3} + \\frac{16}{3} - \\frac{1}{3}\\right) - \\left(\\frac{4}{3} - \\frac{32}{3} + \\frac{8}{3}\\right) = \\frac{16}{3} + \\frac{20}{3} = 12.$$\n\n$$\\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx = \\left[-x^2 + 8x - \\frac{x^3}{3}\\right]_{1}^{2} = \\left(-4 + 16 - \\frac{8}{3}\\right) - \\left(-1 + 8 - \\frac{1}{3}\\right) = \\frac{28}{3} - \\frac{20}{3} = \\frac{8}{3}.$$"
           }
         ],
-        "finalAnswer": "$A=44/3$"
+        "finalAnswer": "$A = 12 + \\frac{8}{3} = \\frac{44}{3}$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -683,10 +683,10 @@
           },
           {
             "stepTitle": "Lập và tính tích phân công",
-            "content": "- Trọng lượng phần tử: $dF = 8g\\,dy = 78.4\\,dy\\text{ (N)}$.\n$$W = \\int_0^6 78.4(6 - y)\\,dy = 78.4\\left[6y - \\frac{y^2}{2}\\right]_0^6 = 78.4 \\times 18 = 1411.2\\text{ J}.$$\n\n**Đáp số:** $1411.2\\text{ J}$."
+            "content": "- Trọng lượng phần tử: $dF = 8g\\,dy = 78.4\\,dy\\text{ (N)}$.\n$$W = \\int_0^6 78.4(6 - y)\\,dy = 78.4\\left[6y - \\frac{y^2}{2}\\right]_0^6 = 78.4 \\times 18 = 1411.2\\text{ J}.$$"
           }
         ],
-        "finalAnswer": "$1411.2\\,\\mathrm J$"
+        "finalAnswer": "$1411.2\\text{ J}$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -720,10 +720,10 @@
           },
           {
             "stepTitle": "Tính tích phân công",
-            "content": "$$W = \\int_5^{10} 2.5 \\cdot 2(y - 5)\\,dy = 5\\int_5^{10} (y - 5)\\,dy = 5\\left[\\frac{(y - 5)^2}{2}\\right]_5^{10} = 5 \\cdot \\frac{25}{2} = 62.5\\text{ ft-lb}.$$\n\n**Đáp số:** $62.5\\text{ ft-lb}$."
+            "content": "$$W = \\int_5^{10} 2.5 \\cdot 2(y - 5)\\,dy = 5\\int_5^{10} (y - 5)\\,dy = 5\\left[\\frac{(y - 5)^2}{2}\\right]_5^{10} = 5 \\cdot \\frac{25}{2} = 62.5\\text{ ft-lb}.$$"
           }
         ],
-        "finalAnswer": "$62.5\\,\\mathrm{ft\\cdot lb}$"
+        "finalAnswer": "$62.5\\text{ ft-lb}$."
       },
       "isCompleted": false,
       "difficulty": "advanced",
@@ -754,10 +754,10 @@
           },
           {
             "stepTitle": "Tính công nâng vật có trọng lượng biến thiên",
-            "content": "$$W = \\int_0^{20} m(y)g\\,dy = 9.8\\int_0^{20} (1.15 - 0.0375y)\\,dy$$\n$$= 9.8\\left[1.15y - 0.01875y^2\\right]_0^{20} = 9.8(23 - 7.5) = 9.8 \\times 15.5 = 151.9\\text{ J}.$$\n\n**Đáp số:** $151.9\\text{ J}$."
+            "content": "$$W = \\int_0^{20} m(y)g\\,dy = 9.8\\int_0^{20} (1.15 - 0.0375y)\\,dy$$\n$$= 9.8\\left[1.15y - 0.01875y^2\\right]_0^{20} = 9.8(23 - 7.5) = 9.8 \\times 15.5 = 151.9\\text{ J}.$$"
           }
         ],
-        "finalAnswer": "$151.9\\,\\mathrm J$"
+        "finalAnswer": "$151.9\\text{ J}$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -782,7 +782,7 @@
             "content": "Sau khi nâng $y$ mét, phần thời gian đã qua bằng $y/12$ do vận tốc không đổi. Khối lượng nước còn $36(1-y/12)$ kg và dây còn treo dài $12-y$ m. Do đó lực nâng là $9.8[10+36-3y+0.8(12-y)]$ N. Tính tuyến tính cho phép tách thành ba tích phân."
           },
           {
-            "stepTitle": "Công nâng vỏ gầu ($10\\text{ kg}$",
+            "stepTitle": "Công nâng vỏ gầu ($10\\text{ kg}$)",
             "content": "$$W_{\\text{gầu}} = 10 \\times 9.8 \\times 12 = 1176\\text{ J}.$$"
           },
           {
@@ -795,10 +795,10 @@
           },
           {
             "stepTitle": "Tổng công đã thực hiện",
-            "content": "$$W = 1176 + 2116.8 + 564.48 = 3857.28\\text{ J}.$$\n\n**Đáp số:** $3857.28\\text{ J}$."
+            "content": "$$W = 1176 + 2116.8 + 564.48 = 3857.28\\text{ J}.$$"
           }
         ],
-        "finalAnswer": "$3857.28\\,\\mathrm J$"
+        "finalAnswer": "$3857.28\\text{ J}$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -828,10 +828,10 @@
           },
           {
             "stepTitle": "Tích phân công bơm ra mép bể",
-            "content": "Quãng đường nâng lát nước ở độ cao $y$ tới mép $y = 5$ là $5 - y$:\n$$W = \\int_0^4 9000\\pi(5 - y)\\,dy = 9000\\pi\\left[5y - \\frac{y^2}{2}\\right]_0^4 = 9000\\pi(20 - 8) = 108000\\pi\\text{ ft-lb}.$$\n\n**Đáp số:** $108000\\pi\\text{ ft-lb}$ ($\\approx 3.393 \\times 10^5\\text{ ft-lb}$)."
+            "content": "Quãng đường nâng lát nước ở độ cao $y$ tới mép $y = 5$ là $5 - y$:\n$$W = \\int_0^4 9000\\pi(5 - y)\\,dy = 9000\\pi\\left[5y - \\frac{y^2}{2}\\right]_0^4 = 9000\\pi(20 - 8) = 108000\\pi\\text{ ft-lb}.$$"
           }
         ],
-        "finalAnswer": "$108000\\pi\\,\\mathrm{ft\\cdot lb}$"
+        "finalAnswer": "$108000\\pi\\text{ ft-lb}$ ($\\approx 3.393 \\times 10^5\\text{ ft-lb}$)."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -861,10 +861,10 @@
           },
           {
             "stepTitle": "Tính tích phân công",
-            "content": "$$W = \\int_0^{0.5} 19600\\,y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^{0.5} = 19600 \\times 0.125 = 2450\\text{ J}.$$\n\n**Đáp số:** $2450\\text{ J}$."
+            "content": "$$W = \\int_0^{0.5} 19600\\,y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^{0.5} = 19600 \\times 0.125 = 2450\\text{ J}.$$"
           }
         ],
-        "finalAnswer": "$2450\\,\\mathrm J$"
+        "finalAnswer": "$2450\\text{ J}$."
       },
       "isCompleted": false,
       "difficulty": "foundation",
