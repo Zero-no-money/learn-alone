@@ -9,7 +9,27 @@
       "title": "Bài 1: Tính diện tích của phần tô đậm",
       "problem": "Tính diện tích phần tô đậm giới hạn bởi parabol $y = x^2$ và hai đường thẳng $3y = 2x + 16$, $y = -2x + 8$ (với các giao điểm $(-2, 4)$, $(1, 6)$ và $(2, 4)$).",
       "hint": "Viết hai đường thẳng theo biến $x$: $y = \\frac{2}{3}x + \\frac{16}{3}$ và $y = -2x + 8$. Tách tích phân tại hoành độ $x = 1$ (giao điểm của hai đường thẳng) rồi lấy đường trên trừ đường dưới $y = x^2$.",
-      "solution": "**Bước 1: Kiểm tra các đường biên và giao điểm**\n\n- Đường thẳng trái: $y = \\frac{2}{3}x + \\frac{16}{3}$, cắt $y = x^2$ tại $(-2, 4)$ và cắt $y = -2x + 8$ tại $(1, 6)$.\n- Đường thẳng phải: $y = -2x + 8$, cắt $y = x^2$ tại $(2, 4)$.\n\n**Bước 2: Tách miền theo trục $Ox$ tại $x = 1$**\n\n- Trên $[-2, 1]$, đường trên là $y = \\frac{2}{3}x + \\frac{16}{3}$, đường dưới là $y = x^2$.\n- Trên $[1, 2]$, đường trên là $y = -2x + 8$, đường dưới là $y = x^2$.\n\n$$A = \\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx + \\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx$$\n\n**Bước 3: Tính tích phân từng phần**\n\n$$\\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx = \\left[\\frac{x^2}{3} + \\frac{16}{3}x - \\frac{x^3}{3}\\right]_{-2}^{1} = \\left(\\frac{1}{3} + \\frac{16}{3} - \\frac{1}{3}\\right) - \\left(\\frac{4}{3} - \\frac{32}{3} + \\frac{8}{3}\\right) = \\frac{16}{3} + \\frac{20}{3} = 12.$$\n\n$$\\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx = \\left[-x^2 + 8x - \\frac{x^3}{3}\\right]_{1}^{2} = \\left(-4 + 16 - \\frac{8}{3}\\right) - \\left(-1 + 8 - \\frac{1}{3}\\right) = \\frac{28}{3} - \\frac{20}{3} = \\frac{8}{3}.$$\n\n**Đáp số:** $A = 12 + \\frac{8}{3} = \\frac{44}{3}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn lát cắt dọc",
+            "content": "Mỗi lát có đáy dưới là $x^2$. Hai đường thẳng gặp nhau khi $2x+16=-6x+24$, tức $x=1$. Hiệu đường trái trừ đường phải là $8(x-1)/3$, đổi dấu tại $1$. Vì vậy phải chia làm hai tích phân để luôn dùng đúng biên trên."
+          },
+          {
+            "stepTitle": "Kiểm tra các đường biên và giao điểm",
+            "content": "- Đường thẳng trái: $y = \\frac{2}{3}x + \\frac{16}{3}$, cắt $y = x^2$ tại $(-2, 4)$ và cắt $y = -2x + 8$ tại $(1, 6)$.\n- Đường thẳng phải: $y = -2x + 8$, cắt $y = x^2$ tại $(2, 4)$."
+          },
+          {
+            "stepTitle": "Tách miền theo trục $Ox$ tại $x = 1$",
+            "content": "- Trên $[-2, 1]$, đường trên là $y = \\frac{2}{3}x + \\frac{16}{3}$, đường dưới là $y = x^2$.\n- Trên $[1, 2]$, đường trên là $y = -2x + 8$, đường dưới là $y = x^2$.\n\n$$A = \\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx + \\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx$$"
+          },
+          {
+            "stepTitle": "Tính tích phân từng phần",
+            "content": "$$\\int_{-2}^{1} \\left(\\frac{2}{3}x + \\frac{16}{3} - x^2\\right)\\,dx = \\left[\\frac{x^2}{3} + \\frac{16}{3}x - \\frac{x^3}{3}\\right]_{-2}^{1} = \\left(\\frac{1}{3} + \\frac{16}{3} - \\frac{1}{3}\\right) - \\left(\\frac{4}{3} - \\frac{32}{3} + \\frac{8}{3}\\right) = \\frac{16}{3} + \\frac{20}{3} = 12.$$\n\n$$\\int_{1}^{2} \\left(-2x + 8 - x^2\\right)\\,dx = \\left[-x^2 + 8x - \\frac{x^3}{3}\\right]_{1}^{2} = \\left(-4 + 16 - \\frac{8}{3}\\right) - \\left(-1 + 8 - \\frac{1}{3}\\right) = \\frac{28}{3} - \\frac{20}{3} = \\frac{8}{3}.$$\n\n**Đáp số:** $A = 12 + \\frac{8}{3} = \\frac{44}{3}$."
+          }
+        ],
+        "finalAnswer": "$A=44/3$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -26,7 +46,43 @@
       "title": "Bài 2: Vẽ miền và tính diện tích giới hạn bởi các đường cong (a–h)",
       "problem": "Vẽ miền được bao bởi các đường cong cho trước. Quyết định tích phân theo $x$ hay $y$. Vẽ một hình chữ nhật xấp xỉ và ghi chú chiều cao, chiều rộng. Sau đó tìm diện tích miền:\n\n- **(a)** $y = x^2 + 2$, $y = -x - 1$, $x = 0$, $x = 1$\n- **(b)** $y = 1 + x^3$, $y = 2 - x$, $x = -1$, $x = 0$\n- **(c)** $y = \\frac{1}{x}$, $y = \\frac{1}{x^2}$, $x = 2$\n- **(d)** $y = \\cos x$, $y = e^x$, $x = \\frac{\\pi}{2}$\n- **(e)** $y = (x - 2)^2$, $y = x$\n- **(f)** $y = x^2 - 4x$, $y = 2x$\n- **(g)** $x = 1 - y^2$, $x = y^2 - 1$\n- **(h)** $4x + y^2 = 12$, $x = y$",
       "hint": "Các câu (a)–(f) đều biểu diễn thuận tiện $y$ theo $x$, dùng hình chữ nhật đứng rộng $\\Delta x$ và cao $y_{\\text{trên}} - y_{\\text{dưới}}$. Các câu (g)–(h) dùng hình chữ nhật ngang cao $\\Delta y$ và rộng $x_{\\text{phải}} - x_{\\text{trái}}$ để tích phân theo $dy$ không phải tách nhánh căn.",
-      "solution": "**(a)** Tích phân theo $x$ trên $[0, 1]$ (chiều rộng $dx$, chiều cao $(x^2 + 2) - (-x - 1)$ vì $x^2 + 2 > -x - 1$):\n$$A_a = \\int_0^1 (x^2 + x + 3)\\,dx = \\left[\\frac{x^3}{3} + \\frac{x^2}{2} + 3x\\right]_0^1 = \\frac{1}{3} + \\frac{1}{2} + 3 = \\frac{23}{6}.$$\n\n**(b)** Tích phân theo $x$ trên $[-1, 0]$ (trên đoạn này $2 - x \\ge 2 > 1 \\ge 1 + x^3$, chiều rộng $dx$):\n$$A_b = \\int_{-1}^0 \\left[(2 - x) - (1 + x^3)\\right]\\,dx = \\left[x - \\frac{x^2}{2} - \\frac{x^4}{4}\\right]_{-1}^0 = 0 - \\left(-1 - \\frac{1}{2} - \\frac{1}{4}\\right) = \\frac{7}{4}.$$\n\n**(c)** Giao điểm của $y = \\frac{1}{x}$ và $y = \\frac{1}{x^2}$ là $x = 1$. Tích phân theo $x$ trên $[1, 2]$ với $\\frac{1}{x} \\ge \\frac{1}{x^2}$:\n$$A_c = \\int_1^2 \\left(\\frac{1}{x} - \\frac{1}{x^2}\\right)\\,dx = \\left[\\ln x + \\frac{1}{x}\\right]_1^2 = \\left(\\ln 2 + \\frac{1}{2}\\right) - (0 + 1) = \\ln 2 - \\frac{1}{2}.$$\n\n**(d)** Giao điểm tại $x = 0$ (vì $\\cos 0 = e^0 = 1$). Tích phân theo $x$ trên $[0, \\frac{\\pi}{2}]$ với $e^x \\ge \\cos x$:\n$$A_d = \\int_0^{\\pi/2} (e^x - \\cos x)\\,dx = \\left[e^x - \\sin x\\right]_0^{\\pi/2} = \\left(e^{\\pi/2} - 1\\right) - (1 - 0) = e^{\\pi/2} - 2.$$\n\n**(e)** Giao điểm: $(x - 2)^2 = x \\iff x^2 - 5x + 4 = 0 \\iff x = 1$ hoặc $x = 4$. Tích phân theo $x$ trên $[1, 4]$ với $x \\ge (x - 2)^2$:\n$$A_e = \\int_1^4 (-x^2 + 5x - 4)\\,dx = \\left[-\\frac{x^3}{3} + \\frac{5x^2}{2} - 4x\\right]_1^4 = \\frac{9}{2}.$$\n\n**(f)** Giao điểm: $x^2 - 4x = 2x \\iff x = 0$ hoặc $x = 6$. Tích phân theo $x$ trên $[0, 6]$ với $2x \\ge x^2 - 4x$:\n$$A_f = \\int_0^6 (6x - x^2)\\,dx = \\left[3x^2 - \\frac{x^3}{3}\\right]_0^6 = 108 - 72 = 36.$$\n\n**(g)** Tích phân theo $y$ (hình chữ nhật ngang dày $dy$). Giao điểm: $1 - y^2 = y^2 - 1 \\iff y = \\pm 1$. Trên $[-1, 1]$, $1 - y^2 \\ge y^2 - 1$:\n$$A_g = \\int_{-1}^1 \\left[(1 - y^2) - (y^2 - 1)\\right]\\,dy = 2\\int_0^1 (2 - 2y^2)\\,dy = 4\\left[y - \\frac{y^3}{3}\\right]_0^1 = \\frac{8}{3}.$$\n\n**(h)** Viết $x = 3 - \\frac{y^2}{4}$ và $x = y$, tích phân theo $y$. Giao điểm: $3 - \\frac{y^2}{4} = y \\iff y^2 + 4y - 12 = 0 \\iff y = -6$ hoặc $y = 2$:\n$$A_h = \\int_{-6}^2 \\left(3 - \\frac{y^2}{4} - y\\right)\\,dy = \\left[3y - \\frac{y^3}{12} - \\frac{y^2}{2}\\right]_{-6}^2 = \\frac{10}{3} - (-18) = \\frac{64}{3}.$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$\\frac{23}{6}$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$\\frac{7}{4}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$\\ln 2 - \\frac{1}{2}$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$e^{\\pi/2} - 2$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$\\frac{9}{2}$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$36$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$\\frac{8}{3}$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$\\frac{64}{3}$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -42,49 +98,145 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$y = x^2 + 2$, $y = -x - 1$, $x = 0$, $x = 1$",
-          "solution": "Tích phân theo $x$ trên $[0, 1]$ (chiều rộng $dx$, chiều cao $(x^2 + 2) - (-x - 1)$ vì $x^2 + 2 > -x - 1$):\n$$A_a = \\int_0^1 (x^2 + x + 3)\\,dx = \\left[\\frac{x^3}{3} + \\frac{x^2}{2} + 3x\\right]_0^1 = \\frac{1}{3} + \\frac{1}{2} + 3 = \\frac{23}{6}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định đường trên",
+                "content": "Trên $[0,1]$, parabol có tung độ ít nhất $2$ còn đường thẳng có tung độ không quá $-1$. Chiều cao lát dọc là $(x^2+2)-(-x-1)=x^2+x+3$. Các nguyên hàm lần lượt là $x^3/3,x^2/2,3x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Tích phân theo $x$ trên $[0, 1]$ (chiều rộng $dx$, chiều cao $(x^2 + 2) - (-x - 1)$ vì $x^2 + 2 > -x - 1$):\n$$A_a = \\int_0^1 (x^2 + x + 3)\\,dx = \\left[\\frac{x^3}{3} + \\frac{x^2}{2} + 3x\\right]_0^1 = \\frac{1}{3} + \\frac{1}{2} + 3 = \\frac{23}{6}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{23}{6}$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$y = 1 + x^3$, $y = 2 - x$, $x = -1$, $x = 0$",
-          "solution": "Tích phân theo $x$ trên $[-1, 0]$ (trên đoạn này $2 - x \\ge 2 > 1 \\ge 1 + x^3$, chiều rộng $dx$):\n$$A_b = \\int_{-1}^0 \\left[(2 - x) - (1 + x^3)\\right]\\,dx = \\left[x - \\frac{x^2}{2} - \\frac{x^4}{4}\\right]_{-1}^0 = 0 - \\left(-1 - \\frac{1}{2} - \\frac{1}{4}\\right) = \\frac{7}{4}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "So sánh hai biên",
+                "content": "Trên $[-1,0]$ ta có $1+x^3\\le1$ và $2-x\\ge2$. Do đó lấy đường thẳng trừ đường cong cho $1-x-x^3$. Khi thế $x=-1$, cả $x^2$ và $x^4$ đều bằng $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Tích phân theo $x$ trên $[-1, 0]$ (trên đoạn này $2 - x \\ge 2 > 1 \\ge 1 + x^3$, chiều rộng $dx$):\n$$A_b = \\int_{-1}^0 \\left[(2 - x) - (1 + x^3)\\right]\\,dx = \\left[x - \\frac{x^2}{2} - \\frac{x^4}{4}\\right]_{-1}^0 = 0 - \\left(-1 - \\frac{1}{2} - \\frac{1}{4}\\right) = \\frac{7}{4}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{7}{4}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$y = \\frac{1}{x}$, $y = \\frac{1}{x^2}$, $x = 2$",
-          "solution": "Giao điểm của $y = \\frac{1}{x}$ và $y = \\frac{1}{x^2}$ là $x = 1$. Tích phân theo $x$ trên $[1, 2]$ với $\\frac{1}{x} \\ge \\frac{1}{x^2}$:\n$$A_c = \\int_1^2 \\left(\\frac{1}{x} - \\frac{1}{x^2}\\right)\\,dx = \\left[\\ln x + \\frac{1}{x}\\right]_1^2 = \\left(\\ln 2 + \\frac{1}{2}\\right) - (0 + 1) = \\ln 2 - \\frac{1}{2}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm cận còn thiếu",
+                "content": "Nhân $1/x=1/x^2$ với $x^2$ được $x=1$. Trên $[1,2]$ hiệu $(x-1)/x^2$ không âm. Viết hiệu thành $x^{-1}-x^{-2}$ để thấy nguyên hàm là $\\ln x+1/x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Giao điểm của $y = \\frac{1}{x}$ và $y = \\frac{1}{x^2}$ là $x = 1$. Tích phân theo $x$ trên $[1, 2]$ với $\\frac{1}{x} \\ge \\frac{1}{x^2}$:\n$$A_c = \\int_1^2 \\left(\\frac{1}{x} - \\frac{1}{x^2}\\right)\\,dx = \\left[\\ln x + \\frac{1}{x}\\right]_1^2 = \\left(\\ln 2 + \\frac{1}{2}\\right) - (0 + 1) = \\ln 2 - \\frac{1}{2}.$$"
+              }
+            ],
+            "finalAnswer": "$\\ln 2 - \\frac{1}{2}$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$y = \\cos x$, $y = e^x$, $x = \\frac{\\pi}{2}$",
-          "solution": "Giao điểm tại $x = 0$ (vì $\\cos 0 = e^0 = 1$). Tích phân theo $x$ trên $[0, \\frac{\\pi}{2}]$ với $e^x \\ge \\cos x$:\n$$A_d = \\int_0^{\\pi/2} (e^x - \\cos x)\\,dx = \\left[e^x - \\sin x\\right]_0^{\\pi/2} = \\left(e^{\\pi/2} - 1\\right) - (1 - 0) = e^{\\pi/2} - 2.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn giao điểm gần đường biên",
+                "content": "Tại $0$, hai hàm cùng bằng $1$. Với $0<x\\le\\pi/2$, $e^x>1\\ge\\cos x$ nên không còn giao điểm nào trước đường biên phải. Tích phân chiều cao $e^x-\\cos x$ có nguyên hàm $e^x-\\sin x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Giao điểm tại $x = 0$ (vì $\\cos 0 = e^0 = 1$). Tích phân theo $x$ trên $[0, \\frac{\\pi}{2}]$ với $e^x \\ge \\cos x$:\n$$A_d = \\int_0^{\\pi/2} (e^x - \\cos x)\\,dx = \\left[e^x - \\sin x\\right]_0^{\\pi/2} = \\left(e^{\\pi/2} - 1\\right) - (1 - 0) = e^{\\pi/2} - 2.$$"
+              }
+            ],
+            "finalAnswer": "$e^{\\pi/2} - 2$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$y = (x - 2)^2$, $y = x$",
-          "solution": "Giao điểm: $(x - 2)^2 = x \\iff x^2 - 5x + 4 = 0 \\iff x = 1$ hoặc $x = 4$. Tích phân theo $x$ trên $[1, 4]$ với $x \\ge (x - 2)^2$:\n$$A_e = \\int_1^4 (-x^2 + 5x - 4)\\,dx = \\left[-\\frac{x^3}{3} + \\frac{5x^2}{2} - 4x\\right]_1^4 = \\frac{9}{2}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm dấu của hiệu",
+                "content": "Khai triển $(x-2)^2=x^2-4x+4$ nên $x-(x-2)^2=-(x-1)(x-4)$. Biểu thức bằng không ở $1,4$ và dương giữa hai nghiệm. Vậy chiều cao là $-x^2+5x-4$. Tại hai cận, nguyên hàm có giá trị $8/3$ và $-11/6$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Giao điểm: $(x - 2)^2 = x \\iff x^2 - 5x + 4 = 0 \\iff x = 1$ hoặc $x = 4$. Tích phân theo $x$ trên $[1, 4]$ với $x \\ge (x - 2)^2$:\n$$A_e = \\int_1^4 (-x^2 + 5x - 4)\\,dx = \\left[-\\frac{x^3}{3} + \\frac{5x^2}{2} - 4x\\right]_1^4 = \\frac{9}{2}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{9}{2}$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$y = x^2 - 4x$, $y = 2x$",
-          "solution": "Giao điểm: $x^2 - 4x = 2x \\iff x = 0$ hoặc $x = 6$. Tích phân theo $x$ trên $[0, 6]$ với $2x \\ge x^2 - 4x$:\n$$A_f = \\int_0^6 (6x - x^2)\\,dx = \\left[3x^2 - \\frac{x^3}{3}\\right]_0^6 = 108 - 72 = 36.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn thứ tự trừ",
+                "content": "Hiệu đường thẳng và parabol bằng $2x-(x^2-4x)=x(6-x)$. Hai nghiệm $0,6$ cho cận, và cả hai thừa số đều dương giữa hai cận. Lấy nguyên hàm từng hạng của $6x-x^2$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Giao điểm: $x^2 - 4x = 2x \\iff x = 0$ hoặc $x = 6$. Tích phân theo $x$ trên $[0, 6]$ với $2x \\ge x^2 - 4x$:\n$$A_f = \\int_0^6 (6x - x^2)\\,dx = \\left[3x^2 - \\frac{x^3}{3}\\right]_0^6 = 108 - 72 = 36.$$"
+              }
+            ],
+            "finalAnswer": "$36$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$x = 1 - y^2$, $x = y^2 - 1$",
-          "solution": "Tích phân theo $y$ (hình chữ nhật ngang dày $dy$). Giao điểm: $1 - y^2 = y^2 - 1 \\iff y = \\pm 1$. Trên $[-1, 1]$, $1 - y^2 \\ge y^2 - 1$:\n$$A_g = \\int_{-1}^1 \\left[(1 - y^2) - (y^2 - 1)\\right]\\,dy = 2\\int_0^1 (2 - 2y^2)\\,dy = 4\\left[y - \\frac{y^3}{3}\\right]_0^1 = \\frac{8}{3}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đổi sang lát ngang",
+                "content": "Cả hai đường đã cho $x$ theo $y$. Giải $1-y^2=y^2-1$ được $y=\\pm1$. Trên đoạn này $1-y^2\\ge0$ và $y^2-1\\le0$. Chiều rộng phải trừ trái bằng $2-2y^2$ là hàm chẵn nên có thể nhân đôi nửa trên."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Tích phân theo $y$ (hình chữ nhật ngang dày $dy$). Giao điểm: $1 - y^2 = y^2 - 1 \\iff y = \\pm 1$. Trên $[-1, 1]$, $1 - y^2 \\ge y^2 - 1$:\n$$A_g = \\int_{-1}^1 \\left[(1 - y^2) - (y^2 - 1)\\right]\\,dy = 2\\int_0^1 (2 - 2y^2)\\,dy = 4\\left[y - \\frac{y^3}{3}\\right]_0^1 = \\frac{8}{3}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{8}{3}$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$4x + y^2 = 12$, $x = y$",
-          "solution": "Viết $x = 3 - \\frac{y^2}{4}$ và $x = y$, tích phân theo $y$. Giao điểm: $3 - \\frac{y^2}{4} = y \\iff y^2 + 4y - 12 = 0 \\iff y = -6$ hoặc $y = 2$:\n$$A_h = \\int_{-6}^2 \\left(3 - \\frac{y^2}{4} - y\\right)\\,dy = \\left[3y - \\frac{y^3}{12} - \\frac{y^2}{2}\\right]_{-6}^2 = \\frac{10}{3} - (-18) = \\frac{64}{3}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm khoảng theo tung độ",
+                "content": "Viết $x=3-y^2/4$ rồi trừ $x=y$ được $-(y+6)(y-2)/4$. Hai nghiệm $-6,2$ cho cận. Hiệu dương giữa hai nghiệm nên parabol nằm bên phải và chiều rộng là $3-y^2/4-y$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Viết $x = 3 - \\frac{y^2}{4}$ và $x = y$, tích phân theo $y$. Giao điểm: $3 - \\frac{y^2}{4} = y \\iff y^2 + 4y - 12 = 0 \\iff y = -6$ hoặc $y = 2$:\n$$A_h = \\int_{-6}^2 \\left(3 - \\frac{y^2}{4} - y\\right)\\,dy = \\left[3y - \\frac{y^3}{12} - \\frac{y^2}{2}\\right]_{-6}^2 = \\frac{10}{3} - (-18) = \\frac{64}{3}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{64}{3}$"
+          }
         }
       ]
     },
@@ -95,7 +247,27 @@
       "title": "Bài 3: Phân tích đồ thị vận tốc hai xe hơi A và B",
       "problem": "Hai xe hơi, A và B, xuất phát cùng lúc, cùng vị trí và tăng tốc từ trạng thái nghỉ. Đồ thị các hàm vận tốc $v_A(t)$ và $v_B(t)$ cho thấy:\n\n- Trên khoảng $(0, 1)$ phút: $v_A(t) > v_B(t)$ (miền giữa hai đường cong được tô đậm); hai đồ thị cắt nhau tại $t = 1$ phút.\n- Trên khoảng $(1, 2.5)$ phút: $v_B(t) > v_A(t)$.\n\nTrả lời các câu hỏi:\n- **(a)** Xe nào đi trước sau một phút? Giải thích.\n- **(b)** Ý nghĩa của diện tích của vùng được tô đậm là gì?\n- **(c)** Xe nào đi trước sau hai phút? Giải thích.\n- **(d)** Ước lượng thời điểm mà hai xe lại đi song song (gặp lại nhau).",
       "hint": "Dùng mối liên hệ giữa quãng đường và tích phân vận tốc: $s(T) = \\int_0^T v(t)\\,dt$. Đếm ước lượng số ô vuông lưới giữa hai đồ thị trên $[0, 1]$ và $[1, t]$ để so sánh độ chênh lệch quãng đường.",
-      "solution": "**(a) Xe đi trước sau 1 phút:**\n\nVì $v_A(t) > v_B(t)$ trên toàn bộ khoảng $(0, 1)$, ta có:\n$$s_A(1) = \\int_0^1 v_A(t)\\,dt > \\int_0^1 v_B(t)\\,dt = s_B(1).$$\nVậy **xe A đi trước** sau một phút.\n\n**(b) Ý nghĩa diện tích vùng được tô đậm:**\n\nDiện tích $S_1 = \\int_0^1 [v_A(t) - v_B(t)]\\,dt$ biểu thị **khoảng cách mà xe A bỏ xa xe B** (hiệu quãng đường $s_A(1) - s_B(1)$) tại thời điểm $t = 1$ phút.\n\n**(c) Xe đi trước sau 2 phút:**\n\nTrên khoảng $[1, 2]$, xe B chạy nhanh hơn nên rút ngắn khoảng cách được một lượng $S_2 = \\int_1^2 [v_B(t) - v_A(t)]\\,dt$. Quan sát trên lưới đồ thị:\n- Diện tích tô đậm trên $[0, 1]$ vào khoảng $4.3$ ô lưới.\n- Diện tích giữa hai đường trên $[1, 2]$ vào khoảng $3.0$–$3.5$ ô lưới (nhỏ hơn diện tích vùng tô đậm).\nDo $S_1 > S_2 \\implies s_A(2) - s_B(2) = S_1 - S_2 > 0$, nên sau 2 phút **xe A vẫn đi trước**.\n\n**(d) Ước lượng thời điểm hai xe lại đi song song:**\n\nHai xe đi ngang nhau lại khi quãng đường B bù thêm sau $t = 1$ bằng đúng khoảng cách A dẫn trước trên $[0, 1]$, tức $\\int_1^T [v_B(t) - v_A(t)]\\,dt = S_1$. Theo phần diện tích còn thiếu ($\\approx 1$ ô lưới với bề cao chênh lệch quanh $t = 2$ cỡ $1.1$ ô/cột, mỗi ô ngang rộng $0.25$ phút), thời điểm hai xe đi song song lại vào khoảng $t \\approx 2.2\\text{ phút}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Xe A đi trước sau một phút."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Khoảng cách giữa hai xe sau một phút là $s_A(1)-s_B(1)$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Xe A vẫn dẫn trước ở phút thứ hai."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Khoảng $2.2$ phút sau khi xuất phát."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -110,25 +282,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Xe nào đi trước sau một phút? Giải thích.",
-          "solution": "Xe đi trước sau 1 phút:**\n\nVì $v_A(t) > v_B(t)$ trên toàn bộ khoảng $(0, 1)$, ta có:\n$$s_A(1) = \\int_0^1 v_A(t)\\,dt > \\int_0^1 v_B(t)\\,dt = s_B(1).$$\nVậy **xe A đi trước** sau một phút."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đổi vận tốc thành độ dời",
+                "content": "Vì hai xe xuất phát cùng vị trí, hiệu vị trí tại thời điểm $t$ bằng $\\int_0^t(v_A-v_B)\\,du$, trong đó hai vận tốc được tính tại $u$. Dấu của tích phân cho biết xe nào đi trước, kể cả khi vận tốc tại phút thứ nhất bằng nhau."
+              },
+              {
+                "stepTitle": "So sánh trên đồ thị",
+                "content": "Xe đi trước sau 1 phút:\n\nVì $v_A(t) > v_B(t)$ trên toàn bộ khoảng $(0, 1)$, ta có:\n$$s_A(1) = \\int_0^1 v_A(t)\\,dt > \\int_0^1 v_B(t)\\,dt = s_B(1).$$\nVậy **xe A đi trước** sau một phút."
+              }
+            ],
+            "finalAnswer": "Xe A đi trước sau một phút."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Ý nghĩa của diện tích của vùng được tô đậm là gì?",
-          "solution": "Ý nghĩa diện tích vùng được tô đậm:**\n\nDiện tích $S_1 = \\int_0^1 [v_A(t) - v_B(t)]\\,dt$ biểu thị **khoảng cách mà xe A bỏ xa xe B** (hiệu quãng đường $s_A(1) - s_B(1)$) tại thời điểm $t = 1$ phút."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định chiều cao dải tô",
+                "content": "Tại thời điểm $t$ trong phút đầu, chiều cao dải là $v_A(t)-v_B(t)$. Nhân với khoảng thời gian nhỏ $dt$ cho phần đường A đi nhiều hơn B. Cộng các dải cho tổng chênh lệch."
+              },
+              {
+                "stepTitle": "Diễn giải diện tích",
+                "content": "Ý nghĩa diện tích vùng được tô đậm:\n\nDiện tích $S_1 = \\int_0^1 [v_A(t) - v_B(t)]\\,dt$ biểu thị **khoảng cách mà xe A bỏ xa xe B** (hiệu quãng đường $s_A(1) - s_B(1)$) tại thời điểm $t = 1$ phút."
+              }
+            ],
+            "finalAnswer": "Khoảng cách giữa hai xe sau một phút là $s_A(1)-s_B(1)$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Xe nào đi trước sau hai phút? Giải thích.",
-          "solution": "Xe đi trước sau 2 phút:**\n\nTrên khoảng $[1, 2]$, xe B chạy nhanh hơn nên rút ngắn khoảng cách được một lượng $S_2 = \\int_1^2 [v_B(t) - v_A(t)]\\,dt$. Quan sát trên lưới đồ thị:\n- Diện tích tô đậm trên $[0, 1]$ vào khoảng $4.3$ ô lưới.\n- Diện tích giữa hai đường trên $[1, 2]$ vào khoảng $3.0$–$3.5$ ô lưới (nhỏ hơn diện tích vùng tô đậm).\nDo $S_1 > S_2 \\implies s_A(2) - s_B(2) = S_1 - S_2 > 0$, nên sau 2 phút **xe A vẫn đi trước**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Theo dõi sự thay đổi khoảng cách",
+                "content": "Gọi khoảng cách A dẫn trước ở phút thứ nhất là $S_1$. Trong phút thứ hai, B chạy nhanh hơn nên rút ngắn khoảng cách một lượng $S_2=\\int_1^2(v_B-v_A)\\,dt$. Phải so sánh cả hai diện tích vì hiệu vận tốc chỉ cho biết khoảng cách đang tăng hay giảm."
+              },
+              {
+                "stepTitle": "Đọc hai vùng trên đồ thị",
+                "content": "Xe đi trước sau 2 phút:\n\nTrên khoảng $[1, 2]$, xe B chạy nhanh hơn nên rút ngắn khoảng cách được một lượng $S_2 = \\int_1^2 [v_B(t) - v_A(t)]\\,dt$. Quan sát trên lưới đồ thị:\n- Diện tích tô đậm trên $[0, 1]$ vào khoảng $4.3$ ô lưới.\n- Diện tích giữa hai đường trên $[1, 2]$ vào khoảng $3.0$–$3.5$ ô lưới (nhỏ hơn diện tích vùng tô đậm).\nDo $S_1 > S_2 \\implies s_A(2) - s_B(2) = S_1 - S_2 > 0$, nên sau 2 phút **xe A vẫn đi trước**."
+              }
+            ],
+            "finalAnswer": "Xe A vẫn dẫn trước ở phút thứ hai."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Ước lượng thời điểm mà hai xe lại đi song song (gặp lại nhau).",
-          "solution": "Ước lượng thời điểm hai xe lại đi song song:**\n\nHai xe đi ngang nhau lại khi quãng đường B bù thêm sau $t = 1$ bằng đúng khoảng cách A dẫn trước trên $[0, 1]$, tức $\\int_1^T [v_B(t) - v_A(t)]\\,dt = S_1$. Theo phần diện tích còn thiếu ($\\approx 1$ ô lưới với bề cao chênh lệch quanh $t = 2$ cỡ $1.1$ ô/cột, mỗi ô ngang rộng $0.25$ phút), thời điểm hai xe đi song song lại vào khoảng $t \\approx 2.2\\text{ phút}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đặt điều kiện gặp lại",
+                "content": "Hai xe ngang nhau khi hiệu vị trí trở về không. Sau phút thứ nhất, điều này đòi hỏi $\\int_1^t(v_B-v_A)\\,du=\\int_0^1(v_A-v_B)\\,du$. Giao điểm hai đồ thị vận tốc chỉ đánh dấu lúc vận tốc bằng nhau."
+              },
+              {
+                "stepTitle": "Ước lượng diện tích",
+                "content": "Ước lượng thời điểm hai xe lại đi song song:\n\nHai xe đi ngang nhau lại khi quãng đường B bù thêm sau $t = 1$ bằng đúng khoảng cách A dẫn trước trên $[0, 1]$, tức $\\int_1^T [v_B(t) - v_A(t)]\\,dt = S_1$. Theo phần diện tích còn thiếu ($\\approx 1$ ô lưới với bề cao chênh lệch quanh $t = 2$ cỡ $1.1$ ô/cột, mỗi ô ngang rộng $0.25$ phút), thời điểm hai xe đi song song lại vào khoảng $t \\approx 2.2\\text{ phút}$."
+              }
+            ],
+            "finalAnswer": "Khoảng $2.2$ phút sau khi xuất phát."
+          }
         }
       ]
     },
@@ -139,7 +359,35 @@
       "title": "Bài 4: Thể tích khối tròn xoay bằng phương pháp Đĩa (a–f)",
       "problem": "Tìm thể tích của khối tròn xoay thu được khi quay miền giới hạn bởi các đường cong cho trước quanh trục đã chỉ định:\n\n- **(a)** $y = x + 1$, $y = 0$, $x = 0$, $x = 2$; quay quanh trục $x$.\n- **(b)** $y = \\frac{1}{x}$, $y = 0$, $x = 1$, $x = 4$; quay quanh trục $x$.\n- **(c)** $y = \\sqrt{x - 1}$, $y = 0$, $x = 5$; quay quanh trục $x$.\n- **(d)** $y = e^x$, $y = 0$, $x = -1$, $x = 1$; quay quanh trục $x$.\n- **(e)** $x = 2\\sqrt{y}$, $x = 0$, $y = 9$; quay quanh trục $y$.\n- **(f)** $2x = y^2$, $x = 0$, $y = 4$; quay quanh trục $y$.",
       "hint": "Dùng phương pháp đĩa: quay quanh trục $x$ áp dụng $V = \\pi\\int_a^b [f(x)]^2\\,dx$; quay quanh trục $y$ biểu diễn $x = g(y)$ và áp dụng $V = \\pi\\int_c^d [g(y)]^2\\,dy$.",
-      "solution": "**(a)** Quay quanh trục $x$ với $x \\in [0, 2]$, bán kính đĩa $R(x) = x + 1$:\n$$V_a = \\pi\\int_0^2 (x+1)^2\\,dx = \\pi\\left[\\frac{(x+1)^3}{3}\\right]_0^2 = \\pi\\left(\\frac{27}{3} - \\frac{1}{3}\\right) = \\frac{26\\pi}{3}.$$\n\n**(b)** Quay quanh trục $x$ với $x \\in [1, 4]$, bán kính $R(x) = \\frac{1}{x}$:\n$$V_b = \\pi\\int_1^4 \\frac{1}{x^2}\\,dx = \\pi\\left[-\\frac{1}{x}\\right]_1^4 = \\pi\\left(-\\frac{1}{4} + 1\\right) = \\frac{3\\pi}{4}.$$\n\n**(c)** Giao với $y = 0$ tại $x = 1$, nên $x \\in [1, 5]$, bán kính $R(x) = \\sqrt{x - 1}$:\n$$V_c = \\pi\\int_1^5 (x - 1)\\,dx = \\pi\\left[\\frac{(x-1)^2}{2}\\right]_1^5 = 8\\pi.$$\n\n**(d)** Quay quanh trục $x$ với $x \\in [-1, 1]$, bán kính $R(x) = e^x$:\n$$V_d = \\pi\\int_{-1}^1 e^{2x}\\,dx = \\pi\\left[\\frac{e^{2x}}{2}\\right]_{-1}^{1} = \\frac{\\pi(e^2 - e^{-2})}{2}.$$\n\n**(e)** Quay quanh trục $y$ với $y \\in [0, 9]$, bán kính $R(y) = 2\\sqrt{y}$:\n$$V_e = \\pi\\int_0^9 (2\\sqrt{y})^2\\,dy = \\pi\\int_0^9 4y\\,dy = \\pi\\left[2y^2\\right]_0^9 = 162\\pi.$$\n\n**(f)** Đổi $x = \\frac{y^2}{2}$, quay quanh trục $y$ với $y \\in [0, 4]$:\n$$V_f = \\pi\\int_0^4 \\left(\\frac{y^2}{2}\\right)^2\\,dy = \\frac{\\pi}{4}\\int_0^4 y^4\\,dy = \\frac{\\pi}{4}\\cdot\\frac{4^5}{5} = \\frac{256\\pi}{5}.$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$\\frac{26\\pi}{3}$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$\\frac{3\\pi}{4}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$8\\pi$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$\\frac{\\pi(e^2 - e^{-2})}{2}$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$162\\pi$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$\\frac{256\\pi}{5}$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -154,37 +402,109 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$y = x + 1$, $y = 0$, $x = 0$, $x = 2$; quay quanh trục $x$.",
-          "solution": "Quay quanh trục $x$ với $x \\in [0, 2]$, bán kính đĩa $R(x) = x + 1$:\n$$V_a = \\pi\\int_0^2 (x+1)^2\\,dx = \\pi\\left[\\frac{(x+1)^3}{3}\\right]_0^2 = \\pi\\left(\\frac{27}{3} - \\frac{1}{3}\\right) = \\frac{26\\pi}{3}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn tiết diện vuông góc",
+                "content": "Lát dọc chạm trục quay $Ox$, nên khi quay được đĩa đặc có bán kính $R=x+1$. Diện tích đĩa là $\\pi(x+1)^2$. Đặt $u=x+1$ cho hai cận $1,3$ và nguyên hàm $u^3/3$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Quay quanh trục $x$ với $x \\in [0, 2]$, bán kính đĩa $R(x) = x + 1$:\n$$V_a = \\pi\\int_0^2 (x+1)^2\\,dx = \\pi\\left[\\frac{(x+1)^3}{3}\\right]_0^2 = \\pi\\left(\\frac{27}{3} - \\frac{1}{3}\\right) = \\frac{26\\pi}{3}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{26\\pi}{3}$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$y = \\frac{1}{x}$, $y = 0$, $x = 1$, $x = 4$; quay quanh trục $x$.",
-          "solution": "Quay quanh trục $x$ với $x \\in [1, 4]$, bán kính $R(x) = \\frac{1}{x}$:\n$$V_b = \\pi\\int_1^4 \\frac{1}{x^2}\\,dx = \\pi\\left[-\\frac{1}{x}\\right]_1^4 = \\pi\\left(-\\frac{1}{4} + 1\\right) = \\frac{3\\pi}{4}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định bán kính",
+                "content": "Lát cắt từ $0$ đến $1/x$ tạo đĩa đặc quanh $Ox$. Bình phương bán kính cho $x^{-2}$, vì vậy tích phân theo $x$ dùng nguyên hàm $-1/x$. Dấu trừ ở cận dưới cho đóng góp dương $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Quay quanh trục $x$ với $x \\in [1, 4]$, bán kính $R(x) = \\frac{1}{x}$:\n$$V_b = \\pi\\int_1^4 \\frac{1}{x^2}\\,dx = \\pi\\left[-\\frac{1}{x}\\right]_1^4 = \\pi\\left(-\\frac{1}{4} + 1\\right) = \\frac{3\\pi}{4}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{3\\pi}{4}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$y = \\sqrt{x - 1}$, $y = 0$, $x = 5$; quay quanh trục $x$.",
-          "solution": "Giao với $y = 0$ tại $x = 1$, nên $x \\in [1, 5]$, bán kính $R(x) = \\sqrt{x - 1}$:\n$$V_c = \\pi\\int_1^5 (x - 1)\\,dx = \\pi\\left[\\frac{(x-1)^2}{2}\\right]_1^5 = 8\\pi.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm cận trái",
+                "content": "Giải $\\sqrt{x-1}=0$ được $x=1$. Lát dọc chạm trục quay nên bán kính trong bằng $0$. Diện tích đĩa là $\\pi(\\sqrt{x-1})^2=\\pi(x-1)$. Khi $x$ từ $1$ đến $5$, $x-1$ tăng từ $0$ đến $4$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Giao với $y = 0$ tại $x = 1$, nên $x \\in [1, 5]$, bán kính $R(x) = \\sqrt{x - 1}$:\n$$V_c = \\pi\\int_1^5 (x - 1)\\,dx = \\pi\\left[\\frac{(x-1)^2}{2}\\right]_1^5 = 8\\pi.$$"
+              }
+            ],
+            "finalAnswer": "$8\\pi$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$y = e^x$, $y = 0$, $x = -1$, $x = 1$; quay quanh trục $x$.",
-          "solution": "Quay quanh trục $x$ với $x \\in [-1, 1]$, bán kính $R(x) = e^x$:\n$$V_d = \\pi\\int_{-1}^1 e^{2x}\\,dx = \\pi\\left[\\frac{e^{2x}}{2}\\right]_{-1}^{1} = \\frac{\\pi(e^2 - e^{-2})}{2}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Bình phương bán kính",
+                "content": "Vì quay quanh $Ox$ và miền chạm trục, tiết diện là đĩa bán kính $e^x$. Từ $e^xe^x=e^{2x}$ và $(e^{2x})'=2e^{2x}$ suy ra nguyên hàm của diện tích là $\\pi e^{2x}/2$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Quay quanh trục $x$ với $x \\in [-1, 1]$, bán kính $R(x) = e^x$:\n$$V_d = \\pi\\int_{-1}^1 e^{2x}\\,dx = \\pi\\left[\\frac{e^{2x}}{2}\\right]_{-1}^{1} = \\frac{\\pi(e^2 - e^{-2})}{2}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{\\pi(e^2 - e^{-2})}{2}$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$x = 2\\sqrt{y}$, $x = 0$, $y = 9$; quay quanh trục $y$.",
-          "solution": "Quay quanh trục $y$ với $y \\in [0, 9]$, bán kính $R(y) = 2\\sqrt{y}$:\n$$V_e = \\pi\\int_0^9 (2\\sqrt{y})^2\\,dy = \\pi\\int_0^9 4y\\,dy = \\pi\\left[2y^2\\right]_0^9 = 162\\pi.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đặt lát cắt theo trục đứng",
+                "content": "Trục quay là $Oy$, nên chọn lát ngang dày $dy$. Tại $x=0$ có $y=0$. Bán kính là độ dài từ trục đến $2\\sqrt y$, vì vậy diện tích bằng $\\pi(2\\sqrt y)^2=4\\pi y$. Cận trên $9$ cho $2\\cdot9^2=162$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Quay quanh trục $y$ với $y \\in [0, 9]$, bán kính $R(y) = 2\\sqrt{y}$:\n$$V_e = \\pi\\int_0^9 (2\\sqrt{y})^2\\,dy = \\pi\\int_0^9 4y\\,dy = \\pi\\left[2y^2\\right]_0^9 = 162\\pi.$$"
+              }
+            ],
+            "finalAnswer": "$162\\pi$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$2x = y^2$, $x = 0$, $y = 4$; quay quanh trục $y$.",
-          "solution": "Đổi $x = \\frac{y^2}{2}$, quay quanh trục $y$ với $y \\in [0, 4]$:\n$$V_f = \\pi\\int_0^4 \\left(\\frac{y^2}{2}\\right)^2\\,dy = \\frac{\\pi}{4}\\int_0^4 y^4\\,dy = \\frac{\\pi}{4}\\cdot\\frac{4^5}{5} = \\frac{256\\pi}{5}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giải theo bán kính",
+                "content": "Vì quay quanh $Oy$, viết $x=y^2/2$. Đường cong chạm trục tại $y=0$, nên mỗi đĩa có bán kính $y^2/2$ trên $[0,4]$. Bình phương cả hệ số $1/2$ cho diện tích $\\pi y^4/4$. Tại cận trên $4^5=1024$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Đổi $x = \\frac{y^2}{2}$, quay quanh trục $y$ với $y \\in [0, 4]$:\n$$V_f = \\pi\\int_0^4 \\left(\\frac{y^2}{2}\\right)^2\\,dy = \\frac{\\pi}{4}\\int_0^4 y^4\\,dy = \\frac{\\pi}{4}\\cdot\\frac{4^5}{5} = \\frac{256\\pi}{5}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{256\\pi}{5}$"
+          }
         }
       ]
     },
@@ -195,7 +515,35 @@
       "title": "Bài 5: Thể tích khối tròn xoay bằng phương pháp Vỏ trụ quanh trục y (a–f)",
       "problem": "Dùng phương pháp vỏ trụ để tìm thể tích của khối được tạo bởi phép quay miền giới hạn bởi các đường cong cho trước quanh trục $y$:\n\n- **(a)** $y = \\sqrt{x}$, $y = 0$, $x = 4$\n- **(b)** $y = x^3$, $y = 0$, $x = 1$, $x = 2$\n- **(c)** $y = \\frac{1}{x}$, $y = 0$, $x = 1$, $x = 4$\n- **(d)** $y = e^{-x^2}$, $y = 0$, $x = 0$, $x = 1$\n- **(e)** $y = \\sqrt{5 + x^2}$, $y = 0$, $x = 0$, $x = 2$\n- **(f)** $y = 4x - x^2$, $y = x$",
       "hint": "Với trục quay $Oy$ ($x \\ge 0$), mỗi vỏ trụ có bán kính $r = x$, chiều cao $h(x) = y_{\\text{trên}} - y_{\\text{dưới}}$, độ dày $dx$, nên $V = \\int_a^b 2\\pi x\\,h(x)\\,dx$. Ở (d), (e) đổi biến $u = -x^2$ hoặc $u = 5 + x^2$.",
-      "solution": "**(a)** Cận $x \\in [0, 4]$:\n$$V_a = \\int_0^4 2\\pi x\\sqrt{x}\\,dx = 2\\pi\\int_0^4 x^{3/2}\\,dx = 2\\pi\\left[\\frac{2}{5}x^{5/2}\\right]_0^4 = \\frac{4\\pi}{5}\\cdot 32 = \\frac{128\\pi}{5}.$$\n\n**(b)** Cận $x \\in [1, 2]$:\n$$V_b = \\int_1^2 2\\pi x \\cdot x^3\\,dx = 2\\pi\\left[\\frac{x^5}{5}\\right]_1^2 = \\frac{2\\pi(32 - 1)}{5} = \\frac{62\\pi}{5}.$$\n\n**(c)** Cận $x \\in [1, 4]$:\n$$V_c = \\int_1^4 2\\pi x \\cdot \\frac{1}{x}\\,dx = \\int_1^4 2\\pi\\,dx = 6\\pi.$$\n\n**(d)** Đặt $u = -x^2 \\implies du = -2x\\,dx$:\n$$V_d = \\int_0^1 2\\pi x e^{-x^2}\\,dx = \\pi\\int_0^{-1} (-e^u)\\,du = \\pi\\left(1 - e^{-1}\\right).$$\n\n**(e)** Đặt $u = 5 + x^2 \\implies du = 2x\\,dx$:\n$$V_e = \\int_0^2 2\\pi x\\sqrt{5 + x^2}\\,dx = \\pi\\int_5^9 \\sqrt{u}\\,du = \\pi\\left[\\frac{2}{3}u^{3/2}\\right]_5^9 = \\frac{2\\pi(27 - 5\\sqrt{5})}{3}.$$\n\n**(f)** Giao điểm: $4x - x^2 = x \\iff x = 0$ hoặc $x = 3$. Chiều cao $h(x) = (4x - x^2) - x = 3x - x^2$:\n$$V_f = \\int_0^3 2\\pi x(3x - x^2)\\,dx = 2\\pi\\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = 2\\pi\\left(27 - \\frac{81}{4}\\right) = \\frac{27\\pi}{2}.$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$\\frac{128\\pi}{5}$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$\\frac{62\\pi}{5}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$6\\pi$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$\\pi\\left(1 - e^{-1}\\right)$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$\\frac{2\\pi(27 - 5\\sqrt{5})}{3}$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$\\frac{27\\pi}{2}$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -210,37 +558,109 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$y = \\sqrt{x}$, $y = 0$, $x = 4$",
-          "solution": "Cận $x \\in [0, 4]$:\n$$V_a = \\int_0^4 2\\pi x\\sqrt{x}\\,dx = 2\\pi\\int_0^4 x^{3/2}\\,dx = 2\\pi\\left[\\frac{2}{5}x^{5/2}\\right]_0^4 = \\frac{4\\pi}{5}\\cdot 32 = \\frac{128\\pi}{5}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định vỏ trụ",
+                "content": "Quay dải đứng quanh $Oy$ cho chu vi $2\\pi x$ và chiều cao $\\sqrt x$. Giao với trục hoành tại $x=0$. Nhân bán kính với chiều cao được $x^{3/2}$, có nguyên hàm $2x^{5/2}/5$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Cận $x \\in [0, 4]$:\n$$V_a = \\int_0^4 2\\pi x\\sqrt{x}\\,dx = 2\\pi\\int_0^4 x^{3/2}\\,dx = 2\\pi\\left[\\frac{2}{5}x^{5/2}\\right]_0^4 = \\frac{4\\pi}{5}\\cdot 32 = \\frac{128\\pi}{5}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{128\\pi}{5}$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$y = x^3$, $y = 0$, $x = 1$, $x = 2$",
-          "solution": "Cận $x \\in [1, 2]$:\n$$V_b = \\int_1^2 2\\pi x \\cdot x^3\\,dx = 2\\pi\\left[\\frac{x^5}{5}\\right]_1^2 = \\frac{2\\pi(32 - 1)}{5} = \\frac{62\\pi}{5}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định chiều cao",
+                "content": "Trên $[1,2]$ đồ thị $x^3$ ở trên trục hoành. Vỏ trụ có bán kính $x$ và chiều cao $x^3$, nên tích hai đại lượng là $x^4$. Sau khi lấy nguyên hàm, hiệu lũy thừa ở hai cận là $2^5-1^5=31$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Cận $x \\in [1, 2]$:\n$$V_b = \\int_1^2 2\\pi x \\cdot x^3\\,dx = 2\\pi\\left[\\frac{x^5}{5}\\right]_1^2 = \\frac{2\\pi(32 - 1)}{5} = \\frac{62\\pi}{5}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{62\\pi}{5}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$y = \\frac{1}{x}$, $y = 0$, $x = 1$, $x = 4$",
-          "solution": "Cận $x \\in [1, 4]$:\n$$V_c = \\int_1^4 2\\pi x \\cdot \\frac{1}{x}\\,dx = \\int_1^4 2\\pi\\,dx = 6\\pi.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Nhận ra tích không đổi",
+                "content": "Dải đứng cách $Oy$ một khoảng $x$ và có chiều cao $1/x$. Vì $x\\ge1$, hai thừa số triệt tiêu. Mỗi đơn vị bề dày đóng góp $2\\pi$, còn tổng bề dày là $4-1=3$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Cận $x \\in [1, 4]$:\n$$V_c = \\int_1^4 2\\pi x \\cdot \\frac{1}{x}\\,dx = \\int_1^4 2\\pi\\,dx = 6\\pi.$$"
+              }
+            ],
+            "finalAnswer": "$6\\pi$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$y = e^{-x^2}$, $y = 0$, $x = 0$, $x = 1$",
-          "solution": "Đặt $u = -x^2 \\implies du = -2x\\,dx$:\n$$V_d = \\int_0^1 2\\pi x e^{-x^2}\\,dx = \\pi\\int_0^{-1} (-e^u)\\,du = \\pi\\left(1 - e^{-1}\\right).$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Ghép bán kính với vi phân",
+                "content": "Chu vi $2\\pi x$ nhân chiều cao $e^{-x^2}$ cho tích chứa $2x\\,dx$. Chọn $u=-x^2$ vì $du=-2x\\,dx$. Khi $x$ đi từ $0$ đến $1$, $u$ đi từ $0$ đến $-1$, nên đảo cận khử dấu trừ."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Đặt $u = -x^2 \\implies du = -2x\\,dx$:\n$$V_d = \\int_0^1 2\\pi x e^{-x^2}\\,dx = \\pi\\int_0^{-1} (-e^u)\\,du = \\pi\\left(1 - e^{-1}\\right).$$"
+              }
+            ],
+            "finalAnswer": "$\\pi\\left(1 - e^{-1}\\right)$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$y = \\sqrt{5 + x^2}$, $y = 0$, $x = 0$, $x = 2$",
-          "solution": "Đặt $u = 5 + x^2 \\implies du = 2x\\,dx$:\n$$V_e = \\int_0^2 2\\pi x\\sqrt{5 + x^2}\\,dx = \\pi\\int_5^9 \\sqrt{u}\\,du = \\pi\\left[\\frac{2}{3}u^{3/2}\\right]_5^9 = \\frac{2\\pi(27 - 5\\sqrt{5})}{3}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tận dụng thừa số bán kính",
+                "content": "Vỏ trụ có chu vi $2\\pi x$ và chiều cao $\\sqrt{5+x^2}$. Chọn $u=5+x^2$ để $du=2x\\,dx$, còn lại $\\pi\\sqrt u\\,du$. Hai cận mới là $5,9$ và $9^{3/2}=27$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Đặt $u = 5 + x^2 \\implies du = 2x\\,dx$:\n$$V_e = \\int_0^2 2\\pi x\\sqrt{5 + x^2}\\,dx = \\pi\\int_5^9 \\sqrt{u}\\,du = \\pi\\left[\\frac{2}{3}u^{3/2}\\right]_5^9 = \\frac{2\\pi(27 - 5\\sqrt{5})}{3}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{2\\pi(27 - 5\\sqrt{5})}{3}$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$y = 4x - x^2$, $y = x$",
-          "solution": "Giao điểm: $4x - x^2 = x \\iff x = 0$ hoặc $x = 3$. Chiều cao $h(x) = (4x - x^2) - x = 3x - x^2$:\n$$V_f = \\int_0^3 2\\pi x(3x - x^2)\\,dx = 2\\pi\\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = 2\\pi\\left(27 - \\frac{81}{4}\\right) = \\frac{27\\pi}{2}.$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm chiều cao giữa hai đường",
+                "content": "Hiệu $(4x-x^2)-x=x(3-x)$ bằng không ở $0,3$ và dương ở giữa. Do đó vỏ trụ có chiều cao $3x-x^2$. Nhân thêm bán kính $x$ được $3x^2-x^3$, có nguyên hàm $x^3-x^4/4$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Giao điểm: $4x - x^2 = x \\iff x = 0$ hoặc $x = 3$. Chiều cao $h(x) = (4x - x^2) - x = 3x - x^2$:\n$$V_f = \\int_0^3 2\\pi x(3x - x^2)\\,dx = 2\\pi\\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = 2\\pi\\left(27 - \\frac{81}{4}\\right) = \\frac{27\\pi}{2}.$$"
+              }
+            ],
+            "finalAnswer": "$\\frac{27\\pi}{2}$"
+          }
         }
       ]
     },
@@ -251,7 +671,23 @@
       "title": "Bài 6: Công nâng một đầu sợi xích dài 10 m trên mặt đất lên cao 6 m",
       "problem": "Một sợi xích dài $10\\text{ m}$ và có khối lượng $80\\text{ kg}$ nằm trên mặt đất. Hỏi cần bao nhiêu công để nâng một đầu của xích lên độ cao $6\\text{ m}$? (Lấy $g = 9.8\\text{ m/s}^2$).",
       "hint": "Chỉ có đoạn $6\\text{ m}$ đầu tiên của xích được nhấc khỏi mặt đất ($4\\text{ m}$ còn lại vẫn nằm yên). Mật độ khối lượng dài là $\\rho = 8\\text{ kg/m}$; phần tử ở vị trí $y \\in [0, 6]$ cách đầu nâng được nhấc lên độ cao $6 - y$.",
-      "solution": "**Bước 1: Xác định mật độ dài và chuyển động từng phần tử**\n\n- Khối lượng riêng theo chiều dài: $\\rho = \\frac{80}{10} = 8\\text{ kg/m}$.\n- Xét phần tử xích dài $dy$ cách đầu được nâng một đoạn $y \\in [0, 6]$ (theo dọc sợi xích). Khi nhấc đầu xích lên cao $6\\text{ m}$, phần tử này được nâng lên độ cao $(6 - y)\\text{ m}$; còn đoạn $y \\in [6, 10]$ vẫn nằm yên trên mặt đất.\n\n**Bước 2: Lập và tính tích phân công**\n\n- Trọng lượng phần tử: $dF = 8g\\,dy = 78.4\\,dy\\text{ (N)}$.\n$$W = \\int_0^6 78.4(6 - y)\\,dy = 78.4\\left[6y - \\frac{y^2}{2}\\right]_0^6 = 78.4 \\times 18 = 1411.2\\text{ J}.$$\n\n**Đáp số:** $1411.2\\text{ J}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn phần xích thực sự được nâng",
+            "content": "Khi đầu xích cao $6$ m, chỉ $6$ m xích rời mặt đất. Các đoạn này có độ cao cuối từ $0$ đến $6$ m, trong khi $4$ m còn lại không đổi độ cao. Vì thế không thể nhân trọng lượng cả sợi với $6$."
+          },
+          {
+            "stepTitle": "Xác định mật độ dài và chuyển động từng phần tử",
+            "content": "- Khối lượng riêng theo chiều dài: $\\rho = \\frac{80}{10} = 8\\text{ kg/m}$.\n- Xét phần tử xích dài $dy$ cách đầu được nâng một đoạn $y \\in [0, 6]$ (theo dọc sợi xích). Khi nhấc đầu xích lên cao $6\\text{ m}$, phần tử này được nâng lên độ cao $(6 - y)\\text{ m}$; còn đoạn $y \\in [6, 10]$ vẫn nằm yên trên mặt đất."
+          },
+          {
+            "stepTitle": "Lập và tính tích phân công",
+            "content": "- Trọng lượng phần tử: $dF = 8g\\,dy = 78.4\\,dy\\text{ (N)}$.\n$$W = \\int_0^6 78.4(6 - y)\\,dy = 78.4\\left[6y - \\frac{y^2}{2}\\right]_0^6 = 78.4 \\times 18 = 1411.2\\text{ J}.$$\n\n**Đáp số:** $1411.2\\text{ J}$."
+          }
+        ],
+        "finalAnswer": "$1411.2\\,\\mathrm J$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -268,7 +704,27 @@
       "title": "Bài 7: Công gập đôi sợi xích dài 10 ft treo từ trần nhà",
       "problem": "Một sợi xích dài $10\\text{ ft}$ nặng $25\\text{ lb}$ treo từ trần nhà. Tính công để nâng đầu dưới của sợi xích lên ngang bằng với đầu trên.",
       "hint": "Nửa trên của sợi xích ($y \\in [0, 5]$ tính từ trần) giữ nguyên vị trí. Chỉ nửa dưới ($y \\in [5, 10]$) bị lật ngược lên: phần tử ở khoảng cách $y$ được kéo lên thêm một quãng đường bằng $2y - 10$.",
-      "solution": "**Bước 1: Thiết lập hệ tọa độ**\n\n- Chọn gốc $y = 0$ tại trần nhà, trục $y$ hướng xuống dưới ($0 \\le y \\le 10$).\n- Trọng lượng riêng theo chiều dài: $\\gamma = \\frac{25}{10} = 2.5\\text{ lb/ft}$.\n\n**Bước 2: Xác định quãng đường nâng của nửa dưới**\n\n- Nửa trên ($0 \\le y \\le 5$) đứng yên.\n- Phần tử ở độ sâu $y \\in [5, 10]$ khi nâng đầu dưới lên chạm trần nhà sẽ kết thúc tại độ sâu $10 - y$.\n- Quãng đường phần tử đó di chuyển lên trên là $d(y) = y - (10 - y) = 2(y - 5)\\text{ ft}$.\n\n**Bước 3: Tính tích phân công**\n\n$$W = \\int_5^{10} 2.5 \\cdot 2(y - 5)\\,dy = 5\\int_5^{10} (y - 5)\\,dy = 5\\left[\\frac{(y - 5)^2}{2}\\right]_5^{10} = 5 \\cdot \\frac{25}{2} = 62.5\\text{ ft-lb}.$$\n\n**Đáp số:** $62.5\\text{ ft-lb}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xét phần đổi độ cao",
+            "content": "Sau khi gập, hai nhánh dài $5$ ft. Phần ban đầu ở độ sâu $y\\in[5,10]$ chuyển đến độ sâu $10-y$ nên được nâng $y-(10-y)=2y-10$. Nửa trên giữ nguyên. Đơn vị lb ở đề là trọng lượng nên không nhân thêm gia tốc trọng trường."
+          },
+          {
+            "stepTitle": "Thiết lập hệ tọa độ",
+            "content": "- Chọn gốc $y = 0$ tại trần nhà, trục $y$ hướng xuống dưới ($0 \\le y \\le 10$).\n- Trọng lượng riêng theo chiều dài: $\\gamma = \\frac{25}{10} = 2.5\\text{ lb/ft}$."
+          },
+          {
+            "stepTitle": "Xác định quãng đường nâng của nửa dưới",
+            "content": "- Nửa trên ($0 \\le y \\le 5$) đứng yên.\n- Phần tử ở độ sâu $y \\in [5, 10]$ khi nâng đầu dưới lên chạm trần nhà sẽ kết thúc tại độ sâu $10 - y$.\n- Quãng đường phần tử đó di chuyển lên trên là $d(y) = y - (10 - y) = 2(y - 5)\\text{ ft}$."
+          },
+          {
+            "stepTitle": "Tính tích phân công",
+            "content": "$$W = \\int_5^{10} 2.5 \\cdot 2(y - 5)\\,dy = 5\\int_5^{10} (y - 5)\\,dy = 5\\left[\\frac{(y - 5)^2}{2}\\right]_5^{10} = 5 \\cdot \\frac{25}{2} = 62.5\\text{ ft-lb}.$$\n\n**Đáp số:** $62.5\\text{ ft-lb}$."
+          }
+        ],
+        "finalAnswer": "$62.5\\,\\mathrm{ft\\cdot lb}$"
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -286,7 +742,23 @@
       "title": "Bài 8: Công đưa tên lửa mô hình tiêu hao nhiên liệu lên cao 20 m",
       "problem": "Một tên lửa mô hình $0.4\\text{ kg}$ được nạp $0.75\\text{ kg}$ nhiên liệu. Sau khi phóng, tên lửa bay lên với tốc độ $4\\text{ m/s}$ nhưng nhiên liệu tiêu hao với tốc độ $0.15\\text{ kg/s}$. Tính công sinh ra để đưa tên lửa lên cao $20\\text{ m}$ (lấy $g = 9.8\\text{ m/s}^2$).",
       "hint": "Biểu diễn thời gian bay theo độ cao $y$: $t = \\frac{y}{4}$, từ đó tìm khối lượng tổng $m(y)$ tại độ cao $y \\in [0, 20]$ và tích phân $W = \\int_0^{20} m(y)g\\,dy$.",
-      "solution": "**Bước 1: Biểu diễn khối lượng tên lửa theo độ cao $y$**\n\n- Tại độ cao $y\\text{ (m)}$ ($0 \\le y \\le 20$), thời gian bay là $t = \\frac{y}{4}\\text{ (s)}$.\n- Sau $t = \\frac{20}{4} = 5\\text{ s}$, lượng nhiên liệu tiêu hao là $0.15 \\times 5 = 0.75\\text{ kg}$ (hết sạch nhiên liệu đúng lúc đạt độ cao $20\\text{ m}$).\n- Khối lượng tổng tại độ cao $y$:\n  $$m(y) = 0.4 + \\left(0.75 - 0.15\\cdot\\frac{y}{4}\\right) = 1.15 - 0.0375y\\text{ (kg)}.$$\n\n**Bước 2: Tính công nâng vật có trọng lượng biến thiên**\n\n$$W = \\int_0^{20} m(y)g\\,dy = 9.8\\int_0^{20} (1.15 - 0.0375y)\\,dy$$\n$$= 9.8\\left[1.15y - 0.01875y^2\\right]_0^{20} = 9.8(23 - 7.5) = 9.8 \\times 15.5 = 151.9\\text{ J}.$$\n\n**Đáp số:** $151.9\\text{ J}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Kiểm tra thời điểm hết nhiên liệu",
+            "content": "Thời gian lên cao $20$ m là $20/4=5$ s, đúng bằng thời gian cháy hết $0.75/0.15=5$ s. Vì vậy chỉ cần một biểu thức khối lượng trên cả quãng đường. Tốc độ không đổi nên công nâng chống trọng lực được tính bằng $dW=m(y)g\\,dy$."
+          },
+          {
+            "stepTitle": "Biểu diễn khối lượng tên lửa theo độ cao $y$",
+            "content": "- Tại độ cao $y\\text{ (m)}$ ($0 \\le y \\le 20$), thời gian bay là $t = \\frac{y}{4}\\text{ (s)}$.\n- Sau $t = \\frac{20}{4} = 5\\text{ s}$, lượng nhiên liệu tiêu hao là $0.15 \\times 5 = 0.75\\text{ kg}$ (hết sạch nhiên liệu đúng lúc đạt độ cao $20\\text{ m}$).\n- Khối lượng tổng tại độ cao $y$:\n  $$m(y) = 0.4 + \\left(0.75 - 0.15\\cdot\\frac{y}{4}\\right) = 1.15 - 0.0375y\\text{ (kg)}.$$"
+          },
+          {
+            "stepTitle": "Tính công nâng vật có trọng lượng biến thiên",
+            "content": "$$W = \\int_0^{20} m(y)g\\,dy = 9.8\\int_0^{20} (1.15 - 0.0375y)\\,dy$$\n$$= 9.8\\left[1.15y - 0.01875y^2\\right]_0^{20} = 9.8(23 - 7.5) = 9.8 \\times 15.5 = 151.9\\text{ J}.$$\n\n**Đáp số:** $151.9\\text{ J}$."
+          }
+        ],
+        "finalAnswer": "$151.9\\,\\mathrm J$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -303,7 +775,31 @@
       "title": "Bài 9: Công kéo gầu nước rò rỉ bằng sợi dây có khối lượng",
       "problem": "Một gầu nước $10\\text{ kg}$ bị rò rỉ được kéo từ mặt đất lên độ cao $12\\text{ m}$ với vận tốc không đổi nhờ một sợi dây có khối lượng $0.8\\text{ kg/m}$. Ban đầu gầu chứa $36\\text{ kg}$ nước, nhưng nước rò rỉ với tốc độ không đổi và chảy hết đúng lúc gầu lên tới $12\\text{ m}$. Tính công đã thực hiện (lấy $g = 9.8\\text{ m/s}^2$).",
       "hint": "Cộng 3 thành phần công: nâng gầu rỗng $10\\text{ kg}$, nâng lượng nước rò rỉ tuyến tính $m_{\\text{nước}}(y) = 36(1 - y/12)$ trên $y \\in [0, 12]$, và kéo sợi dây dài $12\\text{ m}$ nặng $0.8\\text{ kg/m}$.",
-      "solution": "**Bước 1: Công nâng vỏ gầu ($10\\text{ kg}$)**\n\n$$W_{\\text{gầu}} = 10 \\times 9.8 \\times 12 = 1176\\text{ J}.$$\n\n**Bước 2: Công nâng lượng nước bị rò rỉ đều**\n\nTại độ cao $y \\in [0, 12]$ tính từ mặt đất, khối lượng nước còn lại là $m_{\\text{nước}}(y) = 36\\left(1 - \\frac{y}{12}\\right) = 36 - 3y\\text{ (kg)}$:\n$$W_{\\text{nước}} = \\int_0^{12} 9.8(36 - 3y)\\,dy = 9.8\\left[36y - \\frac{3y^2}{2}\\right]_0^{12} = 9.8(432 - 216) = 2116.8\\text{ J}.$$\n\n**Bước 3: Công kéo sợi dây dài $12\\text{ m}$**\n\nĐoạn dây dài $dx$ ở độ sâu $x \\in [0, 12]$ dưới điểm kéo được kéo lên quãng đường $x$:\n$$W_{\\text{dây}} = \\int_0^{12} 0.8 \\times 9.8\\,x\\,dx = 7.84\\left[\\frac{x^2}{2}\\right]_0^{12} = 7.84 \\times 72 = 564.48\\text{ J}.$$\n\n**Bước 4: Tổng công đã thực hiện**\n\n$$W = 1176 + 2116.8 + 564.48 = 3857.28\\text{ J}.$$\n\n**Đáp số:** $3857.28\\text{ J}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tách tải trọng thay đổi",
+            "content": "Sau khi nâng $y$ mét, phần thời gian đã qua bằng $y/12$ do vận tốc không đổi. Khối lượng nước còn $36(1-y/12)$ kg và dây còn treo dài $12-y$ m. Do đó lực nâng là $9.8[10+36-3y+0.8(12-y)]$ N. Tính tuyến tính cho phép tách thành ba tích phân."
+          },
+          {
+            "stepTitle": "Công nâng vỏ gầu ($10\\text{ kg}$",
+            "content": "$$W_{\\text{gầu}} = 10 \\times 9.8 \\times 12 = 1176\\text{ J}.$$"
+          },
+          {
+            "stepTitle": "Công nâng lượng nước bị rò rỉ đều",
+            "content": "Tại độ cao $y \\in [0, 12]$ tính từ mặt đất, khối lượng nước còn lại là $m_{\\text{nước}}(y) = 36\\left(1 - \\frac{y}{12}\\right) = 36 - 3y\\text{ (kg)}$:\n$$W_{\\text{nước}} = \\int_0^{12} 9.8(36 - 3y)\\,dy = 9.8\\left[36y - \\frac{3y^2}{2}\\right]_0^{12} = 9.8(432 - 216) = 2116.8\\text{ J}.$$"
+          },
+          {
+            "stepTitle": "Công kéo sợi dây dài $12\\text{ m}$",
+            "content": "Đoạn dây dài $dx$ ở độ sâu $x \\in [0, 12]$ dưới điểm kéo được kéo lên quãng đường $x$:\n$$W_{\\text{dây}} = \\int_0^{12} 0.8 \\times 9.8\\,x\\,dx = 7.84\\left[\\frac{x^2}{2}\\right]_0^{12} = 7.84 \\times 72 = 564.48\\text{ J}.$$"
+          },
+          {
+            "stepTitle": "Tổng công đã thực hiện",
+            "content": "$$W = 1176 + 2116.8 + 564.48 = 3857.28\\text{ J}.$$\n\n**Đáp số:** $3857.28\\text{ J}$."
+          }
+        ],
+        "finalAnswer": "$3857.28\\,\\mathrm J$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -320,7 +816,23 @@
       "title": "Bài 10: Công bơm toàn bộ nước ra khỏi bể bơi tròn",
       "problem": "Một bể bơi tròn có đường kính $24\\text{ ft}$, thành cao $5\\text{ ft}$, mực nước sâu $4\\text{ ft}$. Hỏi cần bao nhiêu công để bơm toàn bộ nước ra ngoài mép bể? (Cho biết nước nặng $62.5\\text{ lb/ft}^3$).",
       "hint": "Cắt khối nước thành các lớp đĩa nằm ngang bán kính $r = 12\\text{ ft}$, độ dày $dy$. Đặt $y \\in [0, 4]$ tính từ đáy bể, mỗi lát nước cần bơm lên quãng đường $(5 - y)\\text{ ft}$ để ra tới mép bể.",
-      "solution": "**Bước 1: Thiết lập lát cắt nước nằm ngang**\n\n- Bán kính đáy bể: $r = \\frac{24}{2} = 12\\text{ ft}$.\n- Chọn gốc $y = 0$ tại đáy bể, hướng thẳng đứng lên trên (mặt nước ở $y = 4$, mép bể ở $y = 5$).\n- Lát nước dày $dy$ ở độ cao $y \\in [0, 4]$ có thể tích $dV = \\pi (12)^2\\,dy = 144\\pi\\,dy\\text{ (ft}^3\\text{)}$.\n- Trọng lượng lát nước: $dF = 62.5 \\times 144\\pi\\,dy = 9000\\pi\\,dy\\text{ (lb)}$.\n\n**Bước 2: Tích phân công bơm ra mép bể**\n\nQuãng đường nâng lát nước ở độ cao $y$ tới mép $y = 5$ là $5 - y$:\n$$W = \\int_0^4 9000\\pi(5 - y)\\,dy = 9000\\pi\\left[5y - \\frac{y^2}{2}\\right]_0^4 = 9000\\pi(20 - 8) = 108000\\pi\\text{ ft-lb}.$$\n\n**Đáp số:** $108000\\pi\\text{ ft-lb}$ ($\\approx 3.393 \\times 10^5\\text{ ft-lb}$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Phân biệt cận với mép bể",
+            "content": "Nước chỉ chiếm độ cao từ $0$ đến $4$ ft tính từ đáy, nhưng mỗi lát phải lên tới độ cao $5$ ft. Do đó khoảng nâng của lát cao $y$ là $5-y$. Trọng lượng riêng đã cho theo thể tích nên chỉ cần nhân với thể tích lát và khoảng nâng."
+          },
+          {
+            "stepTitle": "Thiết lập lát cắt nước nằm ngang",
+            "content": "- Bán kính đáy bể: $r = \\frac{24}{2} = 12\\text{ ft}$.\n- Chọn gốc $y = 0$ tại đáy bể, hướng thẳng đứng lên trên (mặt nước ở $y = 4$, mép bể ở $y = 5$).\n- Lát nước dày $dy$ ở độ cao $y \\in [0, 4]$ có thể tích $dV = \\pi (12)^2\\,dy = 144\\pi\\,dy\\text{ (ft}^3\\text{)}$.\n- Trọng lượng lát nước: $dF = 62.5 \\times 144\\pi\\,dy = 9000\\pi\\,dy\\text{ (lb)}$."
+          },
+          {
+            "stepTitle": "Tích phân công bơm ra mép bể",
+            "content": "Quãng đường nâng lát nước ở độ cao $y$ tới mép $y = 5$ là $5 - y$:\n$$W = \\int_0^4 9000\\pi(5 - y)\\,dy = 9000\\pi\\left[5y - \\frac{y^2}{2}\\right]_0^4 = 9000\\pi(20 - 8) = 108000\\pi\\text{ ft-lb}.$$\n\n**Đáp số:** $108000\\pi\\text{ ft-lb}$ ($\\approx 3.393 \\times 10^5\\text{ ft-lb}$)."
+          }
+        ],
+        "finalAnswer": "$108000\\pi\\,\\mathrm{ft\\cdot lb}$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -337,7 +849,23 @@
       "title": "Bài 11: Công bơm một nửa lượng nước trong bể cá hình hộp",
       "problem": "Một bể cá có kích thước $2\\text{ m} \\times 1\\text{ m} \\times 1\\text{ m}$ chứa đầy nước. Tính công cần thiết để bơm một nửa lượng nước trong bể ra ngoài (cho biết khối lượng riêng của nước là $1000\\text{ kg/m}^3$, lấy $g = 9.8\\text{ m/s}^2$).",
       "hint": "Nửa lượng nước được bơm là lớp nước ở nửa trên của bể ($y \\in [0, 0.5]$ tính từ miệng bể xuống). Diện tích mỗi lát cắt ngang là $2 \\times 1 = 2\\text{ m}^2$.",
-      "solution": "**Bước 1: Xác định phần nước cần bơm và tọa độ**\n\n- Bể cao $1\\text{ m}$ chứa đầy nước; bơm một nửa lượng nước ra ngoài miệng bể nghĩa là bơm lớp nước ở độ sâu $y \\in [0, 0.5]\\text{ (m)}$ tính từ mép trên xuống.\n- Diện tích lát cắt ngang: $A = 2 \\times 1 = 2\\text{ m}^2 \\implies dV = 2\\,dy\\text{ (m}^3\\text{)}$.\n- Trọng lượng lát nước: $dF = \\rho g\\,dV = 1000 \\times 9.8 \\times 2\\,dy = 19600\\,dy\\text{ (N)}$.\n\n**Bước 2: Tính tích phân công**\n\n$$W = \\int_0^{0.5} 19600\\,y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^{0.5} = 19600 \\times 0.125 = 2450\\text{ J}.$$\n\n**Đáp số:** $2450\\text{ J}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn nửa nước cần bơm",
+            "content": "Tiết diện ngang không đổi nên bơm nửa thể tích làm mực nước hạ $0.5$ m. Các lớp phía trên đi qua mép bể sau quãng đường từ $0$ đến $0.5$ m. Mỗi mét chiều dày có trọng lượng $1000\\cdot9.8\\cdot2=19600$ N."
+          },
+          {
+            "stepTitle": "Xác định phần nước cần bơm và tọa độ",
+            "content": "- Bể cao $1\\text{ m}$ chứa đầy nước; bơm một nửa lượng nước ra ngoài miệng bể nghĩa là bơm lớp nước ở độ sâu $y \\in [0, 0.5]\\text{ (m)}$ tính từ mép trên xuống.\n- Diện tích lát cắt ngang: $A = 2 \\times 1 = 2\\text{ m}^2 \\implies dV = 2\\,dy\\text{ (m}^3\\text{)}$.\n- Trọng lượng lát nước: $dF = \\rho g\\,dV = 1000 \\times 9.8 \\times 2\\,dy = 19600\\,dy\\text{ (N)}$."
+          },
+          {
+            "stepTitle": "Tính tích phân công",
+            "content": "$$W = \\int_0^{0.5} 19600\\,y\\,dy = 19600\\left[\\frac{y^2}{2}\\right]_0^{0.5} = 19600 \\times 0.125 = 2450\\text{ J}.$$\n\n**Đáp số:** $2450\\text{ J}$."
+          }
+        ],
+        "finalAnswer": "$2450\\,\\mathrm J$"
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -354,7 +882,19 @@
       "title": "Bài 12: Chứng minh tính chất phân đoạn của giá trị trung bình hàm số",
       "problem": "Chứng minh rằng với $a < c < b$ (hàm $f$ khả tích trên $[a, b]$), ta có:\n$$f_{\\text{avg}}[a, b] = \\frac{c - a}{b - a} f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a} f_{\\text{avg}}[c, b].$$",
       "hint": "Áp dụng tính chất cộng tính của tích phân $\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$ và thay từng tích phân bằng độ dài đoạn nhân với $f_{\\text{avg}}$.",
-      "solution": "**Chứng minh:**\n\nTheo định nghĩa giá trị trung bình $f_{\\text{avg}}[u, v] = \\frac{1}{v - u}\\int_u^v f(x)\\,dx$ và tính chất cộng tính trên $[a, b] = [a, c] \\cup [c, b]$:\n\n$$f_{\\text{avg}}[a, b] = \\frac{1}{b - a}\\int_a^b f(x)\\,dx = \\frac{1}{b - a}\\left(\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx\\right).$$\n\nBiến đổi hai tích phân thành giá trị trung bình trên từng đoạn con:\n- $\\int_a^c f(x)\\,dx = (c - a)\\,f_{\\text{avg}}[a, c]$\n- $\\int_c^b f(x)\\,dx = (b - c)\\,f_{\\text{avg}}[c, b]$\n\nThay vào biểu thức trên ta thu được điều phải chứng minh:\n$$f_{\\text{avg}}[a, b] = \\frac{c - a}{b - a}\\,f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a}\\,f_{\\text{avg}}[c, b].\\quad\\square$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xác định trọng số",
+            "content": "Giá trị trung bình bằng tích phân chia độ dài. Muốn cộng hai đoạn, trước hết nhân từng trung bình với độ dài tương ứng để khôi phục tích phân. Sau khi cộng mới chia cho $b-a$. Hai trọng số cộng lại bằng $[(c-a)+(b-c)]/(b-a)=1$."
+          },
+          {
+            "stepTitle": "Tách tích phân tại điểm chung",
+            "content": "**Chứng minh:**\n\nTheo định nghĩa giá trị trung bình $f_{\\text{avg}}[u, v] = \\frac{1}{v - u}\\int_u^v f(x)\\,dx$ và tính chất cộng tính trên $[a, b] = [a, c] \\cup [c, b]$:\n\n$$f_{\\text{avg}}[a, b] = \\frac{1}{b - a}\\int_a^b f(x)\\,dx = \\frac{1}{b - a}\\left(\\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx\\right).$$\n\nBiến đổi hai tích phân thành giá trị trung bình trên từng đoạn con:\n- $\\int_a^c f(x)\\,dx = (c - a)\\,f_{\\text{avg}}[a, c]$\n- $\\int_c^b f(x)\\,dx = (b - c)\\,f_{\\text{avg}}[c, b]$\n\nThay vào biểu thức trên ta thu được điều phải chứng minh:\n$$f_{\\text{avg}}[a, b] = \\frac{c - a}{b - a}\\,f_{\\text{avg}}[a, c] + \\frac{b - c}{b - a}\\,f_{\\text{avg}}[c, b].\\quad\\square$$"
+          }
+        ],
+        "finalAnswer": "$f_{\\mathrm{avg}}[a,b]=\\frac{c-a}{b-a}f_{\\mathrm{avg}}[a,c]+\\frac{b-c}{b-a}f_{\\mathrm{avg}}[c,b]$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -371,7 +911,19 @@
       "title": "Bài 13: Chứng minh giới hạn phải của giá trị trung bình tích phân",
       "problem": "Chứng minh rằng nếu hàm $f$ liên tục thì $\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = f(a)$.",
       "hint": "Dùng Định lý Giá trị Trung bình cho tích phân trên $[a, t]$: tồn tại $c_t \\in [a, t]$ sao cho $f_{\\text{avg}}[a, t] = f(c_t)$, rồi dùng Định lý Kẹp khi $t \\to a^+$. Hoặc đặt $F(t) = \\int_a^t f(x)\\,dx$ và tính $F'(a)$.",
-      "solution": "**Cách 1 (Định lý Giá trị Trung bình cho tích phân & Định lý Kẹp):**\n\nVới $t > a$ đủ gần $a$, $f$ liên tục trên $[a, t]$. Theo Định lý Giá trị Trung bình cho tích phân, tồn tại $c_t \\in [a, t]$ sao cho:\n$$f_{\\text{avg}}[a, t] = \\frac{1}{t - a}\\int_a^t f(x)\\,dx = f(c_t).$$\n\nVì $a \\le c_t \\le t$ và $\\lim_{t \\to a^+} t = a$, theo Định lý Kẹp suy ra $\\lim_{t \\to a^+} c_t = a$.\nDo $f$ liên tục tại $a$, ta có:\n$$\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = \\lim_{t \\to a^+} f(c_t) = f(a).\\quad\\square$$\n\n**Cách 2 (Định lý Cơ bản của Giải tích):** Đặt $F(t) = \\int_a^t f(x)\\,dx$. Khi đó $F(a) = 0$ và $F'(a) = f(a)$, nên:\n$$\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = \\lim_{t \\to a^+} \\frac{F(t) - F(a)}{t - a} = F'(a) = f(a).$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Nhận dạng giới hạn",
+            "content": "Khi $t\\to a^+$, cả $\\int_a^t f(x)dx$ và $t-a$ đều tiến tới $0$. Ta có thể dùng tính liên tục để biểu diễn trung bình bằng giá trị tại một điểm trong đoạn co lại, hoặc nhận ra thương sai phân của một nguyên hàm."
+          },
+          {
+            "stepTitle": "Chứng minh bằng hai cách",
+            "content": "**Cách 1 (Định lý Giá trị Trung bình cho tích phân & Định lý Kẹp):**\n\nVới $t > a$ đủ gần $a$, $f$ liên tục trên $[a, t]$. Theo Định lý Giá trị Trung bình cho tích phân, tồn tại $c_t \\in [a, t]$ sao cho:\n$$f_{\\text{avg}}[a, t] = \\frac{1}{t - a}\\int_a^t f(x)\\,dx = f(c_t).$$\n\nVì $a \\le c_t \\le t$ và $\\lim_{t \\to a^+} t = a$, theo Định lý Kẹp suy ra $\\lim_{t \\to a^+} c_t = a$.\nDo $f$ liên tục tại $a$, ta có:\n$$\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = \\lim_{t \\to a^+} f(c_t) = f(a).\\quad\\square$$\n\n**Cách 2 (Định lý Cơ bản của Giải tích):** Đặt $F(t) = \\int_a^t f(x)\\,dx$. Khi đó $F(a) = 0$ và $F'(a) = f(a)$, nên:\n$$\\lim_{t \\to a^+} f_{\\text{avg}}[a, t] = \\lim_{t \\to a^+} \\frac{F(t) - F(a)}{t - a} = F'(a) = f(a).$$"
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{t\\to a^+}f_{\\mathrm{avg}}[a,t]=f(a)$"
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
