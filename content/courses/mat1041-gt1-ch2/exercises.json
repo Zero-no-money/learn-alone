@@ -9,7 +9,19 @@
       "title": "Câu 1: Tìm δ lớn nhất từ đồ thị quanh x = 1 với sai số ε = 0.2",
       "problem": "Cho đồ thị của hàm số $y = f(x)$ đi qua các điểm $(0.7,\\, 1.2)$, $(1,\\, 1)$ và $(1.1,\\, 0.8)$ (đồng điệu giảm quanh $x = 1$). Hãy tìm giá trị $\\delta > 0$ lớn nhất sao cho nếu $0 < |x - 1| < \\delta$ thì $|f(x) - 1| < 0.2$.",
       "hint": "Bất đẳng thức $|f(x) - 1| < 0.2 \\iff 0.8 < f(x) < 1.2$. Đọc khoảng giá trị $x$ tương ứng trên đồ thị rồi lấy nửa khoảng ngắn hơn tính từ $x = 1$.",
-      "solution": "1. Theo đề bài, $f(x)$ nằm trong dải $(0.8,\\, 1.2)$ khi $x$ nằm trong khoảng mở $(0.7,\\, 1.1)$ quanh $x = 1$.\n2. Tính khoảng cách từ $x = 1$ tới hai đầu mút:\n   - Phía trái: $|1 - 0.7| = 0.3$.\n   - Phía phải: $|1.1 - 1| = 0.1$.\n3. Để toàn bộ khoảng $(1 - \\delta, 1 + \\delta)$ nằm trọn trong $(0.7, 1.1)$, ta chọn giá trị nhỏ hơn:\n\n$$\\delta = \\min(0.3,\\, 0.1) = 0.1$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đổi sai số thành khoảng",
+            "content": "Điều kiện $|f(x)-1|<0.2$ tương đương $0.8<f(x)<1.2$. Theo nhánh giảm đã cho, hai mức biên đạt lần lượt tại $1.1$ và $0.7$. Vì vậy cần giữ $x$ trong $(0.7,1.1)$."
+          },
+          {
+            "stepTitle": "Tìm bán kính đối xứng",
+            "content": "Khoảng $|x-1|<\\delta$ kéo dài sang trái và phải như nhau. Hai khoảng cách đến biên là $1-0.7=0.3$ và $1.1-1=0.1$. Chọn số nhỏ hơn. Nếu tăng thêm thì $x=1.1$ lọt vào khoảng nhưng sai số bằng $0.2$, vi phạm dấu nhỏ hơn nghiêm ngặt."
+          }
+        ],
+        "finalAnswer": "$\\delta_{\\max}=0.1$"
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -26,7 +38,19 @@
       "title": "Câu 2: Tìm δ lớn nhất để |x² − 1| < 0.5 quanh điểm x = 1",
       "problem": "Cho hàm số $f(x) = x^2$ quanh $x = 1$. Tìm giá trị $\\delta > 0$ lớn nhất sao cho nếu $0 < |x - 1| < \\delta$ thì $|x^2 - 1| < 0.5$.",
       "hint": "Giải trực tiếp bất đẳng thức $-0.5 < x^2 - 1 < 0.5$ với $x > 0$, sau đó lấy $\\min$ của khoảng cách hai đầu tới $1$.",
-      "solution": "1. Giải bất đẳng thức sai số đầu ra:\n\n$$|x^2 - 1| < 0.5 \\iff 0.5 < x^2 < 1.5 \\iff \\sqrt{0.5} < x < \\sqrt{1.5} \\quad (\\text{xét quanh } x = 1 > 0)$$\n\n2. Tính khoảng cách hai đầu tới $x = 1$:\n   - Bên trái: $1 - \\sqrt{0.5} \\approx 1 - 0.7071 = 0.2929$.\n   - Bên phải: $\\sqrt{1.5} - 1 \\approx 1.2247 - 1 = 0.2247$.\n3. Chọn khoảng đối xứng lớn nhất nằm gọn trong $(\\sqrt{0.5}, \\sqrt{1.5})$:\n\n$$\\delta = \\sqrt{1.5} - 1 \\approx 0.2247$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Giải bất đẳng thức",
+            "content": "Từ $-0.5<x^2-1<0.5$ suy ra $0.5<x^2<1.5$. Gần $1$ ta xét nhánh dương nên $\\sqrt{0.5}<x<\\sqrt{1.5}$."
+          },
+          {
+            "stepTitle": "So sánh hai khoảng cách",
+            "content": "Bán kính đối xứng không vượt quá $1-\\sqrt{0.5}\\approx0.2929$ bên trái và $\\sqrt{1.5}-1\\approx0.2247$ bên phải. Cận phải gần hơn. Nếu chọn lớn hơn, $x=\\sqrt{1.5}$ sẽ vi phạm điều kiện sai số."
+          }
+        ],
+        "finalAnswer": "$\\delta_{\\max}=\\sqrt{1.5}-1\\approx0.2247$"
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -43,7 +67,23 @@
       "title": "Câu 3: Chứng minh lim(x → 2) 1/x = 1/2 bằng định nghĩa ε–δ",
       "problem": "Sử dụng định nghĩa chính xác về giới hạn ($\\varepsilon\\text{–}\\delta$), hãy chứng minh rằng $\\lim_{x \\to 2} \\frac{1}{x} = \\frac{1}{2}$.",
       "hint": "Phân tích $\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|}$, rồi đặt điều kiện sơ bộ $|x - 2| < 1$ để suy ra $|x| > 1$.",
-      "solution": "1. **Nháp tìm $\\delta$:** Với $|x - 2| < 1$ thì $1 < x < 3 \\implies |x| > 1 \\implies \\frac{1}{2|x|} < \\frac{1}{2}$. Khi đó $\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x-2|}{2|x|} < \\frac{|x-2|}{2}$.\n2. **Chứng minh chính thức:** Cho trước $\\varepsilon > 0$ bất kỳ. Chọn $\\delta = \\min(1,\\, 2\\varepsilon) > 0$.\n3. Giả sử $0 < |x - 2| < \\delta$:\n   - Vì $|x - 2| < 1$ nên $1 < x < 3$, suy ra $|x| > 1$.\n   - Vì $|x - 2| < 2\\varepsilon$, nên:\n\n$$\\left|\\frac{1}{x} - \\frac{1}{2}\\right| = \\frac{|x - 2|}{2|x|} < \\frac{2\\varepsilon}{2 \\cdot 1} = \\varepsilon$$\n\n4. Vậy theo định nghĩa $\\varepsilon\\text{–}\\delta$, $\\lim_{x \\to 2} \\frac{1}{x} = \\frac{1}{2}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tách khoảng cách đến 2",
+            "content": "Cho $\\varepsilon>0$. Quy đồng được $|1/x-1/2|=|2-x|/(2|x|)$. Muốn chặn biểu thức theo $|x-2|$, cần giữ mẫu cách xa không."
+          },
+          {
+            "stepTitle": "Chặn mẫu",
+            "content": "Chọn trước $|x-2|<1$ để $1<x<3$. Khi đó $1/(2|x|)<1/2$, nên chỉ cần thêm $|x-2|<2\\varepsilon$."
+          },
+          {
+            "stepTitle": "Kiểm tra lựa chọn",
+            "content": "Đặt $\\delta=\\min(1,2\\varepsilon)$. Nếu $0<|x-2|<\\delta$ thì $|1/x-1/2|<|x-2|/2<\\delta/2\\le\\varepsilon$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{x\\to2}1/x=1/2$ với $\\delta=\\min(1,2\\varepsilon)$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -60,7 +100,19 @@
       "title": "Câu 4: Chứng minh lim(x → a) √x = √a (a > 0) bằng định nghĩa ε–δ",
       "problem": "Với $a > 0$, dùng định nghĩa chính xác về giới hạn để chứng minh rằng $\\lim_{x \\to a} \\sqrt{x} = \\sqrt{a}$.",
       "hint": "Nhân liên hợp $|\\sqrt{x} - \\sqrt{a}| = \\frac{|x - a|}{\\sqrt{x} + \\sqrt{a}}$, nhận xét $\\sqrt{x} + \\sqrt{a} \\ge \\sqrt{a}$ khi $x \\ge 0$ (cần $|x - a| < a$ để $x > 0$).",
-      "solution": "1. Cho trước $\\varepsilon > 0$ bất kỳ. Chọn $\\delta = \\min(a,\\, \\varepsilon\\sqrt{a}) > 0$.\n2. Với mọi $x$ thỏa $0 < |x - a| < \\delta$:\n   - Vì $|x - a| < a$ nên $0 < x < 2a$, đảm bảo $\\sqrt{x}$ xác định và $\\sqrt{x} + \\sqrt{a} > \\sqrt{a}$.\n   - Khi đó:\n\n$$|\\sqrt{x} - \\sqrt{a}| = \\frac{|x - a|}{\\sqrt{x} + \\sqrt{a}} < \\frac{|x - a|}{\\sqrt{a}} < \\frac{\\varepsilon\\sqrt{a}}{\\sqrt{a}} = \\varepsilon$$\n\n3. Theo định nghĩa $\\varepsilon\\text{–}\\delta$, ta kết luận $\\lim_{x \\to a} \\sqrt{x} = \\sqrt{a}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Nhân liên hợp",
+            "content": "Muốn xuất hiện $|x-a|$, nhân hiệu hai căn với tổng của chúng. Với $x\\ge0$ và $a>0$, $|\\sqrt x-\\sqrt a|=|x-a|/(\\sqrt x+\\sqrt a)\\le |x-a|/\\sqrt a$."
+          },
+          {
+            "stepTitle": "Chọn bán kính",
+            "content": "Cho $\\varepsilon>0$. Để bảo đảm $x>0$ và sai số nhỏ hơn $\\varepsilon$, chọn $\\delta=\\min(a,\\varepsilon\\sqrt a)$. Khi $0<|x-a|<\\delta$, ta có $x>a-\\delta\\ge0$ và $|\\sqrt x-\\sqrt a|<\\delta/\\sqrt a\\le\\varepsilon$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{x\\to a}\\sqrt x=\\sqrt a$ với mọi $a>0$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -77,7 +129,23 @@
       "title": "Câu 5: Chứng minh hàm Heaviside H(t) không có giới hạn khi t → 0",
       "problem": "Chứng minh bằng phản chứng (dùng định nghĩa $\\varepsilon\\text{–}\\delta$) rằng giới hạn $\\lim_{t \\to 0} H(t)$ không tồn tại, biết hàm bước nhảy Heaviside được cho bởi $H(t) = \\begin{cases} 0 & \\text{nếu } t < 0 \\\\ 1 & \\text{nếu } t \\ge 0 \\end{cases}$.",
       "hint": "Giả sử giới hạn bằng $L$, chọn $\\varepsilon = \\frac{1}{2}$ và lấy hai điểm $t_1 = -\\frac{\\delta}{2} < 0$, $t_2 = \\frac{\\delta}{2} > 0$ để dẫn đến mâu thuẫn $1 = |1 - 0| < 1$.",
-      "solution": "1. Giả sử phản chứng tồn tại giới hạn $\\lim_{t \\to 0} H(t) = L$.\n2. Chọn $\\varepsilon = \\frac{1}{2} > 0$. Theo định nghĩa, tồn tại $\\delta > 0$ sao cho với mọi $t$ thỏa $0 < |t| < \\delta$ đều có $|H(t) - L| < \\frac{1}{2}$.\n3. Chọn $t_1 = -\\frac{\\delta}{2}$ và $t_2 = \\frac{\\delta}{2}$; cả hai đều thỏa $0 < |t| < \\delta$, suy ra:\n   - $|H(t_1) - L| = |0 - L| = |L| < \\frac{1}{2}$.\n   - $|H(t_2) - L| = |1 - L| < \\frac{1}{2}$.\n4. Áp dụng bất đẳng thức tam giác:\n\n$$1 = |1 - 0| \\le |1 - L| + |L - 0| < \\frac{1}{2} + \\frac{1}{2} = 1 \\quad (\\text{vô lý!})$$\n\n5. Vậy $\\lim_{t \\to 0} H(t)$ không tồn tại.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Giả sử có giới hạn",
+            "content": "Giả sử giới hạn là $L$. Hai giá trị của hàm cách nhau $1$, nên chọn $\\varepsilon=1/2$. Khi đó phải tồn tại $\\delta>0$ sao cho $0<|t|<\\delta$ kéo theo $|H(t)-L|<1/2$."
+          },
+          {
+            "stepTitle": "Chọn hai điểm hai phía",
+            "content": "Lấy $t_1=-\\delta/2$ và $t_2=\\delta/2$. Cả hai thỏa điều kiện nhưng $H(t_1)=0$ và $H(t_2)=1$. Vì vậy $|L|<1/2$ và $|1-L|<1/2$."
+          },
+          {
+            "stepTitle": "Dẫn tới mâu thuẫn",
+            "content": "Bất đẳng thức tam giác cho $1=|(1-L)+L|\\le|1-L|+|L|<1$, vô lý."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{t\\to0}H(t)$ không tồn tại."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -94,7 +162,23 @@
       "title": "Câu 6: Chứng minh hàm Dirichlet không có giới hạn tại x = 0",
       "problem": "Xét hàm số $f(x) = \\begin{cases} 0 & \\text{nếu } x \\in \\mathbb{Q} \\text{ (hữu tỷ)} \\\\ 1 & \\text{nếu } x \\notin \\mathbb{Q} \\text{ (vô tỷ)} \\end{cases}$. Dùng định nghĩa $\\varepsilon\\text{–}\\delta$ chứng minh $\\lim_{x \\to 0} f(x)$ không tồn tại.",
       "hint": "Trong mọi khoảng $(-\\delta, \\delta) \\setminus \\{0\\}$ luôn tồn tại cả số hữu tỷ lẫn số vô tỷ; lặp lại lập luận phản chứng với $\\varepsilon = \\frac{1}{2}$.",
-      "solution": "1. Giả sử phản chứng tồn tại $\\lim_{x \\to 0} f(x) = L$.\n2. Với $\\varepsilon = \\frac{1}{2}$, tồn tại $\\delta > 0$ sao cho $0 < |x| < \\delta \\implies |f(x) - L| < \\frac{1}{2}$.\n3. Do tính trù mật của $\\mathbb{Q}$ và $\\mathbb{R} \\setminus \\mathbb{Q}$, trong khoảng $(0, \\delta)$ luôn tồn tại một số hữu tỷ $x_1$ ($f(x_1) = 0$) và một số vô tỷ $x_2$ ($f(x_2) = 1$).\n4. Khi đó $|L| = |0 - L| < \\frac{1}{2}$ và $|1 - L| < \\frac{1}{2}$, suy ra $1 \\le |1 - L| + |L| < 1$ (vô lý).\n5. Vậy $\\lim_{x \\to 0} f(x)$ không tồn tại.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn sai số",
+            "content": "Giả sử giới hạn là $L$. Với $\\varepsilon=1/2$, định nghĩa đòi hỏi một $\\delta>0$ sao cho $0<|x|<\\delta$ kéo theo $|f(x)-L|<1/2$."
+          },
+          {
+            "stepTitle": "Dựng hai điểm gần 0",
+            "content": "Chọn số nguyên $n>\\sqrt2/\\delta$. Khi ấy $0<1/n<\\sqrt2/n<\\delta$. Điểm đầu hữu tỉ nên giá trị là $0$, điểm sau vô tỉ nên giá trị là $1$."
+          },
+          {
+            "stepTitle": "Bác bỏ giới hạn chung",
+            "content": "Hai điểm buộc $|L|<1/2$ và $|1-L|<1/2$. Cộng lại mâu thuẫn với $1\\le|L|+|1-L|$."
+          }
+        ],
+        "finalAnswer": "Giới hạn tại $0$ không tồn tại."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -111,7 +195,19 @@
       "title": "Câu 7: Chứng minh lim(x → -3) 1/(x + 3)² = +∞ bằng định nghĩa",
       "problem": "Dùng định nghĩa giới hạn vô cùng ($\\varepsilon\\text{–}M$) chứng minh rằng $\\lim_{x \\to -3} \\frac{1}{(x + 3)^2} = +\\infty$.",
       "hint": "Giải bất đẳng thức $\\frac{1}{(x+3)^2} > M$ với $M > 0$ để suy ra điều kiện cần cho $|x + 3| < \\delta$.",
-      "solution": "1. Cho trước số thực dương $M > 0$ lớn tùy ý. Chọn $\\delta = \\frac{1}{\\sqrt{M}} > 0$.\n2. Khi $0 < |x - (-3)| < \\delta$, tức là $0 < |x + 3| < \\frac{1}{\\sqrt{M}}$:\n\n$$(x + 3)^2 < \\frac{1}{M} \\implies \\frac{1}{(x + 3)^2} > M$$\n\n3. Theo định nghĩa, ta kết luận $\\lim_{x \\to -3} \\frac{1}{(x + 3)^2} = +\\infty$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Giải điều kiện vượt ngưỡng",
+            "content": "Cho $M>0$ tùy ý. Khi $x\\ne-3$, bất đẳng thức $1/(x+3)^2>M$ tương đương $(x+3)^2<1/M$, tức $|x+3|<1/\\sqrt M$."
+          },
+          {
+            "stepTitle": "Kiểm tra định nghĩa",
+            "content": "Chọn $\\delta=1/\\sqrt M$. Nếu $0<|x-(-3)|<\\delta$ thì $0<(x+3)^2<1/M$. Lấy nghịch đảo các số dương đảo chiều bất đẳng thức, được $1/(x+3)^2>M$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{x\\to-3}\\frac1{(x+3)^2}=+\\infty$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -128,7 +224,23 @@
       "title": "Câu 8: Xác định điểm gián đoạn và tính liên tục một phía từ đồ thị",
       "problem": "Dựa vào đồ thị hàm số $y = f(x)$ trên miền $[-5, 5]$ (có điểm lỗ thủng tại $x = -4$, bước nhảy tại $x = -2$ với chấm đặc phía trái, bước nhảy tại $x = 2$ với chấm đặc phía phải, và gián đoạn tại $x = 4$): hãy chỉ ra tại những giá trị $x$ nào $f$ bị gián đoạn và cho biết ở mỗi điểm đó $f$ có liên tục trái hay liên tục phải không?",
       "hint": "Tại mỗi điểm bất thường, kiểm tra xem $\\lim_{x \\to a^-} f(x)$ hay $\\lim_{x \\to a^+} f(x)$ có trùng với dấu chấm đặc $f(a)$ hay không.",
-      "solution": "1. **$x = -4$:** Hàm bị gián đoạn bỏ được (đồ thị có lỗ hổng hoặc không khớp $f(-4)$), nên **không** liên tục trái và **không** liên tục phải.\n2. **$x = -2$:** Hai giới hạn trái/phải hữu hạn nhưng lệch nhau (gián đoạn nhảy bậc); dấu chấm đặc $f(-2)$ nằm ở nhánh trái nên hàm **liên tục trái** tại $x = -2$.\n3. **$x = 2$:** Gián đoạn nhảy bậc; dấu chấm đặc $f(2)$ nằm ở nhánh phải nên hàm **liên tục phải** tại $x = 2$.\n4. **$x = 4$:** Đồ thị lao ra vô cực hoặc gián đoạn không trùng điểm đặc (tại tiệm cận đứng / lỗ thủng ngoài đường cong), nên **không** liên tục trái lẫn liên tục phải.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đọc giá trị tại điểm ghép",
+            "content": "Liên tục bên nào thì giới hạn bên đó phải bằng giá trị tại chấm đặc. Ở $-4$, lỗ thủng cho thấy giá trị bị thiếu hoặc không khớp với giới hạn chung nên không liên tục từ phía nào."
+          },
+          {
+            "stepTitle": "Xét hai bước nhảy",
+            "content": "Tại $-2$, chấm đặc trên nhánh trái nên chỉ giới hạn trái bằng $f(-2)$. Tại $2$, chấm đặc trên nhánh phải nên chỉ giới hạn phải bằng $f(2)$."
+          },
+          {
+            "stepTitle": "Phân biệt phần dữ kiện còn thiếu",
+            "content": "Ở $4$ đề chỉ nói có gián đoạn. Muốn xác định tính liên tục từng phía phải biết vị trí chấm đặc và hai giới hạn một phía. Chẳng hạn một bước nhảy có chấm đặc bên trái khác với một lỗ thủng."
+          }
+        ],
+        "finalAnswer": "Gián đoạn tại $-4,-2,2,4$. Tại $-4$ không liên tục bên nào, tại $-2$ chỉ liên tục trái, tại $2$ chỉ liên tục phải. Chưa đủ dữ kiện phân loại từng phía tại $4$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -145,7 +257,19 @@
       "title": "Câu 9: Giải thích tính gián đoạn tại x = -2 của hai hàm phân thức",
       "problem": "Giải thích vì sao các hàm số sau gián đoạn tại $a = -2$ (nêu rõ điều kiện liên tục nào bị vi phạm):\n- **(a)** $f(x) = \\frac{1}{x + 2}$\n- **(b)** $f(x) = \\begin{cases} \\frac{1}{x + 2} & \\text{nếu } x \\ne -2 \\\\ 1 & \\text{nếu } x = -2 \\end{cases}$",
       "hint": "Kiểm tra lần lượt 3 điều kiện liên tục tại $a = -2$: (1) $f(-2)$ có xác định không; (2) $\\lim_{x\\to -2} f(x)$ có tồn tại hữu hạn không; (3) hai giá trị có bằng nhau không.",
-      "solution": "- **Câu (a):** Tại $x = -2$, mẫu số bằng $0$ nên $f(-2)$ **không xác định** (vi phạm điều kiện 1). Ngoài ra $\\lim_{x\\to -2^\\pm} f(x) = \\pm\\infty$, nên đây là gián đoạn vô cực (loại 2).\n- **Câu (b):** Hàm đã có $f(-2) = 1$ (thỏa điều kiện 1), nhưng $\\lim_{x \\to -2^-} f(x) = -\\infty$ và $\\lim_{x \\to -2^+} f(x) = +\\infty$ nên $\\lim_{x \\to -2} f(x)$ **không tồn tại hữu hạn** (vi phạm điều kiện 2).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Gián đoạn vô cực tại $x=-2$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Hàm vẫn gián đoạn vô cực tại $-2$ dù $f(-2)=1$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -160,13 +284,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\frac{1}{x + 2}$",
-          "solution": "Tại $x = -2$, mẫu số bằng $0$ nên $f(-2)$ **không xác định** (vi phạm điều kiện 1). Ngoài ra $\\lim_{x\\to -2^\\pm} f(x) = \\pm\\infty$, nên đây là gián đoạn vô cực (loại 2)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra giá trị hàm",
+                "content": "Tại $-2$, mẫu $x+2$ bằng không nên hàm không xác định. Muốn liên tục tại một điểm trước hết cần có giá trị hàm tại đó."
+              },
+              {
+                "stepTitle": "Kiểm tra hai phía",
+                "content": "Đặt $x=-2+h$. Khi ấy $f(x)=1/h$, tiến tới $-\\infty$ nếu $h\\to0^-$ và $+\\infty$ nếu $h\\to0^+$. Do đó không thể lấp chỗ trống bằng một số hữu hạn."
+              }
+            ],
+            "finalAnswer": "Gián đoạn vô cực tại $x=-2$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\begin{cases} \\frac{1}{x + 2} & \\text{nếu } x \\ne -2 \\\\ 1 & \\text{nếu } x = -2 \\end{cases}$",
-          "solution": "Hàm đã có $f(-2) = 1$ (thỏa điều kiện 1), nhưng $\\lim_{x \\to -2^-} f(x) = -\\infty$ và $\\lim_{x \\to -2^+} f(x) = +\\infty$ nên $\\lim_{x \\to -2} f(x)$ **không tồn tại hữu hạn** (vi phạm điều kiện 2)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra giá trị được gán",
+                "content": "Đề đã đặt $f(-2)=1$. Để xét giới hạn, chỉ xét $x\\ne-2$ nên giá trị riêng này không ảnh hưởng đến hành vi lân cận."
+              },
+              {
+                "stepTitle": "So sánh với giới hạn",
+                "content": "Đặt $x=-2+h$ với $h\\ne0$. Khi ấy $f=1/h$, tiến về $-\\infty$ bên trái và $+\\infty$ bên phải. Không bên nào tiến về $1$."
+              }
+            ],
+            "finalAnswer": "Hàm vẫn gián đoạn vô cực tại $-2$ dù $f(-2)=1$."
+          }
         }
       ]
     },
@@ -177,7 +325,19 @@
       "title": "Câu 10: Kiểm tra tính liên tục của lực hấp dẫn theo khoảng cách r",
       "problem": "Độ lớn lực hấp dẫn Trái Đất tác dụng lên một vật khối lượng đơn vị ở khoảng cách $r$ tính từ tâm Trái Đất là $F(r) = \\begin{cases} \\frac{GMr}{R^3} & \\text{nếu } r < R \\\\ \\frac{GM}{r^2} & \\text{nếu } r \\ge R \\end{cases}$, trong đó $M$ là khối lượng và $R$ là bán kính Trái Đất. Hỏi $F(r)$ có là hàm liên tục của $r \\ge 0$ không?",
       "hint": "Trên $(0, R)$ và $(R, +\\infty)$ công thức là hàm đa thức/phân thức đã liên tục; chỉ cần kiểm tra khớp nối tại bề mặt Trái Đất $r = R$ (và liên tục phải tại $r = 0$).",
-      "solution": "1. Trên $[0, R)$: $F(r) = \\frac{GMr}{R^3}$ là hàm bậc nhất nên liên tục trên $[0, R)$ (liên tục phải tại $0$).\n2. Trên $(R, +\\infty)$: $F(r) = \\frac{GM}{r^2}$ có mẫu $r^2 > 0$ nên liên tục trên $(R, +\\infty)$.\n3. Tại điểm chuyển nhánh $r = R$:\n   - Giới hạn trái: $\\lim_{r \\to R^-} F(r) = \\frac{GMR}{R^3} = \\frac{GM}{R^2}$.\n   - Giới hạn phải và giá trị tại điểm: $\\lim_{r \\to R^+} F(r) = F(R) = \\frac{GM}{R^2}$.\n4. Vì hai giới hạn một phía cùng bằng $F(R)$, hàm lực hấp dẫn **$F(r)$ liên tục trên toàn $[0, +\\infty)$**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tìm điểm cần kiểm tra",
+            "content": "Với $R>0$, nhánh trong là hàm tuyến tính của $r$ nên liên tục kể cả bên phải tại $0$. Nhánh ngoài có mẫu $r^2>0$ với $r\\ge R$. Chỉ còn điểm ghép $R$."
+          },
+          {
+            "stepTitle": "So sánh hai giới hạn",
+            "content": "Từ trong ra, $\\lim_{r\\to R^-}F(r)=GMR/R^3=GM/R^2$. Từ ngoài vào, $\\lim_{r\\to R^+}F(r)=GM/R^2=F(R)$. Hai giới hạn trùng giá trị hàm."
+          }
+        ],
+        "finalAnswer": "$F$ liên tục trên $[0,+\\infty)$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -194,7 +354,23 @@
       "title": "Câu 11: Tìm a và b để hàm ba nhánh liên tục trên toàn trục số ℝ",
       "problem": "Tìm các giá trị của $a$ và $b$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2} & \\text{nếu } x < 2 \\\\ ax^2 - bx + 3 & \\text{nếu } 2 \\le x < 3 \\\\ 2x - a + b & \\text{nếu } x \\ge 3 \\end{cases}$ liên tục trên toàn bộ $(-\\infty, +\\infty)$.",
       "hint": "Lập 2 phương trình cho 2 điểm nối $x = 2$ và $x = 3$ từ điều kiện $\\lim_{x\\to c^-} f(x) = \\lim_{x\\to c^+} f(x) = f(c)$.",
-      "solution": "1. Trên các khoảng $(-\\infty, 2)$, $(2, 3)$ và $(3, +\\infty)$, $f$ đều là hàm hữu tỷ xác định/đa thức nên đã liên tục.\n2. **Tại $x = 2$:**\n   - $\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\frac{(x-2)(x+2)}{x-2} = 4$.\n   - $f(2) = \\lim_{x \\to 2^+} f(x) = 4a - 2b + 3$.\n   - Suy ra $4a - 2b + 3 = 4 \\iff 4a - 2b = 1 \\quad (1)$.\n3. **Tại $x = 3$:**\n   - $\\lim_{x \\to 3^-} f(x) = 9a - 3b + 3$.\n   - $f(3) = \\lim_{x \\to 3^+} f(x) = 6 - a + b$.\n   - Suy ra $9a - 3b + 3 = 6 - a + b \\iff 10a - 4b = 3 \\quad (2)$.\n4. Giải hệ $(1), (2)$: lấy $(2) - 2\\cdot(1)$ được $2a = 1 \\implies a = \\frac{1}{2}$, thay vào $(1)$ được $b = \\frac{1}{2}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ghép tại 2",
+            "content": "Với $x<2$, phân tích $x^2-4=(x-2)(x+2)$ cho nhánh đầu bằng $x+2$. Giới hạn trái tại $2$ bằng $4$, nên $4a-2b+3=4$, hay $4a-2b=1$."
+          },
+          {
+            "stepTitle": "Ghép tại 3",
+            "content": "Giới hạn trái $9a-3b+3$ phải bằng $f(3)=6-a+b$. Chuyển vế được $10a-4b=3$."
+          },
+          {
+            "stepTitle": "Giải hệ",
+            "content": "Nhân phương trình đầu với $2$ được $8a-4b=2$. Lấy phương trình sau trừ phương trình này cho $2a=1$, tức $a=1/2$. Thế lại $2-2b=1$ cho $b=1/2$. Các nhánh đều liên tục bên trong nên hai điều kiện là đủ."
+          }
+        ],
+        "finalAnswer": "$a=b=1/2$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -211,7 +387,19 @@
       "title": "Câu 12: Chứng minh hàm Dirichlet gián đoạn tại mọi điểm trên ℝ",
       "problem": "Xét lại hàm số $f(x) = \\begin{cases} 0 & \\text{nếu } x \\in \\mathbb{Q} \\\\ 1 & \\text{nếu } x \\notin \\mathbb{Q} \\end{cases}$. Chứng minh rằng $f$ gián đoạn tại mọi số thực $a \\in \\mathbb{R}$.",
       "hint": "Để liên tục tại $a$ thì $\\lim_{x\\to a} f(x)$ phải tồn tại; dùng mật độ của $\\mathbb{Q}$ và $\\mathbb{R}\\setminus\\mathbb{Q}$ trong lân cận $(a-\\delta, a+\\delta)$ tương tự Câu 6.",
-      "solution": "1. Xét một điểm $a \\in \\mathbb{R}$ bất kỳ.\n2. Trong mọi khoảng $(a - \\delta, a + \\delta)$ bất kể $\\delta > 0$ nhỏ thế nào, luôn tồn tại dãy số hữu tỷ $q_n \\to a$ (có $f(q_n) = 0 \\to 0$) và dãy số vô tỷ $r_n \\to a$ (có $f(r_n) = 1 \\to 1$).\n3. Vì hai giới hạn dọc theo hai dãy khác nhau ($0 \\ne 1$) nên $\\lim_{x \\to a} f(x)$ không tồn tại tại bất kỳ $a \\in \\mathbb{R}$ nào.\n4. Do đó hàm $f$ **gián đoạn khắp mọi nơi** trên $\\mathbb{R}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn hai dãy cùng tiến tới một điểm",
+            "content": "Lấy $a$ thực bất kỳ. Vì cả số hữu tỉ và vô tỉ đều trù mật, trong mỗi khoảng $(a,a+1/n)$ chọn được $r_n$ hữu tỉ và $s_n$ vô tỉ. Hai dãy cùng tiến tới $a$ vì khoảng cách tới $a$ nhỏ hơn $1/n$."
+          },
+          {
+            "stepTitle": "So sánh giá trị hàm",
+            "content": "Theo định nghĩa, $f(r_n)=0$ và $f(s_n)=1$ với mọi $n$. Nếu hàm liên tục tại $a$ thì cả hai dãy giá trị phải tiến đến cùng $f(a)$. Hai giới hạn khác nhau nên điều đó không xảy ra."
+          }
+        ],
+        "finalAnswer": "Hàm gián đoạn tại mọi $a\\in\\mathbb R$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -228,7 +416,19 @@
       "title": "Câu 13: Tìm tập hợp tất cả các điểm liên tục của hàm g(x) kiểu Dirichlet",
       "problem": "Xét hàm số $g(x) = \\begin{cases} 0 & \\text{nếu } x \\in \\mathbb{Q} \\\\ x & \\text{nếu } x \\notin \\mathbb{Q} \\end{cases}$. Hàm số $g$ liên tục tại những giá trị $x$ nào?",
       "hint": "Xét riêng $x = 0$ (dùng Nguyên lý Kẹp $|g(x)| \\le |x|$) và $x = a \\ne 0$ (tồn tại dãy hữu tỷ về $0$ và dãy vô tỷ về $a \\ne 0$).",
-      "solution": "1. **Tại $x = 0$:** Ta có $g(0) = 0$ (vì $0 \\in \\mathbb{Q}$), đồng thời với mọi $x \\in \\mathbb{R}$ thì $-|x| \\le g(x) \\le |x|$. Vì $\\lim_{x \\to 0} (\\pm|x|) = 0$, theo Nguyên lý Kẹp $\\lim_{x \\to 0} g(x) = 0 = g(0)$. Suy ra $g$ **liên tục tại $x = 0$**.\n2. **Tại mọi $a \\ne 0$:** Dọc theo dãy hữu tỷ $q_n \\to a$ có $g(q_n) = 0 \\to 0$, còn dọc theo dãy vô tỷ $r_n \\to a$ có $g(r_n) = r_n \\to a \\ne 0$. Suy ra $\\lim_{x \\to a} g(x)$ không tồn tại.\n3. **Kết luận:** $g$ liên tục **duy nhất tại $x = 0$**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Kiểm tra tại 0",
+            "content": "Trong cả hai trường hợp hữu tỉ và vô tỉ, $0\\le|g(x)|\\le|x|$. Vì $|x|\\to0$ khi $x\\to0$, định lý kẹp cho $g(x)\\to0=g(0)$."
+          },
+          {
+            "stepTitle": "Loại các điểm khác",
+            "content": "Với $a\\ne0$, chọn hai dãy hữu tỉ $r_n$ và vô tỉ $s_n$ cùng tiến đến $a$. Ta có $g(r_n)=0\\to0$, trong khi $g(s_n)=s_n\\to a\\ne0$. Vì hai giới hạn khác nhau, hàm không liên tục tại $a$."
+          }
+        ],
+        "finalAnswer": "Tập điểm liên tục là $\\{0\\}$."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -245,7 +445,19 @@
       "title": "Câu 14: Chứng minh f(x) = x⁴ sin(1/x) (f(0) = 0) liên tục trên toàn ℝ",
       "problem": "Chứng minh hàm số $f(x) = \\begin{cases} x^4 \\sin(1/x) & \\text{nếu } x \\ne 0 \\\\ 0 & \\text{nếu } x = 0 \\end{cases}$ liên tục trên $(-\\infty, +\\infty)$.",
       "hint": "Với $x \\ne 0$ dùng định lý tích/hợp hàm liên tục; tại $x = 0$ dùng Nguyên lý Kẹp $-x^4 \\le x^4\\sin(1/x) \\le x^4$.",
-      "solution": "1. **Trên $\\mathbb{R} \\setminus \\{0\\}$:** Hai hàm $x^4$ và $\\sin(1/x)$ đều liên tục tại mọi $x \\ne 0$, nên tích $f(x) = x^4\\sin(1/x)$ liên tục trên $\\mathbb{R} \\setminus \\{0\\}$.\n2. **Tại $x = 0$:** Ta có $f(0) = 0$ và với mọi $x \\ne 0$:\n\n$$-x^4 \\le x^4 \\sin\\left(\\frac{1}{x}\\right) \\le x^4$$\n\n   Vì $\\lim_{x \\to 0} (-x^4) = \\lim_{x \\to 0} x^4 = 0$, theo Nguyên lý Kẹp suy ra $\\lim_{x \\to 0} f(x) = 0 = f(0)$.\n3. Vậy $f$ liên tục trên toàn bộ $(-\\infty, +\\infty)$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xét ngoài gốc",
+            "content": "Khi $x\\ne0$, hàm $1/x$ liên tục. Hợp với sin rồi nhân đa thức $x^4$ vẫn liên tục. Không thể dùng lập luận này tại $0$ vì $1/x$ không xác định ở đó."
+          },
+          {
+            "stepTitle": "Dùng định lý kẹp tại gốc",
+            "content": "Vì $|\\sin(1/x)|\\le1$, ta có $0\\le|x^4\\sin(1/x)|\\le x^4$. Chặn trên tiến tới $0$, nên $\\lim_{x\\to0}f(x)=0=f(0)$."
+          }
+        ],
+        "finalAnswer": "Hàm liên tục trên $\\mathbb R$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -262,7 +474,23 @@
       "title": "Câu 15: Chứng minh phương trình phân thức chứa tham số a, b > 0 luôn có nghiệm trong (-1, 1)",
       "problem": "Cho hai số thực dương $a > 0, b > 0$. Chứng minh rằng phương trình $\\frac{a}{x^3 + 2x^2 - 1} + \\frac{b}{x^3 + x - 2} = 0$ luôn có ít nhất một nghiệm thực trong khoảng $(-1, 1)$.",
       "hint": "Phân tích hai mẫu thành nhân tử để tìm nghiệm $x_0 = \\frac{\\sqrt{5}-1}{2} \\in (-1, 1)$ của mẫu đầu, rồi xét vế trái trên khoảng con $(x_0, 1) \\subset (-1, 1)$.",
-      "solution": "1. Phân tích các mẫu số:\n   - $Q_1(x) = x^3 + 2x^2 - 1 = (x + 1)(x^2 + x - 1)$ có một nghiệm dương là $x_0 = \\frac{\\sqrt{5} - 1}{2} \\in (-1, 1)$.\n   - $Q_2(x) = x^3 + x - 2 = (x - 1)(x^2 + x + 2)$ chỉ có nghiệm thực duy nhất $x = 1$.\n2. Đặt $f(x) = \\frac{a}{Q_1(x)} + \\frac{b}{Q_2(x)}$. Trên khoảng $(x_0, 1) \\subset (-1, 1)$, cả hai mẫu đều khác $0$ nên $f$ **liên tục hoàn toàn** trên $(x_0, 1)$.\n3. Xét giới hạn tại hai đầu mút của khoảng con $(x_0, 1)$:\n   - Khi $x \\to x_0^+$: $Q_1(x) \\to 0^+$ và $a > 0$ nên $\\frac{a}{Q_1(x)} \\to +\\infty$, trong khi $\\frac{b}{Q_2(x)}$ hữu hạn $\\implies \\lim_{x \\to x_0^+} f(x) = +\\infty$. Do đó tồn tại $x_1 \\in (x_0, 1)$ đủ gần $x_0$ để $f(x_1) > 0$.\n   - Khi $x \\to 1^-$: $Q_2(x) \\to 0^-$ và $b > 0$ nên $\\frac{b}{Q_2(x)} \\to -\\infty$, trong khi $\\frac{a}{Q_1(x)}$ hữu hạn $\\implies \\lim_{x \\to 1^-} f(x) = -\\infty$. Do đó tồn tại $x_2 \\in (x_1, 1)$ đủ gần $1$ để $f(x_2) < 0$.\n4. Vì $f$ liên tục trên đoạn $[x_1, x_2] \\subset (-1, 1)$ và $f(x_1)f(x_2) < 0$, theo Định lý Giá trị Trung gian tồn tại nghiệm $c \\in (x_1, x_2) \\subset (-1, 1)$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn khoảng không có cực",
+            "content": "Đặt $Q_1=x^3+2x^2-1=(x+1)(x^2+x-1)$ và $Q_2=x^3+x-2=(x-1)(x^2+x+2)$. Gọi $r=(\\sqrt5-1)/2$ là nghiệm dương của $Q_1$. Trên $(r,1)$ có $Q_1>0$ và $Q_2<0$ vì $x^2+x+2=(x+1/2)^2+7/4>0$."
+          },
+          {
+            "stepTitle": "Xét tử sau khi quy đồng",
+            "content": "Trong khoảng này phương trình tương đương $P(x)=aQ_2(x)+bQ_1(x)=0$. Đa thức $P$ liên tục cả trên đoạn đóng $[r,1]$, dù phân thức ban đầu không xác định tại hai đầu."
+          },
+          {
+            "stepTitle": "Kiểm tra dấu hai đầu",
+            "content": "Tại $r$ có $P(r)=aQ_2(r)<0$ do $a>0$. Tại $1$ có $P(1)=bQ_1(1)=2b>0$. Định lý giá trị trung gian cho $c\\in(r,1)$ thỏa $P(c)=0$. Hai mẫu đều khác không tại $c$ nên đây là nghiệm thật của phương trình gốc."
+          }
+        ],
+        "finalAnswer": "Có ít nhất một nghiệm trong $\\left((\\sqrt5-1)/2,1\\right)\\subset(-1,1)$."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -279,7 +507,59 @@
       "title": "Câu 16: Tính 12 giới hạn tại vô cùng ±∞ (phân thức và căn thức bậc chẵn)",
       "problem": "Tìm các giới hạn sau (hoặc chỉ ra chúng tiến tới $+\\infty$ / $-\\infty$):\n- **(a)** $\\lim_{x \\to \\infty} \\frac{4x + 3}{5x - 1}$ $\\quad$ **(b)** $\\lim_{x \\to \\infty} \\frac{-2}{3x + 7}$ $\\quad$ **(c)** $\\lim_{t \\to \\infty} \\frac{3t^2 + t}{t^3 - 4t + 1}$ $\\quad$ **(d)** $\\lim_{t \\to -\\infty} \\frac{6t^2 + t - 5}{9 - 2t^2}$\n- **(e)** $\\lim_{r \\to \\infty} \\frac{r - r^3}{2 - r^2 + 3r^3}$ $\\quad$ **(f)** $\\lim_{x \\to \\infty} \\frac{3x^3 - 8x + 2}{4x^3 - 5x^2 - 2}$ $\\quad$ **(g)** $\\lim_{x \\to \\infty} \\frac{4 - \\sqrt{x}}{2 + \\sqrt{x}}$ $\\quad$ **(h)** $\\lim_{u \\to -\\infty} \\frac{(u^2 + 1)(2u^2 - 1)}{(u^2 + 2)^2}$\n- **(i)** $\\lim_{x \\to \\infty} \\frac{\\sqrt{x} + 3x^2}{4x - 1}$ $\\quad$ **(j)** $\\lim_{t \\to \\infty} \\frac{t + 3}{\\sqrt{2t^2 - 1}}$ $\\quad$ **(k)** $\\lim_{x \\to \\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$ $\\quad$ **(l)** $\\lim_{x \\to -\\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$",
       "hint": "Chia cả tử và mẫu cho lũy thừa bậc cao nhất của mẫu số. Ở các câu **(j), (k), (l)** chứa căn bậc chẵn, luôn ghi $\\sqrt{x^{2m}} = |x^m|$ và kiểm tra kỹ dấu khi biến tiến tới $-\\infty$.",
-      "solution": "1. **(a)** Chia $x$: $\\lim_{x \\to \\infty} \\frac{4 + 3/x}{5 - 1/x} = \\frac{4}{5}$.\n2. **(b)** Chia $x$: $\\lim_{x \\to \\infty} \\frac{-2/x}{3 + 7/x} = 0$.\n3. **(c)** Bậc tử ($2$) $<$ bậc mẫu ($3$): chia $t^3 \\implies \\frac{0}{1} = 0$.\n4. **(d)** Chia $t^2$: $\\lim_{t \\to -\\infty} \\frac{6 + 1/t - 5/t^2}{9/t^2 - 2} = \\frac{6}{-2} = -3$.\n5. **(e)** Chia $r^3$: $\\lim_{r \\to \\infty} \\frac{1/r^2 - 1}{2/r^3 - 1/r + 3} = -\\frac{1}{3}$.\n6. **(f)** Chia $x^3$: $\\frac{3}{4}$.\n7. **(g)** Chia $\\sqrt{x}$: $\\lim_{x \\to \\infty} \\frac{4/\\sqrt{x} - 1}{2/\\sqrt{x} + 1} = -1$.\n8. **(h)** Chia $u^4$: $\\lim_{u \\to -\\infty} \\frac{(1 + u^{-2})(2 - u^{-2})}{(1 + 2u^{-2})^2} = 2$.\n9. **(i)** Chia $x$: $\\lim_{x \\to \\infty} \\frac{x^{-1/2} + 3x}{4 - 1/x} = +\\infty$ (bậc tử $2 > 1$).\n10. **(j)** Với $t > 0$, $\\sqrt{t^2} = t$: chia $t$ được $\\lim_{t \\to \\infty} \\frac{1 + 3/t}{\\sqrt{2 - 1/t^2}} = \\frac{1}{\\sqrt{2}}$.\n11. **(k)** Với $x \\to +\\infty$, $\\sqrt{x^6} = x^3$: chia $x^3$ được $\\frac{\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{2}{-1} = -2$.\n12. **(l)** Với $x \\to -\\infty$, $x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$: chia $x^3$ được $\\frac{-\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{-2}{-1} = 2$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$4/5$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$0$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$0$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$-3$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$-1/3$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$3/4$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$-1$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$2$"
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$+\\infty$"
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$1/\\sqrt2$"
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$-2$"
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$2$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -294,73 +574,217 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{4x + 3}{5x - 1}$",
-          "solution": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{4 + 3/x}{5 - 1/x} = \\frac{4}{5}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Cả tử và mẫu bậc một nên chia cho $x$ để tách hệ số dẫn đầu. Vì $3/x$ và $1/x$ đều tiến về $0$, tử mới tiến đến $4$ và mẫu mới đến $5\\ne0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{4 + 3/x}{5 - 1/x} = \\frac{4}{5}$."
+              }
+            ],
+            "finalAnswer": "$4/5$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{-2}{3x + 7}$",
-          "solution": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{-2/x}{3 + 7/x} = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Mẫu tăng theo $x$ còn tử cố định. Chia cả hai cho $x$ được tử $-2/x\\to0$ và mẫu $3+7/x\\to3$. Mẫu có giới hạn khác không nên có thể lấy thương hai giới hạn."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{-2/x}{3 + 7/x} = 0$."
+              }
+            ],
+            "finalAnswer": "$0$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$\\lim_{t \\to \\infty} \\frac{3t^2 + t}{t^3 - 4t + 1}$",
-          "solution": "Bậc tử ($2$) $<$ bậc mẫu ($3$): chia $t^3 \\implies \\frac{0}{1} = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì bậc cao nhất của mẫu là $3$, chia cả hai cho $t^3$ được $\\frac{3/t+1/t^2}{1-4/t^2+1/t^3}$. Từng lũy thừa nghịch đảo tiến đến không nên tử mới về $0$, mẫu mới về $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Bậc tử ($2$) $<$ bậc mẫu ($3$): chia $t^3 \\implies \\frac{0}{1} = 0$."
+              }
+            ],
+            "finalAnswer": "$0$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$\\lim_{t \\to -\\infty} \\frac{6t^2 + t - 5}{9 - 2t^2}$",
-          "solution": "Chia $t^2$: $\\lim_{t \\to -\\infty} \\frac{6 + 1/t - 5/t^2}{9/t^2 - 2} = \\frac{6}{-2} = -3$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Khi $t\\to-\\infty$, $1/t$ tiến đến $0$ từ bên âm và $1/t^2$ tiến đến $0$ từ bên dương. Chia cho $t^2$ giữ lại hệ số bậc hai là $6$ ở tử và $-2$ ở mẫu. Dấu âm của kết quả đến từ hệ số mẫu."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $t^2$: $\\lim_{t \\to -\\infty} \\frac{6 + 1/t - 5/t^2}{9/t^2 - 2} = \\frac{6}{-2} = -3$."
+              }
+            ],
+            "finalAnswer": "$-3$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$\\lim_{r \\to \\infty} \\frac{r - r^3}{2 - r^2 + 3r^3}$",
-          "solution": "Chia $r^3$: $\\lim_{r \\to \\infty} \\frac{1/r^2 - 1}{2/r^3 - 1/r + 3} = -\\frac{1}{3}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Chia cho $r^3$ vì đây là bậc cao nhất. Hạng $r/r^3=1/r^2$ và $-r^2/r^3=-1/r$ đều tiến về $0$, chỉ còn hai hệ số $-1,3$ của các hạng bậc ba."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $r^3$: $\\lim_{r \\to \\infty} \\frac{1/r^2 - 1}{2/r^3 - 1/r + 3} = -\\frac{1}{3}$."
+              }
+            ],
+            "finalAnswer": "$-1/3$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{3x^3 - 8x + 2}{4x^3 - 5x^2 - 2}$",
-          "solution": "Chia $x^3$: $\\frac{3}{4}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tách hệ số bậc cao nhất",
+                "content": "Chia cả tử và mẫu cho $x^3$ được $\\frac{3-8/x^2+2/x^3}{4-5/x-2/x^3}$. Bước này loại dạng thương hai đại lượng tăng vô hạn."
+              },
+              {
+                "stepTitle": "Lấy giới hạn từng hạng",
+                "content": "Vì $1/x,1/x^2,1/x^3$ đều tiến về $0$, tử mới về $3$ còn mẫu về $4\\ne0$."
+              }
+            ],
+            "finalAnswer": "$3/4$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{4 - \\sqrt{x}}{2 + \\sqrt{x}}$",
-          "solution": "Chia $\\sqrt{x}$: $\\lim_{x \\to \\infty} \\frac{4/\\sqrt{x} - 1}{2/\\sqrt{x} + 1} = -1$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì $\\sqrt x\\to+\\infty$, chia cho $\\sqrt x$ để đưa các hằng số thành $4/\\sqrt x$ và $2/\\sqrt x$, đều tiến đến $0$. Hai hạng chứa căn khi chia trở thành $-1$ và $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $\\sqrt{x}$: $\\lim_{x \\to \\infty} \\frac{4/\\sqrt{x} - 1}{2/\\sqrt{x} + 1} = -1$."
+              }
+            ],
+            "finalAnswer": "$-1$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$\\lim_{u \\to -\\infty} \\frac{(u^2 + 1)(2u^2 - 1)}{(u^2 + 2)^2}$",
-          "solution": "Chia $u^4$: $\\lim_{u \\to -\\infty} \\frac{(1 + u^{-2})(2 - u^{-2})}{(1 + 2u^{-2})^2} = 2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Tử là tích hai đa thức bậc hai, mẫu là bình phương đa thức bậc hai. Chia từng nhân tử cho $u^2$ tương đương chia tử và mẫu cho $u^4$. Vì $1/u^2\\to0$, ba nhân tử chuẩn hóa lần lượt tiến tới $1,2,1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $u^4$: $\\lim_{u \\to -\\infty} \\frac{(1 + u^{-2})(2 - u^{-2})}{(1 + 2u^{-2})^2} = 2$."
+              }
+            ],
+            "finalAnswer": "$2$"
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sqrt{x} + 3x^2}{4x - 1}$",
-          "solution": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{x^{-1/2} + 3x}{4 - 1/x} = +\\infty$ (bậc tử $2 > 1$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Chia cho $x$ để mẫu tiến đến $4>0$. Ở tử, $\\sqrt x/x=1/\\sqrt x\\to0$ nhưng $3x^2/x=3x\\to+\\infty$. Do mẫu có giới hạn dương hữu hạn, thương tăng không bị chặn."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{x^{-1/2} + 3x}{4 - 1/x} = +\\infty$ (bậc tử $2 > 1$)."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$\\lim_{t \\to \\infty} \\frac{t + 3}{\\sqrt{2t^2 - 1}}$",
-          "solution": "Với $t > 0$, $\\sqrt{t^2} = t$: chia $t$ được $\\lim_{t \\to \\infty} \\frac{1 + 3/t}{\\sqrt{2 - 1/t^2}} = \\frac{1}{\\sqrt{2}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Tách $t^2$ trong căn cho $\\sqrt{2t^2-1}=|t|\\sqrt{2-1/t^2}$. Vì $t\\to+\\infty$, có thể thay $|t|$ bằng $t$ rồi chia cả hai cho $t$. Mẫu mới tiến tới $\\sqrt2>0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Với $t > 0$, $\\sqrt{t^2} = t$: chia $t$ được $\\lim_{t \\to \\infty} \\frac{1 + 3/t}{\\sqrt{2 - 1/t^2}} = \\frac{1}{\\sqrt{2}}$."
+              }
+            ],
+            "finalAnswer": "$1/\\sqrt2$"
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$",
-          "solution": "Với $x \\to +\\infty$, $\\sqrt{x^6} = x^3$: chia $x^3$ được $\\frac{\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{2}{-1} = -2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Viết $\\sqrt{1+4x^6}=|x^3|\\sqrt{4+x^{-6}}$. Khi $x\\to+\\infty$ ta có $|x^3|=x^3$. Chia cho $x^3$ thì tử mới tiến đến $2$ và mẫu $2/x^3-1$ tiến đến $-1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Với $x \\to +\\infty$, $\\sqrt{x^6} = x^3$: chia $x^3$ được $\\frac{\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{2}{-1} = -2$."
+              }
+            ],
+            "finalAnswer": "$-2$"
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$\\lim_{x \\to -\\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$",
-          "solution": "Với $x \\to -\\infty$, $x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$: chia $x^3$ được $\\frac{-\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{-2}{-1} = 2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Ở phía âm, $\\sqrt{x^6}=|x^3|=-x^3$. Vì vậy khi chia cả hai cho $x^3$, tử là $-\\sqrt{4+x^{-6}}$ và mẫu là $2/x^3-1$. Cả hai giới hạn đều âm nên thương dương."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Với $x \\to -\\infty$, $x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$: chia $x^3$ được $\\frac{-\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{-2}{-1} = 2$."
+              }
+            ],
+            "finalAnswer": "$2$"
+          }
         }
       ]
     },
@@ -371,7 +795,23 @@
       "title": "Câu 17: Mô hình nồng độ muối trong bể pha loãng khi t → ∞",
       "problem": "Một bể chứa sẵn $5000\\text{ L}$ nước tinh khiết. Người ta bơm nước muối có nồng độ $30\\text{ g muối/L}$ vào bể với tốc độ $25\\text{ L/phút}$. Chứng tỏ nồng độ muối $C(t)$ (tính bằng $\\text{g/L}$) sau $t$ phút là $C(t) = \\frac{30t}{200 + t}$ và tính $\\lim_{t \\to \\infty} C(t)$.",
       "hint": "Nồng độ muối $C(t) = \\frac{\\text{Tổng khối lượng muối lúc } t}{\\text{Tổng thể tích dung dịch lúc } t}$; sau đó chia cả tử mẫu cho $25t$ (hoặc cho $t$ khi qua giới hạn).",
-      "solution": "1. Sau $t$ phút ($t \\ge 0$):\n   - Lượng nước muối bơm vào là $25t\\text{ (L)}$, mang theo lượng muối $25t \\times 30 = 750t\\text{ (g)}$.\n   - Tổng thể tích nước trong bể là $5000 + 25t\\text{ (L)}$.\n   - Nồng độ muối sau $t$ phút:\n\n$$C(t) = \\frac{750t}{5000 + 25t} = \\frac{30t}{200 + t}\\text{ (g/L)}$$\n\n2. Tính giới hạn lâu dài:\n\n$$\\lim_{t \\to \\infty} C(t) = \\lim_{t \\to \\infty} \\frac{30}{200/t + 1} = 30\\text{ (g/L)}$$\n\n   (Về lâu dài, nước trong bể tiến dần về đúng nồng độ $30\\text{ g/L}$ của dòng nước muối đầu vào).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tính lượng muối và thể tích",
+            "content": "Bể ban đầu không có muối. Mỗi phút thêm $25$ L chứa $30\\cdot25=750$ g muối. Sau $t$ phút lượng muối là $750t$ g và thể tích là $5000+25t$ L theo mô hình chỉ có dòng vào."
+          },
+          {
+            "stepTitle": "Lập nồng độ",
+            "content": "Chia khối lượng muối cho thể tích được $C(t)=750t/(5000+25t)$. Chia cả hai cho $25$ cho $C(t)=30t/(200+t)$."
+          },
+          {
+            "stepTitle": "Lấy giới hạn",
+            "content": "Với $t>0$, chia tiếp cho $t$ được $C(t)=30/(200/t+1)\\to30$. Phần nước tinh khiết ban đầu ngày càng chiếm tỉ lệ nhỏ."
+          }
+        ],
+        "finalAnswer": "$C(t)=30t/(200+t)$ g/L, $\\displaystyle\\lim_{t\\to\\infty}C(t)=30$ g/L."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -388,7 +828,27 @@
       "title": "Câu 18: Bài toán ném đá trên Sao Hỏa: vận tốc tức thời và thời điểm rơi",
       "problem": "Một tảng đá được ném thẳng đứng lên trên từ bề mặt Sao Hỏa với vận tốc ban đầu $10\\text{ m/s}$, độ cao sau $t$ giây là $H(t) = 10t - 1.86t^2$ (mét).\n- **(a)** Tìm vận tốc của tảng đá sau $1$ giây.\n- **(b)** Tìm vận tốc của tảng đá tại thời điểm $t = a$.\n- **(c)** Khi nào tảng đá chạm lại bề mặt Sao Hỏa?\n- **(d)** Vận tốc của tảng đá khi chạm đất là bao nhiêu?",
       "hint": "Dùng định nghĩa giới hạn sai phân để tìm $v(a) = H'(a)$, giải $H(t) = 0$ ($t > 0$) để tìm thời điểm chạm đất rồi thay vào $v(t)$.",
-      "solution": "1. **(b) Tính $v(a)$ tổng quát trước:**\n\n$$v(a) = \\lim_{h \\to 0} \\frac{H(a+h) - H(a)}{h} = \\lim_{h \\to 0} \\frac{10h - 3.72ah - 1.86h^2}{h} = 10 - 3.72a\\text{ (m/s)}$$\n\n2. **(a)** Thay $a = 1$: $v(1) = 10 - 3.72(1) = 6.28\\text{ m/s}$.\n3. **(c)** Chạm đất ($t > 0$) khi $H(t) = t(10 - 1.86t) = 0 \\iff t = \\frac{10}{1.86} = \\frac{500}{93} \\approx 5.38\\text{ s}$.\n4. **(d)** Vận tốc lúc chạm đất:\n\n$$v\\left(\\frac{500}{93}\\right) = 10 - 3.72 \\cdot \\frac{10}{1.86} = 10 - 20 = -10\\text{ m/s}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$v(1)=6.28$ m/s."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$v(a)=10-3.72a$ m/s."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Khoảng $5.38$ giây."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$-10$ m/s."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -403,25 +863,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tìm vận tốc của tảng đá sau $1$ giây.",
-          "solution": "**Công thức vận tốc tức thời:** $v(t) = \\lim_{h \\to 0} \\frac{H(t+h) - H(t)}{h}$.\n\nTính tại $t = 1$ (có $H(1) = 10 - 1.86 = 8.14$):\n\n$$v(1) = \\lim_{h \\to 0} \\frac{[10(1+h) - 1.86(1+h)^2] - 8.14}{h} = \\lim_{h \\to 0} (6.28 - 1.86h) = 6.28\\text{ m/s}$$\n\n⇒ **Kết luận:** Sau $1$ giây, tảng đá đang đi lên với vận tốc **$6.28\\text{ m/s}$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Lập thương sai phân",
+                "content": "Vận tốc tức thời là giới hạn vận tốc trung bình. Ta có $H(1+h)-H(1)=10h-1.86[(1+h)^2-1]=10h-1.86(2h+h^2)$."
+              },
+              {
+                "stepTitle": "Chia cho thời gian",
+                "content": "Với $h\\ne0$, chia cho $h$ được $10-3.72-1.86h$. Cho $h\\to0$ thu được $6.28>0$, tức đá đang đi lên."
+              }
+            ],
+            "finalAnswer": "$v(1)=6.28$ m/s."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Tìm vận tốc của tảng đá tại thời điểm $t = a$.",
-          "solution": "**Công thức:** $v(a) = \\lim_{h \\to 0} \\frac{H(a+h) - H(a)}{h}$.\n\nKhai triển tử số:\n$$H(a+h) - H(a) = 10h - 1.86(2ah + h^2) = h(10 - 3.72a - 1.86h)$$\n\nRút gọn $h$ rồi lấy giới hạn khi $h \\to 0$:\n\n$$v(a) = \\lim_{h \\to 0} (10 - 3.72a - 1.86h) = 10 - 3.72a\\text{ (m/s)}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển độ tăng",
+                "content": "Ta có $H(a+h)-H(a)=10h-1.86[(a+h)^2-a^2]$. Vì $(a+h)^2-a^2=2ah+h^2$, có thể đặt $h$ ra ngoài được $h(10-3.72a-1.86h)$."
+              },
+              {
+                "stepTitle": "Dùng định nghĩa",
+                "content": "Chia cho $h\\ne0$ rồi cho $h\\to0$. Hạng $-1.86h$ triệt tiêu, hai hạng còn lại không phụ thuộc $h$."
+              }
+            ],
+            "finalAnswer": "$v(a)=10-3.72a$ m/s."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Khi nào tảng đá chạm lại bề mặt Sao Hỏa?",
-          "solution": "**Điều kiện chạm đất:** $H(t) = 0$ với $t > 0$ (bỏ nghiệm $t = 0$ là lúc mới ném).\n\n$$10t - 1.86t^2 = 0 \\iff t(10 - 1.86t) = 0 \\implies t = \\frac{10}{1.86} = \\frac{500}{93} \\approx 5.38\\text{ s}$$\n\n⇒ **Kết luận:** Tảng đá chạm lại bề mặt sau khoảng **$5.38$ giây**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đặt điều kiện chạm đất",
+                "content": "Mặt đất ứng với $H(t)=0$. Tách nhân tử chung từ $10t-1.86t^2=0$ được $t(10-1.86t)=0$."
+              },
+              {
+                "stepTitle": "Chọn nghiệm sau khi ném",
+                "content": "Nghiệm $0$ là lúc bắt đầu. Nghiệm còn lại thỏa $1.86t=10$, suy ra $t=10/1.86=500/93\\approx5.37634$."
+              }
+            ],
+            "finalAnswer": "Khoảng $5.38$ giây."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Vận tốc của tảng đá khi chạm đất là bao nhiêu?",
-          "solution": "**Thay thời điểm chạm đất** $t = \\frac{10}{1.86}$ vào công thức vận tốc $v(t) = 10 - 3.72t$ ở ý (b):\n\n$$v\\left(\\frac{500}{93}\\right) = 10 - 3.72 \\cdot \\frac{10}{1.86} = 10 - 20 = -10\\text{ m/s}$$\n\n⇒ **Kết luận:** Vận tốc khi chạm đất là **$-10\\text{ m/s}$** (cùng độ lớn, ngược chiều lúc ném lên)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giữ thời điểm chính xác",
+                "content": "Từ $H(t)=t(10-1.86t)=0$, thời điểm trở lại mặt đất là $T=10/1.86$. Dùng phân số này để tránh sai số làm tròn ở phép tính vận tốc."
+              },
+              {
+                "stepTitle": "Tính vận tốc có dấu",
+                "content": "Đạo hàm $H$ cho $v=10-3.72t$. Thế $T$ được $v(T)=10-3.72(10/1.86)=10-2\\cdot10=-10$. Dấu âm nghĩa là đá đang đi xuống."
+              }
+            ],
+            "finalAnswer": "$-10$ m/s."
+          }
         }
       ]
     },
@@ -432,7 +940,23 @@
       "title": "Câu 19: Ước lượng tốc độ tăng cửa hàng cà phê từ bảng số liệu rời rạc",
       "problem": "Bảng số lượng cửa hàng $N(t)$ của một chuỗi cà phê qua các năm: $N(2008) = 16680$, $N(2010) = 16858$, $N(2012) = 18066$, $N(2014) = 21366$, $N(2016) = 25085$.\n- **(a)** Tìm tốc độ tăng trưởng trung bình trong các giai đoạn: *(i)* $2008$–$2010$; *(ii)* $2010$–$2012$.\n- **(b)** Ước lượng tốc độ tăng tức thời tại năm $2010$ bằng trung bình cộng hai độ dốc kề bên.\n- **(c)** Ước lượng độ dốc tiếp tuyến $N'(2010)$ từ nhận xét đường cong trơn đi qua các điểm.",
       "hint": "Tốc độ trung bình trên $[t_1, t_2]$ là $\\frac{N(t_2) - N(t_1)}{t_2 - t_1}$ (đơn vị cửa hàng/năm).",
-      "solution": "1. **(a)**\n   - *(i)* Giai đoạn $[2008, 2010]$: $\\frac{16858 - 16680}{2010 - 2008} = \\frac{178}{2} = 89\\text{ cửa hàng/năm}$.\n   - *(ii)* Giai đoạn $[2010, 2012]$: $\\frac{18066 - 16858}{2012 - 2010} = \\frac{1208}{2} = 604\\text{ cửa hàng/năm}$.\n2. **(b)** Ước lượng tại $t = 2010$ theo sai phân trung tâm (trung bình hai cát tuyến trái và phải):\n\n$$N'(2010) \\approx \\frac{89 + 604}{2} = 346.5\\text{ cửa hàng/năm}$$\n\n3. **(c)** Do đồ thị tăng chậm ở giai đoạn 2008–2010 rồi bứt tốc mạnh từ 2010–2012 (lõm lên), độ dốc tiếp tuyến tại $2010$ ước lượng trong khoảng $300\\text{–}350\\text{ cửa hàng/năm}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Năm 2008–2010 tăng $89$ cửa hàng/năm, năm 2010–2012 tăng $604$ cửa hàng/năm."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$N'(2010)\\approx346.5$ cửa hàng/năm."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Khoảng $347$ cửa hàng/năm theo dây cung đối xứng."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -447,19 +971,55 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tìm tốc độ tăng trưởng trung bình trong các giai đoạn: *(i)* $2008$–$2010$; *(ii)* $2010$–$2012$.",
-          "solution": "*(i)* Giai đoạn $[2008, 2010]$: $\\frac{16858 - 16680}{2010 - 2008} = \\frac{178}{2} = 89\\text{ cửa hàng/năm}$.\n   - *(ii)* Giai đoạn $[2010, 2012]$: $\\frac{18066 - 16858}{2012 - 2010} = \\frac{1208}{2} = 604\\text{ cửa hàng/năm}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn công thức",
+                "content": "Tốc độ tăng trung bình là số cửa hàng tăng thêm chia cho số năm trôi qua. Mỗi giai đoạn dài hai năm nên phải chia hiệu cho $2$."
+              },
+              {
+                "stepTitle": "Thay số theo từng giai đoạn",
+                "content": "Giai đoạn đầu cho $(16858-16680)/2=178/2=89$. Giai đoạn sau cho $(18066-16858)/2=1208/2=604$."
+              }
+            ],
+            "finalAnswer": "Năm 2008–2010 tăng $89$ cửa hàng/năm, năm 2010–2012 tăng $604$ cửa hàng/năm."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Ước lượng tốc độ tăng tức thời tại năm $2010$ bằng trung bình cộng hai độ dốc kề bên.",
-          "solution": "Ước lượng tại $t = 2010$ theo sai phân trung tâm (trung bình hai cát tuyến trái và phải):\n\n$$N'(2010) \\approx \\frac{89 + 604}{2} = 346.5\\text{ cửa hàng/năm}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn hai dây cung",
+                "content": "Năm 2010 nằm chính giữa 2008 và 2012 nên hai hệ số góc kề có trọng số bằng nhau. Hai tốc độ là $(16858-16680)/2=89$ và $(18066-16858)/2=604$."
+              },
+              {
+                "stepTitle": "Tính trung bình",
+                "content": "Cộng hai tốc độ rồi chia đôi được $(89+604)/2=693/2=346.5$. Đây cũng là độ dốc dây cung nối 2008 với 2012."
+              }
+            ],
+            "finalAnswer": "$N'(2010)\\approx346.5$ cửa hàng/năm."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Ước lượng độ dốc tiếp tuyến $N'(2010)$ từ nhận xét đường cong trơn đi qua các điểm.",
-          "solution": "Do đồ thị tăng chậm ở giai đoạn 2008–2010 rồi bứt tốc mạnh từ 2010–2012 (lõm lên), độ dốc tiếp tuyến tại $2010$ ước lượng trong khoảng $300\\text{–}350\\text{ cửa hàng/năm}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn cách ước lượng",
+                "content": "Bảng số liệu không xác định duy nhất độ dốc tiếp tuyến. Nếu đường cong đủ trơn và không thay đổi độ cong quá nhanh gần năm 2010, có thể dùng dây cung đối xứng quanh năm đó để xấp xỉ tiếp tuyến."
+              },
+              {
+                "stepTitle": "Tính độ dốc",
+                "content": "Hai điểm gần nhất ở hai phía là $(2008,16680)$ và $(2012,18066)$. Hệ số góc là $(18066-16680)/(2012-2008)=1386/4=346.5$. Đây là một ước lượng, không phải giá trị chính xác suy ra từ bảng."
+              }
+            ],
+            "finalAnswer": "Khoảng $347$ cửa hàng/năm theo dây cung đối xứng."
+          }
         }
       ]
     },
@@ -470,7 +1030,23 @@
       "title": "Câu 20: Chứng minh f(x) = x sin(1/x) (f(0) = 0) không có đạo hàm tại x = 0",
       "problem": "Cho $f(x) = \\begin{cases} x \\sin(1/x) & \\text{nếu } x \\ne 0 \\\\ 0 & \\text{nếu } x = 0 \\end{cases}$. Chứng minh $f$ **không** khả vi tại $x = 0$ (chứng minh $f'(0)$ không tồn tại).",
       "hint": "Lập thẳng tỉ số sai phân $\\frac{f(0+h) - f(0)}{h}$ rồi chỉ ra hàm nhận được dao động vô hạn lần khi $h \\to 0$.",
-      "solution": "1. Theo định nghĩa đạo hàm tại $x = 0$:\n\n$$f'(0) = \\lim_{h \\to 0} \\frac{f(0 + h) - f(0)}{h} = \\lim_{h \\to 0} \\frac{h \\sin(1/h) - 0}{h} = \\lim_{h \\to 0} \\sin\\left(\\frac{1}{h}\\right)$$\n\n2. Khi $h \\to 0$, chọn hai dãy tiến về $0$:\n   - $h_k = \\frac{1}{2k\\pi + \\pi/2} \\to 0 \\implies \\sin(1/h_k) = 1$.\n   - $h'_k = \\frac{1}{2k\\pi - \\pi/2} \\to 0 \\implies \\sin(1/h'_k) = -1$.\n3. Vì giới hạn $\\lim_{h \\to 0} \\sin(1/h)$ không tồn tại nên $f'(0)$ **không tồn tại** ($f$ liên tục tại $0$ nhưng không khả vi tại $0$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Lập thương sai phân",
+            "content": "Tại $0$, dùng định nghĩa vì công thức chứa $1/x$ không áp dụng ở gốc. Với $h\\ne0$, $\\frac{f(h)-f(0)}h=\\frac{h\\sin(1/h)}h=\\sin(1/h)$."
+          },
+          {
+            "stepTitle": "Dựng hai dãy",
+            "content": "Chọn $h_n=1/(\\pi/2+2n\\pi)$ và $k_n=1/(3\\pi/2+2n\\pi)$. Cả hai tiến về $0$, nhưng $\\sin(1/h_n)=1$ còn $\\sin(1/k_n)=-1$."
+          },
+          {
+            "stepTitle": "So sánh với tính liên tục",
+            "content": "Thương sai phân có hai giới hạn khác nhau nên không tồn tại đạo hàm. Tuy vậy $|f(x)|\\le|x|$ cho thấy $f(x)\\to0=f(0)$."
+          }
+        ],
+        "finalAnswer": "Hàm liên tục nhưng không khả vi tại $0$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -487,7 +1063,23 @@
       "title": "Câu 21: Ước lượng đạo hàm f'(0), f'(1), ..., f'(7) từ đồ thị hàm số",
       "problem": "Cho đồ thị đường cong trơn $y = f(x)$ trên $[0, 7]$ đạt cực đại địa phương tại $(1, 2)$, đi qua $(3, 0.5)$ theo chiều giảm dốc nhất, đạt cực tiểu địa phương tại $(5, -1)$ rồi tăng trở lại qua $(6, -0.5)$ và $(7, 0.5)$. Hãy ước lượng gần đúng các giá trị $f'(0), f'(1), f'(2), f'(3), f'(4), f'(5), f'(6), f'(7)$.",
       "hint": "Tại đỉnh cực đại $(1, 2)$ và đáy cực tiểu $(5, -1)$ tiếp tuyến nằm ngang nên $f' = 0$; ở phần giảm $f' < 0$, phần tăng $f' > 0$ và mô phỏng theo hình sin có biên độ $1.5$, chu kỳ $8$.",
-      "solution": "1. Đường cong có dạng tuần hoàn trơn $f(x) \\approx 0.5 + 1.5\\sin\\left(\\frac{\\pi(x+1)}{4}\\right)$ nên $f'(x) \\approx \\frac{3\\pi}{8}\\cos\\left(\\frac{\\pi(x+1)}{4}\\right)$ ($\\frac{3\\pi}{8} \\approx 1.18$).\n2. Giá trị ước lượng độ dốc tiếp tuyến tại từng điểm nguyên:\n   - $f'(1) = 0$ và $f'(5) = 0$ (tiếp tuyến nằm ngang tại cực đại/cực tiểu).\n   - Đoạn tăng $[0, 1]$: $f'(0) \\approx +0.8 \\text{ đến } +1.0$.\n   - Đoạn giảm $[1, 5]$: $f'(2) \\approx -0.8$, $f'(3) \\approx -1.2$ (dốc xuống mạnh nhất), $f'(4) \\approx -0.8$.\n   - Đoạn tăng $[5, 7]$: $f'(6) \\approx +0.8$, $f'(7) \\approx +1.2$ (dốc lên mạnh nhất).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xác định độ dốc chắc chắn",
+            "content": "Tại hai cực trị trơn bên trong đoạn, tiếp tuyến nằm ngang nên $f'(1)=f'(5)=0$. Hàm giảm từ $1$ đến $5$ và dốc xuống mạnh nhất ở $3$. Các điểm mô tả trong đề không xác định duy nhất những đạo hàm còn lại."
+          },
+          {
+            "stepTitle": "Chọn một đường cong để ước lượng",
+            "content": "Dùng đường sin gần đúng có đường giữa $(2-1)/2=0.5$, biên độ $(2+1)/2=1.5$ và nửa chu kỳ $5-1=4$. Chọn $p(x)=0.5+1.5\\sin(\\pi(x+1)/4)$ để đạt cực đại ở $1$. Mô hình cho $p(6)\\approx-0.56$, gần dữ kiện $-0.5$."
+          },
+          {
+            "stepTitle": "Lấy đạo hàm mô hình",
+            "content": "Ta có $p'(x)=(3\\pi/8)\\cos(\\pi(x+1)/4)$. Thế lần lượt $0$ đến $7$, dùng $3\\pi/8\\approx1.18$ và $(3\\pi/8)/\\sqrt2\\approx0.83$. Ở hai đầu đoạn hiểu là độ dốc một phía."
+          }
+        ],
+        "finalAnswer": "Một ước lượng theo thứ tự từ $0$ đến $7$ là $(0.83,0,-0.83,-1.18,-0.83,0,0.83,1.18)$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -504,7 +1096,59 @@
       "title": "Câu 22: Tính đạo hàm 12 hàm số bằng định nghĩa và tìm miền xác định D_f, D_{f'}",
       "problem": "Dùng định nghĩa giới hạn tìm đạo hàm của các hàm số sau và nêu tập xác định của hàm lẫn của đạo hàm:\n- **(a)** $f(x) = 3x - 8$ $\\quad$ **(b)** $f(x) = mx + b$ $\\quad$ **(c)** $f(t) = 2.5t^2 + 6t$ $\\quad$ **(d)** $f(x) = 4 + 8x - 5x^2$\n- **(e)** $f(p) = 4p^3 + 3p$ $\\quad$ **(f)** $f(t) = t^3 - 5t + 1$ $\\quad$ **(g)** $g(x) = \\frac{1}{x^2 - 4}$ $\\quad$ **(h)** $f(v) = \\frac{v}{v + 2}$\n- **(i)** $f(u) = \\frac{u + 1}{4u - 1}$ $\\quad$ **(j)** $f(x) = x^4$ $\\quad$ **(k)** $f(x) = \\frac{1}{\\sqrt{1 + x}}$ $\\quad$ **(l)** $g(x) = \\frac{1}{1 + \\sqrt{x}}$",
       "hint": "Lập $\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$; chú ý hai câu **(k)** và **(l)** có điều kiện căn ở mẫu hoặc tại biên $x = 0$.",
-      "solution": "1. **(a)** $f'(x) = \\lim_{h\\to 0} \\frac{3h}{h} = 3$; $D_f = D_{f'} = \\mathbb{R}$.\n2. **(b)** $f'(x) = m$; $D_f = D_{f'} = \\mathbb{R}$.\n3. **(c)** $f'(t) = \\lim_{h\\to 0} \\frac{2.5(2th + h^2) + 6h}{h} = 5t + 6$; $D_f = D_{f'} = \\mathbb{R}$.\n4. **(d)** $f'(x) = 8 - 10x$; $D_f = D_{f'} = \\mathbb{R}$.\n5. **(e)** $f'(p) = \\lim_{h\\to 0} (12p^2 + 12ph + 4h^2 + 3) = 12p^2 + 3$; $D_f = D_{f'} = \\mathbb{R}$.\n6. **(f)** $f'(t) = 3t^2 - 5$; $D_f = D_{f'} = \\mathbb{R}$.\n7. **(g)** $g'(x) = \\lim_{h\\to 0} \\frac{-(2xh+h^2)}{h((x+h)^2-4)(x^2-4)} = -\\frac{2x}{(x^2 - 4)^2}$; $D_g = D_{g'} = \\mathbb{R} \\setminus \\{\\pm 2\\}$.\n8. **(h)** $f'(v) = \\lim_{h\\to 0} \\frac{2h}{h(v+h+2)(v+2)} = \\frac{2}{(v + 2)^2}$; $D_f = D_{f'} = \\mathbb{R} \\setminus \\{-2\\}$.\n9. **(i)** $f'(u) = \\lim_{h\\to 0} \\frac{-5h}{h(4u+4h-1)(4u-1)} = -\\frac{5}{(4u - 1)^2}$; $D_f = D_{f'} = \\mathbb{R} \\setminus \\{1/4\\}$.\n10. **(j)** $f'(x) = \\lim_{h\\to 0} (4x^3 + 6x^2h + 4xh^2 + h^3) = 4x^3$; $D_f = D_{f'} = \\mathbb{R}$.\n11. **(k)** $f'(x) = \\lim_{h\\to 0} \\frac{-h}{h\\sqrt{1+x+h}\\sqrt{1+x}(\\sqrt{1+x}+\\sqrt{1+x+h})} = -\\frac{1}{2(1 + x)^{3/2}}$; $D_f = D_{f'} = (-1, +\\infty)$.\n12. **(l)** Với $x > 0$: $g'(x) = \\lim_{h\\to 0} \\frac{-\\sqrt{x+h}+\\sqrt{x}}{h(1+\\sqrt{x+h})(1+\\sqrt{x})} = -\\frac{1}{2\\sqrt{x}(1 + \\sqrt{x})^2}$. Tại $x = 0$: $g(0) = 1$ xác định nhưng $g'_+(0) = -\\infty$. Vậy $D_g = [0, +\\infty)$, còn $D_{g'} = (0, +\\infty)$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f'(x)=3$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$f'(x)=m$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$f'(t)=5t+6$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$f'(x)=8-10x$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$f'(p)=12p^2+3$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$f'(t)=3t^2-5$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$g'(x)=-2x/(x^2-4)^2$, $D_g=D_{g'}=\\mathbb R\\setminus\\{-2,2\\}$."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$f'(v)=2/(v+2)^2$, $D_f=D_{f'}=\\mathbb R\\setminus\\{-2\\}$."
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$f'(u)=-5/(4u-1)^2$, $D_f=D_{f'}=\\mathbb R\\setminus\\{1/4\\}$."
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$f'(x)=4x^3$, $D_f=D_{f'}=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$f'(x)=-1/[2(1+x)^{3/2}]$, $D_f=D_{f'}=(-1,+\\infty)$."
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$g'(x)=-1/[2\\sqrt x(1+\\sqrt x)^2]$, $D_g=[0,+\\infty)$, $D_{g'}=(0,+\\infty)$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -519,73 +1163,225 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = 3x - 8$",
-          "solution": "$f'(x) = \\lim_{h\\to 0} \\frac{3h}{h} = 3$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tạo hiệu",
+                "content": "Với $h\\ne0$, ta có $f(x+h)-f(x)=3(x+h)-8-(3x-8)=3h$. Hằng số bị triệt tiêu vì cùng xuất hiện ở hai giá trị."
+              },
+              {
+                "stepTitle": "Lấy giới hạn",
+                "content": "Chia hiệu cho $h$ được $3h/h=3$ nên giới hạn bằng $3$. Không có điều kiện nào hạn chế $x$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=3$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = mx + b$",
-          "solution": "$f'(x) = m$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tạo hiệu",
+                "content": "Vì $m,b$ là hằng số, $f(x+h)-f(x)=mx+mh+b-mx-b=mh$. Chỉ phần phụ thuộc số gia còn lại."
+              },
+              {
+                "stepTitle": "Lấy giới hạn",
+                "content": "Với $h\\ne0$, thương sai phân $mh/h=m$ không phụ thuộc $h$. Giới hạn tồn tại tại mọi số thực, kể cả khi $m=0$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=m$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(t) = 2.5t^2 + 6t$",
-          "solution": "$f'(t) = \\lim_{h\\to 0} \\frac{2.5(2th + h^2) + 6h}{h} = 5t + 6$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển bình phương",
+                "content": "Từ $(t+h)^2-t^2=2th+h^2$ có $f(t+h)-f(t)=2.5(2th+h^2)+6h=h(5t+2.5h+6)$."
+              },
+              {
+                "stepTitle": "Lấy giới hạn",
+                "content": "Khử $h\\ne0$ rồi cho $h\\to0$ trong $5t+2.5h+6$. Vì biểu thức còn lại là đa thức nên giới hạn tồn tại với mọi $t$."
+              }
+            ],
+            "finalAnswer": "$f'(t)=5t+6$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$f(x) = 4 + 8x - 5x^2$",
-          "solution": "$f'(x) = 8 - 10x$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính độ tăng",
+                "content": "Hạng $4$ triệt tiêu khi trừ. Dùng $(x+h)^2-x^2=2xh+h^2$ được $f(x+h)-f(x)=8h-5(2xh+h^2)=h(8-10x-5h)$."
+              },
+              {
+                "stepTitle": "Chia và lấy giới hạn",
+                "content": "Thương sai phân bằng $8-10x-5h$ khi $h\\ne0$. Cho $h\\to0$ chỉ còn $8-10x$. Các phép tính hợp lệ với mọi $x$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=8-10x$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$f(p) = 4p^3 + 3p$",
-          "solution": "$f'(p) = \\lim_{h\\to 0} (12p^2 + 12ph + 4h^2 + 3) = 12p^2 + 3$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển lập phương",
+                "content": "Dùng $(p+h)^3-p^3=3p^2h+3ph^2+h^3$. Nhân với $4$ rồi cộng $3h$ cho $f(p+h)-f(p)=12p^2h+12ph^2+4h^3+3h$."
+              },
+              {
+                "stepTitle": "Chia và lấy giới hạn",
+                "content": "Chia cho $h\\ne0$ được $12p^2+12ph+4h^2+3$. Hai hạng chứa $h$ về không với mọi $p$ cố định."
+              }
+            ],
+            "finalAnswer": "$f'(p)=12p^2+3$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$f(t) = t^3 - 5t + 1$",
-          "solution": "$f'(t) = 3t^2 - 5$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tạo hiệu",
+                "content": "Hai hằng số $1$ triệt tiêu. Khai triển $(t+h)^3$ rồi trừ $t^3$ và trừ thêm $5h$ được $3t^2h+3th^2+h^3-5h$."
+              },
+              {
+                "stepTitle": "Lấy giới hạn",
+                "content": "Thương sai phân bằng $3t^2+3th+h^2-5$ với $h\\ne0$. Khi $h\\to0$, hai hạng ở giữa triệt tiêu, không có hạn chế nào đối với $t$."
+              }
+            ],
+            "finalAnswer": "$f'(t)=3t^2-5$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$g(x) = \\frac{1}{x^2 - 4}$",
-          "solution": "$g'(x) = \\lim_{h\\to 0} \\frac{-(2xh+h^2)}{h((x+h)^2-4)(x^2-4)} = -\\frac{2x}{(x^2 - 4)^2}$; $D_g = D_{g'} = \\mathbb{R} \\setminus \\{\\pm 2\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra mẫu và quy đồng",
+                "content": "Loại $x=\\pm2$. Với $h$ đủ nhỏ, thương sai phân là $\\frac{(x^2-4)-[(x+h)^2-4]}{h[(x+h)^2-4](x^2-4)}$. Tử bằng $-2xh-h^2=-h(2x+h)$."
+              },
+              {
+                "stepTitle": "Khử số gia",
+                "content": "Chia cả hai cho $h\\ne0$ còn $-(2x+h)/([(x+h)^2-4](x^2-4))$. Khi $h\\to0$, mẫu về $(x^2-4)^2$ khác không trên miền đã chọn."
+              }
+            ],
+            "finalAnswer": "$g'(x)=-2x/(x^2-4)^2$, $D_g=D_{g'}=\\mathbb R\\setminus\\{-2,2\\}$."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$f(v) = \\frac{v}{v + 2}$",
-          "solution": "$f'(v) = \\lim_{h\\to 0} \\frac{2h}{h(v+h+2)(v+2)} = \\frac{2}{(v + 2)^2}$; $D_f = D_{f'} = \\mathbb{R} \\setminus \\{-2\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Quy đồng",
+                "content": "Loại $v=-2$. Tử của hiệu hai phân thức sau quy đồng là $(v+h)(v+2)-v(v+h+2)=v^2+2v+hv+2h-v^2-hv-2v=2h$."
+              },
+              {
+                "stepTitle": "Lập thương sai phân",
+                "content": "Chia cho $h\\ne0$ còn $2/[(v+h+2)(v+2)]$. Lấy giới hạn cho mẫu $(v+2)^2$, khác không với mọi $v$ trong miền xác định."
+              }
+            ],
+            "finalAnswer": "$f'(v)=2/(v+2)^2$, $D_f=D_{f'}=\\mathbb R\\setminus\\{-2\\}$."
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$f(u) = \\frac{u + 1}{4u - 1}$",
-          "solution": "$f'(u) = \\lim_{h\\to 0} \\frac{-5h}{h(4u+4h-1)(4u-1)} = -\\frac{5}{(4u - 1)^2}$; $D_f = D_{f'} = \\mathbb{R} \\setminus \\{1/4\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Quy đồng và tách số gia",
+                "content": "Loại $u=1/4$. Tử của hiệu sau quy đồng là $(u+1+h)(4u-1)-(u+1)(4u-1+4h)$. Khử tích chung được $h(4u-1)-4h(u+1)=-5h$."
+              },
+              {
+                "stepTitle": "Chia và lấy giới hạn",
+                "content": "Thương sai phân là $-5/[(4u+4h-1)(4u-1)]$. Khi $h\\to0$ hai thừa số mẫu đều tiến tới $4u-1\\ne0$."
+              }
+            ],
+            "finalAnswer": "$f'(u)=-5/(4u-1)^2$, $D_f=D_{f'}=\\mathbb R\\setminus\\{1/4\\}$."
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$f(x) = x^4$",
-          "solution": "$f'(x) = \\lim_{h\\to 0} (4x^3 + 6x^2h + 4xh^2 + h^3) = 4x^3$; $D_f = D_{f'} = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển nhị thức",
+                "content": "Vì cần khử số gia ở mẫu, khai triển $(x+h)^4-x^4=4x^3h+6x^2h^2+4xh^3+h^4$. Mỗi hạng đều chứa $h$."
+              },
+              {
+                "stepTitle": "Lấy giới hạn",
+                "content": "Chia cho $h\\ne0$ được $4x^3+6x^2h+4xh^2+h^3$. Khi $h\\to0$ chỉ hạng đầu còn lại. Đa thức xác định trên toàn trục."
+              }
+            ],
+            "finalAnswer": "$f'(x)=4x^3$, $D_f=D_{f'}=\\mathbb R$."
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$f(x) = \\frac{1}{\\sqrt{1 + x}}$",
-          "solution": "$f'(x) = \\lim_{h\\to 0} \\frac{-h}{h\\sqrt{1+x+h}\\sqrt{1+x}(\\sqrt{1+x}+\\sqrt{1+x+h})} = -\\frac{1}{2(1 + x)^{3/2}}$; $D_f = D_{f'} = (-1, +\\infty)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Quy đồng hai nghịch đảo",
+                "content": "Căn nằm ở mẫu nên cần $x>-1$. Đặt $a=\\sqrt{1+x+h},b=\\sqrt{1+x}$. Thương sai phân là $(1/a-1/b)/h=(b-a)/(hab)$."
+              },
+              {
+                "stepTitle": "Nhân liên hợp",
+                "content": "Vì $(b-a)(b+a)=b^2-a^2=-h$, nhân với $(b+a)/(b+a)$ rồi khử $h$ được $-1/[ab(a+b)]$."
+              },
+              {
+                "stepTitle": "Lấy giới hạn",
+                "content": "Khi $h\\to0$, $a\\to b>0$, nên mẫu về $2b^3=2(1+x)^{3/2}$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=-1/[2(1+x)^{3/2}]$, $D_f=D_{f'}=(-1,+\\infty)$."
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$g(x) = \\frac{1}{1 + \\sqrt{x}}$",
-          "solution": "Với $x > 0$: $g'(x) = \\lim_{h\\to 0} \\frac{-\\sqrt{x+h}+\\sqrt{x}}{h(1+\\sqrt{x+h})(1+\\sqrt{x})} = -\\frac{1}{2\\sqrt{x}(1 + \\sqrt{x})^2}$. Tại $x = 0$: $g(0) = 1$ xác định nhưng $g'_+(0) = -\\infty$. Vậy $D_g = [0, +\\infty)$, còn $D_{g'} = (0, +\\infty)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Quy đồng",
+                "content": "Miền của hàm là $x\\ge0$. Với $x>0$, hiệu hai giá trị chia cho $h$ bằng $\\frac{\\sqrt x-\\sqrt{x+h}}{h(1+\\sqrt{x+h})(1+\\sqrt x)}$."
+              },
+              {
+                "stepTitle": "Nhân liên hợp",
+                "content": "Nhân với tổng hai căn để tử thành $x-(x+h)=-h$. Khử $h$ rồi cho $h\\to0$ được $-1/[2\\sqrt x(1+\\sqrt x)^2]$."
+              },
+              {
+                "stepTitle": "Kiểm tra đầu mút",
+                "content": "Tại $0$, thương sai phân phải bằng $(1/(1+\\sqrt h)-1)/h=-1/[\\sqrt h(1+\\sqrt h)]\\to-\\infty$. Vậy không có đạo hàm hữu hạn tại $0$."
+              }
+            ],
+            "finalAnswer": "$g'(x)=-1/[2\\sqrt x(1+\\sqrt x)^2]$, $D_g=[0,+\\infty)$, $D_{g'}=(0,+\\infty)$."
+          }
         }
       ]
     },
@@ -596,7 +1392,27 @@
       "title": "Câu 23: Ước lượng bảng đạo hàm N'(t) từ số liệu ca phẫu thuật (2000–2014)",
       "problem": "Số ca phẫu thuật thẩm mỹ $N(t)$ (đơn vị: nghìn ca) qua các năm: $(2000, 5500)$, $(2002, 4897)$, $(2004, 7470)$, $(2006, 9138)$, $(2008, 10897)$, $(2010, 11561)$, $(2012, 13035)$, $(2014, 13945)$.\n- **(a)** Ý nghĩa và đơn vị của $N'(t)$ là gì?\n- **(b)** Lập bảng ước lượng giá trị $N'(t)$ tại các mốc năm đã cho.\n- **(c)** Phác họa dáng điệu đồ thị $N(t)$ và $N'(t)$.\n- **(d)** Làm thế nào để thu được ước lượng $N'(t)$ chính xác hơn?",
       "hint": "Tại hai đầu mút $2000$ và $2014$ dùng cát tuyến kề sát; tại các năm bên trong dùng trung bình cộng độ dốc bên trái và bên phải.",
-      "solution": "1. **(a)** $N'(t)$ biểu diễn **tốc độ thay đổi số ca phẫu thuật mỗi năm**, đơn vị là **nghìn ca/năm** (ví dụ $N'(t) > 0$ nghĩa là số ca đang tăng).\n2. **(b) Tính tốc độ trên từng khoảng $2$ năm:**\n   - $2000\\text{–}2002$: $-301.5$; $\\;2002\\text{–}2004$: $+1286.5$; $\\;2004\\text{–}2006$: $+834.0$; $\\;2006\\text{–}2008$: $+879.5$; $\\;2008\\text{–}2010$: $+332.0$; $\\;2010\\text{–}2012$: $+737.0$; $\\;2012\\text{–}2014$: $+455.0$.\n   - Lấy trung bình hai phía cho các năm giữa (còn đầu mút giữ nguyên độ dốc biên):\n     + $N'(2000) \\approx -301.5$, $\\;N'(2002) \\approx 492.5$, $\\;N'(2004) \\approx 1060.25$, $\\;N'(2006) \\approx 856.75$,\n     + $N'(2008) \\approx 605.75$, $\\;N'(2010) \\approx 534.5$, $\\;N'(2012) \\approx 596.0$, $\\;N'(2014) \\approx 455.0$.\n3. **(c)** Đồ thị $N(t)$ giảm nhẹ rồi tăng liên tục, mạnh nhất quanh năm $2004$; đồ thị $N'(t)$ chủ yếu dương và đạt cực đại quanh $2004$.\n4. **(d)** Thu thập số liệu dày hơn (theo **từng năm, từng quý hoặc từng tháng**) thay vì cách quãng $2$ năm.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Tốc độ thay đổi tức thời của số ca, tính bằng nghìn ca/năm."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Theo thứ tự 2000, 2002, …, 2014 (nghìn ca/năm) là $-301.5,\\ 492.5,\\ 1060.25,\\ 856.75,\\ 605.75,\\ 534.5,\\ 596,\\ 455$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$N$ giảm rồi tăng. $N'$ chủ yếu dương, lớn nhất trong các mốc ước lượng ở năm 2004."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Dùng số liệu dày hơn quanh mốc cần tính và lấy sai phân trung tâm khi có đủ hai phía."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -611,25 +1427,77 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Ý nghĩa và đơn vị của $N'(t)$ là gì?",
-          "solution": "$N'(t)$ biểu diễn **tốc độ thay đổi số ca phẫu thuật mỗi năm**, đơn vị là **nghìn ca/năm** (ví dụ $N'(t) > 0$ nghĩa là số ca đang tăng)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét thương sai phân",
+                "content": "Trong khoảng thời gian $\\Delta t$, hiệu $N(t+\\Delta t)-N(t)$ là mức thay đổi số ca theo đơn vị nghìn. Chia cho $\\Delta t$ tính bằng năm cho tốc độ thay đổi trung bình."
+              },
+              {
+                "stepTitle": "Thu hẹp khoảng thời gian",
+                "content": "Khi $\\Delta t\\to0$, thương tiến tới $N'(t)$ nếu hàm khả vi. Dấu dương nghĩa là số ca tăng, dấu âm nghĩa là giảm."
+              }
+            ],
+            "finalAnswer": "Tốc độ thay đổi tức thời của số ca, tính bằng nghìn ca/năm."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Lập bảng ước lượng giá trị $N'(t)$ tại các mốc năm đã cho.",
-          "solution": "Tính tốc độ trên từng khoảng $2$ năm:**\n   - $2000\\text{–}2002$: $-301.5$; $\\;2002\\text{–}2004$: $+1286.5$; $\\;2004\\text{–}2006$: $+834.0$; $\\;2006\\text{–}2008$: $+879.5$; $\\;2008\\text{–}2010$: $+332.0$; $\\;2010\\text{–}2012$: $+737.0$; $\\;2012\\text{–}2014$: $+455.0$.\n   - Lấy trung bình hai phía cho các năm giữa (còn đầu mút giữ nguyên độ dốc biên):\n     + $N'(2000) \\approx -301.5$, $\\;N'(2002) \\approx 492.5$, $\\;N'(2004) \\approx 1060.25$, $\\;N'(2006) \\approx 856.75$,\n     + $N'(2008) \\approx 605.75$, $\\;N'(2010) \\approx 534.5$, $\\;N'(2012) \\approx 596.0$, $\\;N'(2014) \\approx 455.0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn công thức theo vị trí",
+                "content": "Các mốc cách nhau hai năm. Ở bên trong, lấy trung bình hai độ dốc kề cho $N'(t)\\approx[N(t+2)-N(t-2)]/4$. Tại hai đầu, chỉ có một khoảng kề nên chia hiệu cho $2$."
+              },
+              {
+                "stepTitle": "Tính các mốc đầu",
+                "content": "Tại 2000 có $(4897-5500)/2=-301.5$. Tại 2002 có $(7470-5500)/4=492.5$. Tại 2004 có $(9138-4897)/4=1060.25$. Tại 2006 có $(10897-7470)/4=856.75$."
+              },
+              {
+                "stepTitle": "Tính các mốc sau",
+                "content": "Tại 2008 có $(11561-9138)/4=605.75$. Tại 2010 có $(13035-10897)/4=534.5$. Tại 2012 có $(13945-11561)/4=596$. Tại 2014 có $(13945-13035)/2=455$."
+              }
+            ],
+            "finalAnswer": "Theo thứ tự 2000, 2002, …, 2014 (nghìn ca/năm) là $-301.5,\\ 492.5,\\ 1060.25,\\ 856.75,\\ 605.75,\\ 534.5,\\ 596,\\ 455$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Phác họa dáng điệu đồ thị $N(t)$ và $N'(t)$.",
-          "solution": "Đồ thị $N(t)$ giảm nhẹ rồi tăng liên tục, mạnh nhất quanh năm $2004$; đồ thị $N'(t)$ chủ yếu dương và đạt cực đại quanh $2004$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phác họa số ca",
+                "content": "Đặt năm trên trục ngang và số nghìn ca trên trục đứng. Nối các điểm bằng đường trơn giảm từ $5500$ xuống $4897$ rồi tăng đến $13945$. Dây cung dốc nhất nối 2002 với 2004 vì $(7470-4897)/2=1286.5$."
+              },
+              {
+                "stepTitle": "Phác họa tốc độ",
+                "content": "Đồ thị tốc độ bắt đầu dưới trục tại $-301.5$, vượt trục rồi đạt mức ước lượng cao nhất $1060.25$ tại mốc 2004. Sau đó tốc độ nhìn chung giảm, tăng nhẹ từ $534.5$ lên $596$ rồi giảm về $455$. Các cực trị giữa hai mốc không xác định chính xác từ bảng."
+              }
+            ],
+            "finalAnswer": "$N$ giảm rồi tăng. $N'$ chủ yếu dương, lớn nhất trong các mốc ước lượng ở năm 2004."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Làm thế nào để thu được ước lượng $N'(t)$ chính xác hơn?",
-          "solution": "Thu thập số liệu dày hơn (theo **từng năm, từng quý hoặc từng tháng**) thay vì cách quãng $2$ năm."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Nhận diện nguồn sai số",
+                "content": "Các độ dốc hiện tại dùng số liệu cách nhau hai năm, thậm chí bốn năm với sai phân trung tâm. Nếu tốc độ thay đổi nhiều trong khoảng đó thì độ dốc dây cung có thể khác đáng kể độ dốc tiếp tuyến."
+              },
+              {
+                "stepTitle": "Chọn mốc gần hơn",
+                "content": "Thu thập dữ liệu theo năm hoặc quý và dùng $[N(t+h)-N(t-h)]/(2h)$ với $h$ nhỏ hơn, quy đổi $h$ về năm. Chẳng hạn $h=0.25$ cho khoảng cách hai quan sát là nửa năm."
+              }
+            ],
+            "finalAnswer": "Dùng số liệu dày hơn quanh mốc cần tính và lấy sai phân trung tâm khi có đủ hai phía."
+          }
         }
       ]
     },
@@ -640,7 +1508,19 @@
       "title": "Câu 24: Kiểm tra tính khả vi tại x = 0 qua đạo hàm trái f'₋(0) và phải f'₊(0)",
       "problem": "Tìm đạo hàm trái $f'_-(0)$ và đạo hàm phải $f'_+(0)$ để xét xem hai hàm sau có khả vi tại $x = 0$ không:\n- **(a)** $f(x) = \\begin{cases} 0 & \\text{nếu } x \\le 0 \\\\ x & \\text{nếu } x > 0 \\end{cases}$\n- **(b)** $f(x) = \\begin{cases} 0 & \\text{nếu } x \\le 0 \\\\ x^2 & \\text{nếu } x > 0 \\end{cases}$",
       "hint": "Hàm khả vi tại $0$ khi và chỉ khi $f$ liên tục tại $0$ và $f'_-(0) = f'_+(0)$ hữu hạn.",
-      "solution": "- **Câu (a):** Hàm liên tục tại $0$ ($f(0)=0$). Tính hai đạo hàm một phía:\n  + $f'_-(0) = \\lim_{h \\to 0^-} \\frac{0 - 0}{h} = 0$.\n  + $f'_+(0) = \\lim_{h \\to 0^+} \\frac{h - 0}{h} = 1$.\n  + Vì $f'_-(0) \\ne f'_+(0)$ nên hàm **không khả vi** tại $x = 0$ (điểm gãy góc).\n- **Câu (b):** Hàm liên tục tại $0$. Tính hai đạo hàm một phía:\n  + $f'_-(0) = \\lim_{h \\to 0^-} \\frac{0 - 0}{h} = 0$.\n  + $f'_+(0) = \\lim_{h \\to 0^+} \\frac{h^2 - 0}{h} = \\lim_{h \\to 0^+} h = 0$.\n  + Vì $f'_-(0) = f'_+(0) = 0$ hữu hạn, hàm **khả vi** tại $x = 0$ với $f'(0) = 0$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Không khả vi tại $0$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Khả vi tại $0$ với $f'(0)=0$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -655,13 +1535,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\begin{cases} 0 & \\text{nếu } x \\le 0 \\\\ x & \\text{nếu } x > 0 \\end{cases}$",
-          "solution": "Hàm liên tục tại $0$ ($f(0)=0$). Tính hai đạo hàm một phía:\n  + $f'_-(0) = \\lim_{h \\to 0^-} \\frac{0 - 0}{h} = 0$.\n  + $f'_+(0) = \\lim_{h \\to 0^+} \\frac{h - 0}{h} = 1$.\n  + Vì $f'_-(0) \\ne f'_+(0)$ nên hàm **không khả vi** tại $x = 0$ (điểm gãy góc)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra phía trái",
+                "content": "Vì $f(0)=0$, với $h<0$ thương sai phân là $(0-0)/h=0$. Do đó $f'_-(0)=0$."
+              },
+              {
+                "stepTitle": "Kiểm tra phía phải",
+                "content": "Với $h>0$, thương sai phân là $(h-0)/h=1$, nên $f'_+(0)=1$. Hai độ dốc một phía khác nhau dù hai nhánh nối liên tục."
+              }
+            ],
+            "finalAnswer": "Không khả vi tại $0$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\begin{cases} 0 & \\text{nếu } x \\le 0 \\\\ x^2 & \\text{nếu } x > 0 \\end{cases}$",
-          "solution": "Hàm liên tục tại $0$. Tính hai đạo hàm một phía:\n  + $f'_-(0) = \\lim_{h \\to 0^-} \\frac{0 - 0}{h} = 0$.\n  + $f'_+(0) = \\lim_{h \\to 0^+} \\frac{h^2 - 0}{h} = \\lim_{h \\to 0^+} h = 0$.\n  + Vì $f'_-(0) = f'_+(0) = 0$ hữu hạn, hàm **khả vi** tại $x = 0$ với $f'(0) = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra phía trái",
+                "content": "Với $h<0$, cả $f(h)$ lẫn $f(0)$ bằng không. Do đó thương sai phân bằng $0$ và $f'_-(0)=0$."
+              },
+              {
+                "stepTitle": "Kiểm tra phía phải",
+                "content": "Với $h>0$, thương sai phân bằng $(h^2-0)/h=h\\to0$. Hai giới hạn một phía cùng bằng $0$ nên đạo hàm tồn tại."
+              }
+            ],
+            "finalAnswer": "Khả vi tại $0$ với $f'(0)=0$."
+          }
         }
       ]
     },
@@ -672,7 +1576,23 @@
       "title": "Câu 25: Phác thảo đồ thị quãng đường s(t) theo thời gian của chuyến chạy bộ",
       "problem": "Nick đi bộ và chạy từ nhà tới cửa hàng theo các chặng thời gian $t$ (phút): $[0, 3]$ chạy bộ từ chậm sang nhanh dần; $[3, 8]$ đi bộ đều; $[8, 10]$ dừng đứng đợi đèn giao thông; $[10, 15]$ chạy nhanh đều qua đoạn đường nắng; $[15, 19]$ đi bộ đều nốt đoạn cuối tới cửa hàng. Hãy mô tả hình dạng các đoạn đồ thị quãng đường $s(t)$ (tính từ nhà) và dấu/độ lớn đạo hàm $s'(t)$ trên từng khoảng.",
       "hint": "Độ dốc tiếp tuyến $s'(t)$ chính là tốc độ chạy/đi bộ: tăng tốc là cong lõm lên, đi đều là đoạn thẳng nghiêng, đứng yên là đoạn nằm ngang.",
-      "solution": "1. **Trên $[0, 3]$:** Tốc độ tăng dần $\\implies s'(t) > 0$ và tăng dần, nên $s(t)$ là cung cong **lõm lên** xuất phát từ $(0, 0)$.\n2. **Trên $[3, 8]$:** Đi bộ đều $\\implies s'(t)$ dương và không đổi mức vừa phải $\\implies s(t)$ là **đoạn thẳng** độ dốc trung bình.\n3. **Trên $[8, 10]$:** Đứng yên đợi đèn giao thông $\\implies s'(t) = 0 \\implies s(t)$ là **đoạn nằm ngang** (quãng đường không tăng thêm).\n4. **Trên $[10, 15]$:** Chạy nhanh đều $\\implies s'(t)$ dương lớn nhất $\\implies s(t)$ là **đoạn thẳng dốc đứng nhất**.\n5. **Trên $[15, 19]$:** Đi bộ đều chậm lại $\\implies s'(t)$ dương vừa phải $\\implies s(t)$ là **đoạn thẳng** thoải hơn đoạn $[10, 15]$ cho tới điểm đích tại $t = 19$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Liên hệ độ dốc với tốc độ",
+            "content": "Quãng đường tích lũy không giảm và $s'(t)$ biểu thị tốc độ. Tốc độ tăng làm đường cong dốc dần, tốc độ không đổi tạo đoạn thẳng và khi đứng yên độ dốc bằng không."
+          },
+          {
+            "stepTitle": "Vẽ ba chặng đầu",
+            "content": "Từ phút $0$ đến $3$, vẽ đường tăng và lõm lên vì $s'$ tăng. Từ $3$ đến $8$, nối bằng đoạn thẳng có độ dốc dương nhỏ ứng với đi bộ. Từ $8$ đến $10$, vẽ đoạn ngang vì $s'=0$."
+          },
+          {
+            "stepTitle": "Vẽ hai chặng cuối",
+            "content": "Từ $10$ đến $15$, vẽ đoạn thẳng tăng dốc vì tốc độ chạy nhanh và đều. Từ $15$ đến $19$, vẽ đoạn tăng thoải hơn vì trở lại đi bộ. Nối liên tục các chặng vì vị trí không nhảy đột ngột. Nếu tốc độ đổi tức thời thì tại chỗ gãy có thể không tồn tại đạo hàm."
+          }
+        ],
+        "finalAnswer": "Độ dốc lần lượt tăng dần, dương nhỏ, bằng không, dương lớn rồi dương nhỏ hơn."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [

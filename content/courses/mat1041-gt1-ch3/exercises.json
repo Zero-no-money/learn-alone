@@ -9,7 +9,23 @@
       "title": "Câu 1: Tính dy/dx và dy/dt của biểu thức hai biến y = t/x² + x/t",
       "problem": "Tính $dy/dx$ và $dy/dt$ của hàm $y = \\frac{t}{x^2} + \\frac{x}{t}$ (xem biến còn lại là hằng số khi lấy đạo hàm theo một biến, hoặc dùng quy tắc dây chuyền nếu hai biến phụ thuộc nhau).",
       "hint": "Viết lại $y = t x^{-2} + t^{-1} x$; khi tính $dy/dx$ giữ $t$ như hằng số và khi tính $dy/dt$ giữ $x$ như hằng số.",
-      "solution": "Viết lại $y = t x^{-2} + x t^{-1}$:\n1. **Lấy đạo hàm theo $x$ (coi $t$ là hằng số):**\n\n$$\\frac{dy}{dx} = t(-2x^{-3}) + \\frac{1}{t} = -\\frac{2t}{x^3} + \\frac{1}{t}$$\n\n2. **Lấy đạo hàm theo $t$ (coi $x$ là hằng số):**\n\n$$\\frac{dy}{dt} = \\frac{1}{x^2} + x(-t^{-2}) = \\frac{1}{x^2} - \\frac{x}{t^2}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn biến độc lập",
+            "content": "Vì $x,t\\ne0$, viết $y=tx^{-2}+xt^{-1}$. Khi lấy đạo hàm theo một biến, giữ biến còn lại cố định theo quy ước của đề. Nếu hai biến phụ thuộc nhau thì cần thêm đạo hàm của quan hệ phụ thuộc đó."
+          },
+          {
+            "stepTitle": "Theo x",
+            "content": "Coi $t$ là hằng số. Hạng đầu cho $t(-2)x^{-3}$ và hạng sau cho $1/t$."
+          },
+          {
+            "stepTitle": "Theo t",
+            "content": "Coi $x$ là hằng số. Hạng đầu cho $x^{-2}$ và hạng sau cho $x(-1)t^{-2}$."
+          }
+        ],
+        "finalAnswer": "$\\partial y/\\partial x=-2t/x^3+1/t$, $\\partial y/\\partial t=1/x^2-x/t^2$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -26,7 +42,19 @@
       "title": "Câu 2: Phương trình tiếp tuyến và pháp tuyến của y = x⁴ + 2e^x tại (0, 2)",
       "problem": "Tìm phương trình đường tiếp tuyến và pháp tuyến của đường cong $y = x^4 + 2e^x$ tại điểm $(0, 2)$.",
       "hint": "Tính hệ số góc tiếp tuyến $m_T = y'(0)$, từ đó hệ số góc pháp tuyến là $m_N = -\\frac{1}{m_T}$.",
-      "solution": "1. Tính đạo hàm: $y'(x) = 4x^3 + 2e^x$.\n2. Tại tiếp điểm $(0, 2)$: hệ số góc tiếp tuyến là $m_T = y'(0) = 4(0)^3 + 2e^0 = 2$.\n3. **Phương trình tiếp tuyến:** $y - 2 = 2(x - 0) \\iff y = 2x + 2$.\n4. Hệ số góc pháp tuyến là $m_N = -\\frac{1}{m_T} = -\\frac{1}{2}$, nên **phương trình pháp tuyến:**\n\n$$y - 2 = -\\frac{1}{2}(x - 0) \\iff y = -\\frac{1}{2}x + 2$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tìm độ dốc tại điểm đã cho",
+            "content": "Thế $0$ được $0^4+2e^0=2$ nên điểm thuộc đồ thị. Đạo hàm là $4x^3+2e^x$, do đó hệ số góc tiếp tuyến $m=2$."
+          },
+          {
+            "stepTitle": "Viết hai đường thẳng",
+            "content": "Dùng $y-y_0=m(x-x_0)$ với $(0,2)$ cho $y-2=2x$. Vì pháp tuyến vuông góc tiếp tuyến nên hệ số góc là $-1/2$, cho $y-2=-x/2$."
+          }
+        ],
+        "finalAnswer": "Tiếp tuyến $y=2x+2$, pháp tuyến $y=-x/2+2$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -44,7 +72,19 @@
       "title": "Câu 3: Tính f' và f'' của f(x) = 2x − 5x^(3/4)",
       "problem": "Tính $f'$, $f''$ với $f(x) = 2x - 5x^{3/4}$.",
       "hint": "Áp dụng liên tiếp quy tắc lũy thừa $\\frac{d}{dx}(x^n) = n x^{n-1}$ với $x > 0$.",
-      "solution": "Với $x > 0$:\n1. Đạo hàm cấp một:\n\n$$f'(x) = 2 - 5\\cdot\\frac{3}{4}x^{-1/4} = 2 - \\frac{15}{4}x^{-1/4}$$\n\n2. Đạo hàm cấp hai:\n\n$$f''(x) = 0 - \\frac{15}{4}\\left(-\\frac{1}{4}\\right)x^{-5/4} = \\frac{15}{16}x^{-5/4} = \\frac{15}{16x^{5/4}}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đạo hàm lần đầu",
+            "content": "Trên $x>0$, hạ số mũ $3/4$ xuống làm hệ số rồi trừ $1$ khỏi số mũ. Do đó $f'=2-5(3/4)x^{3/4-1}=2-(15/4)x^{-1/4}$."
+          },
+          {
+            "stepTitle": "Đạo hàm lần hai",
+            "content": "Hằng số $2$ có đạo hàm bằng $0$. Hệ số mới là $(-15/4)(-1/4)=15/16$, số mũ mới là $-1/4-1=-5/4$. Tại $0$, thương sai phân phải $2-5h^{-1/4}$ không có giới hạn hữu hạn."
+          }
+        ],
+        "finalAnswer": "$f'(x)=2-\\frac{15}{4x^{1/4}}$, $f''(x)=\\frac{15}{16x^{5/4}}$ với $x>0$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -61,7 +101,23 @@
       "title": "Câu 4: Vận tốc và gia tốc từ phương trình chuyển động s = t³ − 3t",
       "problem": "Phương trình chuyển động của chất điểm là $s = t^3 - 3t$, với $s$ tính theo $\\text{m}$, và $t$ tính theo $\\text{s}$. Tìm:\n- **(a)** Phương trình biểu diễn vận tốc và gia tốc.\n- **(b)** Gia tốc tại $t = 2$.\n- **(c)** Gia tốc khi vận tốc bằng $0$.",
       "hint": "Dùng $v(t) = s'(t)$ và $a(t) = v'(t) = s''(t)$; chú ý thời gian $t \\ge 0$ ở ý (c).",
-      "solution": "- **(a)** Vận tốc: $v(t) = s'(t) = 3t^2 - 3\\text{ (m/s)}$; gia tốc: $a(t) = v'(t) = 6t\\text{ (m/s}^2)$.\n- **(b)** Tại $t = 2\\text{ s}$: $a(2) = 6(2) = 12\\text{ m/s}^2$.\n- **(c)** Khi $v(t) = 0 \\Leftrightarrow 3t^2 - 3 = 0 \\Leftrightarrow t = 1\\text{ s}$ (với $t \\ge 0$). Gia tốc khi đó là $a(1) = 6(1) = 6\\text{ m/s}^2$ (nếu xét cả $t = -1$ thì $a(-1) = -6\\text{ m/s}^2$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$v(t)=3t^2-3$ m/s, $a(t)=6t$ m/s²."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$a(2)=12$ m/s²."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Với $t\\ge0$, gia tốc bằng $6$ m/s² tại $t=1$ s."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -76,19 +132,55 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Phương trình biểu diễn vận tốc và gia tốc.",
-          "solution": "Vận tốc: $v(t) = s'(t) = 3t^2 - 3\\text{ (m/s)}$; gia tốc: $a(t) = v'(t) = 6t\\text{ (m/s}^2)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm vận tốc",
+                "content": "Vận tốc là tốc độ thay đổi vị trí theo thời gian. Lấy đạo hàm $s=t^3-3t$ được $v=3t^2-3$."
+              },
+              {
+                "stepTitle": "Tìm gia tốc",
+                "content": "Gia tốc là đạo hàm vận tốc. Hạng $3t^2$ cho $3\\cdot2t$ còn hằng số $-3$ cho $0$."
+              }
+            ],
+            "finalAnswer": "$v(t)=3t^2-3$ m/s, $a(t)=6t$ m/s²."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Gia tốc tại $t = 2$.",
-          "solution": "Tại $t = 2\\text{ s}$: $a(2) = 6(2) = 12\\text{ m/s}^2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn đại lượng cần tính",
+                "content": "Đề hỏi gia tốc nên lấy đạo hàm hai lần của $s$, được $v=3t^2-3$ rồi $a=6t$."
+              },
+              {
+                "stepTitle": "Thế thời điểm",
+                "content": "Thay $t=2$ vào $a(t)$ cho $6\\cdot2=12$."
+              }
+            ],
+            "finalAnswer": "$a(2)=12$ m/s²."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Gia tốc khi vận tốc bằng $0$.",
-          "solution": "Khi $v(t) = 0 \\Leftrightarrow 3t^2 - 3 = 0 \\Leftrightarrow t = 1\\text{ s}$ (với $t \\ge 0$). Gia tốc khi đó là $a(1) = 6(1) = 6\\text{ m/s}^2$ (nếu xét cả $t = -1$ thì $a(-1) = -6\\text{ m/s}^2$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm lúc vận tốc triệt tiêu",
+                "content": "Giải $s'(t)=3t^2-3=0$. Chia cho $3$ được $t^2=1$, tức $t=\\pm1$. Với thời gian kể từ lúc bắt đầu ta chỉ giữ $t=1$."
+              },
+              {
+                "stepTitle": "Thế vào gia tốc",
+                "content": "Vì $a(t)=(3t^2-3)'=6t$, tại $1$ ta có $a(1)=6$. Nếu xét cả thời gian âm thì $a(-1)=-6$."
+              }
+            ],
+            "finalAnswer": "Với $t\\ge0$, gia tốc bằng $6$ m/s² tại $t=1$ s."
+          }
         }
       ]
     },
@@ -99,7 +191,19 @@
       "title": "Câu 5: Tốc độ tăng chiều dài cá rockfish Alaska tại A = 12 năm",
       "problem": "Các nhà sinh học đã đề xuất một đa thức bậc ba để mô hình hóa chiều dài $L$ (tính bằng inch) của cá rockfish Alaska ở tuổi $A$ (tính bằng năm): $L = 0.0155A^3 - 0.372A^2 + 3.95A + 1.21$. Hãy tính $\\left.\\frac{dL}{dA}\\right|_{A=12}$.",
       "hint": "Tính đạo hàm $L'(A)$ theo quy tắc lũy thừa rồi thế $A = 12$.",
-      "solution": "1. Tính đạo hàm theo tuổi $A$:\n\n$$\\frac{dL}{dA} = 0.0465A^2 - 0.744A + 3.95$$\n\n2. Thay $A = 12$:\n\n$$\\left.\\frac{dL}{dA}\\right|_{A=12} = 0.0465(144) - 0.744(12) + 3.95 = 6.696 - 8.928 + 3.95 = 1.718\\text{ inch/năm}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tính tốc độ tăng",
+            "content": "Đạo hàm chiều dài theo tuổi vì đề hỏi mức tăng tức thời. Hệ số của $A^2$ là $3\\cdot0.0155=0.0465$, của $A$ là $-2\\cdot0.372=-0.744$, hằng số $1.21$ biến mất."
+          },
+          {
+            "stepTitle": "Thay tuổi 12",
+            "content": "Vì $12^2=144$, ta có $L'(12)=0.0465\\cdot144-0.744\\cdot12+3.95=6.696-8.928+3.95=1.718$."
+          }
+        ],
+        "finalAnswer": "$1.718$ inch/năm."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -116,7 +220,23 @@
       "title": "Câu 6: Tính đạo hàm cấp n của f(x) = x^n và g(x) = 1/x",
       "problem": "Tính đạo hàm cấp $n$ của hàm $f(x) = x^n$ ($n \\in \\mathbb{N}^*$) và $g(x) = \\frac{1}{x}$ ($x \\ne 0$).",
       "hint": "Tính các cấp đầu $k = 1, 2, 3$ để nhận ra quy luật giai thừa và dấu đan xen $(-1)^n$.",
-      "solution": "1. Với $f(x) = x^n$: mỗi lần lấy đạo hàm hạ bậc đi $1$ và nhân thêm số mũ hiện tại:\n   $f'(x) = nx^{n-1}$, $f''(x) = n(n-1)x^{n-2}$, $\\dots$, đến cấp $n$ ta được:\n\n$$f^{(n)}(x) = n!$$\n\n2. Với $g(x) = x^{-1}$ ($x \\ne 0$):\n   $g'(x) = -1\\cdot x^{-2}$, $g''(x) = (-1)(-2)x^{-3} = 2!x^{-3}$, $g'''(x) = -3!x^{-4}$. Tổng quát theo quy nạp:\n\n$$g^{(n)}(x) = \\frac{(-1)^n n!}{x^{n+1}}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xét lũy thừa dương",
+            "content": "Mỗi lần đạo hàm $x^n$, số mũ hiện tại thành hệ số rồi giảm đi một. Sau $k\\le n$ lần được $n(n-1)\\cdots(n-k+1)x^{n-k}$. Với $k=n$ tích hệ số là $n!$ và phần còn lại là hằng số."
+          },
+          {
+            "stepTitle": "Nhận dạng quy luật nghịch đảo",
+            "content": "Viết $g=x^{-1}$. Hai đạo hàm đầu là $-x^{-2}$ và $2x^{-3}$. Mỗi lần đạo hàm đưa thêm một dấu âm và nhân với trị tuyệt đối của số mũ hiện tại."
+          },
+          {
+            "stepTitle": "Kiểm tra quy nạp",
+            "content": "Nếu $g^{(k)}=(-1)^kk!x^{-k-1}$ thì đạo hàm tiếp bằng $(-1)^kk!(-k-1)x^{-k-2}=(-1)^{k+1}(k+1)!x^{-k-2}$. Công thức đúng ở cấp một nên đúng với mọi cấp nguyên dương."
+          }
+        ],
+        "finalAnswer": "$f^{(n)}=n!$, $g^{(n)}=(-1)^nn!/x^{n+1}$ với $x\\ne0$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -133,7 +253,23 @@
       "title": "Câu 7: Khảo sát tính khả vi tại x = 1 và phác thảo f, f' của hàm phân mảnh",
       "problem": "Cho $f(x) = \\begin{cases} x^2 + 1 & \\text{nếu } x < 1 \\\\ x + 1 & \\text{nếu } x \\ge 1 \\end{cases}$. Hỏi $f$ có khả vi tại $x = 1$ không? Hãy tìm công thức $f'(x)$ và mô tả đồ thị của $f$ và $f'$.",
       "hint": "Tính đạo hàm trái $f'_-(1)$ và đạo hàm phải $f'_+(1)$ sau khi kiểm tra tính liên tục tại $x = 1$.",
-      "solution": "1. **Liên tục tại $x = 1$:** $\\lim_{x \\to 1^-} f(x) = 1^2 + 1 = 2 = f(1) = \\lim_{x \\to 1^+} f(x)$, nên $f$ liên tục tại $1$.\n2. **Đạo hàm một phía tại $x = 1$:**\n   - $f'_-(1) = \\lim_{x \\to 1^-} \\frac{(x^2+1) - 2}{x - 1} = \\lim_{x \\to 1^-}(x + 1) = 2$.\n   - $f'_+(1) = \\lim_{x \\to 1^+} \\frac{(x+1) - 2}{x - 1} = 1$.\n3. Vì $f'_-(1) = 2 \\ne 1 = f'_+(1)$, hàm **$f$ KHÔNG khả vi tại $x = 1$**.\n4. **Công thức $f'(x)$ và mô tả đồ thị:**\n\n$$f'(x) = \\begin{cases} 2x & \\text{nếu } x < 1 \\\\ 1 & \\text{nếu } x > 1 \\end{cases}$$\n\n   Đồ thị $f$ ghép từ parabol $x^2+1$ bên trái và tia $x+1$ bên phải nối gãy góc tại $(1, 2)$; đồ thị $f'$ nhảy bước từ $(1, 2)$ (chấm rỗng) xuống tia ngang $y = 1$ trên $(1, +\\infty)$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Kiểm tra điểm ghép",
+            "content": "Hai nhánh là đa thức nên chỉ cần kiểm tra $1$. Từ trái $x^2+1\\to2$ và từ phải $x+1\\to2=f(1)$. Hàm liên tục, nhưng cần so sánh thêm hai độ dốc."
+          },
+          {
+            "stepTitle": "Tính thương sai phân",
+            "content": "Với $h<0$, $\\frac{(1+h)^2+1-2}{h}=(2h+h^2)/h=2+h\\to2$. Với $h>0$, $\\frac{1+h+1-2}{h}=1$. Hai giới hạn khác nhau."
+          },
+          {
+            "stepTitle": "Mô tả đồ thị",
+            "content": "Parabol $y=x^2+1$ nối với tia $y=x+1$ ở $(1,2)$ tạo góc. Đồ thị đạo hàm là đường $2x$ bên trái và tia ngang $1$ bên phải, bỏ cả hai điểm có hoành độ $1$."
+          }
+        ],
+        "finalAnswer": "$f'(x)=2x$ khi $x<1$, bằng $1$ khi $x>1$ và không tồn tại tại $1$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -150,7 +286,23 @@
       "title": "Câu 8: Tìm miền khả vi và công thức g' cho hàm g gồm ba nhánh",
       "problem": "Với những giá trị nào của $x$ thì hàm số $g(x) = \\begin{cases} 2x & \\text{nếu } x \\le 0 \\\\ 2x - x^2 & \\text{nếu } 0 < x < 2 \\\\ 2 - x & \\text{nếu } x \\ge 2 \\end{cases}$ khả vi? Hãy cho công thức của $g'$ và mô tả đồ thị của $g$ và $g'$.",
       "hint": "Kiểm tra riêng hai điểm chuyển nhánh $x = 0$ và $x = 2$ xem vừa liên tục vừa trùng đạo hàm trái/phải hay không.",
-      "solution": "1. Trên $(-\\infty, 0)$, $(0, 2)$, $(2, +\\infty)$, $g$ là đa thức nên luôn khả vi.\n2. **Xét tại $x = 0$:**\n   - Liên tục: $\\lim_{x \\to 0^-} 2x = 0 = g(0) = \\lim_{x \\to 0^+}(2x - x^2)$.\n   - Đạo hàm trái/phải: $g'_-(0) = 2$ và $g'_+(0) = (2 - 2x)|_{x=0} = 2$. Do đó **$g$ khả vi tại $x = 0$ với $g'(0) = 2$**.\n3. **Xét tại $x = 2$:**\n   - $\\lim_{x \\to 2^-} (2x - x^2) = 4 - 4 = 0 = g(2) = 2 - 2$. Hàm liên tục tại $2$.\n   - Đạo hàm trái: $g'_-(2) = (2 - 2x)|_{x=2} = -2$; đạo hàm phải: $g'_+(2) = -1$. Vì $-2 \\ne -1$, **$g$ KHÔNG khả vi tại $x = 2$**.\n4. **Kết luận:** $g$ khả vi trên $\\mathbb{R} \\setminus \\{2\\}$, và:\n\n$$g'(x) = \\begin{cases} 2 & \\text{nếu } x \\le 0 \\\\ 2 - 2x & \\text{nếu } 0 < x < 2 \\\\ -1 & \\text{nếu } x > 2 \\end{cases}$$\n\n   Đồ thị $g$ nối trơn tại $(0, 0)$ nhưng tạo góc nhọn tại $(2, 0)$; đồ thị $g'$ liên tục tại $x = 0$ và có bước nhảy từ $-2$ lên $-1$ tại $x = 2$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Kiểm tra tại 0",
+            "content": "Hai nhánh cùng tiến tới $g(0)=0$. Thương sai phân bên trái là $2h/h=2$, bên phải là $(2h-h^2)/h=2-h\\to2$. Do đó hai nhánh nối trơn."
+          },
+          {
+            "stepTitle": "Kiểm tra tại 2",
+            "content": "Hai nhánh cùng tiến tới $g(2)=0$. Với $h<0$ ta có $g(2+h)=2(2+h)-(2+h)^2=-2h-h^2$, chia cho $h$ được $-2-h\\to-2$. Với $h>0$, $g(2+h)=-h$ nên đạo hàm phải bằng $-1$."
+          },
+          {
+            "stepTitle": "Mô tả hai đồ thị",
+            "content": "Đồ thị $g$ gồm tia $2x$, cung parabol $1-(x-1)^2$ có đỉnh $(1,1)$ và tia $2-x$. Đồ thị $g'$ nối mức $2$ với đoạn $2-2x$ tại $0$, sau đó nhảy từ $-2$ lên $-1$ tại $2$ và bỏ hai đầu mút ở đó."
+          }
+        ],
+        "finalAnswer": "$g'(x)=\\begin{cases}2&x\\le0\\\\2-2x&0<x<2\\\\-1&x>2\\end{cases}$, không khả vi tại $2$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -167,7 +319,19 @@
       "title": "Câu 9: Tìm miền khả vi và đạo hàm của f(x) = |x² − 9|",
       "problem": "- **(a)** Với những giá trị nào của $x$ thì hàm số $f(x) = |x^2 - 9|$ khả vi? Hãy tìm công thức cho $f'$.\n- **(b)** Mô tả đồ thị của $f$ và $f'$.",
       "hint": "Phá dấu trị tuyệt đối theo hai trường hợp $|x| \\ge 3$ và $|x| < 3$, sau đó xét hai điểm chuyển dấu $x = \\pm 3$.",
-      "solution": "- **(a)** Ta có $f(x) = \\begin{cases} x^2 - 9 & \\text{nếu } x \\le -3 \\text{ hoặc } x \\ge 3 \\\\ 9 - x^2 & \\text{nếu } -3 < x < 3 \\end{cases}$.\n  Tại $x = 3$: $f'_-(3) = (-2x)|_{x=3} = -6 \\ne 6 = f'_+(3)$. Tương tự tại $x = -3$: $f'_(-3)^- = -6 \\ne 6 = f'_+(-3)$.\n  Vậy $f$ khả vi với mọi **$x \\in \\mathbb{R} \\setminus \\{-3, 3\\}$**, và:\n\n$$f'(x) = \\begin{cases} 2x & \\text{nếu } |x| > 3 \\\\ -2x & \\text{nếu } |x| < 3 \\end{cases} = \\frac{2x(x^2 - 9)}{|x^2 - 9|}$$\n\n- **(b)** Đồ thị $f$ lật phần parabol âm trong $(-3, 3)$ lên phía trên trục hoành tạo hai góc nhọn tại $(\\pm 3, 0)$; đồ thị $f'$ gồm ba đoạn thẳng đứt đoạn nhảy bước tại $x = -3$ (từ $-6$ lên $6$) và tại $x = 3$ (từ $-6$ lên $6$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f'=2x$ khi $|x|>3$, $f'=-2x$ khi $|x|<3$. Loại $x=\\pm3$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Đồ thị $f$ có góc tại $(\\pm3,0)$. Đồ thị $f'$ nhảy từ $-6$ lên $6$ ở cả hai mốc."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -182,13 +346,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Với những giá trị nào của $x$ thì hàm số $f(x) = |x^2 - 9|$ khả vi? Hãy tìm công thức cho $f'$.",
-          "solution": "Ta có $f(x) = \\begin{cases} x^2 - 9 & \\text{nếu } x \\le -3 \\text{ hoặc } x \\ge 3 \\\\ 9 - x^2 & \\text{nếu } -3 < x < 3 \\end{cases}$.\n  Tại $x = 3$: $f'_-(3) = (-2x)|_{x=3} = -6 \\ne 6 = f'_+(3)$. Tương tự tại $x = -3$: $f'_(-3)^- = -6 \\ne 6 = f'_+(-3)$.\n  Vậy $f$ khả vi với mọi **$x \\in \\mathbb{R} \\setminus \\{-3, 3\\}$**, và:\n\n$$f'(x) = \\begin{cases} 2x & \\text{nếu } |x| > 3 \\\\ -2x & \\text{nếu } |x| < 3 \\end{cases} = \\frac{2x(x^2 - 9)}{|x^2 - 9|}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Bỏ dấu giá trị tuyệt đối",
+                "content": "Vì $x^2-9=(x-3)(x+3)$, biểu thức trong dấu giá trị tuyệt đối dương ngoài $[-3,3]$ và âm ở giữa. Do đó lấy đạo hàm của $x^2-9$ ở ngoài và $9-x^2$ ở trong."
+              },
+              {
+                "stepTitle": "Xét hai điểm ghép",
+                "content": "Tại $-3$ hai độ dốc là $2(-3)=-6$ và $-2(-3)=6$. Tại $3$ hai độ dốc là $-2(3)=-6$ và $2(3)=6$. Cả hai điểm đều không khả vi."
+              }
+            ],
+            "finalAnswer": "$f'=2x$ khi $|x|>3$, $f'=-2x$ khi $|x|<3$. Loại $x=\\pm3$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Mô tả đồ thị của $f$ và $f'$.",
-          "solution": "Đồ thị $f$ lật phần parabol âm trong $(-3, 3)$ lên phía trên trục hoành tạo hai góc nhọn tại $(\\pm 3, 0)$; đồ thị $f'$ gồm ba đoạn thẳng đứt đoạn nhảy bước tại $x = -3$ (từ $-6$ lên $6$) và tại $x = 3$ (từ $-6$ lên $6$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phác thảo hàm số",
+                "content": "Giữ hai nhánh của parabol $x^2-9$ nằm trên trục hoành. Phần âm giữa hai nghiệm phản xạ qua trục thành $9-x^2$ có đỉnh $(0,9)$."
+              },
+              {
+                "stepTitle": "Phác thảo đạo hàm",
+                "content": "Vẽ hai tia $y=2x$ ở ngoài và đoạn $y=-2x$ ở trong. Tại mỗi mốc $-3,3$, giới hạn trái bằng $-6$ và giới hạn phải bằng $6$, nên dùng chấm rỗng ở cả hai mức."
+              }
+            ],
+            "finalAnswer": "Đồ thị $f$ có góc tại $(\\pm3,0)$. Đồ thị $f'$ nhảy từ $-6$ lên $6$ ở cả hai mốc."
+          }
         }
       ]
     },
@@ -199,7 +387,19 @@
       "title": "Câu 10: Tìm miền khả vi và đạo hàm của h(x) = |x − 1| + |x + 2|",
       "problem": "Hàm số $h(x) = |x - 1| + |x + 2|$ khả vi ở đâu? Hãy cho công thức của $h'$ và mô tả đồ thị của $h$ và $h'$.",
       "hint": "Chia trục số tại $x = -2$ và $x = 1$ thành ba khoảng $(-\\infty, -2)$, $[-2, 1]$, $(1, +\\infty)$.",
-      "solution": "1. Khai triển theo ba khoảng:\n\n$$h(x) = \\begin{cases} -2x - 1 & \\text{nếu } x < -2 \\\\ 3 & \\text{nếu } -2 \\le x \\le 1 \\\\ 2x + 1 & \\text{nếu } x > 1 \\end{cases}$$\n\n2. Tại $x = -2$: $h'_(-2)^- = -2 \\ne 0 = h'_+(-2)$. Tại $x = 1$: $h'_-(1) = 0 \\ne 2 = h'_+(1)$.\n3. Do đó $h$ khả vi tại mọi **$x \\in \\mathbb{R} \\setminus \\{-2, 1\\}$**, với:\n\n$$h'(x) = \\begin{cases} -2 & \\text{nếu } x < -2 \\\\ 0 & \\text{nếu } -2 < x < 1 \\\\ 2 & \\text{nếu } x > 1 \\end{cases}$$\n\n   Đồ thị $h$ là đường gấp khúc hình chậu đáy phẳng $y = 3$ trên $[-2, 1]$; đồ thị $h'$ là ba tia ngang ở các mức $-2$, $0$ và $2$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chia khoảng",
+            "content": "Hai biểu thức $x-1,x+2$ đổi dấu tại $1,-2$. Khi $x<-2$, cả hai âm nên $h=1-x-x-2=-2x-1$. Khi $-2\\le x\\le1$, $h=1-x+x+2=3$. Khi $x>1$, $h=x-1+x+2=2x+1$."
+          },
+          {
+            "stepTitle": "So sánh độ dốc",
+            "content": "Ba đoạn thẳng có độ dốc $-2,0,2$. Tại $-2$ và $1$ hai độ dốc kề nhau khác nhau nên không có đạo hàm. Đồ thị $h$ nằm ngang ở độ cao $3$ giữa hai điểm ghép, còn $h'$ gồm ba phần nằm ngang."
+          }
+        ],
+        "finalAnswer": "$h'=-2$ trên $(-\\infty,-2)$, $0$ trên $(-2,1)$ và $2$ trên $(1,\\infty)$. Loại $-2,1$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -216,7 +416,19 @@
       "title": "Câu 11: Tìm parabol y = ax² + bx có tiếp tuyến y = 3x − 2 tại (1, 1)",
       "problem": "Tìm parabol có phương trình $y = ax^2 + bx$ sao cho tiếp tuyến tại $(1, 1)$ có phương trình $y = 3x - 2$.",
       "hint": "Dùng hai điều kiện: parabol đi qua $(1, 1)$ và đạo hàm $y'(1)$ bằng hệ số góc $3$.",
-      "solution": "1. Parabol đi qua $(1, 1) \\implies a(1)^2 + b(1) = 1 \\Leftrightarrow a + b = 1$.\n2. Đạo hàm $y'(x) = 2ax + b$. Hệ số góc tiếp tuyến tại $x = 1$ bằng $3 \\implies 2a + b = 3$.\n3. Trừ hai phương trình: $a = 2 \\Rightarrow b = 1 - 2 = -1$.\n4. Parabol cần tìm là **$y = 2x^2 - x$**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Lập hai điều kiện tiếp xúc",
+            "content": "Điểm $(1,1)$ thuộc parabol nên $a+b=1$. Đường tiếp tuyến có hệ số góc $3$. Vì $y'=2ax+b$, thế $1$ cho $2a+b=3$."
+          },
+          {
+            "stepTitle": "Khử ẩn và kiểm tra",
+            "content": "Lấy phương trình sau trừ phương trình trước được $a=2$. Thế lại có $b=1-2=-1$. Tiếp tuyến $y-1=3(x-1)$ đúng là $y=3x-2$."
+          }
+        ],
+        "finalAnswer": "$y=2x^2-x$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -233,7 +445,23 @@
       "title": "Câu 12: Tìm đa thức bậc bốn từ hai phương trình tiếp tuyến tại x = 0 và x = 1",
       "problem": "Giả sử đường cong $y = x^4 + ax^3 + bx^2 + cx + d$ có tiếp tuyến tại $x = 0$ với phương trình $y = 2x + 1$ và tiếp tuyến tại $x = 1$ với phương trình $y = 2 - 3x$. Tìm các hệ số $a, b, c, d$.",
       "hint": "Từ tiếp tuyến tại $x = 0$ suy ra ngay $y(0) = 1, y'(0) = 2$; rồi dùng tiếp tuyến tại $x = 1$ để lập hệ theo $a, b$.",
-      "solution": "1. Đạo hàm $y'(x) = 4x^3 + 3ax^2 + 2bx + c$.\n2. Tiếp tuyến tại $x = 0$ là $y = 2x + 1 \\implies \\begin{cases} y(0) = d = 1 \\\\ y'(0) = c = 2 \\end{cases}$.\n3. Tiếp tuyến tại $x = 1$ là $y = 2 - 3x$ cho $y(1) = 2 - 3(1) = -1$ và $y'(1) = -3$:\n   - $1 + a + b + 2 + 1 = -1 \\iff a + b = -5$\n   - $4 + 3a + 2b + 2 = -3 \\iff 3a + 2b = -9$\n4. Giải hệ: $3a + 2(-5 - a) = -9 \\Rightarrow a = 1$, từ đó $b = -6$.\n5. **Kết luận:** $a = 1, b = -6, c = 2, d = 1$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Dùng tiếp tuyến tại 0",
+            "content": "Đặt đa thức là $p$. Vì $p(0)=1$ và $p'(0)=2$, từ $p'=4x^3+3ax^2+2bx+c$ có $d=1,c=2$."
+          },
+          {
+            "stepTitle": "Dùng tiếp tuyến tại 1",
+            "content": "Đường $2-3x$ cho $p(1)=-1$ và $p'(1)=-3$. Thế $c,d$ vào được $1+a+b+2+1=-1$ và $4+3a+2b+2=-3$, tức $a+b=-5,3a+2b=-9$."
+          },
+          {
+            "stepTitle": "Khử b",
+            "content": "Lấy phương trình sau trừ hai lần phương trình đầu cho $a=-9-2(-5)=1$. Suy ra $b=-5-1=-6$."
+          }
+        ],
+        "finalAnswer": "$a=1,\\ b=-6,\\ c=2,\\ d=1$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -250,7 +478,19 @@
       "title": "Câu 13: Tìm a, b để đường thẳng y = 2x + b tiếp xúc parabol y = ax² tại x = 2",
       "problem": "Với những giá trị nào của $a$ và $b$ thì đường thẳng $y = 2x + b$ (trong phiếu in nhầm `y = 2x + y = b`) là tiếp tuyến với parabol $y = ax^2$ tại $x = 2$?",
       "hint": "Tại $x = 2$, cho đạo hàm $y'(2) = 2$ và tung độ trên hai đường trùng nhau.",
-      "solution": "*(Lưu ý hiệu đính lỗi gõ của phiếu: phương trình đường thẳng chuẩn là $y = 2x + b$).*\n1. Đạo hàm của $y = ax^2$ là $y' = 2ax$. Vì hệ số góc tiếp tuyến bằng $2$ tại $x = 2$:\n\n$$y'(2) = 4a = 2 \\implies a = \\frac{1}{2}$$\n\n2. Tọa độ tiếp điểm trên parabol là $y(2) = \\frac{1}{2}(2^2) = 2$. Vì tiếp điểm thuộc đường thẳng $y = 2x + b$:\n\n$$2 = 2(2) + b \\implies b = -2$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Khớp độ dốc",
+            "content": "Đạo hàm của $ax^2$ là $2ax$. Tại $2$, hệ số góc phải bằng $2$ nên $4a=2$, tức $a=1/2$."
+          },
+          {
+            "stepTitle": "Khớp tung độ",
+            "content": "Parabol có tung độ $(1/2)\\cdot2^2=2$ tại điểm tiếp xúc. Đường thẳng phải đi qua điểm đó nên $4+b=2$, được $b=-2$."
+          }
+        ],
+        "finalAnswer": "$a=1/2,\\ b=-2$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -267,7 +507,19 @@
       "title": "Câu 14: Tìm c để đường thẳng y = (3/2)x + 6 tiếp xúc y = c√x",
       "problem": "Tìm giá trị của $c$ sao cho đường thẳng $y = \\frac{3}{2}x + 6$ là tiếp tuyến với đường cong $y = c\\sqrt{x}$.",
       "hint": "Gọi $a > 0$ là hoành độ tiếp điểm; giải hệ điều kiện tiếp xúc $f'(a) = \\frac{3}{2}$ và $f(a) = \\frac{3}{2}a + 6$.",
-      "solution": "1. Gọi $(a, c\\sqrt{a})$ ($a > 0$) là tiếp điểm. Ta có $y' = \\frac{c}{2\\sqrt{x}}$.\n2. Điều kiện hệ số góc và điểm chung:\n\n$$\\frac{c}{2\\sqrt{a}} = \\frac{3}{2} \\implies c = 3\\sqrt{a}$$\n\n$$c\\sqrt{a} = \\frac{3}{2}a + 6 \\implies 3\\sqrt{a}\\cdot\\sqrt{a} = \\frac{3}{2}a + 6 \\iff \\frac{3}{2}a = 6 \\iff a = 4$$\n\n3. Thay $a = 4$ thu được $c = 3\\sqrt{4} = 6$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Gọi hoành độ tiếp điểm",
+            "content": "Gốc tọa độ không nằm trên đường thẳng nên hoành độ $u$ phải dương. Điều kiện bằng độ dốc cho $c/(2\\sqrt u)=3/2$, suy ra $c=3\\sqrt u$."
+          },
+          {
+            "stepTitle": "Dùng điểm chung",
+            "content": "Thế vào $c\\sqrt u=3u/2+6$ được $3u=3u/2+6$, suy ra $3u/2=6$ và $u=4$. Khi đó $c=3\\sqrt4=6$."
+          }
+        ],
+        "finalAnswer": "$c=6$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -284,7 +536,19 @@
       "title": "Câu 15: Tìm m và b để hàm phân nhánh f(x) khả vi trên toàn trục số",
       "problem": "Cho $f(x) = \\begin{cases} x^2 & \\text{nếu } x \\le 2 \\\\ mx + b & \\text{nếu } x > 2 \\end{cases}$. Tìm các giá trị của $m$ và $b$ để $f$ khả vi trên toàn trục số.",
       "hint": "Lập 2 phương trình tại $x = 2$: $\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^+} f(x)$ (liên tục) và $f'_-(2) = f'_+(2)$.",
-      "solution": "1. Điều kiện liên tục tại $x = 2$: $2^2 = 2m + b \\iff 2m + b = 4$.\n2. Điều kiện đạo hàm trái bằng đạo hàm phải tại $x = 2$: $f'_-(2) = 2(2) = 4$, $f'_+(2) = m \\implies m = 4$.\n3. Suy ra $b = 4 - 2(4) = -4$. Vậy $m = 4, b = -4$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ghép liên tục",
+            "content": "Hai nhánh đều khả vi ngoài điểm ghép $2$. Muốn khả vi tại đó trước hết cần $f(2)=4=\\lim_{x\\to2^+}(mx+b)=2m+b$."
+          },
+          {
+            "stepTitle": "Ghép đạo hàm",
+            "content": "Đạo hàm trái là $2\\cdot2=4$ còn đạo hàm phải là $m$. Suy ra $m=4$, rồi $b=4-2\\cdot4=-4$. Hai điều kiện cùng thỏa mãn nên hàm khả vi trên toàn trục."
+          }
+        ],
+        "finalAnswer": "$m=4,\\ b=-4$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -301,7 +565,19 @@
       "title": "Câu 16: Tìm a và b để hàm phân nhánh g(x) khả vi tại x = 1",
       "problem": "Tìm các số $a$ và $b$ sao cho hàm số $g(x) = \\begin{cases} ax^3 - 3x & \\text{nếu } x \\le 1 \\\\ bx^2 + 2 & \\text{nếu } x > 1 \\end{cases}$ khả vi tại $x = 1$.",
       "hint": "Cho $g$ liên tục tại $x = 1$ và $g'_-(1) = g'_+(1)$.",
-      "solution": "1. Liên tục tại $x = 1$: $a(1)^3 - 3(1) = b(1)^2 + 2 \\iff a - b = 5 \\iff b = a - 5$.\n2. Đạo hàm trái và phải tại $x = 1$:\n   $g'_-(1) = 3a(1)^2 - 3 = 3a - 3$; $g'_+(1) = 2b(1) = 2b$.\n3. Cho $3a - 3 = 2b = 2(a - 5) \\iff 3a - 3 = 2a - 10 \\iff a = -7$, suy ra $b = -12$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ghép liên tục",
+            "content": "Tại $1$, nhánh trái cho $a-3$ còn giới hạn phải là $b+2$. Đặt bằng nhau để được $b=a-5$."
+          },
+          {
+            "stepTitle": "Ghép đạo hàm",
+            "content": "Đạo hàm hai nhánh là $3ax^2-3$ và $2bx$. Thay $1$ được $3a-3=2b$. Dùng $b=a-5$ cho $3a-3=2a-10$, suy ra $a=-7,b=-12$."
+          }
+        ],
+        "finalAnswer": "$a=-7,\\ b=-12$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -318,7 +594,19 @@
       "title": "Câu 17: Tính giới hạn lim_{x→1} (x¹⁰⁰⁰ − 1)/(x − 1)",
       "problem": "Tính $\\lim_{x \\to 1} \\frac{x^{1000} - 1}{x - 1}$.",
       "hint": "Nhận diện giới hạn này chính là định nghĩa đạo hàm $f'(1)$ của hàm $f(x) = x^{1000}$.",
-      "solution": "Đặt $f(x) = x^{1000}$. Theo định nghĩa đạo hàm tại $x = 1$:\n\n$$\\lim_{x \\to 1} \\frac{x^{1000} - 1}{x - 1} = \\lim_{x \\to 1} \\frac{f(x) - f(1)}{x - 1} = f'(1) = \\left.1000x^{999}\\right|_{x=1} = 1000$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Nhận dạng thương sai phân",
+            "content": "Chọn $F(x)=x^{1000}$ thì $F(1)=1$. Biểu thức đã cho bằng $[F(x)-F(1)]/(x-1)$ nên giới hạn là đạo hàm tại $1$."
+          },
+          {
+            "stepTitle": "Tính đạo hàm",
+            "content": "Theo quy tắc lũy thừa, $F'(x)=1000x^{999}$. Thay $x=1$ được $1000\\cdot1^{999}=1000$."
+          }
+        ],
+        "finalAnswer": "$1000$"
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -335,7 +623,23 @@
       "title": "Câu 18: Tính (gf)'(5), (g/f)'(5) và (g²f)'(5) từ giá trị cho trước",
       "problem": "Giả sử $f'(5) = 2, f(5) = -1, g'(5) = 3, g(5) = -2$. Tính $(gf)'(5)$, $(g/f)'(5)$, $(g^2 f)'(5)$.",
       "hint": "Viết biểu thức quy tắc tích, thương, dây chuyền tổng quát rồi thay giá trị tại $x = 5$.",
-      "solution": "1. $(gf)'(5) = g'(5)f(5) + g(5)f'(5) = 3(-1) + (-2)(2) = -7$.\n2. $\\left(\\frac{g}{f}\\right)'(5) = \\frac{f(5)g'(5) - g(5)f'(5)}{[f(5)]^2} = \\frac{(-1)(3) - (-2)(2)}{(-1)^2} = \\frac{-3 + 4}{1} = 1$.\n3. $(g^2 f)'(5) = 2g(5)g'(5)f(5) + [g(5)]^2 f'(5) = 2(-2)(3)(-1) + (-2)^2(2) = 12 + 8 = 20$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đạo hàm tích",
+            "content": "Theo quy tắc tích, $(gf)'=g'f+gf'$. Tại $5$ ta có $3(-1)+(-2)2=-3-4=-7$."
+          },
+          {
+            "stepTitle": "Đạo hàm thương",
+            "content": "Vì $f(5)=-1\\ne0$, dùng $(g/f)'=(g'f-gf')/f^2$. Tại $5$ được $[3(-1)-(-2)2]/(-1)^2=-3+4=1$."
+          },
+          {
+            "stepTitle": "Đạo hàm tích có bình phương",
+            "content": "Vì $(g^2)'=2gg'$, kết quả là $2gg'f+g^2f'$. Thế vào được $2(-2)3(-1)+(-2)^2\\cdot2=12+8=20$."
+          }
+        ],
+        "finalAnswer": "$(gf)'(5)=-7,\\ (g/f)'(5)=1,\\ (g^2f)'(5)=20$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -352,7 +656,19 @@
       "title": "Câu 19: Tính đạo hàm của f(x)/x tại x = 2",
       "problem": "Giả sử $f(2) = 4$ và $f'(2) = -3$. Tính $\\left.\\frac{d}{dx}\\left(\\frac{f(x)}{x}\\right)\\right|_{x=2}$.",
       "hint": "Áp dụng quy tắc thương $\\left(\\frac{f(x)}{x}\\right)' = \\frac{x f'(x) - f(x)}{x^2}$.",
-      "solution": "**Áp dụng quy tắc thương (Quotient Rule):** $\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$ với $u(x) = f(x)$ và $v(x) = x$.\n\n1. Tính đạo hàm tổng quát:\n\n$$g'(x) = \\frac{f'(x)\\cdot x - f(x)\\cdot 1}{x^2}$$\n\n2. Thay $x = 2$ cùng giả thiết $f(2) = -3$ và $f'(2) = 4$:\n\n$$g'(2) = \\frac{4 \\cdot 2 - (-3)}{2^2} = \\frac{8 + 3}{4} = \\frac{11}{4}$$\n\n⇒ **Kết luận:** $g'(2) = \\mathbf{\\frac{11}{4}}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Áp dụng quy tắc thương",
+            "content": "Gọi $h(x)=f(x)/x$. Vì $2\\ne0$, dùng $h'(x)=[xf'(x)-f(x)\\cdot1]/x^2$. Tử thứ nhất dùng đạo hàm $f'$, còn hạng bị trừ dùng giá trị $f$."
+          },
+          {
+            "stepTitle": "Thay đúng dữ kiện",
+            "content": "Với $f'(2)=-3$ và $f(2)=4$, ta có $h'(2)=[2(-3)-4]/2^2=(-6-4)/4=-10/4$."
+          }
+        ],
+        "finalAnswer": "$h'(2)=-5/2$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -368,7 +684,51 @@
       "title": "Câu 20: Tính 10 giới hạn lượng giác cơ bản và biến đổi (a–j)",
       "problem": "Tính các giới hạn:\n- **(a)** $\\lim_{x \\to 0} \\frac{\\sin x - \\sin x\\cos x}{x^2}$\n- **(b)** $\\lim_{x \\to 0} \\frac{1 - \\sec x}{2x}$\n- **(c)** $\\lim_{x \\to 0} \\frac{\\tan 2x}{x}$\n- **(d)** $\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\tan 7\\theta}$\n- **(e)** $\\lim_{x \\to 0} \\frac{\\sin 3x}{5x^3 - 4x}$\n- **(f)** $\\lim_{x \\to 0} \\frac{\\sin 3x \\sin 5x}{x^2}$\n- **(g)** $\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\theta + \\tan\\theta}$\n- **(h)** $\\lim_{x \\to 0} \\csc x \\cdot \\sin(\\sin x)$\n- **(i)** $\\lim_{\\theta \\to 0} \\frac{\\cos\\theta - 1}{2\\theta^2}$\n- **(j)** $\\lim_{x \\to 0} \\frac{\\sin(x^2)}{x}$",
       "hint": "Sử dụng hai giới hạn nền $\\lim_{u \\to 0}\\frac{\\sin u}{u} = 1$ và $\\lim_{u \\to 0}\\frac{\\cos u - 1}{u} = 0$ (cũng như $\\lim_{u \\to 0}\\frac{1-\\cos u}{u^2} = \\frac{1}{2}$).",
-      "solution": "- **(a)** $\\lim_{x\\to 0}\\frac{\\sin x}{x}\\cdot\\frac{1-\\cos x}{x} = 1 \\cdot 0 = 0$.\n- **(b)** $\\lim_{x\\to 0}\\frac{\\cos x - 1}{2x\\cos x} = \\frac{1}{2}\\lim_{x\\to 0}\\frac{\\cos x - 1}{x}\\cdot\\frac{1}{\\cos x} = \\frac{1}{2}\\cdot 0\\cdot 1 = 0$.\n- **(c)** $\\lim_{x\\to 0} 2\\cdot\\frac{\\sin 2x}{2x}\\cdot\\frac{1}{\\cos 2x} = 2\\cdot 1\\cdot 1 = 2$.\n- **(d)** $\\lim_{\\theta\\to 0}\\frac{\\sin\\theta}{\\theta}\\cdot\\frac{7\\theta}{\\sin 7\\theta}\\cdot\\frac{\\cos 7\\theta}{7} = \\frac{1}{7}$.\n- **(e)** $\\lim_{x\\to 0}\\frac{\\sin 3x}{3x}\\cdot\\frac{3}{5x^2 - 4} = 1\\cdot\\frac{3}{-4} = -\\frac{3}{4}$.\n- **(f)** $\\lim_{x\\to 0} 15\\cdot\\frac{\\sin 3x}{3x}\\cdot\\frac{\\sin 5x}{5x} = 15$.\n- **(g)** Chia tử và mẫu cho $\\theta$: $\\lim_{\\theta\\to 0}\\frac{\\sin\\theta/\\theta}{1 + \\frac{\\sin\\theta}{\\theta}\\cdot\\frac{1}{\\cos\\theta}} = \\frac{1}{1+1} = \\frac{1}{2}$.\n- **(h)** Viết $\\frac{\\sin(\\sin x)}{\\sin x} \\to 1$ khi $x \\to 0$ (do $\\sin x \\to 0$).\n- **(i)** Nhân liên hợp $\\cos\\theta + 1$: $\\lim_{\\theta\\to 0}\\frac{-\\sin^2\\theta}{2\\theta^2(\\cos\\theta+1)} = -\\frac{1}{2(2)} = -\\frac{1}{4}$.\n- **(j)** $\\lim_{x\\to 0}\\frac{\\sin(x^2)}{x^2}\\cdot x = 1\\cdot 0 = 0$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$0$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$0$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$2$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$1/7$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$-3/4$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$15$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$1/2$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$1$"
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$-1/4$"
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$0$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -383,61 +743,181 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$\\lim_{x \\to 0} \\frac{\\sin x - \\sin x\\cos x}{x^2}$",
-          "solution": "$\\lim_{x\\to 0}\\frac{\\sin x}{x}\\cdot\\frac{1-\\cos x}{x} = 1 \\cdot 0 = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Tách nhân tử $\\sin x$ để mỗi phần có mẫu $x$. Với $x$ gần $0$, nhân liên hợp cho $(1-\\cos x)/x=(\\sin x/x)\\sin x/(1+\\cos x)\\to1\\cdot0/2=0$. Phần còn lại là giới hạn cơ bản $\\sin x/x\\to1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0}\\frac{\\sin x}{x}\\cdot\\frac{1-\\cos x}{x} = 1 \\cdot 0 = 0$."
+              }
+            ],
+            "finalAnswer": "$0$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$\\lim_{x \\to 0} \\frac{1 - \\sec x}{2x}$",
-          "solution": "$\\lim_{x\\to 0}\\frac{\\cos x - 1}{2x\\cos x} = \\frac{1}{2}\\lim_{x\\to 0}\\frac{\\cos x - 1}{x}\\cdot\\frac{1}{\\cos x} = \\frac{1}{2}\\cdot 0\\cdot 1 = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Thay $\\sec x=1/\\cos x$ và quy đồng cho $1-\\sec x=(\\cos x-1)/\\cos x$. Vì $\\cos x\\to1$, chỉ cần xét $(\\cos x-1)/x$. Đây là thương sai phân của cos tại $0$, tiến về $-\\sin0=0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0}\\frac{\\cos x - 1}{2x\\cos x} = \\frac{1}{2}\\lim_{x\\to 0}\\frac{\\cos x - 1}{x}\\cdot\\frac{1}{\\cos x} = \\frac{1}{2}\\cdot 0\\cdot 1 = 0$."
+              }
+            ],
+            "finalAnswer": "$0$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$\\lim_{x \\to 0} \\frac{\\tan 2x}{x}$",
-          "solution": "$\\lim_{x\\to 0} 2\\cdot\\frac{\\sin 2x}{2x}\\cdot\\frac{1}{\\cos 2x} = 2\\cdot 1\\cdot 1 = 2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Viết $\\tan2x=\\sin2x/\\cos2x$. Muốn dùng $\\sin u/u\\to1$ với $u=2x$, ta cần mẫu $2x$ nên nhân bù hệ số $2$ phía ngoài. Đồng thời $\\cos2x\\to1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0} 2\\cdot\\frac{\\sin 2x}{2x}\\cdot\\frac{1}{\\cos 2x} = 2\\cdot 1\\cdot 1 = 2$."
+              }
+            ],
+            "finalAnswer": "$2$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\tan 7\\theta}$",
-          "solution": "$\\lim_{\\theta\\to 0}\\frac{\\sin\\theta}{\\theta}\\cdot\\frac{7\\theta}{\\sin 7\\theta}\\cdot\\frac{\\cos 7\\theta}{7} = \\frac{1}{7}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Viết $1/\\tan7\\theta=\\cos7\\theta/\\sin7\\theta$. Ghép $\\sin\\theta$ với $\\theta$ và $\\sin7\\theta$ với $7\\theta$ để dùng giới hạn cơ bản. Hệ số còn lại là $\\theta/(7\\theta)=1/7$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{\\theta\\to 0}\\frac{\\sin\\theta}{\\theta}\\cdot\\frac{7\\theta}{\\sin 7\\theta}\\cdot\\frac{\\cos 7\\theta}{7} = \\frac{1}{7}$."
+              }
+            ],
+            "finalAnswer": "$1/7$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$\\lim_{x \\to 0} \\frac{\\sin 3x}{5x^3 - 4x}$",
-          "solution": "$\\lim_{x\\to 0}\\frac{\\sin 3x}{3x}\\cdot\\frac{3}{5x^2 - 4} = 1\\cdot\\frac{3}{-4} = -\\frac{3}{4}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $x$ ra ngoài mẫu được $x(5x^2-4)$. Vì $\\sin3x$ cần ghép với $3x$ để tạo giới hạn bằng $1$, nhân thêm $3$ phía ngoài. Mẫu còn lại tiến tới $-4\\ne0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0}\\frac{\\sin 3x}{3x}\\cdot\\frac{3}{5x^2 - 4} = 1\\cdot\\frac{3}{-4} = -\\frac{3}{4}$."
+              }
+            ],
+            "finalAnswer": "$-3/4$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$\\lim_{x \\to 0} \\frac{\\sin 3x \\sin 5x}{x^2}$",
-          "solution": "$\\lim_{x\\to 0} 15\\cdot\\frac{\\sin 3x}{3x}\\cdot\\frac{\\sin 5x}{5x} = 15$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Chia $x^2$ thành $x\\cdot x$. Để tạo hai tỉ số dạng $\\sin u/u$, cần mẫu $(3x)(5x)=15x^2$ nên phải bù hệ số $15$. Cả hai tỉ số tiến tới $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0} 15\\cdot\\frac{\\sin 3x}{3x}\\cdot\\frac{\\sin 5x}{5x} = 15$."
+              }
+            ],
+            "finalAnswer": "$15$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$\\lim_{\\theta \\to 0} \\frac{\\sin\\theta}{\\theta + \\tan\\theta}$",
-          "solution": "Chia tử và mẫu cho $\\theta$: $\\lim_{\\theta\\to 0}\\frac{\\sin\\theta/\\theta}{1 + \\frac{\\sin\\theta}{\\theta}\\cdot\\frac{1}{\\cos\\theta}} = \\frac{1}{1+1} = \\frac{1}{2}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Chia cả tử và mẫu cho $\\theta\\ne0$. Ta có $\\tan\\theta/\\theta=(\\sin\\theta/\\theta)/\\cos\\theta\\to1$, nên mẫu mới tiến tới $1+1=2$ trong khi tử tiến tới $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Chia tử và mẫu cho $\\theta$: $\\lim_{\\theta\\to 0}\\frac{\\sin\\theta/\\theta}{1 + \\frac{\\sin\\theta}{\\theta}\\cdot\\frac{1}{\\cos\\theta}} = \\frac{1}{1+1} = \\frac{1}{2}$."
+              }
+            ],
+            "finalAnswer": "$1/2$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$\\lim_{x \\to 0} \\csc x \\cdot \\sin(\\sin x)$",
-          "solution": "Viết $\\frac{\\sin(\\sin x)}{\\sin x} \\to 1$ khi $x \\to 0$ (do $\\sin x \\to 0$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Dùng $\\csc x=1/\\sin x$. Chọn $u=\\sin x$ vì đó vừa là mẫu vừa là đối số của sin ở tử. Khi $x\\to0$, $u\\to0$ và thương trở thành $\\sin u/u$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Viết $\\frac{\\sin(\\sin x)}{\\sin x} \\to 1$ khi $x \\to 0$ (do $\\sin x \\to 0$)."
+              }
+            ],
+            "finalAnswer": "$1$"
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$\\lim_{\\theta \\to 0} \\frac{\\cos\\theta - 1}{2\\theta^2}$",
-          "solution": "Nhân liên hợp $\\cos\\theta + 1$: $\\lim_{\\theta\\to 0}\\frac{-\\sin^2\\theta}{2\\theta^2(\\cos\\theta+1)} = -\\frac{1}{2(2)} = -\\frac{1}{4}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Nhân liên hợp $\\cos\\theta+1$ để tử thành $\\cos^2\\theta-1=-\\sin^2\\theta$. Tách $\\sin^2\\theta/\\theta^2=(\\sin\\theta/\\theta)^2\\to1$. Mẫu còn lại tiến về $2(1+1)=4$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "Nhân liên hợp $\\cos\\theta + 1$: $\\lim_{\\theta\\to 0}\\frac{-\\sin^2\\theta}{2\\theta^2(\\cos\\theta+1)} = -\\frac{1}{2(2)} = -\\frac{1}{4}$."
+              }
+            ],
+            "finalAnswer": "$-1/4$"
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$\\lim_{x \\to 0} \\frac{\\sin(x^2)}{x}$",
-          "solution": "$\\lim_{x\\to 0}\\frac{\\sin(x^2)}{x^2}\\cdot x = 1\\cdot 0 = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đối số sin là $x^2$ nên tách $\\sin(x^2)/x=[\\sin(x^2)/x^2]x$ khi $x\\ne0$. Thừa số trong ngoặc tiến tới $1$ vì $x^2\\to0$, còn thừa số ngoài tiến tới $0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0}\\frac{\\sin(x^2)}{x^2}\\cdot x = 1\\cdot 0 = 0$."
+              }
+            ],
+            "finalAnswer": "$0$"
+          }
         }
       ]
     },
@@ -448,7 +928,23 @@
       "title": "Câu 21: Tính tỉ số diện tích nửa hình tròn trên tam giác cân 'que kem hai chiều'",
       "problem": "Một nửa đường tròn đường kính $PQ$ nằm trên tam giác cân $PQR$ ($PR = QR = 10\\text{ cm}$, góc ở đỉnh $\\widehat{PRQ} = \\theta$). Gọi $A(\\theta)$ là diện tích nửa đường tròn và $B(\\theta)$ là diện tích tam giác. Tính $\\lim_{\\theta \\to 0^+} \\frac{A(\\theta)}{B(\\theta)}$.",
       "hint": "Biểu diễn bán kính $r = \\frac{PQ}{2} = 10\\sin(\\theta/2)$, từ đó tính $A(\\theta) = \\frac{1}{2}\\pi r^2$ và $B(\\theta) = \\frac{1}{2}\\cdot 10^2\\sin\\theta$.",
-      "solution": "1. Đường cao hạ từ $R$ xuống $PQ$ chia $\\theta$ làm hai góc $\\theta/2$, nên $\\frac{PQ}{2} = r = 10\\sin\\left(\\frac{\\theta}{2}\\right)$.\n2. Diện tích nửa hình tròn và tam giác:\n\n$$A(\\theta) = \\frac{1}{2}\\pi r^2 = 50\\pi\\sin^2\\left(\\frac{\\theta}{2}\\right), \\qquad B(\\theta) = \\frac{1}{2}(10)(10)\\sin\\theta = 50\\sin\\theta = 100\\sin\\left(\\frac{\\theta}{2}\\right)\\cos\\left(\\frac{\\theta}{2}\\right)$$\n\n3. Lập tỉ số và lấy giới hạn khi $\\theta \\to 0^+$:\n\n$$\\lim_{\\theta \\to 0^+} \\frac{A(\\theta)}{B(\\theta)} = \\lim_{\\theta \\to 0^+} \\frac{\\pi}{2}\\tan\\left(\\frac{\\theta}{2}\\right) = 0$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chia đôi tam giác cân",
+            "content": "Gọi $M$ là trung điểm $PQ$. Trong tam giác cân, $RM$ vừa là đường cao vừa chia đôi góc đỉnh. Suy ra bán kính $r=PM=10\\sin(\\theta/2)$ và chiều cao $h=RM=10\\cos(\\theta/2)$."
+          },
+          {
+            "stepTitle": "Lập tỉ số",
+            "content": "Diện tích nửa hình tròn là $A=\\pi r^2/2$. Tam giác có đáy $2r$ nên $B=2rh/2=rh$. Với góc dương nhỏ, $r>0$, nên $A/B=\\pi r/(2h)=(\\pi/2)\\tan(\\theta/2)$."
+          },
+          {
+            "stepTitle": "Lấy giới hạn",
+            "content": "Khi $\\theta\\to0^+$ thì $\\theta/2\\to0$ và tan liên tục tại $0$, nên tỉ số tiến về $(\\pi/2)\\tan0=0$."
+          }
+        ],
+        "finalAnswer": "$0$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -465,7 +961,67 @@
       "title": "Câu 22: Tính đạo hàm cấp 1 và cấp 2 cho 14 hàm hợp và hàm tích (a–n)",
       "problem": "Tính đạo hàm cấp $1$ và cấp $2$ các hàm sau:\n- **(a)** $f(x) = (2x^3 - 5x^2 + 4)^5$\n- **(b)** $f(x) = (x^5 + 3x^2 - x)^{50}$\n- **(c)** $f(x) = \\sqrt{5x + 1}$\n- **(d)** $f(x) = \\frac{1}{\\sqrt[3]{x^2 - 1}}$\n- **(e)** $g(t) = \\frac{1}{(2t + 1)^2}$\n- **(f)** $F(t) = \\left(\\frac{1}{2t + 1}\\right)^4$\n- **(g)** $f(\\theta) = \\cos(\\theta^2)$\n- **(h)** $g(\\theta) = \\cos^2\\theta$\n- **(i)** $g(x) = e^{x^2 - x}$\n- **(j)** $y = 5^{\\sqrt{x}}$\n- **(k)** $y = x^2 e^{-3x}$\n- **(l)** $f(t) = t\\sin(\\pi t)$\n- **(m)** $f(t) = e^{at}\\sin(bt)$\n- **(n)** $A(r) = \\sqrt{r}\\cdot e^{r^2 + 1}$",
       "hint": "Áp dụng quy tắc dây chuyền cho từng lớp từ ngoài vào trong ở cấp 1, sau đó áp dụng quy tắc tích (và rút gọn thừa số chung) để tính cấp 2 gọn gàng.",
-      "solution": "- **(a)** $f'(x) = 5(2x^3-5x^2+4)^4(6x^2-10x)$;\n  $f''(x) = 20(2x^3-5x^2+4)^3(6x^2-10x)^2 + 5(2x^3-5x^2+4)^4(12x-10)$.\n- **(b)** $f'(x) = 50(x^5+3x^2-x)^{49}(5x^4+6x-1)$;\n  $f''(x) = 2450(x^5+3x^2-x)^{48}(5x^4+6x-1)^2 + 50(x^5+3x^2-x)^{49}(20x^3+6)$.\n- **(c)** $f'(x) = \\frac{5}{2\\sqrt{5x+1}}$; $\\quad f''(x) = -\\frac{25}{4(5x+1)^{3/2}}$.\n- **(d)** $f(x) = (x^2-1)^{-1/3} \\Rightarrow f'(x) = -\\frac{2x}{3(x^2-1)^{4/3}}$;\n  $f''(x) = -\\frac{2}{3}\\cdot\\frac{(x^2-1)^{4/3} - x\\cdot\\frac{8x}{3}(x^2-1)^{1/3}}{(x^2-1)^{8/3}} = \\frac{10x^2 + 6}{9(x^2-1)^{7/3}}$.\n- **(e)** $g(t) = (2t+1)^{-2} \\Rightarrow g'(t) = -4(2t+1)^{-3}$; $\\quad g''(t) = 24(2t+1)^{-4}$.\n- **(f)** $F(t) = (2t+1)^{-4} \\Rightarrow F'(t) = -8(2t+1)^{-5}$; $\\quad F''(t) = 80(2t+1)^{-6}$.\n- **(g)** $f'(\\theta) = -2\\theta\\sin(\\theta^2)$; $\\quad f''(\\theta) = -2\\sin(\\theta^2) - 4\\theta^2\\cos(\\theta^2)$.\n- **(h)** $g'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta$; $\\quad g''(\\theta) = -2\\cos 2\\theta$.\n- **(i)** $g'(x) = (2x-1)e^{x^2-x}$; $\\quad g''(x) = [(2x-1)^2 + 2]e^{x^2-x} = (4x^2-4x+3)e^{x^2-x}$.\n- **(j)** $y' = \\frac{5^{\\sqrt{x}}\\ln 5}{2\\sqrt{x}}$; $\\quad y'' = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x^{3/2}}$.\n- **(k)** $y' = (2x - 3x^2)e^{-3x}$; $\\quad y'' = (9x^2 - 12x + 2)e^{-3x}$.\n- **(l)** $f'(t) = \\sin(\\pi t) + \\pi t\\cos(\\pi t)$; $\\quad f''(t) = 2\\pi\\cos(\\pi t) - \\pi^2 t\\sin(\\pi t)$.\n- **(m)** $f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$; $\\quad f''(t) = e^{at}[(a^2 - b^2)\\sin(bt) + 2ab\\cos(bt)]$.\n- **(n)** $A'(r) = e^{r^2+1}\\left(\\frac{1}{2\\sqrt{r}} + 2r^{3/2}\\right) = \\frac{4r^2+1}{2\\sqrt{r}}e^{r^2+1}$;\n  $A''(r) = e^{r^2+1}\\cdot\\frac{16r^4 + 16r^2 - 1}{4r^{3/2}}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f'(x) = 5(2x^3-5x^2+4)^4(6x^2-10x)$;\n  $f''(x) = 20(2x^3-5x^2+4)^3(6x^2-10x)^2 + 5(2x^3-5x^2+4)^4(12x-10)$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$f'(x) = 50(x^5+3x^2-x)^{49}(5x^4+6x-1)$;\n  $f''(x) = 2450(x^5+3x^2-x)^{48}(5x^4+6x-1)^2 + 50(x^5+3x^2-x)^{49}(20x^3+6)$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$f'(x) = \\frac{5}{2\\sqrt{5x+1}}$ và $f''(x) = -\\frac{25}{4(5x+1)^{3/2}}$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$f'=-\\frac{2x}{3(x^2-1)^{4/3}}$, $f''=\\frac{10x^2+6}{9(x^2-1)^{7/3}}$ với $x\\ne\\pm1$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$g'=-4/(2t+1)^3$, $g''=24/(2t+1)^4$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$F'=-8/(2t+1)^5$, $F''=80/(2t+1)^6$."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$f'(\\theta) = -2\\theta\\sin(\\theta^2)$ và $f''(\\theta) = -2\\sin(\\theta^2) - 4\\theta^2\\cos(\\theta^2)$."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$g'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta$ và $g''(\\theta) = -2\\cos 2\\theta$."
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$g'(x) = (2x-1)e^{x^2-x}$ và $g''(x) = [(2x-1)^2 + 2]e^{x^2-x} = (4x^2-4x+3)e^{x^2-x}$."
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$y' = \\frac{5^{\\sqrt{x}}\\ln 5}{2\\sqrt{x}}$ và $y'' = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x^{3/2}}$."
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$y' = (2x - 3x^2)e^{-3x}$ và $y'' = (9x^2 - 12x + 2)e^{-3x}$."
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$f'(t) = \\sin(\\pi t) + \\pi t\\cos(\\pi t)$ và $f''(t) = 2\\pi\\cos(\\pi t) - \\pi^2 t\\sin(\\pi t)$."
+          },
+          {
+            "stepTitle": "Ý (m)",
+            "content": "$f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$ và $f''(t) = e^{at}[(a^2 - b^2)\\sin(bt) + 2ab\\cos(bt)]$."
+          },
+          {
+            "stepTitle": "Ý (n)",
+            "content": "$A'(r) = e^{r^2+1}\\left(\\frac{1}{2\\sqrt{r}} + 2r^{3/2}\\right) = \\frac{4r^2+1}{2\\sqrt{r}}e^{r^2+1}$;\n  $A''(r) = e^{r^2+1}\\cdot\\frac{16r^4 + 16r^2 - 1}{4r^{3/2}}$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -481,85 +1037,253 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = (2x^3 - 5x^2 + 4)^5$",
-          "solution": "$f'(x) = 5(2x^3-5x^2+4)^4(6x^2-10x)$;\n  $f''(x) = 20(2x^3-5x^2+4)^3(6x^2-10x)^2 + 5(2x^3-5x^2+4)^4(12x-10)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=2x^3-5x^2+4$ thì $u'=6x^2-10x$, $u''=12x-10$. Từ $f'=5u^4u'$, dùng quy tắc tích cho $f''=5[4u^3(u')^2+u^4u'']$. Hệ số $20$ đến từ $5\\cdot4$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$f'(x) = 5(2x^3-5x^2+4)^4(6x^2-10x)$;\n  $f''(x) = 20(2x^3-5x^2+4)^3(6x^2-10x)^2 + 5(2x^3-5x^2+4)^4(12x-10)$."
+              }
+            ],
+            "finalAnswer": "$f'(x) = 5(2x^3-5x^2+4)^4(6x^2-10x)$;\n  $f''(x) = 20(2x^3-5x^2+4)^3(6x^2-10x)^2 + 5(2x^3-5x^2+4)^4(12x-10)$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = (x^5 + 3x^2 - x)^{50}$",
-          "solution": "$f'(x) = 50(x^5+3x^2-x)^{49}(5x^4+6x-1)$;\n  $f''(x) = 2450(x^5+3x^2-x)^{48}(5x^4+6x-1)^2 + 50(x^5+3x^2-x)^{49}(20x^3+6)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=x^5+3x^2-x$. Ta có $u'=5x^4+6x-1$ và $u''=20x^3+6$. Sau khi đạo hàm $u^{50}$, tiếp tục dùng quy tắc tích cho $50u^{49}u'$. Đạo hàm của $u^{49}$ đóng góp thêm $49u^{48}u'$, nên hệ số đầu là $50\\cdot49=2450$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$f'(x) = 50(x^5+3x^2-x)^{49}(5x^4+6x-1)$;\n  $f''(x) = 2450(x^5+3x^2-x)^{48}(5x^4+6x-1)^2 + 50(x^5+3x^2-x)^{49}(20x^3+6)$."
+              }
+            ],
+            "finalAnswer": "$f'(x) = 50(x^5+3x^2-x)^{49}(5x^4+6x-1)$;\n  $f''(x) = 2450(x^5+3x^2-x)^{48}(5x^4+6x-1)^2 + 50(x^5+3x^2-x)^{49}(20x^3+6)$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(x) = \\sqrt{5x + 1}$",
-          "solution": "$f'(x) = \\frac{5}{2\\sqrt{5x+1}}$; $\\quad f''(x) = -\\frac{25}{4(5x+1)^{3/2}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $x>-1/5$, viết $f=(5x+1)^{1/2}$. Mỗi lần đạo hàm phải nhân với $5$ do hàm trong. Hai hệ số lần lượt là $5/2$ và $(5/2)(-1/2)5=-25/4$. Số mũ giảm từ $1/2$ xuống $-1/2$ rồi $-3/2$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$f'(x) = \\frac{5}{2\\sqrt{5x+1}}$; $\\quad f''(x) = -\\frac{25}{4(5x+1)^{3/2}}$."
+              }
+            ],
+            "finalAnswer": "$f'(x) = \\frac{5}{2\\sqrt{5x+1}}$ và $f''(x) = -\\frac{25}{4(5x+1)^{3/2}}$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$f(x) = \\frac{1}{\\sqrt[3]{x^2 - 1}}$",
-          "solution": "$f(x) = (x^2-1)^{-1/3} \\Rightarrow f'(x) = -\\frac{2x}{3(x^2-1)^{4/3}}$;\n  $f''(x) = -\\frac{2}{3}\\cdot\\frac{(x^2-1)^{4/3} - x\\cdot\\frac{8x}{3}(x^2-1)^{1/3}}{(x^2-1)^{8/3}} = \\frac{10x^2 + 6}{9(x^2-1)^{7/3}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=x^2-1\\ne0$ thì $f=u^{-1/3}$ và $f'=-(2x/3)u^{-4/3}$. Quy tắc tích cho $f''=-(2/3)u^{-4/3}+(16x^2/9)u^{-7/3}$. Quy đồng với mẫu $9u^{7/3}$ cho tử $-6(x^2-1)+16x^2=10x^2+6$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f(x) = (x^2-1)^{-1/3} \\Rightarrow f'(x) = -\\frac{2x}{3(x^2-1)^{4/3}}$;\n  $f''(x) = -\\frac{2}{3}\\cdot\\frac{(x^2-1)^{4/3} - x\\cdot\\frac{8x}{3}(x^2-1)^{1/3}}{(x^2-1)^{8/3}} = \\frac{10x^2 + 6}{9(x^2-1)^{7/3}}$."
+              }
+            ],
+            "finalAnswer": "$f'=-\\frac{2x}{3(x^2-1)^{4/3}}$, $f''=\\frac{10x^2+6}{9(x^2-1)^{7/3}}$ với $x\\ne\\pm1$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$g(t) = \\frac{1}{(2t + 1)^2}$",
-          "solution": "$g(t) = (2t+1)^{-2} \\Rightarrow g'(t) = -4(2t+1)^{-3}$; $\\quad g''(t) = 24(2t+1)^{-4}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Viết nghịch đảo thành lũy thừa âm với $t\\ne-1/2$. Vì $(2t+1)'=2$, hệ số lần đầu là $(-2)\\cdot2=-4$. Số mũ mới $-3$ cho hệ số lần hai $(-4)(-3)\\cdot2=24$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g(t) = (2t+1)^{-2} \\Rightarrow g'(t) = -4(2t+1)^{-3}$; $\\quad g''(t) = 24(2t+1)^{-4}$."
+              }
+            ],
+            "finalAnswer": "$g'=-4/(2t+1)^3$, $g''=24/(2t+1)^4$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$F(t) = \\left(\\frac{1}{2t + 1}\\right)^4$",
-          "solution": "$F(t) = (2t+1)^{-4} \\Rightarrow F'(t) = -8(2t+1)^{-5}$; $\\quad F''(t) = 80(2t+1)^{-6}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Trên $t\\ne-1/2$, đưa lũy thừa vào mẫu được $(2t+1)^{-4}$. Theo quy tắc dây chuyền, lần đầu nhân với $(-4)\\cdot2=-8$, lần sau nhân tiếp với $(-5)\\cdot2=-10$. Hệ số cuối là $80$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$F(t) = (2t+1)^{-4} \\Rightarrow F'(t) = -8(2t+1)^{-5}$; $\\quad F''(t) = 80(2t+1)^{-6}$."
+              }
+            ],
+            "finalAnswer": "$F'=-8/(2t+1)^5$, $F''=80/(2t+1)^6$."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$f(\\theta) = \\cos(\\theta^2)$",
-          "solution": "$f'(\\theta) = -2\\theta\\sin(\\theta^2)$; $\\quad f''(\\theta) = -2\\sin(\\theta^2) - 4\\theta^2\\cos(\\theta^2)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Góc $\\theta^2$ có đạo hàm $2\\theta$. Vì thế đạo hàm đầu là tích $-2\\theta\\sin(\\theta^2)$. Đạo hàm thừa số đầu cho $-2\\sin(\\theta^2)$, còn đạo hàm thừa số sau cho $-2\\theta\\cdot2\\theta\\cos(\\theta^2)$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$f'(\\theta) = -2\\theta\\sin(\\theta^2)$; $\\quad f''(\\theta) = -2\\sin(\\theta^2) - 4\\theta^2\\cos(\\theta^2)$."
+              }
+            ],
+            "finalAnswer": "$f'(\\theta) = -2\\theta\\sin(\\theta^2)$ và $f''(\\theta) = -2\\sin(\\theta^2) - 4\\theta^2\\cos(\\theta^2)$."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$g(\\theta) = \\cos^2\\theta$",
-          "solution": "$g'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta$; $\\quad g''(\\theta) = -2\\cos 2\\theta$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Viết $g=(\\cos\\theta)^2$ để đạo hàm lớp ngoài trước. Nhân với $-\\sin\\theta$ được $-2\\cos\\theta\\sin\\theta=-\\sin2\\theta$. Lần hai phải nhân thêm $2$ do đạo hàm góc $2\\theta$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$g'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta$; $\\quad g''(\\theta) = -2\\cos 2\\theta$."
+              }
+            ],
+            "finalAnswer": "$g'(\\theta) = -2\\cos\\theta\\sin\\theta = -\\sin 2\\theta$ và $g''(\\theta) = -2\\cos 2\\theta$."
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$g(x) = e^{x^2 - x}$",
-          "solution": "$g'(x) = (2x-1)e^{x^2-x}$; $\\quad g''(x) = [(2x-1)^2 + 2]e^{x^2-x} = (4x^2-4x+3)e^{x^2-x}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=x^2-x$, có $u'=2x-1,u''=2$. Đạo hàm $e^u$ cho $u'e^u$. Lần hai áp dụng quy tắc tích được $u''e^u+u'(u'e^u)=[2+(2x-1)^2]e^u$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$g'(x) = (2x-1)e^{x^2-x}$; $\\quad g''(x) = [(2x-1)^2 + 2]e^{x^2-x} = (4x^2-4x+3)e^{x^2-x}$."
+              }
+            ],
+            "finalAnswer": "$g'(x) = (2x-1)e^{x^2-x}$ và $g''(x) = [(2x-1)^2 + 2]e^{x^2-x} = (4x^2-4x+3)e^{x^2-x}$."
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$y = 5^{\\sqrt{x}}$",
-          "solution": "$y' = \\frac{5^{\\sqrt{x}}\\ln 5}{2\\sqrt{x}}$; $\\quad y'' = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x^{3/2}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $x>0$, viết $5^{\\sqrt x}=e^{\\sqrt x\\ln5}$ nên $y'=y\\ln5/(2\\sqrt x)$. Lần hai dùng quy tắc tích cho $y''=(\\ln5/2)[y'x^{-1/2}-yx^{-3/2}/2]$. Thay $y'$ rồi đặt $y\\ln5/(4x^{3/2})$ ra ngoài còn $\\sqrt x\\ln5-1$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$y' = \\frac{5^{\\sqrt{x}}\\ln 5}{2\\sqrt{x}}$; $\\quad y'' = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x^{3/2}}$."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{5^{\\sqrt{x}}\\ln 5}{2\\sqrt{x}}$ và $y'' = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x^{3/2}}$."
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$y = x^2 e^{-3x}$",
-          "solution": "$y' = (2x - 3x^2)e^{-3x}$; $\\quad y'' = (9x^2 - 12x + 2)e^{-3x}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì $(e^{-3x})'=-3e^{-3x}$, đạo hàm tích lần đầu cho $(2x-3x^2)e^{-3x}$. Ở lần hai, hệ số của hàm mũ là $(2-6x)-3(2x-3x^2)=2-12x+9x^2$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$y' = (2x - 3x^2)e^{-3x}$; $\\quad y'' = (9x^2 - 12x + 2)e^{-3x}$."
+              }
+            ],
+            "finalAnswer": "$y' = (2x - 3x^2)e^{-3x}$ và $y'' = (9x^2 - 12x + 2)e^{-3x}$."
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$f(t) = t\\sin(\\pi t)$",
-          "solution": "$f'(t) = \\sin(\\pi t) + \\pi t\\cos(\\pi t)$; $\\quad f''(t) = 2\\pi\\cos(\\pi t) - \\pi^2 t\\sin(\\pi t)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Dùng quy tắc tích với $t$ và $\\sin(\\pi t)$. Lần hai, hạng $\\sin(\\pi t)$ cho $\\pi\\cos(\\pi t)$, còn $\\pi t\\cos(\\pi t)$ cho $\\pi\\cos(\\pi t)-\\pi^2t\\sin(\\pi t)$. Hai hạng cos bằng nhau nên cộng hệ số."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$f'(t) = \\sin(\\pi t) + \\pi t\\cos(\\pi t)$; $\\quad f''(t) = 2\\pi\\cos(\\pi t) - \\pi^2 t\\sin(\\pi t)$."
+              }
+            ],
+            "finalAnswer": "$f'(t) = \\sin(\\pi t) + \\pi t\\cos(\\pi t)$ và $f''(t) = 2\\pi\\cos(\\pi t) - \\pi^2 t\\sin(\\pi t)$."
+          }
         },
         {
           "id": "sub-m",
           "label": "(m)",
           "prompt": "$f(t) = e^{at}\\sin(bt)$",
-          "solution": "$f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$; $\\quad f''(t) = e^{at}[(a^2 - b^2)\\sin(bt) + 2ab\\cos(bt)]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=a\\sin(bt)+b\\cos(bt)$. Quy tắc tích cho $f'=e^{at}u$, rồi $f''=e^{at}(au+u')$. Vì $u'=ab\\cos(bt)-b^2\\sin(bt)$, hệ số của sin là $a^2-b^2$ và của cos là $ab+ab=2ab$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$; $\\quad f''(t) = e^{at}[(a^2 - b^2)\\sin(bt) + 2ab\\cos(bt)]$."
+              }
+            ],
+            "finalAnswer": "$f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$ và $f''(t) = e^{at}[(a^2 - b^2)\\sin(bt) + 2ab\\cos(bt)]$."
+          }
         },
         {
           "id": "sub-n",
           "label": "(n)",
           "prompt": "$A(r) = \\sqrt{r}\\cdot e^{r^2 + 1}$",
-          "solution": "$A'(r) = e^{r^2+1}\\left(\\frac{1}{2\\sqrt{r}} + 2r^{3/2}\\right) = \\frac{4r^2+1}{2\\sqrt{r}}e^{r^2+1}$;\n  $A''(r) = e^{r^2+1}\\cdot\\frac{16r^4 + 16r^2 - 1}{4r^{3/2}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $r>0$, đặt $u=\\sqrt r$ và $v=e^{r^2+1}$. Ta có $u'=1/(2\\sqrt r)$, $u''=-1/(4r^{3/2})$, $v'=2rv$ và $v''=(2+4r^2)v$. Dùng $A''=u''v+2u'v'+uv''$, nhóm hệ số của $v$ được $-1/(4r^{3/2})+4\\sqrt r+4r^{5/2}$."
+              },
+              {
+                "stepTitle": "Tính hai đạo hàm",
+                "content": "$A'(r) = e^{r^2+1}\\left(\\frac{1}{2\\sqrt{r}} + 2r^{3/2}\\right) = \\frac{4r^2+1}{2\\sqrt{r}}e^{r^2+1}$;\n  $A''(r) = e^{r^2+1}\\cdot\\frac{16r^4 + 16r^2 - 1}{4r^{3/2}}$."
+              }
+            ],
+            "finalAnswer": "$A'(r) = e^{r^2+1}\\left(\\frac{1}{2\\sqrt{r}} + 2r^{3/2}\\right) = \\frac{4r^2+1}{2\\sqrt{r}}e^{r^2+1}$;\n  $A''(r) = e^{r^2+1}\\cdot\\frac{16r^4 + 16r^2 - 1}{4r^{3/2}}$."
+          }
         }
       ]
     },
@@ -570,7 +1294,19 @@
       "title": "Câu 23: Tính đạo hàm hàm hợp h'(1) và k'(1) từ bảng giá trị",
       "problem": "Cho bảng giá trị: $x=1: f(1)=3, g(1)=2, f'(1)=4, g'(1)=6$; $x=2: f(2)=1, g(2)=8, f'(2)=5, g'(2)=7$; $x=3: f(3)=7, g(3)=2, f'(3)=7, g'(3)=9$. Tính $h'(1)$ và $k'(1)$ với $h = f \\circ g$ và $k = g \\circ f$.",
       "hint": "Dùng $(f \\circ g)'(1) = f'(g(1)) g'(1)$ và $(g \\circ f)'(1) = g'(f(1)) f'(1)$.",
-      "solution": "**Áp dụng quy tắc dây chuyền (Chain Rule):** $(u \\circ v)'(x) = u'(v(x))\\cdot v'(x)$.\n\n1. **Tính $h'(1)$ với $h(x) = f(g(x))$:**\n   - Từ đề bài: $g(1) = 2$, $g'(1) = 6$, $f'(2) = 5$.\n\n$$h'(1) = f'(g(1))\\cdot g'(1) = f'(2)\\cdot g'(1) = 5 \\cdot 6 = 30$$\n\n2. **Tính $k'(1)$ với $k(x) = g(f(x))$:**\n   - Từ đề bài: $f(1) = 3$, $f'(1) = 4$, $g'(3) = 9$.\n\n$$k'(1) = g'(f(1))\\cdot f'(1) = g'(3)\\cdot f'(1) = 9 \\cdot 4 = 36$$\n\n⇒ **Kết luận:** $h'(1) = \\mathbf{30}$ và $k'(1) = \\mathbf{36}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tính đạo hàm của h",
+            "content": "Vì $h(x)=f(g(x))$, quy tắc dây chuyền cho $h'(1)=f'(g(1))g'(1)$. Tra $g(1)=2$ trước, sau đó dùng hàng $x=2$ để lấy $f'(2)=5$. Kết hợp với $g'(1)=6$ cho $5\\cdot6=30$."
+          },
+          {
+            "stepTitle": "Đổi thứ tự hàm hợp",
+            "content": "Với $k(x)=g(f(x))$, hàm trong là $f$. Tra $f(1)=3$ nên cần $g'(3)=9$. Nhân với $f'(1)=4$ cho $9\\cdot4=36$."
+          }
+        ],
+        "finalAnswer": "$h'(1)=30,\\quad k'(1)=36$"
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -587,7 +1323,19 @@
       "title": "Câu 24: Tốc độ biến đổi độ sáng ngôi sao Delta Cephei",
       "problem": "Độ sáng của ngôi sao Delta Cephei tại thời điểm $t$ (tính bằng ngày) được mô hình hóa bởi $B(t) = 4.0 + 0.35\\sin\\left(\\frac{2\\pi t}{5.4}\\right)$.\n- **(a)** Tìm tốc độ thay đổi độ sáng sau $t$ ngày.\n- **(b)** Tính tốc độ tăng sau $1$ ngày (làm tròn hai chữ số thập phân).",
       "hint": "Áp dụng quy tắc dây chuyền cho $\\sin(kt)$ với $k = \\frac{2\\pi}{5.4}$ rồi thay $t = 1$ (đo bằng radian).",
-      "solution": "- **(a)** $B'(t) = 0.35\\cdot\\frac{2\\pi}{5.4}\\cos\\left(\\frac{2\\pi t}{5.4}\\right) = \\frac{7\\pi}{54}\\cos\\left(\\frac{2\\pi t}{5.4}\\right)$ (đơn vị độ sáng/ngày).\n- **(b)** Tại $t = 1$:\n\n$$B'(1) = \\frac{7\\pi}{54}\\cos\\left(\\frac{2\\pi}{5.4}\\right) \\approx 0.1613 \\approx 0.16\\text{ (cấp sáng/ngày)}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$B'(t)=\\frac{7\\pi}{54}\\cos(2\\pi t/5.4)$ cấp sáng/ngày."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Khoảng $0.16$ cấp sáng/ngày."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -602,13 +1350,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tìm tốc độ thay đổi độ sáng sau $t$ ngày.",
-          "solution": "$B'(t) = 0.35\\cdot\\frac{2\\pi}{5.4}\\cos\\left(\\frac{2\\pi t}{5.4}\\right) = \\frac{7\\pi}{54}\\cos\\left(\\frac{2\\pi t}{5.4}\\right)$ (đơn vị độ sáng/ngày)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tách góc pha",
+                "content": "Đặt $u=2\\pi t/5.4$ nên $u'=2\\pi/5.4$. Hằng số $4$ có đạo hàm bằng không, còn $(\\sin u)'=\\cos u\\cdot u'$."
+              },
+              {
+                "stepTitle": "Rút gọn hệ số",
+                "content": "Nhân $0.35$ với $2\\pi/5.4$ được $0.70\\pi/5.4=7\\pi/54$."
+              }
+            ],
+            "finalAnswer": "$B'(t)=\\frac{7\\pi}{54}\\cos(2\\pi t/5.4)$ cấp sáng/ngày."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Tính tốc độ tăng sau $1$ ngày (làm tròn hai chữ số thập phân).",
-          "solution": "Tại $t = 1$:\n\n$$B'(1) = \\frac{7\\pi}{54}\\cos\\left(\\frac{2\\pi}{5.4}\\right) \\approx 0.1613 \\approx 0.16\\text{ (cấp sáng/ngày)}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Thế thời điểm",
+                "content": "Tốc độ cần tìm là đạo hàm tại $1$, nên dùng $B'(1)=(7\\pi/54)\\cos(2\\pi/5.4)$. Góc được tính theo radian vì chu kỳ được viết theo $2\\pi$."
+              },
+              {
+                "stepTitle": "Tính gần đúng",
+                "content": "Ta có $2\\pi/5.4\\approx1.16355$, $\\cos(1.16355)\\approx0.39608$ và $7\\pi/54\\approx0.40724$. Nhân rồi làm tròn đến hai chữ số thập phân được $0.16$."
+              }
+            ],
+            "finalAnswer": "Khoảng $0.16$ cấp sáng/ngày."
+          }
         }
       ]
     },
@@ -619,7 +1391,27 @@
       "title": "Câu 25: Mô hình hàm mũ dân số nước Mỹ 1790–1860, secant và dự đoán 1870",
       "problem": "Bảng dân số nước Mỹ theo thập kỷ: $1790: 3{,}929{,}000$; $1800: 5{,}308{,}000$; $1810: 7{,}240{,}000$; $1820: 9{,}639{,}000$; $1830: 12{,}861{,}000$; $1840: 17{,}063{,}000$; $1850: 23{,}192{,}000$; $1860: 31{,}443{,}000$.\n- **(a)** Khớp một hàm mũ $P(t) = P_0 e^{kt}$ (với $t = \\text{năm} - 1790$) và đánh giá độ khớp.\n- **(b)** Ước lượng tốc độ tăng trưởng vào năm $1800$ và $1850$ bằng trung bình hệ số góc hai dây cung lân cận.\n- **(c)** Dùng đạo hàm $P'(t)$ của mô hình hàm mũ ước lượng tốc độ năm $1800$ và $1850$ rồi so sánh với (b).\n- **(d)** Dự đoán dân số năm $1870$, so sánh với thực tế $38{,}558{,}000$ và giải thích sự chênh lệch.",
       "hint": "Hồi quy tuyến tính $\\ln P(t) = \\ln P_0 + kt$ theo phương pháp bình phương tối thiểu; sau đó dùng $P'(t) = kP_0 e^{kt}$.",
-      "solution": "- **(a)** Đặt $t = \\text{năm} - 1790$. Hồi quy bình phương tối thiểu cho $\\ln P$ theo $t$ cho mô hình hàm mũ:\n\n$$P(t) \\approx 3,956,172\\,e^{0.02951t}$$\n\n  Mô hình khớp rất sát với dữ liệu thực tế giai đoạn 1790–1860 (tỉ lệ tăng ổn định khoảng $2.97\\%/\\text{năm}$).\n- **(b)** Trung bình hệ số góc hai dây cung kề nhau:\n  + Năm 1800: $\\frac{1}{2}\\left(\\frac{5{,}308{,}000 - 3{,}929{,}000}{10} + \\frac{7{,}240{,}000 - 5{,}308{,}000}{10}\\right) = 165,550$ người/năm.\n  + Năm 1850: $\\frac{1}{2}\\left(\\frac{23{,}192{,}000 - 17{,}063{,}000}{10} + \\frac{31{,}443{,}000 - 23{,}192{,}000}{10}\\right) = 719,000$ người/năm.\n- **(c)** Từ $P'(t) = k P(t)$:\n  + Năm 1800 ($t = 10$): $P'(10) \\approx 156,849$ người/năm (khá sát dây cung $165,550$).\n  + Năm 1850 ($t = 60$): $P'(60) \\approx 686,071$ người/năm (gần với $719,000$).\n- **(d)** Dự đoán năm 1870 ($t = 80$): $P(80) \\approx 41,946,568$ người, cao hơn thực tế $38{,}558{,}000$ hơn $3.4$ triệu người do tác động của cuộc **Nội chiến Hoa Kỳ (1861–1865)** làm giảm mạnh tỷ lệ tăng trưởng và nhập cư.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$P(t)\\approx3\\,956\\,172e^{0.029514t}$ người."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Năm 1800 khoảng $165\\,550$ người/năm. Năm 1850 khoảng $719\\,000$ người/năm."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Năm 1800 khoảng $156\\,849$ người/năm. Năm 1850 khoảng $686\\,071$ người/năm."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Dự đoán khoảng $41.95$ triệu người, cao hơn thực tế khoảng $3.39$ triệu."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -635,25 +1427,81 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Khớp một hàm mũ $P(t) = P_0 e^{kt}$ (với $t = \\text{năm} - 1790$) và đánh giá độ khớp.",
-          "solution": "Đặt $t = \\text{năm} - 1790$. Hồi quy bình phương tối thiểu cho $\\ln P$ theo $t$ cho mô hình hàm mũ:\n\n$$P(t) \\approx 3,956,172\\,e^{0.02951t}$$\n\n  Mô hình khớp rất sát với dữ liệu thực tế giai đoạn 1790–1860 (tỉ lệ tăng ổn định khoảng $2.97\\%/\\text{năm}$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tuyến tính hóa mô hình",
+                "content": "Đặt $z_i=\\ln P_i$ với $P_i$ tính bằng người. Khi đó $z_i\\approx b+kt_i$, trong đó $b=\\ln P_0$ và $t_i=0,10,\\ldots,70$. Ta khớp đường thẳng theo bình phương tối thiểu trên thang logarit."
+              },
+              {
+                "stepTitle": "Tính hệ số",
+                "content": "Từ tám mốc có $\\bar t=35,\\bar z\\approx16.22377734$. Tính $\\sum(t_i-35)^2=2(35^2+25^2+15^2+5^2)=4200$ và $\\sum(t_i-35)z_i\\approx123.95878545$. Suy ra $k=123.95878545/4200\\approx0.029514$ và $b=\\bar z-35k\\approx15.19078746$."
+              },
+              {
+                "stepTitle": "Đánh giá độ khớp",
+                "content": "Lấy $P_0=e^b\\approx3956172$. Mô hình dự đoán khoảng $3.956$ triệu người ở năm 1790 và $31.226$ triệu ở năm 1860, gần các số liệu $3.929$ và $31.443$ triệu. Tỉ lệ tăng qua một năm là $e^k-1\\approx2.995\\%$."
+              }
+            ],
+            "finalAnswer": "$P(t)\\approx3\\,956\\,172e^{0.029514t}$ người."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Ước lượng tốc độ tăng trưởng vào năm $1800$ và $1850$ bằng trung bình hệ số góc hai dây cung lân cận.",
-          "solution": "Trung bình hệ số góc hai dây cung kề nhau:\n  + Năm 1800: $\\frac{1}{2}\\left(\\frac{5{,}308{,}000 - 3{,}929{,}000}{10} + \\frac{7{,}240{,}000 - 5{,}308{,}000}{10}\\right) = 165,550$ người/năm.\n  + Năm 1850: $\\frac{1}{2}\\left(\\frac{23{,}192{,}000 - 17{,}063{,}000}{10} + \\frac{31{,}443{,}000 - 23{,}192{,}000}{10}\\right) = 719,000$ người/năm."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Lập sai phân trung tâm",
+                "content": "Hai dây cung kề mỗi năm cần tính có cùng độ dài thời gian $10$ năm. Lấy trung bình hai hệ số góc làm số liệu ở giữa triệt tiêu, còn $[P(t+10)-P(t-10)]/20$."
+              },
+              {
+                "stepTitle": "Tính cho hai mốc",
+                "content": "Năm 1800 dùng hai năm 1790 và 1810, được $(7240000-3929000)/20=165550$. Năm 1850 dùng hai năm 1840 và 1860, được $(31443000-17063000)/20=719000$."
+              }
+            ],
+            "finalAnswer": "Năm 1800 khoảng $165\\,550$ người/năm. Năm 1850 khoảng $719\\,000$ người/năm."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Dùng đạo hàm $P'(t)$ của mô hình hàm mũ ước lượng tốc độ năm $1800$ và $1850$ rồi so sánh với (b).",
-          "solution": "Từ $P'(t) = k P(t)$:\n  + Năm 1800 ($t = 10$): $P'(10) \\approx 156,849$ người/năm (khá sát dây cung $165,550$).\n  + Năm 1850 ($t = 60$): $P'(60) \\approx 686,071$ người/năm (gần với $719,000$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm mô hình",
+                "content": "Với $P=P_0e^{kt}$, đạo hàm là $P'=kP$. Năm 1800 và 1850 ứng với $t=10,60$. Giữ hệ số hồi quy chưa làm tròn để tính tốc độ."
+              },
+              {
+                "stepTitle": "Thế số và so sánh",
+                "content": "Ta có $P(10)\\approx5314383$ và $P(60)\\approx23245619$. Nhân với $k\\approx0.029514$ được khoảng $156849$ và $686071$ người/năm. Các số này thấp hơn kết quả sai phân lần lượt $165550-156849=8701$ và $719000-686071=32929$."
+              }
+            ],
+            "finalAnswer": "Năm 1800 khoảng $156\\,849$ người/năm. Năm 1850 khoảng $686\\,071$ người/năm."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Dự đoán dân số năm $1870$, so sánh với thực tế $38{,}558{,}000$ và giải thích sự chênh lệch.",
-          "solution": "Dự đoán năm 1870 ($t = 80$): $P(80) \\approx 41,946,568$ người, cao hơn thực tế $38{,}558{,}000$ hơn $3.4$ triệu người do tác động của cuộc **Nội chiến Hoa Kỳ (1861–1865)** làm giảm mạnh tỷ lệ tăng trưởng và nhập cư."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Ngoại suy",
+                "content": "Năm 1870 ứng với $t=1870-1790=80$. Dùng hệ số chưa làm tròn cho $P(80)\\approx3956172.05e^{0.0295139965\\cdot80}\\approx41946568$ người."
+              },
+              {
+                "stepTitle": "Đo sai lệch",
+                "content": "Mô hình dự đoán cao hơn $41946568-38558000=3388568$ người, tức khoảng $3388568/38558000\\approx8.79\\%$."
+              },
+              {
+                "stepTitle": "Giải thích",
+                "content": "Mô hình giữ nguyên tỉ lệ tăng của giai đoạn trước. Trong khi đó mức tăng thực tế từ 1860 đến 1870 là $38558000/31443000-1\\approx22.63\\%$, thấp hơn mức $e^{10k}-1\\approx34.33\\%$ mà mô hình giả định cho một thập kỷ."
+              }
+            ],
+            "finalAnswer": "Dự đoán khoảng $41.95$ triệu người, cao hơn thực tế khoảng $3.39$ triệu."
+          }
         }
       ]
     },
@@ -664,7 +1512,19 @@
       "title": "Câu 26: Chứng minh d/dx |x| = x/|x| bằng đồng nhất thức √(x²)",
       "problem": "Sử dụng $|x| = \\sqrt{x^2}$ (trong phiếu gõ thiếu mũ $2$ thành $\\sqrt{x}$) và đạo hàm hàm hợp để chứng minh $\\frac{d}{dx}|x| = \\frac{x}{|x|}$ với $x \\ne 0$.",
       "hint": "Áp dụng $(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}$ với $u = x^2$.",
-      "solution": "Với mọi $x \\ne 0$, viết $|x| = \\sqrt{x^2} = (x^2)^{1/2}$. Theo quy tắc dây chuyền:\n\n$$\\frac{d}{dx}|x| = \\frac{d}{dx}\\sqrt{x^2} = \\frac{1}{2\\sqrt{x^2}}\\cdot(x^2)' = \\frac{2x}{2\\sqrt{x^2}} = \\frac{x}{|x|}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tách hàm hợp",
+            "content": "Viết $|x|=\\sqrt{x^2}$ với hàm trong $u=x^2$ và hàm ngoài $\\sqrt u$. Vì $x\\ne0$ nên $u>0$, đạo hàm hàm ngoài tồn tại và bằng $1/(2\\sqrt u)$."
+          },
+          {
+            "stepTitle": "Nhân đạo hàm",
+            "content": "Theo quy tắc dây chuyền, ta có $(|x|)'=(1/(2\\sqrt{x^2}))\\cdot2x=x/\\sqrt{x^2}$. Thay lại $\\sqrt{x^2}=|x|$. Không chia cho $|x|$ tại $0$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\frac{d}{dx}|x|=\\frac{x}{|x|}$ với $x\\ne0$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -681,7 +1541,67 @@
       "title": "Câu 27: Tính dy/dx bằng công thức đạo hàm hàm ẩn cho 14 phương trình (a–n)",
       "problem": "Sử dụng công thức đạo hàm hàm ẩn để tính $dy/dx$:\n- **(a)** $\\frac{x^2}{x + y} = y^2 + 1$\n- **(b)** $xe^y = x - y$\n- **(c)** $\\sin x + \\cos y = 2x - 3y$\n- **(d)** $e^x\\sin y = x + y$\n- **(e)** $\\sin(x + y) = \\cos x + \\cos y$\n- **(f)** $\\tan(x - y) = 2xy^3 + 1$\n- **(g)** $y\\cos x = x^2 + y^2$\n- **(h)** $\\sin(xy) = \\cos(x + y)$\n- **(i)** $2xe^y + ye^x = 3$\n- **(j)** $\\sin x\\cos y = x^2 - 5y$\n- **(k)** $\\sqrt{x + y} = x^4 + y^4$\n- **(l)** $xy = \\sqrt{x^2 + y^2}$\n- **(m)** $e^{x/y} = x - y$\n- **(n)** $\\cos(x^2 + y^2) = xe^y$",
       "hint": "Đạo hàm hai vế theo $x$ (mọi biểu thức chứa $y$ đều nhân thêm $y'$), sau đó gom toàn bộ $y'$ về một vế.",
-      "solution": "- **(a)** Viết $x^2 = (y^2+1)(x+y)$ rồi đạo hàm: $2x = 2yy'(x+y) + (y^2+1)(1+y') \\implies y' = \\frac{2x - y^2 - 1}{2y(x+y) + y^2 + 1}$.\n- **(b)** $e^y + xe^y y' = 1 - y' \\implies y' = \\frac{1 - e^y}{xe^y + 1}$.\n- **(c)** $\\cos x - (\\sin y)y' = 2 - 3y' \\implies y' = \\frac{2 - \\cos x}{3 - \\sin y}$.\n- **(d)** $e^x\\sin y + e^x\\cos y\\cdot y' = 1 + y' \\implies y' = \\frac{1 - e^x\\sin y}{e^x\\cos y - 1}$.\n- **(e)** $\\cos(x+y)(1 + y') = -\\sin x - \\sin y\\cdot y' \\implies y' = -\\frac{\\sin x + \\cos(x+y)}{\\cos(x+y) + \\sin y}$.\n- **(f)** $\\sec^2(x-y)(1 - y') = 2y^3 + 6xy^2 y' \\implies y' = \\frac{\\sec^2(x-y) - 2y^3}{6xy^2 + \\sec^2(x-y)}$.\n- **(g)** $y'\\cos x - y\\sin x = 2x + 2yy' \\implies y' = \\frac{2x + y\\sin x}{\\cos x - 2y}$.\n- **(h)** $\\cos(xy)(y + xy') = -\\sin(x+y)(1 + y') \\implies y' = -\\frac{y\\cos(xy) + \\sin(x+y)}{x\\cos(xy) + \\sin(x+y)}$.\n- **(i)** $2e^y + 2xe^y y' + y'e^x + ye^x = 0 \\implies y' = -\\frac{2e^y + ye^x}{2xe^y + e^x}$.\n- **(j)** $\\cos x\\cos y - \\sin x\\sin y\\cdot y' = 2x - 5y' \\implies y' = \\frac{2x - \\cos x\\cos y}{5 - \\sin x\\sin y}$.\n- **(k)** $\\frac{1 + y'}{2\\sqrt{x+y}} = 4x^3 + 4y^3 y' \\implies y' = \\frac{8x^3\\sqrt{x+y} - 1}{1 - 8y^3\\sqrt{x+y}}$.\n- **(l)** $y + xy' = \\frac{x + yy'}{\\sqrt{x^2+y^2}} \\implies y' = \\frac{x - y\\sqrt{x^2+y^2}}{x\\sqrt{x^2+y^2} - y}$.\n- **(m)** $e^{x/y}\\cdot\\frac{y - xy'}{y^2} = 1 - y' \\implies y'\\left(1 - \\frac{xe^{x/y}}{y^2}\\right) = 1 - \\frac{e^{x/y}}{y} \\implies y' = \\frac{y^2 - ye^{x/y}}{y^2 - xe^{x/y}}$.\n- **(n)** $-\\sin(x^2+y^2)(2x + 2yy') = e^y + xe^y y' \\implies y' = -\\frac{e^y + 2x\\sin(x^2+y^2)}{xe^y + 2y\\sin(x^2+y^2)}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$y' = \\frac{2x - y^2 - 1}{2y(x+y) + y^2 + 1}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$y' = \\frac{1 - e^y}{xe^y + 1}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$y' = \\frac{2 - \\cos x}{3 - \\sin y}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$y' = \\frac{1 - e^x\\sin y}{e^x\\cos y - 1}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$y' = -\\frac{\\sin x + \\cos(x+y)}{\\cos(x+y) + \\sin y}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$y' = \\frac{\\sec^2(x-y) - 2y^3}{6xy^2 + \\sec^2(x-y)}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$y' = \\frac{2x + y\\sin x}{\\cos x - 2y}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$y' = -\\frac{y\\cos(xy) + \\sin(x+y)}{x\\cos(xy) + \\sin(x+y)}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$y' = -\\frac{2e^y + ye^x}{2xe^y + e^x}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$y' = \\frac{2x - \\cos x\\cos y}{5 - \\sin x\\sin y}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$y' = \\frac{8x^3\\sqrt{x+y} - 1}{1 - 8y^3\\sqrt{x+y}}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$y' = \\frac{x - y\\sqrt{x^2+y^2}}{x\\sqrt{x^2+y^2} - y}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (m)",
+            "content": "$y' = \\frac{y^2 - ye^{x/y}}{y^2 - xe^{x/y}}$ khi mẫu khác không."
+          },
+          {
+            "stepTitle": "Ý (n)",
+            "content": "$y' = -\\frac{e^y + 2x\\sin(x^2+y^2)}{xe^y + 2y\\sin(x^2+y^2)}$ khi mẫu khác không."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -696,85 +1616,253 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$\\frac{x^2}{x + y} = y^2 + 1$",
-          "solution": "Viết $x^2 = (y^2+1)(x+y)$ rồi đạo hàm: $2x = 2yy'(x+y) + (y^2+1)(1+y') \\implies y' = \\frac{2x - y^2 - 1}{2y(x+y) + y^2 + 1}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Vì $x+y\\ne0$, nhân hai vế với $x+y$ để tránh đạo hàm thương. Tích ở vế phải cần cả $(y^2+1)'=2yy'$ và $(x+y)'=1+y'$.\n\nViết $x^2 = (y^2+1)(x+y)$ rồi đạo hàm: $2x = 2yy'(x+y) + (y^2+1)(1+y')$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Khai triển $(y^2+1)(1+y')$ rồi chuyển hạng độc lập sang trái, được $2x-y^2-1=[2y(x+y)+y^2+1]y'$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{2x - y^2 - 1}{2y(x+y) + y^2 + 1}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$xe^y = x - y$",
-          "solution": "$e^y + xe^y y' = 1 - y' \\implies y' = \\frac{1 - e^y}{xe^y + 1}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Vế trái là tích nên có hai hạng, trong đó $(e^y)'=e^yy'$ theo quy tắc dây chuyền.\n\n$e^y + xe^y y' = 1 - y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Cộng $y'$ và trừ $e^y$ ở hai vế được $xe^yy'+y'=1-e^y$, tức $(xe^y+1)y'=1-e^y$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{1 - e^y}{xe^y + 1}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$\\sin x + \\cos y = 2x - 3y$",
-          "solution": "$\\cos x - (\\sin y)y' = 2 - 3y' \\implies y' = \\frac{2 - \\cos x}{3 - \\sin y}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Hạng $\\cos y$ cho $-\\sin y\\cdot y'$, còn $-3y$ cho $-3y'$.\n\n$\\cos x - (\\sin y)y' = 2 - 3y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Cộng $3y'$ rồi trừ $\\cos x$ ở cả hai vế, được $(3-\\sin y)y'=2-\\cos x$. Vì $\\sin y\\le1$, hệ số này ít nhất bằng $2$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{2 - \\cos x}{3 - \\sin y}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$e^x\\sin y = x + y$",
-          "solution": "$e^x\\sin y + e^x\\cos y\\cdot y' = 1 + y' \\implies y' = \\frac{1 - e^x\\sin y}{e^x\\cos y - 1}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Với tích $e^x\\sin y$, đạo hàm của thừa số thứ nhất là $e^x$, còn của thừa số thứ hai là $\\cos y\\cdot y'$.\n\n$e^x\\sin y + e^x\\cos y\\cdot y' = 1 + y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Chuyển $y'$ sang trái và $e^x\\sin y$ sang phải được $(e^x\\cos y-1)y'=1-e^x\\sin y$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{1 - e^x\\sin y}{e^x\\cos y - 1}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$\\sin(x + y) = \\cos x + \\cos y$",
-          "solution": "$\\cos(x+y)(1 + y') = -\\sin x - \\sin y\\cdot y' \\implies y' = -\\frac{\\sin x + \\cos(x+y)}{\\cos(x+y) + \\sin y}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Góc $x+y$ có đạo hàm $1+y'$, còn đạo hàm $\\cos y$ phải nhân với $y'$.\n\n$\\cos(x+y)(1 + y') = -\\sin x - \\sin y\\cdot y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Phân phối $\\cos(x+y)$ rồi chuyển các hạng chứa $y'$ về trái. Ta có $[\\cos(x+y)+\\sin y]y'=-\\sin x-\\cos(x+y)$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = -\\frac{\\sin x + \\cos(x+y)}{\\cos(x+y) + \\sin y}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$\\tan(x - y) = 2xy^3 + 1$",
-          "solution": "$\\sec^2(x-y)(1 - y') = 2y^3 + 6xy^2 y' \\implies y' = \\frac{\\sec^2(x-y) - 2y^3}{6xy^2 + \\sec^2(x-y)}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Góc $x-y$ có đạo hàm $1-y'$. Ở vế phải dùng quy tắc tích với $2x$ và $y^3$, trong đó $(y^3)'=3y^2y'$.\n\n$\\sec^2(x-y)(1 - y') = 2y^3 + 6xy^2 y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Đưa các hạng chứa $y'$ sang phải để có hệ số dương trước $\\sec^2(x-y)$. Ta được $\\sec^2(x-y)-2y^3=[6xy^2+\\sec^2(x-y)]y'$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{\\sec^2(x-y) - 2y^3}{6xy^2 + \\sec^2(x-y)}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$y\\cos x = x^2 + y^2$",
-          "solution": "$y'\\cos x - y\\sin x = 2x + 2yy' \\implies y' = \\frac{2x + y\\sin x}{\\cos x - 2y}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Vì $y$ cũng biến thiên, đạo hàm $y\\cos x$ gồm $y'\\cos x$ và $-y\\sin x$. Đạo hàm $y^2$ là $2yy'$.\n\n$y'\\cos x - y\\sin x = 2x + 2yy'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Trừ $2yy'$ rồi cộng $y\\sin x$ vào hai vế, được $(\\cos x-2y)y'=2x+y\\sin x$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{2x + y\\sin x}{\\cos x - 2y}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$\\sin(xy) = \\cos(x + y)$",
-          "solution": "$\\cos(xy)(y + xy') = -\\sin(x+y)(1 + y') \\implies y' = -\\frac{y\\cos(xy) + \\sin(x+y)}{x\\cos(xy) + \\sin(x+y)}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Dùng hai đạo hàm trong $(xy)'=y+xy'$ và $(x+y)'=1+y'$. Hệ số ngoài là $\\cos(xy)$ ở trái và $-\\sin(x+y)$ ở phải.\n\n$\\cos(xy)(y + xy') = -\\sin(x+y)(1 + y')$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Khai triển hai tích rồi đưa $-\\sin(x+y)y'$ sang trái, được $[x\\cos(xy)+\\sin(x+y)]y'=-y\\cos(xy)-\\sin(x+y)$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = -\\frac{y\\cos(xy) + \\sin(x+y)}{x\\cos(xy) + \\sin(x+y)}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$2xe^y + ye^x = 3$",
-          "solution": "$2e^y + 2xe^y y' + y'e^x + ye^x = 0 \\implies y' = -\\frac{2e^y + ye^x}{2xe^y + e^x}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Mỗi số hạng là một tích. Dùng $(e^y)'=e^yy'$ và $(e^x)'=e^x$. Vế phải là hằng số nên có đạo hàm bằng không.\n\n$2e^y + 2xe^y y' + y'e^x + ye^x = 0$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Đưa hai hạng không có $y'$ sang phải rồi đặt thừa số chung, được $(2xe^y+e^x)y'=-2e^y-ye^x$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = -\\frac{2e^y + ye^x}{2xe^y + e^x}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$\\sin x\\cos y = x^2 - 5y$",
-          "solution": "$\\cos x\\cos y - \\sin x\\sin y\\cdot y' = 2x - 5y' \\implies y' = \\frac{2x - \\cos x\\cos y}{5 - \\sin x\\sin y}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Đạo hàm $\\sin x$ là $\\cos x$ còn đạo hàm $\\cos y$ là $-\\sin y\\cdot y'$. Ghép theo quy tắc tích.\n\n$\\cos x\\cos y - \\sin x\\sin y\\cdot y' = 2x - 5y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Chuyển $-5y'$ sang trái cho $(5-\\sin x\\sin y)y'=2x-\\cos x\\cos y$. Tích hai sin không vượt quá $1$ nên hệ số luôn dương. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{2x - \\cos x\\cos y}{5 - \\sin x\\sin y}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$\\sqrt{x + y} = x^4 + y^4$",
-          "solution": "$\\frac{1 + y'}{2\\sqrt{x+y}} = 4x^3 + 4y^3 y' \\implies y' = \\frac{8x^3\\sqrt{x+y} - 1}{1 - 8y^3\\sqrt{x+y}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Trên $x+y>0$, dùng $(\\sqrt u)'=u'/(2\\sqrt u)$ với $u=x+y$. Đạo hàm của $y^4$ là $4y^3y'$.\n\n$\\frac{1 + y'}{2\\sqrt{x+y}} = 4x^3 + 4y^3 y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Nhân với $2\\sqrt{x+y}$ được $1+y'=8x^3\\sqrt{x+y}+8y^3\\sqrt{x+y}\\,y'$. Suy ra $(1-8y^3\\sqrt{x+y})y'=8x^3\\sqrt{x+y}-1$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{8x^3\\sqrt{x+y} - 1}{1 - 8y^3\\sqrt{x+y}}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$xy = \\sqrt{x^2 + y^2}$",
-          "solution": "$y + xy' = \\frac{x + yy'}{\\sqrt{x^2+y^2}} \\implies y' = \\frac{x - y\\sqrt{x^2+y^2}}{x\\sqrt{x^2+y^2} - y}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Đặt $r=\\sqrt{x^2+y^2}$ và xét $r>0$. Vì $(x^2+y^2)'=2x+2yy'$, đạo hàm căn là $(x+yy')/r$. Vế trái dùng quy tắc tích.\n\n$y + xy' = \\frac{x + yy'}{\\sqrt{x^2+y^2}}$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Nhân với $r$ cho $ry+rxy'=x+yy'$, rồi chuyển vế được $(rx-y)y'=x-ry$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{x - y\\sqrt{x^2+y^2}}{x\\sqrt{x^2+y^2} - y}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-m",
           "label": "(m)",
           "prompt": "$e^{x/y} = x - y$",
-          "solution": "$e^{x/y}\\cdot\\frac{y - xy'}{y^2} = 1 - y' \\implies y'\\left(1 - \\frac{xe^{x/y}}{y^2}\\right) = 1 - \\frac{e^{x/y}}{y} \\implies y' = \\frac{y^2 - ye^{x/y}}{y^2 - xe^{x/y}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Với $y\\ne0$, quy tắc thương cho $(x/y)'=(y-xy')/y^2$. Đạo hàm hàm mũ phải nhân với đạo hàm này.\n\n$e^{x/y}\\cdot\\frac{y - xy'}{y^2} = 1 - y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Nhân với $y^2$ cho $ye^{x/y}-xe^{x/y}y'=y^2-y^2y'$. Đặt thừa số chung được $(y^2-xe^{x/y})y'=y^2-ye^{x/y}$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = \\frac{y^2 - ye^{x/y}}{y^2 - xe^{x/y}}$ khi mẫu khác không."
+          }
         },
         {
           "id": "sub-n",
           "label": "(n)",
           "prompt": "$\\cos(x^2 + y^2) = xe^y$",
-          "solution": "$-\\sin(x^2+y^2)(2x + 2yy') = e^y + xe^y y' \\implies y' = -\\frac{e^y + 2x\\sin(x^2+y^2)}{xe^y + 2y\\sin(x^2+y^2)}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm hai vế",
+                "content": "Coi $y$ là hàm của $x$. Đặt $u=x^2+y^2$, khi đó $u'=2x+2yy'$. Đạo hàm cos mang dấu âm. Ở vế phải phải dùng cả quy tắc tích và đạo hàm hàm hợp.\n\n$-\\sin(x^2+y^2)(2x + 2yy') = e^y + xe^y y'$"
+              },
+              {
+                "stepTitle": "Nhóm các hạng chứa đạo hàm",
+                "content": "Đưa hai hạng chứa $y'$ sang phải được $-2x\\sin u-e^y=(xe^y+2y\\sin u)y'$. Chia cho hệ số của $y'$ khi hệ số này khác không."
+              }
+            ],
+            "finalAnswer": "$y' = -\\frac{e^y + 2x\\sin(x^2+y^2)}{xe^y + 2y\\sin(x^2+y^2)}$ khi mẫu khác không."
+          }
         }
       ]
     },
@@ -785,7 +1873,23 @@
       "title": "Câu 28: Tìm chiều cao đặt đèn từ tiếp tuyến elip x² + 4y² = 5 qua (−5, 0)",
       "problem": "Một chiếc đèn được đặt cách trục $y$ một khoảng $3$ đơn vị về phía bên phải ($x = 3$), và vùng bóng có dạng elip $x^2 + 4y^2 \\le 5$. Nếu điểm $(-5, 0)$ nằm trên tia sáng rìa của bóng, hỏi chiếc đèn được đặt cách trục $x$ bao nhiêu đơn vị?",
       "hint": "Tia sáng đi qua $(-5, 0)$, tiếp xúc elip tại $(x_0, y_0)$ ($y_0 > 0$) và đi qua vị trí đèn $(3, h)$. Dùng đạo hàm ẩn tìm tiếp điểm $(x_0, y_0)$.",
-      "solution": "1. Lấy đạo hàm ẩn phương trình elip $x^2 + 4y^2 = 5$: $2x + 8yy' = 0 \\implies y' = -\\frac{x}{4y}$.\n2. Tiếp tuyến qua $(-5, 0)$ và tiếp xúc elip tại $(x_0, y_0)$ ($y_0 > 0$) có hệ số góc trùng với dây nối:\n\n$$\\frac{y_0 - 0}{x_0 - (-5)} = -\\frac{x_0}{4y_0} \\iff 4y_0^2 = -x_0^2 - 5x_0$$\n\n3. Kết hợp $(x_0, y_0)$ nằm trên elip ($x_0^2 + 4y_0^2 = 5 \\Rightarrow 4y_0^2 = 5 - x_0^2$):\n\n$$5 - x_0^2 = -x_0^2 - 5x_0 \\iff x_0 = -1 \\implies y_0 = \\sqrt{\\frac{5 - 1}{4}} = 1$$\n\n4. Phương trình tiếp tuyến là $y - 1 = \\frac{1}{4}(x + 1) \\iff y = \\frac{x + 5}{4}$.\n5. Thay hoành độ chiếc đèn $x = 3$: $h = \\frac{3 + 5}{4} = 2$ đơn vị.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Lập phương trình tia sáng",
+            "content": "Tia rìa đi qua $(-5,0)$ nên có dạng $y=m(x+5)$. Tia này tiếp xúc elip, vì vậy khi thế vào phương trình elip ta phải thu được phương trình có nghiệm kép."
+          },
+          {
+            "stepTitle": "Dùng điều kiện tiếp xúc",
+            "content": "Khai triển $x^2+4m^2(x+5)^2=5$ được $(1+4m^2)x^2+40m^2x+100m^2-5=0$. Biệt thức là $(40m^2)^2-4(1+4m^2)(100m^2-5)=20-320m^2$. Cho bằng không suy ra $m^2=1/16$."
+          },
+          {
+            "stepTitle": "Tính khoảng cách",
+            "content": "Hai tiếp tuyến đối xứng có $m=\\pm1/4$. Tại $x=3$, khoảng cách đến trục hoành bằng $|m|(3+5)=8/4=2$, giống nhau cho cả hai tia."
+          }
+        ],
+        "finalAnswer": "Đèn cách trục $Ox$ một khoảng $2$ đơn vị."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -802,7 +1906,87 @@
       "title": "Câu 29: Tính đạo hàm của 19 hàm logarit và logarit hóa (a–s)",
       "problem": "Tính đạo hàm các hàm sau:\n- **(a)** $g(t) = \\ln(3 + t^2)$\n- **(b)** $f(x) = \\ln(x^2 + 3x + 5)$\n- **(c)** $f(x) = x\\ln x - x$\n- **(d)** $f(x) = \\sin(\\ln x)$\n- **(e)** $f(x) = \\ln(\\sin^2 x)$\n- **(f)** $f(x) = \\ln\\frac{1}{x}$\n- **(g)** $y = \\frac{1}{\\ln x}$\n- **(h)** $g(x) = \\ln(xe^{-2x})$\n- **(i)** $g(t) = \\sqrt{1 + \\ln t}$\n- **(j)** $F(t) = (\\ln t)^2 \\sin t$\n- **(k)** $p(t) = \\ln\\sqrt{t^2 + 1}$\n- **(l)** $y = \\log_8(x^2 + 3x)$\n- **(m)** $y = \\log_{10}\\sec x$\n- **(n)** $F(s) = \\ln(\\ln s)$\n- **(o)** $P(v) = \\ln\\frac{v}{1 - v}$\n- **(p)** $T(z) = 2^z \\log_{10} z$\n- **(q)** $g(t) = \\ln\\frac{t(t^2 + 1)^4}{\\sqrt[3]{2t - 1}}$\n- **(r)** $y = \\ln|3 - 2x^5|$\n- **(s)** $y = \\ln(\\csc x - \\cot x)$",
       "hint": "Ưu tiên tách gọn biểu thức logarit bằng quy tắc tích/thương/lũy thừa trước khi lấy đạo hàm (đặc biệt ở (e), (f), (h), (k), (o), (q)).",
-      "solution": "- **(a)** $g'(t) = \\frac{2t}{3 + t^2}$.\n- **(b)** $f'(x) = \\frac{2x + 3}{x^2 + 3x + 5}$.\n- **(c)** $f'(x) = \\ln x + 1 - 1 = \\ln x$.\n- **(d)** $f'(x) = \\frac{\\cos(\\ln x)}{x}$.\n- **(e)** $f'(x) = \\frac{2\\sin x\\cos x}{\\sin^2 x} = 2\\cot x$.\n- **(f)** $\\ln(1/x) = -\\ln x \\implies f'(x) = -\\frac{1}{x}$.\n- **(g)** $y' = -\\frac{1}{x(\\ln x)^2}$.\n- **(h)** $g(x) = \\ln x - 2x \\implies g'(x) = \\frac{1}{x} - 2$.\n- **(i)** $g'(t) = \\frac{1}{2t\\sqrt{1 + \\ln t}}$.\n- **(j)** $F'(t) = \\frac{2\\ln t\\sin t}{t} + (\\ln t)^2\\cos t$.\n- **(k)** $p(t) = \\frac{1}{2}\\ln(t^2 + 1) \\implies p'(t) = \\frac{t}{t^2 + 1}$.\n- **(l)** $y' = \\frac{2x + 3}{(x^2 + 3x)\\ln 8}$.\n- **(m)** $y' = \\frac{\\sec x\\tan x}{\\sec x\\ln 10} = \\frac{\\tan x}{\\ln 10}$.\n- **(n)** $F'(s) = \\frac{1}{s\\ln s}$.\n- **(o)** $P(v) = \\ln v - \\ln(1 - v) \\implies P'(v) = \\frac{1}{v} + \\frac{1}{1 - v} = \\frac{1}{v(1 - v)}$.\n- **(p)** $T'(z) = 2^z\\ln 2\\log_{10} z + \\frac{2^z}{z\\ln 10}$.\n- **(q)** $g(t) = \\ln t + 4\\ln(t^2+1) - \\frac{1}{3}\\ln(2t-1) \\implies g'(t) = \\frac{1}{t} + \\frac{8t}{t^2+1} - \\frac{2}{3(2t-1)}$.\n- **(r)** $y' = \\frac{-10x^4}{3 - 2x^5} = \\frac{10x^4}{2x^5 - 3}$.\n- **(s)** $y' = \\frac{-\\csc x\\cot x + \\csc^2 x}{\\csc x - \\cot x} = \\csc x$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$g'(t)=2t/(3+t^2)$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$f'(x)=\\frac{2x+3}{x^2+3x+5}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$f'(x)=\\ln x$ với $x>0$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$f'(x)=\\cos(\\ln x)/x$ với $x>0$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$f'(x)=2\\cot x$ với $x\\notin\\pi\\mathbb Z$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$f'(x)=-1/x$ với $x>0$."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$y'=-1/[x(\\ln x)^2]$ với $x>0,\\ x\\ne1$."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$g'(x)=1/x-2$ với $x>0$."
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$g'(t)=\\frac1{2t\\sqrt{1+\\ln t}}$ với $t>e^{-1}$."
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$F'(t)=2\\ln t\\sin t/t+(\\ln t)^2\\cos t$"
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$p'(t)=t/(t^2+1)$"
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$y'=\\frac{2x+3}{(x^2+3x)\\ln8}$ trên miền xác định."
+          },
+          {
+            "stepTitle": "Ý (m)",
+            "content": "$y'=\\tan x/\\ln10$ với $\\cos x>0$."
+          },
+          {
+            "stepTitle": "Ý (n)",
+            "content": "$F'(s)=1/(s\\ln s)$ với $s>1$."
+          },
+          {
+            "stepTitle": "Ý (o)",
+            "content": "$P'(v)=1/[v(1-v)]$ với $0<v<1$."
+          },
+          {
+            "stepTitle": "Ý (p)",
+            "content": "$T'(z)=2^z\\left(\\ln2\\log_{10}z+\\frac1{z\\ln10}\\right)$"
+          },
+          {
+            "stepTitle": "Ý (q)",
+            "content": "$g'(t)=\\frac1t+\\frac{8t}{t^2+1}-\\frac2{3(2t-1)}$ với $t<0$ hoặc $t>1/2$."
+          },
+          {
+            "stepTitle": "Ý (r)",
+            "content": "$y'=\\frac{10x^4}{2x^5-3}$ với $2x^5\\ne3$."
+          },
+          {
+            "stepTitle": "Ý (s)",
+            "content": "$y'=\\csc x$ với $\\sin x>0$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -818,115 +2002,343 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$g(t) = \\ln(3 + t^2)$",
-          "solution": "$g'(t) = \\frac{2t}{3 + t^2}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Chọn $u=3+t^2$ làm hàm trong vì hàm ngoài là logarit tự nhiên. Ta có $u>0$ với mọi $t$, $u'=2t$ và $(\\ln u)'=(1/u)u'$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g'(t) = \\frac{2t}{3 + t^2}$."
+              }
+            ],
+            "finalAnswer": "$g'(t)=2t/(3+t^2)$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\ln(x^2 + 3x + 5)$",
-          "solution": "$f'(x) = \\frac{2x + 3}{x^2 + 3x + 5}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Hoàn thành bình phương $x^2+3x+5=(x+3/2)^2+11/4>0$. Đặt biểu thức này là $u$. Đạo hàm từng hạng cho $u'=2x+3+0$ rồi nhân với $1/u$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = \\frac{2x + 3}{x^2 + 3x + 5}$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=\\frac{2x+3}{x^2+3x+5}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(x) = x\\ln x - x$",
-          "solution": "$f'(x) = \\ln x + 1 - 1 = \\ln x$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $x>0$, dùng quy tắc tích cho $x\\ln x$. Hai phần là $1\\cdot\\ln x$ và $x\\cdot1/x=1$. Đạo hàm của $-x$ là $-1$ nên hai hằng số triệt tiêu."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = \\ln x + 1 - 1 = \\ln x$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=\\ln x$ với $x>0$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$f(x) = \\sin(\\ln x)$",
-          "solution": "$f'(x) = \\frac{\\cos(\\ln x)}{x}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=\\ln x$ với $x>0$. Hàm ngoài $\\sin u$ có đạo hàm theo $u$ là $\\cos u$. Nhân với $du/dx=1/x$ theo quy tắc dây chuyền."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = \\frac{\\cos(\\ln x)}{x}$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=\\cos(\\ln x)/x$ với $x>0$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$f(x) = \\ln(\\sin^2 x)$",
-          "solution": "$f'(x) = \\frac{2\\sin x\\cos x}{\\sin^2 x} = 2\\cot x$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Điều kiện $\\sin^2x>0$ loại $x=k\\pi$. Đặt $u=\\sin^2x$ thì $u'=2\\sin x\\cos x$. Chia cho $u$ rồi khử một thừa số $\\sin x$ vì đã biết nó khác không."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = \\frac{2\\sin x\\cos x}{\\sin^2 x} = 2\\cot x$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=2\\cot x$ với $x\\notin\\pi\\mathbb Z$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$f(x) = \\ln\\frac{1}{x}$",
-          "solution": "$\\ln(1/x) = -\\ln x \\implies f'(x) = -\\frac{1}{x}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì $1/x>0$ nên $x>0$. Dùng $\\ln(a/b)=\\ln a-\\ln b$ với $a=1,b=x$ và $\\ln1=0$. Dấu âm giữ nguyên khi đạo hàm."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\ln(1/x) = -\\ln x \\implies f'(x) = -\\frac{1}{x}$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=-1/x$ với $x>0$."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$y = \\frac{1}{\\ln x}$",
-          "solution": "$y' = -\\frac{1}{x(\\ln x)^2}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Điều kiện $x>0$ và $\\ln x\\ne0$ loại $x=1$. Viết $y=(\\ln x)^{-1}$. Đạo hàm lớp ngoài cho $-(\\ln x)^{-2}$ rồi nhân với đạo hàm trong $1/x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$y' = -\\frac{1}{x(\\ln x)^2}$."
+              }
+            ],
+            "finalAnswer": "$y'=-1/[x(\\ln x)^2]$ với $x>0,\\ x\\ne1$."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$g(x) = \\ln(xe^{-2x})$",
-          "solution": "$g(x) = \\ln x - 2x \\implies g'(x) = \\frac{1}{x} - 2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì $e^{-2x}>0$ nên cần $x>0$. Dùng logarit tích $\\ln(xe^{-2x})=\\ln x+\\ln(e^{-2x})$. Hai hàm $\\ln$ và mũ cơ số $e$ triệt tiêu, để lại hạng tuyến tính $-2x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g(x) = \\ln x - 2x \\implies g'(x) = \\frac{1}{x} - 2$."
+              }
+            ],
+            "finalAnswer": "$g'(x)=1/x-2$ với $x>0$."
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$g(t) = \\sqrt{1 + \\ln t}$",
-          "solution": "$g'(t) = \\frac{1}{2t\\sqrt{1 + \\ln t}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Để đạo hàm căn có mẫu khác không cần $1+\\ln t>0$, tức $t>e^{-1}$. Đặt $u=1+\\ln t$ cho $u'=1/t$. Quy tắc dây chuyền cho $(\\sqrt u)'=u'/(2\\sqrt u)$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g'(t) = \\frac{1}{2t\\sqrt{1 + \\ln t}}$."
+              }
+            ],
+            "finalAnswer": "$g'(t)=\\frac1{2t\\sqrt{1+\\ln t}}$ với $t>e^{-1}$."
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$F(t) = (\\ln t)^2 \\sin t$",
-          "solution": "$F'(t) = \\frac{2\\ln t\\sin t}{t} + (\\ln t)^2\\cos t$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $t>0$, đặt $u=(\\ln t)^2$ và $v=\\sin t$. Ta có $u'=2\\ln t/t$ do đạo hàm hàm hợp, còn $v'=\\cos t$. Cả hai thừa số đều biến thiên nên phải cộng $u'v$ và $uv'$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$F'(t) = \\frac{2\\ln t\\sin t}{t} + (\\ln t)^2\\cos t$."
+              }
+            ],
+            "finalAnswer": "$F'(t)=2\\ln t\\sin t/t+(\\ln t)^2\\cos t$"
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$p(t) = \\ln\\sqrt{t^2 + 1}$",
-          "solution": "$p(t) = \\frac{1}{2}\\ln(t^2 + 1) \\implies p'(t) = \\frac{t}{t^2 + 1}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì $t^2+1>0$, đưa số mũ $1/2$ của căn ra ngoài logarit. Đạo hàm của $\\ln(t^2+1)$ là $2t/(t^2+1)$, nên nhân với $1/2$ sẽ khử hệ số $2$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$p(t) = \\frac{1}{2}\\ln(t^2 + 1) \\implies p'(t) = \\frac{t}{t^2 + 1}$."
+              }
+            ],
+            "finalAnswer": "$p'(t)=t/(t^2+1)$"
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$y = \\log_8(x^2 + 3x)$",
-          "solution": "$y' = \\frac{2x + 3}{(x^2 + 3x)\\ln 8}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đổi cơ số",
+                "content": "Từ $x(x+3)>0$ có $x<-3$ hoặc $x>0$. Viết $y=\\ln(x^2+3x)/\\ln8$ vì mẫu là hằng số. Áp dụng quy tắc dây chuyền với $u=x^2+3x$ có $u'=2x+3$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$y' = \\frac{2x + 3}{(x^2 + 3x)\\ln 8}$."
+              }
+            ],
+            "finalAnswer": "$y'=\\frac{2x+3}{(x^2+3x)\\ln8}$ trên miền xác định."
+          }
         },
         {
           "id": "sub-m",
           "label": "(m)",
           "prompt": "$y = \\log_{10}\\sec x$",
-          "solution": "$y' = \\frac{\\sec x\\tan x}{\\sec x\\ln 10} = \\frac{\\tan x}{\\ln 10}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đổi cơ số",
+                "content": "Điều kiện $\\sec x>0$ tương đương $\\cos x>0$. Viết $y=\\ln(\\sec x)/\\ln10$. Đạo hàm của $\\sec x$ là $\\sec x\\tan x$, nên hệ số $\\sec x$ triệt tiêu khi chia cho đối số của logarit."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$y' = \\frac{\\sec x\\tan x}{\\sec x\\ln 10} = \\frac{\\tan x}{\\ln 10}$."
+              }
+            ],
+            "finalAnswer": "$y'=\\tan x/\\ln10$ với $\\cos x>0$."
+          }
         },
         {
           "id": "sub-n",
           "label": "(n)",
           "prompt": "$F(s) = \\ln(\\ln s)$",
-          "solution": "$F'(s) = \\frac{1}{s\\ln s}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Vì đối số của logarit ngoài là $\\ln s$, cần $\\ln s>0$, tức $s>1$. Lấy đạo hàm từ ngoài vào trong được $1/\\ln s$ nhân với $1/s$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$F'(s) = \\frac{1}{s\\ln s}$."
+              }
+            ],
+            "finalAnswer": "$F'(s)=1/(s\\ln s)$ với $s>1$."
+          }
         },
         {
           "id": "sub-o",
           "label": "(o)",
           "prompt": "$P(v) = \\ln\\frac{v}{1 - v}$",
-          "solution": "$P(v) = \\ln v - \\ln(1 - v) \\implies P'(v) = \\frac{1}{v} + \\frac{1}{1 - v} = \\frac{1}{v(1 - v)}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Thương $v/(1-v)$ dương khi $0<v<1$. Tách thành $\\ln v-\\ln(1-v)$. Đạo hàm hạng sau có hai dấu âm nên thành $+1/(1-v)$. Khi quy đồng, tử là $(1-v)+v=1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$P(v) = \\ln v - \\ln(1 - v) \\implies P'(v) = \\frac{1}{v} + \\frac{1}{1 - v} = \\frac{1}{v(1 - v)}$."
+              }
+            ],
+            "finalAnswer": "$P'(v)=1/[v(1-v)]$ với $0<v<1$."
+          }
         },
         {
           "id": "sub-p",
           "label": "(p)",
           "prompt": "$T(z) = 2^z \\log_{10} z$",
-          "solution": "$T'(z) = 2^z\\ln 2\\log_{10} z + \\frac{2^z}{z\\ln 10}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $z>0$, viết $2^z=e^{z\\ln2}$ và $\\log_{10}z=\\ln z/\\ln10$. Đạo hàm hai thừa số là $2^z\\ln2$ và $1/(z\\ln10)$. Áp dụng quy tắc tích để giữ đủ hai hạng."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$T'(z) = 2^z\\ln 2\\log_{10} z + \\frac{2^z}{z\\ln 10}$."
+              }
+            ],
+            "finalAnswer": "$T'(z)=2^z\\left(\\ln2\\log_{10}z+\\frac1{z\\ln10}\\right)$"
+          }
         },
         {
           "id": "sub-q",
           "label": "(q)",
           "prompt": "$g(t) = \\ln\\frac{t(t^2 + 1)^4}{\\sqrt[3]{2t - 1}}$",
-          "solution": "$g(t) = \\ln t + 4\\ln(t^2+1) - \\frac{1}{3}\\ln(2t-1) \\implies g'(t) = \\frac{1}{t} + \\frac{8t}{t^2+1} - \\frac{2}{3(2t-1)}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định miền",
+                "content": "Vì $(t^2+1)^4>0$, đối số logarit dương khi $t$ và $2t-1$ cùng dấu. Vậy $t<0$ hoặc $t>1/2$. Để giữ được cả nhánh âm, cần dùng trị tuyệt đối khi tách logarit."
+              },
+              {
+                "stepTitle": "Tách tích và thương",
+                "content": "Trên miền này $g=\\ln|t|+4\\ln(t^2+1)-\\frac13\\ln|2t-1|$. Áp dụng $(\\ln|u|)'=u'/u$ cho mỗi hạng, được $1/t+4\\cdot2t/(t^2+1)-(1/3)\\cdot2/(2t-1)$."
+              }
+            ],
+            "finalAnswer": "$g'(t)=\\frac1t+\\frac{8t}{t^2+1}-\\frac2{3(2t-1)}$ với $t<0$ hoặc $t>1/2$."
+          }
         },
         {
           "id": "sub-r",
           "label": "(r)",
           "prompt": "$y = \\ln|3 - 2x^5|$",
-          "solution": "$y' = \\frac{-10x^4}{3 - 2x^5} = \\frac{10x^4}{2x^5 - 3}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=3-2x^5$ và yêu cầu $u\\ne0$. Nếu $u<0$ thì $\\ln|u|=\\ln(-u)$ có đạo hàm $(-u')/(-u)=u'/u$, giống trường hợp $u>0$. Dùng $u'=-10x^4$ rồi đổi dấu cả tử và mẫu."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$y' = \\frac{-10x^4}{3 - 2x^5} = \\frac{10x^4}{2x^5 - 3}$."
+              }
+            ],
+            "finalAnswer": "$y'=\\frac{10x^4}{2x^5-3}$ với $2x^5\\ne3$."
+          }
         },
         {
           "id": "sub-s",
           "label": "(s)",
           "prompt": "$y = \\ln(\\csc x - \\cot x)$",
-          "solution": "$y' = \\frac{-\\csc x\\cot x + \\csc^2 x}{\\csc x - \\cot x} = \\csc x$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Viết $\\csc x-\\cot x=(1-\\cos x)/\\sin x$. Điều kiện logarit là $\\sin x>0$. Đạo hàm của đối số bằng $-\\csc x\\cot x+\\csc^2x=\\csc x(\\csc x-\\cot x)$. Chia cho đối số dương để khử nhân tử chung."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$y' = \\frac{-\\csc x\\cot x + \\csc^2 x}{\\csc x - \\cot x} = \\csc x$."
+              }
+            ],
+            "finalAnswer": "$y'=\\csc x$ với $\\sin x>0$."
+          }
         }
       ]
     },
@@ -937,7 +2349,19 @@
       "title": "Câu 30: Tìm y' bằng đạo hàm ẩn từ phương trình y = ln(x² + y²)",
       "problem": "Tìm $y'$ nếu $y = \\ln(x^2 + y^2)$.",
       "hint": "Lấy đạo hàm hai vế theo $x$ hoặc chuyển thành $e^y = x^2 + y^2$ rồi đạo hàm.",
-      "solution": "Đạo hàm hai vế theo $x$:\n\n$$y' = \\frac{2x + 2y y'}{x^2 + y^2} \\implies y'(x^2 + y^2) = 2x + 2y y' \\implies y'(x^2 + y^2 - 2y) = 2x \\implies y' = \\frac{2x}{x^2 + y^2 - 2y}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đạo hàm ẩn",
+            "content": "Vì $y$ phụ thuộc $x$, đạo hàm của $x^2+y^2$ là $2x+2yy'$. Theo quy tắc dây chuyền, $y'=(2x+2yy')/(x^2+y^2)$, với $x^2+y^2>0$."
+          },
+          {
+            "stepTitle": "Giải theo đạo hàm",
+            "content": "Nhân với mẫu rồi chuyển $2yy'$ sang trái cho $(x^2+y^2-2y)y'=2x$. Chia cho hệ số của $y'$ khi khác không."
+          }
+        ],
+        "finalAnswer": "$y'=\\frac{2x}{x^2+y^2-2y}$ khi mẫu khác không."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -954,7 +2378,19 @@
       "title": "Câu 31: Tìm y' theo kỹ thuật logarit hóa từ x^y = y^x",
       "problem": "Tìm $y'$ nếu $x^y = y^x$ ($x > 0, y > 0$).",
       "hint": "Lấy $\\ln$ hai vế thành $y\\ln x = x\\ln y$, rồi lấy đạo hàm theo $x$ và cô lập $y'$.",
-      "solution": "1. Lấy logarit tự nhiên hai vế: $y\\ln x = x\\ln y$.\n2. Lấy đạo hàm hai vế theo $x$:\n\n$$y'\\ln x + \\frac{y}{x} = \\ln y + \\frac{x}{y}y'$$\n\n3. Gom $y'$: $y'\\left(\\ln x - \\frac{x}{y}\\right) = \\ln y - \\frac{y}{x} \\implies y' = \\frac{y(x\\ln y - y)}{x(y\\ln x - x)}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Hạ số mũ",
+            "content": "Vì $x,y>0$, lấy logarit hai vế được $y\\ln x=x\\ln y$. Đạo hàm hai tích cho $y'\\ln x+y/x=\\ln y+xy'/y$."
+          },
+          {
+            "stepTitle": "Cô lập đạo hàm",
+            "content": "Gom các hạng chứa $y'$ được $(\\ln x-x/y)y'=\\ln y-y/x$. Nhân hai vế với $xy$ rồi đặt nhân tử chung cho $x(y\\ln x-x)y'=y(x\\ln y-y)$."
+          }
+        ],
+        "finalAnswer": "$y'=\\frac{y(x\\ln y-y)}{x(y\\ln x-x)}$ khi mẫu khác không."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -971,7 +2407,19 @@
       "title": "Câu 32: Công thức đạo hàm cấp n của f(x) = ln(x − 1)",
       "problem": "Tìm công thức cho $f^{(n)}(x)$ ($n \\ge 1$) nếu $f(x) = \\ln(x - 1)$ ($x > 1$).",
       "hint": "Tính $f', f'', f'''$ rồi quy nạp theo công thức $\\frac{(-1)^{n-1}(n-1)!}{(x-1)^n}$.",
-      "solution": "Với $x > 1$:\n- $f'(x) = (x-1)^{-1}$\n- $f''(x) = -1(x-1)^{-2}$\n- $f'''(x) = (-1)(-2)(x-1)^{-3} = \\frac{2!}{(x-1)^3}$\n\nTổng quát với mọi $n \\ge 1$:\n\n$$f^{(n)}(x) = \\frac{(-1)^{n-1}(n - 1)!}{(x - 1)^n}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tìm quy luật",
+            "content": "Với $x>1$, ta có $f'=(x-1)^{-1}$, $f''=-(x-1)^{-2}$ và $f'''=2(x-1)^{-3}$. Mỗi lần đạo hàm đổi dấu và nhân hệ số với số mũ tính theo trị tuyệt đối."
+          },
+          {
+            "stepTitle": "Chứng minh quy nạp",
+            "content": "Công thức $f^{(k)}=(-1)^{k-1}(k-1)!(x-1)^{-k}$ đúng ở $k=1$. Đạo hàm tiếp nhân với $-k$ và giảm số mũ một đơn vị nên được $(-1)^k k!(x-1)^{-k-1}$, đúng ở $k+1$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle f^{(n)}(x)=\\frac{(-1)^{n-1}(n-1)!}{(x-1)^n}$ với $n\\ge1,\\ x>1$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -988,7 +2436,23 @@
       "title": "Câu 33: Tính đạo hàm cấp 9 của (x⁸ ln x)",
       "problem": "Tính $\\frac{d^9}{dx^9}(x^8 \\ln x)$ với $x > 0$.",
       "hint": "Dùng Công thức Leibniz với $u = x^8, v = \\ln x$ hoặc lấy đạo hàm từng cấp rồi nhận xét phần đa thức bị triệt tiêu ở cấp $9$.",
-      "solution": "1. **Cách 1 (Công thức Leibniz):** Đặt $u = x^8$, $v = \\ln x$. Với $k \\ge 9$ thì $u^{(k)} = 0$:\n\n$$\\frac{d^9}{dx^9}(x^8\\ln x) = \\sum_{k=0}^{8} \\binom{9}{k} \\frac{8!}{(8-k)!}x^{8-k} \\cdot \\frac{(-1)^{8-k}(8-k)!}{x^{9-k}} = \\frac{8!}{x}\\sum_{k=0}^{8}\\binom{9}{k}(-1)^{8-k} = \\frac{8!}{x} = \\frac{40320}{x}$$\n\n2. **Cách 2 (Tính từng cấp nhận xét):** $(x^8\\ln x)' = 8x^7\\ln x + x^7$; đạo hàm $8$ lần nữa phần $x^7$ bằng $0$, giữ nguyên hệ số $8 \\cdot 7 \\cdots 1 = 8!$ đi cùng $\\frac{1}{x}$, thu được $\\frac{8!}{x}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Theo dõi hạng chứa logarit",
+            "content": "Với $m\\ge1$, $(x^m\\ln x)'=mx^{m-1}\\ln x+x^{m-1}$. Mỗi lần đạo hàm chỉ còn một hạng chứa logarit, còn hạng mới sinh ra là đa thức. Ví dụ lần đầu cho $8x^7\\ln x+x^7$, lần hai cho $56x^6\\ln x+15x^6$."
+          },
+          {
+            "stepTitle": "Lấy tám đạo hàm",
+            "content": "Sau $k\\le8$ lần, biểu thức có dạng $\\frac{8!}{(8-k)!}x^{8-k}\\ln x+C_kx^{8-k}$ vì cả hai phần đều giảm số mũ đi một. Tại $k=8$ còn $8!\\ln x+C_8$."
+          },
+          {
+            "stepTitle": "Lấy đạo hàm cuối",
+            "content": "Hằng số biến mất và $(\\ln x)'=1/x$. Vì $8!=40320$, kết quả bằng $40320/x$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\frac{40320}{x}$ với $x>0$."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -1005,7 +2469,19 @@
       "title": "Câu 34: Chứng minh lim_{x→0} ln(1 + x)/x = 1 bằng định nghĩa đạo hàm",
       "problem": "Sử dụng định nghĩa đạo hàm để chứng minh rằng $\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{x} = 1$.",
       "hint": "Xét $f(t) = \\ln t$ tại $t = 1$, viết $\\ln(1+x) = f(1+x) - f(1)$.",
-      "solution": "Xét hàm $f(t) = \\ln t$, biết rằng $f'(t) = \\frac{1}{t}$ nên $f'(1) = 1$. Theo định nghĩa đạo hàm tại $t = 1$:\n\n$$\\lim_{x \\to 0} \\frac{\\ln(1 + x)}{x} = \\lim_{x \\to 0} \\frac{\\ln(1 + x) - \\ln 1}{x} = f'(1) = 1$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chọn hàm và điểm lấy đạo hàm",
+            "content": "Chọn $f(t)=\\ln t$ tại $t=1$ vì $\\ln1=0$. Với số gia $x$, thương sai phân là $[f(1+x)-f(1)]/x=\\ln(1+x)/x$."
+          },
+          {
+            "stepTitle": "Dùng định nghĩa",
+            "content": "Khi $x\\to0$, thương sai phân tiến đến $f'(1)$. Vì $f'(t)=1/t$, thay $t=1$ cho $1$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{x\\to0}\\frac{\\ln(1+x)}x=1$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1022,7 +2498,23 @@
       "title": "Câu 35: Chứng minh giới hạn lim_{n→∞} (1 + x/n)^n = e^x với mọi x > 0",
       "problem": "Chứng minh rằng $\\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n = e^x$ với mọi $x > 0$.",
       "hint": "Lấy $\\ln$ biểu thức, đặt $h = x/n \\to 0$ khi $n \\to \\infty$ rồi áp dụng kết quả Câu 34.",
-      "solution": "1. Với $x > 0$, xét $L_n = \\ln\\left(1 + \\frac{x}{n}\\right)^n = n\\ln\\left(1 + \\frac{x}{n}\\right) = x \\cdot \\frac{\\ln(1 + x/n)}{x/n}$.\n2. Đặt $h = \\frac{x}{n}$. Khi $n \\to \\infty$ thì $h \\to 0^+$, theo Câu 34 ta có $\\lim_{h \\to 0^+} \\frac{\\ln(1+h)}{h} = 1$.\n3. Suy ra $\\lim_{n \\to \\infty} L_n = x \\cdot 1 = x$. Vì hàm $e^u$ liên tục trên $\\mathbb{R}$:\n\n$$\\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n = \\lim_{n \\to \\infty} e^{L_n} = e^x$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Lấy logarit",
+            "content": "Với $x>0$, đặt $a_n=(1+x/n)^n>0$. Khi đó $\\ln a_n=n\\ln(1+x/n)$. Muốn dùng giới hạn của $\\ln(1+u)/u$, đặt $u=x/n$ để $n=x/u$."
+          },
+          {
+            "stepTitle": "Tính giới hạn",
+            "content": "Khi $n\\to\\infty$ thì $u\\to0^+$ và $\\ln a_n=x\\ln(1+u)/u\\to x\\cdot1=x$."
+          },
+          {
+            "stepTitle": "Khôi phục dãy ban đầu",
+            "content": "Hàm mũ liên tục nên $a_n=\\exp(\\ln a_n)\\to\\exp(x)$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{n\\to\\infty}(1+x/n)^n=e^x$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1039,7 +2531,51 @@
       "title": "Câu 36–46: Tính đạo hàm của 10 hàm lượng giác ngược (Câu 37 đến Câu 46)",
       "problem": "Tính đạo hàm các hàm lượng giác ngược sau (thuộc nhóm mục 36 trên phiếu bài tập):\n- **Câu 37:** $f(x) = \\sin^{-1}(5x)$\n- **Câu 38:** $g(x) = \\sec^{-1}(e^x)$\n- **Câu 39:** $y = \\tan^{-1}(\\sqrt{x} - 1)$\n- **Câu 40:** $y = \\tan^{-1}(x^2)$\n- **Câu 41:** $y = (\\tan^{-1} x)^2$\n- **Câu 42:** $g(x) = \\arccos\\sqrt{x}$\n- **Câu 43:** $h(x) = (\\arcsin x)\\ln x$\n- **Câu 44:** $g(t) = \\ln(\\arctan(t^4))$\n- **Câu 45:** $f(z) = e^{\\arcsin(z^2)}$\n- **Câu 46:** $y = \\tan^{-1}\\left(x - \\sqrt{1 + x^2}\\right)$",
       "hint": "Áp dụng quy tắc dây chuyền cho $\\arcsin u$, $\\arccos u$, $\\arctan u$, $\\operatorname{arcsec} u$; chú ý rút gọn đẹp ở Câu 39 và Câu 46.",
-      "solution": "- **Câu 37:** $f'(x) = \\frac{5}{\\sqrt{1 - 25x^2}}$ ($|x| < \\frac{1}{5}$).\n- **Câu 38:** Do $e^x > 0$ nên $|e^x| = e^x$: $g'(x) = \\frac{e^x}{e^x\\sqrt{e^{2x} - 1}} = \\frac{1}{\\sqrt{e^{2x} - 1}}$ ($x > 0$).\n- **Câu 39:** Với $u = \\sqrt{x} - 1$ ($x > 0$): $y' = \\frac{1}{1 + (\\sqrt{x} - 1)^2}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{1}{2\\sqrt{x}(x - 2\\sqrt{x} + 2)}$.\n- **Câu 40:** $y' = \\frac{2x}{1 + x^4}$.\n- **Câu 41:** $y' = \\frac{2\\arctan x}{1 + x^2}$.\n- **Câu 42:** $g'(x) = -\\frac{1}{\\sqrt{1 - x}}\\cdot\\frac{1}{2\\sqrt{x}} = -\\frac{1}{2\\sqrt{x(1-x)}}$ ($0 < x < 1$).\n- **Câu 43:** $h'(x) = \\frac{\\ln x}{\\sqrt{1 - x^2}} + \\frac{\\arcsin x}{x}$ ($0 < x < 1$).\n- **Câu 44:** $g'(t) = \\frac{4t^3}{(1 + t^8)\\arctan(t^4)}$.\n- **Câu 45:** $f'(z) = \\frac{2z}{\\sqrt{1 - z^4}}\\,e^{\\arcsin(z^2)}$ ($|z| < 1$).\n- **Câu 46:** Đặt $u = x - \\sqrt{1+x^2} \\Rightarrow u' = \\frac{\\sqrt{1+x^2} - x}{\\sqrt{1+x^2}}$ và $1 + u^2 = 2\\sqrt{1+x^2}(\\sqrt{1+x^2} - x) \\implies y' = \\frac{1}{2(1 + x^2)}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Câu 37 · Đạo hàm arcsin",
+            "content": "Chọn $u=5x$ cho $u'=5$. Dùng $(\\arcsin u)'=u'/\\sqrt{1-u^2}$ được $f'=5/\\sqrt{1-25x^2}$ với $|x|<1/5$."
+          },
+          {
+            "stepTitle": "Câu 38 · Đạo hàm arcsec",
+            "content": "Với $x>0$, $e^x>1$ nên viết $g=\\arccos(e^{-x})$. Đạo hàm là $e^{-x}/\\sqrt{1-e^{-2x}}=1/\\sqrt{e^{2x}-1}$."
+          },
+          {
+            "stepTitle": "Câu 39 · Đổi biến trong arctan",
+            "content": "Đặt $u=\\sqrt x-1$ với $x>0$. Do $u'=1/(2\\sqrt x)$ và $1+u^2=x-2\\sqrt x+2$, ta có $y'=u'/(1+u^2)=1/[2\\sqrt x(x-2\\sqrt x+2)]$."
+          },
+          {
+            "stepTitle": "Câu 40 · Bình phương bên trong",
+            "content": "Với $u=x^2$, ta có $u'=2x$ và $1+u^2=1+x^4$, nên $y'=2x/(1+x^4)$."
+          },
+          {
+            "stepTitle": "Câu 41 · Bình phương bên ngoài",
+            "content": "Lấy đạo hàm lớp ngoài $u^2$ trước với $u=\\arctan x$, được $2u$. Nhân với $u'=1/(1+x^2)$ cho $y'=2\\arctan x/(1+x^2)$."
+          },
+          {
+            "stepTitle": "Câu 42 · Căn trong arccos",
+            "content": "Trên $0<x<1$, đặt $u=\\sqrt x$. Khi đó $g'=-u'/\\sqrt{1-u^2}=-1/[2\\sqrt x\\sqrt{1-x}]$."
+          },
+          {
+            "stepTitle": "Câu 43 · Đạo hàm tích",
+            "content": "Trên $0<x<1$, hai thừa số có đạo hàm $1/\\sqrt{1-x^2}$ và $1/x$. Quy tắc tích cho $h'=\\ln x/\\sqrt{1-x^2}+\\arcsin x/x$."
+          },
+          {
+            "stepTitle": "Câu 44 · Ba lớp hàm",
+            "content": "Với $t\\ne0$, đặt $u=\\arctan(t^4)>0$. Khi đó $u'=4t^3/(1+t^8)$ và $g'=u'/u=4t^3/[(1+t^8)\\arctan(t^4)]$."
+          },
+          {
+            "stepTitle": "Câu 45 · Hàm mũ hợp",
+            "content": "Trên $|z|<1$, lấy $u=\\arcsin(z^2)$ thì $u'=2z/\\sqrt{1-z^4}$. Do đó $f'=e^u u'=2ze^{\\arcsin(z^2)}/\\sqrt{1-z^4}$."
+          },
+          {
+            "stepTitle": "Câu 46 · Khử nhân tử chung",
+            "content": "Đặt $r=\\sqrt{1+x^2}$ thì $u=x-r$ có $u'=1-x/r=(r-x)/r$. Khai triển $1+u^2=1+x^2-2xr+r^2=2r(r-x)$. Vì $r>|x|$, khử $r-x$ trong $u'/(1+u^2)$ được $1/(2r^2)$."
+          }
+        ],
+        "finalAnswer": "Câu 37–41 lần lượt được $\\frac5{\\sqrt{1-25x^2}}$, $\\frac1{\\sqrt{e^{2x}-1}}$, $\\frac1{2\\sqrt x(x-2\\sqrt x+2)}$, $\\frac{2x}{1+x^4}$ và $\\frac{2\\arctan x}{1+x^2}$. Câu 42–46 lần lượt được $-\\frac1{2\\sqrt{x(1-x)}}$, $\\frac{\\ln x}{\\sqrt{1-x^2}}+\\frac{\\arcsin x}{x}$, $\\frac{4t^3}{(1+t^8)\\arctan(t^4)}$, $\\frac{2ze^{\\arcsin(z^2)}}{\\sqrt{1-z^4}}$ và $\\frac1{2(1+x^2)}$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1057,7 +2593,19 @@
       "title": "Câu 47: Tìm tốc độ thay đổi nhiệt độ T trong Định luật khí lý tưởng PV = nRT",
       "problem": "Định luật khí lý tưởng là $PV = nRT$ với $n = 10\\text{ mol}$ và $R = 0.0821$. Tại thời điểm xét, $P = 8.0\\text{ atm}$ đang tăng với tốc độ $0.10\\text{ atm/phút}$, còn $V = 10\\text{ L}$ đang giảm với tốc độ $0.15\\text{ L/phút}$. Tìm tốc độ thay đổi của nhiệt độ tuyệt đối $T$ theo thời gian.",
       "hint": "Đạo hàm hai vế $PV = nRT$ theo thời gian $t$, chú ý $dV/dt = -0.15$ mang dấu âm.",
-      "solution": "1. Đạo hàm hai vế phương trình $PV = nRT$ theo thời gian $t$:\n\n$$P\\frac{dV}{dt} + V\\frac{dP}{dt} = nR\\frac{dT}{dt}$$\n\n2. Thay các giá trị tại thời điểm xét ($P = 8.0, V = 10, \\frac{dP}{dt} = 0.10, \\frac{dV}{dt} = -0.15, n = 10, R = 0.0821$):\n\n$$8.0(-0.15) + 10(0.10) = 10(0.0821)\\frac{dT}{dt} \\iff -1.2 + 1.0 = 0.821\\frac{dT}{dt}$$\n\n3. Suy ra $\\frac{dT}{dt} = \\frac{-0.2}{0.821} \\approx -0.2436\\text{ K/phút}$ (nhiệt độ đang giảm khoảng $0.24\\text{ K/phút}$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đặt dấu cho các tốc độ",
+            "content": "Áp suất tăng nên $P'=0.10$, thể tích giảm nên $V'=-0.15$. Vì $P,V$ cùng biến thiên còn $n,R$ cố định, đạo hàm $PV=nRT$ theo thời gian cho $P'V+PV'=nRT'$."
+          },
+          {
+            "stepTitle": "Giải theo tốc độ nhiệt độ",
+            "content": "Thay số được $0.10\\cdot10+8(-0.15)=10\\cdot0.0821T'$. Vậy $0.821T'=1-1.2=-0.2$, tức $T'=-0.2/0.821\\approx-0.2436$. Dấu âm cho biết nhiệt độ giảm."
+          }
+        ],
+        "finalAnswer": "$T'\\approx-0.24$ K/phút."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1074,7 +2622,23 @@
       "title": "Câu 48: Mô hình quần thể cá trong ao và mức ổn định khi thu hoạch",
       "problem": "Tốc độ thay đổi quần thể cá được cho bởi $\\frac{dP}{dt} = r_0\\left(1 - \\frac{P(t)}{P_c}\\right)P(t) - \\beta P(t)$.\n- **(a)** Giá trị nào của $\\frac{dP}{dt}$ ứng với quần thể ổn định?\n- **(b)** Nếu $P_c = 10{,}000$ con, $r_0 = 5\\% = 0.05$, $\\beta = 4\\% = 0.04$, tìm mức quần thể ổn định.\n- **(c)** Điều gì xảy ra nếu $\\beta$ tăng lên $5\\%$?",
       "hint": "Quần thể ổn định (cân bằng) khi tốc độ thay đổi $\\frac{dP}{dt} = 0$.",
-      "solution": "- **(a)** Quần thể ổn định khi tốc độ thay đổi bằng $0$, tức $\\frac{dP}{dt} = 0$.\n- **(b)** Giải $\\frac{dP}{dt} = 0$:\n\n$$0.05\\left(1 - \\frac{P}{10000}\\right)P - 0.04P = 0 \\iff P\\left(0.05 - \\frac{0.05P}{10000} - 0.04\\right) = 0$$\n\n  Ngoài nghiệm tầm thường $P = 0$ (cạn cá), nghiệm cân bằng dương là:\n\n$$0.01 = \\frac{0.05P}{10000} \\implies P = 2000\\text{ con cá}$$\n\n- **(c)** Khi $\\beta = 0.05 = r_0$, phương trình $\\frac{dP}{dt} = -\\frac{0.05}{10000}P^2 < 0$ với mọi $P > 0$. Mức ổn định dương thu về $P = 0$, nghĩa là **quần thể cá bị suy giảm dần đến tuyệt chủng**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$\\displaystyle dP/dt=0$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Mức ổn định là $2000$ con. $P=0$ cũng là cân bằng nhưng không ổn định."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Không còn cân bằng dương. Quần thể tiến dần về $0$ khi $t\\to\\infty$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1089,19 +2653,59 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Giá trị nào của $\\frac{dP}{dt}$ ứng với quần thể ổn định?",
-          "solution": "Quần thể ổn định khi tốc độ thay đổi bằng $0$, tức $\\frac{dP}{dt} = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Diễn giải cân bằng",
+                "content": "Nếu quần thể giữ nguyên ở mức $P_*$ thì $P(t)=P_*$ là hàm hằng. Vì vậy đạo hàm theo thời gian bằng không."
+              },
+              {
+                "stepTitle": "Liên hệ với mô hình",
+                "content": "Tại mức đó, số cá tăng tự nhiên $r_0(1-P_*/P_c)P_*$ phải đúng bằng lượng bị lấy đi $\\beta P_*$. Hiệu của chúng bằng không."
+              }
+            ],
+            "finalAnswer": "$\\displaystyle dP/dt=0$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Nếu $P_c = 10{,}000$ con, $r_0 = 5\\% = 0.05$, $\\beta = 4\\% = 0.04$, tìm mức quần thể ổn định.",
-          "solution": "Giải $\\frac{dP}{dt} = 0$:\n\n$$0.05\\left(1 - \\frac{P}{10000}\\right)P - 0.04P = 0 \\iff P\\left(0.05 - \\frac{0.05P}{10000} - 0.04\\right) = 0$$\n\n  Ngoài nghiệm tầm thường $P = 0$ (cạn cá), nghiệm cân bằng dương là:\n\n$$0.01 = \\frac{0.05P}{10000} \\implies P = 2000\\text{ con cá}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giữ cả nghiệm không",
+                "content": "Đặt đạo hàm bằng không và đặt $P$ ra ngoài được $P[0.05(1-P/10000)-0.04]=0$. Nếu chia ngay cho $P$ sẽ mất trạng thái không có cá $P=0$."
+              },
+              {
+                "stepTitle": "Tìm cân bằng dương",
+                "content": "Giải $0.05(1-P/10000)=0.04$ cho $1-P/10000=0.8$, tức $P=10000\\cdot0.2=2000$."
+              },
+              {
+                "stepTitle": "Xét độ ổn định",
+                "content": "Với $P>0$, dấu của $P'$ là dấu của $0.01-0.05P/10000$. Dưới $2000$ quần thể tăng, trên $2000$ quần thể giảm, nên cân bằng dương hút các nghiệm dương."
+              }
+            ],
+            "finalAnswer": "Mức ổn định là $2000$ con. $P=0$ cũng là cân bằng nhưng không ổn định."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Điều gì xảy ra nếu $\\beta$ tăng lên $5\\%$?",
-          "solution": "Khi $\\beta = 0.05 = r_0$, phương trình $\\frac{dP}{dt} = -\\frac{0.05}{10000}P^2 < 0$ với mọi $P > 0$. Mức ổn định dương thu về $P = 0$, nghĩa là **quần thể cá bị suy giảm dần đến tuyệt chủng**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Thay tỉ lệ mới",
+                "content": "Khi $\\beta=r_0=0.05$, hai hạng tuyến tính triệt tiêu. Ta còn $P'=-0.05P^2/10000=-P^2/200000$, âm với mọi $P>0$."
+              },
+              {
+                "stepTitle": "Tìm giới hạn dài hạn",
+                "content": "Với $P(0)>0$, ta có $(1/P)'=-P'/P^2=1/200000$. Lấy tích phân cho $1/P(t)=1/P(0)+t/200000$. Vế phải tăng vô hạn nên nghịch đảo tiến tới $0$."
+              }
+            ],
+            "finalAnswer": "Không còn cân bằng dương. Quần thể tiến dần về $0$ khi $t\\to\\infty$."
+          }
         }
       ]
     },
@@ -1112,7 +2716,23 @@
       "title": "Câu 49: Đường cong quên lãng Ebbinghaus R(t) = a + b(1 + ct)^(−β)",
       "problem": "Đường cong quên lãng được mô hình bởi $R(t) = a + b(1 + ct)^{-\\beta}$ ($0 < a, b, c < 1$, $\\beta > 0$, $R(0) = 1$).\n- **(a)** Tốc độ thay đổi khả năng ghi nhớ $t$ ngày sau khi học là bao nhiêu?\n- **(b)** Bạn quên nhanh hơn ngay sau khi học hay lâu sau khi đã học?\n- **(c)** Phần ký ức nào là vĩnh viễn?",
       "hint": "Tính $R'(t)$, xét dấu và độ lớn $|R'(t)|$ theo $t$, và tính $\\lim_{t \\to \\infty} R(t)$.",
-      "solution": "- **(a)** Tốc độ thay đổi tại ngày $t$:\n\n$$R'(t) = -bc\\beta(1 + ct)^{-\\beta - 1}$$\n\n- **(b)** Vì $b, c, \\beta > 0$, độ lớn tốc độ quên $|R'(t)| = \\frac{bc\\beta}{(1+ct)^{\\beta + 1}}$ đạt **lớn nhất tại $t = 0$** và giảm dần khi $t$ tăng. Vậy bạn quên **nhanh hơn ngay sau khi học**.\n- **(c)** Vì $\\beta > 0$ nên $\\lim_{t \\to +\\infty}(1 + ct)^{-\\beta} = 0$, suy ra $\\lim_{t \\to +\\infty} R(t) = a$. Phần ký ức lưu giữ vĩnh viễn là tỉ lệ **$a$** (mà từ $R(0)=1 \\Rightarrow a + b = 1 \\Leftrightarrow a = 1 - b$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$R'(t)=-bc\\beta(1+ct)^{-\\beta-1}$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Quên nhanh nhất ngay sau khi học."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Tỉ phần ghi nhớ lâu dài là $a=1-b$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1127,19 +2747,55 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tốc độ thay đổi khả năng ghi nhớ $t$ ngày sau khi học là bao nhiêu?",
-          "solution": "Tốc độ thay đổi tại ngày $t$:\n\n$$R'(t) = -bc\\beta(1 + ct)^{-\\beta - 1}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định hai lớp hàm",
+                "content": "Đặt $u=1+ct$ thì $u'=c$. Hằng số $a$ có đạo hàm bằng không. Đạo hàm $bu^{-\\beta}$ theo $u$ là $-b\\beta u^{-\\beta-1}$."
+              },
+              {
+                "stepTitle": "Áp dụng quy tắc dây chuyền",
+                "content": "Nhân với $u'=c$ rồi thay $u=1+ct$. Vì các hệ số đều dương nên đạo hàm âm với $t\\ge0$."
+              }
+            ],
+            "finalAnswer": "$R'(t)=-bc\\beta(1+ct)^{-\\beta-1}$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Bạn quên nhanh hơn ngay sau khi học hay lâu sau khi đã học?",
-          "solution": "Vì $b, c, \\beta > 0$, độ lớn tốc độ quên $|R'(t)| = \\frac{bc\\beta}{(1+ct)^{\\beta + 1}}$ đạt **lớn nhất tại $t = 0$** và giảm dần khi $t$ tăng. Vậy bạn quên **nhanh hơn ngay sau khi học**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "So sánh độ lớn tốc độ",
+                "content": "Vì $R'<0$, tốc độ quên được đo bằng $-R'=bc\\beta/(1+ct)^{\\beta+1}$. Tử là hằng số dương, mẫu tăng vì $c>0$ và $\\beta+1>0$."
+              },
+              {
+                "stepTitle": "Xét hai thời điểm",
+                "content": "Tại $0$, tốc độ bằng $bc\\beta$. Với $t>0$ mẫu lớn hơn một nên tốc độ nhỏ hơn giá trị ban đầu và tiến tới không khi $t$ tăng vô hạn."
+              }
+            ],
+            "finalAnswer": "Quên nhanh nhất ngay sau khi học."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Phần ký ức nào là vĩnh viễn?",
-          "solution": "Vì $\\beta > 0$ nên $\\lim_{t \\to +\\infty}(1 + ct)^{-\\beta} = 0$, suy ra $\\lim_{t \\to +\\infty} R(t) = a$. Phần ký ức lưu giữ vĩnh viễn là tỉ lệ **$a$** (mà từ $R(0)=1 \\Rightarrow a + b = 1 \\Leftrightarrow a = 1 - b$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm phần còn lại lâu dài",
+                "content": "Viết $R(t)=a+b/(1+ct)^\\beta$. Vì $c,\\beta>0$, mẫu tăng vô hạn khi $t\\to\\infty$, nên hạng thứ hai về không."
+              },
+              {
+                "stepTitle": "Dùng điều kiện ban đầu",
+                "content": "Ta có $R(0)=a+b=1$, do đó $a=1-b$. Đây là tỉ phần ban đầu còn được giữ lại trong giới hạn của mô hình."
+              }
+            ],
+            "finalAnswer": "Tỉ phần ghi nhớ lâu dài là $a=1-b$."
+          }
         }
       ]
     },
@@ -1150,7 +2806,27 @@
       "title": "Câu 50: Tính lãi kép theo 6 chu kỳ ghép lãi cho khoản vay 2500$ lãi 4.5% trong 3 năm",
       "problem": "- **(a)** Nếu vay $2500\\$$ với lãi suất $4.5\\%$, hãy tính tổng số tiền phải trả vào cuối $3$ năm nếu lãi được ghép: *(i)* hàng năm, *(ii)* hàng quý, *(iii)* hàng tháng, *(iv)* hàng tuần, *(v)* hàng ngày, *(vi)* hàng giờ.\n- **(b)** Với khoản vay $2500\\$$ ghép hàng năm trong $0 < t < 3$, mô tả sự biến thiên đồ thị $A(t) = 2500(1 + r)^t$ cho $r = 5\\%, 6\\%, 7\\%$ trên cùng hệ trục.",
       "hint": "Dùng công thức $A = P\\left(1 + \\frac{r}{n}\\right)^{nt}$ với $P = 2500, r = 0.045, t = 3$ và $n \\in \\{1, 4, 12, 52, 365, 8760\\}$.",
-      "solution": "- **(a)** Áp dụng $A = 2500\\left(1 + \\frac{0.045}{n}\\right)^{3n}$:\n  + *(i) Hàng năm ($n = 1$):* $\\approx 2,852.92\\$$\n  + *(ii) Hàng quý ($n = 4$):* $\\approx 2,859.19\\$$\n  + *(iii) Hàng tháng ($n = 12$):* $\\approx 2,860.62\\$$\n  + *(iv) Hàng tuần ($n = 52$):* $\\approx 2,861.17\\$$\n  + *(v) Hàng ngày ($n = 365$):* $\\approx 2,861.32\\$$\n  + *(vi) Hàng giờ ($n = 8760$):* $\\approx 2,861.34\\$$ (tiệm cận rất sát ghép liên tục $2500e^{0.135} \\approx 2861.35\\$$).\n- **(b)** Cả ba đường cong $A(t) = 2500(1+r)^t$ ($r = 0.05, 0.06, 0.07$) đều xuất phát từ điểm chung $(0, 2500)$, đồng biến lõm lên trên $(0, 3)$, và đường ứng với lãi suất cao hơn ($7\\%$) nằm cao nhất và dốc nhất; tại $t = 3$ lần lượt đạt $\\approx 2894.06\\$, $2977.54\\$, $3062.61\\$$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xác định lãi mỗi kỳ",
+            "content": "Với $n$ lần ghép mỗi năm, lãi mỗi kỳ là $0.045/n$ và ba năm có $3n$ kỳ. Mỗi kỳ nhân số tiền với $1+0.045/n$ nên $A_n=2500(1+0.045/n)^{3n}$. Chỉ làm tròn sau khi tính lũy thừa."
+          },
+          {
+            "stepTitle": "Thay ba tần suất đầu",
+            "content": "Ghép năm cho $2500(1.045)^3\\approx2852.92$. Ghép quý cho $2500(1+0.045/4)^{12}\\approx2859.19$. Ghép tháng cho $2500(1+0.045/12)^{36}\\approx2860.62$ (USD)."
+          },
+          {
+            "stepTitle": "Thay ba tần suất còn lại",
+            "content": "Dùng $52$ tuần hoặc $365$ ngày mỗi năm, tức $8760$ giờ. Lần lượt tính $2500(1+0.045/52)^{156}\\approx2861.17$, $2500(1+0.045/365)^{1095}\\approx2861.32$ và $2500(1+0.045/8760)^{26280}\\approx2861.34$ (USD)."
+          },
+          {
+            "stepTitle": "So sánh đồ thị",
+            "content": "Với $r>0$, $A'=A\\ln(1+r)>0$ và $A''=A[\\ln(1+r)]^2>0$ nên cả ba đồ thị tăng và lõm lên. Khi $t\\to0^+$, cả ba tiến tới $2500$. Khi $t\\to3^-$, các giá trị tương ứng với $5\\%,6\\%,7\\%$ tiến tới $2894.06,2977.54,3062.61$ USD sau làm tròn."
+          }
+        ],
+        "finalAnswer": "Theo thứ tự năm, quý, tháng, tuần, ngày, giờ là $2852.92$, $2859.19$, $2860.62$, $2861.17$, $2861.32$, $2861.34$ USD. Trên $0<t<3$, đường $7\\%$ nằm trên đường $6\\%$, rồi tới đường $5\\%$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1167,7 +2843,19 @@
       "title": "Câu 51: Tốc độ thay đổi khoảng cách của cầu thủ chạy trên sân bóng chày 90 ft",
       "problem": "Một sân bóng chày là hình vuông cạnh $90\\text{ ft}$. Vận động viên chạy từ *home* đến *first base* với vận tốc $24\\text{ ft/s}$. Tại thời điểm đang ở **nửa đường** đến *first base*:\n- **(a)** Khoảng cách của anh ta đến *second base* giảm với tốc độ bao nhiêu?\n- **(b)** Khoảng cách của anh ta đến *third base* tăng với tốc độ bao nhiêu?",
       "hint": "Gọi $x(t)$ là quãng đường từ *home* ($\\frac{dx}{dt} = 24$). Khi đó $D_2^2 = (90-x)^2 + 90^2$ và $D_3^2 = x^2 + 90^2$.",
-      "solution": "- **(a)** Với $x(t)$ tính từ *home* ($x = 45$ tại nửa đường, $dx/dt = 24$):\n\n$$D_2^2 = (90 - x)^2 + 90^2 \\implies 2D_2\\frac{dD_2}{dt} = -2(90 - x)\\frac{dx}{dt}$$\n\n  Tại $x = 45$: $D_2 = \\sqrt{45^2 + 90^2} = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_2}{dt} = -\\frac{45}{45\\sqrt{5}}(24) = -\\frac{24}{\\sqrt{5}} \\approx -10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *second base* **giảm** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$.\n- **(b)** Khoảng cách đến *third base* thỏa $D_3^2 = x^2 + 90^2 \\implies 2D_3\\frac{dD_3}{dt} = 2x\\frac{dx}{dt}$.\n  Tại $x = 45$: $D_3 = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_3}{dt} = \\frac{45}{45\\sqrt{5}}(24) = \\frac{24}{\\sqrt{5}} \\approx 10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *third base* **tăng** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Khoảng cách giảm với tốc độ $24/\\sqrt5\\approx10.73$ ft/s."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Khoảng cách tăng với tốc độ $24/\\sqrt5\\approx10.73$ ft/s."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1182,13 +2870,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Khoảng cách của anh ta đến *second base* giảm với tốc độ bao nhiêu?",
-          "solution": "Với $x(t)$ tính từ *home* ($x = 45$ tại nửa đường, $dx/dt = 24$):\n\n$$D_2^2 = (90 - x)^2 + 90^2 \\implies 2D_2\\frac{dD_2}{dt} = -2(90 - x)\\frac{dx}{dt}$$\n\n  Tại $x = 45$: $D_2 = \\sqrt{45^2 + 90^2} = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_2}{dt} = -\\frac{45}{45\\sqrt{5}}(24) = -\\frac{24}{\\sqrt{5}} \\approx -10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *second base* **giảm** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Lập tam giác vuông",
+                "content": "Chọn điểm xuất phát làm gốc và trục ngang hướng đến chốt một. Người chạy ở $(x,0)$ còn chốt hai ở $(90,90)$. Hai cạnh góc vuông là $90-x$ và $90$. Vì $x$ tăng, đạo hàm của $90-x$ phải có dấu âm."
+              },
+              {
+                "stepTitle": "Đạo hàm theo thời gian",
+                "content": "Với $x(t)$ tính từ *home* ($x = 45$ tại nửa đường, $dx/dt = 24$):\n\n$$D_2^2 = (90 - x)^2 + 90^2 \\implies 2D_2\\frac{dD_2}{dt} = -2(90 - x)\\frac{dx}{dt}$$\n\n  Tại $x = 45$: $D_2 = \\sqrt{45^2 + 90^2} = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_2}{dt} = -\\frac{45}{45\\sqrt{5}}(24) = -\\frac{24}{\\sqrt{5}} \\approx -10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *second base* **giảm** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$."
+              }
+            ],
+            "finalAnswer": "Khoảng cách giảm với tốc độ $24/\\sqrt5\\approx10.73$ ft/s."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Khoảng cách của anh ta đến *third base* tăng với tốc độ bao nhiêu?",
-          "solution": "Khoảng cách đến *third base* thỏa $D_3^2 = x^2 + 90^2 \\implies 2D_3\\frac{dD_3}{dt} = 2x\\frac{dx}{dt}$.\n  Tại $x = 45$: $D_3 = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_3}{dt} = \\frac{45}{45\\sqrt{5}}(24) = \\frac{24}{\\sqrt{5}} \\approx 10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *third base* **tăng** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Lập tam giác vuông",
+                "content": "Chọn điểm xuất phát làm gốc, chốt ba ở $(0,90)$ và người chạy ở $(x,0)$. Hai cạnh góc vuông là $x$ và $90$. Từ $D_3^2=x^2+90^2$ có $D_3'=xx'/D_3>0$ vì người chạy ra xa chốt ba."
+              },
+              {
+                "stepTitle": "Thế vị trí giữa đường",
+                "content": "Khoảng cách đến *third base* thỏa $D_3^2 = x^2 + 90^2 \\implies 2D_3\\frac{dD_3}{dt} = 2x\\frac{dx}{dt}$.\n  Tại $x = 45$: $D_3 = 45\\sqrt{5}\\text{ ft} \\implies \\frac{dD_3}{dt} = \\frac{45}{45\\sqrt{5}}(24) = \\frac{24}{\\sqrt{5}} \\approx 10.73\\text{ ft/s}$.\n  Vậy khoảng cách đến *third base* **tăng** với tốc độ $\\frac{24}{\\sqrt{5}}\\text{ ft/s}$."
+              }
+            ],
+            "finalAnswer": "Khoảng cách tăng với tốc độ $24/\\sqrt5\\approx10.73$ ft/s."
+          }
         }
       ]
     },
@@ -1199,7 +2911,19 @@
       "title": "Câu 52: Tìm tuyến tính hóa của f(x) = x³ − x² + 3 tại x = −2",
       "problem": "Tìm tuyến tính hóa của hàm $f(x) = x^3 - x^2 + 3$ tại điểm $x = -2$.",
       "hint": "Dùng công thức $L(x) = f(-2) + f'(-2)(x + 2)$.",
-      "solution": "1. Tính giá trị hàm và đạo hàm tại $a = -2$:\n   $f(-2) = (-2)^3 - (-2)^2 + 3 = -8 - 4 + 3 = -9$.\n   $f'(x) = 3x^2 - 2x \\Rightarrow f'(-2) = 3(4) - 2(-2) = 16$.\n2. Tuyến tính hóa tại $-2$:\n\n$$L(x) = -9 + 16(x + 2) = 16x + 23$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tìm điểm tiếp xúc",
+            "content": "Tuyến tính hóa tại $a=-2$ là tiếp tuyến có dạng $L=f(a)+f'(a)(x-a)$. Tính $f(-2)=(-2)^3-(-2)^2+3=-8-4+3=-9$."
+          },
+          {
+            "stepTitle": "Tìm độ dốc và khai triển",
+            "content": "Đạo hàm $f'=3x^2-2x$ cho $f'(-2)=3\\cdot4+4=16$. Thay vào $L=-9+16(x+2)=-9+16x+32$."
+          }
+        ],
+        "finalAnswer": "$L(x)=16x+23$."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1216,7 +2940,27 @@
       "title": "Câu 53: Tính và so sánh Δy với dy cho 4 hàm số (a–d)",
       "problem": "Tính $\\Delta y, dy$ tại $x, dx$ với $\\Delta x = dx$ cho trước:\n- **(a)** $y = e^{x/10}$, $x = 0$, $dx = 0.1$\n- **(b)** $y = \\cos\\pi x$, $x = \\frac{1}{3}$, $dx = -0.02$\n- **(c)** $y = \\sqrt{3 + x^2}$, $x = 1$, $dx = -0.1$\n- **(d)** $y = \\frac{x + 1}{x - 1}$, $x = 2$, $dx = 0.05$",
       "hint": "Tính $\\Delta y = f(x + \\Delta x) - f(x)$ và $dy = f'(x)\\,dx$ (câu (b) dùng góc đo bằng radian).",
-      "solution": "- **(a)** $y' = \\frac{1}{10}e^{x/10} \\implies dy = 0.1(0.1) = 0.010000$; $\\Delta y = e^{0.01} - 1 \\approx 0.010050$.\n- **(b)** $y' = -\\pi\\sin(\\pi x) \\implies dy = -\\pi\\sin\\left(\\frac{\\pi}{3}\\right)(-0.02) \\approx 0.054414$; $\\Delta y = \\cos(0.31333\\pi) - \\cos(\\pi/3) \\approx 0.053392$.\n- **(c)** $y' = \\frac{x}{\\sqrt{3+x^2}} \\implies dy = \\frac{1}{2}(-0.1) = -0.050000$; $\\Delta y = \\sqrt{3 + 0.81} - 2 \\approx -0.048078$.\n- **(d)** $y' = -\\frac{2}{(x-1)^2} \\implies dy = -2(0.05) = -0.100000$; $\\Delta y = \\frac{3.05}{1.05} - 3 \\approx -0.095238$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$dy=0.010000,\\quad\\Delta y\\approx0.010050$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$dy\\approx0.054414,\\quad\\Delta y\\approx0.053392$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$dy=-0.05,\\quad\\Delta y\\approx-0.048078$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$dy=-0.1,\\quad\\Delta y=-2/21\\approx-0.095238$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1231,25 +2975,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$y = e^{x/10}$, $x = 0$, $dx = 0.1$",
-          "solution": "$y' = \\frac{1}{10}e^{x/10} \\implies dy = 0.1(0.1) = 0.010000$; $\\Delta y = e^{0.01} - 1 \\approx 0.010050$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính vi phân",
+                "content": "Với $f=e^{x/10}$, đạo hàm là $e^{x/10}/10$. Tại $0$ có $f'=1/10$, nên $dy=f'(0)dx=0.1/10=0.01$."
+              },
+              {
+                "stepTitle": "Tính độ tăng thật",
+                "content": "Giá trị mới ứng với $x+dx=0.1$. Vì thế $\\Delta y=f(0.1)-f(0)=e^{0.01}-1\\approx0.010050$. Độ tăng thật lớn hơn vi phân khoảng $0.000050$."
+              }
+            ],
+            "finalAnswer": "$dy=0.010000,\\quad\\Delta y\\approx0.010050$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$y = \\cos\\pi x$, $x = \\frac{1}{3}$, $dx = -0.02$",
-          "solution": "$y' = -\\pi\\sin(\\pi x) \\implies dy = -\\pi\\sin\\left(\\frac{\\pi}{3}\\right)(-0.02) \\approx 0.054414$; $\\Delta y = \\cos(0.31333\\pi) - \\cos(\\pi/3) \\approx 0.053392$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính vi phân",
+                "content": "Vì $f'=-\\pi\\sin(\\pi x)$, tại $1/3$ có $f'=-\\pi\\sqrt3/2$. Nhân với $dx=-0.02$ cho $dy=0.01\\pi\\sqrt3\\approx0.054414$."
+              },
+              {
+                "stepTitle": "Tính độ tăng thật",
+                "content": "Hoành độ mới là $1/3-1/50=47/150$. Tính theo radian, $\\Delta y=\\cos(47\\pi/150)-\\cos(\\pi/3)=\\cos(47\\pi/150)-1/2\\approx0.053392$, nhỏ hơn vi phân."
+              }
+            ],
+            "finalAnswer": "$dy\\approx0.054414,\\quad\\Delta y\\approx0.053392$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$y = \\sqrt{3 + x^2}$, $x = 1$, $dx = -0.1$",
-          "solution": "$y' = \\frac{x}{\\sqrt{3+x^2}} \\implies dy = \\frac{1}{2}(-0.1) = -0.050000$; $\\Delta y = \\sqrt{3 + 0.81} - 2 \\approx -0.048078$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính vi phân",
+                "content": "Dùng quy tắc dây chuyền được $f'=2x/(2\\sqrt{3+x^2})$. Tại $1$ đạo hàm bằng $1/2$, nên $dy=(1/2)(-0.1)=-0.05$."
+              },
+              {
+                "stepTitle": "Tính độ tăng thật",
+                "content": "Tại $x+dx=0.9$, giá trị mới là $\\sqrt{3+0.9^2}=\\sqrt{3.81}$. Trừ giá trị cũ $2$ được $-0.048078$ sau làm tròn, nên vi phân dự đoán mức giảm hơi lớn."
+              }
+            ],
+            "finalAnswer": "$dy=-0.05,\\quad\\Delta y\\approx-0.048078$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$y = \\frac{x + 1}{x - 1}$, $x = 2$, $dx = 0.05$",
-          "solution": "$y' = -\\frac{2}{(x-1)^2} \\implies dy = -2(0.05) = -0.100000$; $\\Delta y = \\frac{3.05}{1.05} - 3 \\approx -0.095238$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính vi phân",
+                "content": "Viết $f=1+2/(x-1)$ để đạo hàm nhanh. Khi đó $f'=-2/(x-1)^2$ và $dy=f'(2)\\cdot0.05=-0.1$."
+              },
+              {
+                "stepTitle": "Tính độ tăng thật",
+                "content": "Thế $x+dx=2.05$ cho $\\Delta y=3.05/1.05-3=(3.05-3.15)/1.05=-2/21$. Giá trị này lớn hơn $-0.1$ nên độ giảm thật nhỏ hơn độ giảm dự đoán."
+              }
+            ],
+            "finalAnswer": "$dy=-0.1,\\quad\\Delta y=-2/21\\approx-0.095238$."
+          }
         }
       ]
     },
@@ -1260,7 +3052,19 @@
       "title": "Câu 54: Dùng vi phân ước lượng sai số và phần trăm sai số cạnh huyền",
       "problem": "Một cạnh của tam giác vuông dài $20\\text{ cm}$ và góc đối diện đo được là $30^\\circ$, với sai số có thể là $\\pm 1^\\circ$.\n- **(a)** Sử dụng vi phân để ước lượng sai số khi tính độ dài cạnh huyền.\n- **(b)** Phần trăm sai số là bao nhiêu?",
       "hint": "Cạnh huyền $c(\\theta) = \\frac{20}{\\sin\\theta}$; nhớ đổi sai số góc $d\\theta = \\pm 1^\\circ = \\pm \\frac{\\pi}{180}\\text{ rad}$.",
-      "solution": "- **(a)** Ta có $c(\\theta) = 20\\csc\\theta$. Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$, cạnh huyền chuẩn là $c = 40\\text{ cm}$ và $|d\\theta| = \\frac{\\pi}{180}\\text{ rad}$.\n  Lấy vi phân: $dc = -20\\csc\\theta\\cot\\theta\\,d\\theta$.\n  Sai số ước lượng tối đa:\n\n$$|dc| = 20\\cdot\\csc\\left(\\frac{\\pi}{6}\\right)\\cot\\left(\\frac{\\pi}{6}\\right)\\cdot\\frac{\\pi}{180} = 20(2)(\\sqrt{3})\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$$\n\n- **(b)** Phần trăm sai số:\n\n$$\\frac{|dc|}{c}\\times 100\\% = \\frac{2\\sqrt{3}\\pi / 9}{40}\\times 100\\% = \\frac{\\sqrt{3}\\pi}{180}\\times 100\\% \\approx 3.02\\%$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Sai số tuyệt đối ước tính tối đa khoảng $1.21$ cm."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Khoảng $3.02\\%$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1276,13 +3080,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Sử dụng vi phân để ước lượng sai số khi tính độ dài cạnh huyền.",
-          "solution": "Ta có $c(\\theta) = 20\\csc\\theta$. Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$, cạnh huyền chuẩn là $c = 40\\text{ cm}$ và $|d\\theta| = \\frac{\\pi}{180}\\text{ rad}$.\n  Lấy vi phân: $dc = -20\\csc\\theta\\cot\\theta\\,d\\theta$.\n  Sai số ước lượng tối đa:\n\n$$|dc| = 20\\cdot\\csc\\left(\\frac{\\pi}{6}\\right)\\cot\\left(\\frac{\\pi}{6}\\right)\\cdot\\frac{\\pi}{180} = 20(2)(\\sqrt{3})\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn hệ thức lượng",
+                "content": "Vì cạnh $20$ cm đối diện góc đo, $\\sin\\theta=20/c$ với $c$ là cạnh huyền. Đạo hàm lượng giác theo radian nên phải đổi sai số $1^\\circ$ thành $\\pi/180$ trước khi nhân với độ lớn đạo hàm."
+              },
+              {
+                "stepTitle": "Tính vi phân",
+                "content": "Ta có $c(\\theta) = 20\\csc\\theta$. Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$, cạnh huyền chuẩn là $c = 40\\text{ cm}$ và $|d\\theta| = \\frac{\\pi}{180}\\text{ rad}$.\n  Lấy vi phân: $dc = -20\\csc\\theta\\cot\\theta\\,d\\theta$.\n  Sai số ước lượng tối đa:\n\n$$|dc| = 20\\cdot\\csc\\left(\\frac{\\pi}{6}\\right)\\cot\\left(\\frac{\\pi}{6}\\right)\\cdot\\frac{\\pi}{180} = 20(2)(\\sqrt{3})\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$$"
+              }
+            ],
+            "finalAnswer": "Sai số tuyệt đối ước tính tối đa khoảng $1.21$ cm."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Phần trăm sai số là bao nhiêu?",
-          "solution": "Phần trăm sai số:\n\n$$\\frac{|dc|}{c}\\times 100\\% = \\frac{2\\sqrt{3}\\pi / 9}{40}\\times 100\\% = \\frac{\\sqrt{3}\\pi}{180}\\times 100\\% \\approx 3.02\\%$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính sai số tương đối",
+                "content": "Vì $c=20\\csc\\theta$, ta có $|dc|/c\\approx|\\cot\\theta|\\,|d\\theta|$. Hệ số $20\\csc\\theta$ triệt tiêu khi chia vi phân cho độ dài chuẩn."
+              },
+              {
+                "stepTitle": "Đổi ra phần trăm",
+                "content": "Dùng $\\cot(\\pi/6)=\\sqrt3$ và $|d\\theta|=\\pi/180$. Nhân sai số tương đối với $100$ cho $100\\sqrt3\\pi/180\\approx3.02$."
+              }
+            ],
+            "finalAnswer": "Khoảng $3.02\\%$."
+          }
         }
       ]
     },
@@ -1293,7 +3121,43 @@
       "title": "Câu 55: Tính 8 giới hạn hàm hyperbolic từ định nghĩa mũ (a–h)",
       "problem": "Sử dụng định nghĩa của các hàm hyperbolic để tìm các giới hạn sau:\n- **(a)** $\\lim_{x \\to \\infty} \\tanh x$\n- **(b)** $\\lim_{x \\to -\\infty} \\tanh x$\n- **(c)** $\\lim_{x \\to \\infty} \\sinh x$\n- **(d)** $\\lim_{x \\to -\\infty} \\sinh x$\n- **(e)** $\\lim_{x \\to \\infty} \\coth x$\n- **(f)** $\\lim_{x \\to 0^+} \\coth x$\n- **(g)** $\\lim_{x \\to 0^-} \\coth x$\n- **(h)** $\\lim_{x \\to \\infty} \\frac{\\sinh x}{e^x}$",
       "hint": "Thay $\\sinh x = \\frac{e^x - e^{-x}}{2}$, $\\cosh x = \\frac{e^x + e^{-x}}{2}$ rồi chia cho $e^x$ hoặc $e^{-x}$ khi ra vô cực.",
-      "solution": "- **(a)** $\\lim_{x\\to\\infty}\\frac{e^x-e^{-x}}{e^x+e^{-x}} = \\lim_{x\\to\\infty}\\frac{1-e^{-2x}}{1+e^{-2x}} = 1$.\n- **(b)** $\\lim_{x\\to-\\infty}\\frac{e^{2x}-1}{e^{2x}+1} = -1$.\n- **(c)** $\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2} = +\\infty$.\n- **(d)** $\\lim_{x\\to-\\infty}\\frac{e^x - e^{-x}}{2} = -\\infty$.\n- **(e)** $\\lim_{x\\to\\infty}\\frac{1}{\\tanh x} = 1$.\n- **(f)** $\\lim_{x\\to 0^+}\\frac{\\cosh x}{\\sinh x} = +\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^+$).\n- **(g)** $\\lim_{x\\to 0^-}\\frac{\\cosh x}{\\sinh x} = -\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^-$).\n- **(h)** $\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2e^x} = \\lim_{x\\to\\infty}\\frac{1 - e^{-2x}}{2} = \\frac{1}{2}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$1$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$-1$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$+\\infty$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$1$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$+\\infty$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$1/2$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1308,49 +3172,145 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$\\lim_{x \\to \\infty} \\tanh x$",
-          "solution": "$\\lim_{x\\to\\infty}\\frac{e^x-e^{-x}}{e^x+e^{-x}} = \\lim_{x\\to\\infty}\\frac{1-e^{-2x}}{1+e^{-2x}} = 1$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Dùng $\\tanh x=(e^x-e^{-x})/(e^x+e^{-x})$. Khi $x\\to+\\infty$, chia cả hai phần cho $e^x$ là hạng lớn nhất. Hạng còn lại $e^{-x}/e^x=e^{-2x}$ tiến về $0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to\\infty}\\frac{e^x-e^{-x}}{e^x+e^{-x}} = \\lim_{x\\to\\infty}\\frac{1-e^{-2x}}{1+e^{-2x}} = 1$."
+              }
+            ],
+            "finalAnswer": "$1$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$\\lim_{x \\to -\\infty} \\tanh x$",
-          "solution": "$\\lim_{x\\to-\\infty}\\frac{e^{2x}-1}{e^{2x}+1} = -1$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Khi $x\\to-\\infty$, hạng lớn là $e^{-x}$. Chia cả tử và mẫu của $(e^x-e^{-x})/(e^x+e^{-x})$ cho $e^{-x}$ để thu được $e^{2x}$ tiến về $0$. Tử tiến về $-1$ và mẫu về $1$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to-\\infty}\\frac{e^{2x}-1}{e^{2x}+1} = -1$."
+              }
+            ],
+            "finalAnswer": "$-1$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$\\lim_{x \\to \\infty} \\sinh x$",
-          "solution": "$\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2} = +\\infty$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Theo định nghĩa $\\sinh x$ là nửa hiệu hai hàm mũ. Khi $x\\to+\\infty$, $e^x$ tăng không bị chặn và $e^{-x}=1/e^x\\to0$, nên hạng dương quyết định giới hạn."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2} = +\\infty$."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$\\lim_{x \\to -\\infty} \\sinh x$",
-          "solution": "$\\lim_{x\\to-\\infty}\\frac{e^x - e^{-x}}{2} = -\\infty$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Khi $x\\to-\\infty$, $e^x$ tiến về không còn $e^{-x}$ tăng vô hạn. Trong hiệu tạo nên $\\sinh x$, hạng lớn có dấu trừ. Chia cho $2$ không làm thay đổi dấu của giới hạn vô hạn."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to-\\infty}\\frac{e^x - e^{-x}}{2} = -\\infty$."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$\\lim_{x \\to \\infty} \\coth x$",
-          "solution": "$\\lim_{x\\to\\infty}\\frac{1}{\\tanh x} = 1$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Chia tử và mẫu của $\\tanh x$ cho $e^x$ được $(1-e^{-2x})/(1+e^{-2x})\\to1$. Vì giới hạn khác $0$ nên ta được phép lấy nghịch đảo để tính $\\coth x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to\\infty}\\frac{1}{\\tanh x} = 1$."
+              }
+            ],
+            "finalAnswer": "$1$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$\\lim_{x \\to 0^+} \\coth x$",
-          "solution": "$\\lim_{x\\to 0^+}\\frac{\\cosh x}{\\sinh x} = +\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^+$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $x>0$, $e^x>e^{-x}$ nên $\\sinh x=(e^x-e^{-x})/2$ tiến về $0$ từ phía dương. Trong khi đó $\\cosh x=(e^x+e^{-x})/2\\to1$. Vì vậy thương dương và không bị chặn."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0^+}\\frac{\\cosh x}{\\sinh x} = +\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^+$)."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$\\lim_{x \\to 0^-} \\coth x$",
-          "solution": "$\\lim_{x\\to 0^-}\\frac{\\cosh x}{\\sinh x} = -\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^-$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $x<0$, $e^x<e^{-x}$ nên $\\sinh x$ tiến về $0$ từ phía âm. Tử $\\cosh x$ tiến về $1$ và luôn dương. Mẫu âm có độ lớn tiến về không làm thương tiến tới âm vô cực."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to 0^-}\\frac{\\cosh x}{\\sinh x} = -\\infty$ (vì tử $\\to 1$, mẫu $\\to 0^-$)."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$\\lim_{x \\to \\infty} \\frac{\\sinh x}{e^x}$",
-          "solution": "$\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2e^x} = \\lim_{x\\to\\infty}\\frac{1 - e^{-2x}}{2} = \\frac{1}{2}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Thay $\\sinh x=(e^x-e^{-x})/2$ và chia từng hạng cho $e^x>0$. Hạng đầu bằng $1/2$, hạng sau là $-e^{-2x}/2$ tiến về không."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$\\lim_{x\\to\\infty}\\frac{e^x - e^{-x}}{2e^x} = \\lim_{x\\to\\infty}\\frac{1 - e^{-2x}}{2} = \\frac{1}{2}$."
+              }
+            ],
+            "finalAnswer": "$1/2$"
+          }
         }
       ]
     },
@@ -1361,7 +3321,59 @@
       "title": "Câu 56: Tính đạo hàm của 12 hàm hyperbolic và hyperbolic ngược (a–l)",
       "problem": "Tính đạo hàm các hàm sau:\n- **(a)** $f(x) = \\cosh(3x)$\n- **(b)** $f(x) = e^x \\cosh x$\n- **(c)** $h(x) = \\sinh(x^2)$\n- **(d)** $g(x) = \\sinh^2 x$\n- **(e)** $G(t) = \\sinh(\\ln t)$\n- **(f)** $F(t) = \\ln(\\sinh t)$\n- **(g)** $f(x) = \\tanh(\\sqrt{x})$\n- **(h)** $H(v) = e^{\\tanh 2v}$\n- **(i)** $g(t) = t\\coth(\\sqrt{t^2 + 1})$\n- **(j)** $f(t) = \\frac{1 + \\sinh t}{1 - \\sinh t}$\n- **(k)** $f(x) = \\sinh^{-1}(-2x)$\n- **(l)** $g(x) = \\tanh^{-1}(x^3)$",
       "hint": "Chú ý dấu dương ở $(\\cosh x)' = +\\sinh x$, dấu âm ở $(\\coth x)' = -\\operatorname{csch}^2 x$ và nhân thêm đạo hàm lớp trong.",
-      "solution": "- **(a)** $f'(x) = 3\\sinh(3x)$.\n- **(b)** $f'(x) = e^x(\\cosh x + \\sinh x) = e^{2x}$.\n- **(c)** $h'(x) = 2x\\cosh(x^2)$.\n- **(d)** $g'(x) = 2\\sinh x\\cosh x = \\sinh 2x$.\n- **(e)** $G'(t) = \\frac{\\cosh(\\ln t)}{t} = \\frac{1}{2}\\left(1 + \\frac{1}{t^2}\\right)$ ($t > 0$).\n- **(f)** $F'(t) = \\frac{\\cosh t}{\\sinh t} = \\coth t$ ($t > 0$).\n- **(g)** $f'(x) = \\frac{\\operatorname{sech}^2(\\sqrt{x})}{2\\sqrt{x}}$ ($x > 0$).\n- **(h)** $H'(v) = 2\\operatorname{sech}^2(2v)\\,e^{\\tanh 2v}$.\n- **(i)** $g'(t) = \\coth(\\sqrt{t^2+1}) - \\frac{t^2}{\\sqrt{t^2+1}}\\operatorname{csch}^2(\\sqrt{t^2+1})$.\n- **(j)** $f'(t) = \\frac{(1-\\sinh t)\\cosh t - (1+\\sinh t)(-\\cosh t)}{(1-\\sinh t)^2} = \\frac{2\\cosh t}{(1-\\sinh t)^2}$.\n- **(k)** $f'(x) = -\\frac{2}{\\sqrt{1 + 4x^2}}$.\n- **(l)** $g'(x) = \\frac{3x^2}{1 - x^6}$ ($|x| < 1$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f'(x)=3\\sinh(3x)$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$f'(x)=e^{2x}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$h'(x)=2x\\cosh(x^2)$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$g'(x)=\\sinh(2x)$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$G'(t)=\\frac12(1+1/t^2)$ với $t>0$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$F'(t)=\\coth t$ với $t>0$."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$f'(x)=\\frac1{2\\sqrt x\\cosh^2(\\sqrt x)}$ với $x>0$."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$H'(v)=2e^{\\tanh(2v)}/\\cosh^2(2v)$"
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$g'(t)=\\coth u-\\frac{t^2}{u\\sinh^2u}$ với $u=\\sqrt{t^2+1}$."
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$f'(t)=2\\cosh t/(1-\\sinh t)^2$ với $\\sinh t\\ne1$."
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$f'(x)=-2/\\sqrt{1+4x^2}$"
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$g'(x)=3x^2/(1-x^6)$ với $|x|<1$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1376,73 +3388,217 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\cosh(3x)$",
-          "solution": "$f'(x) = 3\\sinh(3x)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=3x$ thì $u'=3$. Từ $\\cosh u=(e^u+e^{-u})/2$ có đạo hàm theo $u$ bằng $(e^u-e^{-u})/2=\\sinh u$. Nhân thêm $u'$ theo quy tắc dây chuyền."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = 3\\sinh(3x)$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=3\\sinh(3x)$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = e^x \\cosh x$",
-          "solution": "$f'(x) = e^x(\\cosh x + \\sinh x) = e^{2x}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Áp dụng quy tắc tích cho $e^x$ và $\\cosh x$. Hai đạo hàm là $e^x$ và $\\sinh x$. Khi đặt $e^x$ ra ngoài, dùng $\\cosh x+\\sinh x=[(e^x+e^{-x})+(e^x-e^{-x})]/2=e^x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = e^x(\\cosh x + \\sinh x) = e^{2x}$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=e^{2x}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$h(x) = \\sinh(x^2)$",
-          "solution": "$h'(x) = 2x\\cosh(x^2)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=x^2$. Đạo hàm lớp ngoài $\\sinh u$ bằng $\\cosh u$, sau đó nhân với $u'=2x$. Hệ số $2x$ xuất hiện vì đối số cũng phụ thuộc $x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$h'(x) = 2x\\cosh(x^2)$."
+              }
+            ],
+            "finalAnswer": "$h'(x)=2x\\cosh(x^2)$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$g(x) = \\sinh^2 x$",
-          "solution": "$g'(x) = 2\\sinh x\\cosh x = \\sinh 2x$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Hàm ngoài là bình phương nên đạo hàm theo $u=\\sinh x$ cho $2u$. Nhân với $u'=\\cosh x$ rồi dùng công thức nhân đôi $\\sinh(2x)=2\\sinh x\\cosh x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g'(x) = 2\\sinh x\\cosh x = \\sinh 2x$."
+              }
+            ],
+            "finalAnswer": "$g'(x)=\\sinh(2x)$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$G(t) = \\sinh(\\ln t)$",
-          "solution": "$G'(t) = \\frac{\\cosh(\\ln t)}{t} = \\frac{1}{2}\\left(1 + \\frac{1}{t^2}\\right)$ ($t > 0$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $t>0$, quy tắc dây chuyền cho $G'=\\cosh(\\ln t)/t$. Dùng $e^{\\ln t}=t$ và $e^{-\\ln t}=1/t$ để biến tử thành $(t+1/t)/2$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$G'(t) = \\frac{\\cosh(\\ln t)}{t} = \\frac{1}{2}\\left(1 + \\frac{1}{t^2}\\right)$ ($t > 0$)."
+              }
+            ],
+            "finalAnswer": "$G'(t)=\\frac12(1+1/t^2)$ với $t>0$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$F(t) = \\ln(\\sinh t)$",
-          "solution": "$F'(t) = \\frac{\\cosh t}{\\sinh t} = \\coth t$ ($t > 0$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Hàm logarit yêu cầu $\\sinh t>0$, tương đương $t>0$. Lấy đạo hàm logarit bằng cách chia đạo hàm đối số $\\cosh t$ cho chính đối số $\\sinh t$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$F'(t) = \\frac{\\cosh t}{\\sinh t} = \\coth t$ ($t > 0$)."
+              }
+            ],
+            "finalAnswer": "$F'(t)=\\coth t$ với $t>0$."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$f(x) = \\tanh(\\sqrt{x})$",
-          "solution": "$f'(x) = \\frac{\\operatorname{sech}^2(\\sqrt{x})}{2\\sqrt{x}}$ ($x > 0$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Với $u=\\sqrt x$ và $x>0$, $u'=1/(2\\sqrt x)$. Đạo hàm theo $u$ của $\\tanh u$ là $(\\cosh^2u-\\sinh^2u)/\\cosh^2u=1/\\cosh^2u$. Nhân hai hệ số để có đạo hàm theo $x$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = \\frac{\\operatorname{sech}^2(\\sqrt{x})}{2\\sqrt{x}}$ ($x > 0$)."
+              }
+            ],
+            "finalAnswer": "$f'(x)=\\frac1{2\\sqrt x\\cosh^2(\\sqrt x)}$ với $x>0$."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$H(v) = e^{\\tanh 2v}$",
-          "solution": "$H'(v) = 2\\operatorname{sech}^2(2v)\\,e^{\\tanh 2v}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=2v$ rồi $w=\\tanh u$. Đạo hàm lần lượt là $du/dv=2$, $dw/du=1/\\cosh^2u$ và $d(e^w)/dw=e^w$. Nhân cả ba theo quy tắc dây chuyền."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$H'(v) = 2\\operatorname{sech}^2(2v)\\,e^{\\tanh 2v}$."
+              }
+            ],
+            "finalAnswer": "$H'(v)=2e^{\\tanh(2v)}/\\cosh^2(2v)$"
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$g(t) = t\\coth(\\sqrt{t^2 + 1})$",
-          "solution": "$g'(t) = \\coth(\\sqrt{t^2+1}) - \\frac{t^2}{\\sqrt{t^2+1}}\\operatorname{csch}^2(\\sqrt{t^2+1})$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=\\sqrt{t^2+1}$, ta có $u'=t/u$. Đạo hàm $\\coth u$ theo $u$ là $-1/\\sinh^2u$. Dùng quy tắc tích $g'=1\\cdot\\coth u+t(-1/\\sinh^2u)u'$ nên hệ số thứ hai là $-t^2/u$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g'(t) = \\coth(\\sqrt{t^2+1}) - \\frac{t^2}{\\sqrt{t^2+1}}\\operatorname{csch}^2(\\sqrt{t^2+1})$."
+              }
+            ],
+            "finalAnswer": "$g'(t)=\\coth u-\\frac{t^2}{u\\sinh^2u}$ với $u=\\sqrt{t^2+1}$."
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$f(t) = \\frac{1 + \\sinh t}{1 - \\sinh t}$",
-          "solution": "$f'(t) = \\frac{(1-\\sinh t)\\cosh t - (1+\\sinh t)(-\\cosh t)}{(1-\\sinh t)^2} = \\frac{2\\cosh t}{(1-\\sinh t)^2}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $u=\\sinh t$ và yêu cầu $u\\ne1$. Đạo hàm theo $u$ của $(1+u)/(1-u)$ là $[(1-u)+(1+u)]/(1-u)^2=2/(1-u)^2$. Nhân thêm $u'=\\cosh t$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(t) = \\frac{(1-\\sinh t)\\cosh t - (1+\\sinh t)(-\\cosh t)}{(1-\\sinh t)^2} = \\frac{2\\cosh t}{(1-\\sinh t)^2}$."
+              }
+            ],
+            "finalAnswer": "$f'(t)=2\\cosh t/(1-\\sinh t)^2$ với $\\sinh t\\ne1$."
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$f(x) = \\sinh^{-1}(-2x)$",
-          "solution": "$f'(x) = -\\frac{2}{\\sqrt{1 + 4x^2}}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Hiểu $\\sinh^{-1}$ là hàm ngược. Đặt $y=\\sinh^{-1}(-2x)$ thì $\\sinh y=-2x$. Đạo hàm ẩn cho $\\cosh y\\cdot y'=-2$. Vì $\\cosh y>0$, dùng $\\cosh y=\\sqrt{1+\\sinh^2y}=\\sqrt{1+4x^2}$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$f'(x) = -\\frac{2}{\\sqrt{1 + 4x^2}}$."
+              }
+            ],
+            "finalAnswer": "$f'(x)=-2/\\sqrt{1+4x^2}$"
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$g(x) = \\tanh^{-1}(x^3)$",
-          "solution": "$g'(x) = \\frac{3x^2}{1 - x^6}$ ($|x| < 1$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn phương pháp",
+                "content": "Đặt $y=\\tanh^{-1}(x^3)$, cần $|x^3|<1$. Từ $\\tanh y=x^3$ có $(1-\\tanh^2y)y'=3x^2$. Thay $\\tanh y=x^3$ vào hệ số của $y'$ rồi chia cho $1-x^6>0$."
+              },
+              {
+                "stepTitle": "Tính và rút gọn",
+                "content": "$g'(x) = \\frac{3x^2}{1 - x^6}$ ($|x| < 1$)."
+              }
+            ],
+            "finalAnswer": "$g'(x)=3x^2/(1-x^6)$ với $|x|<1$."
+          }
         }
       ]
     },
@@ -1453,7 +3609,27 @@
       "title": "Câu 57: Khảo sát cổng vòm Gateway Arch bằng hàm cosh",
       "problem": "Cổng vòm Gateway ở St. Louis dựa trên phương trình $y = 211.49 - 20.96\\cosh(0.03291765x)$ ($x, y$ tính theo $\\text{m}$, $|x| \\le 91.20$).\n- **(a)** Mô tả hình dáng đồ thị đường cong trung tâm.\n- **(b)** Chiều cao của vòm tại tâm bằng bao nhiêu?\n- **(c)** Tại những điểm nào thì chiều cao bằng $100\\text{ m}$?\n- **(d)** Hệ số góc của tiếp tuyến với vòm tại các điểm trong (c) là bao nhiêu?",
       "hint": "Tại tâm $x = 0$ thì $\\cosh 0 = 1$; giải $\\cosh(kx) = c$ bằng công thức $\\cosh^{-1} c = \\ln(c + \\sqrt{c^2-1})$.",
-      "solution": "- **(a)** Đồ thị nhận trục tung làm trục đối xứng (vì $\\cosh$ hàm chẵn), úp ngược dạng vòm catenary lộn ngược đạt đỉnh cao nhất tại $x = 0$ và chạm đất hai chân cổng tại $x \\approx \\pm 91.20\\text{ m}$.\n- **(b)** Chiều cao tại tâm ($x = 0$): $y(0) = 211.49 - 20.96(1) = 190.53\\text{ m}$.\n- **(c)** Giải $y = 100$:\n\n$$\\cosh(0.03291765x) = \\frac{211.49 - 100}{20.96} = \\frac{111.49}{20.96} \\approx 5.319179 \\implies x = \\pm\\frac{\\cosh^{-1}(5.319179)}{0.03291765} \\approx \\pm 71.56\\text{ m}$$\n\n- **(d)** Đạo hàm $y'(x) = -20.96(0.03291765)\\sinh(0.03291765x)$. Tại hai điểm $(\\pm 71.56, 100)$, hệ số góc tiếp tuyến lần lượt là $\\mp 3.6046$ (tức $3.60$ tại nhánh trái và $-3.60$ tại nhánh phải).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Vòm đối xứng qua $Oy$, cao nhất ở giữa và thấp dần về hai chân."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$190.53$ m."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Hai điểm xấp xỉ $(-71.56,100)$ và $(71.56,100)$ theo mét."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Khoảng $3.60$ tại nhánh trái và $-3.60$ tại nhánh phải."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1469,25 +3645,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Mô tả hình dáng đồ thị đường cong trung tâm.",
-          "solution": "Đồ thị nhận trục tung làm trục đối xứng (vì $\\cosh$ hàm chẵn), úp ngược dạng vòm catenary lộn ngược đạt đỉnh cao nhất tại $x = 0$ và chạm đất hai chân cổng tại $x \\approx \\pm 91.20\\text{ m}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra đối xứng",
+                "content": "Đặt $k=0.03291765$. Vì $\\cosh(-kx)=\\cosh(kx)$ nên $y(-x)=y(x)$. Chỉ cần khảo sát một bên rồi phản xạ qua trục tung."
+              },
+              {
+                "stepTitle": "Xét độ dốc và độ cong",
+                "content": "Ta có $y'=-20.96k\\sinh(kx)$ dương bên trái và âm bên phải. Đạo hàm cấp hai $y''=-20.96k^2\\cosh(kx)<0$ nên vòm lõm xuống trên toàn đoạn. Hai đầu ở $x=\\pm91.20$ có độ cao gần bằng không."
+              }
+            ],
+            "finalAnswer": "Vòm đối xứng qua $Oy$, cao nhất ở giữa và thấp dần về hai chân."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Chiều cao của vòm tại tâm bằng bao nhiêu?",
-          "solution": "Chiều cao tại tâm ($x = 0$): $y(0) = 211.49 - 20.96(1) = 190.53\\text{ m}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định tâm",
+                "content": "Theo tính đối xứng, tâm vòm ứng với $x=0$. Tại đó $\\cosh0=(e^0+e^0)/2=1$."
+              },
+              {
+                "stepTitle": "Tính độ cao",
+                "content": "Thay vào công thức cho $y(0)=211.49-20.96\\cdot1=190.53$."
+              }
+            ],
+            "finalAnswer": "$190.53$ m."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Tại những điểm nào thì chiều cao bằng $100\\text{ m}$?",
-          "solution": "Giải $y = 100$:\n\n$$\\cosh(0.03291765x) = \\frac{211.49 - 100}{20.96} = \\frac{111.49}{20.96} \\approx 5.319179 \\implies x = \\pm\\frac{\\cosh^{-1}(5.319179)}{0.03291765} \\approx \\pm 71.56\\text{ m}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Cô lập hàm hyperbolic",
+                "content": "Đặt $y=100$, chuyển vế cho $20.96\\cosh(0.03291765x)=211.49-100=111.49$. Chia cho $20.96$ được $q=111.49/20.96\\approx5.319179$."
+              },
+              {
+                "stepTitle": "Lấy cả hai nghiệm",
+                "content": "Vì cosh chẵn, $0.03291765|x|=\\ln(q+\\sqrt{q^2-1})$. Chia cho $0.03291765$ được $|x|\\approx71.5577$, thuộc giới hạn chiều rộng của vòm."
+              }
+            ],
+            "finalAnswer": "Hai điểm xấp xỉ $(-71.56,100)$ và $(71.56,100)$ theo mét."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Hệ số góc của tiếp tuyến với vòm tại các điểm trong (c) là bao nhiêu?",
-          "solution": "Đạo hàm $y'(x) = -20.96(0.03291765)\\sinh(0.03291765x)$. Tại hai điểm $(\\pm 71.56, 100)$, hệ số góc tiếp tuyến lần lượt là $\\mp 3.6046$ (tức $3.60$ tại nhánh trái và $-3.60$ tại nhánh phải)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính hệ số góc",
+                "content": "Đặt $k=0.03291765$. Đạo hàm hàm hợp cho $y'=-20.96k\\sinh(kx)$. Tại độ cao $100$, biết $\\cosh(kx)=111.49/20.96$ nên dùng $\\sinh^2u=\\cosh^2u-1$ để tránh làm tròn hoành độ sớm."
+              },
+              {
+                "stepTitle": "Xác định dấu",
+                "content": "Độ lớn hệ số góc là $k\\sqrt{111.49^2-20.96^2}\\approx3.60455$. Vì $\\sinh$ có cùng dấu với đối số, hệ số góc dương ở bên trái và âm ở bên phải."
+              }
+            ],
+            "finalAnswer": "Khoảng $3.60$ tại nhánh trái và $-3.60$ tại nhánh phải."
+          }
         }
       ]
     },
@@ -1498,7 +3722,19 @@
       "title": "Câu 58: Hệ số góc và góc nghiêng dây điện thoại dạng dây xích",
       "problem": "Một đường dây điện thoại treo giữa hai cột cách nhau $14\\text{ m}$ có dạng dây xích $y = 20\\cosh\\left(\\frac{x}{20}\\right) - 15$ ($x, y$ theo $\\text{m}$, $x \\in [-7, 7]$).\n- **(a)** Tìm hệ số góc (slope) của tiếp tuyến tại vị trí tiếp xúc cột bên phải ($x = 7$).\n- **(b)** Tìm góc $\\theta$ giữa sợi dây và cột thẳng đứng.",
       "hint": "Tính $y'(7) = \\sinh(7/20)$. Cột thẳng đứng tạo với đường tiếp tuyến góc $\\theta = 90^\\circ - \\arctan(y'(7))$.",
-      "solution": "- **(a)** Đạo hàm $y'(x) = 20\\sinh\\left(\\frac{x}{20}\\right)\\cdot\\frac{1}{20} = \\sinh\\left(\\frac{x}{20}\\right)$.\n  Tại cột bên phải ($x = 7$): $m = y'(7) = \\sinh(0.35) \\approx 0.3572$.\n- **(b)** Góc giữa tiếp tuyến và trục nằm ngang là $\\alpha = \\arctan(m) \\approx 19.66^\\circ$. Vì cột đứng vuông góc với phương ngang nên góc giữa sợi dây và cột là:\n\n$$\\theta = 90^\\circ - \\arctan(\\sinh 0.35) \\approx 70.34^\\circ \\quad (\\approx 1.2277\\text{ rad})$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$m\\approx0.3572$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$\\theta\\approx70.34^\\circ$ hay $1.2277$ rad."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1514,13 +3750,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tìm hệ số góc (slope) của tiếp tuyến tại vị trí tiếp xúc cột bên phải ($x = 7$).",
-          "solution": "Đạo hàm $y'(x) = 20\\sinh\\left(\\frac{x}{20}\\right)\\cdot\\frac{1}{20} = \\sinh\\left(\\frac{x}{20}\\right)$.\n  Tại cột bên phải ($x = 7$): $m = y'(7) = \\sinh(0.35) \\approx 0.3572$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đạo hàm theo hoành độ",
+                "content": "Vì $(\\cosh u)'=\\sinh u$ theo $u$ và $(x/20)'=1/20$, ta có $y'=20\\sinh(x/20)/20=\\sinh(x/20)$. Hằng số $-15$ không ảnh hưởng đến độ dốc."
+              },
+              {
+                "stepTitle": "Thay vị trí cột",
+                "content": "Tại $x=7$ có $7/20=0.35$. Do đó $m=\\sinh(0.35)=(e^{0.35}-e^{-0.35})/2\\approx0.35719$."
+              }
+            ],
+            "finalAnswer": "$m\\approx0.3572$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Tìm góc $\\theta$ giữa sợi dây và cột thẳng đứng.",
-          "solution": "Góc giữa tiếp tuyến và trục nằm ngang là $\\alpha = \\arctan(m) \\approx 19.66^\\circ$. Vì cột đứng vuông góc với phương ngang nên góc giữa sợi dây và cột là:\n\n$$\\theta = 90^\\circ - \\arctan(\\sinh 0.35) \\approx 70.34^\\circ \\quad (\\approx 1.2277\\text{ rad})$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm góc với phương ngang",
+                "content": "Góc của dây tại điểm tiếp xúc được đo bằng tiếp tuyến. Gọi $\\alpha$ là góc nhọn với phương ngang thì $\\tan\\alpha=y'(7)=\\sinh(0.35)$. Suy ra $\\alpha=\\arctan(\\sinh(0.35))\\approx19.6562^\\circ$."
+              },
+              {
+                "stepTitle": "Đổi sang góc với cột",
+                "content": "Cột thẳng đứng vuông góc với phương ngang, nên $\\theta=90^\\circ-\\alpha\\approx90^\\circ-19.6562^\\circ=70.3438^\\circ$."
+              }
+            ],
+            "finalAnswer": "$\\theta\\approx70.34^\\circ$ hay $1.2277$ rad."
+          }
         }
       ]
     }

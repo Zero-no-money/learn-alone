@@ -9,7 +9,43 @@
       "title": "Câu 1: Đọc thông tin từ đồ thị hai hàm số f và g",
       "problem": "Cho đồ thị của hai hàm số $f$ (đường đỏ, đi qua $(-4,-2), (-3,-1), (-2,1), (0,3), (2,2), (4,-1)$) và $g$ (đường xanh, đi qua $(-4,3), (-2,1), (0,0.5), (2,2), (3,4)$) trên lưới tọa độ đơn vị. Hãy xác định:\n\n- (a) Giá trị $f(-4)$ và $g(3)$.\n- (b) Giá trị nào lớn hơn, $f(-3)$ hay $g(-3)$?\n- (c) Với những giá trị nào của $x$ thì $f(x) = g(x)$?\n- (d) Trên khoảng (các khoảng) nào thì $f(x) \\le g(x)$?\n- (e) Nghiệm của phương trình $f(x) = -1$.\n- (f) Trên khoảng nào thì hàm $g$ đang giảm?\n- (g) Miền xác định và miền giá trị của $f$.\n- (h) Miền xác định và miền giá trị của $g$.",
       "hint": "Đọc hoành độ $x$ trước rồi gióng dọc lên/xuống để đọc tung độ $y$ trên đúng đường cong. Lưu ý so sánh $f(x) \\le g(x)$ chỉ xét trên phần giao hai miền xác định $D_f \\cap D_g$.",
-      "solution": "- (a) Gióng $x = -4$ tới đường $f$: $f(-4) = -2$. Gióng $x = 3$ tới đường $g$: $g(3) = 4$.\n- (b) Tại $x = -3$, đường xanh nằm cao hơn đường đỏ: $g(-3) \\approx 2 > f(-3) = -1$, nên $g(-3)$ lớn hơn.\n- (c) Hai đường cắt nhau tại $(-2,\\, 1)$ và $(2,\\, 2)$, nên $f(x) = g(x)$ khi $x = -2$ hoặc $x = 2$.\n- (d) Trên miền chung $[-4, 3]$, đường đỏ nằm dưới hoặc trùng đường xanh tại $[-4, -2] \\cup [2, 3]$.\n- (e) Đường thẳng ngang $y = -1$ cắt đồ thị $f$ tại hai điểm có hoành độ $x = -3$ và $x = 4$.\n- (f) Đọc từ trái sang phải, đường xanh đi xuống trên khoảng $[-4, 0]$.\n- (g) Miền xác định $D_f = [-4, 4]$; miền giá trị $R_f = [-2, 3]$.\n- (h) Miền xác định $D_g = [-4, 3]$; miền giá trị $R_g = [0.5, 4]$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f(-4)=-2,\\quad g(3)=4$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$g(-3)>f(-3)$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$x=-2$ hoặc $x=2$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$[-4,-2]\\cup[2,3]$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$x=-3$ hoặc $x=4$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$g$ giảm trên $[-4,0]$."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$D_f=[-4,4],\\quad R_f=[-2,3]$."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$D_g=[-4,3],\\quad R_g=[0.5,4]$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -25,49 +61,145 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Giá trị $f(-4)$ và $g(3)$.",
-          "solution": "Gióng $x = -4$ tới đường $f$: $f(-4) = -2$. Gióng $x = 3$ tới đường $g$: $g(3) = 4$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn đúng đường",
+                "content": "Đối số là hoành độ. Để đọc $f(-4)$ dùng đường đỏ ở $x=-4$, còn $g(3)$ dùng đường xanh ở $x=3$."
+              },
+              {
+                "stepTitle": "Đọc tung độ",
+                "content": "Điểm $(-4,-2)$ có tung độ $-2$ và điểm $(3,4)$ có tung độ $4$."
+              }
+            ],
+            "finalAnswer": "$f(-4)=-2,\\quad g(3)=4$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Giá trị nào lớn hơn, $f(-3)$ hay $g(-3)$?",
-          "solution": "Tại $x = -3$, đường xanh nằm cao hơn đường đỏ: $g(-3) \\approx 2 > f(-3) = -1$, nên $g(-3)$ lớn hơn."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Cố định hoành độ",
+                "content": "So sánh tại cùng $x=-3$ bằng cách nhìn hai giao điểm với đường thẳng đứng. Đường đỏ chứa điểm $(-3,-1)$ nên $f(-3)=-1$."
+              },
+              {
+                "stepTitle": "So sánh vị trí",
+                "content": "Trên nhánh giảm từ $(-4,3)$ đến $(-2,1)$, đường xanh ở $-3$ nằm giữa hai mức $1$ và $3$, cao hơn $-1$. Không cần biết chính xác tung độ xanh."
+              }
+            ],
+            "finalAnswer": "$g(-3)>f(-3)$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Với những giá trị nào của $x$ thì $f(x) = g(x)$?",
-          "solution": "Hai đường cắt nhau tại $(-2,\\, 1)$ và $(2,\\, 2)$, nên $f(x) = g(x)$ khi $x = -2$ hoặc $x = 2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Diễn giải điều kiện",
+                "content": "Hai hàm bằng nhau tại cùng một hoành độ khi hai điểm trên đồ thị có cả hoành độ và tung độ trùng nhau. Vì vậy cần tìm các giao điểm."
+              },
+              {
+                "stepTitle": "Đọc giao điểm",
+                "content": "Tại $(-2,1)$ có $f(-2)=g(-2)=1$. Tại $(2,2)$ có $f(2)=g(2)=2$. Lấy tọa độ thứ nhất của mỗi điểm."
+              }
+            ],
+            "finalAnswer": "$x=-2$ hoặc $x=2$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Trên khoảng (các khoảng) nào thì $f(x) \\le g(x)$?",
-          "solution": "Trên miền chung $[-4, 3]$, đường đỏ nằm dưới hoặc trùng đường xanh tại $[-4, -2] \\cup [2, 3]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giới hạn miền so sánh",
+                "content": "Hai hàm cùng xác định trên $[-4,3]$. Giao điểm có hoành độ $-2,2$ chia miền này thành ba phần. Trong mỗi phần không có giao điểm khác nên thứ tự cao thấp không đổi."
+              },
+              {
+                "stepTitle": "Kiểm tra từng phần",
+                "content": "Ở $-4$, $-2<3$ nên đường đỏ nằm dưới. Ở $0$, $3>0.5$ nên đường đỏ nằm trên. Từ $2$ đến $3$ đường đỏ đi xuống còn đường xanh đi lên. Vì bất đẳng thức cho phép bằng, giữ cả hai giao điểm."
+              }
+            ],
+            "finalAnswer": "$[-4,-2]\\cup[2,3]$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "Nghiệm của phương trình $f(x) = -1$.",
-          "solution": "Đường thẳng ngang $y = -1$ cắt đồ thị $f$ tại hai điểm có hoành độ $x = -3$ và $x = 4$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn đường ngang",
+                "content": "Giá trị cần tìm là đầu vào khi đầu ra cố định bằng $-1$. Kẻ đường ngang $y=-1$ rồi xét riêng đường đỏ của $f$."
+              },
+              {
+                "stepTitle": "Đọc hoành độ",
+                "content": "Hai giao điểm là $(-3,-1)$ và $(4,-1)$. Đọc tọa độ đầu của mỗi điểm, kể cả đầu mút phải vì thuộc đồ thị."
+              }
+            ],
+            "finalAnswer": "$x=-3$ hoặc $x=4$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "Trên khoảng nào thì hàm $g$ đang giảm?",
-          "solution": "Đọc từ trái sang phải, đường xanh đi xuống trên khoảng $[-4, 0]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đọc theo chiều tăng của x",
+                "content": "Giảm nghĩa là khi đi từ trái sang phải thì tung độ nhỏ dần. Trên đường xanh các mức ở $-4,-2,0$ lần lượt là $3,1,0.5$."
+              },
+              {
+                "stepTitle": "Tìm nơi đổi chiều",
+                "content": "Sau điểm thấp nhất $(0,0.5)$, đồ thị tăng lên $(2,2)$ rồi $(3,4)$. Vì thế nhánh giảm kết thúc ở $0$."
+              }
+            ],
+            "finalAnswer": "$g$ giảm trên $[-4,0]$."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "Miền xác định và miền giá trị của $f$.",
-          "solution": "Miền xác định $D_f = [-4, 4]$; miền giá trị $R_f = [-2, 3]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chiếu lên trục hoành",
+                "content": "Đường đỏ bắt đầu ở $(-4,-2)$ và kết thúc ở $(4,-1)$. Nó phủ mọi hoành độ giữa hai đầu, nên miền xác định là $[-4,4]$."
+              },
+              {
+                "stepTitle": "Chiếu lên trục tung",
+                "content": "Tung độ thấp nhất là $-2$ ở đầu trái, cao nhất là $3$ tại $0$. Đường liên tục nên đạt cả các giá trị trung gian và cả hai biên."
+              }
+            ],
+            "finalAnswer": "$D_f=[-4,4],\\quad R_f=[-2,3]$."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "Miền xác định và miền giá trị của $g$.",
-          "solution": "Miền xác định $D_g = [-4, 3]$; miền giá trị $R_g = [0.5, 4]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đọc đầu vào",
+                "content": "Đường xanh trải từ điểm $(-4,3)$ đến $(3,4)$ và không có chỗ đứt trong khoảng này nên các hoành độ thuộc $[-4,3]$."
+              },
+              {
+                "stepTitle": "Đọc đầu ra",
+                "content": "Đáy đường xanh tại $(0,0.5)$ cho giá trị nhỏ nhất $0.5$. Điểm phải $(3,4)$ cho giá trị lớn nhất $4$. Đồ thị đi qua mọi mức trung gian."
+              }
+            ],
+            "finalAnswer": "$D_g=[-4,3],\\quad R_g=[0.5,4]$."
+          }
         }
       ]
     },
@@ -78,7 +210,43 @@
       "title": "Câu 2: Kiểm tra phương trình và bảng dữ liệu có xác định hàm số y(x)",
       "problem": "Xác định xem mỗi phương trình hoặc bảng dưới đây có định nghĩa $y$ là một hàm số của $x$ hay không:\n\n- (a) $3x - 5y = 7$\n- (b) $3x^2 - 2y = 5$\n- (c) $x^2 + (y - 3)^2 = 5$\n- (d) $2xy + 5y^2 = 4$\n- (e) $(y + 3)^3 + 1 = 2x$\n- (f) $2x - |y| = 0$\n- (g) Bảng chiều cao – cỡ giày: $(72, 12),\\, (60, 8),\\, (60, 7),\\, (63, 9),\\, (70, 10)$.\n- (h) Bảng năm – học phí: $(2016, 10900),\\, (2017, 11000),\\, (2018, 11200),\\, (2019, 11200),\\, (2020, 11300)$.",
       "hint": "$y$ là hàm của $x$ khi và chỉ khi mỗi giá trị $x$ hợp lệ tương ứng với đúng **một** giá trị $y$ duy nhất. Thử giải $y$ theo $x$ hoặc tìm một phản ví dụ $x_0$ cho hai giá trị $y$ khác nhau.",
-      "solution": "- (a) $y = \\frac{3x - 7}{5}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**.\n- (b) $y = \\frac{3x^2 - 5}{2}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**.\n- (c) $y = 3 \\pm \\sqrt{5 - x^2}$: ví dụ $x = 0$ cho hai giá trị $y = 3 \\pm \\sqrt{5}$ ⇒ **Không là hàm số**.\n- (d) Phương trình bậc hai theo $y$: $5y^2 + 2xy - 4 = 0$ có $\\Delta' = x^2 + 20 > 0$ với mọi $x$, nên mỗi $x$ sinh ra 2 nghiệm $y$ phân biệt ⇒ **Không là hàm số**.\n- (e) $y = \\sqrt[3]{2x - 1} - 3$: căn bậc ba xác định duy nhất với mọi số thực ⇒ **Là hàm số**.\n- (f) $|y| = 2x \\implies y = \\pm 2x$ (với $x > 0$ có hai giá trị $y$, ví dụ $x = 1 \\Rightarrow y = \\pm 2$) ⇒ **Không là hàm số**.\n- (g) Giá trị đầu vào $x = 60$ cho hai đầu ra khác nhau $y = 8$ và $y = 7$ ⇒ **Không là hàm số**.\n- (h) Mỗi năm (giá trị $x$) chỉ tương ứng đúng một mức học phí (hai năm khác nhau có cùng học phí $11200$ vẫn hợp lệ) ⇒ **Là hàm số**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Là hàm số $y=(3x-7)/5$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Là hàm số $y=(3x^2-5)/2$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Không xác định một hàm $y$ theo $x$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Không phải hàm số."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "Là hàm số $y=\\sqrt[3]{2x-1}-3$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "Không phải hàm số."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "Không phải hàm số vì $60$ ứng với cả $7$ và $8$."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "Học phí là hàm số của năm trong bảng."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -93,49 +261,145 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$3x - 5y = 7$",
-          "solution": "$y = \\frac{3x - 7}{5}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Cô lập y",
+                "content": "Vì cần xét mỗi $x$ có bao nhiêu đầu ra, chuyển $3x$ sang phải được $-5y=7-3x$. Chia cho $-5$ khác không không sinh thêm nghiệm."
+              },
+              {
+                "stepTitle": "Kiểm tra tính duy nhất",
+                "content": "$y = \\frac{3x - 7}{5}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**."
+              }
+            ],
+            "finalAnswer": "Là hàm số $y=(3x-7)/5$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$3x^2 - 2y = 5$",
-          "solution": "$y = \\frac{3x^2 - 5}{2}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phân biệt vai trò của biến",
+                "content": "Tuy $x$ có bình phương, phương trình chỉ bậc nhất theo $y$. Chuyển vế được $2y=3x^2-5$ và chia cho $2$."
+              },
+              {
+                "stepTitle": "Kiểm tra tính duy nhất",
+                "content": "$y = \\frac{3x^2 - 5}{2}$: mỗi $x$ cho duy nhất một $y$ ⇒ **Là hàm số**."
+              }
+            ],
+            "finalAnswer": "Là hàm số $y=(3x^2-5)/2$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$x^2 + (y - 3)^2 = 5$",
-          "solution": "$y = 3 \\pm \\sqrt{5 - x^2}$: ví dụ $x = 0$ cho hai giá trị $y = 3 \\pm \\sqrt{5}$ ⇒ **Không là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét hai nhánh",
+                "content": "Viết $(y-3)^2=5-x^2$. Nếu $|x|<\\sqrt5$ thì vế phải dương nên $y-3$ có thể nhận hai giá trị đối nhau. Chỉ cần một đầu vào cho hai đầu ra để bác bỏ."
+              },
+              {
+                "stepTitle": "Chọn phản ví dụ",
+                "content": "$y = 3 \\pm \\sqrt{5 - x^2}$: ví dụ $x = 0$ cho hai giá trị $y = 3 \\pm \\sqrt{5}$ ⇒ **Không là hàm số**."
+              }
+            ],
+            "finalAnswer": "Không xác định một hàm $y$ theo $x$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$2xy + 5y^2 = 4$",
-          "solution": "Phương trình bậc hai theo $y$: $5y^2 + 2xy - 4 = 0$ có $\\Delta' = x^2 + 20 > 0$ với mọi $x$, nên mỗi $x$ sinh ra 2 nghiệm $y$ phân biệt ⇒ **Không là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xem x là tham số",
+                "content": "Đưa về $5y^2+2xy-4=0$. Vì hệ số bậc hai bằng $5$, chỉ cần xét dấu biệt thức để đếm số nghiệm. Biệt thức $(2x)^2-4\\cdot5(-4)=4x^2+80$ luôn dương."
+              },
+              {
+                "stepTitle": "Kiểm tra số đầu ra",
+                "content": "Phương trình bậc hai theo $y$: $5y^2 + 2xy - 4 = 0$ có $\\Delta' = x^2 + 20 > 0$ với mọi $x$, nên mỗi $x$ sinh ra 2 nghiệm $y$ phân biệt ⇒ **Không là hàm số**."
+              }
+            ],
+            "finalAnswer": "Không phải hàm số."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$(y + 3)^3 + 1 = 2x$",
-          "solution": "$y = \\sqrt[3]{2x - 1} - 3$: căn bậc ba xác định duy nhất với mọi số thực ⇒ **Là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Cô lập lũy thừa",
+                "content": "Trừ $1$ được $(y+3)^3=2x-1$. Hàm lập phương tăng nghiêm ngặt trên toàn trục nên lấy căn bậc ba không tạo hai nhánh như căn bậc hai."
+              },
+              {
+                "stepTitle": "Giải theo y",
+                "content": "$y = \\sqrt[3]{2x - 1} - 3$: căn bậc ba xác định duy nhất với mọi số thực ⇒ **Là hàm số**."
+              }
+            ],
+            "finalAnswer": "Là hàm số $y=\\sqrt[3]{2x-1}-3$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$2x - |y| = 0$",
-          "solution": "$|y| = 2x \\implies y = \\pm 2x$ (với $x > 0$ có hai giá trị $y$, ví dụ $x = 1 \\Rightarrow y = \\pm 2$) ⇒ **Không là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét điều kiện trị tuyệt đối",
+                "content": "Từ $|y|=2x$ suy ra $x\\ge0$. Với mọi $x>0$ hai giá trị $2x$ và $-2x$ khác nhau nhưng có cùng trị tuyệt đối, nên tính duy nhất bị vi phạm."
+              },
+              {
+                "stepTitle": "Thử một đầu vào",
+                "content": "$|y| = 2x \\implies y = \\pm 2x$ (với $x > 0$ có hai giá trị $y$, ví dụ $x = 1 \\Rightarrow y = \\pm 2$) ⇒ **Không là hàm số**."
+              }
+            ],
+            "finalAnswer": "Không phải hàm số."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "Bảng chiều cao – cỡ giày: $(72, 12),\\, (60, 8),\\, (60, 7),\\, (63, 9),\\, (70, 10)$.",
-          "solution": "Giá trị đầu vào $x = 60$ cho hai đầu ra khác nhau $y = 8$ và $y = 7$ ⇒ **Không là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra cột đầu vào",
+                "content": "Trong bảng cặp số, số thứ nhất là chiều cao. Chỉ cần kiểm tra những chiều cao lặp lại vì các đầu vào xuất hiện một lần không thể có hai đầu ra trong bảng."
+              },
+              {
+                "stepTitle": "Đối chiếu hai dòng cùng chiều cao",
+                "content": "Giá trị đầu vào $x = 60$ cho hai đầu ra khác nhau $y = 8$ và $y = 7$ ⇒ **Không là hàm số**."
+              }
+            ],
+            "finalAnswer": "Không phải hàm số vì $60$ ứng với cả $7$ và $8$."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "Bảng năm – học phí: $(2016, 10900),\\, (2017, 11000),\\, (2018, 11200),\\, (2019, 11200),\\, (2020, 11300)$.",
-          "solution": "Mỗi năm (giá trị $x$) chỉ tương ứng đúng một mức học phí (hai năm khác nhau có cùng học phí $11200$ vẫn hợp lệ) ⇒ **Là hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phân biệt lặp đầu vào và đầu ra",
+                "content": "Miền đầu vào là các năm từ 2016 đến 2020. Mỗi năm xuất hiện đúng một lần. Điều kiện hàm số chỉ xét số mức học phí gắn với từng năm."
+              },
+              {
+                "stepTitle": "Kiểm tra các mức học phí trùng nhau",
+                "content": "Mỗi năm (giá trị $x$) chỉ tương ứng đúng một mức học phí (hai năm khác nhau có cùng học phí $11200$ vẫn hợp lệ) ⇒ **Là hàm số**."
+              }
+            ],
+            "finalAnswer": "Học phí là hàm số của năm trong bảng."
+          }
         }
       ]
     },
@@ -146,7 +410,27 @@
       "title": "Câu 3: Áp dụng phép thử đường thẳng đứng",
       "problem": "Dựa vào 4 đồ thị (a), (b), (c), (d) trong phiếu bài tập, hãy xác định xem mỗi đường cong có phải là đồ thị của một hàm số theo $x$ hay không. Nếu có, nêu miền xác định và miền giá trị của hàm số:\n\n- (a) Đường cong hình chữ S đứng quanh trục tung (cắt trục tung tại 3 điểm).\n- (b) Đường cong liên tục đi từ chấm đặc $(-2, 1)$, qua cực tiểu khoảng $(0, -0.5)$, lên chấm đặc $(2, 2)$.\n- (c) Đường cong từ $(-3, -3)$ đến vòng rỗng $(-2, -2)$, nhảy lên chấm đặc $(-2, -1)$ rồi tăng lên đỉnh $y = 3$ và kết thúc ở $(2, 2.5)$.\n- (d) Đồ thị hàm bậc thang (kiểu phần nguyên $\\lfloor x \\rfloor$) trên lưới tọa độ.",
       "hint": "Phép thử đường thẳng đứng: kẻ mọi đường thẳng đứng $x = c$. Nếu tồn tại đường cắt đồ thị tại từ 2 điểm trở lên thì **không** phải hàm số (lưu ý: vòng tròn rỗng không thuộc đồ thị).",
-      "solution": "- (a) Trục tung $x = 0$ cắt đường cong tại 3 điểm phân biệt ⇒ **Không phải hàm số**.\n- (b) Mọi đường thẳng đứng cắt đồ thị tối đa 1 điểm ⇒ **Là hàm số**. Miền xác định $D = [-2, 2]$; miền giá trị $R \\approx [-0.5, 2]$ (đọc gần đúng theo lưới, hoặc $[-1, 2]$ tùy làm tròn).\n- (c) Tại $x = -2$ có một chấm đặc $(-2, -1)$ và một vòng tròn rỗng $(-2, -2)$ (không lấy), nên đường $x = -2$ chỉ cắt đồ thị tại đúng 1 điểm ⇒ **Là hàm số**. Miền xác định $D = [-3, 2]$; miền giá trị $R = [-3, -2) \\cup [-1, 3]$.\n- (d) Với mỗi bước nhảy của hàm bậc thang, một đầu là chấm đặc và đầu kia là vòng tròn rỗng, nên mỗi đường thẳng đứng chỉ cắt 1 điểm ⇒ **Là hàm số**. Miền xác định là $\\mathbb{R}$ (hoặc đoạn hiển thị $[-3, 3]$); miền giá trị là $\\mathbb{Z}$ (hoặc $\\{-3,-2,-1,0,1,2,3\\}$ trên lưới).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Không phải đồ thị hàm số."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Là hàm số, $D=[-2,2]$ và $R\\approx[-0.5,2]$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Là hàm số, $D=[-3,2]$, $R=[-3,-2)\\cup[-1,3]$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Là hàm số. Với $y=\\lfloor x\\rfloor$ trên toàn trục, $D=\\mathbb R$ và $R=\\mathbb Z$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -162,25 +446,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Đường cong hình chữ S đứng quanh trục tung (cắt trục tung tại 3 điểm).",
-          "solution": "Trục tung $x = 0$ cắt đường cong tại 3 điểm phân biệt ⇒ **Không phải hàm số**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Áp dụng phép thử đường thẳng đứng",
+                "content": "Nếu đường cong là đồ thị $y=f(x)$ thì mỗi đường thẳng $x=c$ chỉ được chứa tối đa một điểm của đồ thị. Chọn ngay trục tung vì đề cho số giao điểm trên trục này."
+              },
+              {
+                "stepTitle": "Đếm giao điểm",
+                "content": "Trục tung $x = 0$ cắt đường cong tại 3 điểm phân biệt ⇒ **Không phải hàm số**."
+              }
+            ],
+            "finalAnswer": "Không phải đồ thị hàm số."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Đường cong liên tục đi từ chấm đặc $(-2, 1)$, qua cực tiểu khoảng $(0, -0.5)$, lên chấm đặc $(2, 2)$.",
-          "solution": "Mọi đường thẳng đứng cắt đồ thị tối đa 1 điểm ⇒ **Là hàm số**. Miền xác định $D = [-2, 2]$; miền giá trị $R \\approx [-0.5, 2]$ (đọc gần đúng theo lưới, hoặc $[-1, 2]$ tùy làm tròn)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra tính duy nhất",
+                "content": "Theo mô tả, đường đi từ trái sang phải qua một đáy rồi lên, không quay ngược theo trục $x$. Mỗi đường thẳng đứng trong đoạn chỉ cắt tại một điểm."
+              },
+              {
+                "stepTitle": "Đọc hai hình chiếu",
+                "content": "Hai chấm đặc cho hoành độ từ $-2$ đến $2$. Mức thấp nhất đọc gần đúng là $-0.5$ và cao nhất là $2$. Vì đường liên tục nên nhận mọi giá trị giữa chúng."
+              }
+            ],
+            "finalAnswer": "Là hàm số, $D=[-2,2]$ và $R\\approx[-0.5,2]$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Đường cong từ $(-3, -3)$ đến vòng rỗng $(-2, -2)$, nhảy lên chấm đặc $(-2, -1)$ rồi tăng lên đỉnh $y = 3$ và kết thúc ở $(2, 2.5)$.",
-          "solution": "Tại $x = -2$ có một chấm đặc $(-2, -1)$ và một vòng tròn rỗng $(-2, -2)$ (không lấy), nên đường $x = -2$ chỉ cắt đồ thị tại đúng 1 điểm ⇒ **Là hàm số**. Miền xác định $D = [-3, 2]$; miền giá trị $R = [-3, -2) \\cup [-1, 3]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra tại chỗ nhảy",
+                "content": "Ở $x=-2$, vòng rỗng $(-2,-2)$ bị loại còn chấm đặc $(-2,-1)$ được giữ, nên chỉ có một đầu ra. Các hoành độ từ $-3$ đến $2$ đều có điểm trên đồ thị."
+              },
+              {
+                "stepTitle": "Ghép hai miền giá trị",
+                "content": "Nhánh đầu đi từ $-3$ tới sát $-2$ nhưng không đạt $-2$. Nhánh sau bắt đầu ở $-1$ và lên đến $3$. Việc đi xuống đến $2.5$ không thêm giá trị mới."
+              }
+            ],
+            "finalAnswer": "Là hàm số, $D=[-3,2]$, $R=[-3,-2)\\cup[-1,3]$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Đồ thị hàm bậc thang (kiểu phần nguyên $\\lfloor x \\rfloor$) trên lưới tọa độ.",
-          "solution": "Với mỗi bước nhảy của hàm bậc thang, một đầu là chấm đặc và đầu kia là vòng tròn rỗng, nên mỗi đường thẳng đứng chỉ cắt 1 điểm ⇒ **Là hàm số**. Miền xác định là $\\mathbb{R}$ (hoặc đoạn hiển thị $[-3, 3]$); miền giá trị là $\\mathbb{Z}$ (hoặc $\\{-3,-2,-1,0,1,2,3\\}$ trên lưới)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét từng bậc",
+                "content": "Với hàm phần nguyên, nếu $k\\le x<k+1$ và $k$ nguyên thì $\\lfloor x\\rfloor=k$. Tại vị trí nhảy, bậc cũ bỏ mút phải và bậc mới giữ mút trái nên không có hai giá trị cho một đầu vào."
+              },
+              {
+                "stepTitle": "Xác định phạm vi",
+                "content": "Nếu xét toàn bộ hàm phần nguyên, mỗi số thực thuộc đúng một khoảng như trên, còn đầu ra chỉ là số nguyên. Nếu phiếu chỉ vẽ một đoạn thì giới hạn miền theo hai đầu đồ thị và lấy các mức bậc thực sự xuất hiện."
+              }
+            ],
+            "finalAnswer": "Là hàm số. Với $y=\\lfloor x\\rfloor$ trên toàn trục, $D=\\mathbb R$ và $R=\\mathbb Z$."
+          }
         }
       ]
     },
@@ -191,7 +523,19 @@
       "title": "Câu 4: Biểu diễn dữ liệu nhiệt độ Atlanta và nội suy",
       "problem": "Nhiệt độ $T$ ($^\\circ\\text{F}$) tại thành phố Atlanta theo thời gian $t$ (giờ kể từ nửa đêm) được cho bởi bảng:\n\n| $t$ | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ | $14$ |\n|---|---|---|---|---|---|---|---|---|\n| $T$ | $74$ | $69$ | $68$ | $66$ | $70$ | $78$ | $82$ | $86$ |\n\n- (a) Phác thảo đồ thị gần đúng của $T$ theo $t$.\n- (b) Ước lượng nhiệt độ vào lúc 9:00 sáng.",
       "hint": "Chấm 8 điểm $(t, T)$ lên hệ trục và nối bằng đường cong trơn đi xuống tới cực tiểu quanh $t = 6$, rồi tăng dần. Thời điểm 9:00 sáng ứng với $t = 9$, nằm chính giữa $t = 8$ và $t = 10$.",
-      "solution": "- (a) Vẽ 8 điểm dữ liệu $(0, 74), (2, 69), (4, 68), (6, 66), (8, 70), (10, 78), (12, 82), (14, 86)$ trên mặt phẳng $(t, T)$ với $t \\in [0, 14]$, $T \\in [65, 90]$, sau đó nối trơn: nhiệt độ giảm nhẹ từ nửa đêm tới mức thấp nhất $66^\\circ\\text{F}$ lúc 6:00 sáng, sau đó tăng đều tới $86^\\circ\\text{F}$ lúc 2:00 chiều.\n- (b) Lúc 9:00 sáng ứng với $t = 9$. Nội suy tuyến tính giữa $(8, 70)$ và $(10, 78)$:\n\n$$T(9) \\approx \\frac{70 + 78}{2} = 74^\\circ\\text{F}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Đường giảm từ $74^\\circ\\mathrm F$ xuống $66^\\circ\\mathrm F$ lúc 6 giờ, sau đó tăng lên $86^\\circ\\mathrm F$ lúc 14 giờ."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$T(9)\\approx74^\\circ\\mathrm F$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -206,13 +550,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Phác thảo đồ thị gần đúng của $T$ theo $t$.",
-          "solution": "Vẽ 8 điểm dữ liệu $(0, 74), (2, 69), (4, 68), (6, 66), (8, 70), (10, 78), (12, 82), (14, 86)$ trên mặt phẳng $(t, T)$ với $t \\in [0, 14]$, $T \\in [65, 90]$, sau đó nối trơn: nhiệt độ giảm nhẹ từ nửa đêm tới mức thấp nhất $66^\\circ\\text{F}$ lúc 6:00 sáng, sau đó tăng đều tới $86^\\circ\\text{F}$ lúc 2:00 chiều."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đặt trục và các điểm",
+                "content": "Trục ngang là giờ tính từ nửa đêm, mỗi bước $2$ giờ. Trục đứng là nhiệt độ theo độ F. Đặt lần lượt $(0,74),(2,69),(4,68),(6,66)$ rồi $(8,70),(10,78),(12,82),(14,86)$."
+              },
+              {
+                "stepTitle": "Nối theo thứ tự",
+                "content": "Nối các điểm liên tiếp để ước lượng giữa hai lần đo. Đoạn từ 8 đến 10 giờ tăng $8$ độ trong hai giờ nên dốc hơn đoạn từ 10 đến 12 giờ chỉ tăng $4$ độ."
+              }
+            ],
+            "finalAnswer": "Đường giảm từ $74^\\circ\\mathrm F$ xuống $66^\\circ\\mathrm F$ lúc 6 giờ, sau đó tăng lên $86^\\circ\\mathrm F$ lúc 14 giờ."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Ước lượng nhiệt độ vào lúc 9:00 sáng.",
-          "solution": "Lúc 9:00 sáng ứng với $t = 9$. Nội suy tuyến tính giữa $(8, 70)$ và $(10, 78)$:\n\n$$T(9) \\approx \\frac{70 + 78}{2} = 74^\\circ\\text{F}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn hai mốc gần nhất",
+                "content": "Chín giờ nằm giữa 8 và 10 giờ. Giả sử nhiệt độ thay đổi tuyến tính trong hai giờ này thì tốc độ tăng là $(78-70)/(10-8)=4$ độ F mỗi giờ."
+              },
+              {
+                "stepTitle": "Nội suy",
+                "content": "Sau 8 giờ đúng một giờ, nhiệt độ ước lượng là $70+4(9-8)=74$. Đây cũng là trung bình cộng hai giá trị ở hai đầu đoạn."
+              }
+            ],
+            "finalAnswer": "$T(9)\\approx74^\\circ\\mathrm F$."
+          }
         }
       ]
     },
@@ -223,7 +591,27 @@
       "title": "Câu 5: Tính và rút gọn thương sai phân",
       "problem": "Tính thương sai phân (difference quotient) cho mỗi hàm số sau và rút gọn tối đa:\n\n- (a) $f(x) = 4 + 3x - x^2,\\quad \\dfrac{f(3+h) - f(3)}{h}$\n- (b) $f(x) = x^3,\\quad \\dfrac{f(a+h) - f(a)}{h}$\n- (c) $f(x) = \\dfrac{1}{x},\\quad \\dfrac{f(x) - f(a)}{x - a}$\n- (d) $f(x) = \\sqrt{x} + 2,\\quad \\dfrac{f(x) - f(1)}{x - 1}$",
       "hint": "Khai triển tử số để triệt tiêu hết các số hạng không chứa $h$ (hoặc nhân liên hợp / quy đồng mẫu số) rồi rút gọn nhân tử chung ở mẫu ($h \\ne 0$, $x \\ne a$, $x \\ne 1$).",
-      "solution": "- (a) $f(3) = 4 + 9 - 9 = 4$ và $f(3+h) = 4 + 3(3+h) - (9 + 6h + h^2) = 4 - 3h - h^2$. Do đó:\n\n$$\\frac{f(3+h) - f(3)}{h} = \\frac{-3h - h^2}{h} = -3 - h \\quad (h \\ne 0)$$\n\n- (b) Khai triển $(a+h)^3 = a^3 + 3a^2 h + 3ah^2 + h^3$:\n\n$$\\frac{(a+h)^3 - a^3}{h} = \\frac{3a^2 h + 3ah^2 + h^3}{h} = 3a^2 + 3ah + h^2 \\quad (h \\ne 0)$$\n\n- (c) Quy đồng mẫu số trên tử ($x \\ne 0,\\, a \\ne 0,\\, x \\ne a$):\n\n$$\\frac{\\frac{1}{x} - \\frac{1}{a}}{x - a} = \\frac{a - x}{ax(x - a)} = -\\frac{1}{ax}$$\n\n- (d) Ta có $f(1) = \\sqrt{1} + 2 = 3$. Tách nhân tử $x - 1 = (\\sqrt{x} - 1)(\\sqrt{x} + 1)$ ($x \\ge 0,\\, x \\ne 1$):\n\n$$\\frac{\\sqrt{x} - 1}{x - 1} = \\frac{1}{\\sqrt{x} + 1}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$-3-h$ với $h\\ne0$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$3a^2+3ah+h^2$ với $h\\ne0$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$-1/(ax)$ với $ax\\ne0,\\ x\\ne a$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$1/(\\sqrt x+1)$ với $x\\ge0,\\ x\\ne1$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -238,25 +626,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = 4 + 3x - x^2,\\quad \\dfrac{f(3+h) - f(3)}{h}$",
-          "solution": "$f(3) = 4 + 9 - 9 = 4$ và $f(3+h) = 4 + 3(3+h) - (9 + 6h + h^2) = 4 - 3h - h^2$. Do đó:\n\n$$\\frac{f(3+h) - f(3)}{h} = \\frac{-3h - h^2}{h} = -3 - h \\quad (h \\ne 0)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển tại 3",
+                "content": "Ta có $f(3)=4+9-9=4$. Vì $(3+h)^2=9+6h+h^2$, nên $f(3+h)=4+9+3h-9-6h-h^2=4-3h-h^2$."
+              },
+              {
+                "stepTitle": "Khử số gia",
+                "content": "Trừ $f(3)$ được $-3h-h^2=-h(3+h)$. Chia cho $h\\ne0$ thu được $-(3+h)$."
+              }
+            ],
+            "finalAnswer": "$-3-h$ với $h\\ne0$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = x^3,\\quad \\dfrac{f(a+h) - f(a)}{h}$",
-          "solution": "Khai triển $(a+h)^3 = a^3 + 3a^2 h + 3ah^2 + h^3$:\n\n$$\\frac{(a+h)^3 - a^3}{h} = \\frac{3a^2 h + 3ah^2 + h^3}{h} = 3a^2 + 3ah + h^2 \\quad (h \\ne 0)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển lập phương",
+                "content": "Dùng $(a+h)^3=a^3+3a^2h+3ah^2+h^3$. Trừ $f(a)=a^3$ để loại hạng không chứa $h$."
+              },
+              {
+                "stepTitle": "Đặt nhân tử chung",
+                "content": "Hiệu bằng $h(3a^2+3ah+h^2)$. Với $h\\ne0$ khử được thừa số chung ở tử và mẫu."
+              }
+            ],
+            "finalAnswer": "$3a^2+3ah+h^2$ với $h\\ne0$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(x) = \\dfrac{1}{x},\\quad \\dfrac{f(x) - f(a)}{x - a}$",
-          "solution": "Quy đồng mẫu số trên tử ($x \\ne 0,\\, a \\ne 0,\\, x \\ne a$):\n\n$$\\frac{\\frac{1}{x} - \\frac{1}{a}}{x - a} = \\frac{a - x}{ax(x - a)} = -\\frac{1}{ax}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định điều kiện",
+                "content": "Hai nghịch đảo yêu cầu $x,a\\ne0$ và thương sai phân cần $x\\ne a$. Quy đồng $1/x-1/a=(a-x)/(ax)$."
+              },
+              {
+                "stepTitle": "Đổi dấu",
+                "content": "Vì $a-x=-(x-a)$, chia hiệu cho $x-a$ được $-(x-a)/[ax(x-a)]$. Khử $x-a$ giữ nguyên điều kiện đã nêu."
+              }
+            ],
+            "finalAnswer": "$-1/(ax)$ với $ax\\ne0,\\ x\\ne a$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$f(x) = \\sqrt{x} + 2,\\quad \\dfrac{f(x) - f(1)}{x - 1}$",
-          "solution": "Ta có $f(1) = \\sqrt{1} + 2 = 3$. Tách nhân tử $x - 1 = (\\sqrt{x} - 1)(\\sqrt{x} + 1)$ ($x \\ge 0,\\, x \\ne 1$):\n\n$$\\frac{\\sqrt{x} - 1}{x - 1} = \\frac{1}{\\sqrt{x} + 1}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính hiệu",
+                "content": "Ta có $f(1)=1+2=3$ nên $f(x)-f(1)=\\sqrt x-1$. Điều kiện là $x\\ge0$ và $x\\ne1$."
+              },
+              {
+                "stepTitle": "Nhân liên hợp",
+                "content": "Vì $(\\sqrt x-1)(\\sqrt x+1)=x-1$, nhân cả tử và mẫu với $\\sqrt x+1$ để khử $x-1$. Tổng hai căn ở mẫu luôn dương."
+              }
+            ],
+            "finalAnswer": "$1/(\\sqrt x+1)$ với $x\\ge0,\\ x\\ne1$."
+          }
         }
       ]
     },
@@ -267,7 +703,43 @@
       "title": "Câu 6: Tìm miền xác định của 8 hàm số sơ cấp",
       "problem": "Tìm miền xác định tự nhiên của mỗi hàm số sau:\n\n- (a) $f(x) = \\dfrac{x+4}{x^2 - 9}$\n- (b) $f(x) = \\dfrac{x^2 + 1}{x^2 + 4x - 21}$\n- (c) $f(t) = \\sqrt[3]{2t - 1}$\n- (d) $g(t) = \\sqrt{3 - t} - \\sqrt{2 + t}$\n- (e) $h(x) = \\dfrac{1}{\\sqrt[4]{x^2 - 5x}}$\n- (f) $f(u) = \\dfrac{u + 1}{1 + \\frac{1}{u + 1}}$\n- (g) $F(p) = \\sqrt{2 - \\sqrt{p}}$\n- (h) $h(x) = \\sqrt{x^2 - 4x - 5}$",
       "hint": "Kiểm tra đồng thời: mẫu số $\\ne 0$ (kể cả mẫu phụ bên trong phân số tầng!), biểu thức dưới căn bậc chẵn $\\ge 0$ (và $> 0$ nếu nằm dưới mẫu), còn căn bậc lẻ không đặt điều kiện.",
-      "solution": "- (a) $x^2 - 9 \\ne 0 \\iff x \\ne \\pm 3 \\implies D = \\mathbb{R} \\setminus \\{-3, 3\\}$.\n- (b) $x^2 + 4x - 21 = (x + 7)(x - 3) \\ne 0 \\implies D = \\mathbb{R} \\setminus \\{-7, 3\\}$.\n- (c) Căn bậc 3 (lẻ) xác định với mọi số thực $\\implies D = \\mathbb{R}$.\n- (d) $\\begin{cases} 3 - t \\ge 0 \\\\ 2 + t \\ge 0 \\end{cases} \\iff -2 \\le t \\le 3 \\implies D = [-2, 3]$.\n- (e) Căn bậc 4 dưới mẫu đòi hỏi $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\implies D = (-\\infty, 0) \\cup (5, +\\infty)$.\n- (f) Cần $u + 1 \\ne 0$ (mẫu phụ) và $1 + \\frac{1}{u+1} = \\frac{u+2}{u+1} \\ne 0 \\iff u \\ne -2$. Vậy $D = \\mathbb{R} \\setminus \\{-2, -1\\}$.\n- (g) Cần $p \\ge 0$ và $2 - \\sqrt{p} \\ge 0 \\iff \\sqrt{p} \\le 2 \\iff p \\le 4$. Vậy $D = [0, 4]$.\n- (h) $x^2 - 4x - 5 = (x - 5)(x + 1) \\ge 0 \\implies D = (-\\infty, -1] \\cup [5, +\\infty)$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$\\mathbb R\\setminus\\{-3,3\\}$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$\\mathbb R\\setminus\\{-7,3\\}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$D=\\mathbb R$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$D=[-2,3]$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$D=(-\\infty,0)\\cup(5,+\\infty)$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$D=\\mathbb R\\setminus\\{-2,-1\\}$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$D=[0,4]$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$D=(-\\infty,-1]\\cup[5,+\\infty)$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -283,49 +755,145 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\dfrac{x+4}{x^2 - 9}$",
-          "solution": "$x^2 - 9 \\ne 0 \\iff x \\ne \\pm 3 \\implies D = \\mathbb{R} \\setminus \\{-3, 3\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét mẫu số",
+                "content": "Tử $x+4$ xác định với mọi số thực. Phép chia chỉ thực hiện được khi mẫu khác không. Dùng hiệu hai bình phương $x^2-9=(x-3)(x+3)$ để tìm hai giá trị cần loại."
+              },
+              {
+                "stepTitle": "Giải điều kiện",
+                "content": "$x^2 - 9 \\ne 0 \\iff x \\ne \\pm 3 \\implies D = \\mathbb{R} \\setminus \\{-3, 3\\}$."
+              }
+            ],
+            "finalAnswer": "$\\mathbb R\\setminus\\{-3,3\\}$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\dfrac{x^2 + 1}{x^2 + 4x - 21}$",
-          "solution": "$x^2 + 4x - 21 = (x + 7)(x - 3) \\ne 0 \\implies D = \\mathbb{R} \\setminus \\{-7, 3\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phân tích mẫu",
+                "content": "Tử là đa thức nên chỉ cần loại nghiệm của mẫu. Hai số có tích $-21$ và tổng $4$ là $7,-3$. Do đó $x^2+4x-21=x^2+7x-3x-21=(x+7)(x-3)$."
+              },
+              {
+                "stepTitle": "Loại các nghiệm",
+                "content": "$x^2 + 4x - 21 = (x + 7)(x - 3) \\ne 0 \\implies D = \\mathbb{R} \\setminus \\{-7, 3\\}$."
+              }
+            ],
+            "finalAnswer": "$\\mathbb R\\setminus\\{-7,3\\}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(t) = \\sqrt[3]{2t - 1}$",
-          "solution": "Căn bậc 3 (lẻ) xác định với mọi số thực $\\implies D = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét chỉ số căn",
+                "content": "Căn bậc ba là phép ngược của hàm lập phương trên toàn trục. Nếu $2t-1$ âm vẫn có đúng một căn thực âm, chẳng hạn $t=0$ cho $\\sqrt[3]{-1}=-1$."
+              },
+              {
+                "stepTitle": "Xét biểu thức trong căn",
+                "content": "Căn bậc 3 (lẻ) xác định với mọi số thực $\\implies D = \\mathbb{R}$."
+              }
+            ],
+            "finalAnswer": "$D=\\mathbb R$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$g(t) = \\sqrt{3 - t} - \\sqrt{2 + t}$",
-          "solution": "$\\begin{cases} 3 - t \\ge 0 \\\\ 2 + t \\ge 0 \\end{cases} \\iff -2 \\le t \\le 3 \\implies D = [-2, 3]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét đồng thời hai căn",
+                "content": "Hai căn bậc hai đều phải xác định. Điều kiện $3-t\\ge0$ tương đương $t\\le3$ và $2+t\\ge0$ tương đương $t\\ge-2$. Vì căn bằng không được phép nên giữ cả hai đầu mút."
+              },
+              {
+                "stepTitle": "Lấy giao hai điều kiện",
+                "content": "$\\begin{cases} 3 - t \\ge 0 \\\\ 2 + t \\ge 0 \\end{cases} \\iff -2 \\le t \\le 3 \\implies D = [-2, 3]$."
+              }
+            ],
+            "finalAnswer": "$D=[-2,3]$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$h(x) = \\dfrac{1}{\\sqrt[4]{x^2 - 5x}}$",
-          "solution": "Căn bậc 4 dưới mẫu đòi hỏi $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\implies D = (-\\infty, 0) \\cup (5, +\\infty)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra căn ở mẫu",
+                "content": "Căn bậc bốn cần biểu thức không âm, nhưng mẫu không được bằng không nên phải yêu cầu dương nghiêm ngặt. Tích $x(x-5)$ dương khi hai thừa số cùng âm hoặc cùng dương."
+              },
+              {
+                "stepTitle": "Giải bất đẳng thức",
+                "content": "Căn bậc 4 dưới mẫu đòi hỏi $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\implies D = (-\\infty, 0) \\cup (5, +\\infty)$."
+              }
+            ],
+            "finalAnswer": "$D=(-\\infty,0)\\cup(5,+\\infty)$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$f(u) = \\dfrac{u + 1}{1 + \\frac{1}{u + 1}}$",
-          "solution": "Cần $u + 1 \\ne 0$ (mẫu phụ) và $1 + \\frac{1}{u+1} = \\frac{u+2}{u+1} \\ne 0 \\iff u \\ne -2$. Vậy $D = \\mathbb{R} \\setminus \\{-2, -1\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét từ trong ra ngoài",
+                "content": "Phân thức trong cần $u+1\\ne0$. Sau đó quy đồng $1+1/(u+1)=(u+1+1)/(u+1)$. Vì toàn bộ biểu thức này làm mẫu, cả tử $u+2$ của nó cũng phải khác không."
+              },
+              {
+                "stepTitle": "Kết hợp các giá trị loại",
+                "content": "Cần $u + 1 \\ne 0$ (mẫu phụ) và $1 + \\frac{1}{u+1} = \\frac{u+2}{u+1} \\ne 0 \\iff u \\ne -2$. Vậy $D = \\mathbb{R} \\setminus \\{-2, -1\\}$."
+              }
+            ],
+            "finalAnswer": "$D=\\mathbb R\\setminus\\{-2,-1\\}$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$F(p) = \\sqrt{2 - \\sqrt{p}}$",
-          "solution": "Cần $p \\ge 0$ và $2 - \\sqrt{p} \\ge 0 \\iff \\sqrt{p} \\le 2 \\iff p \\le 4$. Vậy $D = [0, 4]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra căn lồng",
+                "content": "Căn trong cần $p\\ge0$. Căn ngoài cần $2-\\sqrt p\\ge0$. Vì hai vế của $\\sqrt p\\le2$ đều không âm, có thể bình phương mà giữ chiều và tính tương đương."
+              },
+              {
+                "stepTitle": "Giao hai điều kiện",
+                "content": "Cần $p \\ge 0$ và $2 - \\sqrt{p} \\ge 0 \\iff \\sqrt{p} \\le 2 \\iff p \\le 4$. Vậy $D = [0, 4]$."
+              }
+            ],
+            "finalAnswer": "$D=[0,4]$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$h(x) = \\sqrt{x^2 - 4x - 5}$",
-          "solution": "$x^2 - 4x - 5 = (x - 5)(x + 1) \\ge 0 \\implies D = (-\\infty, -1] \\cup [5, +\\infty)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét dấu tam thức",
+                "content": "Căn bậc hai ở tử cho phép giá trị dưới căn bằng không. Tìm hai số có tổng $-4$ và tích $-5$ là $-5,1$. Tích $(x-5)(x+1)$ âm giữa hai nghiệm, dương bên ngoài và bằng không tại hai nghiệm."
+              },
+              {
+                "stepTitle": "Chọn khoảng không âm",
+                "content": "$x^2 - 4x - 5 = (x - 5)(x + 1) \\ge 0 \\implies D = (-\\infty, -1] \\cup [5, +\\infty)$."
+              }
+            ],
+            "finalAnswer": "$D=(-\\infty,-1]\\cup[5,+\\infty)$"
+          }
         }
       ]
     },
@@ -336,7 +904,27 @@
       "title": "Câu 7: Tính giá trị và phác thảo đồ thị hàm từng đoạn",
       "problem": "Tính $f(-3)$, $f(0)$, $f(2)$ và mô tả cách phác thảo đồ thị của 4 hàm từng đoạn sau:\n\n- (a) $f(x) = \\begin{cases} x^2 + 2, & x < 0 \\\\ x, & x \\ge 0 \\end{cases}$\n- (b) $f(x) = \\begin{cases} 5, & x < 2 \\\\ \\frac{1}{2}x - 3, & x \\ge 2 \\end{cases}$\n- (c) $f(x) = \\begin{cases} x + 1, & x \\le -1 \\\\ x^2, & x > -1 \\end{cases}$\n- (d) $f_{52}(x) = \\begin{cases} -1, & x \\le 1 \\\\ 7 - 2x, & x > 1 \\end{cases}$",
       "hint": "Kiểm tra đúng nhánh chứa điểm $x$ (chú ý dấu $\\le$, $\\ge$ so với $<$, $>$). Khi vẽ tại điểm nối, nhánh chứa dấu bằng dùng chấm đặc, nhánh không chứa dấu bằng dùng vòng tròn rỗng.",
-      "solution": "- (a) $f(-3) = (-3)^2 + 2 = 11$; $f(0) = 0$; $f(2) = 2$. Đồ thị: nhánh trái parabol $y = x^2 + 2$ dừng ở vòng rỗng $(0, 2)$; nhánh phải tia $y = x$ bắt đầu từ chấm đặc $(0, 0)$.\n- (b) $f(-3) = 5$; $f(0) = 5$; $f(2) = \\frac{1}{2}(2) - 3 = -2$. Đồ thị: tia ngang $y = 5$ dừng ở vòng rỗng $(2, 5)$; tia $y = \\frac{1}{2}x - 3$ bắt đầu từ chấm đặc $(2, -2)$.\n- (c) $f(-3) = -2$; $f(0) = 0$; $f(2) = 4$. Đồ thị: tia $y = x + 1$ kết thúc tại chấm đặc $(-1, 0)$; parabol $y = x^2$ bắt đầu từ vòng rỗng $(-1, 1)$ đi qua $(0, 0)$ và tăng về $+\\infty$.\n- (d) $f_{52}(-3) = -1$; $f_{52}(0) = -1$; $f_{52}(2) = 7 - 4 = 3$. Đồ thị: tia ngang $y = -1$ kết thúc tại chấm đặc $(1, -1)$; tia $y = 7 - 2x$ bắt đầu từ vòng rỗng $(1, 5)$ đi xuống qua $(3.5, 0)$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$(f(-3),f(0),f(2))=(11,0,2)$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$(f(-3),f(0),f(2))=(5,5,-2)$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$(f(-3),f(0),f(2))=(-2,0,4)$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Các giá trị theo thứ tự là $-1,-1,3$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -351,25 +939,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\begin{cases} x^2 + 2, & x < 0 \\\\ x, & x \\ge 0 \\end{cases}$",
-          "solution": "$f(-3) = (-3)^2 + 2 = 11$; $f(0) = 0$; $f(2) = 2$. Đồ thị: nhánh trái parabol $y = x^2 + 2$ dừng ở vòng rỗng $(0, 2)$; nhánh phải tia $y = x$ bắt đầu từ chấm đặc $(0, 0)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn nhánh theo dấu",
+                "content": "Vì $-3<0$ dùng nhánh bình phương, chú ý $(-3)^2=9$. Cả $0$ và $2$ thuộc nhánh $x\\ge0$, nên tại điểm ghép phải lấy giá trị của đường thẳng."
+              },
+              {
+                "stepTitle": "Thế số và vẽ các đầu mút",
+                "content": "$f(-3) = (-3)^2 + 2 = 11$; $f(0) = 0$; $f(2) = 2$. Đồ thị: nhánh trái parabol $y = x^2 + 2$ dừng ở vòng rỗng $(0, 2)$; nhánh phải tia $y = x$ bắt đầu từ chấm đặc $(0, 0)$."
+              }
+            ],
+            "finalAnswer": "$(f(-3),f(0),f(2))=(11,0,2)$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\begin{cases} 5, & x < 2 \\\\ \\frac{1}{2}x - 3, & x \\ge 2 \\end{cases}$",
-          "solution": "$f(-3) = 5$; $f(0) = 5$; $f(2) = \\frac{1}{2}(2) - 3 = -2$. Đồ thị: tia ngang $y = 5$ dừng ở vòng rỗng $(2, 5)$; tia $y = \\frac{1}{2}x - 3$ bắt đầu từ chấm đặc $(2, -2)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra mốc 2",
+                "content": "Cả $-3$ và $0$ nhỏ hơn $2$ nên cùng cho hằng số $5$. Dấu bằng nằm ở nhánh thứ hai nên tại $2$ tính $2/2-3=1-3$."
+              },
+              {
+                "stepTitle": "Thế số và vẽ các tia",
+                "content": "$f(-3) = 5$; $f(0) = 5$; $f(2) = \\frac{1}{2}(2) - 3 = -2$. Đồ thị: tia ngang $y = 5$ dừng ở vòng rỗng $(2, 5)$; tia $y = \\frac{1}{2}x - 3$ bắt đầu từ chấm đặc $(2, -2)$."
+              }
+            ],
+            "finalAnswer": "$(f(-3),f(0),f(2))=(5,5,-2)$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(x) = \\begin{cases} x + 1, & x \\le -1 \\\\ x^2, & x > -1 \\end{cases}$",
-          "solution": "$f(-3) = -2$; $f(0) = 0$; $f(2) = 4$. Đồ thị: tia $y = x + 1$ kết thúc tại chấm đặc $(-1, 0)$; parabol $y = x^2$ bắt đầu từ vòng rỗng $(-1, 1)$ đi qua $(0, 0)$ và tăng về $+\\infty$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra mốc âm",
+                "content": "Tại $-3\\le-1$ dùng $x+1$, cho $-3+1=-2$. Tại $0$ và $2$ dùng bình phương, lần lượt được $0^2$ và $2^2$. Ở $-1$ chỉ nhánh đường thẳng chứa dấu bằng."
+              },
+              {
+                "stepTitle": "Đặt điểm và nối đúng nhánh",
+                "content": "$f(-3) = -2$; $f(0) = 0$; $f(2) = 4$. Đồ thị: tia $y = x + 1$ kết thúc tại chấm đặc $(-1, 0)$; parabol $y = x^2$ bắt đầu từ vòng rỗng $(-1, 1)$ đi qua $(0, 0)$ và tăng về $+\\infty$."
+              }
+            ],
+            "finalAnswer": "$(f(-3),f(0),f(2))=(-2,0,4)$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$f_{52}(x) = \\begin{cases} -1, & x \\le 1 \\\\ 7 - 2x, & x > 1 \\end{cases}$",
-          "solution": "$f_{52}(-3) = -1$; $f_{52}(0) = -1$; $f_{52}(2) = 7 - 4 = 3$. Đồ thị: tia ngang $y = -1$ kết thúc tại chấm đặc $(1, -1)$; tia $y = 7 - 2x$ bắt đầu từ vòng rỗng $(1, 5)$ đi xuống qua $(3.5, 0)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định nhánh tại từng điểm",
+                "content": "Hai đầu vào $-3,0$ đều không vượt quá $1$, nên cùng có giá trị $-1$. Đầu vào $2>1$ dùng $7-2x$. Tia thứ hai có hệ số góc $-2$ nên đi xuống."
+              },
+              {
+                "stepTitle": "Thế số và phác thảo",
+                "content": "$f_{52}(-3) = -1$; $f_{52}(0) = -1$; $f_{52}(2) = 7 - 4 = 3$. Đồ thị: tia ngang $y = -1$ kết thúc tại chấm đặc $(1, -1)$; tia $y = 7 - 2x$ bắt đầu từ vòng rỗng $(1, 5)$ đi xuống qua $(3.5, 0)$."
+              }
+            ],
+            "finalAnswer": "Các giá trị theo thứ tự là $-1,-1,3$."
+          }
         }
       ]
     },
@@ -380,7 +1016,35 @@
       "title": "Câu 8: Mô hình hóa hình học và nêu miền xác định thực tế",
       "problem": "Tìm công thức cho hàm số được mô tả và nêu miền xác định thực tế của nó:\n\n- (a) Hình chữ nhật chu vi $20\\text{ m}$: diện tích $A$ theo độ dài một cạnh $x$.\n- (b) Hình chữ nhật diện tích $16\\text{ m}^2$: chu vi $P$ theo độ dài một cạnh $x$.\n- (c) Tam giác đều: diện tích $A$ theo độ dài cạnh $x$.\n- (d) Hộp chữ nhật kín thể tích $8\\text{ ft}^3$, chiều dài gấp đôi chiều rộng $w$: chiều cao $h$ theo $w$.\n- (e) Hộp chữ nhật hở (không nắp) thể tích $2\\text{ m}^3$, đáy vuông cạnh $x$: diện tích bề mặt $S$ theo $x$.\n- (f) Hình trụ tròn đứng thể tích $25\\text{ in}^3$: bán kính $r$ theo chiều cao $h$.",
       "hint": "Viết phương trình ràng buộc (chu vi, thể tích, diện tích), rút biến phụ theo biến chính, thay vào đại lượng cần tìm rồi đặt điều kiện tất cả kích thước hình học phải **dương nghiêm ngặt** ($> 0$).",
-      "solution": "- (a) Gọi cạnh còn lại là $y$. Ta có $2(x + y) = 20 \\implies y = 10 - x$. Do $x > 0$ và $y > 0$:\n\n$$A(x) = x(10 - x) = 10x - x^2, \\quad D = (0, 10)$$\n\n- (b) Từ $xy = 16 \\implies y = \\frac{16}{x}$ ($x > 0$):\n\n$$P(x) = 2\\left(x + \\frac{16}{x}\\right), \\quad D = (0, +\\infty)$$\n\n- (c) Chiều cao tam giác đều cạnh $x$ là $\\frac{\\sqrt{3}}{2}x$:\n\n$$A(x) = \\frac{1}{2} \\cdot x \\cdot \\frac{\\sqrt{3}}{2}x = \\frac{\\sqrt{3}}{4}x^2, \\quad D = (0, +\\infty)$$\n\n- (d) Chiều dài $l = 2w$, thể tích $V = l \\cdot w \\cdot h = 2w^2 h = 8$:\n\n$$h(w) = \\frac{4}{w^2}, \\quad D = (0, +\\infty)$$\n\n- (e) Thể tích $x^2 h = 2 \\implies h = \\frac{2}{x^2}$. Diện tích gồm 1 đáy vuông và 4 mặt bên:\n\n$$S(x) = x^2 + 4xh = x^2 + \\frac{8}{x}, \\quad D = (0, +\\infty)$$\n\n- (f) Thể tích $\\pi r^2 h = 25 \\implies r^2 = \\frac{25}{\\pi h}$:\n\n$$r(h) = \\sqrt{\\frac{25}{\\pi h}} = \\frac{5}{\\sqrt{\\pi h}}, \\quad D = (0, +\\infty)$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$A(x)=10x-x^2$, $0<x<10$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$P(x)=2x+32/x$, $x>0$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$A(x)=\\sqrt3\\,x^2/4$, $x>0$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$h(w)=4/w^2$, $w>0$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$S(x)=x^2+8/x$, $x>0$."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$r(h)=5/\\sqrt{\\pi h}$, $h>0$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -396,37 +1060,109 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Hình chữ nhật chu vi $20\\text{ m}$: diện tích $A$ theo độ dài một cạnh $x$.",
-          "solution": "Gọi cạnh còn lại là $y$. Ta có $2(x + y) = 20 \\implies y = 10 - x$. Do $x > 0$ và $y > 0$:\n\n$$A(x) = x(10 - x) = 10x - x^2, \\quad D = (0, 10)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khử cạnh còn lại",
+                "content": "Gọi cạnh kia là $y$. Chu vi gồm hai cạnh mỗi loại nên $2x+2y=20$. Chia cho $2$ rồi trừ $x$ cho $y=10-x$. Diện tích bằng tích hai cạnh."
+              },
+              {
+                "stepTitle": "Kiểm tra kích thước dương",
+                "content": "Gọi cạnh còn lại là $y$. Ta có $2(x + y) = 20 \\implies y = 10 - x$. Do $x > 0$ và $y > 0$:\n\n$$A(x) = x(10 - x) = 10x - x^2, \\quad D = (0, 10)$$"
+              }
+            ],
+            "finalAnswer": "$A(x)=10x-x^2$, $0<x<10$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Hình chữ nhật diện tích $16\\text{ m}^2$: chu vi $P$ theo độ dài một cạnh $x$.",
-          "solution": "Từ $xy = 16 \\implies y = \\frac{16}{x}$ ($x > 0$):\n\n$$P(x) = 2\\left(x + \\frac{16}{x}\\right), \\quad D = (0, +\\infty)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khử cạnh còn lại",
+                "content": "Gọi chiều còn lại là $y$. Diện tích cố định nên $xy=16$. Vì $x$ là độ dài dương, chia hai vế cho $x$ được $y=16/x>0$. Mỗi cạnh xuất hiện hai lần trong chu vi."
+              },
+              {
+                "stepTitle": "Lập chu vi theo x",
+                "content": "Từ $xy = 16 \\implies y = \\frac{16}{x}$ ($x > 0$):\n\n$$P(x) = 2\\left(x + \\frac{16}{x}\\right), \\quad D = (0, +\\infty)$$"
+              }
+            ],
+            "finalAnswer": "$P(x)=2x+32/x$, $x>0$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Tam giác đều: diện tích $A$ theo độ dài cạnh $x$.",
-          "solution": "Chiều cao tam giác đều cạnh $x$ là $\\frac{\\sqrt{3}}{2}x$:\n\n$$A(x) = \\frac{1}{2} \\cdot x \\cdot \\frac{\\sqrt{3}}{2}x = \\frac{\\sqrt{3}}{4}x^2, \\quad D = (0, +\\infty)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm chiều cao",
+                "content": "Đường cao của tam giác đều chia đáy thành hai đoạn bằng $x/2$. Theo Pythagore, $h^2=x^2-(x/2)^2=3x^2/4$. Lấy nghiệm dương được $h=x\\sqrt3/2$."
+              },
+              {
+                "stepTitle": "Tính nửa tích đáy và chiều cao",
+                "content": "Chiều cao tam giác đều cạnh $x$ là $\\frac{\\sqrt{3}}{2}x$:\n\n$$A(x) = \\frac{1}{2} \\cdot x \\cdot \\frac{\\sqrt{3}}{2}x = \\frac{\\sqrt{3}}{4}x^2, \\quad D = (0, +\\infty)$$"
+              }
+            ],
+            "finalAnswer": "$A(x)=\\sqrt3\\,x^2/4$, $x>0$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Hộp chữ nhật kín thể tích $8\\text{ ft}^3$, chiều dài gấp đôi chiều rộng $w$: chiều cao $h$ theo $w$.",
-          "solution": "Chiều dài $l = 2w$, thể tích $V = l \\cdot w \\cdot h = 2w^2 h = 8$:\n\n$$h(w) = \\frac{4}{w^2}, \\quad D = (0, +\\infty)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính diện tích đáy",
+                "content": "Chiều rộng $w$ cho chiều dài $2w$, nên đáy có diện tích $w\\cdot2w=2w^2$. Thể tích bằng diện tích đáy nhân chiều cao, vì vậy phải chia $8$ cho $2w^2$."
+              },
+              {
+                "stepTitle": "Giải theo chiều cao",
+                "content": "Chiều dài $l = 2w$, thể tích $V = l \\cdot w \\cdot h = 2w^2 h = 8$:\n\n$$h(w) = \\frac{4}{w^2}, \\quad D = (0, +\\infty)$$"
+              }
+            ],
+            "finalAnswer": "$h(w)=4/w^2$, $w>0$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "Hộp chữ nhật hở (không nắp) thể tích $2\\text{ m}^3$, đáy vuông cạnh $x$: diện tích bề mặt $S$ theo $x$.",
-          "solution": "Thể tích $x^2 h = 2 \\implies h = \\frac{2}{x^2}$. Diện tích gồm 1 đáy vuông và 4 mặt bên:\n\n$$S(x) = x^2 + 4xh = x^2 + \\frac{8}{x}, \\quad D = (0, +\\infty)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm chiều cao từ thể tích",
+                "content": "Vì đáy vuông cạnh $x$, $x^2h=2$ nên $h=2/x^2$. Hộp hở chỉ có một đáy. Mỗi mặt bên có diện tích $xh=x(2/x^2)=2/x$."
+              },
+              {
+                "stepTitle": "Cộng các diện tích",
+                "content": "Thể tích $x^2 h = 2 \\implies h = \\frac{2}{x^2}$. Diện tích gồm 1 đáy vuông và 4 mặt bên:\n\n$$S(x) = x^2 + 4xh = x^2 + \\frac{8}{x}, \\quad D = (0, +\\infty)$$"
+              }
+            ],
+            "finalAnswer": "$S(x)=x^2+8/x$, $x>0$."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "Hình trụ tròn đứng thể tích $25\\text{ in}^3$: bán kính $r$ theo chiều cao $h$.",
-          "solution": "Thể tích $\\pi r^2 h = 25 \\implies r^2 = \\frac{25}{\\pi h}$:\n\n$$r(h) = \\sqrt{\\frac{25}{\\pi h}} = \\frac{5}{\\sqrt{\\pi h}}, \\quad D = (0, +\\infty)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Cô lập bình phương bán kính",
+                "content": "Diện tích đáy tròn là $\\pi r^2$. Từ $\\pi r^2h=25$ và $h>0$ suy ra $r^2=25/(\\pi h)$. Chỉ lấy nghiệm dương vì bán kính là độ dài."
+              },
+              {
+                "stepTitle": "Lấy căn và rút gọn",
+                "content": "Thể tích $\\pi r^2 h = 25 \\implies r^2 = \\frac{25}{\\pi h}$:\n\n$$r(h) = \\sqrt{\\frac{25}{\\pi h}} = \\frac{5}{\\sqrt{\\pi h}}, \\quad D = (0, +\\infty)$$"
+              }
+            ],
+            "finalAnswer": "$r(h)=5/\\sqrt{\\pi h}$, $h>0$."
+          }
         }
       ]
     },
@@ -437,7 +1173,27 @@
       "title": "Câu 9: Tìm công thức hàm số từ mô tả đường cong",
       "problem": "Tìm công thức và miền xác định cho hàm số có đồ thị là:\n\n- (a) Đoạn thẳng nối hai điểm $(1, -3)$ và $(5, 7)$.\n- (b) Đoạn thẳng nối hai điểm $(-5, 10)$ và $(7, -10)$.\n- (c) Nửa dưới của parabol $x + (y - 1)^2 = 0$.\n- (d) Nửa trên của đường tròn $x^2 + (y - 2)^2 = 4$.",
       "hint": "Với đoạn thẳng, dùng công thức hệ số góc $m = \\frac{y_2 - y_1}{x_2 - x_1}$ và giới hạn $x$ giữa hai đầu mút. Với parabol/đường tròn, giải $y$ và chọn đúng dấu trước căn ($+$ cho nửa trên, $-$ cho nửa dưới).",
-      "solution": "- (a) $m = \\frac{7 - (-3)}{5 - 1} = \\frac{5}{2}$. Phương trình: $y + 3 = \\frac{5}{2}(x - 1) \\implies f(x) = \\frac{5}{2}x - \\frac{11}{2}$, với $1 \\le x \\le 5$.\n- (b) $m = \\frac{-10 - 10}{7 - (-5)} = -\\frac{5}{3}$. Phương trình: $y - 10 = -\\frac{5}{3}(x + 5) \\implies f(x) = -\\frac{5}{3}x + \\frac{5}{3}$, với $-5 \\le x \\le 7$.\n- (c) $(y - 1)^2 = -x$ đòi hỏi $x \\le 0$. Do lấy nửa dưới ($y \\le 1$), chọn dấu trừ:\n\n$$f(x) = 1 - \\sqrt{-x}, \\quad x \\le 0$$\n\n- (d) $(y - 2)^2 = 4 - x^2$ đòi hỏi $|x| \\le 2$. Do lấy nửa trên ($y \\ge 2$), chọn dấu cộng:\n\n$$f(x) = 2 + \\sqrt{4 - x^2}, \\quad -2 \\le x \\le 2$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f(x)=(5x-11)/2$, $1\\le x\\le5$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$f(x)=(5-5x)/3$, $-5\\le x\\le7$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$f(x)=1-\\sqrt{-x}$, $x\\le0$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$f(x)=2+\\sqrt{4-x^2}$, $-2\\le x\\le2$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -453,25 +1209,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Đoạn thẳng nối hai điểm $(1, -3)$ và $(5, 7)$.",
-          "solution": "$m = \\frac{7 - (-3)}{5 - 1} = \\frac{5}{2}$. Phương trình: $y + 3 = \\frac{5}{2}(x - 1) \\implies f(x) = \\frac{5}{2}x - \\frac{11}{2}$, với $1 \\le x \\le 5$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính hệ số góc",
+                "content": "Độ tăng tung độ $7-(-3)=10$ ứng với độ tăng hoành độ $5-1=4$. Vậy $m=10/4=5/2$. Dùng điểm đầu trong $y-y_1=m(x-x_1)$ và chỉ giữ phần giữa hai hoành độ."
+              },
+              {
+                "stepTitle": "Lập phương trình đoạn thẳng",
+                "content": "$m = \\frac{7 - (-3)}{5 - 1} = \\frac{5}{2}$. Phương trình: $y + 3 = \\frac{5}{2}(x - 1) \\implies f(x) = \\frac{5}{2}x - \\frac{11}{2}$, với $1 \\le x \\le 5$."
+              }
+            ],
+            "finalAnswer": "$f(x)=(5x-11)/2$, $1\\le x\\le5$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Đoạn thẳng nối hai điểm $(-5, 10)$ và $(7, -10)$.",
-          "solution": "$m = \\frac{-10 - 10}{7 - (-5)} = -\\frac{5}{3}$. Phương trình: $y - 10 = -\\frac{5}{3}(x + 5) \\implies f(x) = -\\frac{5}{3}x + \\frac{5}{3}$, với $-5 \\le x \\le 7$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính độ dốc",
+                "content": "Khi đi từ trái sang phải, tung độ giảm $20$ còn hoành độ tăng $12$, nên $m=-20/12=-5/3$. Với điểm $(-5,10)$, ta có $x-x_1=x+5$ và $y-y_1=y-10$."
+              },
+              {
+                "stepTitle": "Khai triển và giới hạn miền",
+                "content": "$m = \\frac{-10 - 10}{7 - (-5)} = -\\frac{5}{3}$. Phương trình: $y - 10 = -\\frac{5}{3}(x + 5) \\implies f(x) = -\\frac{5}{3}x + \\frac{5}{3}$, với $-5 \\le x \\le 7$."
+              }
+            ],
+            "finalAnswer": "$f(x)=(5-5x)/3$, $-5\\le x\\le7$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Nửa dưới của parabol $x + (y - 1)^2 = 0$.",
-          "solution": "$(y - 1)^2 = -x$ đòi hỏi $x \\le 0$. Do lấy nửa dưới ($y \\le 1$), chọn dấu trừ:\n\n$$f(x) = 1 - \\sqrt{-x}, \\quad x \\le 0$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Cô lập bình phương",
+                "content": "Chuyển $x$ sang phải cho $(y-1)^2=-x$. Cần $-x\\ge0$, tức $x\\le0$. Hai nhánh đối xứng qua $y=1$ nên nhánh dưới phải có $y-1\\le0$."
+              },
+              {
+                "stepTitle": "Chọn dấu khi lấy căn",
+                "content": "$(y - 1)^2 = -x$ đòi hỏi $x \\le 0$. Do lấy nửa dưới ($y \\le 1$), chọn dấu trừ:\n\n$$f(x) = 1 - \\sqrt{-x}, \\quad x \\le 0$$"
+              }
+            ],
+            "finalAnswer": "$f(x)=1-\\sqrt{-x}$, $x\\le0$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Nửa trên của đường tròn $x^2 + (y - 2)^2 = 4$.",
-          "solution": "$(y - 2)^2 = 4 - x^2$ đòi hỏi $|x| \\le 2$. Do lấy nửa trên ($y \\ge 2$), chọn dấu cộng:\n\n$$f(x) = 2 + \\sqrt{4 - x^2}, \\quad -2 \\le x \\le 2$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định tâm và bán kính",
+                "content": "Từ $x^2+(y-2)^2=2^2$ có tâm $(0,2)$ và bán kính $2$. Khi cô lập $(y-2)^2=4-x^2$, điều kiện có căn thực là $x^2\\le4$. Nhánh trên có $y-2\\ge0$."
+              },
+              {
+                "stepTitle": "Chọn nghiệm không âm của hiệu",
+                "content": "$(y - 2)^2 = 4 - x^2$ đòi hỏi $|x| \\le 2$. Do lấy nửa trên ($y \\ge 2$), chọn dấu cộng:\n\n$$f(x) = 2 + \\sqrt{4 - x^2}, \\quad -2 \\le x \\le 2$$"
+              }
+            ],
+            "finalAnswer": "$f(x)=2+\\sqrt{4-x^2}$, $-2\\le x\\le2$."
+          }
         }
       ]
     },
@@ -482,7 +1286,35 @@
       "title": "Câu 10: Xét tính chẵn, lẻ của 6 hàm số",
       "problem": "Xác định xem mỗi hàm số $f$ sau là hàm chẵn, hàm lẻ hay không chẵn không lẻ:\n\n- (a) $f(x) = \\dfrac{x}{x^2 + 1}$\n- (b) $f(x) = \\dfrac{x^2}{x^4 + 1}$\n- (c) $f(x) = \\dfrac{x}{x + 1}$\n- (d) $f(x) = x|x|$\n- (e) $f(x) = 1 + 3x^2 - x^4$\n- (f) $f(x) = 1 + 3x^3 - x^5$",
       "hint": "Đầu tiên kiểm tra miền xác định có đối xứng qua gốc $0$ không. Sau đó thay $x$ bởi $-x$ rồi so sánh $f(-x)$ với $f(x)$ (chẵn) và $-f(x)$ (lẻ).",
-      "solution": "- (a) Miền $\\mathbb{R}$. $f(-x) = \\frac{-x}{(-x)^2 + 1} = -f(x)$ ⇒ **Hàm lẻ**.\n- (b) Miền $\\mathbb{R}$. $f(-x) = \\frac{(-x)^2}{(-x)^4 + 1} = f(x)$ ⇒ **Hàm chẵn**.\n- (c) Miền $\\mathbb{R} \\setminus \\{-1\\}$ **không đối xứng** (chứa $1$ nhưng không chứa $-1$) ⇒ **Không chẵn, không lẻ**.\n- (d) Miền $\\mathbb{R}$. $f(-x) = (-x)|-x| = -x|x| = -f(x)$ ⇒ **Hàm lẻ**.\n- (e) Miền $\\mathbb{R}$. $f(-x) = 1 + 3(-x)^2 - (-x)^4 = f(x)$ ⇒ **Hàm chẵn**.\n- (f) Miền $\\mathbb{R}$. $f(1) = 3$, $f(-1) = 1 - 3 + 1 = -1$ ($f(-1) \\ne f(1)$ và $f(-1) \\ne -f(1)$) ⇒ **Không chẵn, không lẻ**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Hàm lẻ."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Hàm chẵn."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Không chẵn, không lẻ."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Hàm lẻ."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "Hàm chẵn."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "Không chẵn, không lẻ."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -497,37 +1329,109 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\dfrac{x}{x^2 + 1}$",
-          "solution": "Miền $\\mathbb{R}$. $f(-x) = \\frac{-x}{(-x)^2 + 1} = -f(x)$ ⇒ **Hàm lẻ**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra đối xứng",
+                "content": "Mẫu $x^2+1\\ge1$ nên cả $x$ lẫn $-x$ luôn hợp lệ. Khi đổi dấu đầu vào, tử đổi dấu còn mẫu chỉ chứa bình phương nên giữ nguyên."
+              },
+              {
+                "stepTitle": "So sánh với hàm ban đầu",
+                "content": "Miền $\\mathbb{R}$. $f(-x) = \\frac{-x}{(-x)^2 + 1} = -f(x)$ ⇒ **Hàm lẻ**."
+              }
+            ],
+            "finalAnswer": "Hàm lẻ."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\dfrac{x^2}{x^4 + 1}$",
-          "solution": "Miền $\\mathbb{R}$. $f(-x) = \\frac{(-x)^2}{(-x)^4 + 1} = f(x)$ ⇒ **Hàm chẵn**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra miền và số mũ",
+                "content": "Mẫu $x^4+1$ dương trên toàn trục. Cả $2$ và $4$ đều chẵn nên $(-x)^2=x^2$ và $(-x)^4=x^4$. Cả tử lẫn mẫu đều không đổi."
+              },
+              {
+                "stepTitle": "Thay đầu vào đối nhau",
+                "content": "Miền $\\mathbb{R}$. $f(-x) = \\frac{(-x)^2}{(-x)^4 + 1} = f(x)$ ⇒ **Hàm chẵn**."
+              }
+            ],
+            "finalAnswer": "Hàm chẵn."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$f(x) = \\dfrac{x}{x + 1}$",
-          "solution": "Miền $\\mathbb{R} \\setminus \\{-1\\}$ **không đối xứng** (chứa $1$ nhưng không chứa $-1$) ⇒ **Không chẵn, không lẻ**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra miền trước",
+                "content": "Điều kiện $x+1\\ne0$ loại $-1$ nhưng giữ $1$. Tính chẵn hay lẻ đều đòi hỏi mỗi đầu vào thuộc miền phải đi kèm với đầu vào đối của nó."
+              },
+              {
+                "stepTitle": "Đối chiếu điều kiện cần",
+                "content": "Miền $\\mathbb{R} \\setminus \\{-1\\}$ **không đối xứng** (chứa $1$ nhưng không chứa $-1$) ⇒ **Không chẵn, không lẻ**."
+              }
+            ],
+            "finalAnswer": "Không chẵn, không lẻ."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$f(x) = x|x|$",
-          "solution": "Miền $\\mathbb{R}$. $f(-x) = (-x)|-x| = -x|x| = -f(x)$ ⇒ **Hàm lẻ**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét từng thừa số",
+                "content": "Biểu thức xác định với mọi $x$. Vì $x$ và $-x$ có cùng khoảng cách tới gốc nên $|-x|=|x|$. Chỉ thừa số ngoài dấu giá trị tuyệt đối đổi dấu."
+              },
+              {
+                "stepTitle": "Thế và so sánh",
+                "content": "Miền $\\mathbb{R}$. $f(-x) = (-x)|-x| = -x|x| = -f(x)$ ⇒ **Hàm lẻ**."
+              }
+            ],
+            "finalAnswer": "Hàm lẻ."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$f(x) = 1 + 3x^2 - x^4$",
-          "solution": "Miền $\\mathbb{R}$. $f(-x) = 1 + 3(-x)^2 - (-x)^4 = f(x)$ ⇒ **Hàm chẵn**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét số mũ",
+                "content": "Đa thức xác định trên toàn trục. Hằng số $1$ giữ nguyên và hai lũy thừa bậc chẵn đều không đổi khi thay $x$ bằng $-x$, kể cả hạng có hệ số âm."
+              },
+              {
+                "stepTitle": "Tính tại đầu vào đối",
+                "content": "Miền $\\mathbb{R}$. $f(-x) = 1 + 3(-x)^2 - (-x)^4 = f(x)$ ⇒ **Hàm chẵn**."
+              }
+            ],
+            "finalAnswer": "Hàm chẵn."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$f(x) = 1 + 3x^3 - x^5$",
-          "solution": "Miền $\\mathbb{R}$. $f(1) = 3$, $f(-1) = 1 - 3 + 1 = -1$ ($f(-1) \\ne f(1)$ và $f(-1) \\ne -f(1)$) ⇒ **Không chẵn, không lẻ**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm phản ví dụ",
+                "content": "Hàm lẻ phải thỏa $f(0)=0$, nhưng ở đây $f(0)=1$. Để loại tính chẵn, chỉ cần một cặp đầu vào đối nhau có giá trị khác nhau. Chọn $1$ và $-1$ để tính lũy thừa dễ nhất."
+              },
+              {
+                "stepTitle": "So sánh hai giá trị",
+                "content": "Miền $\\mathbb{R}$. $f(1) = 3$, $f(-1) = 1 - 3 + 1 = -1$ ($f(-1) \\ne f(1)$ và $f(-1) \\ne -f(1)$) ⇒ **Không chẵn, không lẻ**."
+              }
+            ],
+            "finalAnswer": "Không chẵn, không lẻ."
+          }
         }
       ]
     },
@@ -538,7 +1442,23 @@
       "title": "Câu 11: Chứng minh tính chẵn, lẻ của tổng f + g",
       "problem": "Giả sử $f$ và $g$ có cùng miền xác định đối xứng qua gốc tọa độ. Hãy chứng minh hoặc bác bỏ:\n\n- Nếu $f$ và $g$ đều chẵn thì $f + g$ chẵn.\n- Nếu $f$ và $g$ đều lẻ thì $f + g$ lẻ.\n- Nếu $f$ chẵn còn $g$ lẻ thì $f + g$ có tính chẵn/lẻ gì?",
       "hint": "Đặt $h(x) = f(x) + g(x)$, tính $h(-x) = f(-x) + g(-x)$ rồi dùng giả thiết. Đừng quên xét trường hợp ngoại lệ hàm không $f \\equiv 0$ hoặc $g \\equiv 0$.",
-      "solution": "1. **Cả hai đều chẵn:** $h(-x) = f(-x) + g(-x) = f(x) + g(x) = h(x)$ ⇒ $f + g$ luôn **chẵn**.\n2. **Cả hai đều lẻ:** $h(-x) = f(-x) + g(-x) = -f(x) - g(x) = -h(x)$ ⇒ $f + g$ luôn **lẻ**.\n3. **Một chẵn ($f$), một lẻ ($g$):** $h(-x) = f(x) - g(x)$. Nếu $f \\not\\equiv 0$ và $g \\not\\equiv 0$, ta không thể có đồng thời $h(-x) = h(x)$ (đòi hỏi $g \\equiv 0$) hay $h(-x) = -h(x)$ (đòi hỏi $f \\equiv 0$) ⇒ **Không chẵn, không lẻ** (ví dụ $f(x) = x^2$, $g(x) = x$, $x^2 + x$ không chẵn không lẻ).\n   - *Ngoại lệ:* Nếu $f \\equiv 0$ thì $f+g = g$ (lẻ); nếu $g \\equiv 0$ thì $f+g = f$ (chẵn); nếu cả hai bằng $0$ thì vừa chẵn vừa lẻ.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xét hai hàm chẵn",
+            "content": "Đặt $s=f+g$. Miền đối xứng cho phép xét $s(-x)$. Nếu cả hai chẵn, $s(-x)=f(x)+g(x)=s(x)$."
+          },
+          {
+            "stepTitle": "Xét hai hàm lẻ",
+            "content": "Khi cả hai lẻ, $s(-x)=-f(x)-g(x)=-(f(x)+g(x))=-s(x)$."
+          },
+          {
+            "stepTitle": "Xét một chẵn một lẻ",
+            "content": "Nếu $f$ chẵn và $g$ lẻ thì $s(-x)=f(x)-g(x)$. Muốn $s(-x)=s(x)$ cần $2g(x)=0$ với mọi $x$. Muốn $s(-x)=-s(x)$ cần $2f(x)=0$ với mọi $x$. Các điều kiện này cũng đủ."
+          }
+        ],
+        "finalAnswer": "Chẵn cộng chẵn cho hàm chẵn, lẻ cộng lẻ cho hàm lẻ. Trường hợp hỗn hợp thường không chẵn, không lẻ, trừ khi ít nhất một hàm đồng nhất bằng không."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -556,7 +1476,23 @@
       "title": "Câu 12: Chứng minh tính chẵn, lẻ của tích fg",
       "problem": "Nếu $f$ và $g$ có cùng miền đối xứng qua gốc tọa độ, hãy xác định và chứng minh tính chẵn/lẻ của tích $p(x) = f(x)g(x)$ trong ba trường hợp: (1) cả hai chẵn, (2) cả hai lẻ, (3) $f$ chẵn và $g$ lẻ.",
       "hint": "Xét $p(-x) = f(-x)g(-x)$ tương tự quy tắc nhân dấu: $(+)(+) = (+)$, $(-)(-) = (+)$, $(+)(-) = (-)$.",
-      "solution": "1. **Cả hai chẵn:** $p(-x) = f(-x)g(-x) = f(x)g(x) = p(x)$ ⇒ $fg$ **chẵn**.\n2. **Cả hai lẻ:** $p(-x) = f(-x)g(-x) = (-f(x))(-g(x)) = f(x)g(x) = p(x)$ ⇒ $fg$ **chẵn** (không phải lẻ!).\n3. **$f$ chẵn, $g$ lẻ:** $p(-x) = f(-x)g(-x) = f(x)(-g(x)) = -f(x)g(x) = -p(x)$ ⇒ $fg$ **lẻ**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xét tích hai hàm chẵn",
+            "content": "Đặt $p=fg$. Trên miền đối xứng, nếu $f,g$ chẵn thì $p(-x)=f(-x)g(-x)=f(x)g(x)=p(x)$."
+          },
+          {
+            "stepTitle": "Xét tích hai hàm lẻ",
+            "content": "Mỗi thừa số đổi dấu nên $p(-x)=[-f(x)][-g(x)]=p(x)$. Hai dấu âm triệt tiêu nhau."
+          },
+          {
+            "stepTitle": "Xét tích một chẵn một lẻ",
+            "content": "Chỉ $g$ đổi dấu nên $p(-x)=f(x)[-g(x)]=-p(x)$."
+          }
+        ],
+        "finalAnswer": "Theo thứ tự ba trường hợp, tích là hàm chẵn, hàm chẵn và hàm lẻ."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -574,7 +1510,59 @@
       "title": "Câu 13: Phân loại 12 hàm số sơ cấp",
       "problem": "Phân loại mỗi hàm số sau vào nhóm phù hợp (lũy thừa, căn, đa thức kèm bậc, hữu tỉ, đại số, lượng giác, mũ, logarit):\n\n- (a) $f(x) = x^3 + 3x^2$\n- (b) $g(t) = \\cos^2 t - \\sin t$\n- (c) $r(t) = t^{\\sqrt{3}}$\n- (d) $v(t) = 8^t$\n- (e) $y = \\dfrac{\\sqrt{x}}{x^2 + 1}$\n- (f) $g(u) = \\log_{10} u$\n- (g) $f(t) = \\dfrac{3t^2 + 2}{t}$\n- (h) $h(r) = 2.3^r$\n- (i) $s(t) = \\sqrt{t + 4}$\n- (j) $y = x^4 + 5$\n- (k) $g(x) = \\sqrt[3]{x}$\n- (l) $y = \\dfrac{1}{x^2}$",
       "hint": "Phân biệt kỹ $x^a$ (biến ở cơ số ⇒ hàm lũy thừa) và $a^x$ (biến ở số mũ ⇒ hàm mũ). Nhớ quan hệ bao hàm: đa thức $\\subset$ hữu tỉ $\\subset$ đại số.",
-      "solution": "- (a) **Đa thức bậc 3** (cũng là hàm hữu tỉ, đại số).\n- (b) **Hàm lượng giác**.\n- (c) **Hàm lũy thừa** (số mũ thực $\\sqrt{3}$).\n- (d) **Hàm mũ** (cơ số $8$).\n- (e) **Hàm đại số** (không phải hữu tỉ vì chứa $\\sqrt{x}$).\n- (f) **Hàm logarit** (cơ số $10$).\n- (g) **Hàm hữu tỉ** (tỉ số hai đa thức, cũng là đại số).\n- (h) **Hàm mũ** (cơ số $2.3$).\n- (i) **Hàm đại số** (dạng căn của đa thức bậc 1).\n- (j) **Đa thức bậc 4** (cũng là hàm hữu tỉ, đại số).\n- (k) **Hàm căn** (đồng thời là hàm lũy thừa $x^{1/3}$ và hàm đại số).\n- (l) **Hàm hữu tỉ** (đồng thời là hàm lũy thừa $x^{-2}$ và hàm đại số).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Đa thức bậc ba."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Hàm lượng giác."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Hàm lũy thừa."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Hàm mũ cơ số $8$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "Hàm đại số chứa căn."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "Hàm logarit cơ số $10$."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "Hàm hữu tỉ."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "Hàm mũ cơ số $2.3$."
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "Hàm căn bậc hai, thuộc nhóm hàm đại số."
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "Đa thức bậc bốn."
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "Hàm căn bậc ba, đồng thời là hàm lũy thừa và hàm đại số."
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "Hàm hữu tỉ, đồng thời là hàm lũy thừa $x^{-2}$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -589,73 +1577,217 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = x^3 + 3x^2$",
-          "solution": "**Đa thức bậc 3** (cũng là hàm hữu tỉ, đại số)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Nhận diện đa thức",
+                "content": "Cả hai số mũ $3,2$ là số nguyên không âm. Biểu thức chỉ gồm tổng các lũy thừa đó nhân với hệ số hằng."
+              },
+              {
+                "stepTitle": "Xác định bậc",
+                "content": "Hạng có số mũ cao nhất là $x^3$ với hệ số $1\\ne0$, nên bậc bằng $3$."
+              }
+            ],
+            "finalAnswer": "Đa thức bậc ba."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$g(t) = \\cos^2 t - \\sin t$",
-          "solution": "**Hàm lượng giác**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định các hàm thành phần",
+                "content": "Viết $\\cos^2 t=(\\cos t)^2$. Biến $t$ là đối số của cả cos và sin."
+              },
+              {
+                "stepTitle": "Phân loại phép kết hợp",
+                "content": "Bình phương cos rồi trừ sin là tổ hợp các hàm lượng giác. Số mũ $2$ tác động lên $\\cos t$ nên không phải bậc đa thức theo $t$."
+              }
+            ],
+            "finalAnswer": "Hàm lượng giác."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$r(t) = t^{\\sqrt{3}}$",
-          "solution": "**Hàm lũy thừa** (số mũ thực $\\sqrt{3}$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định vị trí biến",
+                "content": "Trong $t^{\\sqrt3}$, cơ số $t$ thay đổi còn số mũ $\\sqrt3$ cố định."
+              },
+              {
+                "stepTitle": "Đối chiếu dạng chuẩn",
+                "content": "Đây là dạng $t^\\alpha$ với $\\alpha$ hằng. Vì $\\sqrt3$ vô tỉ nên không phải số mũ nguyên không âm của đa thức."
+              }
+            ],
+            "finalAnswer": "Hàm lũy thừa."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$v(t) = 8^t$",
-          "solution": "**Hàm mũ** (cơ số $8$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định cơ số",
+                "content": "Cơ số $8$ cố định, dương và khác $1$. Biến $t$ nằm ở số mũ."
+              },
+              {
+                "stepTitle": "Đối chiếu dạng chuẩn",
+                "content": "Dạng $a^t$ với $a=8$ là hàm mũ. Khi tăng $t$ một đơn vị, giá trị được nhân với $8$."
+              }
+            ],
+            "finalAnswer": "Hàm mũ cơ số $8$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$y = \\dfrac{\\sqrt{x}}{x^2 + 1}$",
-          "solution": "**Hàm đại số** (không phải hữu tỉ vì chứa $\\sqrt{x}$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét căn và mẫu",
+                "content": "Tử $\\sqrt x$ yêu cầu $x\\ge0$, còn mẫu $x^2+1$ luôn dương. Biểu thức được tạo từ các phép đại số và lấy căn."
+              },
+              {
+                "stepTitle": "Tìm quan hệ đa thức",
+                "content": "Nhân với mẫu rồi bình phương được $(x^2+1)^2y^2=x$, một phương trình đa thức theo $x,y$. Vì vậy đây là hàm đại số."
+              }
+            ],
+            "finalAnswer": "Hàm đại số chứa căn."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$g(u) = \\log_{10} u$",
-          "solution": "**Hàm logarit** (cơ số $10$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đổi sang dạng mũ",
+                "content": "Với $u>0$, đặt $y=\\log_{10}u$ nghĩa là $10^y=u$."
+              },
+              {
+                "stepTitle": "Nhận diện hàm ngược",
+                "content": "Đầu ra là số mũ cần đặt lên cơ số $10$ để thu được đầu vào. Đây là hàm ngược của hàm mũ cơ số $10$."
+              }
+            ],
+            "finalAnswer": "Hàm logarit cơ số $10$."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$f(t) = \\dfrac{3t^2 + 2}{t}$",
-          "solution": "**Hàm hữu tỉ** (tỉ số hai đa thức, cũng là đại số)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra tử và mẫu",
+                "content": "Tử $3t^2+2$ là đa thức bậc hai, mẫu $t$ là đa thức bậc một. Cần $t\\ne0$."
+              },
+              {
+                "stepTitle": "Đối chiếu định nghĩa",
+                "content": "Thương hai đa thức là hàm hữu tỉ. Chia từng hạng được $3t+2/t$, vẫn còn thừa số nghịch đảo."
+              }
+            ],
+            "finalAnswer": "Hàm hữu tỉ."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$h(r) = 2.3^r$",
-          "solution": "**Hàm mũ** (cơ số $2.3$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định vai trò của r",
+                "content": "Trong $(2.3)^r$, cơ số là số thập phân cố định $2.3$ còn biến ở số mũ."
+              },
+              {
+                "stepTitle": "Kiểm tra dạng chuẩn",
+                "content": "Vì $2.3>1$, đây là hàm $a^r$ tăng theo $r$. Mỗi khi $r$ tăng một đơn vị, đầu ra được nhân với $2.3$."
+              }
+            ],
+            "finalAnswer": "Hàm mũ cơ số $2.3$."
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$s(t) = \\sqrt{t + 4}$",
-          "solution": "**Hàm đại số** (dạng căn của đa thức bậc 1)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét biểu thức trong căn",
+                "content": "Căn bậc hai áp dụng cho đa thức $t+4$. Để có giá trị thực phải có $t\\ge-4$."
+              },
+              {
+                "stepTitle": "Liên hệ dạng đại số",
+                "content": "Đặt $y=\\sqrt{t+4}$ thì $y\\ge0$ và $y^2-t-4=0$. Đây cũng là đồ thị căn bậc hai dịch trái bốn đơn vị."
+              }
+            ],
+            "finalAnswer": "Hàm căn bậc hai, thuộc nhóm hàm đại số."
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$y = x^4 + 5$",
-          "solution": "**Đa thức bậc 4** (cũng là hàm hữu tỉ, đại số)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét các hạng",
+                "content": "Viết $5=5x^0$ theo quy ước hạng hằng của đa thức. Các số mũ xuất hiện là $4$ và $0$, đều nguyên không âm."
+              },
+              {
+                "stepTitle": "Xác định bậc",
+                "content": "Hệ số của $x^4$ bằng $1$ khác không và không có hạng nào bậc cao hơn. Hạng hằng không làm thay đổi bậc."
+              }
+            ],
+            "finalAnswer": "Đa thức bậc bốn."
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$g(x) = \\sqrt[3]{x}$",
-          "solution": "**Hàm căn** (đồng thời là hàm lũy thừa $x^{1/3}$ và hàm đại số)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Viết bằng số mũ",
+                "content": "Theo định nghĩa căn bậc ba thực, $\\sqrt[3]x=x^{1/3}$, kể cả với $x<0$ khi hiểu theo căn bậc lẻ."
+              },
+              {
+                "stepTitle": "Đối chiếu các nhóm",
+                "content": "Số mũ $1/3$ cố định nên đây là hàm lũy thừa. Quan hệ $y^3=x$ cho thấy nó cũng là hàm đại số."
+              }
+            ],
+            "finalAnswer": "Hàm căn bậc ba, đồng thời là hàm lũy thừa và hàm đại số."
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$y = \\dfrac{1}{x^2}$",
-          "solution": "**Hàm hữu tỉ** (đồng thời là hàm lũy thừa $x^{-2}$ và hàm đại số)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Nhận dạng thương",
+                "content": "Tử $1$ và mẫu $x^2$ đều là đa thức. Mẫu triệt tiêu tại $0$ nên miền xác định loại $0$."
+              },
+              {
+                "stepTitle": "Viết dưới dạng lũy thừa",
+                "content": "Trên miền này $1/x^2=x^{-2}$ có số mũ cố định $-2$. Vì vậy hai cách phân loại đều hợp lệ."
+              }
+            ],
+            "finalAnswer": "Hàm hữu tỉ, đồng thời là hàm lũy thừa $x^{-2}$."
+          }
         }
       ]
     },
@@ -666,7 +1798,19 @@
       "title": "Câu 14: Mô hình tuyến tính nhiệt độ Trái Đất",
       "problem": "Một mô hình tuyến tính biểu diễn nhiệt độ bề mặt trung bình của Trái Đất bởi $T = 0.02t + 8.50$, trong đó $T$ tính bằng $^\\circ\\text{C}$ và $t$ là số năm kể từ năm $1900$.\n\n- (a) Hệ số góc và tung độ gốc biểu thị điều gì?\n- (b) Dự đoán nhiệt độ bề mặt trung bình của Trái Đất vào năm $2100$.",
       "hint": "Hệ số góc của hàm tuyến tính $T = mt + b$ là tốc độ thay đổi trung bình mỗi năm; tung độ gốc ứng với mốc $t = 0$ (năm 1900).",
-      "solution": "- (a) **Hệ số góc $m = 0.02\\ (^\\circ\\text{C/năm})$:** nhiệt độ bề mặt trung bình tăng khoảng $0.02^\\circ\\text{C}$ mỗi năm (tương đương $2^\\circ\\text{C}$ mỗi thế kỷ). **Tung độ gốc $b = 8.50\\ (^\\circ\\text{C})$:** nhiệt độ trung bình ước tính tại năm gốc $1900$ ($t = 0$).\n- (b) Năm $2100$ ứng với $t = 2100 - 1900 = 200$:\n\n$$T(200) = 0.02(200) + 8.50 = 4.00 + 8.50 = 12.50^\\circ\\text{C}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Theo mô hình, mức tăng là $0.02^\\circ\\mathrm C$ mỗi năm, nhiệt độ năm 1900 là $8.50^\\circ\\mathrm C$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$T(200)=12.50^\\circ\\mathrm C$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -681,13 +1825,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Hệ số góc và tung độ gốc biểu thị điều gì?",
-          "solution": "**Hệ số góc $m = 0.02\\ (^\\circ\\text{C/năm})$:** nhiệt độ bề mặt trung bình tăng khoảng $0.02^\\circ\\text{C}$ mỗi năm (tương đương $2^\\circ\\text{C}$ mỗi thế kỷ). **Tung độ gốc $b = 8.50\\ (^\\circ\\text{C})$:** nhiệt độ trung bình ước tính tại năm gốc $1900$ ($t = 0$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đọc hệ số góc",
+                "content": "Khi $t$ tăng một năm, $T(t+1)-T(t)=0.02(t+1)+8.50-(0.02t+8.50)=0.02$. Hệ số góc là mức thay đổi mỗi năm theo mô hình."
+              },
+              {
+                "stepTitle": "Đọc tung độ gốc",
+                "content": "Thay $t=0$ được $T(0)=8.50$. Vì thời gian tính từ 1900, đây là nhiệt độ ước lượng của năm 1900."
+              }
+            ],
+            "finalAnswer": "Theo mô hình, mức tăng là $0.02^\\circ\\mathrm C$ mỗi năm, nhiệt độ năm 1900 là $8.50^\\circ\\mathrm C$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Dự đoán nhiệt độ bề mặt trung bình của Trái Đất vào năm $2100$.",
-          "solution": "Năm $2100$ ứng với $t = 2100 - 1900 = 200$:\n\n$$T(200) = 0.02(200) + 8.50 = 4.00 + 8.50 = 12.50^\\circ\\text{C}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đổi năm thành biến thời gian",
+                "content": "Vì $t$ tính từ 1900, năm 2100 tương ứng với $t=2100-1900=200$."
+              },
+              {
+                "stepTitle": "Thế vào mô hình",
+                "content": "Tính $0.02\\cdot200=4$. Cộng nhiệt độ gốc $8.50$ được $12.50$. Đây là kết quả ngoại suy của mô hình tuyến tính trong đề."
+              }
+            ],
+            "finalAnswer": "$T(200)=12.50^\\circ\\mathrm C$."
+          }
         }
       ]
     },
@@ -698,7 +1866,23 @@
       "title": "Câu 15: Mô hình chi phí sản xuất xưởng đồ gỗ",
       "problem": "Một xưởng gỗ có chi phí sản xuất $2200\\text{ USD}$ cho $100$ chiếc ghế/ngày và $4800\\text{ USD}$ cho $300$ chiếc ghế/ngày. Giả sử quan hệ là tuyến tính:\n\n- (a) Biểu diễn chi phí $C$ theo số ghế $x$.\n- (b) Hệ số góc của đồ thị là gì và biểu thị điều gì?\n- (c) Tung độ gốc $C(0)$ là gì và biểu thị điều gì?",
       "hint": "Lập phương trình đường thẳng đi qua hai điểm $(100, 2200)$ và $(300, 4800)$.",
-      "solution": "- (a) Tính hệ số góc:\n\n$$m = \\frac{4800 - 2200}{300 - 100} = \\frac{2600}{200} = 13$$\n\nPhương trình đường thẳng qua $(100, 2200)$:\n\n$$C(x) = 13(x - 100) + 2200 = 13x + 900 \\quad (x \\ge 0)$$\n\nĐồ thị là tia bắt đầu từ $(0, 900)$, đi qua $(100, 2200)$ và $(300, 4800)$.\n- (b) Hệ số góc $m = 13\\text{ USD/ghế}$ biểu thị **chi phí biến đổi (chi phí biên)**: để sản xuất thêm 1 chiếc ghế cần thêm $13\\text{ USD}$.\n- (c) Tung độ gốc $C(0) = 900\\text{ USD}$ biểu thị **chi phí cố định** hằng ngày (tiền thuê xưởng, khấu hao máy móc...) ngay cả khi không sản xuất chiếc ghế nào.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$C(x)=13x+900$ USD."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Hệ số góc $13$ USD/ghế."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$C(0)=900$ USD là chi phí cố định theo mô hình."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -713,19 +1897,55 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Biểu diễn chi phí $C$ theo số ghế $x$.",
-          "solution": "Tính hệ số góc:\n\n$$m = \\frac{4800 - 2200}{300 - 100} = \\frac{2600}{200} = 13$$\n\nPhương trình đường thẳng qua $(100, 2200)$:\n\n$$C(x) = 13(x - 100) + 2200 = 13x + 900 \\quad (x \\ge 0)$$\n\nĐồ thị là tia bắt đầu từ $(0, 900)$, đi qua $(100, 2200)$ và $(300, 4800)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính chi phí mỗi ghế tăng thêm",
+                "content": "Viết $C(x)=mx+b$ do giả thiết tuyến tính. Lấy hiệu hai giá trị để loại $b$, được $m=(4800-2200)/(300-100)=2600/200=13$."
+              },
+              {
+                "stepTitle": "Tìm khoản cố định",
+                "content": "Thế $x=100$ vào $2200=13\\cdot100+b$ được $b=900$. Kiểm tra $13\\cdot300+900=4800$. Số ghế thực tế là số nguyên không âm."
+              }
+            ],
+            "finalAnswer": "$C(x)=13x+900$ USD."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Hệ số góc của đồ thị là gì và biểu thị điều gì?",
-          "solution": "Hệ số góc $m = 13\\text{ USD/ghế}$ biểu thị **chi phí biến đổi (chi phí biên)**: để sản xuất thêm 1 chiếc ghế cần thêm $13\\text{ USD}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm độ dốc",
+                "content": "Khi số ghế tăng từ $100$ lên $300$, chi phí tăng $4800-2200=2600$ USD. Chia cho mức tăng $200$ ghế được $13$ USD/ghế."
+              },
+              {
+                "stepTitle": "Diễn giải",
+                "content": "Mô hình là đường thẳng nên $C(x+1)-C(x)=13$ tại mọi mức sản lượng trong mô hình. Đây là phần tăng thêm cho một chiếc ghế."
+              }
+            ],
+            "finalAnswer": "Hệ số góc $13$ USD/ghế."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Tung độ gốc $C(0)$ là gì và biểu thị điều gì?",
-          "solution": "Tung độ gốc $C(0) = 900\\text{ USD}$ biểu thị **chi phí cố định** hằng ngày (tiền thuê xưởng, khấu hao máy móc...) ngay cả khi không sản xuất chiếc ghế nào."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dùng tung độ gốc",
+                "content": "Từ hai điểm, chi phí tăng thêm mỗi ghế là $(4800-2200)/(300-100)=13$. Trong $2200$ USD cho $100$ ghế, phần thay đổi theo số ghế là $13\\cdot100=1300$ USD."
+              },
+              {
+                "stepTitle": "Tách phần cố định",
+                "content": "Chi phí còn lại là $2200-1300=900$ USD. Khi $x=0$, phần $13x$ bằng không nên vẫn còn khoản này."
+              }
+            ],
+            "finalAnswer": "$C(0)=900$ USD là chi phí cố định theo mô hình."
+          }
         }
       ]
     },
@@ -736,7 +1956,43 @@
       "title": "Câu 16: Viết phương trình sau phép biến đổi đồ thị cơ bản",
       "problem": "Cho đồ thị hàm số $y = f(x)$. Viết phương trình của đồ thị thu được khi:\n\n- (a) Tịnh tiến lên $3$ đơn vị.\n- (b) Tịnh tiến xuống $3$ đơn vị.\n- (c) Tịnh tiến sang phải $3$ đơn vị.\n- (d) Tịnh tiến sang trái $3$ đơn vị.\n- (e) Đối xứng qua trục hoành ($Ox$).\n- (f) Đối xứng qua trục tung ($Oy$).\n- (g) Kéo giãn đứng với hệ số $3$.\n- (h) Thu nhỏ đứng với hệ số $3$.",
       "hint": "Tác động **ngoài** hàm $f$ ảnh hưởng phương đứng (đúng trực giác); tác động **trong** đối số $x$ ảnh hưởng phương ngang (ngược dấu/nghịch đảo!).",
-      "solution": "- (a) $y = f(x) + 3$\n- (b) $y = f(x) - 3$\n- (c) $y = f(x - 3)$\n- (d) $y = f(x + 3)$\n- (e) $y = -f(x)$\n- (f) $y = f(-x)$\n- (g) $y = 3f(x)$\n- (h) $y = \\frac{1}{3}f(x)$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$y=f(x)+3$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$y=f(x)-3$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$y=f(x-3)$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$y=f(x+3)$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$y=-f(x)$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$y=f(-x)$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$y=3f(x)$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$y=f(x)/3$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -752,49 +2008,145 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tịnh tiến lên trên $3$ đơn vị.",
-          "solution": "**Quy tắc:** Tịnh tiến dọc lên $k > 0$ đơn vị thay $y$ bởi $y - k$, tức là cộng $k$ ra **ngoài** hàm.\n\n$$y = f(x) + 3$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Theo dõi một điểm",
+                "content": "Điểm $(a,f(a))$ đi lên ba đơn vị thành $(a,f(a)+3)$. Hoành độ giữ nguyên nên đầu vào của hàm không đổi."
+              },
+              {
+                "stepTitle": "Viết phương trình mới",
+                "content": "**Quy tắc:** Tịnh tiến dọc lên $k > 0$ đơn vị thay $y$ bởi $y - k$, tức là cộng $k$ ra **ngoài** hàm.\n\n$$y = f(x) + 3$$"
+              }
+            ],
+            "finalAnswer": "$y=f(x)+3$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Tịnh tiến xuống dưới $3$ đơn vị.",
-          "solution": "**Quy tắc:** Tịnh tiến dọc xuống $k > 0$ đơn vị trừ $k$ ra **ngoài** hàm.\n\n$$y = f(x) - 3$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Theo dõi một điểm",
+                "content": "Điểm $(a,f(a))$ đi xuống thành $(a,f(a)-3)$. Mọi đầu ra cùng giảm ba đơn vị, kể cả khi giá trị ban đầu âm."
+              },
+              {
+                "stepTitle": "Viết phương trình mới",
+                "content": "**Quy tắc:** Tịnh tiến dọc xuống $k > 0$ đơn vị trừ $k$ ra **ngoài** hàm.\n\n$$y = f(x) - 3$$"
+              }
+            ],
+            "finalAnswer": "$y=f(x)-3$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Tịnh tiến sang phải $3$ đơn vị.",
-          "solution": "**Quy tắc:** Tịnh tiến ngang sang phải $h > 0$ đơn vị thay $x$ bởi $x - h$ **bên trong** đối số.\n\n$$y = f(x - 3)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm tọa độ ban đầu",
+                "content": "Điểm cũ $(a,f(a))$ đi sang phải thành $(a+3,f(a))$. Gọi hoành độ mới là $x$ thì $x=a+3$, nên giá trị cần lấy là tại $a=x-3$."
+              },
+              {
+                "stepTitle": "Thay đối số",
+                "content": "**Quy tắc:** Tịnh tiến ngang sang phải $h > 0$ đơn vị thay $x$ bởi $x - h$ **bên trong** đối số.\n\n$$y = f(x - 3)$$"
+              }
+            ],
+            "finalAnswer": "$y=f(x-3)$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Tịnh tiến sang trái $3$ đơn vị.",
-          "solution": "**Quy tắc:** Tịnh tiến ngang sang trái $h > 0$ đơn vị thay $x$ bởi $x + h$ **bên trong** đối số.\n\n$$y = f(x + 3)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm tọa độ ban đầu",
+                "content": "Điểm $(a,f(a))$ chuyển thành $(a-3,f(a))$. Để tìm tung độ tại hoành độ mới $x$, giải $x=a-3$ được $a=x+3$."
+              },
+              {
+                "stepTitle": "Thay đối số",
+                "content": "**Quy tắc:** Tịnh tiến ngang sang trái $h > 0$ đơn vị thay $x$ bởi $x + h$ **bên trong** đối số.\n\n$$y = f(x + 3)$$"
+              }
+            ],
+            "finalAnswer": "$y=f(x+3)$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "Đối xứng qua trục hoành ($Ox$).",
-          "solution": "**Quy tắc:** Phép đối xứng qua $Ox$ giữ nguyên hoành độ và đổi dấu tung độ $(x, y) \\mapsto (x, -y)$, tức $-y = f(x)$.\n\n$$y = -f(x)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm ảnh của điểm",
+                "content": "Trục hoành là đường $y=0$. Điểm và ảnh có cùng hoành độ, tung độ đối nhau vì trung bình hai tung độ bằng $0$. Do đó $f(x)+y=0$."
+              },
+              {
+                "stepTitle": "Đổi dấu đầu ra",
+                "content": "**Quy tắc:** Phép đối xứng qua $Ox$ giữ nguyên hoành độ và đổi dấu tung độ $(x, y) \\mapsto (x, -y)$, tức $-y = f(x)$.\n\n$$y = -f(x)$$"
+              }
+            ],
+            "finalAnswer": "$y=-f(x)$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "Đối xứng qua trục tung ($Oy$).",
-          "solution": "**Quy tắc:** Phép đối xứng qua $Oy$ đổi dấu hoành độ và giữ nguyên tung độ $(x, y) \\mapsto (-x, y)$.\n\n$$y = f(-x)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm ảnh của điểm",
+                "content": "Trục tung là đường $x=0$. Điểm gốc ứng với hoành độ mới $x$ có hoành độ $a$ thỏa $(a+x)/2=0$. Suy ra $a=-x$ và tung độ cũ là $f(-x)$."
+              },
+              {
+                "stepTitle": "Đổi dấu đầu vào",
+                "content": "**Quy tắc:** Phép đối xứng qua $Oy$ đổi dấu hoành độ và giữ nguyên tung độ $(x, y) \\mapsto (-x, y)$.\n\n$$y = f(-x)$$"
+              }
+            ],
+            "finalAnswer": "$y=f(-x)$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "Kéo giãn theo phương thẳng đứng với hệ số $3$.",
-          "solution": "**Quy tắc:** Nhân toàn bộ tung độ với $c = 3 > 1$ ở **bên ngoài** hàm.\n\n$$y = 3f(x)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét khoảng cách đến trục hoành",
+                "content": "Giãn đứng giữ nguyên hoành độ. Khoảng cách đến trục hoành tăng gấp ba nhưng điểm vẫn ở cùng phía, nên tung độ có dấu $f(x)$ được thay bằng $3f(x)$."
+              },
+              {
+                "stepTitle": "Viết hệ số ngoài hàm",
+                "content": "**Quy tắc:** Nhân toàn bộ tung độ với $c = 3 > 1$ ở **bên ngoài** hàm.\n\n$$y = 3f(x)$$"
+              }
+            ],
+            "finalAnswer": "$y=3f(x)$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "Thu nhỏ (co) theo phương thẳng đứng với hệ số $3$.",
-          "solution": "**Quy tắc:** Chia toàn bộ tung độ cho $3$ (tức nhân với $\\frac{1}{3}$) ở **bên ngoài** hàm.\n\n$$y = \\frac{1}{3}f(x)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét khoảng cách đến trục hoành",
+                "content": "Co đứng hệ số ba nghĩa là khoảng cách từ điểm đến trục hoành còn một phần ba, không đổi phía. Nếu tung độ mới là $y$, ta có $3y=f(x)$."
+              },
+              {
+                "stepTitle": "Giải theo tung độ mới",
+                "content": "**Quy tắc:** Chia toàn bộ tung độ cho $3$ (tức nhân với $\\frac{1}{3}$) ở **bên ngoài** hàm.\n\n$$y = \\frac{1}{3}f(x)$$"
+              }
+            ],
+            "finalAnswer": "$y=f(x)/3$"
+          }
         }
       ]
     },
@@ -805,7 +2157,35 @@
       "title": "Câu 17: Mô tả chuỗi phép biến đổi từ đồ thị gốc",
       "problem": "Giải thích cách thu được mỗi đồ thị sau từ đồ thị gốc $y = f(x)$:\n\n- (a) $y = f(x) + 8$\n- (b) $y = f(x + 8)$\n- (c) $y = 8f(x)$\n- (d) $y = f(8x)$\n- (e) $y = -f(x) - 1$\n- (f) $y = 8f\\left(\\frac{1}{8}x\\right)$",
       "hint": "Phân tách phép tác động ngang (bên trong ngoặc $f(\\cdots)$) và phép tác động đứng (bên ngoài $f$); chú ý thứ tự đối xứng rồi mới tịnh tiến ở câu (e).",
-      "solution": "- (a) Tịnh tiến **lên trên** $8$ đơn vị.\n- (b) Tịnh tiến **sang trái** $8$ đơn vị.\n- (c) Kéo giãn theo **phương đứng** với hệ số $8$.\n- (d) Co (nén) theo **phương ngang** với hệ số $8$ (chia hoành độ cho $8$).\n- (e) Lấy **đối xứng qua trục $Ox$** để được $y = -f(x)$, sau đó **tịnh tiến xuống dưới** $1$ đơn vị.\n- (f) **Kéo giãn ngang** với hệ số $8$ (nhân hoành độ cho $8$) và **kéo giãn đứng** với hệ số $8$ (nhân tung độ cho $8$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Tịnh tiến lên $8$ đơn vị."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Tịnh tiến sang trái $8$ đơn vị."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Giãn theo phương đứng hệ số $8$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Co ngang theo tỉ lệ $1/8$."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "Đối xứng qua $Ox$ rồi dịch xuống $1$ đơn vị."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "Giãn cả chiều ngang và chiều đứng với hệ số $8$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -821,37 +2201,109 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$y = f(x) + 8$",
-          "solution": "**Nhận diện:** Cộng hằng số $+8$ ở **bên ngoài** hàm làm tăng mọi tung độ thêm $8$.\n\n⇒ **Kết luận:** Tịnh tiến đồ thị **lên trên** $8$ đơn vị."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Nhận diện vị trí số 8",
+                "content": "Số $8$ được cộng sau khi tính $f(x)$ nên đầu vào giữ nguyên. Điểm $(a,b)$ trên đồ thị cũ thành $(a,b+8)$."
+              },
+              {
+                "stepTitle": "Xác định hướng",
+                "content": "Hiệu tung độ mới và cũ là $8>0$ với mọi điểm, vì vậy toàn bộ đồ thị đi lên cùng một khoảng."
+              }
+            ],
+            "finalAnswer": "Tịnh tiến lên $8$ đơn vị."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$y = f(x + 8)$",
-          "solution": "**Nhận diện:** Thay $x$ bởi $x + 8 = x - (-8)$ ở **bên trong** hàm nên điểm có cùng tung độ dịch sang trái $8$.\n\n⇒ **Kết luận:** Tịnh tiến đồ thị **sang trái** $8$ đơn vị."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giải theo hoành độ mới",
+                "content": "Muốn giữ đầu ra $f(a)$, cần $x+8=a$, tức $x=a-8$. Vì vậy điểm $(a,f(a))$ chuyển thành $(a-8,f(a))$."
+              },
+              {
+                "stepTitle": "Kiểm tra hướng",
+                "content": "Điểm có hoành độ cũ $0$ nay xuất hiện tại $-8$. Hiệu này giống nhau với mọi điểm nên đồ thị dịch sang trái."
+              }
+            ],
+            "finalAnswer": "Tịnh tiến sang trái $8$ đơn vị."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$y = 8f(x)$",
-          "solution": "**Nhận diện:** Nhân hệ số $c = 8 > 1$ ở **bên ngoài** hàm làm mọi tung độ tăng gấp $8$ lần.\n\n⇒ **Kết luận:** **Kéo giãn đứng** với hệ số $8$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét tung độ",
+                "content": "Tại cùng đầu vào $a$, tung độ đổi từ $f(a)$ thành $8f(a)$. Vì $8>0$, điểm vẫn nằm cùng phía của trục hoành."
+              },
+              {
+                "stepTitle": "Xác định tỉ lệ",
+                "content": "Khoảng cách đến trục hoành là $|8f(a)|=8|f(a)|$. Những điểm trên trục hoành giữ nguyên."
+              }
+            ],
+            "finalAnswer": "Giãn theo phương đứng hệ số $8$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$y = f(8x)$",
-          "solution": "**Nhận diện:** Nhân hệ số $c = 8 > 1$ **bên trong** đối số làm hoành độ tương ứng bị chia cho $8$.\n\n⇒ **Kết luận:** **Co (nén) ngang** với hệ số $8$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giải theo đầu vào",
+                "content": "Để đầu ra vẫn là $f(a)$, cần $8x=a$. Giải ra $x=a/8$, nên điểm $(a,f(a))$ có ảnh $(a/8,f(a))$."
+              },
+              {
+                "stepTitle": "Xác định tỉ lệ",
+                "content": "Hoành độ giảm còn một phần tám về độ lớn, tung độ giữ nguyên. Chẳng hạn điểm ở hoành độ $8$ chuyển đến $1$."
+              }
+            ],
+            "finalAnswer": "Co ngang theo tỉ lệ $1/8$."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$y = -f(x) - 1$",
-          "solution": "**Bước 1:** Dấu trừ trước $f(x)$ tạo $y = -f(x)$ (đối xứng qua $Ox$).\n**Bước 2:** Trừ thêm $1$ ngoài hàm tạo $y = -f(x) - 1$ (dịch xuống $1$ đơn vị).\n\n⇒ **Kết luận:** Lấy **đối xứng qua $Ox$**, sau đó **tịnh tiến xuống** $1$ đơn vị."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Thực hiện dấu âm",
+                "content": "Đầu ra $b=f(a)$ được đổi thành $-b$ trước. Điều này giữ hoành độ và phản xạ điểm qua trục hoành."
+              },
+              {
+                "stepTitle": "Thực hiện phép trừ",
+                "content": "Từ $-b$ trừ tiếp $1$ được $-b-1$. Thứ tự quan trọng vì nếu dịch xuống trước rồi phản xạ sẽ được $-(b-1)=-b+1$."
+              }
+            ],
+            "finalAnswer": "Đối xứng qua $Ox$ rồi dịch xuống $1$ đơn vị."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$y = 8f\\left(\\frac{1}{8}x\\right)$",
-          "solution": "**Bước 1:** Thay $x \\mapsto \\frac{1}{8}x$ bên trong hàm làm hoành độ nhân $8$ (kéo giãn ngang hệ số $8$).\n**Bước 2:** Nhân $8$ bên ngoài hàm làm tung độ nhân $8$ (kéo giãn đứng hệ số $8$).\n\n⇒ **Kết luận:** **Kéo giãn ngang hệ số $8$** và **kéo giãn đứng hệ số $8$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm biến đổi ngang",
+                "content": "Vì đối số mới là $x/8$, để lấy lại đầu vào $a$ cần $x/8=a$, tức $x=8a$. Khoảng cách tới trục tung tăng gấp tám."
+              },
+              {
+                "stepTitle": "Tìm biến đổi đứng",
+                "content": "Hệ số ngoài nhân tung độ $f(a)$ với $8$. Vì vậy $(a,b)$ chuyển thành $(8a,8b)$."
+              }
+            ],
+            "finalAnswer": "Giãn cả chiều ngang và chiều đứng với hệ số $8$."
+          }
         }
       ]
     },
@@ -862,7 +2314,19 @@
       "title": "Câu 18: Tính tổng, hiệu, tích, thương hàm số và miền xác định",
       "problem": "Tìm $f + g$, $f - g$, $fg$, $f/g$ và miền xác định của từng biểu thức:\n\n- (a) $f(x) = \\sqrt{25 - x^2},\\quad g(x) = \\sqrt{x + 1}$\n- (b) $f(x) = \\dfrac{1}{x - 1},\\quad g(x) = \\dfrac{1}{x} - 2$",
       "hint": "Miền của $f + g, f - g, fg$ là $D_f \\cap D_g$. Miền của $f/g$ là $D_f \\cap D_g \\cap \\{x \\mid g(x) \\ne 0\\}$ (tính trên miền giao gốc, không rút gọn trước khi đặt điều kiện).",
-      "solution": "- (a) $D_f = [-5, 5]$, $D_g = [-1, +\\infty) \\implies D_f \\cap D_g = [-1, 5]$.\n  - $(f+g)(x) = \\sqrt{25 - x^2} + \\sqrt{x + 1}$, miền $[-1, 5]$.\n  - $(f-g)(x) = \\sqrt{25 - x^2} - \\sqrt{x + 1}$, miền $[-1, 5]$.\n  - $(fg)(x) = \\sqrt{(25 - x^2)(x + 1)}$, miền $[-1, 5]$.\n  - $(f/g)(x) = \\sqrt{\\frac{25 - x^2}{x + 1}}$, cần thêm $x + 1 \\ne 0 \\implies$ miền $(-1, 5]$.\n- (b) $D_f = \\mathbb{R} \\setminus \\{1\\}$, $D_g = \\mathbb{R} \\setminus \\{0\\} \\implies D_f \\cap D_g = \\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f+g)(x) = \\frac{1}{x-1} + \\frac{1 - 2x}{x} = \\frac{-2x^2 + 4x - 1}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f-g)(x) = \\frac{1}{x-1} - \\frac{1 - 2x}{x} = \\frac{2x^2 - 2x + 1}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(fg)(x) = \\frac{1 - 2x}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f/g)(x) = \\frac{x}{(x - 1)(1 - 2x)}$, loại thêm nghiệm $g(x) = 0 \\iff x = \\frac{1}{2} \\implies$ miền $\\mathbb{R} \\setminus \\left\\{0,\\, \\frac{1}{2},\\, 1\\right\\}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f\\pm g=\\sqrt{25-x^2}\\pm\\sqrt{x+1}$ và $fg=\\sqrt{(25-x^2)(x+1)}$ trên $[-1,5]$. $\\frac fg=\\sqrt{\\frac{25-x^2}{x+1}}$ trên $(-1,5]$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Trên $D=\\mathbb R\\setminus\\{0,1\\}$, $f+g=\\frac{-2x^2+4x-1}{x(x-1)}$, $f-g=\\frac{2x^2-2x+1}{x(x-1)}$, $fg=\\frac{1-2x}{x(x-1)}$. Trên $D\\setminus\\{1/2\\}$, $\\frac fg=\\frac{x}{(x-1)(1-2x)}$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -877,13 +2341,41 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\sqrt{25 - x^2},\\quad g(x) = \\sqrt{x + 1}$",
-          "solution": "$D_f = [-5, 5]$, $D_g = [-1, +\\infty) \\implies D_f \\cap D_g = [-1, 5]$.\n  - $(f+g)(x) = \\sqrt{25 - x^2} + \\sqrt{x + 1}$, miền $[-1, 5]$.\n  - $(f-g)(x) = \\sqrt{25 - x^2} - \\sqrt{x + 1}$, miền $[-1, 5]$.\n  - $(fg)(x) = \\sqrt{(25 - x^2)(x + 1)}$, miền $[-1, 5]$.\n  - $(f/g)(x) = \\sqrt{\\frac{25 - x^2}{x + 1}}$, cần thêm $x + 1 \\ne 0 \\implies$ miền $(-1, 5]$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm miền chung",
+                "content": "Điều kiện $25-x^2\\ge0$ cho $-5\\le x\\le5$. Điều kiện $x+1\\ge0$ cho $x\\ge-1$. Lấy giao được $[-1,5]$ cho tổng, hiệu và tích."
+              },
+              {
+                "stepTitle": "Xét thương",
+                "content": "Mẫu $\\sqrt{x+1}$ phải khác không nên loại $-1$. Điểm $5$ vẫn hợp lệ vì tại đó chỉ tử bằng không. Trên miền chung, có thể ghép tích hai căn thành căn của tích."
+              }
+            ],
+            "finalAnswer": "$f\\pm g=\\sqrt{25-x^2}\\pm\\sqrt{x+1}$ và $fg=\\sqrt{(25-x^2)(x+1)}$ trên $[-1,5]$. $\\frac fg=\\sqrt{\\frac{25-x^2}{x+1}}$ trên $(-1,5]$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\dfrac{1}{x - 1},\\quad g(x) = \\dfrac{1}{x} - 2$",
-          "solution": "$D_f = \\mathbb{R} \\setminus \\{1\\}$, $D_g = \\mathbb{R} \\setminus \\{0\\} \\implies D_f \\cap D_g = \\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f+g)(x) = \\frac{1}{x-1} + \\frac{1 - 2x}{x} = \\frac{-2x^2 + 4x - 1}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f-g)(x) = \\frac{1}{x-1} - \\frac{1 - 2x}{x} = \\frac{2x^2 - 2x + 1}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(fg)(x) = \\frac{1 - 2x}{x(x - 1)}$, miền $\\mathbb{R} \\setminus \\{0, 1\\}$.\n  - $(f/g)(x) = \\frac{x}{(x - 1)(1 - 2x)}$, loại thêm nghiệm $g(x) = 0 \\iff x = \\frac{1}{2} \\implies$ miền $\\mathbb{R} \\setminus \\left\\{0,\\, \\frac{1}{2},\\, 1\\right\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chuẩn bị quy đồng",
+                "content": "Đặt $D=\\mathbb R\\setminus\\{0,1\\}$ vì hai mẫu ban đầu phải khác không. Viết $g=(1-2x)/x$. Khi đưa về mẫu $x(x-1)$, tử của $g$ thành $(1-2x)(x-1)=-2x^2+3x-1$."
+              },
+              {
+                "stepTitle": "Tính tổng, hiệu và tích",
+                "content": "Tử của $f$ trên mẫu chung là $x$. Cộng được $x-2x^2+3x-1=-2x^2+4x-1$, trừ được $x+2x^2-3x+1=2x^2-2x+1$. Khi nhân hai phân thức ban đầu, chỉ cần nhân hai tử và hai mẫu tương ứng."
+              },
+              {
+                "stepTitle": "Kiểm tra phép chia",
+                "content": "Đảo $g$ rồi nhân với $f$. Cần thêm $1-2x\\ne0$, tức $x\\ne1/2$. Vẫn phải loại $0$ dù $x$ chuyển lên tử trong biểu thức mới."
+              }
+            ],
+            "finalAnswer": "Trên $D=\\mathbb R\\setminus\\{0,1\\}$, $f+g=\\frac{-2x^2+4x-1}{x(x-1)}$, $f-g=\\frac{2x^2-2x+1}{x(x-1)}$, $fg=\\frac{1-2x}{x(x-1)}$. Trên $D\\setminus\\{1/2\\}$, $\\frac fg=\\frac{x}{(x-1)(1-2x)}$."
+          }
         }
       ]
     },
@@ -894,7 +2386,27 @@
       "title": "Câu 19: Tính giá trị hàm hợp từ bảng dữ liệu",
       "problem": "Cho bảng giá trị:\n\n| $x$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n|---|---|---|---|---|---|---|\n| $f(x)$ | $3$ | $1$ | $5$ | $6$ | $2$ | $4$ |\n| $g(x)$ | $5$ | $3$ | $4$ | $1$ | $3$ | $2$ |\n\nTính: (a) $f(g(3))$, (b) $g(f(2))$, (c) $(f \\circ g)(5)$, (d) $(g \\circ f)(5)$.",
       "hint": "Luôn tính hàm bên **trong** trước: $(f \\circ g)(x) = f(g(x))$, sau đó dùng kết quả làm đầu vào tra tiếp bảng hàm bên **ngoài**.",
-      "solution": "- (a) $g(3) = 4 \\implies f(g(3)) = f(4) = 6$.\n- (b) $f(2) = 1 \\implies g(f(2)) = g(1) = 5$.\n- (c) $(f \\circ g)(5) = f(g(5)) = f(3) = 5$.\n- (d) $(g \\circ f)(5) = g(f(5)) = g(2) = 3$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$f(g(3))=6$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$g(f(2))=5$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$(f\\circ g)(5)=5$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$(g\\circ f)(5)=3$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -909,25 +2421,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(g(3))$",
-          "solution": "$g(3) = 4 \\implies f(g(3)) = f(4) = 6$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tra hàm trong",
+                "content": "Vì $g$ đứng trong ngoặc, tra hàng $g$ tại cột $3$ được $4$. Đây là đầu vào mới cho $f$."
+              },
+              {
+                "stepTitle": "Tra hàm ngoài",
+                "content": "Chuyển sang cột $4$ và đọc hàng $f$, ta có $f(4)=6$."
+              }
+            ],
+            "finalAnswer": "$f(g(3))=6$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$g(f(2))$",
-          "solution": "$f(2) = 1 \\implies g(f(2)) = g(1) = 5$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tra hàm trong",
+                "content": "Bắt đầu từ hàng $f$ tại cột $2$. Bảng cho $f(2)=1$ nên dùng $1$ làm đầu vào tiếp theo."
+              },
+              {
+                "stepTitle": "Tra hàm ngoài",
+                "content": "Ở cột $1$ của hàng $g$, ta đọc được $g(1)=5$."
+              }
+            ],
+            "finalAnswer": "$g(f(2))=5$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$(f \\circ g)(5)$",
-          "solution": "$(f \\circ g)(5) = f(g(5)) = f(3) = 5$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đọc thứ tự hợp",
+                "content": "Ký hiệu $f\\circ g$ nghĩa là thực hiện $g$ trước. Tại cột $5$, hàng $g$ cho $g(5)=3$."
+              },
+              {
+                "stepTitle": "Dùng kết quả làm đầu vào",
+                "content": "Tra hàng $f$ tại cột $3$ được $5$. Vậy đầu ra cuối cùng trùng với đầu vào ban đầu."
+              }
+            ],
+            "finalAnswer": "$(f\\circ g)(5)=5$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$(g \\circ f)(5)$.",
-          "solution": "$(g \\circ f)(5) = g(f(5)) = g(2) = 3$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đọc thứ tự hợp",
+                "content": "Vì $f$ nằm bên phải dấu hợp, tra $f(5)$ trước. Hàng $f$ ở cột $5$ cho $2$."
+              },
+              {
+                "stepTitle": "Tra lần hai",
+                "content": "Đọc hàng $g$ tại cột $2$ được $3$. Kết quả khác ý trước vì thứ tự hai phép tra đã đổi."
+              }
+            ],
+            "finalAnswer": "$(g\\circ f)(5)=3$"
+          }
         }
       ]
     },
@@ -938,7 +2498,23 @@
       "title": "Câu 20: Hàm bước nhảy Heaviside và mạch điện",
       "problem": "Hàm Heaviside được định nghĩa bởi $H(t) = \\begin{cases} 0, & t < 0 \\\\ 1, & t \\ge 0 \\end{cases}$.\n\n- (a) Phác thảo đồ thị của $H(t)$.\n- (b) Công tắc bật tại $t = 0$ cấp điện áp $120\\text{ V}$ tức thời. Viết $V(t)$ theo $H(t)$.\n- (c) Công tắc bật tại $t = 5\\text{ s}$ cấp điện áp $240\\text{ V}$ tức thời. Viết $V(t)$ theo $H(t)$.",
       "hint": "Nhân hệ số $k$ để kéo giãn đứng từ $1$ lên $k\\text{ V}$, và thay $t$ bằng $t - t_0$ để tịnh tiến thời điểm bật công tắc sang phải $t_0$ giây.",
-      "solution": "- (a) Tia ngang $y = 0$ với $t < 0$ kết thúc ở vòng rỗng $(0, 0)$; tia ngang $y = 1$ với $t \\ge 0$ bắt đầu tại chấm đặc $(0, 1)$.\n- (b) $V(t) = 120H(t)$ (nhảy từ $0\\text{ V}$ lên $120\\text{ V}$ tại $t = 0$).\n- (c) $V(t) = 240H(t - 5)$ (bằng $0$ khi $t < 5$ và nhảy lên $240\\text{ V}$ khi $t \\ge 5$).",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Hai mức $0$ và $1$ với bước nhảy tại $t=0$, $H(0)=1$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$V(t)=120H(t)$ V."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$V(t)=240H(t-5)$ V."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -954,19 +2530,55 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Phác thảo đồ thị của $H(t)$.",
-          "solution": "Tia ngang $y = 0$ với $t < 0$ kết thúc ở vòng rỗng $(0, 0)$; tia ngang $y = 1$ với $t \\ge 0$ bắt đầu tại chấm đặc $(0, 1)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Vẽ nhánh âm",
+                "content": "Với mọi $t<0$ giá trị bằng không nên vẽ tia nằm ngang trên trục thời gian về bên trái. Dấu nhỏ hơn nghiêm ngặt cho vòng rỗng ở $(0,0)$."
+              },
+              {
+                "stepTitle": "Vẽ nhánh không âm",
+                "content": "Với $t\\ge0$ giá trị là $1$. Đặt chấm đặc ở $(0,1)$ rồi vẽ tia ngang sang phải. Không nối hai đầu bằng đoạn đứng vì tại $0$ chỉ có một đầu ra."
+              }
+            ],
+            "finalAnswer": "Hai mức $0$ và $1$ với bước nhảy tại $t=0$, $H(0)=1$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Công tắc bật tại $t = 0$ cấp điện áp $120\\text{ V}$ tức thời. Viết $V(t)$ theo $H(t)$.",
-          "solution": "$V(t) = 120H(t)$ (nhảy từ $0\\text{ V}$ lên $120\\text{ V}$ tại $t = 0$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn thời điểm bật",
+                "content": "Hàm $H(t)$ đã chuyển từ $0$ sang $1$ đúng khi $t=0$, nên không cần dịch theo thời gian."
+              },
+              {
+                "stepTitle": "Điều chỉnh biên độ",
+                "content": "Nhân với $120$ cho $120\\cdot0=0$ khi $t<0$ và $120\\cdot1=120$ khi $t\\ge0$."
+              }
+            ],
+            "finalAnswer": "$V(t)=120H(t)$ V."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Công tắc bật tại $t = 5\\text{ s}$ cấp điện áp $240\\text{ V}$ tức thời. Viết $V(t)$ theo $H(t)$.",
-          "solution": "$V(t) = 240H(t - 5)$ (bằng $0$ khi $t < 5$ và nhảy lên $240\\text{ V}$ khi $t \\ge 5$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dịch thời điểm bật",
+                "content": "Để công tắc bật khi $t=5$, đối số của hàm bước phải bằng $0$ đúng tại đó. Chọn $t-5$, âm trước $5$ và không âm từ $5$ trở đi."
+              },
+              {
+                "stepTitle": "Điều chỉnh điện áp",
+                "content": "Nhân $H(t-5)$ với $240$ để mức trước khi bật là $0$ V và mức sau khi bật là $240$ V."
+              }
+            ],
+            "finalAnswer": "$V(t)=240H(t-5)$ V."
+          }
         }
       ]
     },
@@ -977,7 +2589,19 @@
       "title": "Câu 21: Tìm hàm g khi biết f và hàm hợp g ∘ f",
       "problem": "Cho $f(x) = x + 4$ và $h(x) = 4x - 1$. Hãy tìm hàm số $g$ sao cho $g \\circ f = h$.",
       "hint": "Đặt $u = f(x) = x + 4$, rút $x$ theo $u$ rồi thay vào $h(x)$.",
-      "solution": "1. Ta cần $g(f(x)) = h(x)$, tức là $g(x + 4) = 4x - 1$.\n2. Đặt $u = x + 4 \\implies x = u - 4$.\n3. Thay vào vế phải:\n\n$$g(u) = 4(u - 4) - 1 = 4u - 17$$\n\n4. Vậy $g(x) = 4x - 17$. (Kiểm tra lại: $g(f(x)) = 4(x + 4) - 17 = 4x - 1 = h(x)$ ✓.)",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Đổi tên đầu vào",
+            "content": "Từ $g(f(x))=h(x)$ có $g(x+4)=4x-1$. Đặt $u=x+4$ để cô lập đối số của $g$, suy ra $x=u-4$."
+          },
+          {
+            "stepTitle": "Thế và kiểm tra",
+            "content": "Ta có $g(u)=4(u-4)-1=4u-17$. Thay lại $u=f(x)$ cho $4(x+4)-17=4x-1$, đúng yêu cầu."
+          }
+        ],
+        "finalAnswer": "$g(x)=4x-17$"
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -994,7 +2618,23 @@
       "title": "Câu 22: Xét tính chẵn, lẻ của hàm hợp h = f ∘ g khi g lẻ",
       "problem": "Giả sử $g$ là hàm lẻ và xét hàm hợp $h = f \\circ g$ (giả sử miền đối xứng hợp lệ).\n\n- $h$ có luôn là hàm lẻ không?\n- Nếu $f$ là hàm lẻ thì $h$ chẵn hay lẻ?\n- Nếu $f$ là hàm chẵn thì $h$ chẵn hay lẻ?",
       "hint": "Tính $h(-x) = f(g(-x)) = f(-g(x))$ rồi thử với $f$ tổng quát, $f$ lẻ và $f$ chẵn.",
-      "solution": "- **Tổng quát:** $h(-x) = f(g(-x)) = f(-g(x))$. $h$ **không luôn lẻ**. Phản ví dụ: $g(x) = x$ (lẻ) và $f(x) = x + 1$ thì $h(x) = x + 1$ không lẻ.\n- **Khi $f$ lẻ:** $h(-x) = f(-g(x)) = -f(g(x)) = -h(x)$ ⇒ $h$ **luôn lẻ**.\n- **Khi $f$ chẵn:** $h(-x) = f(-g(x)) = f(g(x)) = h(x)$ ⇒ $h$ **luôn chẵn**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Xét giả thiết về hàm trong",
+            "content": "Vì $g$ lẻ, $h(-x)=f(g(-x))=f(-g(x))$. Chưa biết tính chất của $f$ nên chưa thể kết luận $h$ lẻ. Chẳng hạn $g(x)=x,f(u)=u^2$ cho $h(x)=x^2$ không lẻ."
+          },
+          {
+            "stepTitle": "Khi hàm ngoài lẻ",
+            "content": "Dùng $f(-u)=-f(u)$ tại $u=g(x)$, ta có $h(-x)=-f(g(x))=-h(x)$."
+          },
+          {
+            "stepTitle": "Khi hàm ngoài chẵn",
+            "content": "Dùng $f(-u)=f(u)$ cho $h(-x)=f(g(x))=h(x)$."
+          }
+        ],
+        "finalAnswer": "$h$ không luôn lẻ. Nếu $f$ lẻ thì $h$ lẻ, nếu $f$ chẵn thì $h$ chẵn."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1012,7 +2652,27 @@
       "title": "Câu 23: Phân tích mọi hàm số thành tổng một hàm chẵn và một hàm lẻ",
       "problem": "Cho $f$ xác định trên toàn bộ $\\mathbb{R}$.\n\n- (a) Chứng minh $E(x) = f(x) + f(-x)$ là hàm chẵn.\n- (b) Chứng minh $O(x) = f(x) - f(-x)$ là hàm lẻ.\n- (c) Chứng minh mọi hàm $f$ đều viết được thành tổng của một hàm chẵn và một hàm lẻ.\n- (d) Áp dụng cho $f(x) = 2^x + (x - 3)^2$.",
       "hint": "Cộng $E(x)$ và $O(x)$ rồi chia đôi: $f(x) = \\frac{1}{2}E(x) + \\frac{1}{2}O(x)$.",
-      "solution": "- (a) $E(-x) = f(-x) + f(-(-x)) = f(-x) + f(x) = E(x)$ ⇒ $E$ **chẵn**.\n- (b) $O(-x) = f(-x) - f(-(-x)) = -(f(x) - f(-x)) = -O(x)$ ⇒ $O$ **lẻ**.\n- (c) Đặt $f_e(x) = \\frac{f(x) + f(-x)}{2}$ (chẵn) và $f_o(x) = \\frac{f(x) - f(-x)}{2}$ (lẻ). Rõ ràng:\n\n$$f_e(x) + f_o(x) = \\frac{2f(x)}{2} = f(x)$$\n\n- (d) Với $f(x) = 2^x + (x - 3)^2 = 2^x + x^2 - 6x + 9$, ta có $f(-x) = 2^{-x} + x^2 + 6x + 9$:\n\n$$f_e(x) = \\frac{2^x + 2^{-x}}{2} + x^2 + 9 \\quad (\\text{chẵn}), \\qquad f_o(x) = \\frac{2^x - 2^{-x}}{2} - 6x \\quad (\\text{lẻ})$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$E$ là hàm chẵn."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$O$ là hàm lẻ."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$f(x)=\\frac{f(x)+f(-x)}2+\\frac{f(x)-f(-x)}2$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$f_e(x)=\\frac{2^x+2^{-x}}2+x^2+9$, $f_o(x)=\\frac{2^x-2^{-x}}2-6x$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
@@ -1028,25 +2688,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Chứng minh $E(x) = f(x) + f(-x)$ là hàm chẵn.",
-          "solution": "$E(-x) = f(-x) + f(-(-x)) = f(-x) + f(x) = E(x)$ ⇒ $E$ **chẵn**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Thay đầu vào đối",
+                "content": "Thay $x$ bằng $-x$ vào cả hai vị trí được $E(-x)=f(-x)+f(-(-x))=f(-x)+f(x)$."
+              },
+              {
+                "stepTitle": "Đổi thứ tự cộng",
+                "content": "Do phép cộng giao hoán, biểu thức bằng $f(x)+f(-x)=E(x)$ với mọi $x$."
+              }
+            ],
+            "finalAnswer": "$E$ là hàm chẵn."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Chứng minh $O(x) = f(x) - f(-x)$ là hàm lẻ.",
-          "solution": "$O(-x) = f(-x) - f(-(-x)) = -(f(x) - f(-x)) = -O(x)$ ⇒ $O$ **lẻ**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Thay đầu vào đối",
+                "content": "Ta có $O(-x)=f(-x)-f(-(-x))=f(-x)-f(x)$."
+              },
+              {
+                "stepTitle": "Đặt dấu âm ra ngoài",
+                "content": "Đổi thứ tự phép trừ làm đổi dấu, nên $f(-x)-f(x)=-[f(x)-f(-x)]=-O(x)$."
+              }
+            ],
+            "finalAnswer": "$O$ là hàm lẻ."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Chứng minh mọi hàm $f$ đều viết được thành tổng của một hàm chẵn và một hàm lẻ.",
-          "solution": "Đặt $f_e(x) = \\frac{f(x) + f(-x)}{2}$ (chẵn) và $f_o(x) = \\frac{f(x) - f(-x)}{2}$ (lẻ). Rõ ràng:\n\n$$f_e(x) + f_o(x) = \\frac{2f(x)}{2} = f(x)$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khử hạng đối xứng",
+                "content": "Cộng hai biểu thức đã cho, $E(x)+O(x)=f(x)+f(-x)+f(x)-f(-x)=2f(x)$. Do đó cần chia mỗi phần cho $2$."
+              },
+              {
+                "stepTitle": "Kiểm tra tính chất",
+                "content": "Nhân với hằng số $1/2$ giữ tính chẵn của $E$ và tính lẻ của $O$. Vì vậy $E/2$ và $O/2$ là hai thành phần cần tìm."
+              }
+            ],
+            "finalAnswer": "$f(x)=\\frac{f(x)+f(-x)}2+\\frac{f(x)-f(-x)}2$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Áp dụng cho $f(x) = 2^x + (x - 3)^2$.",
-          "solution": "Với $f(x) = 2^x + (x - 3)^2 = 2^x + x^2 - 6x + 9$, ta có $f(-x) = 2^{-x} + x^2 + 6x + 9$:\n\n$$f_e(x) = \\frac{2^x + 2^{-x}}{2} + x^2 + 9 \\quad (\\text{chẵn}), \\qquad f_o(x) = \\frac{2^x - 2^{-x}}{2} - 6x \\quad (\\text{lẻ})$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Khai triển hai giá trị",
+                "content": "Ta có $f(x)=2^x+x^2-6x+9$ và $f(-x)=2^{-x}+x^2+6x+9$. Dấu của hạng bậc nhất thay đổi còn hạng bậc hai giữ nguyên."
+              },
+              {
+                "stepTitle": "Lấy nửa tổng và nửa hiệu",
+                "content": "Khi cộng, hai hạng $\\pm6x$ triệt tiêu, phần đa thức còn $2x^2+18$. Khi trừ, hai hạng $x^2+9$ triệt tiêu, còn $-12x$. Chia từng kết quả cho $2$."
+              }
+            ],
+            "finalAnswer": "$f_e(x)=\\frac{2^x+2^{-x}}2+x^2+9$, $f_o(x)=\\frac{2^x-2^{-x}}2-6x$."
+          }
         }
       ]
     },
@@ -1057,7 +2765,31 @@
       "title": "Câu 24: Biến đổi đồ thị hàm mũ y = eˣ",
       "problem": "Bắt đầu từ đồ thị $y = e^x$, viết phương trình đồ thị thu được khi:\n\n- (a) Tịnh tiến xuống $2$ đơn vị.\n- (b) Tịnh tiến sang phải $2$ đơn vị.\n- (c) Đối xứng qua trục hoành.\n- (d) Đối xứng qua trục tung.\n- (e) Đối xứng qua trục hoành rồi tiếp tục đối xứng qua trục tung.",
       "hint": "Áp dụng quy tắc biến đổi đồ thị trực tiếp cho $f(x) = e^x$.",
-      "solution": "- (a) $y = e^x - 2$\n- (b) $y = e^{x - 2}$\n- (c) $y = -e^x$\n- (d) $y = e^{-x}$\n- (e) Qua $Ox$: $y = -e^x$, rồi qua $Oy$: $y = -e^{-x}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$y=e^x-2$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$y=e^{x-2}$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$y=-e^x$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$y=e^{-x}$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$y=-e^{-x}$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1072,31 +2804,91 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tịnh tiến xuống dưới $2$ đơn vị.",
-          "solution": "**Quy tắc:** Tịnh tiến dọc xuống $k = 2$ đơn vị bằng cách trừ $2$ ngoài hàm (tiệm cận ngang dịch từ $y = 0$ xuống $y = -2$).\n\n$$y = e^x - 2$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Theo dõi tung độ",
+                "content": "Mỗi điểm $(a,e^a)$ dịch xuống hai đơn vị thành $(a,e^a-2)$. Hoành độ không thay đổi nên chỉ trừ vào giá trị sau khi tính hàm mũ."
+              },
+              {
+                "stepTitle": "Kiểm tra một điểm",
+                "content": "Điểm $(0,1)$ chuyển thành $(0,-1)$, khớp với $e^0-2=-1$. Tiệm cận ngang cũng hạ từ $y=0$ xuống $y=-2$."
+              }
+            ],
+            "finalAnswer": "$y=e^x-2$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Tịnh tiến sang phải $2$ đơn vị.",
-          "solution": "**Quy tắc:** Thay $x$ bởi $x - 2$ bên trong đối số của hàm $f(x) = e^x$.\n\n$$y = e^{x - 2}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm hoành độ cũ",
+                "content": "Điểm cũ có hoành độ $a$ nay nằm ở $x=a+2$. Muốn biết tung độ tại $x$ phải lấy $a=x-2$."
+              },
+              {
+                "stepTitle": "Thế vào hàm mũ",
+                "content": "Tung độ được giữ nguyên là $e^a=e^{x-2}$. Tại $x=2$ giá trị bằng $1$, đúng với ảnh của điểm $(0,1)$."
+              }
+            ],
+            "finalAnswer": "$y=e^{x-2}$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Đối xứng qua trục hoành ($Ox$).",
-          "solution": "**Quy tắc:** Đổi dấu tung độ $(x, y) \\mapsto (x, -y)$, tức nhân $-1$ bên ngoài hàm (đồ thị nằm hoàn toàn dưới trục hoành).\n\n$$y = -e^x$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét phép đối xứng",
+                "content": "Đối xứng qua $Ox$ giữ nguyên hoành độ và đổi dấu tung độ. Điểm $(a,e^a)$ trở thành $(a,-e^a)$."
+              },
+              {
+                "stepTitle": "Kiểm tra miền giá trị",
+                "content": "Vì $e^x>0$ nên mọi điểm mới đều nằm dưới trục hoành. Tại $x=0$ giá trị là $-1$."
+              }
+            ],
+            "finalAnswer": "$y=-e^x$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Đối xứng qua trục tung ($Oy$).",
-          "solution": "**Quy tắc:** Đổi dấu hoành độ $(x, y) \\mapsto (-x, y)$, biến hàm mũ tăng thành hàm mũ giảm.\n\n$$y = e^{-x}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét phép đối xứng",
+                "content": "Đối xứng qua $Oy$ biến $(a,e^a)$ thành $(-a,e^a)$. Gọi hoành độ mới là $x=-a$ thì $a=-x$."
+              },
+              {
+                "stepTitle": "Thay đối số",
+                "content": "Tung độ mới là $e^{-x}=1/e^x$. Vì $e^x$ tăng và dương, đồ thị mới giảm, vẫn đi qua $(0,1)$."
+              }
+            ],
+            "finalAnswer": "$y=e^{-x}$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "Đối xứng qua trục hoành rồi tiếp tục đối xứng qua trục tung.",
-          "solution": "**Bước 1 (Qua $Ox$):** $y = e^x \\longrightarrow y = -e^x$.\n**Bước 2 (Qua $Oy$):** Thay $x$ bởi $-x$ ta thu được:\n\n$$y = -e^{-x}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phản xạ lần đầu",
+                "content": "Qua $Ox$, đổi dấu đầu ra nên $y=e^x$ thành $y=-e^x$. Tại bước này đầu vào chưa đổi."
+              },
+              {
+                "stepTitle": "Phản xạ lần hai",
+                "content": "Qua $Oy$, thay $x$ bằng $-x$ trong cả công thức vừa có. Hai phép gộp lại biến $(a,e^a)$ thành $(-a,-e^a)$, tức đối xứng qua gốc."
+              }
+            ],
+            "finalAnswer": "$y=-e^{-x}$"
+          }
         }
       ]
     },
@@ -1107,7 +2899,19 @@
       "title": "Câu 25: Đối xứng đồ thị y = eˣ qua đường thẳng y = 4 và x = 2",
       "problem": "Bắt đầu từ đồ thị $y = e^x$, tìm phương trình đường cong thu được khi:\n\n- (a) Lấy đối xứng qua đường thẳng ngang $y = 4$.\n- (b) Lấy đối xứng qua đường thẳng đứng $x = 2$.",
       "hint": "Phép đối xứng điểm $(x, y)$ qua đường $y = c$ biến $y \\mapsto 2c - y$; đối xứng qua đường $x = a$ biến $x \\mapsto 2a - x$.",
-      "solution": "- (a) Thay $y$ bởi $2(4) - y = 8 - y$:\n\n$$8 - y = e^x \\iff y = 8 - e^x$$\n\n- (b) Thay $x$ bởi $2(2) - x = 4 - x$:\n\n$$y = e^{4 - x}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$y=8-e^x$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$y=e^{4-x}$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1122,13 +2926,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Lấy đối xứng qua đường thẳng ngang $y = 4$.",
-          "solution": "**Công thức đối xứng:** Điểm $(x, y)$ đối xứng qua đường $y = c$ có ảnh $(x, 2c - y)$. Với $c = 4$, thay $y$ bởi $8 - y$:\n\n$$8 - y = e^x \\iff y = 8 - e^x$$\n\n*(Kiểm tra: trung bình tung độ $\\frac{y + (8-y)}{2} = 4$; tiệm cận ngang dịch từ $y=0$ sang $y=8$.)*"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dùng tính chất trung điểm",
+                "content": "Hai điểm đối xứng qua đường ngang giữ cùng hoành độ. Gọi tung độ mới là $y$. Trung điểm của hai tung độ phải nằm ở mức $4$, nên $(y+e^x)/2=4$."
+              },
+              {
+                "stepTitle": "Giải và kiểm tra",
+                "content": "Nhân với $2$ cho $y+e^x=8$. Thế $x=0$ được $y=7$, và trung bình của $7$ với tung độ ban đầu $1$ đúng bằng $4$."
+              }
+            ],
+            "finalAnswer": "$y=8-e^x$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Lấy đối xứng qua đường thẳng đứng $x = 2$.",
-          "solution": "**Công thức đối xứng:** Điểm $(x, y)$ đối xứng qua đường $x = a$ có ảnh $(2a - x, y)$. Với $a = 2$, thay $x$ bởi $4 - x$:\n\n$$y = e^{4 - x}$$\n\n*(Kiểm tra: giao điểm gốc $(0, 1)$ chuyển sang $(4, 1)$ và điểm cố định $(2, e^2)$ đứng yên.)*"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dùng tính chất trung điểm",
+                "content": "Gọi hoành độ gốc là $a$ và hoành độ sau đối xứng là $x$. Trục đối xứng đứng tại $2$ nên $(a+x)/2=2$, tức $a=4-x$."
+              },
+              {
+                "stepTitle": "Giữ tung độ",
+                "content": "Tung độ $e^a$ không thay đổi, nên thay $a$ bằng $4-x$. Điểm $(2,e^2)$ vẫn cố định vì nằm trên trục đối xứng."
+              }
+            ],
+            "finalAnswer": "$y=e^{4-x}$"
+          }
         }
       ]
     },
@@ -1139,7 +2967,27 @@
       "title": "Câu 26: Tìm miền xác định của hàm chứa mũ và lượng giác",
       "problem": "Tìm miền xác định của mỗi hàm số sau:\n\n- (a) $f(x) = \\dfrac{1 - e^{x^2}}{1 - e^{1 - x^2}}$\n- (b) $f(x) = \\dfrac{1 + x}{e^{\\cos x}}$\n- (c) $g(t) = \\sqrt{10^t - 100}$\n- (d) $g(t) = \\sin(e^t - 1)$",
       "hint": "Nhớ hai tính chất vàng: hàm mũ $a^u > 0$ luôn xác định với mọi $u \\in \\mathbb{R}$, và $a^u = a^v \\iff u = v$ (do hàm mũ đơn ánh).",
-      "solution": "- (a) Mẫu số khác $0 \\iff e^{1 - x^2} \\ne 1 = e^0 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1$. Vậy $D = \\mathbb{R} \\setminus \\{-1, 1\\}$.\n- (b) Vì $e^{\\cos x} > 0$ với mọi $x \\in \\mathbb{R}$ nên mẫu không bao giờ bằng $0$. Vậy $D = \\mathbb{R}$.\n- (c) Cần $10^t - 100 \\ge 0 \\iff 10^t \\ge 10^2 \\iff t \\ge 2$ (do $10 > 1$). Vậy $D = [2, +\\infty)$.\n- (d) Cả $e^t - 1$ lẫn $\\sin(\\cdot)$ đều xác định trên toàn $\\mathbb{R}$. Vậy $D = \\mathbb{R}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$D=\\mathbb R\\setminus\\{-1,1\\}$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$D=\\mathbb R$."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$D=[2,+\\infty)$."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$D=\\mathbb R$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1154,25 +3002,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$f(x) = \\dfrac{1 - e^{x^2}}{1 - e^{1 - x^2}}$",
-          "solution": "Mẫu số khác $0 \\iff e^{1 - x^2} \\ne 1 = e^0 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1$. Vậy $D = \\mathbb{R} \\setminus \\{-1, 1\\}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra mẫu",
+                "content": "Hàm mũ luôn xác định. Mẫu bằng không khi $e^{1-x^2}=1$. Do $e^u=1$ chỉ khi $u=0$, ta phải loại các nghiệm của $1-x^2=0$."
+              },
+              {
+                "stepTitle": "Giải phương trình loại",
+                "content": "Mẫu số khác $0 \\iff e^{1 - x^2} \\ne 1 = e^0 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1$. Vậy $D = \\mathbb{R} \\setminus \\{-1, 1\\}$."
+              }
+            ],
+            "finalAnswer": "$D=\\mathbb R\\setminus\\{-1,1\\}$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$f(x) = \\dfrac{1 + x}{e^{\\cos x}}$",
-          "solution": "Vì $e^{\\cos x} > 0$ với mọi $x \\in \\mathbb{R}$ nên mẫu không bao giờ bằng $0$. Vậy $D = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chặn dưới mẫu",
+                "content": "Vì $-1\\le\\cos x\\le1$ và hàm mũ tăng, $e^{-1}\\le e^{\\cos x}\\le e$. Đặc biệt $e^{-1}>0$. Tử $1+x$ là đa thức nên không đặt thêm ràng buộc."
+              },
+              {
+                "stepTitle": "Kiểm tra điều kiện phép chia",
+                "content": "Vì $e^{\\cos x} > 0$ với mọi $x \\in \\mathbb{R}$ nên mẫu không bao giờ bằng $0$. Vậy $D = \\mathbb{R}$."
+              }
+            ],
+            "finalAnswer": "$D=\\mathbb R$."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$g(t) = \\sqrt{10^t - 100}$",
-          "solution": "Cần $10^t - 100 \\ge 0 \\iff 10^t \\ge 10^2 \\iff t \\ge 2$ (do $10 > 1$). Vậy $D = [2, +\\infty)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đặt điều kiện căn",
+                "content": "Căn bậc hai cần $10^t-100\\ge0$. Viết $100=10^2$ để đưa hai vế về cùng cơ số. Hàm mũ cơ số $10$ tăng nên giữ nguyên chiều khi so sánh số mũ."
+              },
+              {
+                "stepTitle": "Giải và xét biên",
+                "content": "Cần $10^t - 100 \\ge 0 \\iff 10^t \\ge 10^2 \\iff t \\ge 2$ (do $10 > 1$). Vậy $D = [2, +\\infty)$."
+              }
+            ],
+            "finalAnswer": "$D=[2,+\\infty)$."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$g(t) = \\sin(e^t - 1)$",
-          "solution": "Cả $e^t - 1$ lẫn $\\sin(\\cdot)$ đều xác định trên toàn $\\mathbb{R}$. Vậy $D = \\mathbb{R}$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét hàm trong",
+                "content": "Với mọi $t$ thực, $e^t>0$ nên $e^t-1$ là một số thực thuộc $(-1,+\\infty)$."
+              },
+              {
+                "stepTitle": "Xét hàm ngoài",
+                "content": "Miền của sin là toàn bộ $\\mathbb R$, chứa mọi giá trị của $e^t-1$. Vì vậy không phải loại đầu vào nào."
+              }
+            ],
+            "finalAnswer": "$D=\\mathbb R$."
+          }
         }
       ]
     },
@@ -1183,7 +3079,47 @@
       "title": "Câu 27: Xét tính đơn ánh từ bảng, đồ thị và công thức",
       "problem": "Xác định xem mỗi hàm số sau có phải là **đơn ánh** (one-to-one) hay không:\n\n- (a) Bảng: $(1, 1.5), (2, 2.0), (3, 3.6), (4, 5.3), (5, 2.8), (6, 2.0)$.\n- (b) Bảng: $(1, 1.0), (2, 1.9), (3, 2.8), (4, 3.5), (5, 3.1), (6, 2.9)$.\n- (c) Đồ thị hình chuông (tăng rồi giảm đối xứng qua trục $Oy$).\n- (d) Đồ thị hàm mũ luôn đồng biến tăng.\n- (e) Đồ thị bậc ba có một cực đại và một cực tiểu.\n- (f) $f(x) = 2x + 3$\n- (g) $f(x) = x^4 - 16$\n- (h) $f(x) = 1 - \\sin x$\n- (i) $f(x) = \\sqrt{x},\\quad x \\ge 0$",
       "hint": "Dùng phép thử đường thẳng ngang (hoặc kiểm tra bảng không trùng giá trị $f(x)$, hoặc chứng minh $f(x_1) = f(x_2) \\implies x_1 = x_2$).",
-      "solution": "- (a) **Không đơn ánh**, vì $f(2) = f(6) = 2.0$.\n- (b) **Có thể đơn ánh** (trên tập hữu hạn đã cho, cả 6 giá trị đầu ra đều đôi một phân biệt: $1.0, 1.9, 2.8, 3.5, 3.1, 2.9$).\n- (c) **Không đơn ánh** (đường ngang cắt 2 điểm).\n- (d) **Đơn ánh** (tăng ngặt nên mọi đường ngang cắt tối đa 1 điểm).\n- (e) **Không đơn ánh** (giữa cực đại và cực tiểu có đường ngang cắt 3 điểm).\n- (f) **Đơn ánh**, vì $2x_1 + 3 = 2x_2 + 3 \\implies x_1 = x_2$.\n- (g) **Không đơn ánh**, vì $f(-1) = f(1) = -15$.\n- (h) **Không đơn ánh**, vì $f(0) = f(\\pi) = 1$.\n- (i) **Đơn ánh** trên $[0, +\\infty)$, vì $\\sqrt{x_1} = \\sqrt{x_2} \\implies x_1 = x_2$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Không đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Đơn ánh trên miền đã cho."
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "Không đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "Không đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "Đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "Không đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "Không đơn ánh."
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "Đơn ánh trên $[0,+\\infty)$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1198,55 +3134,163 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Bảng: $(1, 1.5), (2, 2.0), (3, 3.6), (4, 5.3), (5, 2.8), (6, 2.0)$.",
-          "solution": "**Không đơn ánh**, vì $f(2) = f(6) = 2.0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra cột đầu ra",
+                "content": "Muốn đơn ánh, hai đầu vào khác nhau phải có đầu ra khác nhau. Đọc dãy tung độ, mức $2.0$ xuất hiện hai lần."
+              },
+              {
+                "stepTitle": "Tìm cặp vi phạm",
+                "content": "Hai cặp $(2,2.0)$ và $(6,2.0)$ cho $2\\ne6$ nhưng $f(2)=f(6)$. Một cặp là đủ bác bỏ tính đơn ánh."
+              }
+            ],
+            "finalAnswer": "Không đơn ánh."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Bảng: $(1, 1.0), (2, 1.9), (3, 2.8), (4, 3.5), (5, 3.1), (6, 2.9)$.",
-          "solution": "**Có thể đơn ánh** (trên tập hữu hạn đã cho, cả 6 giá trị đầu ra đều đôi một phân biệt: $1.0, 1.9, 2.8, 3.5, 3.1, 2.9$)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra các giá trị khác nhau",
+                "content": "Sắp các đầu ra theo thứ tự tăng để nhận ra giá trị trùng, được $1.0,1.9,2.8,2.9,3.1,3.5$. Cả sáu số đều phân biệt."
+              },
+              {
+                "stepTitle": "Áp dụng định nghĩa",
+                "content": "Trên tập sáu đầu vào trong bảng, mỗi đầu ra tương ứng đúng một đầu vào. Dãy không tăng đều theo $x$ vẫn có thể đơn ánh trên miền rời rạc này."
+              }
+            ],
+            "finalAnswer": "Đơn ánh trên miền đã cho."
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Đồ thị hình chuông (tăng rồi giảm đối xứng qua trục $Oy$).",
-          "solution": "**Không đơn ánh** (đường ngang cắt 2 điểm)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dùng đối xứng",
+                "content": "Chọn hai hoành độ $a$ và $-a$ khác nhau với $a>0$ trên hai nhánh của đường hình chuông. Đối xứng qua trục tung cho $f(-a)=f(a)$."
+              },
+              {
+                "stepTitle": "Dùng phép thử đường ngang",
+                "content": "Đường ngang ở độ cao $f(a)$ cắt đồ thị tại ít nhất hai điểm. Vì vậy một đầu ra có nhiều đầu vào."
+              }
+            ],
+            "finalAnswer": "Không đơn ánh."
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "Đồ thị hàm mũ luôn đồng biến tăng.",
-          "solution": "**Đơn ánh** (tăng ngặt nên mọi đường ngang cắt tối đa 1 điểm)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dùng tính tăng nghiêm ngặt",
+                "content": "Với hai đầu vào khác nhau, có thể sắp thứ tự $x_1<x_2$. Vì đồ thị hàm mũ tăng nghiêm ngặt, ta có $f(x_1)<f(x_2)$."
+              },
+              {
+                "stepTitle": "Áp dụng định nghĩa",
+                "content": "Bất đẳng thức nghiêm ngặt loại khả năng hai đầu ra bằng nhau. Mỗi đường ngang cắt đồ thị nhiều nhất một lần."
+              }
+            ],
+            "finalAnswer": "Đơn ánh."
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "Đồ thị bậc ba có một cực đại và một cực tiểu.",
-          "solution": "**Không đơn ánh** (giữa cực đại và cực tiểu có đường ngang cắt 3 điểm)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn mức nằm giữa hai cực trị",
+                "content": "Gọi $m$ là giá trị cực tiểu và $M$ là giá trị cực đại. Chọn $c=(m+M)/2$ để $m<c<M$."
+              },
+              {
+                "stepTitle": "Đếm giao điểm",
+                "content": "Đường bậc ba có hai điểm quay đầu nên đường ngang $y=c$ cắt cả nhánh giữa và hai nhánh ngoài. Ba hoành độ khác nhau cùng cho giá trị $c$."
+              }
+            ],
+            "finalAnswer": "Không đơn ánh."
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$f(x) = 2x + 3$",
-          "solution": "**Đơn ánh**, vì $2x_1 + 3 = 2x_2 + 3 \\implies x_1 = x_2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giả sử hai đầu ra bằng nhau",
+                "content": "Viết $f(x_1)=f(x_2)$ thành $2x_1+3=2x_2+3$. Trừ $3$ khỏi hai vế được $2x_1=2x_2$."
+              },
+              {
+                "stepTitle": "Kiểm tra tính duy nhất",
+                "content": "Vì hệ số $2$ khác không, chia hai vế cho $2$ được $x_1=x_2$. Đây chính là điều kiện đơn ánh."
+              }
+            ],
+            "finalAnswer": "Đơn ánh."
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$f(x) = x^4 - 16$",
-          "solution": "**Không đơn ánh**, vì $f(-1) = f(1) = -15$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn hai đầu vào đối nhau",
+                "content": "Vì số mũ $4$ chẵn, $(-x)^4=x^4$. Trừ cùng hằng số $16$ không phá vỡ sự bằng nhau này."
+              },
+              {
+                "stepTitle": "Tạo phản ví dụ",
+                "content": "Lấy $x_1=-1$ và $x_2=1$. Hai số khác nhau nhưng đều cho $1-16=-15$."
+              }
+            ],
+            "finalAnswer": "Không đơn ánh."
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$f(x) = 1 - \\sin x$",
-          "solution": "**Không đơn ánh**, vì $f(0) = f(\\pi) = 1$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm hai góc cùng giá trị sin",
+                "content": "Trên toàn trục có nhiều góc cùng tung độ trên đường tròn lượng giác. Chọn $0$ và $\\pi$ vì $\\sin0=\\sin\\pi=0$."
+              },
+              {
+                "stepTitle": "So sánh đầu ra",
+                "content": "Ta có $f(0)=1-0=1$ và $f(\\pi)=1-0=1$ dù $0\\ne\\pi$."
+              }
+            ],
+            "finalAnswer": "Không đơn ánh."
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$f(x) = \\sqrt{x},\\quad x \\ge 0$",
-          "solution": "**Đơn ánh** trên $[0, +\\infty)$, vì $\\sqrt{x_1} = \\sqrt{x_2} \\implies x_1 = x_2$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giả sử đầu ra bằng nhau",
+                "content": "Trên $[0,+\\infty)$, cả hai căn đều có nghĩa. Nếu $f(x_1)=f(x_2)$ thì $\\sqrt{x_1}=\\sqrt{x_2}$."
+              },
+              {
+                "stepTitle": "Bình phương hai vế",
+                "content": "Vì căn bậc hai không âm và $(\\sqrt x)^2=x$ trên miền đã cho, ta thu được $x_1=x_2$. Không có hai đầu vào khác nhau cho cùng kết quả."
+              }
+            ],
+            "finalAnswer": "Đơn ánh trên $[0,+\\infty)$."
+          }
         }
       ]
     },
@@ -1257,7 +3301,19 @@
       "title": "Câu 28: Tốc độ đi bộ trung bình và ước lượng vận tốc tức thời",
       "problem": "Bảng số bước đi ghi nhận sau $t$ phút kể từ 3:00 chiều:\n\n| $t$ (phút) | $0$ | $10$ | $20$ | $30$ | $40$ |\n|---|---|---|---|---|---|\n| Số bước $S(t)$ | $3438$ | $4559$ | $5622$ | $6536$ | $7398$ |\n\n- (a) Tính hệ số góc dây cung (tốc độ đi bộ trung bình) trên các khoảng: (i) $[0, 40]$, (ii) $[10, 20]$, (iii) $[20, 30]$.\n- (b) Ước tính tốc độ đi bộ tại 3:20 chiều ($t = 20$) bằng trung bình hai hệ số góc ở (ii) và (iii).",
       "hint": "Hệ số góc dây cung trên $[a, b]$ là $m = \\frac{S(b) - S(a)}{b - a}$ (đơn vị: bước/phút).",
-      "solution": "- (a) Các hệ số góc biểu diễn **tốc độ đi bộ trung bình** (bước/phút) trong từng khoảng thời gian:\n  - (i) $[0, 40]$: $\\frac{7398 - 3438}{40 - 0} = \\frac{3960}{40} = 99$ bước/phút.\n  - (ii) $[10, 20]$: $\\frac{5622 - 4559}{20 - 10} = \\frac{1063}{10} = 106.3$ bước/phút.\n  - (iii) $[20, 30]$: $\\frac{6536 - 5622}{30 - 20} = \\frac{914}{10} = 91.4$ bước/phút.\n- (b) Ước lượng tốc độ tại 3:20 chiều ($t = 20$):\n\n$$v(20) \\approx \\frac{106.3 + 91.4}{2} = 98.85 \\text{ bước/phút}$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Lần lượt $99$, $106.3$ và $91.4$ bước/phút."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "Khoảng $98.85$ bước/phút."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1273,13 +3329,37 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Tính hệ số góc dây cung (tốc độ đi bộ trung bình) trên các khoảng: (i) $[0, 40]$, (ii) $[10, 20]$, (iii) $[20, 30]$.",
-          "solution": "Các hệ số góc biểu diễn **tốc độ đi bộ trung bình** (bước/phút) trong từng khoảng thời gian:\n  - (i) $[0, 40]$: $\\frac{7398 - 3438}{40 - 0} = \\frac{3960}{40} = 99$ bước/phút.\n  - (ii) $[10, 20]$: $\\frac{5622 - 4559}{20 - 10} = \\frac{1063}{10} = 106.3$ bước/phút.\n  - (iii) $[20, 30]$: $\\frac{6536 - 5622}{30 - 20} = \\frac{914}{10} = 91.4$ bước/phút."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính trên toàn khoảng",
+                "content": "Số bước ghi trên thiết bị là số tích lũy, nên phải lấy hiệu hai số đọc. Trên $[0,40]$, độ dốc là $(7398-3438)/(40-0)=3960/40=99$ bước/phút."
+              },
+              {
+                "stepTitle": "Tính trên hai khoảng ngắn",
+                "content": "Trên $[10,20]$, lấy $(5622-4559)/10=1063/10=106.3$. Trên $[20,30]$, lấy $(6536-5622)/10=914/10=91.4$."
+              }
+            ],
+            "finalAnswer": "Lần lượt $99$, $106.3$ và $91.4$ bước/phút."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Ước tính tốc độ đi bộ tại 3:20 chiều ($t = 20$) bằng trung bình hai hệ số góc ở (ii) và (iii).",
-          "solution": "Ước lượng tốc độ tại 3:20 chiều ($t = 20$):\n\n$$v(20) \\approx \\frac{106.3 + 91.4}{2} = 98.85 \\text{ bước/phút}$$"
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn các mốc đối xứng",
+                "content": "Hai khoảng $[10,20]$ và $[20,30]$ cùng dài mười phút và nằm hai bên thời điểm cần tính. Vì thế lấy trung bình hai độ dốc với trọng số bằng nhau."
+              },
+              {
+                "stepTitle": "Tính tốc độ xấp xỉ",
+                "content": "Ta được $(106.3+91.4)/2=197.7/2=98.85$. Có thể kiểm tra bằng dây cung nối hai mốc ngoài, $(6536-4559)/20=98.85$."
+              }
+            ],
+            "finalAnswer": "Khoảng $98.85$ bước/phút."
+          }
         }
       ]
     },
@@ -1290,7 +3370,27 @@
       "title": "Câu 29: Đọc điểm gián đoạn và giới hạn một phía trên đồ thị g",
       "problem": "Dựa vào đồ thị hàm số $g(x)$ trong phiếu bài tập (có lỗ thủng tại $x = -3$; tại $x = 0$ nhánh trái kết thúc bằng chấm đặc $(0, 0.5)$ và nhánh phải bắt đầu bằng vòng rỗng $(0, -1)$; quanh $x = 4$ hàm dao động nhanh giữa $0$ và $3$), hãy tìm số $a$ thỏa mãn:\n\n- (a) $\\lim_{x \\to a} g(x)$ không tồn tại nhưng $g(a)$ xác định.\n- (b) $\\lim_{x \\to a} g(x)$ tồn tại nhưng $g(a)$ không xác định.\n- (c) Cả hai giới hạn một phía tại $a$ tồn tại nhưng $\\lim_{x \\to a} g(x)$ không tồn tại.\n- (d) $\\lim_{x \\to a^+} g(x) = g(a)$ nhưng $\\lim_{x \\to a^-} g(x) \\ne g(a)$.",
       "hint": "Phân biệt rạch ròi giữa **lỗ thủng** (tồn tại giới hạn, không xác định giá trị), **bước nhảy** (hai giới hạn một phía khác nhau) và **dao động** (không tồn tại giới hạn).",
-      "solution": "- (a) **$a = 0$** (bước nhảy, $g(0) \\approx 0.5$ xác định) hoặc **$a = 4$** (dao động không có giới hạn nhưng hàm vẫn nhận giá trị).\n- (b) **$a = -3$** (lỗ thủng: giới hạn hai phía đều tiến về cùng tung độ, nhưng vòng tròn rỗng nên $g(-3)$ không xác định).\n- (c) **$a = 0$** ($\\lim_{x \\to 0^-} g(x) \\approx 0.5$ và $\\lim_{x \\to 0^+} g(x) \\approx -1$ đều tồn tại nhưng khác nhau).\n- (d) **Lưu ý đối chiếu hình vẽ:** trên đồ thị in trong phiếu, tại $a = 0$ nhánh trái kết thúc bằng **chấm đặc** còn nhánh phải bắt đầu bằng **vòng rỗng**, nên thực tế $\\lim_{x \\to 0^-} g(x) = g(0) \\ne \\lim_{x \\to 0^+} g(x)$ (ngược chiều trái/phải so với câu hỏi). Không có điểm nào khác trên hình thỏa mãn chính xác (d); nếu đề bài đảo vị trí chấm đặc ở nhánh phải thì đáp án dự định là $a = 0$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Chọn $a=0$. Điểm $4$ cũng thỏa nếu đồ thị có giá trị xác định tại đó."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$a=-3$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$a=0$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "Không có điểm thỏa mãn được xác nhận trong các dữ kiện đã cho."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1306,25 +3406,73 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$\\lim_{x \\to a} g(x)$ không tồn tại nhưng $g(a)$ xác định.",
-          "solution": "**$a = 0$** (bước nhảy, $g(0) \\approx 0.5$ xác định) hoặc **$a = 4$** (dao động không có giới hạn nhưng hàm vẫn nhận giá trị)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phân biệt giá trị và giới hạn",
+                "content": "Chấm đặc cho biết hàm xác định tại điểm. Giới hạn hai phía lại phụ thuộc vào hành vi của hai nhánh gần điểm đó. Tại $0$ có chấm đặc nên $g(0)=0.5$."
+              },
+              {
+                "stepTitle": "Đối chiếu hai phía",
+                "content": "Nhánh trái tiến về $0.5$ còn nhánh phải tiến về $-1$, do đó giới hạn chung không tồn tại. Tại $4$, sự dao động cũng phá giới hạn nhưng cần có giá trị $g(4)$ mới thỏa đủ cả hai yêu cầu."
+              }
+            ],
+            "finalAnswer": "Chọn $a=0$. Điểm $4$ cũng thỏa nếu đồ thị có giá trị xác định tại đó."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$\\lim_{x \\to a} g(x)$ tồn tại nhưng $g(a)$ không xác định.",
-          "solution": "**$a = -3$** (lỗ thủng: giới hạn hai phía đều tiến về cùng tung độ, nhưng vòng tròn rỗng nên $g(-3)$ không xác định)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm nơi thiếu giá trị",
+                "content": "Một lỗ thủng không có chấm đặc thay thế cho thấy hàm không xác định ngay ở hoành độ đó. Theo mô tả, vị trí này là $-3$."
+              },
+              {
+                "stepTitle": "Kiểm tra hai phía",
+                "content": "Hai nhánh tiến về cùng tung độ của vòng rỗng, nên giới hạn vẫn tồn tại dù không có giá trị tại điểm."
+              }
+            ],
+            "finalAnswer": "$a=-3$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "Cả hai giới hạn một phía tại $a$ tồn tại nhưng $\\lim_{x \\to a} g(x)$ không tồn tại.",
-          "solution": "**$a = 0$** ($\\lim_{x \\to 0^-} g(x) \\approx 0.5$ và $\\lim_{x \\to 0^+} g(x) \\approx -1$ đều tồn tại nhưng khác nhau)."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra hai giới hạn riêng",
+                "content": "Tại $0$, đi theo đường từ trái thu được $0.5$, đi từ phải thu được $-1$. Cả hai đều là số thực hữu hạn."
+              },
+              {
+                "stepTitle": "So sánh",
+                "content": "Vì $0.5\\ne-1$, hai nhánh không cùng tiến tới một giá trị nên không tồn tại giới hạn hai phía. Chấm đặc không làm thay đổi hai giới hạn này."
+              }
+            ],
+            "finalAnswer": "$a=0$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$\\lim_{x \\to a^+} g(x) = g(a)$ nhưng $\\lim_{x \\to a^-} g(x) \\ne g(a)$.",
-          "solution": "**Lưu ý đối chiếu hình vẽ:** trên đồ thị in trong phiếu, tại $a = 0$ nhánh trái kết thúc bằng **chấm đặc** còn nhánh phải bắt đầu bằng **vòng rỗng**, nên thực tế $\\lim_{x \\to 0^-} g(x) = g(0) \\ne \\lim_{x \\to 0^+} g(x)$ (ngược chiều trái/phải so với câu hỏi). Không có điểm nào khác trên hình thỏa mãn chính xác (d); nếu đề bài đảo vị trí chấm đặc ở nhánh phải thì đáp án dự định là $a = 0$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đối chiếu dấu chấm ở bước nhảy",
+                "content": "Đề yêu cầu liên tục phải nhưng không liên tục trái. Tại $0$, chấm đặc ở $(0,0.5)$ nên $g(0)=0.5$. Nhánh phải bắt đầu ở vòng rỗng $(0,-1)$ nên giới hạn phải là $-1$."
+              },
+              {
+                "stepTitle": "Kiểm tra các vị trí khác",
+                "content": "Tại $0$ hàm thực tế liên tục trái, trái với yêu cầu. Tại $-3$ giá trị hàm bị thiếu, còn dao động quanh $4$ không cho thấy một nhánh phải tiến về $g(4)$. Do vậy không thể chọn một trong các điểm này từ mô tả."
+              }
+            ],
+            "finalAnswer": "Không có điểm thỏa mãn được xác nhận trong các dữ kiện đã cho."
+          }
         }
       ]
     },
@@ -1335,7 +3483,23 @@
       "title": "Câu 30: Tìm điểm tồn tại giới hạn của hàm từng đoạn 3 nhánh",
       "problem": "Cho hàm số:\n\n$$f(x) = \\begin{cases} e^x, & x \\le 0 \\\\ x - 1, & 0 < x < 1 \\\\ \\ln x, & x \\ge 1 \\end{cases}$$\n\nPhác thảo đồ thị và xác định tất cả các giá trị $a \\in \\mathbb{R}$ sao cho $\\lim_{x \\to a} f(x)$ tồn tại.",
       "hint": "Trên từng khoảng mở $(-\\infty, 0)$, $(0, 1)$, $(1, +\\infty)$, mỗi nhánh đều liên tục nên giới hạn luôn tồn tại. Chỉ cần kiểm tra hai điểm nối $a = 0$ và $a = 1$.",
-      "solution": "1. **Tại $a = 0$:**\n   - $\\lim_{x \\to 0^-} f(x) = e^0 = 1$.\n   - $\\lim_{x \\to 0^+} f(x) = 0 - 1 = -1$.\n   - Hai giới hạn một phía khác nhau ⇒ $\\lim_{x \\to 0} f(x)$ **không tồn tại**.\n2. **Tại $a = 1$:**\n   - $\\lim_{x \\to 1^-} f(x) = 1 - 1 = 0$.\n   - $\\lim_{x \\to 1^+} f(x) = \\ln 1 = 0$.\n   - Hai giới hạn một phía bằng nhau (và bằng $f(1) = 0$) ⇒ $\\lim_{x \\to 1} f(x) = 0$ **tồn tại**.\n3. **Kết luận:** $\\lim_{x \\to a} f(x)$ tồn tại với mọi $a \\in \\mathbb{R} \\setminus \\{0\\}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Phác thảo ba nhánh",
+            "content": "Vẽ $e^x$ ở bên trái với chấm đặc $(0,1)$. Vẽ đoạn $y=x-1$ từ vòng rỗng $(0,-1)$ tới vòng rỗng $(1,0)$. Vẽ nhánh $\\ln x$ từ chấm đặc $(1,0)$ về bên phải. Bên trong mỗi khoảng, các biểu thức đều liên tục."
+          },
+          {
+            "stepTitle": "Kiểm tra tại 0",
+            "content": "Giới hạn trái là $e^0=1$, giới hạn phải là $0-1=-1$. Vì khác nhau nên không có giới hạn chung."
+          },
+          {
+            "stepTitle": "Kiểm tra tại 1",
+            "content": "Giới hạn trái là $1-1=0$ và giới hạn phải là $\\ln1=0$. Chúng bằng nhau nên giới hạn tồn tại, dù công thức đổi tại đây."
+          }
+        ],
+        "finalAnswer": "Giới hạn tồn tại với mọi $a\\in\\mathbb R\\setminus\\{0\\}$."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1353,7 +3517,59 @@
       "title": "Câu 31: Tính 12 giới hạn vô cực",
       "problem": "Xác định 12 giới hạn vô cực sau:\n\n- (a) $\\lim_{x \\to 5^+} \\frac{x+1}{x-5}$, (b) $\\lim_{x \\to 5^-} \\frac{x+1}{x-5}$, (c) $\\lim_{x \\to 2} \\frac{x^2}{(x-2)^2}$, (d) $\\lim_{x \\to 3^-} \\frac{\\sqrt{x}}{(x-3)^5}$\n- (e) $\\lim_{x \\to 1^+} \\ln(\\sqrt{x} - 1)$, (f) $\\lim_{x \\to 0^+} \\ln(\\sin x)$, (g) $\\lim_{x \\to (\\pi/2)^+} \\frac{1}{x}\\sec x$, (h) $\\lim_{x \\to \\pi^-} x\\cot x$\n- (i) $\\lim_{x \\to 1} \\frac{x^2 + 2x}{x^2 - 2x + 1}$, (j) $\\lim_{x \\to 3^-} \\frac{x^2 + 4x}{x^2 - 2x - 3}$, (k) $\\lim_{x \\to 0} (\\ln x^2 - x^{-2})$, (l) $\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\ln x\\right)$",
       "hint": "Phân tích dấu của tử và mẫu quanh điểm tới hạn (kiểm tra $0^+$ hay $0^-$). Với logarit nhớ $\\lim_{u \\to 0^+} \\ln u = -\\infty$. Với tổng hai số hạng, kiểm tra xem chúng có cùng dấu vô cực hay không.",
-      "solution": "- (a) Tử $\\to 6 > 0$, mẫu $\\to 0^+$ ⇒ **$+\\infty$**.\n- (b) Tử $\\to 6 > 0$, mẫu $\\to 0^-$ ⇒ **$-\\infty$**.\n- (c) Tử $\\to 4 > 0$, mẫu $(x-2)^2 \\to 0^+$ ⇒ **$+\\infty$**.\n- (d) Tử $\\to \\sqrt{3} > 0$, mẫu $(x-3)^5 \\to 0^-$ (mũ lẻ) ⇒ **$-\\infty$**.\n- (e) Khi $x \\to 1^+$, $\\sqrt{x} - 1 \\to 0^+$ ⇒ $\\ln(\\sqrt{x} - 1) \\to$ **$-\\infty$**.\n- (f) Khi $x \\to 0^+$, $\\sin x \\to 0^+$ ⇒ $\\ln(\\sin x) \\to$ **$-\\infty$**.\n- (g) Khi $x \\to (\\pi/2)^+$, $\\frac{1}{x} \\to \\frac{2}{\\pi} > 0$ và $\\cos x \\to 0^- \\implies \\sec x \\to -\\infty$ ⇒ **$-\\infty$**.\n- (h) Khi $x \\to \\pi^-$, $x \\to \\pi > 0$, $\\cos x \\to -1$, $\\sin x \\to 0^+ \\implies \\cot x \\to -\\infty$ ⇒ **$-\\infty$**.\n- (i) $\\frac{x^2 + 2x}{(x-1)^2}$: tử $\\to 3 > 0$, mẫu $\\to 0^+$ ⇒ **$+\\infty$**.\n- (j) $\\frac{x(x+4)}{(x-3)(x+1)}$: khi $x \\to 3^-$, tử $\\to 21 > 0$, $x+1 \\to 4 > 0$, $x-3 \\to 0^-$ ⇒ **$-\\infty$**.\n- (k) Khi $x \\to 0$: $x^2 \\to 0^+ \\implies \\ln x^2 \\to -\\infty$, đồng thời $-x^{-2} = -\\frac{1}{x^2} \\to -\\infty$ ⇒ tổng **$-\\infty$**.\n- (l) Khi $x \\to 0^+$: $\\frac{1}{x} \\to +\\infty$, đồng thời $-\\ln x \\to +\\infty$ ⇒ tổng **$+\\infty$**.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$+\\infty$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$+\\infty$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (f)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (g)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (h)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (i)",
+            "content": "$+\\infty$"
+          },
+          {
+            "stepTitle": "Ý (j)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (k)",
+            "content": "$-\\infty$"
+          },
+          {
+            "stepTitle": "Ý (l)",
+            "content": "$+\\infty$"
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "application",
       "conceptTags": [
@@ -1369,73 +3585,217 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "$\\lim_{x \\to 5^+} \\frac{x+1}{x-5}$",
-          "solution": "Tử $\\to 6 > 0$, mẫu $\\to 0^+$ ⇒ **$+\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định phía tiếp cận",
+                "content": "Đặt $x=5+h$ với $h\\to0^+$. Tử trở thành $6+h$ còn mẫu đúng bằng $h$, dương và nhỏ tùy ý."
+              },
+              {
+                "stepTitle": "Tách thương",
+                "content": "Ta có $(6+h)/h=6/h+1$. Vì $6/h\\to+\\infty$, cộng hằng số $1$ không thay đổi giới hạn."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "$\\lim_{x \\to 5^-} \\frac{x+1}{x-5}$",
-          "solution": "Tử $\\to 6 > 0$, mẫu $\\to 0^-$ ⇒ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định phía tiếp cận",
+                "content": "Viết $x=5-h$ với $h\\to0^+$. Khi ấy tử $6-h$ vẫn dương nhưng mẫu bằng $-h<0$."
+              },
+              {
+                "stepTitle": "Tách thương",
+                "content": "Ta có $(6-h)/(-h)=1-6/h$. Vì $6/h$ tăng vô hạn nên hiệu giảm không bị chặn."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-c",
           "label": "(c)",
           "prompt": "$\\lim_{x \\to 2} \\frac{x^2}{(x-2)^2}$",
-          "solution": "Tử $\\to 4 > 0$, mẫu $(x-2)^2 \\to 0^+$ ⇒ **$+\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra cả hai phía",
+                "content": "Đặt $h=x-2$. Tử $(2+h)^2$ tiến về $4$, còn mẫu $h^2$ dương với mọi $h\\ne0$ dù tiến tới từ trái hay phải."
+              },
+              {
+                "stepTitle": "Chặn dưới",
+                "content": "Khi $0<|h|<1$, $(2+h)^2>1$ nên thương lớn hơn $1/h^2$. Chặn dưới tiến tới dương vô cực từ cả hai phía."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         },
         {
           "id": "sub-d",
           "label": "(d)",
           "prompt": "$\\lim_{x \\to 3^-} \\frac{\\sqrt{x}}{(x-3)^5}$",
-          "solution": "Tử $\\to \\sqrt{3} > 0$, mẫu $(x-3)^5 \\to 0^-$ (mũ lẻ) ⇒ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét dấu lũy thừa",
+                "content": "Đặt $x=3-h$ với $h\\to0^+$. Vì lũy thừa bậc năm là lẻ nên $(x-3)^5=(-h)^5=-h^5$."
+              },
+              {
+                "stepTitle": "Xét độ lớn",
+                "content": "Tử $\\sqrt{3-h}\\to\\sqrt3>0$. Chia cho $-h^5$ có độ lớn tiến về không và dấu âm nên thương âm và không bị chặn dưới."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-e",
           "label": "(e)",
           "prompt": "$\\lim_{x \\to 1^+} \\ln(\\sqrt{x} - 1)$",
-          "solution": "Khi $x \\to 1^+$, $\\sqrt{x} - 1 \\to 0^+$ ⇒ $\\ln(\\sqrt{x} - 1) \\to$ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra miền logarit",
+                "content": "Với $x>1$, $\\sqrt x>1$ nên đối số dương. Nhân liên hợp được $\\sqrt x-1=(x-1)/(\\sqrt x+1)$, có tử về $0^+$ và mẫu về $2$."
+              },
+              {
+                "stepTitle": "Dùng giới hạn cơ bản",
+                "content": "Đặt $u=\\sqrt x-1$ thì $u\\to0^+$. Vì $\\ln u$ là hàm ngược của $e^y$ và $e^y\\to0$ khi $y\\to-\\infty$, ta được $\\ln u\\to-\\infty$."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-f",
           "label": "(f)",
           "prompt": "$\\lim_{x \\to 0^+} \\ln(\\sin x)$",
-          "solution": "Khi $x \\to 0^+$, $\\sin x \\to 0^+$ ⇒ $\\ln(\\sin x) \\to$ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra phía của đối số",
+                "content": "Với $0<x<\\pi/2$ ta có $\\sin x>0$. Tính liên tục của sin cho $\\sin x\\to\\sin0=0$, vì vậy đối số tiến tới $0$ từ phía dương."
+              },
+              {
+                "stepTitle": "Áp dụng giới hạn logarit",
+                "content": "Đặt $u=\\sin x$. Vì $\\ln u\\to-\\infty$ khi $u\\to0^+$, phép thế này cho đúng giới hạn cần tìm."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-g",
           "label": "(g)",
           "prompt": "$\\lim_{x \\to (\\pi/2)^+} \\frac{1}{x}\\sec x$",
-          "solution": "Khi $x \\to (\\pi/2)^+$, $\\frac{1}{x} \\to \\frac{2}{\\pi} > 0$ và $\\cos x \\to 0^- \\implies \\sec x \\to -\\infty$ ⇒ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xác định dấu cos",
+                "content": "Đặt $x=\\pi/2+h$ với $h\\to0^+$. Dùng $\\cos(\\pi/2+h)=-\\sin h$ nên $\\cos x\\to0^-$."
+              },
+              {
+                "stepTitle": "Xét tích",
+                "content": "Từ $\\sec x=1/\\cos x$ có $\\sec x\\to-\\infty$. Thừa số $1/x\\to2/\\pi>0$ hữu hạn nên giữ nguyên dấu và tính vô hạn của tích."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-h",
           "label": "(h)",
           "prompt": "$\\lim_{x \\to \\pi^-} x\\cot x$",
-          "solution": "Khi $x \\to \\pi^-$, $x \\to \\pi > 0$, $\\cos x \\to -1$, $\\sin x \\to 0^+ \\implies \\cot x \\to -\\infty$ ⇒ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đưa về sin và cos",
+                "content": "Đặt $x=\\pi-h$ với $h\\to0^+$. Ta có $\\sin x=\\sin h\\to0^+$ và $\\cos x=-\\cos h\\to-1$."
+              },
+              {
+                "stepTitle": "Xét thương",
+                "content": "Viết $x\\cot x=x\\cos x/\\sin x$. Tử tiến về $-\\pi$ khác không, mẫu dương tiến về không nên thương tiến về âm vô cực."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-i",
           "label": "(i)",
           "prompt": "$\\lim_{x \\to 1} \\frac{x^2 + 2x}{x^2 - 2x + 1}$",
-          "solution": "$\\frac{x^2 + 2x}{(x-1)^2}$: tử $\\to 3 > 0$, mẫu $\\to 0^+$ ⇒ **$+\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Phân tích mẫu",
+                "content": "Nhận ra $x^2-2x+1=(x-1)^2$. Với $x\\ne1$ mẫu dương ở cả hai phía, và khi $x\\to1$ mẫu tiến về $0$."
+              },
+              {
+                "stepTitle": "Kiểm tra tử",
+                "content": "Tử $x^2+2x$ tiến về $1+2=3>0$, nên không có nhân tử triệt tiêu điểm kỳ dị. Chia lượng dương này cho mẫu tiến tới $0^+$ cho cùng kết quả từ hai phía."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         },
         {
           "id": "sub-j",
           "label": "(j)",
           "prompt": "$\\lim_{x \\to 3^-} \\frac{x^2 + 4x}{x^2 - 2x - 3}$",
-          "solution": "$\\frac{x(x+4)}{(x-3)(x+1)}$: khi $x \\to 3^-$, tử $\\to 21 > 0$, $x+1 \\to 4 > 0$, $x-3 \\to 0^-$ ⇒ **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tách thừa số quyết định dấu",
+                "content": "Phân tích $x^2-2x-3=(x-3)(x+1)$ và $x^2+4x=x(x+4)$. Khi $x\\to3^-$, $x-3\\to0^-$ còn $x+1\\to4$."
+              },
+              {
+                "stepTitle": "Tính phần hữu hạn",
+                "content": "Thương $x(x+4)/(x+1)$ tiến tới $21/4>0$. Nhân với $1/(x-3)\\to-\\infty$ cho giới hạn âm vô cực."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-k",
           "label": "(k)",
           "prompt": "$\\lim_{x \\to 0} (\\ln x^2 - x^{-2})$",
-          "solution": "Khi $x \\to 0$: $x^2 \\to 0^+ \\implies \\ln x^2 \\to -\\infty$, đồng thời $-x^{-2} = -\\frac{1}{x^2} \\to -\\infty$ ⇒ tổng **$-\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Xét từ hai phía",
+                "content": "Đặt $u=x^2$. Dù $x$ tiến về $0$ từ phía nào, $u\\to0^+$ nên $\\ln u$ luôn có nghĩa trong lân cận bỏ gốc."
+              },
+              {
+                "stepTitle": "Xét dấu hai hạng",
+                "content": "Biểu thức bằng $\\ln u-1/u$. Khi $u\\to0^+$, $\\ln u$ và $-1/u$ cùng tiến về $-\\infty$, nên không có sự triệt tiêu giữa chúng."
+              }
+            ],
+            "finalAnswer": "$-\\infty$"
+          }
         },
         {
           "id": "sub-l",
           "label": "(l)",
           "prompt": "$\\lim_{x \\to 0^+} \\left(\\frac{1}{x} - \\ln x\\right)$",
-          "solution": "Khi $x \\to 0^+$: $\\frac{1}{x} \\to +\\infty$, đồng thời $-\\ln x \\to +\\infty$ ⇒ tổng **$+\\infty$**."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tách dấu âm",
+                "content": "Với $x>0$, viết $-\\ln x=\\ln(1/x)$. Do đó biểu thức bằng $1/x+\\ln(1/x)$."
+              },
+              {
+                "stepTitle": "Xét hai số hạng",
+                "content": "Khi $x\\to0^+$, đặt $u=1/x\\to+\\infty$. Cả $u$ và $\\ln u$ đều tiến tới $+\\infty$, nên tổng cũng tăng vô hạn."
+              }
+            ],
+            "finalAnswer": "$+\\infty$"
+          }
         }
       ]
     },
@@ -1446,7 +3806,19 @@
       "title": "Câu 32: Khảo sát hàm dấu signum và giới hạn tại 0",
       "problem": "Cho hàm signum: $\\operatorname{sgn} x = \\begin{cases} -1, & x < 0 \\\\ 0, & x = 0 \\\\ 1, & x > 0 \\end{cases}$.\n\n- (a) Phác thảo đồ thị.\n- (b) Tính (hoặc giải thích không tồn tại): (i) $\\lim_{x \\to 0^+} \\operatorname{sgn} x$, (ii) $\\lim_{x \\to 0^-} \\operatorname{sgn} x$, (iii) $\\lim_{x \\to 0} \\operatorname{sgn} x$, (iv) $\\lim_{x \\to 0} |\\operatorname{sgn} x|$.",
       "hint": "Lưu ý giá trị tại $x = 0$ không ảnh hưởng tới giới hạn khi $x \\to 0$ (cả $|\\operatorname{sgn} x|$ cũng bằng $1$ với mọi $x \\ne 0$).",
-      "solution": "- (a) Đồ thị gồm tia ngang $y = -1$ ($x < 0$) dừng ở vòng rỗng $(0, -1)$, điểm cô lập đặc $(0, 0)$, và tia ngang $y = 1$ ($x > 0$) bắt đầu từ vòng rỗng $(0, 1)$.\n- (b):\n  - (i) $\\lim_{x \\to 0^+} \\operatorname{sgn} x = 1$.\n  - (ii) $\\lim_{x \\to 0^-} \\operatorname{sgn} x = -1$.\n  - (iii) $\\lim_{x \\to 0} \\operatorname{sgn} x$ **không tồn tại** vì hai giới hạn một phía khác nhau ($1 \\ne -1$).\n  - (iv) Với mọi $x \\ne 0$, $|\\operatorname{sgn} x| = 1$, nên $\\lim_{x \\to 0} |\\operatorname{sgn} x| = 1$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "Hai tia $y=-1$ với $x<0$, $y=1$ với $x>0$ và điểm riêng $(0,0)$."
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "(i) $1$, (ii) $-1$, (iii) không tồn tại, (iv) $1$."
+          }
+        ],
+        "finalAnswer": "Các đáp số được liệt kê theo từng ý ở trên."
+      },
       "isCompleted": false,
       "difficulty": "foundation",
       "conceptTags": [
@@ -1461,13 +3833,41 @@
           "id": "sub-a",
           "label": "(a)",
           "prompt": "Phác thảo đồ thị.",
-          "solution": "Đồ thị gồm tia ngang $y = -1$ ($x < 0$) dừng ở vòng rỗng $(0, -1)$, điểm cô lập đặc $(0, 0)$, và tia ngang $y = 1$ ($x > 0$) bắt đầu từ vòng rỗng $(0, 1)$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Vẽ hai nhánh",
+                "content": "Theo định nghĩa, bên trái gốc hàm bằng $-1$, bên phải bằng $1$. Vẽ hai tia ngang với vòng rỗng tại $(0,-1)$ và $(0,1)$ vì hai điều kiện đều không chứa $0$."
+              },
+              {
+                "stepTitle": "Đặt giá trị tại gốc",
+                "content": "Vì $\\operatorname{sgn}0=0$, thêm chấm đặc ở $(0,0)$. Không vẽ đoạn đứng nối hai tia vì mỗi hoành độ chỉ có một đầu ra."
+              }
+            ],
+            "finalAnswer": "Hai tia $y=-1$ với $x<0$, $y=1$ với $x>0$ và điểm riêng $(0,0)$."
+          }
         },
         {
           "id": "sub-b",
           "label": "(b)",
           "prompt": "Tính (hoặc giải thích không tồn tại): (i) $\\lim_{x \\to 0^+} \\operatorname{sgn} x$, (ii) $\\lim_{x \\to 0^-} \\operatorname{sgn} x$, (iii) $\\lim_{x \\to 0} \\operatorname{sgn} x$, (iv) $\\lim_{x \\to 0} |\\operatorname{sgn} x|$.",
-          "solution": "- (i) $\\lim_{x \\to 0^+} \\operatorname{sgn} x = 1$.\n  - (ii) $\\lim_{x \\to 0^-} \\operatorname{sgn} x = -1$.\n  - (iii) $\\lim_{x \\to 0} \\operatorname{sgn} x$ **không tồn tại** vì hai giới hạn một phía khác nhau ($1 \\ne -1$).\n  - (iv) Với mọi $x \\ne 0$, $|\\operatorname{sgn} x| = 1$, nên $\\lim_{x \\to 0} |\\operatorname{sgn} x| = 1$."
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính từng phía",
+                "content": "Với $x>0$ hàm luôn bằng $1$ nên giới hạn phải là $1$. Với $x<0$ hàm luôn bằng $-1$ nên giới hạn trái là $-1$."
+              },
+              {
+                "stepTitle": "Kiểm tra giới hạn chung",
+                "content": "Vì hai giới hạn một phía khác nhau, hàm dấu không có giới hạn hai phía tại $0$. Giá trị đúng tại $0$ không ảnh hưởng tới kết luận này."
+              },
+              {
+                "stepTitle": "Xét trị tuyệt đối",
+                "content": "Với mọi $x\\ne0$ thì $|\\operatorname{sgn}x|=1$. Bởi vậy trên lân cận bỏ gốc hàm sau khi lấy trị tuyệt đối là hằng số."
+              }
+            ],
+            "finalAnswer": "(i) $1$, (ii) $-1$, (iii) không tồn tại, (iv) $1$."
+          }
         }
       ]
     },
@@ -1478,7 +3878,23 @@
       "title": "Câu 33: Chứng minh giới hạn hàm Dirichlet biến thể bằng nguyên lý kẹp",
       "problem": "Cho hàm số $f(x) = \\begin{cases} x^2, & x \\in \\mathbb{Q} \\\\ 0, & x \\notin \\mathbb{Q} \\end{cases}$. Hãy chứng minh $\\lim_{x \\to 0} f(x) = 0$.",
       "hint": "Với mọi số thực $x$ (dù hữu tỉ hay vô tỉ), ta luôn có $0 \\le f(x) \\le x^2$. Áp dụng định lý kẹp (Squeeze Theorem) hoặc trực tiếp $\\varepsilon\\text{–}\\delta$.",
-      "solution": "1. Với mọi $x \\in \\mathbb{R}$:\n   - Nếu $x \\in \\mathbb{Q}$ thì $f(x) = x^2$, thỏa $0 \\le x^2 \\le x^2$.\n   - Nếu $x \\notin \\mathbb{Q}$ thì $f(x) = 0$, thỏa $0 \\le 0 \\le x^2$.\n2. Do đó ta luôn có bất đẳng thức kẹp:\n\n$$0 \\le f(x) \\le x^2 \\quad \\forall x \\in \\mathbb{R}$$\n\n3. Mà $\\lim_{x \\to 0} 0 = 0$ và $\\lim_{x \\to 0} x^2 = 0$, nên theo **định lý kẹp**:\n\n$$\\lim_{x \\to 0} f(x) = 0$$\n\n*(Hoặc theo $\\varepsilon\\text{–}\\delta$: với mọi $\\varepsilon > 0$, chọn $\\delta = \\sqrt{\\varepsilon}$; khi $0 < |x| < \\delta$ thì $|f(x) - 0| \\le x^2 < \\delta^2 = \\varepsilon$.)*",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tìm hai hàm chặn",
+            "content": "Khi $x$ hữu tỉ, $f(x)=x^2$. Khi $x$ vô tỉ, $f(x)=0$. Vì $x^2\\ge0$ nên trong cả hai trường hợp $0\\le f(x)\\le x^2$."
+          },
+          {
+            "stepTitle": "Áp dụng định lý kẹp",
+            "content": "Khi $x\\to0$, hàm hằng $0$ và hàm $x^2$ cùng có giới hạn $0$. Do đó mọi giá trị $f(x)$ nằm giữa hai chặn đều tiến về $0$."
+          },
+          {
+            "stepTitle": "Kiểm tra bằng định nghĩa",
+            "content": "Cho $\\varepsilon>0$ và chọn $\\delta=\\sqrt\\varepsilon$. Khi $0<|x|<\\delta$, ta có $|f(x)-0|\\le x^2<\\delta^2=\\varepsilon$."
+          }
+        ],
+        "finalAnswer": "$\\displaystyle\\lim_{x\\to0}f(x)=0$."
+      },
       "isCompleted": false,
       "difficulty": "advanced",
       "conceptTags": [
