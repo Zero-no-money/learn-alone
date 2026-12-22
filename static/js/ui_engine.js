@@ -119,35 +119,8 @@ export function playTactileClick(kind = "tick", force = false) {
   }
 }
 
-export function attachSpecularBorders(root) {
-  if (!root || typeof window === "undefined") return;
-  const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
-  if (!finePointer) return;
-
-  const targets = root.querySelectorAll(".specular-card, .tilt-card, .study-block, .srs-deck");
-  targets.forEach((el) => {
-    if (el.dataset.specularBound === "1") return;
-    el.dataset.specularBound = "1";
-    let rafId = 0;
-    let cx = 0;
-    let cy = 0;
-
-    const flush = () => {
-      rafId = 0;
-      if (getEffectsLock()) return;
-      const rect = el.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      el.style.setProperty("--mx", `${(cx - rect.left).toFixed(1)}px`);
-      el.style.setProperty("--my", `${(cy - rect.top).toFixed(1)}px`);
-    };
-
-    el.addEventListener("pointermove", (e) => {
-      if (getEffectsLock()) return;
-      cx = e.clientX;
-      cy = e.clientY;
-      if (!rafId) rafId = window.requestAnimationFrame(flush);
-    });
-  });
+export function attachSpecularBorders() {
+  // No-op in the unified flat dark design system (prevents per-frame pointermove layout thrashing).
 }
 
 function registerServiceWorker() {

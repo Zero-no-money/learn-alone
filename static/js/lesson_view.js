@@ -531,16 +531,21 @@ export async function renderLessonView(
         return `
           <section class="section-card" id="sec-${escapeHtml(sec.id)}" data-sec-id="${escapeHtml(sec.id)}" data-feynman-map="${feynmanMapAttr}" data-feynman-single="${feynmanSingleAttr}">
             <div class="section-header">
-              <h2>${escapeHtml(sec.title)}</h2>
+              <button type="button" class="section-collapse-btn" data-sec-toggle="${escapeHtml(sec.id)}" aria-expanded="true" title="Thu gọn / mở rộng mục này">
+                ${icon("chevronDown")}
+                <h2>${escapeHtml(sec.title)}</h2>
+              </button>
               <button type="button" class="complete-btn ${isDone ? "is-done" : ""}" data-sec-id="${escapeHtml(sec.id)}" aria-pressed="${isDone}">
                 <span class="complete-icon-ring">${icon("check")}</span>
                 <span class="complete-label">${isDone ? "Đã học" : "Đánh dấu xong"}</span>
               </button>
             </div>
-            ${blocksHtml}
-            ${diagramsHtml}
-            ${tipsHtml}
-            ${recallHtml}
+            <div class="section-card-body">
+              ${blocksHtml}
+              ${diagramsHtml}
+              ${tipsHtml}
+              ${recallHtml}
+            </div>
           </section>
         `;
       })
@@ -1144,14 +1149,30 @@ export async function renderLessonView(
       });
     });
 
+    // Collapsible lesson sections
+    root.querySelectorAll(".section-collapse-btn[data-sec-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".section-card");
+        if (!card) return;
+        const collapsed = card.classList.toggle("is-section-collapsed");
+        btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        resizeSmoothScroll();
+      });
+    });
+
     // Smooth jump when clicking a sub-section in the current lesson
     root.querySelectorAll(".sb-sublink").forEach((a) => {
       a.addEventListener("click", (e) => {
         if (mobileDrawerOpen) setMobileDrawerOpen(false);
         if (a.dataset.lid === lesson.id && a.dataset.secId) {
           e.preventDefault();
+          const secCard = document.getElementById(`sec-${a.dataset.secId}`);
+          if (secCard && secCard.classList.contains("is-section-collapsed")) {
+            secCard.classList.remove("is-section-collapsed");
+            secCard.querySelector(".section-collapse-btn")?.setAttribute("aria-expanded", "true");
+          }
           setActiveSublink(a.dataset.secId);
-          document.getElementById(`sec-${a.dataset.secId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          secCard?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     });
@@ -1719,6 +1740,10 @@ export async function renderLessonView(
     if (targetSectionId) {
       const targetEl = document.getElementById(`sec-${targetSectionId}`);
       if (targetEl) {
+        if (targetEl.classList.contains("is-section-collapsed")) {
+          targetEl.classList.remove("is-section-collapsed");
+          targetEl.querySelector(".section-collapse-btn")?.setAttribute("aria-expanded", "true");
+        }
         setActiveSublink(targetSectionId);
         targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {

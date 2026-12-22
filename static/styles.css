@@ -11348,6 +11348,175 @@ h1, h2, h3, h4,
   }
 }
 
+/* Collapsible Chapter Parts & Cards */
+.ex-part-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ex-part-heading {
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.ex-part-heading:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.ex-part-heading-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ex-part-chev {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.ex-part-group.is-collapsed .ex-part-chev {
+  transform: rotate(-90deg);
+}
+
+.ex-part-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ex-part-group.is-collapsed > .ex-part-body {
+  display: none;
+}
+
+.ex-collapse-all-parts-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.ex-card-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-ex-card-toggle {
+  padding: 4px 6px;
+}
+
+.btn-ex-card-toggle .ui-icon {
+  transition: transform 0.18s ease;
+}
+
+.exercise-card.is-card-collapsed .btn-ex-card-toggle .ui-icon {
+  transform: rotate(-90deg);
+}
+
+.exercise-card.is-card-collapsed > .ex-card-collapsible {
+  display: none;
+}
+
+.exercise-card.is-card-collapsed > .ex-card-title {
+  margin-bottom: 0;
+}
+
+.section-collapse-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.section-collapse-btn h2 {
+  margin: 0;
+  min-width: 0;
+}
+
+.section-collapse-btn .ui-icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+
+.section-card.is-section-collapsed .section-collapse-btn .ui-icon {
+  transform: rotate(-90deg);
+}
+
+.section-card.is-section-collapsed > .section-card-body {
+  display: none;
+}
+
+.section-card.is-section-collapsed > .section-header {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Performance & Compositing Optimization (v38) */
+.topbar,
+.lesson-topbar,
+.lesson-sidebar,
+.exam-sticky-bar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.topbar,
+.lesson-topbar {
+  background: rgba(11, 15, 23, 0.98);
+}
+
+.specular-card::after,
+.study-block::after,
+.srs-deck::after {
+  display: none;
+}
+
+.exercise-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 260px;
+}
+
+.section-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+.comparison-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+}
+
+.mistake-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+@media (min-width: 1024px) {
+  body.has-theory-panel .scratchpad-fab {
+    right: 480px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .lesson-canvas-animate {

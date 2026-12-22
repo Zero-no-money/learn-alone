@@ -10,7 +10,7 @@ import { api } from "./api.js";
 import { celebrate, touchStudyDay } from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
-import { enhanceAcademicDom, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { enhanceKatexBoxes, escapeHtml, renderMarkdownHtml } from "./renderer.js";
 import { groupCoursesBySubject } from "./subjects.js";
 
 const DIFF_META = {
@@ -251,8 +251,33 @@ export async function renderExercisesView(
     const openSolutions = new Set();
     const openSubSolutions = new Set();
     const openHints = new Set();
+    const collapsedParts = new Set();
+    const collapsedCards = new Set();
+    let partsInitialized = false;
     let statusFilter = "all"; // all | pending | done
-    let partFilter = "all"; // all | "7.1" | "7.2" | ...
+    let partFilter = "all"; // all | "7.1" | "7.2" | "Phần 1" | ...
+
+    const resolveExercisePart = (ex) => {
+      if (ex.part) {
+        return { key: ex.part, title: ex.partTitle || `Phần ${ex.part}` };
+      }
+      const m = String(ex.title || "").match(/^(Phần\s+\d+)/i);
+      if (m) {
+        return { key: m[1], title: m[1] };
+      }
+      return { key: "", title: "" };
+    };
+
+    const hydrateLazySlot = (panelEl, markdown, isHint = false) => {
+      if (!panelEl || !markdown) return;
+      const slot = panelEl.querySelector(".ex-lazy-slot");
+      if (!slot || slot.dataset.rendered === "1") return;
+      slot.innerHTML = isHint
+        ? `<strong>Gợi ý hướng đi:</strong> ${renderMarkdownHtml(markdown)}`
+        : renderMarkdownHtml(markdown);
+      enhanceKatexBoxes(slot);
+      slot.dataset.rendered = "1";
+    };
 
     const paintChapter = () => {
       const allEx = pkg.exercises || [];
@@ -260,26 +285,39 @@ export async function renderExercisesView(
       const done = allEx.filter((e) => e.isCompleted).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
+      const subSolutionMap = new Map();
+      const singleSolutionMap = new Map();
+      const hintMap = new Map();
+
       const partMap = new Map();
       allEx.forEach((ex) => {
-        if (!ex.part) return;
-        if (!partMap.has(ex.part)) {
-          partMap.set(ex.part, {
-            key: ex.part,
-            title: ex.partTitle || `Phần ${ex.part}`,
+        const rp = resolveExercisePart(ex);
+        if (!rp.key) return;
+        if (!partMap.has(rp.key)) {
+          partMap.set(rp.key, {
+            key: rp.key,
+            title: rp.title,
             total: 0,
             done: 0,
           });
         }
-        const entry = partMap.get(ex.part);
+        const entry = partMap.get(rp.key);
         entry.total += 1;
         if (ex.isCompleted) entry.done += 1;
       });
       const parts = Array.from(partMap.values());
       const hasMultipleParts = parts.length >= 2;
+      if (!partsInitialized && hasMultipleParts) {
+        partsInitialized = true;
+        if (parts.length >= 3 && total >= 25) {
+          parts.slice(1).forEach((p) => collapsedParts.add(p.key));
+        }
+      }
       if (hasMultipleParts && partFilter !== "all" && !partMap.has(partFilter)) {
         partFilter = "all";
       }
+      const allPartsCollapsed =
+        hasMultipleParts && parts.every((p) => collapsedParts.has(p.key));
 
       const breadcrumbHtml = `
         <nav class="ex-breadcrumb" aria-label="Đường dẫn">
@@ -341,6 +379,13 @@ export async function renderExercisesView(
                      <button type="button" class="ex-status-pill ${statusFilter === "all" ? "is-active" : ""}" data-status="all">Tất cả (${total})</button>
                      <button type="button" class="ex-status-pill ${statusFilter === "pending" ? "is-active" : ""}" data-status="pending">Chưa làm (${total - done})</button>
                      <button type="button" class="ex-status-pill ${statusFilter === "done" ? "is-active" : ""}" data-status="done">Đã xong (${done})</button>
+                     ${
+                       hasMultipleParts && partFilter === "all"
+                         ? `<button type="button" class="btn btn-ghost btn-xs ex-collapse-all-parts-btn" data-all-collapsed="${allPartsCollapsed ? "1" : "0"}">
+                              ${icon("chevronDown")} <span>${allPartsCollapsed ? "Mở rộng tất cả" : "Thu gọn tất cả"}</span>
+                            </button>`
+                         : ""
+                     }
                    </div>
                  </div>`
               : ""
@@ -379,190 +424,283 @@ export async function renderExercisesView(
       }
 
       const filteredEx = allEx.filter((ex) => {
-        if (hasMultipleParts && partFilter !== "all" && ex.part !== partFilter) return false;
+        const rp = resolveExercisePart(ex);
+        if (hasMultipleParts && partFilter !== "all" && rp.key !== partFilter) return false;
         if (statusFilter === "done") return ex.isCompleted;
         if (statusFilter === "pending") return !ex.isCompleted;
         return true;
       });
 
-      let lastPartKey = null;
-      const cardsHtml = filteredEx.length
-        ? filteredEx
-            .map((ex) => {
-              const key = `${chapter.id}::${ex.id}`;
-              const isSolOpen = openSolutions.has(key);
-              const isHintOpen = openHints.has(key);
-              const dMeta = DIFF_META[ex.difficulty] || DIFF_META.application;
+      const renderExerciseCard = (ex) => {
+        const key = `${chapter.id}::${ex.id}`;
+        const rp = resolveExercisePart(ex);
+        const isSolOpen = openSolutions.has(key);
+        const isHintOpen = openHints.has(key);
+        const isCardCollapsed = collapsedCards.has(key);
+        const dMeta = DIFF_META[ex.difficulty] || DIFF_META.application;
 
-              let partHeadingHtml = "";
-              if (hasMultipleParts && partFilter === "all" && ex.part && ex.part !== lastPartKey) {
-                lastPartKey = ex.part;
-                const pMeta = partMap.get(ex.part);
-                partHeadingHtml = `
-                  <div class="ex-part-heading">
-                    <span class="ex-part-heading-title">${escapeHtml(pMeta?.title || `Phần ${ex.part}`)}</span>
-                    <span class="ex-part-heading-meta mono">${pMeta?.done ?? 0}/${pMeta?.total ?? 0} bài</span>
-                  </div>`;
+        if (ex.hint) hintMap.set(key, ex.hint);
+
+        const subQs = Array.isArray(ex.subQuestions) ? ex.subQuestions : [];
+        const hasSubQs = subQs.length > 0;
+        const allSubsOpen = hasSubQs && subQs.every((sq) => openSubSolutions.has(`${key}::${sq.id}`));
+
+        if (!hasSubQs && ex.solution) {
+          singleSolutionMap.set(key, ex.solution);
+        }
+
+        const bodyHtml = hasSubQs
+          ? `
+            ${ex.stem ? `<div class="ex-card-stem md-body">${renderMarkdownHtml(ex.stem)}</div>` : ""}
+            <div class="ex-subq-list">
+              ${subQs
+                .map((sq) => {
+                  const subKey = `${key}::${sq.id}`;
+                  subSolutionMap.set(subKey, sq.solution);
+                  const isSubOpen = openSubSolutions.has(subKey);
+                  return `
+                    <div class="ex-subq-item" data-subq-key="${escapeHtml(subKey)}">
+                      <div class="ex-subq-head">
+                        <span class="ex-subq-badge mono">${escapeHtml(sq.label)}</span>
+                        <div class="ex-subq-prompt md-body">${renderMarkdownHtml(sq.prompt)}</div>
+                      </div>
+                      <div class="ex-subq-actions">
+                        <button type="button"
+                                class="btn btn-ghost btn-xs btn-subq-sol ${isSubOpen ? "is-open" : ""}"
+                                data-subq-key="${escapeHtml(subKey)}"
+                                data-subq-label="${escapeHtml(sq.label)}"
+                                data-parent-key="${escapeHtml(key)}"
+                                aria-expanded="${isSubOpen ? "true" : "false"}">
+                          ${icon("fileText")} <span>${isSubOpen ? `Ẩn lời giải ý ${escapeHtml(sq.label)}` : `Xem lời giải ý ${escapeHtml(sq.label)}`}</span>
+                        </button>
+                      </div>
+                      <div class="ex-collapse ${isSubOpen ? "is-open" : ""}" data-subq-panel="${escapeHtml(subKey)}">
+                        <div class="ex-collapse-inner">
+                          <div class="ex-solution-box ex-subq-solution-box">
+                            <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải ý ${escapeHtml(sq.label)}</span></div>
+                            <div class="md-body ex-lazy-slot" data-rendered="${isSubOpen ? "1" : "0"}">${isSubOpen ? renderMarkdownHtml(sq.solution) : ""}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>`;
+                })
+                .join("")}
+            </div>`
+          : `<div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>`;
+
+        const solToggleBtnHtml = hasSubQs
+          ? `<button type="button"
+                     class="btn btn-primary btn-xs btn-ex-solution-all ${allSubsOpen ? "is-open" : ""}"
+                     data-key="${escapeHtml(key)}"
+                     data-sub-count="${subQs.length}"
+                     aria-expanded="${allSubsOpen ? "true" : "false"}">
+               ${icon("fileText")} <span>${allSubsOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${subQs.length} ý)`}</span>
+             </button>`
+          : `<button type="button"
+                     class="btn btn-primary btn-xs btn-ex-solution ${isSolOpen ? "is-open" : ""}"
+                     data-key="${escapeHtml(key)}"
+                     aria-expanded="${isSolOpen ? "true" : "false"}">
+               ${icon("fileText")} <span>${isSolOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}</span>
+             </button>`;
+
+        const bottomSolHtml = hasSubQs
+          ? ""
+          : `<div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
+               <div class="ex-collapse-inner">
+                 <div class="ex-solution-box">
+                   <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải chi tiết từng bước</span></div>
+                   <div class="md-body ex-lazy-slot" data-rendered="${isSolOpen ? "1" : "0"}">${isSolOpen ? renderMarkdownHtml(ex.solution) : ""}</div>
+                 </div>
+               </div>
+             </div>`;
+
+        return `
+          <article class="card exercise-card ${ex.isCompleted ? "is-completed" : ""} ${isCardCollapsed ? "is-card-collapsed" : ""}"
+                   data-course-id="${escapeHtml(chapter.id)}" data-ex-id="${escapeHtml(ex.id)}" data-card-key="${escapeHtml(key)}">
+            <div class="ex-card-top">
+              <div class="ex-card-badges">
+                ${rp.key ? `<span class="tag tag-primary mono">${escapeHtml(rp.key)}</span>` : ""}
+                <span class="tag ${dMeta.cls}">${escapeHtml(dMeta.label)}</span>
+                ${
+                  ex.isCompleted
+                    ? `<span class="tag tag-success">${icon("checkCircle")} Đã hoàn thành</span>`
+                    : ""
+                }
+                ${(ex.conceptTags || [])
+                  .slice(0, 3)
+                  .map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`)
+                  .join("")}
+              </div>
+              <div class="ex-card-top-actions">
+                <button type="button"
+                        class="btn btn-xs ${ex.isCompleted ? "btn-success" : "btn-secondary"} btn-ex-done"
+                        data-course-id="${escapeHtml(chapter.id)}"
+                        data-ex-id="${escapeHtml(ex.id)}"
+                        aria-pressed="${ex.isCompleted ? "true" : "false"}">
+                  ${icon(ex.isCompleted ? "checkCircle" : "checkSquare")}
+                  <span>${ex.isCompleted ? "Đã làm xong ✓" : "Đã làm xong"}</span>
+                </button>
+                <button type="button"
+                        class="btn btn-ghost btn-xs btn-ex-card-toggle"
+                        data-card-key="${escapeHtml(key)}"
+                        aria-expanded="${isCardCollapsed ? "false" : "true"}"
+                        title="${isCardCollapsed ? "Mở rộng bài tập" : "Thu gọn bài tập"}">
+                  ${icon("chevronDown")}
+                </button>
+              </div>
+            </div>
+
+            <h3 class="ex-card-title">${escapeHtml(ex.title)}</h3>
+            <div class="ex-card-collapsible">
+              ${bodyHtml}
+
+              <div class="ex-card-actions">
+                ${
+                  ex.hint
+                    ? `<button type="button"
+                               class="btn btn-ghost btn-xs btn-ex-hint ${isHintOpen ? "is-open" : ""}"
+                               data-key="${escapeHtml(key)}"
+                               aria-expanded="${isHintOpen ? "true" : "false"}">
+                         ${icon("lightbulb")} <span>${isHintOpen ? "Ẩn gợi ý" : "Xem gợi ý"}</span>
+                       </button>`
+                    : ""
+                }
+                ${solToggleBtnHtml}
+                <button type="button"
+                        class="btn btn-xs ${ex.isPinned ? "btn-warning" : "btn-ghost"} btn-ex-pin"
+                        data-course-id="${escapeHtml(chapter.id)}"
+                        data-ex-id="${escapeHtml(ex.id)}">
+                  ${icon("pin")} <span>${ex.isPinned ? "Đã ghim lỗi sai ✓" : "+ Ghim vào Sổ lỗi sai"}</span>
+                </button>
+                ${
+                  ex.relatedLessonId
+                    ? `<a class="btn btn-ghost btn-xs ex-theory-link"
+                          data-theory-ref="1"
+                          data-course-id="${escapeHtml(chapter.id)}"
+                          data-lesson-id="${escapeHtml(ex.relatedLessonId)}"
+                          data-section-id="${escapeHtml(ex.relatedSectionId || "")}"
+                          href="#/course/${encodeURIComponent(chapter.id)}/lesson/${encodeURIComponent(ex.relatedLessonId)}${ex.relatedSectionId ? `?section=${encodeURIComponent(ex.relatedSectionId)}` : ""}">
+                         ${icon("book")} <span>Xem lý thuyết</span>
+                       </a>`
+                    : ""
+                }
+              </div>
+
+              ${
+                ex.hint
+                  ? `<div class="ex-collapse ${isHintOpen ? "is-open" : ""}" data-hint-panel="${escapeHtml(key)}">
+                       <div class="ex-collapse-inner">
+                         <div class="ex-hint-box md-body ex-lazy-slot" data-rendered="${isHintOpen ? "1" : "0"}">${isHintOpen ? `<strong>Gợi ý hướng đi:</strong> ${renderMarkdownHtml(ex.hint)}` : ""}</div>
+                       </div>
+                     </div>`
+                  : ""
               }
 
-              const subQs = Array.isArray(ex.subQuestions) ? ex.subQuestions : [];
-              const hasSubQs = subQs.length > 0;
-              const allSubsOpen = hasSubQs && subQs.every((sq) => openSubSolutions.has(`${key}::${sq.id}`));
+              ${bottomSolHtml}
+            </div>
+          </article>`;
+      };
 
-              const bodyHtml = hasSubQs
-                ? `
-                  ${ex.stem ? `<div class="ex-card-stem md-body">${renderMarkdownHtml(ex.stem)}</div>` : ""}
-                  <div class="ex-subq-list">
-                    ${subQs
-                      .map((sq) => {
-                        const subKey = `${key}::${sq.id}`;
-                        const isSubOpen = openSubSolutions.has(subKey);
-                        return `
-                          <div class="ex-subq-item" data-subq-key="${escapeHtml(subKey)}">
-                            <div class="ex-subq-head">
-                              <span class="ex-subq-badge mono">${escapeHtml(sq.label)}</span>
-                              <div class="ex-subq-prompt md-body">${renderMarkdownHtml(sq.prompt)}</div>
-                            </div>
-                            <div class="ex-subq-actions">
-                              <button type="button"
-                                      class="btn btn-ghost btn-xs btn-subq-sol ${isSubOpen ? "is-open" : ""}"
-                                      data-subq-key="${escapeHtml(subKey)}"
-                                      data-subq-label="${escapeHtml(sq.label)}"
-                                      data-parent-key="${escapeHtml(key)}"
-                                      aria-expanded="${isSubOpen ? "true" : "false"}">
-                                ${icon("fileText")} <span>${isSubOpen ? `Ẩn lời giải ý ${escapeHtml(sq.label)}` : `Xem lời giải ý ${escapeHtml(sq.label)}`}</span>
-                              </button>
-                            </div>
-                            <div class="ex-collapse ${isSubOpen ? "is-open" : ""}" data-subq-panel="${escapeHtml(subKey)}">
-                              <div class="ex-collapse-inner">
-                                <div class="ex-solution-box ex-subq-solution-box">
-                                  <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải ý ${escapeHtml(sq.label)}</span></div>
-                                  <div class="md-body">${renderMarkdownHtml(sq.solution)}</div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>`;
-                      })
-                      .join("")}
-                  </div>`
-                : `<div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>`;
-
-              const solToggleBtnHtml = hasSubQs
-                ? `<button type="button"
-                           class="btn btn-primary btn-xs btn-ex-solution-all ${allSubsOpen ? "is-open" : ""}"
-                           data-key="${escapeHtml(key)}"
-                           data-sub-count="${subQs.length}"
-                           aria-expanded="${allSubsOpen ? "true" : "false"}">
-                     ${icon("fileText")} <span>${allSubsOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${subQs.length} ý)`}</span>
-                   </button>`
-                : `<button type="button"
-                           class="btn btn-primary btn-xs btn-ex-solution ${isSolOpen ? "is-open" : ""}"
-                           data-key="${escapeHtml(key)}"
-                           aria-expanded="${isSolOpen ? "true" : "false"}">
-                     ${icon("fileText")} <span>${isSolOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}</span>
-                   </button>`;
-
-              const bottomSolHtml = hasSubQs
-                ? ""
-                : `<div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
-                     <div class="ex-collapse-inner">
-                       <div class="ex-solution-box">
-                         <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải chi tiết từng bước</span></div>
-                         <div class="md-body">${renderMarkdownHtml(ex.solution)}</div>
-                       </div>
-                     </div>
-                   </div>`;
-
-              return `${partHeadingHtml}
-                <article class="card exercise-card ${ex.isCompleted ? "is-completed" : ""}"
-                         data-course-id="${escapeHtml(chapter.id)}" data-ex-id="${escapeHtml(ex.id)}">
-                  <div class="ex-card-top">
-                    <div class="ex-card-badges">
-                      ${ex.part ? `<span class="tag tag-primary mono">${escapeHtml(ex.part)}</span>` : ""}
-                      <span class="tag ${dMeta.cls}">${escapeHtml(dMeta.label)}</span>
-                      ${
-                        ex.isCompleted
-                          ? `<span class="tag tag-success">${icon("checkCircle")} Đã hoàn thành</span>`
-                          : ""
-                      }
-                      ${(ex.conceptTags || [])
-                        .slice(0, 3)
-                        .map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`)
-                        .join("")}
-                    </div>
-                    <button type="button"
-                            class="btn btn-xs ${ex.isCompleted ? "btn-success" : "btn-secondary"} btn-ex-done"
-                            data-course-id="${escapeHtml(chapter.id)}"
-                            data-ex-id="${escapeHtml(ex.id)}"
-                            aria-pressed="${ex.isCompleted ? "true" : "false"}">
-                      ${icon(ex.isCompleted ? "checkCircle" : "checkSquare")}
-                      <span>${ex.isCompleted ? "Đã làm xong ✓" : "Đã làm xong"}</span>
-                    </button>
-                  </div>
-
-                  <h3 class="ex-card-title">${escapeHtml(ex.title)}</h3>
-                  ${bodyHtml}
-
-                  <div class="ex-card-actions">
-                    ${
-                      ex.hint
-                        ? `<button type="button"
-                                   class="btn btn-ghost btn-xs btn-ex-hint ${isHintOpen ? "is-open" : ""}"
-                                   data-key="${escapeHtml(key)}"
-                                   aria-expanded="${isHintOpen ? "true" : "false"}">
-                             ${icon("lightbulb")} <span>${isHintOpen ? "Ẩn gợi ý" : "Xem gợi ý"}</span>
-                           </button>`
-                        : ""
-                    }
-                    ${solToggleBtnHtml}
-                    <button type="button"
-                            class="btn btn-xs ${ex.isPinned ? "btn-warning" : "btn-ghost"} btn-ex-pin"
-                            data-course-id="${escapeHtml(chapter.id)}"
-                            data-ex-id="${escapeHtml(ex.id)}">
-                      ${icon("pin")} <span>${ex.isPinned ? "Đã ghim lỗi sai ✓" : "+ Ghim vào Sổ lỗi sai"}</span>
-                    </button>
-                    ${
-                      ex.relatedLessonId
-                        ? `<a class="btn btn-ghost btn-xs ex-theory-link"
-                              data-theory-ref="1"
-                              data-course-id="${escapeHtml(chapter.id)}"
-                              data-lesson-id="${escapeHtml(ex.relatedLessonId)}"
-                              data-section-id="${escapeHtml(ex.relatedSectionId || "")}"
-                              href="#/course/${encodeURIComponent(chapter.id)}/lesson/${encodeURIComponent(ex.relatedLessonId)}${ex.relatedSectionId ? `?section=${encodeURIComponent(ex.relatedSectionId)}` : ""}">
-                             ${icon("book")} <span>Xem lý thuyết</span>
-                           </a>`
-                        : ""
-                    }
-                  </div>
-
-                  ${
-                    ex.hint
-                      ? `<div class="ex-collapse ${isHintOpen ? "is-open" : ""}" data-hint-panel="${escapeHtml(key)}">
-                           <div class="ex-collapse-inner">
-                             <div class="ex-hint-box md-body">
-                               <strong>Gợi ý hướng đi:</strong> ${renderMarkdownHtml(ex.hint)}
-                             </div>
-                           </div>
-                         </div>`
-                      : ""
-                  }
-
-                  ${bottomSolHtml}
-                </article>`;
-            })
-            .join("")
-        : `<div class="empty-box">Không có bài tập nào khớp bộ lọc trạng thái trong chương này.</div>`;
+      let cardsHtml = "";
+      if (!filteredEx.length) {
+        cardsHtml = `<div class="empty-box">Không có bài tập nào khớp bộ lọc trạng thái trong chương này.</div>`;
+      } else if (hasMultipleParts && partFilter === "all") {
+        const grouped = new Map();
+        filteredEx.forEach((ex) => {
+          const rp = resolveExercisePart(ex);
+          const gKey = rp.key || "__other";
+          if (!grouped.has(gKey)) grouped.set(gKey, { key: rp.key, title: rp.title || "Bài tập khác", items: [] });
+          grouped.get(gKey).items.push(ex);
+        });
+        cardsHtml = Array.from(grouped.values())
+          .map((grp) => {
+            const pMeta = partMap.get(grp.key);
+            const isCollapsed = grp.key ? collapsedParts.has(grp.key) : false;
+            return `
+              <section class="ex-part-group ${isCollapsed ? "is-collapsed" : ""}" data-part-group="${escapeHtml(grp.key)}">
+                <button type="button"
+                        class="ex-part-heading"
+                        data-toggle-part="${escapeHtml(grp.key)}"
+                        aria-expanded="${isCollapsed ? "false" : "true"}">
+                  <span class="ex-part-heading-left">
+                    <span class="ex-part-chev" aria-hidden="true">${icon("chevronDown")}</span>
+                    <span class="ex-part-heading-title">${escapeHtml(grp.title)}</span>
+                  </span>
+                  <span class="ex-part-heading-meta mono">${pMeta ? `${pMeta.done}/${pMeta.total}` : `${grp.items.length}`} bài</span>
+                </button>
+                <div class="ex-part-body">
+                  ${grp.items.map(renderExerciseCard).join("")}
+                </div>
+              </section>`;
+          })
+          .join("");
+      } else {
+        cardsHtml = filteredEx.map(renderExerciseCard).join("");
+      }
 
       root.innerHTML = `<div class="page-enter">
         ${headerHtml}
         <div class="ex-cards-stack">${cardsHtml}</div>
       </div>`;
 
-      enhanceAcademicDom(root);
+      enhanceKatexBoxes(root);
+
+      const syncCollapseAllBtn = () => {
+        const allBtn = root.querySelector(".ex-collapse-all-parts-btn");
+        if (!allBtn) return;
+        const collapsedAll = hasMultipleParts && parts.every((p) => collapsedParts.has(p.key));
+        allBtn.dataset.allCollapsed = collapsedAll ? "1" : "0";
+        const span = allBtn.querySelector("span");
+        if (span) span.textContent = collapsedAll ? "Mở rộng tất cả" : "Thu gọn tất cả";
+      };
+
+      root.querySelectorAll(".ex-part-heading[data-toggle-part]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pKey = btn.dataset.togglePart || "";
+          if (!pKey) return;
+          const group = btn.closest(".ex-part-group");
+          const nextCollapsed = !collapsedParts.has(pKey);
+          if (nextCollapsed) collapsedParts.add(pKey);
+          else collapsedParts.delete(pKey);
+          group?.classList.toggle("is-collapsed", nextCollapsed);
+          btn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+          syncCollapseAllBtn();
+        });
+      });
+
+      root.querySelector(".ex-collapse-all-parts-btn")?.addEventListener("click", (e) => {
+        const btn = e.currentTarget;
+        const currentlyAllCollapsed = btn.dataset.allCollapsed === "1";
+        const nextCollapsed = !currentlyAllCollapsed;
+        parts.forEach((p) => {
+          if (nextCollapsed) collapsedParts.add(p.key);
+          else collapsedParts.delete(p.key);
+        });
+        root.querySelectorAll(".ex-part-group").forEach((grp) => {
+          grp.classList.toggle("is-collapsed", nextCollapsed);
+          const trigger = grp.querySelector(".ex-part-heading");
+          trigger?.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+        });
+        syncCollapseAllBtn();
+      });
+
+      root.querySelectorAll(".btn-ex-card-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cKey = btn.dataset.cardKey || "";
+          const card = btn.closest(".exercise-card");
+          const nextCollapsed = !collapsedCards.has(cKey);
+          if (nextCollapsed) collapsedCards.add(cKey);
+          else collapsedCards.delete(cKey);
+          card?.classList.toggle("is-card-collapsed", nextCollapsed);
+          btn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+          btn.title = nextCollapsed ? "Mở rộng bài tập" : "Thu gọn bài tập";
+        });
+      });
 
       root.querySelectorAll(".ex-part-pill[data-part]").forEach((btn) => {
         btn.addEventListener("click", () => {
           partFilter = btn.dataset.part || "all";
+          if (partFilter !== "all") collapsedParts.delete(partFilter);
           paintChapter();
         });
       });
@@ -579,8 +717,12 @@ export async function renderExercisesView(
           const key = btn.dataset.key;
           const panel = root.querySelector(`.ex-collapse[data-hint-panel="${CSS.escape(key)}"]`);
           const nowOpen = !openHints.has(key);
-          if (nowOpen) openHints.add(key);
-          else openHints.delete(key);
+          if (nowOpen) {
+            openHints.add(key);
+            hydrateLazySlot(panel, hintMap.get(key) || "", true);
+          } else {
+            openHints.delete(key);
+          }
           panel?.classList.toggle("is-open", nowOpen);
           btn.classList.toggle("is-open", nowOpen);
           btn.setAttribute("aria-expanded", String(nowOpen));
@@ -609,8 +751,12 @@ export async function renderExercisesView(
           const parentKey = btn.dataset.parentKey || "";
           const panel = root.querySelector(`.ex-collapse[data-subq-panel="${CSS.escape(subKey)}"]`);
           const nowOpen = !openSubSolutions.has(subKey);
-          if (nowOpen) openSubSolutions.add(subKey);
-          else openSubSolutions.delete(subKey);
+          if (nowOpen) {
+            openSubSolutions.add(subKey);
+            hydrateLazySlot(panel, subSolutionMap.get(subKey) || "", false);
+          } else {
+            openSubSolutions.delete(subKey);
+          }
           panel?.classList.toggle("is-open", nowOpen);
           btn.classList.toggle("is-open", nowOpen);
           btn.setAttribute("aria-expanded", String(nowOpen));
@@ -629,8 +775,12 @@ export async function renderExercisesView(
             const sk = sb.dataset.subqKey;
             const lbl = sb.dataset.subqLabel || "";
             const panel = root.querySelector(`.ex-collapse[data-subq-panel="${CSS.escape(sk)}"]`);
-            if (nextOpen) openSubSolutions.add(sk);
-            else openSubSolutions.delete(sk);
+            if (nextOpen) {
+              openSubSolutions.add(sk);
+              hydrateLazySlot(panel, subSolutionMap.get(sk) || "", false);
+            } else {
+              openSubSolutions.delete(sk);
+            }
             panel?.classList.toggle("is-open", nextOpen);
             sb.classList.toggle("is-open", nextOpen);
             sb.setAttribute("aria-expanded", String(nextOpen));
@@ -646,8 +796,12 @@ export async function renderExercisesView(
           const key = btn.dataset.key;
           const panel = root.querySelector(`.ex-collapse[data-sol-panel="${CSS.escape(key)}"]`);
           const nowOpen = !openSolutions.has(key);
-          if (nowOpen) openSolutions.add(key);
-          else openSolutions.delete(key);
+          if (nowOpen) {
+            openSolutions.add(key);
+            hydrateLazySlot(panel, singleSolutionMap.get(key) || "", false);
+          } else {
+            openSolutions.delete(key);
+          }
           panel?.classList.toggle("is-open", nowOpen);
           btn.classList.toggle("is-open", nowOpen);
           btn.setAttribute("aria-expanded", String(nowOpen));

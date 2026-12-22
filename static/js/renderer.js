@@ -76,6 +76,7 @@ function protectMath(markdown) {
 
 const MAX_KATEX_CACHE = 1600;
 const katexHtmlCache = new Map();
+let hasUnrenderedMathFallback = false;
 
 export function renderKatexCached(latex, displayMode = false) {
   const src = String(latex ?? "").trim();
@@ -121,6 +122,7 @@ function restoreMath(html, tokens) {
           if (rendered !== null) return rendered;
         }
       }
+      hasUnrenderedMathFallback = true;
       return escapeHtml(raw);
     });
   });
@@ -958,8 +960,8 @@ export function enhanceAcademicDom(container) {
   // Upgrade markdown <details> proof blocks into smooth physics accordions
   upgradeSmoothAccordions(container);
 
-  // KaTeX math rendering (graceful no-op if offline)
-  if (typeof window.renderMathInElement === "function" && container.textContent?.includes("$")) {
+  // KaTeX math rendering — skip full-DOM scan unless restoreMath() fell back to raw text
+  if (hasUnrenderedMathFallback && typeof window.renderMathInElement === "function") {
     try {
       window.renderMathInElement(container, {
         delimiters: [
@@ -968,6 +970,7 @@ export function enhanceAcademicDom(container) {
         ],
         throwOnError: false,
       });
+      hasUnrenderedMathFallback = false;
     } catch {
       // Fallback: leave math text visible
     }
@@ -1078,7 +1081,7 @@ function initSchemaInteractiveDiagrams(container) {
   });
 }
 
-function enhanceKatexBoxes(container) {
+export function enhanceKatexBoxes(container) {
   container.querySelectorAll(".katex-display").forEach((disp) => {
     if (disp.parentElement?.classList.contains("katex-box")) return;
     const rawLatex = disp.querySelector('annotation[encoding="application/x-tex"]')?.textContent?.trim() || "";
