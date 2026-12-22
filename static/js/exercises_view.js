@@ -11,6 +11,7 @@ import { celebrate, touchStudyDay } from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
 import { enhanceKatexBoxes, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { normalizeSolution } from "./schema.js";
 import { groupCoursesBySubject } from "./subjects.js";
 
 const DIFF_META = {
@@ -20,7 +21,43 @@ const DIFF_META = {
 };
 
 const EXERCISE_IMPORT_NOTE =
-  "Chỉ bóc tách file bài tập đính kèm và tự biên soạn gợi ý + lời giải chi tiết vào exercises.json của chương này, giữ nguyên Bài học và Đề luyện hiện có.";
+  "Chỉ bóc tách file bài tập đính kèm và tự biên soạn lời giải chi tiết từng bước ({ steps: [{ stepTitle, content }], finalAnswer }) vào exercises.json của chương này, không làm tắt phép biến đổi trung gian, giữ nguyên Bài học và Đề luyện hiện có.";
+
+function renderInlineMarkdown(md) {
+  const html = renderMarkdownHtml(md || "");
+  return html.replace(/^\s*<p>([\s\S]*)<\/p>\s*$/i, "$1");
+}
+
+function renderStructuredSolutionHtml(rawSol) {
+  const { steps, finalAnswer } = normalizeSolution(rawSol);
+  if (!steps.length && !finalAnswer) return "";
+
+  const stepsHtml = steps
+    .map(
+      (step, idx) => `
+        <li class="ex-sol-step">
+          <div class="ex-sol-step-head">
+            <span class="ex-sol-step-badge">Bước ${idx + 1}</span>
+            ${step.stepTitle ? `<span class="ex-sol-step-title">${renderInlineMarkdown(step.stepTitle)}</span>` : ""}
+          </div>
+          <div class="ex-sol-step-body md-body">${renderMarkdownHtml(step.content)}</div>
+        </li>`
+    )
+    .join("");
+
+  const finalHtml = finalAnswer
+    ? `
+      <div class="ex-final-answer-box">
+        <div class="ex-final-answer-label">${icon("checkCircle")} <span>Đáp số</span></div>
+        <div class="ex-final-answer-body md-body">${renderMarkdownHtml(finalAnswer)}</div>
+      </div>`
+    : "";
+
+  return `<div class="ex-sol-structured">
+    ${stepsHtml ? `<ol class="ex-sol-steps">${stepsHtml}</ol>` : ""}
+    ${finalHtml}
+  </div>`;
+}
 
 export async function renderExercisesView(
   root,
@@ -89,7 +126,7 @@ export async function renderExercisesView(
             <div>
               <a class="subject-back-link" href="#/">${icon("arrowLeft")} Trang chủ</a>
               <h1 class="ex-hero-title">${icon("checkSquare")} Kho Bài tập theo Môn &amp; Chương</h1>
-              <p class="ex-hero-sub">Tách riêng bài tập từ PDF bài tập theo từng môn và từng chương. Bấm vào môn hoặc chương bên dưới để làm bài, xem gợi ý và đối chiếu lời giải chi tiết.</p>
+              <p class="ex-hero-sub">Tách riêng bài tập từ PDF bài tập theo từng môn và từng chương. Bấm vào môn hoặc chương bên dưới để làm bài, đối chiếu lời giải chi tiết từng bước và đáp số.</p>
             </div>
             <div class="ex-hero-stat">
               <span class="ex-stat-big">${totalEx > 0 ? `${doneEx}/${totalEx} bài (${pctEx}%)` : "Kho đang trống"}</span>
@@ -250,7 +287,6 @@ export async function renderExercisesView(
 
     const openSolutions = new Set();
     const openSubSolutions = new Set();
-    const openHints = new Set();
     const collapsedParts = new Set();
     const collapsedCards = new Set();
     let partsInitialized = false;
@@ -268,13 +304,11 @@ export async function renderExercisesView(
       return { key: "", title: "" };
     };
 
-    const hydrateLazySlot = (panelEl, markdown, isHint = false) => {
-      if (!panelEl || !markdown) return;
+    const hydrateLazySlot = (panelEl, solutionData) => {
+      if (!panelEl || !solutionData) return;
       const slot = panelEl.querySelector(".ex-lazy-slot");
       if (!slot || slot.dataset.rendered === "1") return;
-      slot.innerHTML = isHint
-        ? `<strong>Gợi ý hướng đi:</strong> ${renderMarkdownHtml(markdown)}`
-        : renderMarkdownHtml(markdown);
+      slot.innerHTML = renderStructuredSolutionHtml(solutionData);
       enhanceKatexBoxes(slot);
       slot.dataset.rendered = "1";
     };
@@ -287,7 +321,6 @@ export async function renderExercisesView(
 
       const subSolutionMap = new Map();
       const singleSolutionMap = new Map();
-      const hintMap = new Map();
 
       const partMap = new Map();
       allEx.forEach((ex) => {
@@ -435,11 +468,8 @@ export async function renderExercisesView(
         const key = `${chapter.id}::${ex.id}`;
         const rp = resolveExercisePart(ex);
         const isSolOpen = openSolutions.has(key);
-        const isHintOpen = openHints.has(key);
         const isCardCollapsed = collapsedCards.has(key);
         const dMeta = DIFF_META[ex.difficulty] || DIFF_META.application;
-
-        if (ex.hint) hintMap.set(key, ex.hint);
 
         const subQs = Array.isArray(ex.subQuestions) ? ex.subQuestions : [];
         const hasSubQs = subQs.length > 0;
@@ -477,8 +507,7 @@ export async function renderExercisesView(
                       <div class="ex-collapse ${isSubOpen ? "is-open" : ""}" data-subq-panel="${escapeHtml(subKey)}">
                         <div class="ex-collapse-inner">
                           <div class="ex-solution-box ex-subq-solution-box">
-                            <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải ý ${escapeHtml(sq.label)}</span></div>
-                            <div class="md-body ex-lazy-slot" data-rendered="${isSubOpen ? "1" : "0"}">${isSubOpen ? renderMarkdownHtml(sq.solution) : ""}</div>
+                            <div class="ex-lazy-slot" data-rendered="${isSubOpen ? "1" : "0"}">${isSubOpen ? renderStructuredSolutionHtml(sq.solution) : ""}</div>
                           </div>
                         </div>
                       </div>
@@ -508,8 +537,7 @@ export async function renderExercisesView(
           : `<div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
                <div class="ex-collapse-inner">
                  <div class="ex-solution-box">
-                   <div class="ex-solution-head">${icon("checkCircle")} <span>Lời giải chi tiết từng bước</span></div>
-                   <div class="md-body ex-lazy-slot" data-rendered="${isSolOpen ? "1" : "0"}">${isSolOpen ? renderMarkdownHtml(ex.solution) : ""}</div>
+                   <div class="ex-lazy-slot" data-rendered="${isSolOpen ? "1" : "0"}">${isSolOpen ? renderStructuredSolutionHtml(ex.solution) : ""}</div>
                  </div>
                </div>
              </div>`;
@@ -555,16 +583,6 @@ export async function renderExercisesView(
               ${bodyHtml}
 
               <div class="ex-card-actions">
-                ${
-                  ex.hint
-                    ? `<button type="button"
-                               class="btn btn-ghost btn-xs btn-ex-hint ${isHintOpen ? "is-open" : ""}"
-                               data-key="${escapeHtml(key)}"
-                               aria-expanded="${isHintOpen ? "true" : "false"}">
-                         ${icon("lightbulb")} <span>${isHintOpen ? "Ẩn gợi ý" : "Xem gợi ý"}</span>
-                       </button>`
-                    : ""
-                }
                 ${solToggleBtnHtml}
                 <button type="button"
                         class="btn btn-xs ${ex.isPinned ? "btn-warning" : "btn-ghost"} btn-ex-pin"
@@ -585,16 +603,6 @@ export async function renderExercisesView(
                     : ""
                 }
               </div>
-
-              ${
-                ex.hint
-                  ? `<div class="ex-collapse ${isHintOpen ? "is-open" : ""}" data-hint-panel="${escapeHtml(key)}">
-                       <div class="ex-collapse-inner">
-                         <div class="ex-hint-box md-body ex-lazy-slot" data-rendered="${isHintOpen ? "1" : "0"}">${isHintOpen ? `<strong>Gợi ý hướng đi:</strong> ${renderMarkdownHtml(ex.hint)}` : ""}</div>
-                       </div>
-                     </div>`
-                  : ""
-              }
 
               ${bottomSolHtml}
             </div>
@@ -709,25 +717,6 @@ export async function renderExercisesView(
         btn.addEventListener("click", () => {
           statusFilter = btn.dataset.status || "all";
           paintChapter();
-        });
-      });
-
-      root.querySelectorAll(".btn-ex-hint").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.key;
-          const panel = root.querySelector(`.ex-collapse[data-hint-panel="${CSS.escape(key)}"]`);
-          const nowOpen = !openHints.has(key);
-          if (nowOpen) {
-            openHints.add(key);
-            hydrateLazySlot(panel, hintMap.get(key) || "", true);
-          } else {
-            openHints.delete(key);
-          }
-          panel?.classList.toggle("is-open", nowOpen);
-          btn.classList.toggle("is-open", nowOpen);
-          btn.setAttribute("aria-expanded", String(nowOpen));
-          const span = btn.querySelector("span");
-          if (span) span.textContent = nowOpen ? "Ẩn gợi ý" : "Xem gợi ý";
         });
       });
 

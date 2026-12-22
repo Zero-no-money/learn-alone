@@ -4,7 +4,7 @@
  * and persists user progress, Active Recall, exam drafts, attempts, and mistakes in localStorage.
  */
 
-import { normalizeExercise } from "./schema.js";
+import { normalizeExercise, solutionToMarkdown } from "./schema.js";
 
 const STATE_KEY = "learn_alone_state_v1";
 const MASTERY_STORAGE_KEY = "uet_section_mastery";
@@ -395,7 +395,7 @@ export const api = {
       sourceKey: `exercise::${ex.id}`,
       title: ex.title,
       promptMarkdown: ex.problem,
-      solutionMarkdown: ex.solution,
+      solutionMarkdown: solutionToMarkdown(ex.solution),
       conceptTags: ex.conceptTags,
       note: "",
     });

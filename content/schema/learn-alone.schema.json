@@ -197,9 +197,28 @@
         "defaultMode": { "type": "string", "enum": ["scannable", "full"] }
       }
     },
+    "StructuredSolution": {
+      "type": "object",
+      "required": ["steps", "finalAnswer"],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["stepTitle", "content"],
+            "properties": {
+              "stepTitle": { "type": "string", "minLength": 1 },
+              "content": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "finalAnswer": { "type": "string", "minLength": 1 }
+      }
+    },
     "Exercise": {
       "type": "object",
-      "required": ["id", "subjectId", "chapterId", "title", "problem", "hint", "solution", "isCompleted"],
+      "required": ["id", "subjectId", "chapterId", "title", "problem", "solution", "isCompleted"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "subjectId": { "type": "string", "minLength": 1 },
@@ -217,12 +236,22 @@
               "label": { "type": "string", "minLength": 1 },
               "prompt": { "type": "string", "minLength": 1 },
               "hint": { "type": "string" },
-              "solution": { "type": "string", "minLength": 1 }
+              "solution": {
+                "oneOf": [
+                  { "$ref": "#/$defs/StructuredSolution" },
+                  { "type": "string", "minLength": 1 }
+                ]
+              }
             }
           }
         },
         "hint": { "type": "string" },
-        "solution": { "type": "string", "minLength": 1 },
+        "solution": {
+          "oneOf": [
+            { "$ref": "#/$defs/StructuredSolution" },
+            { "type": "string", "minLength": 1 }
+          ]
+        },
         "isCompleted": { "type": "boolean" },
         "difficulty": { "type": "string", "enum": ["foundation", "application", "advanced"] },
         "part": { "type": "string" },

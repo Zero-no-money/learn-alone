@@ -48,6 +48,52 @@ def _require_non_empty_str(
     return val.strip()
 
 
+def _validate_solution(
+    container: dict[str, Any],
+    field: str,
+    rel_name: str,
+    parent_path: str,
+    errors: list[dict[str, str]],
+) -> None:
+    val = container.get(field)
+    fpath = f"{parent_path}.{field}"
+    if isinstance(val, str):
+        if not val.strip():
+            errors.append(_err(rel_name, fpath, f"Missing or empty string field '{field}'"))
+        elif MATH_CONTROL_CHAR_RE.search(val):
+            errors.append(_err(rel_name, fpath, "Unescaped control character found inside LaTeX math"))
+        return
+    if isinstance(val, dict):
+        steps = val.get("steps")
+        if not isinstance(steps, list) or len(steps) == 0:
+            errors.append(_err(rel_name, f"{fpath}.steps", "Field 'steps' must be a non-empty array"))
+        else:
+            for s_idx, st in enumerate(steps):
+                spath = f"{fpath}.steps[{s_idx}]"
+                if not isinstance(st, dict):
+                    errors.append(_err(rel_name, spath, "Step item must be an object"))
+                    continue
+                st_title = _require_non_empty_str(st, "stepTitle", rel_name, spath, errors)
+                if st_title and MATH_CONTROL_CHAR_RE.search(st_title):
+                    errors.append(
+                        _err(rel_name, f"{spath}.stepTitle", "Unescaped control character found inside LaTeX math")
+                    )
+                st_content = _require_non_empty_str(st, "content", rel_name, spath, errors)
+                if st_content and MATH_CONTROL_CHAR_RE.search(st_content):
+                    errors.append(
+                        _err(rel_name, f"{spath}.content", "Unescaped control character found inside LaTeX math")
+                    )
+        final_ans = _require_non_empty_str(val, "finalAnswer", rel_name, fpath, errors)
+        if final_ans and MATH_CONTROL_CHAR_RE.search(final_ans):
+            errors.append(
+                _err(rel_name, f"{fpath}.finalAnswer", "Unescaped control character found inside LaTeX math")
+            )
+        return
+    errors.append(
+        _err(rel_name, fpath, "Field 'solution' must be a non-empty string or a { steps, finalAnswer } object")
+    )
+
+
 def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
     errors: list[dict[str, str]] = []
     course_file = course_dir / "course.json"
@@ -496,23 +542,16 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                         errors.append(
                                             _err(rel, f"{sqpath}.hint", "Unescaped control character found inside LaTeX math")
                                         )
-                                sq_sol = _require_non_empty_str(sq, "solution", rel, sqpath, errors)
-                                if sq_sol and MATH_CONTROL_CHAR_RE.search(sq_sol):
-                                    errors.append(
-                                        _err(rel, f"{sqpath}.solution", "Unescaped control character found inside LaTeX math")
-                                    )
+                                _validate_solution(sq, "solution", rel, sqpath, errors)
                     hint = ex.get("hint")
-                    if not isinstance(hint, str):
-                        errors.append(_err(rel, f"{epath}.hint", "Field 'hint' must be a string"))
-                    elif MATH_CONTROL_CHAR_RE.search(hint):
-                        errors.append(
-                            _err(rel, f"{epath}.hint", "Unescaped control character found inside LaTeX math")
-                        )
-                    sol = _require_non_empty_str(ex, "solution", rel, epath, errors)
-                    if sol and MATH_CONTROL_CHAR_RE.search(sol):
-                        errors.append(
-                            _err(rel, f"{epath}.solution", "Unescaped control character found inside LaTeX math")
-                        )
+                    if hint is not None:
+                        if not isinstance(hint, str):
+                            errors.append(_err(rel, f"{epath}.hint", "Field 'hint' must be a string"))
+                        elif MATH_CONTROL_CHAR_RE.search(hint):
+                            errors.append(
+                                _err(rel, f"{epath}.hint", "Unescaped control character found inside LaTeX math")
+                            )
+                    _validate_solution(ex, "solution", rel, epath, errors)
                     if not isinstance(ex.get("isCompleted"), bool):
                         errors.append(_err(rel, f"{epath}.isCompleted", "Field 'isCompleted' must be a boolean"))
                     diff = ex.get("difficulty")

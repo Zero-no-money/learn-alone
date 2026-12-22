@@ -446,6 +446,65 @@ class TestValidator(unittest.TestCase):
             self.assertTrue(any("isCompleted" in e["path"] for e in errors))
             self.assertTrue(any("control character" in e["message"] for e in errors))
 
+    def test_exercises_structured_solution_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "int2210-dsa"
+            _build_valid_course(course_dir)
+            ex_file = course_dir / "exercises.json"
+            _write_json(
+                ex_file,
+                {
+                    "subjectId": "ctdl-gt",
+                    "chapterId": "int2210-dsa",
+                    "exercises": [
+                        {
+                            "id": "ex-struct-1",
+                            "subjectId": "ctdl-gt",
+                            "chapterId": "int2210-dsa",
+                            "title": "Câu 1: Giải phương trình bậc hai",
+                            "problem": "Giải $x^2 - 5x + 6 = 0$.",
+                            "solution": {
+                                "steps": [
+                                    {"stepTitle": "Tính biệt thức $\\Delta$", "content": "$\\Delta = (-5)^2 - 4(1)(6) = 1$."},
+                                    {"stepTitle": "Tìm hai nghiệm", "content": "$x_1 = \\frac{5-1}{2} = 2$, $x_2 = \\frac{5+1}{2} = 3$."},
+                                ],
+                                "finalAnswer": "$x \\in \\{2, 3\\}$",
+                            },
+                            "subQuestions": [
+                                {
+                                    "id": "sub-a",
+                                    "label": "(a)",
+                                    "prompt": "Kiểm tra $x = 2$.",
+                                    "solution": {
+                                        "steps": [
+                                            {"stepTitle": "Thay $x = 2$", "content": "$2^2 - 5\\cdot 2 + 6 = 0$."},
+                                        ],
+                                        "finalAnswer": "Thỏa mãn",
+                                    },
+                                }
+                            ],
+                            "isCompleted": False,
+                            "difficulty": "foundation",
+                            "relatedLessonId": "l1",
+                            "relatedSectionId": "s1",
+                        }
+                    ],
+                },
+            )
+            self.assertEqual(validate_course_dir(course_dir), [])
+
+            bad_payload = json.loads(ex_file.read_text(encoding="utf-8"))
+            bad_payload["exercises"][0]["solution"]["steps"] = []
+            bad_payload["exercises"][0]["solution"]["finalAnswer"] = ""
+            bad_payload["exercises"][0]["subQuestions"][0]["solution"]["steps"][0]["content"] = "$\times 2$"
+            bad_payload["exercises"][0]["subQuestions"][0]["solution"]["finalAnswer"] = "$\times 3$"
+            _write_json(ex_file, bad_payload)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("solution.steps" in e["path"] for e in errors))
+            self.assertTrue(any("solution.finalAnswer" in e["path"] for e in errors))
+            self.assertTrue(any("subQuestions[0].solution.steps[0].content" in e["path"] for e in errors))
+            self.assertTrue(any("subQuestions[0].solution.finalAnswer" in e["path"] for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
