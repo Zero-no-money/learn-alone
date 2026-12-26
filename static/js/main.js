@@ -107,6 +107,9 @@ async function route() {
   const app = document.getElementById("app");
   if (!app) return;
 
+  // Always start a new route at the top instead of keeping the previous page's scroll offset
+  window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
   try {
     const safeDecodeSegment = (seg) => {
       try {
@@ -266,6 +269,9 @@ function boot() {
   route();
 }
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
 window.addEventListener("hashchange", route);
 if (document.readyState === "loading") {
   window.addEventListener("DOMContentLoaded", boot, { once: true });

@@ -115,6 +115,22 @@ function safeStorageSet(key, val) {
   }
 }
 
+/**
+ * Jump reliably to a lesson section. Section cards use `content-visibility: auto`, so their
+ * placeholder heights change as they render; a single smooth scroll often lands far below
+ * the target (near the page bottom). We jump instantly, then re-align after layout settles.
+ */
+function jumpToSection(el) {
+  if (!el) return;
+  const align = () => el.scrollIntoView({ behavior: "auto", block: "start" });
+  align();
+  requestAnimationFrame(() => {
+    align();
+    setTimeout(align, 120);
+    setTimeout(align, 320);
+  });
+}
+
 export async function renderLessonView(
   root,
   { courseId, lessonId, targetSectionId, showToast, refreshMistakeBadge, onCleanup }
@@ -1172,7 +1188,7 @@ export async function renderLessonView(
             secCard.querySelector(".section-collapse-btn")?.setAttribute("aria-expanded", "true");
           }
           setActiveSublink(a.dataset.secId);
-          secCard?.scrollIntoView({ behavior: "smooth", block: "start" });
+          jumpToSection(secCard);
         }
       });
     });
@@ -1665,7 +1681,7 @@ export async function renderLessonView(
           e.preventDefault();
           const nextSec = secs[nextIdx];
           setActiveSublink(nextSec.id);
-          document.getElementById(`sec-${nextSec.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          jumpToSection(document.getElementById(`sec-${nextSec.id}`));
         } else if (delta > 0 && nextLesson) {
           e.preventDefault();
           window.location.hash = `#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(nextLesson.id)}`;
@@ -1745,7 +1761,7 @@ export async function renderLessonView(
           targetEl.querySelector(".section-collapse-btn")?.setAttribute("aria-expanded", "true");
         }
         setActiveSublink(targetSectionId);
-        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        jumpToSection(targetEl);
       } else {
         const firstSecId = lesson.sections?.[0]?.id || "";
         console.error(
