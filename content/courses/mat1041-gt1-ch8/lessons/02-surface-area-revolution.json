@@ -1,0 +1,139 @@
+{
+  "id": "02-surface-area-revolution",
+  "courseId": "mat1041-gt1-ch8",
+  "title": "Bài 2: Diện tích mặt tròn xoay",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Ghi nhớ chính xác cấu trúc phần tử diện tích mặt dS = 2πr ds dựa trên diện tích mặt bên hình nón cụt.",
+    "Xác định đúng bán kính quay r = |y| khi quay quanh Ox và r = |x| khi quay quanh Oy.",
+    "Lựa chọn linh hoạt biến tích phân dx hoặc dy để triệt tiêu căn thức hoặc đổi biến đơn giản nhất."
+  ],
+  "sections": [
+    {
+      "id": "sec-8-2-surface-area-core",
+      "title": "Phần tử diện tích nón cụt và công thức quay quanh trục tọa độ",
+      "conceptTags": [
+        "surface-area",
+        "frustum",
+        "axis-of-revolution"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-2-core",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Công thức Diện tích mặt tròn xoay\n\n- **Bản chất:** Khi đoạn cung vi phân $ds$ quay một vòng quanh trục, nó tạo thành một dải mỏng giống mặt bên hình nón cụt có diện tích bằng **chu vi quỹ đạo nhân đường sinh**: $dS = 2\\pi r\\,ds$.\n- **Công thức cốt lõi (đường cong $C^1$ nằm một phía trục quay, không tự chồng mặt):**\n\n$$S_{Ox} = 2\\pi \\int |y|\\,ds \\qquad \\text{và} \\qquad S_{Oy} = 2\\pi \\int |x|\\,ds$$\n\n- Trong đó **bán kính quay $r$** luôn là khoảng cách từ điểm $(x, y)$ đến trục quay, còn **vi phân cung $ds$** có thể chọn theo $dx$ hoặc $dy$ độc lập với trục quay!\n\n<details>\n<summary>Xem chứng minh chi tiết từ tổng diện tích hình nón cụt</summary>\n\n1. Một hình nón cụt có hai bán kính $r_1, r_2$ và đường sinh $l$ có diện tích mặt bên là $S_{\\text{nón cụt}} = \\pi(r_1 + r_2)l = 2\\pi \\frac{r_1 + r_2}{2}\\,l$.\n2. Xét đường cong $y = f(x) \\ge 0$, $f \\in C^1([a, b])$ quay quanh $Ox$. Trên đoạn $[x_{i-1}, x_i]$, độ dài dây cung là $l_i = \\sqrt{1 + [f'(\\xi_i)]^2}\\,\\Delta x_i$ (theo Định lý giá trị trung bình).\n3. Tổng diện tích các dải nón cụt là:\n$$S_P = \\sum_{i=1}^n 2\\pi \\frac{f(x_{i-1}) + f(x_i)}{2}\\sqrt{1 + [f'(\\xi_i)]^2}\\,\\Delta x_i$$\n4. Đặt $H(x) = \\sqrt{1 + [f'(x)]^2}$, $M = \\max_{[a, b]} H(x)$ và mô-đun liên tục $\\omega_f(h) = \\sup_{|u-v| \\le h} |f(u) - f(v)|$. Khi độ rộng phân hoạch $\\|P\\| \\to 0$, vì $f$ liên tục đều trên $[a, b]$ nên $\\omega_f(\\|P\\|) \\to 0$:\n$$\\left|S_P - \\sum_{i=1}^n 2\\pi f(\\xi_i)H(\\xi_i)\\Delta x_i\\right| \\le 2\\pi M(b - a)\\omega_f(\\|P\\|) \\to 0$$\n5. Do đó $S_{Ox} = 2\\pi \\int_a^b f(x)\\sqrt{1 + [f'(x)]^2}\\,dx$. Nếu $f$ đổi dấu thì lấy $|f(x)|$. Lập luận tương tự với $r = |x|$ khi quay quanh $Oy$.\n\n</details>\n\n- **Thuật toán thiết lập tích phân (3 bước):**\n  1. **Xác định trục quay để ghi bán kính $r$:** Quay quanh $Ox \\Rightarrow r = |y|$; quay quanh $Oy \\Rightarrow r = |x|$ (quay quanh $y = c \\Rightarrow r = |y - c|$; quay quanh $x = c \\Rightarrow r = |x - c|$).\n  2. **Chọn $ds$ theo biến tiện tính:** Dùng $ds = \\sqrt{1 + (dy/dx)^2}\\,dx$ hoặc $ds = \\sqrt{1 + (dx/dy)^2}\\,dy$.\n  3. **Thay $r$ về cùng biến tích phân và gắn cận:** Đảm bảo biểu thức dưới tích phân chỉ chứa 1 biến duy nhất trước khi lấy nguyên hàm.\n\n- **Ví dụ đặc trưng [Mức 1: Dải mặt cầu bán kính R]:** Tính diện tích mặt tròn xoay khi quay cung $y = \\sqrt{9 - x^2}$ ($-1 \\le x \\le 2$) quanh trục $Ox$.\n  - Đạo hàm: $y' = \\frac{-x}{\\sqrt{9 - x^2}} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{x^2}{9 - x^2}} = \\frac{3}{\\sqrt{9 - x^2}}$.\n  - Vì quay quanh $Ox$ và $y \\ge 0$, bán kính là $r = y = \\sqrt{9 - x^2}$ (triệt tiêu đẹp mẫu căn):\n\n$$S = 2\\pi \\int_{-1}^{2} \\sqrt{9 - x^2}\\cdot \\frac{3}{\\sqrt{9 - x^2}}\\,dx = 6\\pi \\int_{-1}^{2} 1\\,dx = 6\\pi(2 - (-1)) = 18\\pi$$\n\n- **Bẫy hay gặp:** Nhầm lẫn giữa biến của **bán kính quay** và biến của **vi phân cung** (ví dụ tưởng rằng quay quanh $Ox$ thì bắt buộc phải dùng $dx$), hoặc nhầm công thức diện tích mặt ($2\\pi r\\,ds$) với thể tích đĩa ($\\pi r^2\\,dx$)."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-8-2-surface-axis",
+          "title": "Đối chiếu bán kính quay quanh trục Ox và trục Oy",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Dải nón cụt theo trục quay",
+              "badge": "dS = 2πr ds",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn trục quay:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Quay quanh Ox",
+                    "value": "r = |y|",
+                    "badge": "2π|y| ds",
+                    "caption": "Mỗi điểm (x, y) quay quanh Ox tạo đường tròn bán kính r = |y|, chu vi 2π|y|.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"118\" x2=\"334\" y2=\"118\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"62\" y1=\"202\" x2=\"62\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><path d=\"M 96 86 Q 186 42 292 64\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/><path d=\"M 96 150 Q 186 194 292 172\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" opacity=\"0.7\"/><ellipse cx=\"192\" cy=\"118\" rx=\"18\" ry=\"56\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><ellipse cx=\"292\" cy=\"118\" rx=\"16\" ry=\"54\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.4\" opacity=\"0.55\"/><line x1=\"192\" y1=\"118\" x2=\"192\" y2=\"62\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><circle cx=\"192\" cy=\"62\" r=\"4\" fill=\"var(--svg-v)\"/><text x=\"206\" y=\"92\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\">r = |y|</text><text x=\"192\" y=\"47\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" fill=\"var(--svg-text)\" text-anchor=\"middle\">(x, y)</text><text x=\"328\" y=\"112\" font-size=\"11\" fill=\"var(--svg-text-muted)\">x</text><text x=\"52\" y=\"34\" font-size=\"11\" fill=\"var(--svg-text-muted)\">y</text><text x=\"180\" y=\"220\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" fill=\"var(--svg-au)\" text-anchor=\"middle\">S_Ox = 2π ∫ |y| ds  (chọn ds theo dx hoặc dy)</text></svg>"
+                  },
+                  {
+                    "label": "Quay quanh Oy",
+                    "value": "r = |x|",
+                    "badge": "2π|x| ds",
+                    "caption": "Mỗi điểm (x, y) quay quanh Oy tạo đường tròn nằm ngang bán kính r = |x|, chu vi 2π|x|.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"42\" y1=\"184\" x2=\"328\" y2=\"184\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"202\" x2=\"180\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><path d=\"M 218 164 Q 268 110 292 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/><path d=\"M 142 164 Q 92 110 68 48\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" opacity=\"0.7\"/><ellipse cx=\"180\" cy=\"108\" rx=\"84\" ry=\"18\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><ellipse cx=\"180\" cy=\"48\" rx=\"112\" ry=\"16\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.4\" opacity=\"0.55\"/><line x1=\"180\" y1=\"108\" x2=\"264\" y2=\"108\" stroke=\"var(--svg-v)\" stroke-width=\"2.2\"/><circle cx=\"264\" cy=\"108\" r=\"4\" fill=\"var(--svg-v)\"/><text x=\"222\" y=\"99\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">r = |x|</text><text x=\"280\" y=\"114\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" fill=\"var(--svg-text)\">(x, y)</text><text x=\"322\" y=\"178\" font-size=\"11\" fill=\"var(--svg-text-muted)\">x</text><text x=\"168\" y=\"34\" font-size=\"11\" fill=\"var(--svg-text-muted)\">y</text><text x=\"180\" y=\"220\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" fill=\"var(--svg-au)\" text-anchor=\"middle\">S_Oy = 2π ∫ |x| ds  (chọn ds theo dx hoặc dy)</text></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Diện tích nón cụt vi phân",
+              "badge": "π(r₁+r₂)l",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"122,74 238,74 274,166 86,166\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><ellipse cx=\"180\" cy=\"74\" rx=\"58\" ry=\"15\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><ellipse cx=\"180\" cy=\"166\" rx=\"94\" ry=\"18\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><line x1=\"180\" y1=\"74\" x2=\"238\" y2=\"74\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/><line x1=\"180\" y1=\"166\" x2=\"274\" y2=\"166\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"238\" y1=\"74\" x2=\"274\" y2=\"166\" stroke=\"var(--svg-au)\" stroke-width=\"3\"/><text x=\"208\" y=\"66\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" fill=\"var(--svg-v)\" text-anchor=\"middle\">r₁</text><text x=\"226\" y=\"159\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" fill=\"var(--svg-au)\" text-anchor=\"middle\">r₂</text><text x=\"270\" y=\"118\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-au)\">l = ds</text><text x=\"180\" y=\"216\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.4\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Chu vi trung bình 2π·(r₁+r₂)/2 nhân đường sinh l</text></svg>"
+            }
+          ],
+          "caption": "Trục quay chỉ quyết định bán kính r = |y| hay r = |x|; bạn vẫn tự do chọn tích phân theo dx hoặc dy."
+        }
+      ],
+      "examTips": [
+        "Luôn viết $S = \\int 2\\pi r\\,ds$ ở dòng đầu tiên: viết tách bạch hai thành phần `r` (phụ thuộc trục quay) và `ds` (phụ thuộc cách tham số hóa) giúp không bao giờ nhầm công thức."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-2-formula",
+          "question": "Quay cung $y = x^2$ ($1 \\le x \\le 3$) quanh trục $Oy$, nếu chọn tích phân theo biến $x$ thì biểu thức tích phân là gì?",
+          "hint": "Trục quay $Oy$ cho $r = x$; vi phân cung theo $x$ là $ds = \\sqrt{1 + (y')^2}\\,dx$.",
+          "answerMarkdown": "$$S = 2\\pi \\int_1^3 x\\sqrt{1 + (2x)^2}\\,dx = 2\\pi \\int_1^3 x\\sqrt{1 + 4x^2}\\,dx$$ Dễ hơn nhiều so với cách viết $x = \\sqrt{y}$ rồi dùng $dy$ (chỉ cần đặt $u = 1 + 4x^2$)."
+        }
+      ]
+    },
+    {
+      "id": "sec-8-2-choosing-variable",
+      "title": "Chọn biến tích phân tối ưu khi tính diện tích mặt tròn xoay",
+      "conceptTags": [
+        "surface-area-dy",
+        "u-substitution",
+        "paraboloid"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-2-variable",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Hai cách lập tích phân và chọn biến nhanh\n\n- **Bản chất:** Bốn dạng công thức của diện tích mặt tròn xoay thực chất là cùng một công thức $S = 2\\pi \\int r\\,ds$ khi ghép $2$ trục quay với $2$ cách chọn biến $dx, dy$.\n- **So sánh 4 trường hợp:**\n  - Quay quanh $Ox$, tích phân theo $dx$: $2\\pi \\int_a^b |f(x)|\\sqrt{1 + [f'(x)]^2}\\,dx$.\n  - Quay quanh $Ox$, tích phân theo $dy$: $2\\pi \\int_c^d |y|\\sqrt{1 + [g'(y)]^2}\\,dy$.\n  - Quay quanh $Oy$, tích phân theo $dx$: $2\\pi \\int_a^b |x|\\sqrt{1 + [f'(x)]^2}\\,dx$.\n  - Quay quanh $Oy$, tích phân theo $dy$: $2\\pi \\int_c^d |g(y)|\\sqrt{1 + [g'(y)]^2}\\,dy$.\n\n- **Thuật toán chọn biến (2 bước):**\n  1. **Lập nháp cả hai dạng $dx$ và $dy$** nếu đường cong rút được cả $y = f(x)$ lẫn $x = g(y)$.\n  2. **Chọn dạng có nhân tử $r$ khớp đạo hàm biểu thức trong căn** (để đặt $u = 1 + (\\text{đạo hàm})^2$ ra ngay $du$ ở ngoài căn).\n\n- **Ví dụ đặc trưng [Mức 2: Quay quanh Ox nhưng tích phân theo dy]:** Quay cung $x = \\frac{2}{3}y^{3/2}$ ($0 \\le y \\le 8$) quanh trục $Ox$.\n  - Có $\\frac{dx}{dy} = y^{1/2} \\implies ds = \\sqrt{1 + y}\\,dy$. Vì quay quanh $Ox$ và $y \\ge 0$ nên $r = y$:\n\n$$S = 2\\pi \\int_0^8 y\\sqrt{1 + y}\\,dy$$\n\n  - Đặt $u = 1 + y \\implies y = u - 1,\\; du = dy$; cận $u \\in [1, 9]$:\n\n$$S = 2\\pi \\int_1^9 (u - 1)u^{1/2}\\,du = 2\\pi \\int_1^9 \\left(u^{3/2} - u^{1/2}\\right)du = 2\\pi\\left[\\frac{2}{5}u^{5/2} - \\frac{2}{3}u^{3/2}\\right]_1^9 = 2\\pi\\left[\\left(\\frac{486}{5} - 18\\right) - \\left(\\frac{2}{5} - \\frac{2}{3}\\right)\\right] = \\frac{2384\\pi}{15}$$\n\n- **Ví dụ đặc trưng [Mức 2: Đối chiếu 2 cách cho parabol quay quanh Oy]:** Quay cung $y = x^2$ ($1 \\le x \\le 3$) quanh trục $Oy$.\n  - **Cách 1 (theo $x$):** $y' = 2x \\implies S = 2\\pi \\int_1^3 x\\sqrt{1 + 4x^2}\\,dx$. Đặt $u = 1 + 4x^2 \\implies du = 8x\\,dx$, cận $u \\in [5, 37]$:\n$$S = \\frac{\\pi}{4}\\int_5^{37} u^{1/2}\\,du = \\frac{\\pi}{6}\\left(37\\sqrt{37} - 5\\sqrt{5}\\right) \\approx 111.99$$\n  - **Cách 2 (theo $y$, $x = \\sqrt{y}$):** $S = 2\\pi \\int_1^9 \\sqrt{y}\\sqrt{1 + \\frac{1}{4y}}\\,dy = \\pi \\int_1^9 \\sqrt{4y + 1}\\,dy = \\frac{\\pi}{6}(37\\sqrt{37} - 5\\sqrt{5})$ (đều ra cùng kết quả!).\n\n- **Bẫy hay gặp:** Quên đổi cận từ $x$ sang $y$ khi chuyển sang $dy$ (ví dụ vẫn để $[1, 3]$ thay vì $[1, 9]$), hoặc bỏ qua giá trị tuyệt đối $|f(x)|$ khi đường cong cắt qua trục quay."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Khi quay quanh trục $Oy$ một cung $y = x^2$, **đổi biến $u = 1 + 4x^2$** ở dạng $dx$ và **nhân $\\sqrt{y}$ vào trong căn** ở dạng $dy$ đều cho ra cùng một nguyên hàm lũy thừa $u^{1/2}$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-2-shell-check",
+          "question": "Tại sao không thể áp dụng trực tiếp công thức $S_{Ox} = 2\\pi \\int_{-1}^1 f(x)\\,ds$ cho $f(x) = x^3$ trên $[-1, 1]$?",
+          "hint": "Kiểm tra dấu của $f(x)$ trên đoạn $[-1, 1]$.",
+          "answerMarkdown": "Vì $f(x) = x^3$ đổi dấu tại $x = 0$ (âm trên $[-1, 0)$ và dương trên $(0, 1]$). Nếu bỏ trị tuyệt đối, diện tích hai phần sẽ tự triệt tiêu về $0$! Bắt buộc phải viết $2\\pi \\int_{-1}^1 |x^3|\\,ds = 4\\pi \\int_0^1 x^3\\,ds$."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Thể tích và Diện tích mặt tròn xoay",
+    "columns": [
+      "Đại lượng cần tính",
+      "Công thức vi phân",
+      "Lỗi hay nhầm lẫn nhất"
+    ],
+    "rows": [
+      [
+        "**Diện tích mặt tròn xoay**",
+        "$dS = 2\\pi r\\,ds$ với $ds = \\sqrt{dx^2 + dy^2}$",
+        "Nhầm dùng $dx$ thay vì $ds$ khi quay quanh $Ox$."
+      ],
+      [
+        "**Thể tích đĩa / vòng đệm**",
+        "$dV = \\pi (R^2 - r^2)\\,dx$ (vuông góc trục quay)",
+        "Dùng nhầm $2\\pi r$ thay vì $\\pi r^2$."
+      ],
+      [
+        "**Thể tích vỏ hình trụ**",
+        "$dV = 2\\pi r \\cdot h\\,dx$ (song song trục quay)",
+        "Dùng nhầm $ds$ thay vì chiều cao $h$ của dải hình chữ nhật."
+      ]
+    ]
+  }
+}

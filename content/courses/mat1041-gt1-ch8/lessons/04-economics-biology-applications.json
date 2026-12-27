@@ -1,0 +1,146 @@
+{
+  "id": "04-economics-biology-applications",
+  "courseId": "mat1041-gt1-ch8",
+  "title": "Bài 4: Ứng dụng trong Kinh tế và Sinh học",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Tính chính xác thặng dư tiêu dùng, thặng dư nhà sản xuất, điểm cân bằng thị trường và thặng dư toàn phần.",
+    "Áp dụng Định lý thay đổi ròng cho hàm chi phí biên, tốc độ tăng trưởng quần thể và định luật thu nhập Pareto.",
+    "Sử dụng Định luật Poiseuille tính lưu lượng dòng chảy và phương pháp pha loãng chất chỉ thị đo cung lượng tim."
+  ],
+  "sections": [
+    {
+      "id": "sec-8-4-consumer-producer-surplus",
+      "title": "Thặng dư tiêu dùng, Thặng dư nhà sản xuất và Cân bằng thị trường",
+      "conceptTags": [
+        "consumer-surplus",
+        "producer-surplus",
+        "market-equilibrium"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-4-surplus",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Thặng dư tiêu dùng, Thặng dư sản xuất và Cân bằng thị trường\n\n- **Bản chất:** Tổng lợi ích ròng của thị trường là diện tích kẹp giữa đường cầu $p(x)$ (giá sẵn sàng trả), đường cung $p_s(x)$ (giá tối thiểu chấp nhận bán) và mức giá thị trường $P$.\n- **Công thức cốt lõi (với lượng bán $X$ và giá $P$):**\n\n$$CS = \\int_0^X \\big[p(x) - P\\big]\\,dx \\qquad \\text{và} \\qquad PS = \\int_0^X \\big[P - p_s(x)\\big]\\,dx$$\n\n- **Cân bằng thị trường & Thặng dư toàn phần:** Giải phương trình $p(X) = p_s(X)$ tìm $(X^*, P^*)$. Khi đó thặng dư toàn phần đạt cực đại:\n$$TS = CS + PS = \\int_0^{X^*} \\big[p(x) - p_s(x)\\big]\\,dx$$\n- **Định lý thay đổi ròng (chi phí biên, tăng trưởng):** $C(X) = C(0) + \\int_0^X C'(x)\\,dx$ và độ tăng dân số trên $[a, b]$ là $\\int_a^b r(t)\\,dt$.\n\n- **Thuật toán giải nhanh (3 bước):**\n  1. **Tìm $(X, P)$:** Nếu đề cho $X$, tính $P = p(X)$; nếu cho $P$, giải $p(X) = P$; nếu hỏi cân bằng thị trường, giải $p(X) = p_s(X)$.\n  2. **Kiểm tra thứ tự trên – dưới:** Đường cầu giảm nên nằm **trên** $P$ ($p(x) - P \\ge 0$); đường cung tăng nên nằm **dưới** $P$ ($P - p_s(x) \\ge 0$).\n  3. **Tích phân trên $[0, X]$ và ghi đơn vị tiền tệ:** Kiểm tra đơn vị sản lượng (ví dụ $x$ đo bằng **nghìn** sản phẩm thì kết quả tích phân nhân với $1000$ nếu cần quy ra đơn vị tiền tuyệt đối).\n\n- **Ví dụ đặc trưng [Mức 1: Thặng dư tiêu dùng]:** Cho hàm cầu $p(x) = 1400 - 0.2x - 0.0001x^2$ và lượng bán $X = 600$.\n  - Mức giá hiện tại: $P = p(600) = 1400 - 120 - 36 = 1244$.\n  - Hiệu giá: $p(x) - P = 156 - 0.2x - 0.0001x^2$.\n\n$$CS = \\int_0^{600} \\left(156 - 0.2x - 0.0001x^2\\right)dx = \\left[156x - 0.1x^2 - \\frac{0.0001}{3}x^3\\right]_0^{600} = 93\\,600 - 36\\,000 - 7200 = 50\\,400\\text{ đô-la}$$\n\n- **Bẫy hay gặp:** Quên trừ hằng số $P$ trong $CS$ (tính nhầm $\\int_0^X p(x)\\,dx$ là tổng chi tiêu sẵn sàng trả chứ không phải thặng dư!), hoặc quên đơn vị \"nghìn sản phẩm\" khi kết luận bài toán."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-8-4-surplus",
+          "title": "Biểu diễn hình học Thặng dư tiêu dùng và Thặng dư nhà sản xuất",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Đồ thị Cung – Cầu tại cân bằng",
+              "badge": "CS & PS",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Tô sáng vùng:",
+                "defaultIndex": 0,
+                "states": [
+                  {
+                    "label": "Thặng dư tiêu dùng (CS)",
+                    "value": "CS = ∫ [p(x) - P] dx",
+                    "badge": "Trên P",
+                    "caption": "Vùng diện tích nằm dưới đường cầu p(x) và phía trên đường giá cân bằng p = P.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"46\" y1=\"188\" x2=\"332\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"46\" y1=\"188\" x2=\"46\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><polygon points=\"46,42 198,118 46,118\" fill=\"var(--svg-plane-fill-b)\" opacity=\"0.9\"/><path d=\"M 46 42 Q 130 92 296 154\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/><path d=\"M 46 168 Q 140 144 296 76\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2\" stroke-dasharray=\"4 3\" opacity=\"0.7\"/><line x1=\"46\" y1=\"118\" x2=\"198\" y2=\"118\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"198\" y1=\"118\" x2=\"198\" y2=\"188\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"198\" cy=\"118\" r=\"4.5\" fill=\"var(--svg-au)\"/><text x=\"102\" y=\"98\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">CS</text><text x=\"278\" y=\"142\" font-size=\"10\" fill=\"var(--svg-u)\">p(x)</text><text x=\"276\" y=\"70\" font-size=\"10\" fill=\"var(--svg-v)\">p_s(x)</text><text x=\"34\" y=\"122\" font-size=\"10.5\" fill=\"var(--svg-au)\" text-anchor=\"end\">P*</text><text x=\"198\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">X*</text><text x=\"180\" y=\"223\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"middle\">CS = ∫₀^X* [p(x) - P*] dx</text></svg>"
+                  },
+                  {
+                    "label": "Thặng dư sản xuất (PS)",
+                    "value": "PS = ∫ [P - p_s(x)] dx",
+                    "badge": "Dưới P",
+                    "caption": "Vùng diện tích nằm phía dưới mức giá P* và phía trên đường cung p_s(x).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"46\" y1=\"188\" x2=\"332\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"46\" y1=\"188\" x2=\"46\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><polygon points=\"46,118 198,118 46,168\" fill=\"var(--svg-plane-fill-a)\" opacity=\"0.95\"/><path d=\"M 46 42 Q 130 92 296 154\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2\" stroke-dasharray=\"4 3\" opacity=\"0.7\"/><path d=\"M 46 168 Q 140 144 296 76\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.5\"/><line x1=\"46\" y1=\"118\" x2=\"198\" y2=\"118\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><line x1=\"198\" y1=\"118\" x2=\"198\" y2=\"188\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/><circle cx=\"198\" cy=\"118\" r=\"4.5\" fill=\"var(--svg-au)\"/><text x=\"102\" y=\"139\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">PS</text><text x=\"278\" y=\"142\" font-size=\"10\" fill=\"var(--svg-u)\">p(x)</text><text x=\"276\" y=\"70\" font-size=\"10\" fill=\"var(--svg-v)\">p_s(x)</text><text x=\"34\" y=\"122\" font-size=\"10.5\" fill=\"var(--svg-au)\" text-anchor=\"end\">P*</text><text x=\"198\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">X*</text><text x=\"180\" y=\"223\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\">PS = ∫₀^X* [P* - p_s(x)] dx</text></svg>"
+                  },
+                  {
+                    "label": "Toàn phần (TS = CS + PS)",
+                    "value": "TS cực đại tại cân bằng",
+                    "badge": "TS = CS+PS",
+                    "caption": "Thặng dư toàn phần đạt giá trị lớn nhất đúng tại điểm giao cân bằng (X*, P*).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"46\" y1=\"188\" x2=\"332\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"46\" y1=\"188\" x2=\"46\" y2=\"24\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><polygon points=\"46,42 198,118 46,118\" fill=\"var(--svg-plane-fill-b)\" opacity=\"0.85\"/><polygon points=\"46,118 198,118 46,168\" fill=\"var(--svg-plane-fill-a)\" opacity=\"0.9\"/><path d=\"M 46 42 Q 130 92 296 154\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.5\"/><path d=\"M 46 168 Q 140 144 296 76\" fill=\"none\" stroke=\"var(--svg-v)\" stroke-width=\"2.5\"/><line x1=\"46\" y1=\"118\" x2=\"198\" y2=\"118\" stroke=\"var(--svg-au)\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><circle cx=\"198\" cy=\"118\" r=\"4.8\" fill=\"var(--svg-au)\"/><text x=\"102\" y=\"98\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">CS</text><text x=\"102\" y=\"140\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">PS</text><text x=\"208\" y=\"114\" font-size=\"10\" font-weight=\"700\" fill=\"var(--svg-au)\">(X*, P*)</text><text x=\"180\" y=\"223\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">TS = ∫₀^X* [p(x) - p_s(x)] dx</text></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Diện tích tổng quát và điểm cân bằng",
+              "badge": "p(X*) = p_s(X*)",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><rect x=\"30\" y=\"34\" width=\"300\" height=\"50\" rx=\"8\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"96\" width=\"300\" height=\"50\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"158\" width=\"300\" height=\"50\" rx=\"8\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"1.5\"/><text x=\"180\" y=\"55\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-u)\" text-anchor=\"middle\">Người mua tiết kiệm được (CS)</text><text x=\"180\" y=\"73\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">∫ p(x) dx  −  P·X</text><text x=\"180\" y=\"117\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-v)\" text-anchor=\"middle\">Người bán hưởng lợi thêm (PS)</text><text x=\"180\" y=\"135\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">P·X  −  ∫ p_s(x) dx</text><text x=\"180\" y=\"179\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">Tổng thặng dư xã hội (TS)</text><text x=\"180\" y=\"197\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">CS + PS = ∫ [p(x) − p_s(x)] dx</text></svg>"
+            }
+          ],
+          "caption": "Thặng dư tiêu dùng nằm trên đường giá P*, thặng dư sản xuất nằm dưới đường giá P*; hai vùng gộp lại cho tổng thặng dư toàn phần."
+        }
+      ],
+      "examTips": [
+        "Nếu đường cầu và đường cung đều là hàm bậc nhất (đường thẳng), bạn có thể kiểm chứng nhanh $CS$ và $PS$ bằng công thức diện tích tam giác vuông $\\frac{1}{2} \\times \\text{đáy} \\times \\text{cao}$!"
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-4-surplus-cancel",
+          "question": "Khi cộng $CS + PS$ tại cùng mức sản lượng $X$ và giá $P$, hạng tử nào tự triệt tiêu?",
+          "hint": "Viết riêng $\\int_0^X p(x)\\,dx - PX$ và $PX - \\int_0^X p_s(x)\\,dx$.",
+          "answerMarkdown": "Doanh thu thực tế $PX$ tự triệt tiêu! Ta còn lại trực tiếp $TS = \\int_0^X [p(x) - p_s(x)]\\,dx$."
+        }
+      ]
+    },
+    {
+      "id": "sec-8-4-poiseuille-cardiac",
+      "title": "Dòng chảy Poiseuille và Phương pháp đo cung lượng tim",
+      "conceptTags": [
+        "poiseuille-law",
+        "cardiac-output",
+        "dye-dilution"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-4-biology",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Định luật Poiseuille và Cung lượng tim\n\n- **Bản chất:** Dùng tích phân vành khăn để cộng vận tốc chảy qua tiết diện ống máu (Poiseuille), và dùng bảo toàn lượng chất chỉ thị để suy ra lưu lượng tim đập mỗi giây.\n- **Công thức cốt lõi:**\n  - **Định luật Poiseuille** (mạch hình trụ bán kính $R$, dài $\\ell$, độ nhớt $\\eta > 0$, chênh áp $\\Delta P > 0$):\n$$v(r) = \\frac{\\Delta P}{4\\eta\\ell}(R^2 - r^2) \\qquad \\Longrightarrow \\qquad Q = \\int_0^R 2\\pi r\\,v(r)\\,dr = \\frac{\\pi \\Delta P R^4}{8\\eta\\ell}$$\n  - **Cung lượng tim (phương pháp pha loãng chất chỉ thị):** Tiêm lượng thuốc nhuộm $A$, đo nồng độ $c(t)$ trên $[0, T]$:\n$$A = F \\int_0^T c(t)\\,dt \\qquad \\Longrightarrow \\qquad F = \\frac{A}{\\int_0^T c(t)\\,dt}$$\n\n<details>\n<summary>Xem chứng minh Định luật Poiseuille bằng vành khăn</summary>\n\n1. Vành khăn bán kính $r$, bề dày $dr$ có diện tích xấp xỉ $dA = 2\\pi r\\,dr$.\n2. Lưu lượng máu chảy qua vành khăn trong một đơn vị thời gian là $dQ = v(r)\\,dA = 2\\pi r \\cdot \\frac{\\Delta P}{4\\eta\\ell}(R^2 - r^2)\\,dr$.\n3. Tích phân từ tâm $r = 0$ đến thành mạch $r = R$:\n$$Q = \\frac{\\pi \\Delta P}{2\\eta\\ell}\\int_0^R (R^2 r - r^3)\\,dr = \\frac{\\pi \\Delta P}{2\\eta\\ell}\\left[\\frac{R^2 r^2}{2} - \\frac{r^4}{4}\\right]_0^R = \\frac{\\pi \\Delta P R^4}{8\\eta\\ell}$$\nKết quả chỉ ra lưu lượng tỉ lệ thuận với **lũy thừa bậc 4** của bán kính $R$.\n\n</details>\n\n- **Ví dụ đặc trưng [Mức 2: Ước lượng cung lượng tim bằng Simpson]:** Tiêm $A = 6\\text{ mg}$ chất chỉ thị, đo nồng độ $c(t)$ (đơn vị $\\text{mg/L}$) cách nhau $h = 1\\text{ s}$ trong $10\\text{ s}$ cho tổng chỉ số lẻ $c_1 + c_3 + c_5 + c_7 + c_9 = 22.5$ và tổng chỉ số chẵn $c_2 + c_4 + c_6 + c_8 = 22.8$ (hai đầu mút $c_0 = c_{10} = 0$).\n  - Áp dụng Quy tắc Simpson ($n = 10, h = 1$):\n\n$$\\int_0^{10} c(t)\\,dt \\approx \\frac{1}{3}\\big[0 + 4(22.5) + 2(22.8) + 0\\big] = \\frac{135.6}{3} = 45.2\\text{ mg}\\cdot\\text{s/L}$$\n\n  - Cung lượng tim: $F \\approx \\frac{6}{45.2} \\approx 0.13274\\text{ L/s} = 0.13274 \\times 60 \\approx 7.96\\text{ L/phút}$.\n\n- **Bẫy hay gặp:** Quên quy đổi đơn vị thời gian từ $\\text{L/s}$ sang $\\text{L/phút}$ (nhân $60$), hoặc quên nhân $2\\pi r$ vào trước $v(r)$ trong tích phân Poiseuille."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Khi bán kính mạch máu giảm đi một tỉ lệ nhỏ (ví dụ còn $0.9R$), lưu lượng máu giảm mạnh xuống $(0.9)^4 = 0.6561$ (mất hơn $34\\%$ lưu lượng) — câu hỏi trắc nghiệm lý thuyết rất hay ra."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-4-poiseuille-r4",
+          "question": "Nếu xơ vữa làm bán kính động mạch giảm một nửa (từ $R$ xuống $R/2$) trong khi $\\Delta P, \\eta, \\ell$ giữ nguyên, lưu lượng máu $Q$ giảm bao nhiêu lần?",
+          "hint": "Dùng tỉ lệ $Q \\propto R^4$.",
+          "answerMarkdown": "Lưu lượng mới là $Q' = \\left(\\frac{1}{2}\\right)^4 Q = \\frac{1}{16}Q$, tức giảm tới **16 lần**!"
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Ứng dụng tích phân trong Kinh tế và Sinh học",
+    "columns": [
+      "Mô hình ứng dụng",
+      "Công thức tích phân",
+      "Đơn vị & Ý nghĩa thực tế"
+    ],
+    "rows": [
+      [
+        "**Thặng dư tiêu dùng ($CS$)**",
+        "$\\int_0^X [p(x) - P]\\,dx$",
+        "Đơn vị tiền: khoản lợi của người mua so với giá thị trường."
+      ],
+      [
+        "**Định luật Poiseuille ($Q$)**",
+        "$\\int_0^R 2\\pi r v(r)\\,dr = \\frac{\\pi \\Delta P R^4}{8\\eta\\ell}$",
+        "Thể tích/giây: nhạy bậc $4$ với bán kính ống mạch."
+      ],
+      [
+        "**Cung lượng tim ($F$)**",
+        "$\\frac{A}{\\int_0^T c(t)\\,dt}$",
+        "Lít/giây (đổi sang L/phút nhân $60$): tốc độ bơm máu của tim."
+      ]
+    ]
+  }
+}

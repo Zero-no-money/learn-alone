@@ -1,0 +1,147 @@
+{
+  "id": "05-probability-normal-distribution",
+  "courseId": "mat1041-gt1-ch8",
+  "title": "Bài 5: Xác suất, Kỳ vọng và Phân phối chuẩn",
+  "summary": "",
+  "estimatedMinutes": 40,
+  "objectives": [
+    "Kiểm tra điều kiện của hàm mật độ xác suất và tính xác suất biến ngẫu nhiên liên tục nằm trong một khoảng.",
+    "Tính kỳ vọng (giá trị trung bình), trung vị và giải thích liên hệ hình học giữa kỳ vọng với trọng tâm.",
+    "Chuẩn hóa biến ngẫu nhiên phân phối chuẩn X ~ N(μ, σ²) về Z ~ N(0, 1) để tính xác suất khoảng."
+  ],
+  "sections": [
+    {
+      "id": "sec-8-5-pdf-mean-median",
+      "title": "Hàm mật độ xác suất, Kỳ vọng và Trung vị",
+      "conceptTags": [
+        "pdf",
+        "expected-value",
+        "median",
+        "exponential-distribution"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-5-pdf",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Hàm mật độ xác suất, Kỳ vọng và Trung vị\n\n- **Bản chất:** Xác suất của biến ngẫu nhiên liên tục $X$ chính là **diện tích** dưới đường cong mật độ $f(x)$; tổng diện tích trên toàn trục thực luôn bằng $1$.\n- **Công thức cốt lõi:**\n  - **Điều kiện hàm mật độ:** $f(x) \\ge 0$ với mọi $x \\in \\mathbb{R}$ và $\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1$.\n  - **Xác suất khoảng:** $P(a \\le X \\le b) = \\int_a^b f(x)\\,dx$ (vì $P(X = a) = \\int_a^a f(x)\\,dx = 0$ nên dấu $<$ và $\\le$ cho cùng kết quả).\n  - **Kỳ vọng ($\\mu$):** Nếu $\\int_{-\\infty}^{\\infty} |x|f(x)\\,dx < \\infty$ thì $\\mu = E(X) = \\int_{-\\infty}^{+\\infty} x f(x)\\,dx$ (chính là hoành độ trọng tâm $\\bar{x}$ của miền dưới đồ thị $f$, vì mẫu số diện tích bằng $1$).\n  - **Trung vị ($m$):** Chia đôi diện tích xác suất: $\\int_{-\\infty}^m f(x)\\,dx = \\int_m^{+\\infty} f(x)\\,dx = \\frac{1}{2}$.\n\n- **Phân phối mũ (mô hình thời gian chờ):**\n$$f(t) = \\begin{cases} 0, & t < 0, \\\\ c e^{-ct}, & t \\ge 0 \\end{cases} \\quad (c > 0) \\qquad \\Longrightarrow \\qquad \\mu = \\frac{1}{c},\\qquad m = \\frac{\\ln 2}{c} < \\mu$$\n\n- **Thuật toán kiểm tra mật độ & tính tham số (3 bước):**\n  1. **Kiểm tra không âm:** Chứng minh $f(x) \\ge 0$ trên toàn bộ miền xác định (nhớ xét dấu hằng số chuẩn hóa $k > 0$ hoặc $c > 0$).\n  2. **Chuẩn hóa tổng tích phân bằng $1$:** Giải $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$ để tìm hằng số chưa biết (chỉ tích phân trên đoạn mà $f \\ne 0$).\n  3. **Tính xác suất / kỳ vọng / trung vị:** Áp dụng đúng cận giao giữa khoảng hỏi và miền $f \\ne 0$.\n\n- **Ví dụ đặc trưng [Mức 1: Kiểm tra mật độ đa thức]:** Cho $f(x) = 0.006x(10 - x)$ trên $[0, 10]$ và $0$ ngoài đoạn đó.\n  - Trên $[0, 10]$, $x \\ge 0$ và $10 - x \\ge 0 \\implies f(x) \\ge 0$.\n  - $\\int_0^{10} 0.006(10x - x^2)\\,dx = 0.006\\left[5x^2 - \\frac{x^3}{3}\\right]_0^{10} = 0.006 \\cdot \\frac{500}{3} = 1$. Vậy $f$ là mật độ xác suất.\n  - $P(3 \\le X \\le 7) = 0.006\\left[5x^2 - \\frac{x^3}{3}\\right]_3^7 = 0.006\\left(\\frac{392}{3} - 36\\right) = 0.568$.\n\n- **Ví dụ đặc trưng [Mức 2: Kỳ vọng phân phối mũ]:** Với $f(t) = ce^{-ct}$ ($t \\ge 0$), tích phân từng phần trên $[0, B]$:\n$$\\int_0^B t c e^{-ct}\\,dt = \\big[-t e^{-ct}\\big]_0^B + \\int_0^B e^{-ct}\\,dt = -B e^{-cB} + \\frac{1 - e^{-cB}}{c} \\xrightarrow{B \\to +\\infty} \\frac{1}{c}$$\n\n- **Bẫy hay gặp:** Quên chứng minh điều kiện $f(x) \\ge 0$ khi đề yêu cầu \"chứng minh $f$ là hàm mật độ\", hoặc nhầm lẫn giữa **kỳ vọng** (cân bằng mô-men) và **trung vị** (chia đôi xác suất)."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Với thời gian chờ trung bình $\\mu = 5$ phút, nhớ tham số tốc độ là $c = \\frac{1}{\\mu} = 0.2$ (không phải $5$!), suy ra $P(T > 5) = e^{-1} \\approx 0.368$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-5-exp-median",
+          "question": "Với biến thời gian chờ tuân theo phân phối mũ có kỳ vọng $\\mu = 10$ phút, trung vị $m$ lớn hơn hay nhỏ hơn $10$ phút?",
+          "hint": "Dùng $m = \\mu \\ln 2$ với $\\ln 2 \\approx 0.693$.",
+          "answerMarkdown": "Trung vị là $m = \\frac{\\ln 2}{c} = \\mu \\ln 2 = 10 \\ln 2 \\approx 6.93$ phút, **nhỏ hơn** kỳ vọng $10$ phút do đuôi phải phân phối mũ kéo dài vô hạn."
+        }
+      ]
+    },
+    {
+      "id": "sec-8-5-normal-distribution",
+      "title": "Phân phối chuẩn, Chuẩn hóa Z và Tính xác suất",
+      "conceptTags": [
+        "normal-distribution",
+        "standardization",
+        "gaussian-integral"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-5-normal",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Phân phối chuẩn $X \\sim N(\\mu, \\sigma^2)$\n\n- **Bản chất:** Mô hình hóa các đại lượng tự nhiên dao động đối xứng quanh trung bình $\\mu$ (điểm thi, chiều cao, sai số đo); độ lệch chuẩn $\\sigma$ điều khiển độ \"nhọn\" hay \"bè rộng\" của hình chuông.\n- **Công thức cốt lõi:**\n\n$$f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}} \\qquad \\xrightarrow{Z = \\frac{X - \\mu}{\\sigma}} \\qquad \\varphi(z) = \\frac{1}{\\sqrt{2\\pi}} e^{-z^2/2}$$\n\n- **Tính xác suất khoảng qua hàm phân phối chuẩn tắc $\\Phi(u) = \\int_{-\\infty}^u \\varphi(z)\\,dz$:**\n\n$$P(a \\le X \\le b) = \\Phi\\!\\left(\\frac{b - \\mu}{\\sigma}\\right) - \\Phi\\!\\left(\\frac{a - \\mu}{\\sigma}\\right)$$\n\n- Tính chất đối xứng cực hữu ích: $\\Phi(-u) = 1 - \\Phi(u)$ và $P(X > a) = 1 - \\Phi\\!\\left(\\frac{a - \\mu}{\\sigma}\\right)$.\n\n<details>\n<summary>Xem chứng minh tích phân Gauss, kỳ vọng và phương sai của phân phối chuẩn</summary>\n\n1. **Tích phân Gauss:** Đặt $I_R = \\int_{-R}^R e^{-z^2/2}\\,dz$. Khi đó $I_R^2 = \\iint_{[-R, R]^2} e^{-(u^2+v^2)/2}\\,du\\,dv$.\n2. Kẹp giữa hai đĩa $D_R \\subset [-R, R]^2 \\subset D_{\\sqrt{2}R}$ và chuyển sang tọa độ cực:\n$$2\\pi(1 - e^{-R^2/2}) \\le I_R^2 \\le 2\\pi(1 - e^{-R^2}) \\xrightarrow{R \\to +\\infty} I_\\infty^2 = 2\\pi \\implies \\int_{-\\infty}^{\\infty} e^{-z^2/2}\\,dz = \\sqrt{2\\pi}$$\n3. Đổi biến $z = \\frac{x - \\mu}{\\sigma}$ thu được $\\int_{-\\infty}^\\infty f(x)\\,dx = \\int_{-\\infty}^\\infty \\varphi(z)\\,dz = 1$.\n4. **Kỳ vọng:** $E(X) = \\int_{-\\infty}^\\infty (\\mu + \\sigma z)\\varphi(z)\\,dz = \\mu$ (vì $z\\varphi(z)$ là hàm lẻ trên $(-\\infty, \\infty)$).\n5. **Phương sai:** Do $\\varphi'(z) = -z\\varphi(z)$, tích phân từng phần cho $\\int_{-R}^R z^2\\varphi(z)\\,dz = [-z\\varphi(z)]_{-R}^R + \\int_{-R}^R \\varphi(z)\\,dz \\to 1 \\implies E[(X-\\mu)^2] = \\sigma^2$.\n\n</details>\n\n- **Thuật toán tính xác suất chuẩn (3 bước):**\n  1. **Xác định đúng $\\mu$ và $\\sigma$:** Cẩn thận ký hiệu $N(\\mu, \\sigma^2)$ — ví dụ $N(100, 16^2)$ thì $\\sigma = 16$ (không phải $256$).\n  2. **Chuẩn hóa hai đầu mút:** Tính $z_1 = \\frac{a - \\mu}{\\sigma}$ và $z_2 = \\frac{b - \\mu}{\\sigma}$.\n  3. **Tra bảng $\\Phi$ (hoặc dùng $\\Phi(-u) = 1 - \\Phi(u)$):** Trừ giá trị $\\Phi(z_2) - \\Phi(z_1)$.\n\n- **Ví dụ đặc trưng [Mức 1: Mô hình điểm IQ]:** Giả sử điểm IQ tuân theo $X \\sim N(100, 16^2)$. Chuẩn hóa $Z = \\frac{X - 100}{16}$:\n  - $P(84 \\le X \\le 116) = P(-1 \\le Z \\le 1) = \\Phi(1) - \\Phi(-1) = 2\\Phi(1) - 1 \\approx 0.6827$.\n  - $P(X > 148) = P(Z > 3) = 1 - \\Phi(3) \\approx 0.00135$ (khoảng $0.135\\%$).\n\n- **Bẫy hay gặp:** Quên lấy căn phương sai khi viết $Z = \\frac{X - \\mu}{\\sigma}$ (nhầm chia cho $\\sigma^2$ thay vì $\\sigma$), hoặc tính ngược $1 - \\Phi(z)$ với dấu âm."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-8-5-normal-sigma",
+          "title": "Ảnh hưởng của độ lệch chuẩn σ lên hình dạng đường cong chuẩn",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Đường mật độ chuẩn khi đổi σ",
+              "badge": "Diện tích = 1",
+              "interactiveSpec": {
+                "mode": "toggle-states",
+                "label": "Chọn độ lệch chuẩn σ:",
+                "defaultIndex": 1,
+                "states": [
+                  {
+                    "label": "σ = 0.5",
+                    "value": "Nhọn & tập trung",
+                    "badge": "Đỉnh cao",
+                    "caption": "Độ lệch chuẩn nhỏ (σ = 0.5): dữ liệu tập trung sát trung bình μ nên đỉnh chuông cao và hẹp.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"184\" x2=\"334\" y2=\"184\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"196\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-grid)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><path d=\"M 30 183 Q 110 180 144 128 Q 168 38 180 34 Q 192 38 216 128 Q 250 180 330 183\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-u)\" stroke-width=\"2.6\"/><path d=\"M 30 181 Q 100 172 136 142 Q 164 114 180 112 Q 196 114 224 142 Q 260 172 330 181\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\" opacity=\"0.5\"/><text x=\"180\" y=\"201\" font-size=\"11\" fill=\"var(--svg-text)\" text-anchor=\"middle\">μ</text><text x=\"220\" y=\"54\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-u)\">σ = 0.5</text><text x=\"180\" y=\"222\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">σ nhỏ → đỉnh cao ≈ 0.798, đường cong hẹp</text></svg>"
+                  },
+                  {
+                    "label": "σ = 1",
+                    "value": "Chuẩn tắc N(0, 1)",
+                    "badge": "Cân đối",
+                    "caption": "Chuẩn tắc (σ = 1): khoảng 68.3% diện tích nằm trong [μ - 1, μ + 1] và 95.4% trong [μ - 2, μ + 2].",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"184\" x2=\"334\" y2=\"184\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"196\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-grid)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><path d=\"M 30 181 Q 100 172 136 142 Q 164 114 180 112 Q 196 114 224 142 Q 260 172 330 181\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\"/><path d=\"M 30 183 Q 110 180 144 128 Q 168 38 180 34 Q 192 38 216 128 Q 250 180 330 183\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\" opacity=\"0.45\"/><text x=\"180\" y=\"201\" font-size=\"11\" fill=\"var(--svg-text)\" text-anchor=\"middle\">μ</text><text x=\"234\" y=\"114\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-au)\">σ = 1</text><text x=\"180\" y=\"222\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đỉnh ≈ 0.399 · P(|Z| ≤ 1) ≈ 68.27%</text></svg>"
+                  },
+                  {
+                    "label": "σ = 2",
+                    "value": "Phân tán rộng",
+                    "badge": "Bè rộng",
+                    "caption": "Độ lệch chuẩn lớn (σ = 2): dữ liệu trải rộng hơn nên đỉnh chuông hạ thấp để tổng diện tích vẫn bằng 1.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"184\" x2=\"334\" y2=\"184\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"196\" x2=\"180\" y2=\"26\" stroke=\"var(--svg-grid)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><path d=\"M 30 172 Q 92 158 140 150 Q 164 146 180 146 Q 196 146 220 150 Q 268 158 330 172\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-v)\" stroke-width=\"2.6\"/><path d=\"M 30 181 Q 100 172 136 142 Q 164 114 180 112 Q 196 114 224 142 Q 260 172 330 181\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.3\" stroke-dasharray=\"3 3\" opacity=\"0.45\"/><text x=\"180\" y=\"201\" font-size=\"11\" fill=\"var(--svg-text)\" text-anchor=\"middle\">μ</text><text x=\"270\" y=\"148\" font-family=\"JetBrains Mono, monospace\" font-size=\"11\" font-weight=\"700\" fill=\"var(--svg-v)\">σ = 2</text><text x=\"180\" y=\"222\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">σ lớn → đỉnh thấp ≈ 0.199, hai đuôi dày hơn</text></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Quy tắc thực nghiệm 68 – 95 – 99.7",
+              "badge": "Z = (X−μ)/σ",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"28\" y1=\"184\" x2=\"334\" y2=\"184\" stroke=\"var(--svg-axis)\" stroke-width=\"1.5\"/><path d=\"M 36 182 Q 86 178 124 132 Q 158 56 180 54 Q 202 56 236 132 Q 274 178 324 182 Z\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"2\"/><path d=\"M 134 116 Q 158 56 180 54 Q 202 56 226 116 L 226 184 L 134 184 Z\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"138\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">68.3%</text><text x=\"134\" y=\"201\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">μ−σ</text><text x=\"180\" y=\"201\" font-size=\"10.5\" fill=\"var(--svg-text)\" text-anchor=\"middle\">μ</text><text x=\"226\" y=\"201\" font-size=\"9.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">μ+σ</text><text x=\"86\" y=\"201\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">μ−2σ</text><text x=\"274\" y=\"201\" font-size=\"9\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">μ+2σ</text><text x=\"180\" y=\"222\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">±1σ: 68.3% · ±2σ: 95.4% · ±3σ: 99.7%</text></svg>"
+            }
+          ],
+          "caption": "Dù thay đổi trung bình μ hay độ lệch chuẩn σ, tổng diện tích dưới đường cong mật độ chuẩn luôn giữ nguyên bằng 1."
+        }
+      ],
+      "examTips": [
+        "Với bài toán tìm giá trị mục tiêu $\\mu$ sao cho $P(X < L) \\le 5\\%$ (như kiểm soát khối lượng đóng gói), đặt $\\frac{L - \\mu}{\\sigma} = -1.645$ rồi giải ra $\\mu = L + 1.645\\sigma$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-5-phi-sym",
+          "question": "Nếu biết $\\Phi(1.5) \\approx 0.9332$, làm sao tính nhanh $P(-1.5 \\le Z \\le 1.5)$?",
+          "hint": "Dùng tính đối xứng $\\Phi(-u) = 1 - \\Phi(u)$.",
+          "answerMarkdown": "$$P(-1.5 \\le Z \\le 1.5) = \\Phi(1.5) - \\Phi(-1.5) = 2\\Phi(1.5) - 1 \\approx 2(0.9332) - 1 = 0.8664$$"
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Kỳ vọng, Trung vị và Phân phối chuẩn",
+    "columns": [
+      "Khái niệm",
+      "Công thức định nghĩa",
+      "Ý nghĩa trực quan"
+    ],
+    "rows": [
+      [
+        "**Kỳ vọng ($\\mu$)**",
+        "$\\int_{-\\infty}^{\\infty} x f(x)\\,dx$",
+        "Hoành độ trọng tâm miền dưới đồ thị mật độ (cân bằng mô-men)."
+      ],
+      [
+        "**Trung vị ($m$)**",
+        "$\\int_{-\\infty}^{m} f(x)\\,dx = \\frac{1}{2}$",
+        "Đường thẳng đứng chia đôi đúng $50\\% - 50\\%$ diện tích xác suất."
+      ],
+      [
+        "**Phân phối chuẩn $N(\\mu, \\sigma^2)$**",
+        "$Z = \\frac{X - \\mu}{\\sigma} \\sim N(0, 1)$",
+        "Đối xứng quanh $\\mu$ nên kỳ vọng trùng trung vị ($\\mu = m$)."
+      ]
+    ]
+  }
+}

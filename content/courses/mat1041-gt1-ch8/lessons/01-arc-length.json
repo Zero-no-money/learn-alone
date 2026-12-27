@@ -1,0 +1,146 @@
+{
+  "id": "01-arc-length",
+  "courseId": "mat1041-gt1-ch8",
+  "title": "Bài 1: Độ dài cung và Hàm độ dài cung",
+  "summary": "",
+  "estimatedMinutes": 35,
+  "objectives": [
+    "Thiết lập và tính chính xác độ dài cung theo biến x hoặc biến y khi đồ thị khả vi liên tục.",
+    "Nhận diện thời điểm cần đổi biến x = g(y) để tránh đạo hàm không bị chặn hoặc tích phân phức tạp.",
+    "Viết hàm độ dài cung s(x), áp dụng đẳng thức vi phân cung và kỹ thuật biến đổi biểu thức dưới căn thành bình phương đúng."
+  ],
+  "sections": [
+    {
+      "id": "sec-8-1-arc-length-formula",
+      "title": "Công thức độ dài đường cong trơn và chiến lược chọn biến",
+      "conceptTags": [
+        "arc-length",
+        "mean-value-theorem",
+        "simpson-rule"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-1-formula",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Công thức Độ dài đường cong trơn\n\n- **Bản chất:** Chia đường cong thành rất nhiều dây cung ngắn $P_{i-1}P_i$, áp dụng định lý Pythagoras và giới hạn tổng Riemann để đo chiều dài thực sự của đường cong.\n- **Công thức cốt lõi:**\n\n$$L = \\int_a^b \\sqrt{1 + \\left[f'(x)\\right]^2}\\,dx \\qquad \\text{hoặc} \\qquad L = \\int_c^d \\sqrt{1 + \\left[g'(y)\\right]^2}\\,dy$$\n\n- **Điều kiện áp dụng:** Đường cong phải trơn ($f \\in C^1([a, b])$, tức đạo hàm $f'(x)$ tồn tại và liên tục trên đoạn $[a, b]$; tương tự cho $x = g(y)$ trên $[c, d]$).\n\n<details>\n<summary>Xem chứng minh chi tiết qua Định lý giá trị trung bình</summary>\n\n1. Chia đoạn $[a, b]$ bởi phân hoạch $P: a = x_0 < x_1 < \\dots < x_n = b$ với $\\Delta x_i = x_i - x_{i-1}$.\n2. Độ dài dây cung thứ $i$ là:\n$$|P_{i-1}P_i| = \\sqrt{(\\Delta x_i)^2 + \\big[f(x_i) - f(x_{i-1})\\big]^2}$$\n3. Áp dụng Định lý giá trị trung bình Lagrange cho $f$ trên $[x_{i-1}, x_i]$, tồn tại $\\xi_i \\in (x_{i-1}, x_i)$ sao cho $f(x_i) - f(x_{i-1}) = f'(\\xi_i)\\Delta x_i$.\n4. Thay vào tổng độ dài đường gấp khúc:\n$$L_P = \\sum_{i=1}^n \\sqrt{1 + [f'(\\xi_i)]^2}\\,\\Delta x_i$$\n5. Vì $f'$ liên tục trên $[a, b]$ nên hàm $\\sqrt{1 + [f'(x)]^2}$ liên tục. Khi độ rộng phân hoạch tiến về $0$, tổng Riemann hội tụ tới tích phân:\n$$L = \\int_a^b \\sqrt{1 + [f'(x)]^2}\\,dx$$\nĐổi vai trò giữa $x$ và $y$ thu được công thức theo biến $y$.\n\n</details>\n\n- **Thuật toán giải nhanh (4 bước):**\n  1. **Chọn biến tích phân:** Ưu tiên biểu diễn $y = f(x)$ nếu đạo hàm gọn và hữu hạn; đổi sang $x = g(y)$ nếu $f'(x)$ có mẫu bằng $0$ tại đầu mút.\n  2. **Tính đạo hàm và rút gọn căn:** Tính $1 + [f'(x)]^2$, ưu tiên đưa về hằng đẳng thức bình phương hoặc dạng đổi biến $u = \\text{hàm trong căn}$.\n  3. **Kiểm tra khả năng nguyên hàm:** Nếu biểu thức dưới căn không có nguyên hàm sơ cấp (ví dụ $y = \\frac{1}{x}$), lập tích phân và dùng quy tắc Simpson tính xấp xỉ.\n  4. **Thay cận và kiểm chứng:** Độ dài cung $L$ luôn lớn hơn hoặc bằng khoảng cách đường thẳng giữa hai đầu mút.\n\n- **Ví dụ đặc trưng [Mức 1: Parabol nửa lập phương]:** Tính độ dài cung của $y^2 = x^3$ từ $(1, 1)$ đến $(9, 27)$.\n  - Chọn nhánh trên $y = x^{3/2}$ ($x \\in [1, 9]$) vì tung độ dương $\\implies y' = \\frac{3}{2}x^{1/2} \\implies (y')^2 = \\frac{9}{4}x$.\n  - Đặt $u = 1 + \\frac{9}{4}x \\implies du = \\frac{9}{4}\\,dx \\implies dx = \\frac{4}{9}\\,du$; đổi cận $x = 1 \\to u = \\frac{13}{4}$, $x = 9 \\to u = \\frac{85}{4}$:\n\n$$L = \\int_1^9 \\sqrt{1 + \\frac{9}{4}x}\\,dx = \\frac{4}{9}\\int_{13/4}^{85/4} u^{1/2}\\,du = \\frac{8}{27}\\left[u^{3/2}\\right]_{13/4}^{85/4} = \\frac{1}{27}\\left(85\\sqrt{85} - 13\\sqrt{13}\\right) \\approx 27.2885$$\n\n  - Kiểm chứng: khoảng cách hai đầu mút là $\\sqrt{(9-1)^2 + (27-1)^2} = \\sqrt{740} \\approx 27.2029 < L$ (hợp lý).\n\n- **Ví dụ đặc trưng [Mức 2: Đổi sang biến y tránh đạo hàm không bị chặn]:** Tính độ dài cung $y^2 = x$ từ $(0, 0)$ đến $(4, 2)$.\n  - Nếu viết $y = \\sqrt{x}$ thì $y' = \\frac{1}{2\\sqrt{x}} \\to +\\infty$ tại $x = 0$ (tích phân suy rộng).\n  - Viết lại $x = y^2$ với $y \\in [0, 2] \\implies \\frac{dx}{dy} = 2y$ liên tục trên toàn đoạn $[0, 2]$:\n\n$$L = \\int_0^2 \\sqrt{1 + 4y^2}\\,dy = \\left[\\frac{y}{2}\\sqrt{1 + 4y^2} + \\frac{1}{4}\\ln\\!\\left(2y + \\sqrt{1 + 4y^2}\\right)\\right]_0^2 = \\sqrt{17} + \\frac{1}{4}\\ln\\!\\left(4 + \\sqrt{17}\\right)$$\n\n- **Bẫy hay gặp:** Quên kiểm tra dấu của nhánh căn khi rút $y$ từ $y^2 = x^3$ (nếu $y < 0$ phải chọn dấu trừ), hoặc cố lấy tích phân theo $dx$ khi đường cong có tiếp tuyến thẳng đứng khiến đạo hàm $f'(x)$ nổ ra vô cực."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-8-1-polygonal",
+          "title": "Xấp xỉ độ dài cung bằng đường gấp khúc và tam giác vi phân",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Hội tụ của đường gấp khúc nội tiếp",
+              "badge": "n dây cung",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Số đoạn chia n =",
+                "defaultIndex": 1,
+                "states": [
+                  {
+                    "label": "2",
+                    "value": "n = 2 đoạn",
+                    "badge": "Thô",
+                    "caption": "Đường gấp khúc chỉ gồm 2 dây cung nối 3 điểm: chiều dài còn hụt khá nhiều so với cung cong.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"186\" x2=\"334\" y2=\"186\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"48\" y1=\"202\" x2=\"48\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 60 156 C 120 44, 210 212, 310 56\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" stroke-dasharray=\"4 3\"/><polyline points=\"60,156 185,127 310,56\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"156\" r=\"4.5\" fill=\"var(--svg-v)\"/><circle cx=\"185\" cy=\"127\" r=\"4.5\" fill=\"var(--svg-v)\"/><circle cx=\"310\" cy=\"56\" r=\"4.5\" fill=\"var(--svg-v)\"/><text x=\"60\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"310\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">b</text><text x=\"180\" y=\"223\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">L_P (n = 2) luôn nhỏ hơn độ dài cung thực L</text></svg>"
+                  },
+                  {
+                    "label": "4",
+                    "value": "n = 4 đoạn",
+                    "badge": "Khá sát",
+                    "caption": "Tăng lên 4 đoạn chia giúp đường gấp khúc bám sát vùng uốn lượn của đồ thị hơn rõ rệt.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"186\" x2=\"334\" y2=\"186\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"48\" y1=\"202\" x2=\"48\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 60 156 C 120 44, 210 212, 310 56\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" stroke-dasharray=\"4 3\"/><polyline points=\"60,156 122,107 185,127 248,125 310,56\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"156\" r=\"4\" fill=\"var(--svg-v)\"/><circle cx=\"122\" cy=\"107\" r=\"4\" fill=\"var(--svg-v)\"/><circle cx=\"185\" cy=\"127\" r=\"4\" fill=\"var(--svg-v)\"/><circle cx=\"248\" cy=\"125\" r=\"4\" fill=\"var(--svg-v)\"/><circle cx=\"310\" cy=\"56\" r=\"4\" fill=\"var(--svg-v)\"/><text x=\"60\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"310\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">b</text><text x=\"180\" y=\"223\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">L_P (n = 4) tăng dần và tiến sát độ dài cung L</text></svg>"
+                  },
+                  {
+                    "label": "8",
+                    "value": "n = 8 đoạn",
+                    "badge": "Gần bằng L",
+                    "caption": "Khi phân hoạch rất mịn (n → ∞), tổng độ dài dây cung hội tụ về tích phân ∫ √(1 + [f'(x)]²) dx.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"36\" y1=\"186\" x2=\"334\" y2=\"186\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><line x1=\"48\" y1=\"202\" x2=\"48\" y2=\"26\" stroke=\"var(--svg-axis)\" stroke-width=\"1.4\"/><path d=\"M 60 156 C 120 44, 210 212, 310 56\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\" opacity=\"0.45\"/><polyline points=\"60,156 91,115 122,107 154,115 185,127 216,134 248,125 279,99 310,56\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"156\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"91\" cy=\"115\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"122\" cy=\"107\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"154\" cy=\"115\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"185\" cy=\"127\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"216\" cy=\"134\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"248\" cy=\"125\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"279\" cy=\"99\" r=\"3\" fill=\"var(--svg-v)\"/><circle cx=\"310\" cy=\"56\" r=\"3\" fill=\"var(--svg-v)\"/><text x=\"60\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">a</text><text x=\"310\" y=\"203\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">b</text><text x=\"180\" y=\"223\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">lim (n → ∞) L_P = ∫ √(1 + [f'(x)]²) dx</text></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Tam giác vi phân cung (dx, dy, ds)",
+              "badge": "ds² = dx² + dy²",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"40\" y1=\"186\" x2=\"328\" y2=\"186\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><line x1=\"56\" y1=\"202\" x2=\"56\" y2=\"28\" stroke=\"var(--svg-axis)\" stroke-width=\"1.3\"/><path d=\"M 76 164 Q 160 72 292 50\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/><polygon points=\"118,128 242,128 242,56\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-au)\" stroke-width=\"2\"/><rect x=\"230\" y=\"116\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.2\"/><text x=\"180\" y=\"147\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" fill=\"var(--svg-text)\" text-anchor=\"middle\">dx</text><text x=\"260\" y=\"96\" font-family=\"JetBrains Mono, monospace\" font-size=\"11.5\" fill=\"var(--svg-text)\" text-anchor=\"start\">dy = f'(x)dx</text><text x=\"165\" y=\"84\" font-family=\"JetBrains Mono, monospace\" font-size=\"12\" font-weight=\"700\" fill=\"var(--svg-au)\" text-anchor=\"middle\">ds</text><text x=\"180\" y=\"216\" font-family=\"JetBrains Mono, monospace\" font-size=\"10.5\" fill=\"var(--svg-v)\" text-anchor=\"middle\">ds = √(dx² + dy²) = √(1 + [f'(x)]²) dx</text></svg>"
+            }
+          ],
+          "caption": "Kéo thanh trượt để quan sát tổng độ dài dây cung tiến sát đường cong khi tăng số đoạn chia n."
+        }
+      ],
+      "examTips": [
+        "Nếu bài yêu cầu tính xấp xỉ độ dài cung như $xy = 1$ trên $[1, 2]$ bằng **Quy tắc Simpson** với $n = 10$, bước chia là $\\Delta x = \\frac{b - a}{n} = 0.1$ và hệ số các nút xen kẽ $1, 4, 2, 4, \\dots, 4, 1$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-1-choose-var",
+          "question": "Vì sao khi tính độ dài đường cong $y^2 = x$ từ $(0, 0)$ đến $(4, 2)$ ta nên viết $x = y^2$ thay vì $y = \\sqrt{x}$?",
+          "hint": "Xét tính liên tục của đạo hàm tại gốc tọa độ $x = 0$.",
+          "answerMarkdown": "Vì $y = \\sqrt{x}$ có đạo hàm $y' = \\frac{1}{2\\sqrt{x}}$ không bị chặn tại $x = 0$, vi phạm giả thiết $C^1$. Ngược lại, $x = y^2$ có $\\frac{dx}{dy} = 2y$ liên tục và trơn trên $[0, 2]$ nên tích phân xác định tính trực tiếp dễ dàng."
+        }
+      ]
+    },
+    {
+      "id": "sec-8-1-arc-length-function",
+      "title": "Hàm độ dài cung và kỹ thuật bình phương đúng",
+      "conceptTags": [
+        "arc-length-function",
+        "perfect-square",
+        "differential-ds"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-1-function",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Hàm độ dài cung $s(x)$ và Vi phân cung\n\n- **Bản chất:** Coi cận trên là biến $x$ thay đổi để đo quãng đường dọc theo đường cong tính từ điểm xuất phát cố định $P_0(a, f(a))$ đến điểm bất kỳ $P(x, f(x))$.\n- **Công thức cốt lõi:**\n\n$$s(x) = \\int_a^x \\sqrt{1 + \\left[f'(t)\\right]^2}\\,dt \\qquad \\Longrightarrow \\qquad \\frac{ds}{dx} = \\sqrt{1 + \\left[f'(x)\\right]^2}$$\n\n- **Dạng vi phân đối xứng:** $(ds)^2 = (dx)^2 + (dy)^2$, là nền tảng để suy ra cả diện tích mặt tròn xoay ở bài sau.\n\n<details>\n<summary>Xem chứng minh đạo hàm của hàm độ dài cung</summary>\n\nĐặt $h(t) = \\sqrt{1 + [f'(t)]^2}$. Do $f \\in C^1([a, b])$, hàm $h(t)$ liên tục trên $[a, b]$. Áp dụng Định lý cơ bản của giải tích (phần 1):\n$$s'(x) = \\frac{d}{dx}\\int_a^x h(t)\\,dt = h(x) = \\sqrt{1 + [f'(x)]^2} \\ge 1$$\nDo $s'(x) \\ge 1 > 0$, hàm $s(x)$ luôn đồng biến nghiêm ngặt khi $x$ tăng. Bình phương đẳng thức vi phân $ds = \\sqrt{1 + [f'(x)]^2}\\,dx$ ta có $ds^2 = dx^2 + (f'(x)\\,dx)^2 = dx^2 + dy^2$.\n\n</details>\n\n- **Thuật toán nhận diện hằng đẳng thức dưới căn (3 bước):**\n  1. **Nhận dạng cấu trúc:** Các bài thi tự luận thường cho hàm dạng $f(x) = A x^2 - B \\ln x$ hoặc $f(x) = \\frac{1}{2}(e^x + e^{-x})$ với $A \\cdot B = \\frac{1}{4}$.\n  2. **Biến đổi $1 + (u - v)^2$:** Khi $4uv = 1$, ta có ngay $1 + (u - v)^2 = u^2 - 2uv + v^2 + 4uv = (u + v)^2$.\n  3. **Phá căn đúng dấu:** Khai căn $\\sqrt{(u + v)^2} = |u + v|$; luôn ghi rõ dấu của $x$ trên đoạn xét (thường $x > 0$ nên bỏ được trị tuyệt đối).\n\n- **Ví dụ đặc trưng [Mức 2: Hàm độ dài cung từ điểm xuất phát]:** Tìm hàm độ dài cung của $f(x) = x^2 - \\frac{1}{8}\\ln x$ lấy điểm bắt đầu tại $x = 2$, sau đó tính $s(4)$.\n  - Đạo hàm: $f'(x) = 2x - \\frac{1}{8x}$.\n  - Bình phương: $1 + [f'(x)]^2 = 1 + \\left(4x^2 - \\frac{1}{2} + \\frac{1}{64x^2}\\right) = 4x^2 + \\frac{1}{2} + \\frac{1}{64x^2} = \\left(2x + \\frac{1}{8x}\\right)^2$.\n  - Vì $x \\ge 2 > 0$, ta có $\\sqrt{1 + [f'(x)]^2} = 2x + \\frac{1}{8x}$:\n\n$$s(x) = \\int_2^x \\left(2t + \\frac{1}{8t}\\right)dt = \\left[t^2 + \\frac{1}{8}\\ln t\\right]_2^x = x^2 + \\frac{1}{8}\\ln x - 4 - \\frac{1}{8}\\ln 2$$\n\n  - Thay $x = 4$: $s(4) = 16 + \\frac{1}{8}\\ln 4 - 4 - \\frac{1}{8}\\ln 2 = 12 + \\frac{1}{8}\\ln 2 \\approx 12.0866$.\n\n- **Bẫy hay gặp:** Quên kiểm tra dấu âm/dương khi khai căn $\\sqrt{(u + v)^2} = |u + v|$, hoặc quên trừ giá trị tại điểm xuất phát $t = a$ dẫn đến sai hằng số tự do của $s(x)$."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Mẹo kiểm tra nhanh đề cho đúng dạng bình phương đúng: nhân hệ số $x$ với hệ số $\\frac{1}{x}$ trong đạo hàm $f'(x)$; nếu tích bằng $-\\frac{1}{4}$ thì chắc chắn đổi dấu $-$ thành $+$ sẽ ra bình phương đúng."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-1-ds",
+          "question": "Nếu $y = \\frac{1}{2}(e^x + e^{-x})$ (đường dây xích catenary), biểu thức $\\sqrt{1 + (y')^2}$ rút gọn thành gì?",
+          "hint": "Dùng hằng đẳng thức $\\cosh^2 x - \\sinh^2 x = 1$.",
+          "answerMarkdown": "Ta có $y' = \\frac{1}{2}(e^x - e^{-x}) = \\sinh x$, do đó $\\sqrt{1 + \\sinh^2 x} = \\sqrt{\\cosh^2 x} = \\cosh x = \\frac{1}{2}(e^x + e^{-x})$ (vì $\\cosh x > 0$ với mọi $x \\in \\mathbb{R}$)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Ba cách viết vi phân độ dài cung",
+    "columns": [
+      "Biểu diễn đường cong",
+      "Biểu thức vi phân ds",
+      "Khi nào nên ưu tiên dùng"
+    ],
+    "rows": [
+      [
+        "**Hàm tường minh $y = f(x)$**",
+        "$ds = \\sqrt{1 + [f'(x)]^2}\\,dx$",
+        "Khi $f'(x)$ liên tục và hữu hạn trên $[a, b]$."
+      ],
+      [
+        "**Hàm ngược $x = g(y)$**",
+        "$ds = \\sqrt{1 + [g'(y)]^2}\\,dy$",
+        "Khi tiếp tuyến thẳng đứng làm $f'(x) \\to \\infty$ hoặc $x$ dễ biểu diễn theo $y$."
+      ],
+      [
+        "**Hàm độ dài cung $s(x)$**",
+        "$s(x) = \\int_a^x \\sqrt{1 + [f'(t)]^2}\\,dt$",
+        "Khi cần công thức đo độ dài động từ một điểm xuất phát cố định $x = a$."
+      ]
+    ]
+  }
+}

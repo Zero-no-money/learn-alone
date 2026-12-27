@@ -2148,6 +2148,305 @@
       ]
     },
     {
+      "id": "mat1041-gt1-ch8",
+      "dirName": "mat1041-gt1-ch8",
+      "code": "MAT1041",
+      "title": "Giải tích 1 — Chương 8: Các ứng dụng khác của tích phân",
+      "themeKey": "emerald",
+      "credits": 4,
+      "semester": "",
+      "description": "",
+      "references": [
+        {
+          "id": "ref-stewart-ch8",
+          "title": "Calculus: Early Transcendentals (Chapter 8: Further Applications of Integration)",
+          "authorOrOrg": "James Stewart — Cengage Learning",
+          "url": "https://www.stewartcalculus.com/",
+          "note": "Giáo trình gốc cho độ dài cung, diện tích mặt tròn xoay, lực thủy tĩnh, mô-men và trọng tâm, ứng dụng kinh tế – sinh học và xác suất liên tục."
+        },
+        {
+          "id": "ref-mit1801-ch8",
+          "title": "MIT 18.01SC Single Variable Calculus (Arc Length, Surface Area & Applications)",
+          "authorOrOrg": "Prof. David Jerison — MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+          "note": "Phương pháp thiết lập vi phân cung ds, diện tích mặt tròn xoay và tổng Riemann cho các bài toán vật lý – kỹ thuật."
+        },
+        {
+          "id": "ref-pauls-ch8",
+          "title": "Paul's Online Math Notes: Calculus II (Applications of Integrals)",
+          "authorOrOrg": "Prof. Paul Dawkins — Lamar University",
+          "url": "https://tutorial.math.lamar.edu/Classes/CalcII/CalcII.aspx",
+          "note": "Hệ thống ví dụ chi tiết về chọn biến x/y cho độ dài cung, diện tích mặt, tâm khối phẳng và lực thủy tĩnh."
+        }
+      ],
+      "sourcePdfs": [
+        {
+          "filename": "Calculus1-chapter8-new.pdf",
+          "pagesCount": 100,
+          "addedAt": "2026-12-27"
+        },
+        {
+          "filename": "Buoi_8_Ung_dung_tich_phan_30_11.pdf",
+          "pagesCount": 53,
+          "addedAt": "2026-12-27"
+        },
+        {
+          "filename": "Buoi_8_Do_dai_Mat_tron_xoay_05_12.pdf",
+          "pagesCount": 67,
+          "addedAt": "2026-12-27"
+        },
+        {
+          "filename": "Phieu_BT_GT1_Buoi_9.pdf",
+          "pagesCount": 5,
+          "addedAt": "2026-12-27"
+        }
+      ],
+      "coverageMap": [
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 1–13",
+          "topic": "Định nghĩa độ dài cung bằng đường gấp khúc, định lý độ dài đồ thị trơn theo x và y, chọn biến và xấp xỉ Simpson",
+          "lessonId": "01-arc-length",
+          "sectionId": "sec-8-1-arc-length-formula"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 14–19",
+          "topic": "Hàm độ dài cung s(x), vi phân cung ds² = dx² + dy² và kỹ thuật bình phương đúng",
+          "lessonId": "01-arc-length",
+          "sectionId": "sec-8-1-arc-length-function"
+        },
+        {
+          "pdfFile": "Buoi_8_Do_dai_Mat_tron_xoay_05_12.pdf",
+          "pageRange": "tr. 3–12",
+          "topic": "Ví dụ bổ sung độ dài cung y = 1 + 6x^(3/2), y² = 4(x+4)³ và hàm độ dài cung",
+          "lessonId": "01-arc-length",
+          "sectionId": "sec-8-1-arc-length-formula"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 20–28, 96–97",
+          "topic": "Trải phẳng trụ/nón cụt, phần tử diện tích dS = 2πr ds, định lý quay quanh Ox và Oy, phụ lục kiểm soát sai số",
+          "lessonId": "02-surface-area-revolution",
+          "sectionId": "sec-8-2-surface-area-core"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 29–34",
+          "topic": "Chọn biến dx hoặc dy trong diện tích mặt tròn xoay: cung tròn, parabol và mặt quay quanh trục tung",
+          "lessonId": "02-surface-area-revolution",
+          "sectionId": "sec-8-2-choosing-variable"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 35–43",
+          "topic": "Áp suất cột chất lỏng, nguyên lý Pascal, lực thủy tĩnh lên đập hình thang và đáy tròn thùng phuy",
+          "lessonId": "03-physics-engineering-applications",
+          "sectionId": "sec-8-3-hydrostatic-force"
+        },
+        {
+          "pdfFile": "Phieu_BT_GT1_Buoi_9.pdf",
+          "pageRange": "tr. 1 (Câu 1–3)",
+          "topic": "Bài tập lực thủy tĩnh trên máng hình thang, bể bơi nghiêng và chứng minh công thức tổng quát",
+          "lessonId": "03-physics-engineering-applications",
+          "sectionId": "sec-8-3-hydrostatic-force"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 44–65",
+          "topic": "Mô-men và trọng tâm hệ chất điểm, tấm phẳng dưới đồ thị và giữa hai đồ thị, định lý Pappus và khối xuyến",
+          "lessonId": "03-physics-engineering-applications",
+          "sectionId": "sec-8-3-moments-centroids-pappus"
+        },
+        {
+          "pdfFile": "Phieu_BT_GT1_Buoi_9.pdf",
+          "pageRange": "tr. 1–2 (Câu 4–5)",
+          "topic": "Bài tập mô-men, trọng tâm hệ chất điểm và miền phẳng giới hạn bởi các đường cong",
+          "lessonId": "03-physics-engineering-applications",
+          "sectionId": "sec-8-3-moments-centroids-pappus"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 66–70",
+          "topic": "Hàm cầu và thặng dư tiêu dùng từ tổng Riemann",
+          "lessonId": "04-economics-biology-applications",
+          "sectionId": "sec-8-4-consumer-producer-surplus"
+        },
+        {
+          "pdfFile": "Phieu_BT_GT1_Buoi_9.pdf",
+          "pageRange": "tr. 2–4 (Câu 6–11)",
+          "topic": "Bài tập chi phí biên, thặng dư nhà sản xuất, cân bằng thị trường, thặng dư toàn phần, định luật Pareto và tăng trưởng dân số muỗi",
+          "lessonId": "04-economics-biology-applications",
+          "sectionId": "sec-8-4-consumer-producer-surplus"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 71–77",
+          "topic": "Định luật Poiseuille cho lưu lượng máu và phương pháp pha loãng chất chỉ thị đo cung lượng tim",
+          "lessonId": "04-economics-biology-applications",
+          "sectionId": "sec-8-4-poiseuille-cardiac"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 78–88",
+          "topic": "Hàm mật độ xác suất, phân phối mũ, kỳ vọng, mối liên hệ trọng tâm và trung vị",
+          "lessonId": "05-probability-normal-distribution",
+          "sectionId": "sec-8-5-pdf-mean-median"
+        },
+        {
+          "pdfFile": "Calculus1-chapter8-new.pdf",
+          "pageRange": "tr. 89–94, 98–100",
+          "topic": "Phân phối chuẩn, tích phân Gauss, chuẩn hóa Z và tính xác suất khoảng",
+          "lessonId": "05-probability-normal-distribution",
+          "sectionId": "sec-8-5-normal-distribution"
+        },
+        {
+          "pdfFile": "Phieu_BT_GT1_Buoi_9.pdf",
+          "pageRange": "tr. 4–5 (Câu 12–19)",
+          "topic": "Bài tập kiểm tra hàm mật độ, phân phối logistic, phân phối chuẩn và bài toán kiểm soát chất lượng",
+          "lessonId": "05-probability-normal-distribution",
+          "sectionId": "sec-8-5-normal-distribution"
+        }
+      ],
+      "conceptGraph": null,
+      "lessonCount": 5,
+      "examCount": 1,
+      "exerciseCount": 19,
+      "exerciseIds": [
+        "gt1-ch8-ex1",
+        "gt1-ch8-ex2",
+        "gt1-ch8-ex3",
+        "gt1-ch8-ex4",
+        "gt1-ch8-ex5",
+        "gt1-ch8-ex6",
+        "gt1-ch8-ex7",
+        "gt1-ch8-ex8",
+        "gt1-ch8-ex9",
+        "gt1-ch8-ex10",
+        "gt1-ch8-ex11",
+        "gt1-ch8-ex12",
+        "gt1-ch8-ex13",
+        "gt1-ch8-ex14",
+        "gt1-ch8-ex15",
+        "gt1-ch8-ex16",
+        "gt1-ch8-ex17",
+        "gt1-ch8-ex18",
+        "gt1-ch8-ex19"
+      ],
+      "exercisesFile": "content/courses/mat1041-gt1-ch8/exercises.json",
+      "sectionCount": 10,
+      "firstLessonId": "01-arc-length",
+      "lessons": [
+        {
+          "id": "01-arc-length",
+          "title": "Bài 1: Độ dài cung và Hàm độ dài cung",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-8-1-arc-length-formula",
+              "title": "Công thức độ dài đường cong trơn và chiến lược chọn biến"
+            },
+            {
+              "id": "sec-8-1-arc-length-function",
+              "title": "Hàm độ dài cung và kỹ thuật bình phương đúng"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch8/lessons/01-arc-length.json"
+        },
+        {
+          "id": "02-surface-area-revolution",
+          "title": "Bài 2: Diện tích mặt tròn xoay",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-8-2-surface-area-core",
+              "title": "Phần tử diện tích nón cụt và công thức quay quanh trục tọa độ"
+            },
+            {
+              "id": "sec-8-2-choosing-variable",
+              "title": "Chọn biến tích phân tối ưu khi tính diện tích mặt tròn xoay"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch8/lessons/02-surface-area-revolution.json"
+        },
+        {
+          "id": "03-physics-engineering-applications",
+          "title": "Bài 3: Ứng dụng trong Vật lý và Kỹ thuật",
+          "summary": "",
+          "estimatedMinutes": 45,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-8-3-hydrostatic-force",
+              "title": "Áp suất chất lỏng và Lực thủy tĩnh lên tấm thẳng đứng"
+            },
+            {
+              "id": "sec-8-3-moments-centroids-pappus",
+              "title": "Mô-men, Trọng tâm tấm phẳng và Định lý Pappus"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch8/lessons/03-physics-engineering-applications.json"
+        },
+        {
+          "id": "04-economics-biology-applications",
+          "title": "Bài 4: Ứng dụng trong Kinh tế và Sinh học",
+          "summary": "",
+          "estimatedMinutes": 35,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-8-4-consumer-producer-surplus",
+              "title": "Thặng dư tiêu dùng, Thặng dư nhà sản xuất và Cân bằng thị trường"
+            },
+            {
+              "id": "sec-8-4-poiseuille-cardiac",
+              "title": "Dòng chảy Poiseuille và Phương pháp đo cung lượng tim"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch8/lessons/04-economics-biology-applications.json"
+        },
+        {
+          "id": "05-probability-normal-distribution",
+          "title": "Bài 5: Xác suất, Kỳ vọng và Phân phối chuẩn",
+          "summary": "",
+          "estimatedMinutes": 40,
+          "sectionCount": 2,
+          "sections": [
+            {
+              "id": "sec-8-5-pdf-mean-median",
+              "title": "Hàm mật độ xác suất, Kỳ vọng và Trung vị"
+            },
+            {
+              "id": "sec-8-5-normal-distribution",
+              "title": "Phân phối chuẩn, Chuẩn hóa Z và Tính xác suất"
+            }
+          ],
+          "file": "content/courses/mat1041-gt1-ch8/lessons/05-probability-normal-distribution.json"
+        }
+      ],
+      "exams": [
+        {
+          "id": "01-chapter8-uet-exam",
+          "title": "Đề luyện tập chuẩn UET — Giải tích 1 Chương 8",
+          "isCombined": false,
+          "durationMinutes": 90,
+          "totalPoints": 10.0,
+          "examStyle": "closed_book",
+          "questionCount": 9,
+          "difficultyBreakdown": {
+            "foundation": 4,
+            "application": 4,
+            "advanced": 1
+          },
+          "file": "content/courses/mat1041-gt1-ch8/exams/01-chapter8-uet-exam.json"
+        }
+      ]
+    },
+    {
       "id": "mat1093-dstt-ch4",
       "dirName": "mat1093-dstt-ch4",
       "code": "MAT1093",

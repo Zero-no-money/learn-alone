@@ -1,0 +1,147 @@
+{
+  "id": "03-physics-engineering-applications",
+  "courseId": "mat1041-gt1-ch8",
+  "title": "Bài 3: Ứng dụng trong Vật lý và Kỹ thuật",
+  "summary": "",
+  "estimatedMinutes": 45,
+  "objectives": [
+    "Thiết lập tích phân lực thủy tĩnh lên tấm phẳng thẳng đứng bằng cách chia dải ngang và tìm chiều rộng w(y).",
+    "Tính mô-men Mx, My và trọng tâm của hệ chất điểm cũng như tấm phẳng đồng chất dưới đồ thị hoặc giữa hai đường cong.",
+    "Vận dụng định lý Pappus để tính nhanh thể tích khối tròn xoay khi biết diện tích miền và khoảng cách trọng tâm tới trục."
+  ],
+  "sections": [
+    {
+      "id": "sec-8-3-hydrostatic-force",
+      "title": "Áp suất chất lỏng và Lực thủy tĩnh lên tấm thẳng đứng",
+      "conceptTags": [
+        "hydrostatic-force",
+        "pressure",
+        "similar-triangles"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-3-hydrostatic",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Áp suất và Lực thủy tĩnh\n\n- **Bản chất:** Ở cùng một độ sâu $d$, áp suất chất lỏng bằng nhau theo mọi hướng (nguyên lý Pascal); nhưng trên tấm thẳng đứng, độ sâu thay đổi theo từng dải ngang nên phải cộng lực qua tích phân.\n- **Công thức cốt lõi:**\n\n$$P = \\rho g d = \\delta d \\qquad \\Longrightarrow \\qquad F = \\rho g \\int_a^b d(y)\\,w(y)\\,dy$$\n\n- **Hệ đơn vị bắt buộc phân biệt:**\n  - **Hệ SI (mét):** $\\rho_{\\text{nước}} = 1000\\text{ kg/m}^3$, $g = 9.8\\text{ m/s}^2 \\implies \\delta = \\rho g = 9800\\text{ N/m}^3$ (đơn vị lực: Newton, $\\text{N}$).\n  - **Hệ Anh (feet):** Trọng lượng riêng $\\delta = \\rho g = 62.5\\text{ lb/ft}^3$ — **KHÔNG** nhân thêm $g$ lần nữa! (đơn vị lực: pound, $\\text{lb}$).\n\n<details>\n<summary>Xem chứng minh công thức lực thủy tĩnh từ tổng Riemann</summary>\n\n1. Đặt trục tọa độ theo phương thẳng đứng trên mặt tấm ngập nước trong đoạn $[a, b]$.\n2. Chia $[a, b]$ thành $n$ dải ngang mảnh có bề dày $\\Delta y_i$. Tại vị trí mẫu $y_i^* \\in [y_{i-1}, y_i]$, dải có diện tích $A_i \\approx w(y_i^*)\\Delta y_i$.\n3. Vì bề dày dải rất nhỏ, áp suất xem như không đổi trên toàn dải và bằng $P_i \\approx \\rho g\\,d(y_i^*)$.\n4. Lực thủy tĩnh lên dải thứ $i$ là $F_i = P_i A_i \\approx \\rho g\\,d(y_i^*)w(y_i^*)\\Delta y_i$.\n5. Lấy tổng và cho độ rộng phân hoạch $\\|P\\| \\to 0$ thu được $F = \\rho g \\int_a^b d(y)w(y)\\,dy$.\n\n</details>\n\n- **Thuật toán giải nhanh (4 bước):**\n  1. **Chọn hệ trục tọa độ:** Đặt gốc tại mặt thoáng hướng xuống dưới (khi đó $d(x) = x$ rất gọn), HOẶC đặt tại tâm hình tròn (tận dụng hàm lẻ triệt tiêu).\n  2. **Biểu diễn chiều rộng $w$:** Dùng tam giác đồng dạng cho hình thang/tam giác, hoặc phương trình đường tròn $w(y) = 2\\sqrt{R^2 - y^2}$ cho đáy tròn.\n  3. **Xác định đúng cận ngập nước:** Chỉ lấy tích phân trên phần thực sự tiếp xúc chất lỏng (không tích phân phần khô nhô lên mặt nước!).\n  4. **Kiểm tra đơn vị $\\rho g$ hay $\\delta$:** Tránh nhầm nhân đôi $g$ ở hệ Anh.\n\n- **Ví dụ đặc trưng [Mức 2: Đập hình thang không ngập đầy]:** Mặt đập hình thang cao $15\\text{ m}$, rộng đỉnh $45\\text{ m}$, rộng đáy $30\\text{ m}$. Nước sâu $12\\text{ m}$ (mặt nước cách đỉnh $3\\text{ m}$). Tìm lực thủy tĩnh lên đập.\n  - Chọn trục $x$ hướng xuống với $x = 0$ tại mặt nước, $x = 12$ tại đáy đập (đỉnh đập nằm ở $x = -3$).\n  - Độ rộng giảm đều từ $45\\text{ m}$ xuống $30\\text{ m}$ trên chiều cao $15\\text{ m}$ (tức mỗi $1\\text{ m}$ sâu xuống, độ rộng giảm $1\\text{ m}$). Tại độ sâu $x$ (cách đỉnh $3 + x$), chiều rộng là $w(x) = 45 - (3 + x) = 42 - x$:\n\n$$F = 1000(9.8)\\int_0^{12} x(42 - x)\\,dx = 9800\\left[21x^2 - \\frac{x^3}{3}\\right]_0^{12} = 9800(3024 - 576) = 23\\,990\\,400\\text{ N} \\approx 2.40 \\times 10^7\\text{ N}$$\n\n- **Ví dụ đặc trưng [Mức 2: Đáy tròn thùng phuy tận dụng hàm lẻ]:** Thùng phuy bán kính $4\\text{ ft}$ nằm ngang, tâm đáy dưới mặt nước $8\\text{ ft}$ ($\\delta = 62.5\\text{ lb/ft}^3$).\n  - Đặt gốc tọa độ tại tâm đường tròn $x^2 + y^2 = 16$ ($y \\in [-4, 4]$): $d(y) = 8 - y$, $w(y) = 2\\sqrt{16 - y^2}$.\n  - Vì $y\\sqrt{16 - y^2}$ là hàm lẻ trên $[-4, 4]$ nên tích phân bằng $0$; phần còn lại là diện tích nửa hình tròn $\\frac{1}{2}\\pi(4^2) = 8\\pi$:\n\n$$F = 62.5 \\int_{-4}^{4} (8 - y)\\cdot 2\\sqrt{16 - y^2}\\,dy = 125\\cdot 8\\int_{-4}^{4}\\sqrt{16 - y^2}\\,dy = 1000(8\\pi) = 8000\\pi\\text{ lb} \\approx 25\\,132.7\\text{ lb}$$\n\n- **Bẫy hay gặp:** Nhầm lẫn giữa **tọa độ $y$** và **độ sâu $d(y)$** khi gốc tọa độ không nằm tại mặt nước, hoặc lấy cận tích phân đến đỉnh đập khô thay vì chỉ đến mặt thoáng."
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "diag-8-3-dam-strip",
+          "title": "Biến thiên độ sâu và chiều rộng dải ngang trên đập hình thang",
+          "kind": "svg",
+          "sourceType": "slide",
+          "panels": [
+            {
+              "title": "Dải ngang tại độ sâu x trên mặt đập",
+              "badge": "w(x) = 42 - x",
+              "interactiveSpec": {
+                "mode": "slider-states",
+                "label": "Độ sâu dải nước x =",
+                "unit": " m",
+                "defaultIndex": 1,
+                "states": [
+                  {
+                    "label": "3",
+                    "value": "x = 3 m",
+                    "badge": "P = 29.4 kPa",
+                    "caption": "Gần mặt thoáng: áp suất còn nhỏ (29.4 kPa) nhưng chiều rộng dải lớn (w = 39 m).",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"46,34 314,34 268,184 92,184\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-width=\"1.8\"/><polygon points=\"55,64 305,64 268,184 92,184\" fill=\"var(--svg-plane-fill-b)\" opacity=\"0.65\"/><line x1=\"55\" y1=\"64\" x2=\"305\" y2=\"64\" stroke=\"var(--svg-u)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><rect x=\"64\" y=\"88\" width=\"232\" height=\"14\" rx=\"2\" fill=\"var(--svg-au)\" opacity=\"0.85\"/><line x1=\"36\" y1=\"64\" x2=\"36\" y2=\"95\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/><text x=\"180\" y=\"24\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đỉnh đập 45 m (cách mặt nước 3 m)</text><text x=\"180\" y=\"199\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đáy đập 30 m (nước sâu 12 m)</text><text x=\"180\" y=\"100\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#0B0F17\" text-anchor=\"middle\">w(3) = 39 m</text><text x=\"20\" y=\"83\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\">3m</text><text x=\"180\" y=\"222\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">dF = 9800 · 3 · 39 dx ≈ 1.15 MN/m</text></svg>"
+                  },
+                  {
+                    "label": "6",
+                    "value": "x = 6 m",
+                    "badge": "P = 58.8 kPa",
+                    "caption": "Giữa độ sâu: áp suất tăng gấp đôi (58.8 kPa), chiều rộng giảm còn 36 m → đóng góp lực lớn nhất!",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"46,34 314,34 268,184 92,184\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-width=\"1.8\"/><polygon points=\"55,64 305,64 268,184 92,184\" fill=\"var(--svg-plane-fill-b)\" opacity=\"0.65\"/><line x1=\"55\" y1=\"64\" x2=\"305\" y2=\"64\" stroke=\"var(--svg-u)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><rect x=\"74\" y=\"118\" width=\"212\" height=\"14\" rx=\"2\" fill=\"var(--svg-au)\" opacity=\"0.9\"/><line x1=\"36\" y1=\"64\" x2=\"36\" y2=\"125\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/><text x=\"180\" y=\"24\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đỉnh đập 45 m (cách mặt nước 3 m)</text><text x=\"180\" y=\"199\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đáy đập 30 m (nước sâu 12 m)</text><text x=\"180\" y=\"130\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#0B0F17\" text-anchor=\"middle\">w(6) = 36 m</text><text x=\"20\" y=\"98\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\">6m</text><text x=\"180\" y=\"222\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">dF = 9800 · 6 · 36 dx ≈ 2.12 MN/m</text></svg>"
+                  },
+                  {
+                    "label": "9",
+                    "value": "x = 9 m",
+                    "badge": "P = 88.2 kPa",
+                    "caption": "Gần đáy đập: áp suất rất lớn (88.2 kPa), bề rộng thu hẹp còn 33 m → lực mỗi mét sâu rất cao.",
+                    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><polygon points=\"46,34 314,34 268,184 92,184\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-axis)\" stroke-width=\"1.8\"/><polygon points=\"55,64 305,64 268,184 92,184\" fill=\"var(--svg-plane-fill-b)\" opacity=\"0.65\"/><line x1=\"55\" y1=\"64\" x2=\"305\" y2=\"64\" stroke=\"var(--svg-u)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><rect x=\"83\" y=\"148\" width=\"194\" height=\"14\" rx=\"2\" fill=\"var(--svg-au)\" opacity=\"0.95\"/><line x1=\"36\" y1=\"64\" x2=\"36\" y2=\"155\" stroke=\"var(--svg-v)\" stroke-width=\"1.8\"/><text x=\"180\" y=\"24\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đỉnh đập 45 m (cách mặt nước 3 m)</text><text x=\"180\" y=\"199\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Đáy đập 30 m (nước sâu 12 m)</text><text x=\"180\" y=\"160\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" font-weight=\"700\" fill=\"#0B0F17\" text-anchor=\"middle\">w(9) = 33 m</text><text x=\"20\" y=\"114\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\">9m</text><text x=\"180\" y=\"222\" font-family=\"JetBrains Mono, monospace\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\">dF = 9800 · 9 · 33 dx ≈ 2.91 MN/m</text></svg>"
+                  }
+                ]
+              }
+            },
+            {
+              "title": "Áp suất tăng tuyến tính theo độ sâu",
+              "badge": "P = ρgd",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"88\" y1=\"36\" x2=\"88\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"2\"/><polygon points=\"88,42 152,78 88,78\" fill=\"none\"/><line x1=\"88\" y1=\"66\" x2=\"140\" y2=\"66\" stroke=\"var(--svg-u)\" stroke-width=\"2.2\"/><polygon points=\"148,66 138,61 138,71\" fill=\"var(--svg-u)\"/><line x1=\"88\" y1=\"106\" x2=\"192\" y2=\"106\" stroke=\"var(--svg-u)\" stroke-width=\"2.4\"/><polygon points=\"200,106 190,101 190,111\" fill=\"var(--svg-u)\"/><line x1=\"88\" y1=\"146\" x2=\"244\" y2=\"146\" stroke=\"var(--svg-au)\" stroke-width=\"2.6\"/><polygon points=\"252,146 242,141 242,151\" fill=\"var(--svg-au)\"/><line x1=\"88\" y1=\"184\" x2=\"296\" y2=\"184\" stroke=\"var(--svg-au)\" stroke-width=\"3\"/><polygon points=\"304,184 294,179 294,189\" fill=\"var(--svg-au)\"/><line x1=\"88\" y1=\"36\" x2=\"306\" y2=\"184\" stroke=\"var(--svg-v)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"78\" y=\"42\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">d = 0</text><text x=\"78\" y=\"186\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\">d = 12</text><text x=\"195\" y=\"218\" font-size=\"10.2\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Mũi tên áp suất dài tỉ lệ thuận với độ sâu d</text></svg>"
+            }
+          ],
+          "caption": "Vì áp suất tăng tuyến tính theo độ sâu d nhưng chiều rộng w thay đổi theo hình dạng tấm, ta phải tích phân ρg·d(y)·w(y)."
+        }
+      ],
+      "examTips": [
+        "Với hình đối xứng ngang (đáy tròn, hình chữ nhật, tam giác cân), đặt gốc tọa độ ở **tâm đối xứng** sẽ giúp phần số hạng bậc lẻ triệt tiêu nhanh bằng $0$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-3-units",
+          "question": "Tại sao trong bài toán bể bơi dùng đơn vị feet và $\\delta = 62.5\\text{ lb/ft}^3$ ta không nhân thêm $g = 9.8$?",
+          "hint": "Phân biệt khối lượng riêng $\\rho$ và trọng lượng riêng $\\delta$.",
+          "answerMarkdown": "Vì $\\delta = \\rho g = 62.5\\text{ lb/ft}^3$ đã là **trọng lượng riêng** (lực trên một đơn vị thể tích), nên áp suất ở độ sâu $d$ feet là $P = \\delta d = 62.5 d\\text{ (lb/ft}^2)$."
+        }
+      ]
+    },
+    {
+      "id": "sec-8-3-moments-centroids-pappus",
+      "title": "Mô-men, Trọng tâm tấm phẳng và Định lý Pappus",
+      "conceptTags": [
+        "centroid",
+        "moments",
+        "pappus-theorem"
+      ],
+      "blocks": [
+        {
+          "id": "b-8-3-centroid",
+          "sourceType": "slide",
+          "slidePages": "internal",
+          "sourceFile": "Calculus1-chapter8-new.pdf",
+          "markdown": "### Mô-men, Trọng tâm (Tâm khối) và Định lý Pappus\n\n- **Bản chất:** Trọng tâm $(\\bar{x}, \\bar{y})$ là điểm cân bằng của hệ chất điểm hoặc tấm phẳng đồng chất; mô-men đo \"xu hướng quay\" quanh mỗi trục tọa độ.\n- **Công thức cốt lõi:**\n  - **Hệ chất điểm** $(x_i, y_i)$ khối lượng $m_i$: $m = \\sum m_i,\\; M_y = \\sum m_i x_i,\\; M_x = \\sum m_i y_i \\implies \\bar{x} = \\frac{M_y}{m},\\; \\bar{y} = \\frac{M_x}{m}$.\n  - **Tấm phẳng đồng chất** giới hạn bởi $g(x) \\le y \\le f(x)$ trên $[a, b]$ (diện tích $A = \\int_a^b [f(x) - g(x)]\\,dx > 0$, không cần $g \\ge 0$):\n\n$$\\bar{x} = \\frac{1}{A}\\int_a^b x\\big[f(x) - g(x)\\big]\\,dx \\qquad \\text{và} \\qquad \\bar{y} = \\frac{1}{2A}\\int_a^b \\Big(\\big[f(x)\\big]^2 - \\big[g(x)\\big]^2\\Big)\\,dx$$\n\n- **Định lý Pappus:** Nếu miền phẳng đồng chất diện tích $A$ nằm **hoàn toàn về một phía** của trục quay (trục không cắt miền) và trọng tâm cách trục khoảng $R$, thì thể tích khối tròn xoay là:\n\n$$V = A \\cdot d = 2\\pi R A$$\n\n<details>\n<summary>Xem chứng minh trọng tâm miền giữa hai đồ thị và Định lý Pappus</summary>\n\n1. **Trọng tâm:** Dải đứng tại $x_i^*$ có chiều cao $f(x_i^*) - g(x_i^*)$ và tung độ trung điểm là $\\frac{f(x_i^*) + g(x_i^*)}{2}$. Khối lượng dải là $\\Delta m_i = \\rho[f - g]\\Delta x_i$.\n2. Lấy giới hạn Riemann: $M_y = \\rho \\int_a^b x(f - g)\\,dx$, $M_x = \\rho \\int_a^b \\frac{f + g}{2}(f - g)\\,dx = \\frac{\\rho}{2}\\int_a^b (f^2 - g^2)\\,dx$. Chia cho $m = \\rho A$ (mật độ $\\rho$ triệt tiêu) thu được công thức $(\\bar{x}, \\bar{y})$.\n3. **Định lý Pappus:** Chọn trục quay là $Oy$ với miền nằm hoàn toàn bên phải ($x > 0$). Theo phương pháp vỏ hình trụ, $V = 2\\pi \\int x h(x)\\,dx$. Theo định nghĩa trọng tâm, $A\\bar{x} = \\int x h(x)\\,dx$. Vì $R = \\bar{x}$ nên $V = 2\\pi R A = A d$.\n\n</details>\n\n- **Thuật toán tìm trọng tâm (3 bước):**\n  1. **Kiểm tra tính đối xứng:** Nếu miền đối xứng qua đường thẳng $x = x_0$ thì $\\bar{x} = x_0$ ngay mà không cần tính tích phân $M_y$.\n  2. **Tính diện tích $A$ trước:** Xác định rõ đường trên $f(x)$ và đường dưới $g(x)$ (hoặc đường phải – đường trái nếu dùng $dy$).\n  3. **Tính $M_y / \\rho$ và $M_x / \\rho$:** Nhớ quy tắc ngược chữ: $\\bar{x}$ đi với $M_y$, $\\bar{y}$ đi với $M_x$!\n\n- **Ví dụ đặc trưng [Mức 2: Trọng tâm tấm bán nguyệt]:** Miền $0 \\le y \\le \\sqrt{r^2 - x^2}$, $-r \\le x \\le r$.\n  - Diện tích $A = \\frac{\\pi r^2}{2}$; đối xứng qua trục $Oy \\implies \\bar{x} = 0$.\n  - Tung độ: $\\bar{y} = \\frac{1}{2A}\\int_{-r}^r (r^2 - x^2)\\,dx = \\frac{1}{\\pi r^2}\\cdot \\frac{4r^3}{3} = \\frac{4r}{3\\pi}$.\n\n- **Ví dụ đặc trưng [Mức 1: Khối xuyến bằng Pappus]:** Quay hình tròn bán kính $r$ quanh trục cách tâm khoảng $R > r$ (không cắt hình tròn).\n  - $A = \\pi r^2$, quãng đường trọng tâm $d = 2\\pi R \\implies V = A d = 2\\pi^2 R r^2$.\n\n- **Bẫy hay gặp:** Lộn công thức $\\bar{x} = M_x / m$ (SAI — mô-men quanh trục $Oy$ mới phụ thuộc hoành độ $x$, nên $\\bar{x} = M_y / m$!), hoặc tính $(f - g)^2$ thay vì $f^2 - g^2$ trong công thức $\\bar{y}$."
+        }
+      ],
+      "diagrams": [],
+      "examTips": [
+        "Chú ý bẫy **$(f - g)^2$ khác $f^2 - g^2$**: khi tính $\\bar{y}$ giữa hai đường cong $y = 2x$ và $y = x^2$ trên $[0, 2]$, bắt buộc viết $(2x)^2 - (x^2)^2 = 4x^2 - x^4$, kết quả $\\left(1, \\frac{8}{5}\\right)$."
+      ],
+      "activeRecall": [
+        {
+          "id": "ar-8-3-pappus-cond",
+          "question": "Tại sao không thể áp dụng Định lý Pappus trực tiếp khi quay hình tròn $x^2 + y^2 \\le 1$ quanh trục $Ox$?",
+          "hint": "Trục quay có đi qua bên trong miền phẳng hay không?",
+          "answerMarkdown": "Vì trục $Ox$ cắt đôi hình tròn (nằm cả hai phía $y > 0$ và $y < 0$), vi phạm điều kiện miền phẳng nằm hoàn toàn ở một phía của trục quay. Nếu áp dụng nhầm sẽ ra $R = 0 \\implies V = 0$ (vô lý)."
+        }
+      ]
+    }
+  ],
+  "comparisonTable": {
+    "title": "Bảng đối chiếu nhanh: Ba công thức trọng tâm và mô-men",
+    "columns": [
+      "Đối tượng",
+      "Công thức tính",
+      "Lưu ý dễ sai"
+    ],
+    "rows": [
+      [
+        "**Hệ chất điểm rời rạc**",
+        "$\\bar{x} = \\frac{\\sum m_i x_i}{\\sum m_i},\\; \\bar{y} = \\frac{\\sum m_i y_i}{\\sum m_i}$",
+        "Cẩn thận dấu âm của tọa độ $(x_i, y_i)$."
+      ],
+      [
+        "**Miền giữa $g(x) \\le y \\le f(x)$**",
+        "$\\bar{x} = \\frac{1}{A}\\int x(f-g)\\,dx,\\; \\bar{y} = \\frac{1}{2A}\\int (f^2 - g^2)\\,dx$",
+        "Phải dùng $f^2 - g^2$, tuyệt đối không dùng $(f - g)^2$."
+      ],
+      [
+        "**Định lý Pappus**",
+        "$V = 2\\pi R A$ ($R$ là khoảng cách tâm tới trục)",
+        "Trục quay không được cắt vào phần trong của miền."
+      ]
+    ]
+  }
+}

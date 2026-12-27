@@ -1,0 +1,1278 @@
+{
+  "subjectId": "giai-tich-1",
+  "chapterId": "mat1041-gt1-ch8",
+  "exercises": [
+    {
+      "id": "gt1-ch8-ex1",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 1: Lực thủy tĩnh tác dụng lên đầu máng dầu ăn hình thang vuông",
+      "problem": "Một cái máng dài $6\\text{ m}$ có tiết diện ngang là hình thang vuông cao $3\\text{ m}$, miệng rộng $2\\text{ m}$ và đáy rộng $1\\text{ m}$ chứa dầu ăn có khối lượng riêng $\\rho = 925\\text{ kg/m}^3$ (lấy $g = 9.8\\text{ m/s}^2$).\n\n- **(a)** Tìm lực thủy tĩnh tác dụng lên một đầu của máng nếu máng được đổ đầy dầu.\n- **(b)** Tính lực tác dụng lên một đầu của máng nếu máng chỉ được đổ đầy đến độ sâu $1.2\\text{ m}$.",
+      "stem": "Một cái máng dài $6\\text{ m}$ có tiết diện ngang là hình thang vuông cao $3\\text{ m}$, miệng rộng $2\\text{ m}$ và đáy rộng $1\\text{ m}$ chứa dầu ăn có khối lượng riêng $\\rho = 925\\text{ kg/m}^3$ (lấy $g = 9.8\\text{ m/s}^2$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm lực thủy tĩnh tác dụng lên một đầu của máng nếu máng được đổ đầy dầu.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chọn hệ trục tọa độ và thiết lập chiều rộng dải ngang $w(y)$",
+                "content": "Vì áp suất phụ thuộc trực tiếp vào độ sâu dưới mặt thoáng, ta chọn trục $y$ thẳng đứng hướng **lên trên** với $y = 0$ tại đáy máng và $y = 3\\text{ m}$ tại mặt dầu (miệng máng). Khi đó, chiều rộng dải ngang tăng tuyến tính từ $w(0) = 1\\text{ m}$ đến $w(3) = 2\\text{ m}$:$$w(y) = 1 + \\frac{2 - 1}{3}y = 1 + \\frac{y}{3}.$$Chú ý: chiều dài $6\\text{ m}$ của máng không ảnh hưởng đến lực lên một mặt đầu thẳng đứng."
+              },
+              {
+                "stepTitle": "Xác định độ sâu và thiết lập tích phân lực thủy tĩnh",
+                "content": "Dải ngang mỏng bề dày $dy$ nằm ở cao độ $y$ có độ sâu dưới mặt dầu là $d(y) = 3 - y$. Với $\\rho g = 925 \\times 9.8 = 9065\\text{ N/m}^3$, ta lập tích phân trên toàn bộ chiều cao ngập dầu $[0, 3]$:$$F = \\rho g \\int_0^3 d(y)\\,w(y)\\,dy = 9065 \\int_0^3 (3 - y)\\left(1 + \\frac{y}{3}\\right)dy.$$"
+              },
+              {
+                "stepTitle": "Khai triển biểu thức dưới dấu tích phân và tính giá trị",
+                "content": "Nhân khai triển để dễ tìm nguyên hàm:$$(3 - y)\\left(1 + \\frac{y}{3}\\right) = 3 + y - y - \\frac{y^2}{3} = 3 - \\frac{y^2}{3}.$$Lấy nguyên hàm và thay cận trên trừ cận dưới:$$F = 9065 \\left[3y - \\frac{y^3}{9}\\right]_0^3 = 9065\\left(3\\cdot 3 - \\frac{27}{9} - 0\\right) = 9065(9 - 3) = 9065 \\times 6 = 54\\,390\\text{ N}.$$"
+              }
+            ],
+            "finalAnswer": "$$F = 54\\,390\\text{ N} = 54.39\\text{ kN}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tính lực tác dụng lên một đầu của máng nếu máng chỉ được đổ đầy đến độ sâu $1.2\\text{ m}$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Điều chỉnh cận tích phân và độ sâu theo mực dầu mới",
+                "content": "Giữ nguyên trục $y = 0$ ở đáy máng để tái sử dụng hàm chiều rộng hình học $w(y) = 1 + \\frac{y}{3}$ (hình dạng máng không đổi). Vì dầu chỉ ngập đến độ cao $y = 1.2\\text{ m}$, mặt thoáng nằm tại $y = 1.2\\text{ m}$ nên độ sâu của dải ngang tại $y$ là $d(y) = 1.2 - y$ và cận tích phân là $[0, 1.2]$:$$F = 9065 \\int_0^{1.2} (1.2 - y)\\left(1 + \\frac{y}{3}\\right)dy.$$"
+              },
+              {
+                "stepTitle": "Nhân khai triển và tìm nguyên hàm từng hạng tử",
+                "content": "$$(1.2 - y)\\left(1 + \\frac{y}{3}\\right) = 1.2 + 0.4y - y - \\frac{y^2}{3} = 1.2 - 0.6y - \\frac{y^2}{3}.$$Lấy nguyên hàm:$$\\int_0^{1.2} \\left(1.2 - 0.6y - \\frac{y^2}{3}\\right)dy = \\left[1.2y - 0.3y^2 - \\frac{y^3}{9}\\right]_0^{1.2}.$$"
+              },
+              {
+                "stepTitle": "Thay số chính xác và nhân với trọng lượng riêng $\\rho g$",
+                "content": "Thay $y = 1.2$ (với $1.2^2 = 1.44$ và $1.2^3 = 1.728$):$$1.2(1.2) - 0.3(1.44) - \\frac{1.728}{9} = 1.44 - 0.432 - 0.192 = 0.816.$$Nhân với $\\rho g = 9065$:$$F = 9065 \\times 0.816 = 7397.04\\text{ N}.$$"
+              }
+            ],
+            "finalAnswer": "$$F = 7397.04\\text{ N} \\approx 7.40\\text{ kN}$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$F = 54\\,390\\text{ N} = 54.39\\text{ kN}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$F = 7397.04\\text{ N} \\approx 7.40\\text{ kN}$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "hydrostatic-force",
+        "trapezoid-trough"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-hydrostatic-force"
+    },
+    {
+      "id": "gt1-ch8-ex2",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 2: Lực thủy tĩnh lên bốn mặt bên và đáy nghiêng của bể bơi",
+      "problem": "Một bể bơi rộng $20\\text{ ft}$, dài $40\\text{ ft}$ và đáy là một mặt phẳng nghiêng đều từ đầu nông sâu $3\\text{ ft}$ đến đầu sâu $9\\text{ ft}$. Bể được đổ đầy nước ($\\delta = \\rho g = 62.5\\text{ lb/ft}^3$).\n\n- **(a)** Tìm lực thủy tĩnh tác dụng lên bốn mặt bên của bể.\n- **(b)** Tìm lực thủy tĩnh tác dụng lên đáy của bể.",
+      "stem": "Một bể bơi rộng $20\\text{ ft}$, dài $40\\text{ ft}$ và đáy là một mặt phẳng nghiêng đều từ đầu nông sâu $3\\text{ ft}$ đến đầu sâu $9\\text{ ft}$. Bể được đổ đầy nước ($\\delta = \\rho g = 62.5\\text{ lb/ft}^3$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tìm lực thủy tĩnh tác dụng lên bốn mặt bên của bể.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính lực lên đầu nông (chữ nhật $20\\text{ ft} \\times 3\\text{ ft}$) và đầu sâu ($20\\text{ ft} \\times 9\\text{ ft}$)",
+                "content": "Vì đề dùng hệ Anh nên $\\delta = 62.5\\text{ lb/ft}^3$ **đã bao gồm** gia tốc trọng trường $g$ (không nhân thêm $g$). Chọn trục $y$ hướng xuống từ mặt nước ($y = 0$). Hai mặt đầu đều có chiều rộng không đổi $w = 20\\text{ ft}$:$$F_{\\text{nông}} = 62.5 \\int_0^3 20y\\,dy = 1250\\left[\\frac{y^2}{2}\\right]_0^3 = 1250 \\times \\frac{9}{2} = 5625\\text{ lb},$$$$F_{\\text{sâu}} = 62.5 \\int_0^9 20y\\,dy = 1250\\left[\\frac{y^2}{2}\\right]_0^9 = 1250 \\times \\frac{81}{2} = 50\\,625\\text{ lb}.$$"
+              },
+              {
+                "stepTitle": "Thiết lập chiều rộng $w(y)$ cho một mặt bên hình thang",
+                "content": "Mỗi mặt bên dài $40\\text{ ft}$ gồm hai phần: phần trên ($0 \\le y \\le 3$) là hình chữ nhật rộng $w(y) = 40\\text{ ft}$; phần dưới ($3 \\le y \\le 9$) là tam giác vuông thu hẹp tuyến tính từ $40\\text{ ft}$ (tại $y = 3$) xuống $0\\text{ ft}$ (tại $y = 9$). Theo tam giác đồng dạng:$$\\frac{w(y)}{40} = \\frac{9 - y}{9 - 3} \\implies w(y) = \\frac{20}{3}(9 - y) \\quad (3 \\le y \\le 9).$$"
+              },
+              {
+                "stepTitle": "Tính lực lên một mặt bên rồi cộng đủ bốn mặt",
+                "content": "Tách tích phân tại $y = 3$ vì công thức $w(y)$ đổi biểu thức:$$F_{\\text{1 bên}} = 62.5\\left[\\int_0^3 40y\\,dy + \\int_3^9 y\\cdot\\frac{20}{3}(9 - y)\\,dy\\right].$$Tính từng tích phân con:$$\\int_0^3 40y\\,dy = \\left[20y^2\\right]_0^3 = 180,$$$$\\int_3^9 \\frac{20}{3}(9y - y^2)\\,dy = \\frac{20}{3}\\left[\\frac{9}{2}y^2 - \\frac{y^3}{3}\\right]_3^9 = \\frac{20}{3}\\left[\\left(\\frac{729}{2} - 243\\right) - \\left(\\frac{81}{2} - 9\\right)\\right] = \\frac{20}{3}(121.5 - 31.5) = \\frac{20}{3}(90) = 600.$$Suy ra $F_{\\text{1 bên}} = 62.5(180 + 600) = 62.5 \\times 780 = 48\\,750\\text{ lb}$. Tổng lực lên $4$ mặt bên:$$F_{\\text{4 bên}} = 5625 + 50\\,625 + 2(48\\,750) = 153\\,750\\text{ lb}.$$"
+              }
+            ],
+            "finalAnswer": "$$\\text{Đầu nông: } 5625\\text{ lb};\\;\\; \\text{Đầu sâu: } 50\\,625\\text{ lb};\\;\\; \\text{Mỗi mặt bên: } 48\\,750\\text{ lb};\\;\\; \\text{Tổng } 4 \\text{ mặt: } 153\\,750\\text{ lb}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm lực thủy tĩnh tác dụng lên đáy của bể.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính chiều dài thực $L$ của đáy nghiêng theo Pythagoras",
+                "content": "Đáy bể là hình chữ nhật nghiêng có chiều rộng $20\\text{ ft}$ và chiều dài dọc theo dốc là cạnh huyền của tam giác vuông có hai cạnh góc vuông $40\\text{ ft}$ và $(9 - 3) = 6\\text{ ft}$:$$L = \\sqrt{40^2 + 6^2} = \\sqrt{1600 + 36} = \\sqrt{1636} = 2\\sqrt{409}\\text{ ft}.$$"
+              },
+              {
+                "stepTitle": "Lập tích phân lực theo biến dọc mặt dốc $s \\in [0, L]$",
+                "content": "Do đáy phẳng nghiêng đều từ độ sâu $3\\text{ ft}$ (tại $s = 0$) đến $9\\text{ ft}$ (tại $s = L$), độ sâu tại vị trí $s$ là hàm tuyến tính $d(s) = 3 + \\frac{6}{L}s$. Dải ngang trên đáy có diện tích $dA = 20\\,ds$:$$F_{\\text{đáy}} = \\delta \\int_0^L d(s)\\cdot 20\\,ds = 62.5 \\times 20 \\int_0^L \\left(3 + \\frac{6}{L}s\\right)ds.$$"
+              },
+              {
+                "stepTitle": "Tính tích phân và kết luận",
+                "content": "$$F_{\\text{đáy}} = 1250\\left[3s + \\frac{3}{L}s^2\\right]_0^L = 1250(3L + 3L) = 7500 L.$$Thay $L = 2\\sqrt{409}$:$$F_{\\text{đáy}} = 7500 \\times 2\\sqrt{409} = 15\\,000\\sqrt{409} \\approx 303\\,356.23\\text{ lb}.$$"
+              }
+            ],
+            "finalAnswer": "$$F_{\\text{đáy}} = 15\\,000\\sqrt{409}\\text{ lb} \\approx 303\\,356.2\\text{ lb}$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$\\text{Đầu nông: } 5625\\text{ lb};\\;\\; \\text{Đầu sâu: } 50\\,625\\text{ lb};\\;\\; \\text{Mỗi mặt bên: } 48\\,750\\text{ lb};\\;\\; \\text{Tổng } 4 \\text{ mặt: } 153\\,750\\text{ lb}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$F_{\\text{đáy}} = 15\\,000\\sqrt{409}\\text{ lb} \\approx 303\\,356.2\\text{ lb}$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "hydrostatic-force",
+        "inclined-plate"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-hydrostatic-force"
+    },
+    {
+      "id": "gt1-ch8-ex3",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 3: Chứng minh công thức lực thủy tĩnh tổng quát lên tấm phẳng đứng",
+      "problem": "Giả sử một tấm phẳng được nhúng thẳng đứng trong chất lỏng có khối lượng riêng $\\rho$, và bề rộng của tấm tại độ sâu $x$ mét bên dưới mặt thoáng là $w(x)$. Nếu mép trên của tấm ở độ sâu $a$ và mép dưới ở độ sâu $b$, hãy chứng minh rằng lực thủy tĩnh tác dụng lên một mặt của tấm là $$F = \\int_a^b \\rho g x w(x)\\,dx.$$",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Phân hoạch độ sâu $[a, b]$ thành các dải ngang rất mảnh",
+            "content": "Chia đoạn độ sâu $[a, b]$ thành $n$ khoảng con bằng nhau $[x_{i-1}, x_i]$ có độ rộng $\\Delta x = \\frac{b - a}{n}$ ($i = 1, 2, \\dots, n$). Trong mỗi khoảng con, chọn một điểm mẫu bất kỳ $x_i^* \\in [x_{i-1}, x_i]$. Phần tấm phẳng tương ứng là một dải ngang mỏng có thể xấp xỉ bởi hình chữ nhật chiều rộng $w(x_i^*)$ và chiều cao $\\Delta x$, nên diện tích dải là:$$\\Delta A_i \\approx w(x_i^*)\\Delta x.$$"
+          },
+          {
+            "stepTitle": "Áp dụng định luật áp suất thủy tĩnh lên từng dải ngang",
+            "content": "Vì bề dày $\\Delta x$ rất nhỏ, mọi điểm trên dải thứ $i$ đều ở xấp xỉ cùng độ sâu $x_i^*$. Theo nguyên lý Pascal, áp suất tác dụng vuông góc lên mặt tấm tại dải này xấp xỉ:$$P_i \\approx \\rho g x_i^*.$$Do đó, độ lớn lực thủy tĩnh tác dụng lên dải thứ $i$ là tích của áp suất và diện tích dải:$$F_i = P_i \\Delta A_i \\approx \\rho g x_i^* w(x_i^*)\\Delta x.$$"
+          },
+          {
+            "stepTitle": "Lấy tổng Riemann và qua giới hạn khi $n \\to \\infty$",
+            "content": "Cộng lực tác dụng lên tất cả $n$ dải ngang ta thu được xấp xỉ tổng lực:$$F \\approx \\sum_{i=1}^n \\rho g x_i^* w(x_i^*)\\Delta x.$$Khi chia ngày càng mịn ($n \\to \\infty$, tức $\\Delta x \\to 0$), sai số xấp xỉ tiến về $0$. Theo định nghĩa tích phân xác định (với giả thiết $w(x)$ liên tục hoặc liên tục từng khúc trên $[a, b]$), ta nhận được công thức cần chứng minh:$$F = \\lim_{n \\to \\infty} \\sum_{i=1}^n \\rho g x_i^* w(x_i^*)\\Delta x = \\int_a^b \\rho g x w(x)\\,dx.$$"
+          }
+        ],
+        "finalAnswer": "$$F = \\int_a^b \\rho g x w(x)\\,dx \\quad (\\text{điều phải chứng minh})$$"
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "hydrostatic-force",
+        "riemann-sum",
+        "proof"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-hydrostatic-force"
+    },
+    {
+      "id": "gt1-ch8-ex4",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 4: Tính mô-men $M_x$, $M_y$ và trọng tâm của hệ chất điểm",
+      "problem": "Các khối lượng $m_i$ được đặt tại các điểm $P_i(x_i, y_i)$. Hãy tìm các mô-men $M_x$, $M_y$ và tọa độ trọng tâm $(\\bar{x}, \\bar{y})$ của hệ.\n\n- **(a)** $m_1 = 5,\\; m_2 = 8,\\; m_3 = 7$ tại $P_1(3, 1),\\; P_2(0, 4),\\; P_3(-5, -2)$.\n- **(b)** $m_1 = 4,\\; m_2 = 3,\\; m_3 = 6,\\; m_4 = 3$ tại $P_1(6, 1),\\; P_2(3, -1),\\; P_3(-2, 2),\\; P_4(-2, -5)$.",
+      "stem": "Các khối lượng $m_i$ được đặt tại các điểm $P_i(x_i, y_i)$. Hãy tìm các mô-men $M_x$, $M_y$ và tọa độ trọng tâm $(\\bar{x}, \\bar{y})$ của hệ.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$m_1 = 5,\\; m_2 = 8,\\; m_3 = 7$ tại $P_1(3, 1),\\; P_2(0, 4),\\; P_3(-5, -2)$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính tổng khối lượng $m$ của hệ chất điểm",
+                "content": "Tổng khối lượng là mẫu số chung trong công thức trọng tâm:$$m = m_1 + m_2 + m_3 = 5 + 8 + 7 = 20.$$"
+              },
+              {
+                "stepTitle": "Tính mô-men quanh trục $Ox$ ($M_x$) và quanh trục $Oy$ ($M_y$)",
+                "content": "Lưu ý quy ước: mô-men quanh trục $Ox$ dùng khoảng cách có dấu tới $Ox$ (chính là tung độ $y_i$), còn mô-men quanh trục $Oy$ dùng hoành độ $x_i$:$$M_x = \\sum_{i=1}^3 m_i y_i = 5(1) + 8(4) + 7(-2) = 5 + 32 - 14 = 23,$$$$M_y = \\sum_{i=1}^3 m_i x_i = 5(3) + 8(0) + 7(-5) = 15 + 0 - 35 = -20.$$"
+              },
+              {
+                "stepTitle": "Suy ra tọa độ trọng tâm $(\\bar{x}, \\bar{y})$",
+                "content": "Chia ngược chéo $\\bar{x} = M_y / m$ và $\\bar{y} = M_x / m$:$$\\bar{x} = \\frac{-20}{20} = -1, \\qquad \\bar{y} = \\frac{23}{20} = 1.15.$$"
+              }
+            ],
+            "finalAnswer": "$$M_x = 23,\\;\\; M_y = -20,\\;\\; (\\bar{x}, \\bar{y}) = \\left(-1, \\frac{23}{20}\\right)$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$m_1 = 4,\\; m_2 = 3,\\; m_3 = 6,\\; m_4 = 3$ tại $P_1(6, 1),\\; P_2(3, -1),\\; P_3(-2, 2),\\; P_4(-2, -5)$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính tổng khối lượng $m$ của bốn chất điểm",
+                "content": "$$m = 4 + 3 + 6 + 3 = 16.$$"
+              },
+              {
+                "stepTitle": "Tính mô-men $M_x$ và $M_y$",
+                "content": "$$M_x = 4(1) + 3(-1) + 6(2) + 3(-5) = 4 - 3 + 12 - 15 = -2,$$$$M_y = 4(6) + 3(3) + 6(-2) + 3(-2) = 24 + 9 - 12 - 6 = 15.$$"
+              },
+              {
+                "stepTitle": "Chia cho tổng khối lượng tìm trọng tâm",
+                "content": "$$\\bar{x} = \\frac{M_y}{m} = \\frac{15}{16}, \\qquad \\bar{y} = \\frac{M_x}{m} = \\frac{-2}{16} = -\\frac{1}{8}.$$"
+              }
+            ],
+            "finalAnswer": "$$M_x = -2,\\;\\; M_y = 15,\\;\\; (\\bar{x}, \\bar{y}) = \\left(\\frac{15}{16}, -\\frac{1}{8}\\right)$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$M_x = 23,\\;\\; M_y = -20,\\;\\; (\\bar{x}, \\bar{y}) = \\left(-1, \\frac{23}{20}\\right)$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$M_x = -2,\\;\\; M_y = 15,\\;\\; (\\bar{x}, \\bar{y}) = \\left(\\frac{15}{16}, -\\frac{1}{8}\\right)$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "moments",
+        "centroid",
+        "point-masses"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-moments-centroids-pappus"
+    },
+    {
+      "id": "gt1-ch8-ex5",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 5: Tìm trọng tâm miền phẳng giới hạn bởi các đường cong",
+      "problem": "Tìm tọa độ trọng tâm $(\\bar{x}, \\bar{y})$ của miền phẳng đồng chất được giới hạn bởi các đường cong cho trước.\n\n- **(a)** $y = x^2,\\;\\; x = y^2$.\n- **(b)** $y = 2 - x^2,\\;\\; y = x$.\n- **(c)** $y = \\sin 2x,\\;\\; y = \\sin x,\\;\\; 0 \\le x \\le \\frac{\\pi}{3}$.\n- **(d)** $y = x^3,\\;\\; x + y = 2,\\;\\; y = 0$.\n- **(e)** $x + y = 2,\\;\\; x = y^2$.",
+      "stem": "Tìm tọa độ trọng tâm $(\\bar{x}, \\bar{y})$ của miền phẳng đồng chất được giới hạn bởi các đường cong cho trước.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "$y = x^2,\\;\\; x = y^2$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm giao điểm và xác định đường trên – đường dưới",
+                "content": "Giải hệ $y = x^2$ và $x = y^2 \\implies x = x^4 \\iff x(x^3 - 1) = 0 \\iff x = 0$ hoặc $x = 1$. Giao điểm là $(0, 0)$ và $(1, 1)$. Trên $[0, 1]$, đường trên là $f(x) = \\sqrt{x}$ và đường dưới là $g(x) = x^2$."
+              },
+              {
+                "stepTitle": "Tính diện tích $A$ của miền phẳng",
+                "content": "$$A = \\int_0^1 \\left(\\sqrt{x} - x^2\\right)dx = \\left[\\frac{2}{3}x^{3/2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{2}{3} - \\frac{1}{3} = \\frac{1}{3}.$$"
+              },
+              {
+                "stepTitle": "Tính $\\bar{x}$ và khai thác đối xứng qua đường $y = x$ suy ra $\\bar{y}$",
+                "content": "$$\\bar{x} = \\frac{1}{A}\\int_0^1 x\\left(x^{1/2} - x^2\\right)dx = 3\\int_0^1 \\left(x^{3/2} - x^3\\right)dx = 3\\left[\\frac{2}{5}x^{5/2} - \\frac{x^4}{4}\\right]_0^1 = 3\\left(\\frac{2}{5} - \\frac{1}{4}\\right) = 3\\cdot\\frac{3}{20} = \\frac{9}{20}.$$Vì miền đối xứng qua đường thẳng $y = x$ (đổi chỗ $x \\leftrightarrow y$ không đổi phương trình biên) nên $\\bar{y} = \\bar{x} = \\frac{9}{20}$."
+              }
+            ],
+            "finalAnswer": "$$(\\bar{x}, \\bar{y}) = \\left(\\frac{9}{20}, \\frac{9}{20}\\right)$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "$y = 2 - x^2,\\;\\; y = x$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm giao điểm và tính diện tích $A$",
+                "content": "Giải $2 - x^2 = x \\iff x^2 + x - 2 = 0 \\iff (x + 2)(x - 1) = 0 \\implies x = -2$ hoặc $x = 1$. Trên $[-2, 1]$, parabol $f(x) = 2 - x^2$ nằm trên đường thẳng $g(x) = x$:$$A = \\int_{-2}^1 (2 - x - x^2)\\,dx = \\left[2x - \\frac{x^2}{2} - \\frac{x^3}{3}\\right]_{-2}^1 = \\left(2 - \\frac{1}{2} - \\frac{1}{3}\\right) - \\left(-4 - 2 + \\frac{8}{3}\\right) = \\frac{7}{6} + \\frac{10}{3} = \\frac{9}{2}.$$"
+              },
+              {
+                "stepTitle": "Tính hoành độ trọng tâm $\\bar{x}$",
+                "content": "$$\\bar{x} = \\frac{1}{A}\\int_{-2}^1 x(2 - x - x^2)\\,dx = \\frac{2}{9}\\left[x^2 - \\frac{x^3}{3} - \\frac{x^4}{4}\\right]_{-2}^1$$$$= \\frac{2}{9}\\left[\\left(1 - \\frac{1}{3} - \\frac{1}{4}\\right) - \\left(4 + \\frac{8}{3} - 4\\right)\\right] = \\frac{2}{9}\\left(\\frac{5}{12} - \\frac{8}{3}\\right) = \\frac{2}{9}\\left(-\\frac{27}{12}\\right) = -\\frac{1}{2}.$$"
+              },
+              {
+                "stepTitle": "Tính tung độ trọng tâm $\\bar{y}$ (lưu ý dùng $f^2 - g^2$)",
+                "content": "$$\\bar{y} = \\frac{1}{2A}\\int_{-2}^1 \\left[(2 - x^2)^2 - x^2\\right]dx = \\frac{1}{9}\\int_{-2}^1 \\left(x^4 - 5x^2 + 4\\right)dx$$$$= \\frac{1}{9}\\left[\\frac{x^5}{5} - \\frac{5x^3}{3} + 4x\\right]_{-2}^1 = \\frac{1}{9}\\left[\\left(\\frac{1}{5} - \\frac{5}{3} + 4\\right) - \\left(-\\frac{32}{5} + \\frac{40}{3} - 8\\right)\\right]$$$$= \\frac{1}{9}\\left(\\frac{33}{5} - \\frac{45}{3} + 12\\right) = \\frac{1}{9}\\left(\\frac{33}{5} - 3\\right) = \\frac{1}{9}\\cdot\\frac{18}{5} = \\frac{2}{5}.$$"
+              }
+            ],
+            "finalAnswer": "$$(\\bar{x}, \\bar{y}) = \\left(-\\frac{1}{2}, \\frac{2}{5}\\right)$$"
+          }
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "$y = \\sin 2x,\\;\\; y = \\sin x,\\;\\; 0 \\le x \\le \\frac{\\pi}{3}$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "So sánh hai đường cong và tính diện tích $A$",
+                "content": "Trên $\\left[0, \\frac{\\pi}{3}\\right]$, $\\sin 2x - \\sin x = \\sin x(2\\cos x - 1) \\ge 0$ (vì $\\cos x \\ge \\frac{1}{2}$), nên $f(x) = \\sin 2x$ nằm trên $g(x) = \\sin x$:$$A = \\int_0^{\\pi/3} (\\sin 2x - \\sin x)\\,dx = \\left[-\\frac{\\cos 2x}{2} + \\cos x\\right]_0^{\\pi/3} = \\left(\\frac{1}{4} + \\frac{1}{2}\\right) - \\left(-\\frac{1}{2} + 1\\right) = \\frac{3}{4} - \\frac{1}{2} = \\frac{1}{4}.$$"
+              },
+              {
+                "stepTitle": "Tính $\\bar{x}$ bằng tích phân từng phần",
+                "content": "Dùng nguyên hàm từng phần $\\int x\\sin(kx)\\,dx = -\\frac{x\\cos(kx)}{k} + \\frac{\\sin(kx)}{k^2}$:$$\\int_0^{\\pi/3} x(\\sin 2x - \\sin x)\\,dx = \\left[\\left(-\\frac{x\\cos 2x}{2} + \\frac{\\sin 2x}{4}\\right) - \\left(-x\\cos x + \\sin x\\right)\\right]_0^{\\pi/3}.$$Tại $x = \\frac{\\pi}{3}$ ($\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}, \\sin\\frac{2\\pi}{3} = \\frac{\\sqrt{3}}{2}, \\cos\\frac{\\pi}{3} = \\frac{1}{2}, \\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$), tại $x = 0$ bằng $0$:$$= \\left(\\frac{\\pi}{12} + \\frac{\\sqrt{3}}{8}\\right) - \\left(-\\frac{\\pi}{6} + \\frac{\\sqrt{3}}{2}\\right) = \\frac{\\pi}{4} - \\frac{3\\sqrt{3}}{8}.$$Chia cho $A = \\frac{1}{4}$:$$\\bar{x} = 4\\left(\\frac{\\pi}{4} - \\frac{3\\sqrt{3}}{8}\\right) = \\pi - \\frac{3\\sqrt{3}}{2} \\approx 0.5435.$$"
+              },
+              {
+                "stepTitle": "Tính $\\bar{y}$ bằng công thức hạ bậc lượng giác",
+                "content": "Dùng $\\sin^2 2x - \\sin^2 x = \\frac{1 - \\cos 4x}{2} - \\frac{1 - \\cos 2x}{2} = \\frac{\\cos 2x - \\cos 4x}{2}$:$$\\bar{y} = \\frac{1}{2A}\\int_0^{\\pi/3} \\frac{\\cos 2x - \\cos 4x}{2}\\,dx = \\int_0^{\\pi/3} (\\cos 2x - \\cos 4x)\\,dx = \\left[\\frac{\\sin 2x}{2} - \\frac{\\sin 4x}{4}\\right]_0^{\\pi/3}.$$Vì $\\sin\\frac{2\\pi}{3} = \\frac{\\sqrt{3}}{2}$ và $\\sin\\frac{4\\pi}{3} = -\\frac{\\sqrt{3}}{2}$:$$\\bar{y} = \\frac{\\sqrt{3}}{4} - \\left(-\\frac{\\sqrt{3}}{8}\\right) = \\frac{3\\sqrt{3}}{8} \\approx 0.6495.$$"
+              }
+            ],
+            "finalAnswer": "$$(\\bar{x}, \\bar{y}) = \\left(\\pi - \\frac{3\\sqrt{3}}{2},\\; \\frac{3\\sqrt{3}}{8}\\right) \\approx (0.5435,\\; 0.6495)$$"
+          }
+        },
+        {
+          "id": "sub-d",
+          "label": "(d)",
+          "prompt": "$y = x^3,\\;\\; x + y = 2,\\;\\; y = 0$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chuyển sang tích phân theo biến $y$ để không phải tách miền",
+                "content": "Giao điểm giữa $y = x^3$ và $x + y = 2$ là $(1, 1)$ (do $1^3 + 1 = 2$). Nếu dùng $dx$ ta phải tách làm hai miền tại $x = 1$. Dùng $dy$ chỉ cần một tích phân duy nhất trên $y \\in [0, 1]$, với đường phải $x_R = 2 - y$ và đường trái $x_L = y^{1/3}$:$$A = \\int_0^1 \\left(2 - y - y^{1/3}\\right)dy = \\left[2y - \\frac{y^2}{2} - \\frac{3}{4}y^{4/3}\\right]_0^1 = 2 - \\frac{1}{2} - \\frac{3}{4} = \\frac{3}{4}.$$"
+              },
+              {
+                "stepTitle": "Tính tung độ trọng tâm $\\bar{y}$ (mô-men quanh $Ox$)",
+                "content": "$$\\bar{y} = \\frac{1}{A}\\int_0^1 y\\left(2 - y - y^{1/3}\\right)dy = \\frac{4}{3}\\int_0^1 \\left(2y - y^2 - y^{4/3}\\right)dy$$$$= \\frac{4}{3}\\left[y^2 - \\frac{y^3}{3} - \\frac{3}{7}y^{7/3}\\right]_0^1 = \\frac{4}{3}\\left(1 - \\frac{1}{3} - \\frac{3}{7}\\right) = \\frac{4}{3}\\cdot\\frac{5}{21} = \\frac{20}{63}.$$"
+              },
+              {
+                "stepTitle": "Tính hoành độ trọng tâm $\\bar{x}$ (dùng $x_R^2 - x_L^2$)",
+                "content": "$$\\bar{x} = \\frac{1}{2A}\\int_0^1 \\left[(2 - y)^2 - y^{2/3}\\right]dy = \\frac{2}{3}\\int_0^1 \\left(4 - 4y + y^2 - y^{2/3}\\right)dy$$$$= \\frac{2}{3}\\left[4y - 2y^2 + \\frac{y^3}{3} - \\frac{3}{5}y^{5/3}\\right]_0^1 = \\frac{2}{3}\\left(4 - 2 + \\frac{1}{3} - \\frac{3}{5}\\right) = \\frac{2}{3}\\cdot\\frac{26}{15} = \\frac{52}{45}.$$"
+              }
+            ],
+            "finalAnswer": "$$(\\bar{x}, \\bar{y}) = \\left(\\frac{52}{45}, \\frac{20}{63}\\right)$$"
+          }
+        },
+        {
+          "id": "sub-e",
+          "label": "(e)",
+          "prompt": "$x + y = 2,\\;\\; x = y^2$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Dùng biến $y$ và tính diện tích $A$",
+                "content": "Giao điểm: $y^2 = 2 - y \\iff y^2 + y - 2 = 0 \\iff (y + 2)(y - 1) = 0 \\implies y = -2$ hoặc $y = 1$. Trên $[-2, 1]$, đường phải $x_R = 2 - y$ và đường trái $x_L = y^2$:$$A = \\int_{-2}^1 (2 - y - y^2)\\,dy = \\frac{9}{2}.$$"
+              },
+              {
+                "stepTitle": "Tính tung độ trọng tâm $\\bar{y}$",
+                "content": "Biểu thức giống hệt phép tính $\\bar{x}$ ở câu (b) khi đổi tên biến $x \\to y$:$$\\bar{y} = \\frac{1}{A}\\int_{-2}^1 y(2 - y - y^2)\\,dy = \\frac{2}{9}\\left[y^2 - \\frac{y^3}{3} - \\frac{y^4}{4}\\right]_{-2}^1 = \\frac{2}{9}\\left(-\\frac{27}{12}\\right) = -\\frac{1}{2}.$$"
+              },
+              {
+                "stepTitle": "Tính hoành độ trọng tâm $\\bar{x}$",
+                "content": "$$\\bar{x} = \\frac{1}{2A}\\int_{-2}^1 \\left[(2 - y)^2 - y^4\\right]dy = \\frac{1}{9}\\int_{-2}^1 \\left(4 - 4y + y^2 - y^4\\right)dy$$$$= \\frac{1}{9}\\left[4y - 2y^2 + \\frac{y^3}{3} - \\frac{y^5}{5}\\right]_{-2}^1 = \\frac{1}{9}\\left[\\left(4 - 2 + \\frac{1}{3} - \\frac{1}{5}\\right) - \\left(-8 - 8 - \\frac{8}{3} + \\frac{32}{5}\\right)\\right]$$$$= \\frac{1}{9}\\left(18 + 3 - \\frac{33}{5}\\right) = \\frac{1}{9}\\cdot\\frac{72}{5} = \\frac{8}{5}.$$"
+              }
+            ],
+            "finalAnswer": "$$(\\bar{x}, \\bar{y}) = \\left(\\frac{8}{5}, -\\frac{1}{2}\\right)$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$(\\bar{x}, \\bar{y}) = \\left(\\frac{9}{20}, \\frac{9}{20}\\right)$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$(\\bar{x}, \\bar{y}) = \\left(-\\frac{1}{2}, \\frac{2}{5}\\right)$$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$$(\\bar{x}, \\bar{y}) = \\left(\\pi - \\frac{3\\sqrt{3}}{2},\\; \\frac{3\\sqrt{3}}{8}\\right) \\approx (0.5435,\\; 0.6495)$$"
+          },
+          {
+            "stepTitle": "Ý (d)",
+            "content": "$$(\\bar{x}, \\bar{y}) = \\left(\\frac{52}{45}, \\frac{20}{63}\\right)$$"
+          },
+          {
+            "stepTitle": "Ý (e)",
+            "content": "$$(\\bar{x}, \\bar{y}) = \\left(\\frac{8}{5}, -\\frac{1}{2}\\right)$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b), (c), (d), (e) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "centroid",
+        "moments",
+        "region-between-curves"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-moments-centroids-pappus"
+    },
+    {
+      "id": "gt1-ch8-ex6",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 6: Tính tổng chi phí sản xuất từ hàm chi phí biên",
+      "problem": "Hàm chi phí biên của việc sản xuất $x$ gallon nước cam ép là $C'(x) = 0.82 - 0.00003x + 0.000000003x^2$ (đô-la/gallon), với chi phí khởi động cố định $C(0) = 18\\,000$. Dùng Định lý Thay đổi Ròng tìm chi phí sản xuất $4000$ gallon đầu tiên.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Áp dụng Định lý Thay đổi Ròng",
+            "content": "Vì $C'(x)$ là đạo hàm của hàm tổng chi phí $C(x)$, ta có:$$C(4000) - C(0) = \\int_0^{4000} C'(x)\\,dx \\implies C(4000) = C(0) + \\int_0^{4000} \\left(0.82 - 3\\times 10^{-5}x + 3\\times 10^{-9}x^2\\right)dx.$$"
+          },
+          {
+            "stepTitle": "Tìm nguyên hàm và tính tích phân xác định trên $[0, 4000]$",
+            "content": "$$\\int_0^{4000} \\left(0.82 - 3\\times 10^{-5}x + 3\\times 10^{-9}x^2\\right)dx = \\left[0.82x - 1.5\\times 10^{-5}x^2 + 10^{-9}x^3\\right]_0^{4000}.$$Thay $x = 4000$ ($x^2 = 1.6\\times 10^7$, $x^3 = 6.4\\times 10^{10}$):$$= 0.82(4000) - 1.5\\times 10^{-5}(1.6\\times 10^7) + 10^{-9}(6.4\\times 10^{10}) = 3280 - 240 + 64 = 3104\\text{ đô-la}.$$"
+          },
+          {
+            "stepTitle": "Cộng chi phí khởi động cố định $C(0)$",
+            "content": "$$C(4000) = 18\\,000 + 3104 = 21\\,104\\text{ đô-la}.$$"
+          }
+        ],
+        "finalAnswer": "$$C(4000) = 21\\,104\\text{ đô-la}$$"
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "net-change-theorem",
+        "marginal-cost"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-consumer-producer-surplus"
+    },
+    {
+      "id": "gt1-ch8-ex7",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 7: Tính thặng dư của nhà sản xuất (Producer Surplus)",
+      "problem": "Thặng dư của nhà sản xuất ở mức sản lượng $X$ và giá bán $P = p_s(X)$ được cho bởi $PS = \\int_0^X [P - p_s(x)]\\,dx$.\n\n- **(a)** Tính thặng dư nhà sản xuất cho $p_s(x) = 3 + 0.01x^2$ tại mức sản lượng $X = 10$.\n- **(b)** Với đường cung $p = 125 + 0.002x^2$, tìm thặng dư nhà sản xuất khi giá bán là $625$.\n- **(c)** Với đường cung $p = \\sqrt{30} + 0.01x e^{0.001x}$, tìm (xấp xỉ) thặng dư nhà sản xuất khi giá bán là $30$.",
+      "stem": "Thặng dư của nhà sản xuất ở mức sản lượng $X$ và giá bán $P = p_s(X)$ được cho bởi $PS = \\int_0^X [P - p_s(x)]\\,dx$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Tính thặng dư nhà sản xuất cho $p_s(x) = 3 + 0.01x^2$ tại mức sản lượng $X = 10$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính mức giá hiện tại $P = p_s(10)$",
+                "content": "$$P = p_s(10) = 3 + 0.01(10^2) = 3 + 1 = 4.$$"
+              },
+              {
+                "stepTitle": "Thiết lập và tính tích phân thặng dư $PS$ trên $[0, 10]$",
+                "content": "Vì đường cung tăng trên $[0, 10]$, phần chênh lệch $P - p_s(x) = 4 - (3 + 0.01x^2) = 1 - 0.01x^2 \\ge 0$:$$PS = \\int_0^{10} (1 - 0.01x^2)\\,dx = \\left[x - \\frac{0.01}{3}x^3\\right]_0^{10} = 10 - \\frac{10}{3} = \\frac{20}{3} \\approx 6.67\\text{ đô-la}.$$Về hình học, $PS$ là diện tích nằm dưới đường thẳng ngang $p = 4$ và phía trên nhánh parabol $p = 3 + 0.01x^2$ khi $0 \\le x \\le 10$."
+              }
+            ],
+            "finalAnswer": "$$PS = \\frac{20}{3} \\approx 6.67\\text{ đô-la}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Với đường cung $p = 125 + 0.002x^2$, tìm thặng dư nhà sản xuất khi giá bán là $625$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm mức sản lượng $X$ ứng với giá $P = 625$",
+                "content": "Giải phương trình $125 + 0.002X^2 = 625 \\iff 0.002X^2 = 500 \\iff X^2 = 250\\,000 \\implies X = 500$ (vì $X \\ge 0$)."
+              },
+              {
+                "stepTitle": "Tính tích phân $PS$ trên $[0, 500]$",
+                "content": "$$PS = \\int_0^{500} \\left[625 - (125 + 0.002x^2)\\right]dx = \\int_0^{500} (500 - 0.002x^2)\\,dx$$$$= \\left[500x - \\frac{0.002}{3}x^3\\right]_0^{500} = 250\\,000 - \\frac{250\\,000}{3} = \\frac{500\\,000}{3} \\approx 166\\,666.67\\text{ đô-la}.$$"
+              }
+            ],
+            "finalAnswer": "$$PS = \\frac{500\\,000}{3} \\approx 166\\,666.67\\text{ đô-la}$$"
+          }
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Với đường cung $p = \\sqrt{30} + 0.01x e^{0.001x}$, tìm (xấp xỉ) thặng dư nhà sản xuất khi giá bán là $30$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm nghiệm số sản lượng $X$ tại $P = 30$",
+                "content": "Giải phương trình $\\sqrt{30} + 0.01 X e^{0.001 X} = 30 \\iff 0.01 X e^{0.001 X} = 30 - \\sqrt{30} \\approx 24.522774$. Hàm vế trái đồng biến nghiêm ngặt trên $[0, +\\infty)$, giải xấp xỉ bằng phương pháp chia đôi hoặc Newton được:$$X \\approx 949.1771.$$"
+              },
+              {
+                "stepTitle": "Tính tích phân từng phần cho số hạng $x e^{0.001x}$",
+                "content": "Đặt $u = x \\implies du = dx$ và $dv = e^{0.001x}\\,dx \\implies v = 1000 e^{0.001x}$:$$\\int x e^{0.001x}\\,dx = 1000x e^{0.001x} - 10^6 e^{0.001x} + C.$$Do đó:$$PS = \\int_0^X \\left(30 - \\sqrt{30} - 0.01x e^{0.001x}\\right)dx = \\left[(30 - \\sqrt{30})x - 10x e^{0.001x} + 10^4 e^{0.001x}\\right]_0^X.$$"
+              },
+              {
+                "stepTitle": "Thay $X \\approx 949.1771$ (chú ý $0.01 X e^{0.001X} = 30 - \\sqrt{30}$)",
+                "content": "Nhờ đẳng thức $10 X e^{0.001X} = 1000(30 - \\sqrt{30})$, hai số hạng đầu rút gọn đẹp:$$PS = (30 - \\sqrt{30})(X - 1000) + 10^4\\left(e^{0.001X} - 1\\right).$$Thay $X \\approx 949.1771$ và $e^{0.9491771} \\approx 2.5835828$:$$PS \\approx 24.522774(-50.8229) + 10\\,000(1.5835828) \\approx -1246.32 + 15\\,835.83 \\approx 14\\,589.51\\text{ đô-la}.$$"
+              }
+            ],
+            "finalAnswer": "$$PS \\approx 14\\,589.51\\text{ đô-la} \\quad (\\text{tại } X \\approx 949.18)$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$PS = \\frac{20}{3} \\approx 6.67\\text{ đô-la}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$PS = \\frac{500\\,000}{3} \\approx 166\\,666.67\\text{ đô-la}$$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$$PS \\approx 14\\,589.51\\text{ đô-la} \\quad (\\text{tại } X \\approx 949.18)$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b), (c) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "advanced",
+      "conceptTags": [
+        "producer-surplus",
+        "integration-by-parts",
+        "numerical-root"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-consumer-producer-surplus"
+    },
+    {
+      "id": "gt1-ch8-ex8",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 8: Cân bằng thị trường, Thặng dư tiêu dùng và Thặng dư nhà sản xuất",
+      "problem": "Cho đường cầu $p(x) = 50 - \\frac{1}{20}x$ và đường cung $p_s(x) = 20 + \\frac{1}{10}x$ của một loại hàng hóa.\n\n- **(a)** Xác định mức sản lượng và giá khi thị trường đạt trạng thái cân bằng.\n- **(b)** Tìm thặng dư tiêu dùng và thặng dư nhà sản xuất tại trạng thái cân bằng.",
+      "stem": "Cho đường cầu $p(x) = 50 - \\frac{1}{20}x$ và đường cung $p_s(x) = 20 + \\frac{1}{10}x$ của một loại hàng hóa.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Xác định mức sản lượng và giá khi thị trường đạt trạng thái cân bằng.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giải phương trình cân bằng $p(x) = p_s(x)$",
+                "content": "$$50 - \\frac{1}{20}x = 20 + \\frac{1}{10}x \\iff 30 = \\left(\\frac{1}{10} + \\frac{1}{20}\\right)x = \\frac{3}{20}x \\implies X^* = 30 \\times \\frac{20}{3} = 200.$$"
+              },
+              {
+                "stepTitle": "Tính mức giá cân bằng $P^*$",
+                "content": "Thay $X^* = 200$ vào hàm cầu (hoặc hàm cung để kiểm chứng):$$P^* = 50 - \\frac{200}{20} = 40 \\qquad \\left(\\text{kiểm tra: } 20 + \\frac{200}{10} = 40\\right).$$"
+              }
+            ],
+            "finalAnswer": "$$(X^*, P^*) = (200,\\; 40)$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm thặng dư tiêu dùng và thặng dư nhà sản xuất tại trạng thái cân bằng.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính thặng dư tiêu dùng $CS$",
+                "content": "$$CS = \\int_0^{200} \\left[\\left(50 - \\frac{x}{20}\\right) - 40\\right]dx = \\int_0^{200} \\left(10 - \\frac{x}{20}\\right)dx = \\left[10x - \\frac{x^2}{40}\\right]_0^{200} = 2000 - 1000 = 1000.$$Kiểm tra tam giác: $\\frac{1}{2}(50 - 40)(200) = 1000$."
+              },
+              {
+                "stepTitle": "Tính thặng dư nhà sản xuất $PS$",
+                "content": "$$PS = \\int_0^{200} \\left[40 - \\left(20 + \\frac{x}{10}\\right)\\right]dx = \\int_0^{200} \\left(20 - \\frac{x}{10}\\right)dx = \\left[20x - \\frac{x^2}{20}\\right]_0^{200} = 4000 - 2000 = 2000.$$Kiểm tra tam giác: $\\frac{1}{2}(40 - 20)(200) = 2000$."
+              }
+            ],
+            "finalAnswer": "$$CS = 1000,\\qquad PS = 2000$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$(X^*, P^*) = (200,\\; 40)$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$CS = 1000,\\qquad PS = 2000$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "market-equilibrium",
+        "consumer-surplus",
+        "producer-surplus"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-consumer-producer-surplus"
+    },
+    {
+      "id": "gt1-ch8-ex9",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 9: Tính thặng dư toàn phần cực đại tại điểm cân bằng thị trường",
+      "problem": "Thặng dư toàn phần $TS = CS + PS = \\int_0^{X^*} [p(x) - p_s(x)]\\,dx$ đạt cực đại khi thị trường ở trạng thái cân bằng.\n\n- **(a)** Hàm cầu $p(x) = 228.4 - 18x$ và hàm cung $p_s(x) = 27x + 57.4$ ($x$ đo bằng nghìn). Tìm sản lượng cân bằng và thặng dư toàn phần cực đại.\n- **(b)** Hàm cầu $p(x) = 228.4 - 18x$ và hàm cung $p_s(x) = 27x + 57.4$ ($x$ đo bằng nghìn). Tìm sản lượng cân bằng và thặng dư toàn phần cực đại.\n- **(c)** Hàm cầu $p(x) = 312 e^{-0.14x}$ và hàm cung $p_s(x) = 26 e^{0.2x}$ ($x$ đo bằng nghìn). Tính thặng dư toàn phần cực đại.",
+      "stem": "Thặng dư toàn phần $TS = CS + PS = \\int_0^{X^*} [p(x) - p_s(x)]\\,dx$ đạt cực đại khi thị trường ở trạng thái cân bằng.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Hàm cầu $p(x) = 228.4 - 18x$ và hàm cung $p_s(x) = 27x + 57.4$ ($x$ đo bằng nghìn). Tìm sản lượng cân bằng và thặng dư toàn phần cực đại.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm sản lượng cân bằng $X^*$",
+                "content": "$$228.4 - 18x = 27x + 57.4 \\iff 45x = 171 \\implies X^* = \\frac{171}{45} = 3.8\\text{ (nghìn chiếc, tức } 3800\\text{ dàn âm thanh)}.$$Giá cân bằng: $P^* = 27(3.8) + 57.4 = 160$ đô-la."
+              },
+              {
+                "stepTitle": "Tính thặng dư toàn phần cực đại $TS_{\\max}$",
+                "content": "$$TS_{\\max} = \\int_0^{3.8} \\big[(228.4 - 18x) - (27x + 57.4)\\big]\\,dx = \\int_0^{3.8} (171 - 45x)\\,dx$$$$= \\left[171x - 22.5x^2\\right]_0^{3.8} = 649.8 - 324.9 = 324.9\\text{ (nghìn đô-la)} = 324\\,900\\text{ đô-la}.$$"
+              }
+            ],
+            "finalAnswer": "$$X^* = 3.8\\text{ nghìn (}3800\\text{ dàn)},\\;\\; TS_{\\max} = 324\\,900\\text{ đô-la}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Hàm cầu $p(x) = 228.4 - 18x$ và hàm cung $p_s(x) = 27x + 57.4$ ($x$ đo bằng nghìn). Tìm sản lượng cân bằng và thặng dư toàn phần cực đại.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Đối chiếu đề bài và kết luận",
+                "content": "Phiếu bài tập gốc in lặp lại nguyên văn hàm cầu và hàm cung của ý (a), nên quy trình giải hoàn toàn giống hệt: $45x = 171 \\implies X^* = 3.8$ (nghìn) và $TS_{\\max} = \\int_0^{3.8} (171 - 45x)\\,dx = 324.9$ nghìn đô-la $= 324\\,900$ đô-la."
+              }
+            ],
+            "finalAnswer": "$$X^* = 3.8\\text{ nghìn (}3800\\text{ dàn)},\\;\\; TS_{\\max} = 324\\,900\\text{ đô-la}$$"
+          }
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Hàm cầu $p(x) = 312 e^{-0.14x}$ và hàm cung $p_s(x) = 26 e^{0.2x}$ ($x$ đo bằng nghìn). Tính thặng dư toàn phần cực đại.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tìm sản lượng cân bằng $X^*$",
+                "content": "Giải phương trình $312 e^{-0.14x} = 26 e^{0.2x}$. Chia hai vế cho $26 e^{-0.14x}$:$$e^{0.34x} = \\frac{312}{26} = 12 \\implies X^* = \\frac{\\ln 12}{0.34} \\approx 7.3085\\text{ (nghìn chiếc)}.$$"
+              },
+              {
+                "stepTitle": "Tính tích phân $TS_{\\max}$ trên $[0, X^*]$",
+                "content": "$$TS_{\\max} = \\int_0^{X^*} \\left(312 e^{-0.14x} - 26 e^{0.2x}\\right)dx = \\left[-\\frac{312}{0.14}e^{-0.14x} - \\frac{26}{0.2}e^{0.2x}\\right]_0^{X^*}.$$Thay cận trên $X^* \\approx 7.3085$ (với $e^{-0.14X^*} \\approx 0.359444$ và $e^{0.2X^*} \\approx 4.313328$, kiểm tra $312\\cdot 0.359444 = 26\\cdot 4.313328 \\approx 112.1465$):$$TS_{\\max} = \\left(-801.0465 - 560.7327\\right) - \\left(-2228.5714 - 130\\right) = -1361.7792 + 2358.5714 \\approx 996.7921\\text{ (nghìn đô-la)}.$$"
+              }
+            ],
+            "finalAnswer": "$$TS_{\\max} \\approx 996.79\\text{ nghìn đô-la} \\approx 996\\,792\\text{ đô-la}$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$X^* = 3.8\\text{ nghìn (}3800\\text{ dàn)},\\;\\; TS_{\\max} = 324\\,900\\text{ đô-la}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$X^* = 3.8\\text{ nghìn (}3800\\text{ dàn)},\\;\\; TS_{\\max} = 324\\,900\\text{ đô-la}$$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$$TS_{\\max} \\approx 996.79\\text{ nghìn đô-la} \\approx 996\\,792\\text{ đô-la}$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b), (c) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "total-surplus",
+        "market-equilibrium"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-consumer-producer-surplus"
+    },
+    {
+      "id": "gt1-ch8-ex10",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 10: Tính thu nhập trung bình theo Định luật Pareto",
+      "problem": "Định luật thu nhập Pareto phát biểu rằng số người có thu nhập trong $[a, b]$ là $N = \\int_a^b A x^{-k}\\,dx$ ($A > 0, k > 1$). Thu nhập trung bình là $\\bar{x} = \\frac{1}{N}\\int_a^b A x^{1-k}\\,dx$. Hãy tính $\\bar{x}$.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Tính số người $N$ trong khoảng thu nhập $[a, b]$",
+            "content": "Vì $k > 1 \\implies 1 - k \\ne 0$, ta áp dụng công thức nguyên hàm lũy thừa:$$N = A \\int_a^b x^{-k}\\,dx = A\\left[\\frac{x^{1-k}}{1 - k}\\right]_a^b = \\frac{A}{k - 1}\\left(a^{1-k} - b^{1-k}\\right).$$"
+          },
+          {
+            "stepTitle": "Tính tích phân tử số (tách riêng $k \\ne 2$ và $k = 2$)",
+            "content": "Hằng số $A$ sẽ triệt tiêu giữa tử và mẫu. Xét hai trường hợp của số mũ $1 - k$:\n- **Trường hợp 1 ($k \\ne 2$, nên $2 - k \\ne 0$):**$$\\int_a^b A x^{1-k}\\,dx = A\\left[\\frac{x^{2-k}}{2 - k}\\right]_a^b = \\frac{A}{k - 2}\\left(a^{2-k} - b^{2-k}\\right).$$\n- **Trường hợp 2 ($k = 2$):** $N = A\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = \\frac{A(b - a)}{ab}$ và tử số là $\\int_a^b \\frac{A}{x}\\,dx = A\\ln\\frac{b}{a}$."
+          },
+          {
+            "stepTitle": "Lập thương tìm $\\bar{x}$ và rút gọn",
+            "content": "- Với $k \\ne 2$:$$\\bar{x} = \\frac{\\frac{A}{k-2}(a^{2-k} - b^{2-k})}{\\frac{A}{k-1}(a^{1-k} - b^{1-k})} = \\frac{k - 1}{k - 2}\\cdot\\frac{a^{2-k} - b^{2-k}}{a^{1-k} - b^{1-k}}.$$\n- Với $k = 2$:$$\\bar{x} = \\frac{A\\ln(b/a)}{\\frac{A(b - a)}{ab}} = \\frac{ab}{b - a}\\ln\\!\\left(\\frac{b}{a}\\right).$$"
+          }
+        ],
+        "finalAnswer": "$$\\bar{x} = \\begin{cases} \\dfrac{k - 1}{k - 2}\\cdot\\dfrac{a^{2-k} - b^{2-k}}{a^{1-k} - b^{1-k}}, & k \\ne 2, \\\\[8pt] \\dfrac{ab}{b - a}\\ln\\!\\left(\\dfrac{b}{a}\\right), & k = 2 \\end{cases}$$"
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "pareto-law",
+        "average-value"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-consumer-producer-surplus"
+    },
+    {
+      "id": "gt1-ch8-ex11",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 11: Tính độ tăng quần thể muỗi từ tốc độ tăng trưởng",
+      "problem": "Số lượng muỗi tại một khu nghỉ mát đang tăng với tốc độ ước tính $2200 + 10e^{0.8t}$ (con/tuần). Hỏi số lượng muỗi tăng thêm bao nhiêu từ tuần thứ năm đến tuần thứ chín của mùa hè?",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Áp dụng Định lý Thay đổi Ròng trên đoạn $[5, 9]$",
+            "content": "Độ tăng thêm tổng cộng bằng tích phân của tốc độ tăng trưởng từ $t = 5$ đến $t = 9$:$$\\Delta P = \\int_5^9 \\left(2200 + 10e^{0.8t}\\right)dt.$$"
+          },
+          {
+            "stepTitle": "Tìm nguyên hàm và thay cận",
+            "content": "Chú ý $\\int e^{0.8t}\\,dt = \\frac{1}{0.8}e^{0.8t} = 1.25 e^{0.8t}$, suy ra $\\int 10e^{0.8t}\\,dt = 12.5 e^{0.8t}$:$$\\Delta P = \\left[2200t + 12.5 e^{0.8t}\\right]_5^9 = 2200(9 - 5) + 12.5\\left(e^{7.2} - e^{4.0}\\right).$$"
+          },
+          {
+            "stepTitle": "Tính giá trị số cụ thể",
+            "content": "Với $e^{7.2} \\approx 1339.4308$ và $e^{4.0} \\approx 54.5982$:$$\\Delta P \\approx 8800 + 12.5(1339.4308 - 54.5982) = 8800 + 16\\,060.41 \\approx 24\\,860.41 \\approx 24\\,860\\text{ con}.$$"
+          }
+        ],
+        "finalAnswer": "$$\\Delta P = 8800 + 12.5\\left(e^{7.2} - e^4\\right) \\approx 24\\,860\\text{ con muỗi}$$"
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "net-change-theorem",
+        "population-growth"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-consumer-producer-surplus"
+    },
+    {
+      "id": "gt1-ch8-ex12",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 12: Biểu diễn xác suất bằng tích phân của hàm mật độ",
+      "problem": "Gọi $f(t)$ là hàm mật độ xác suất cho thời gian đi học ($t$ đo bằng phút, $t \\ge 0$ nên $f(t) = 0$ với $t < 0$).\n\n- **(a)** Xác suất để đi học mất ít hơn $15$ phút.\n- **(b)** Xác suất để đi học mất nhiều hơn nửa giờ.",
+      "stem": "Gọi $f(t)$ là hàm mật độ xác suất cho thời gian đi học ($t$ đo bằng phút, $t \\ge 0$ nên $f(t) = 0$ với $t < 0$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Xác suất để đi học mất ít hơn $15$ phút.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chuyển mệnh đề thành tích phân của mật độ $f(t)$",
+                "content": "Vì thời gian đi học không âm nên $f(t) = 0$ khi $t < 0$ và với biến liên tục $P(T < 15) = P(T \\le 15)$:$$P(T < 15) = \\int_{-\\infty}^{15} f(t)\\,dt = \\int_0^{15} f(t)\\,dt.$$"
+              }
+            ],
+            "finalAnswer": "$$P(T < 15) = \\int_0^{15} f(t)\\,dt$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Xác suất để đi học mất nhiều hơn nửa giờ.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Quy đổi đơn vị thời gian sang phút rồi lập tích phân suy rộng",
+                "content": "Đổi nửa giờ $= 30$ phút cho cùng đơn vị với biến $t$. Xác suất cần tìm là diện tích phần đuôi bên phải $t > 30$:$$P(T > 30) = \\int_{30}^{+\\infty} f(t)\\,dt = \\lim_{b \\to +\\infty} \\int_{30}^b f(t)\\,dt.$$"
+              }
+            ],
+            "finalAnswer": "$$P(T > 30) = \\int_{30}^{+\\infty} f(t)\\,dt$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$P(T < 15) = \\int_0^{15} f(t)\\,dt$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$P(T > 30) = \\int_{30}^{+\\infty} f(t)\\,dt$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "pdf",
+        "probability-integral"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median"
+    },
+    {
+      "id": "gt1-ch8-ex13",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 13: Kiểm tra hàm mật độ đa thức và tính xác suất",
+      "problem": "Cho hàm $f(x) = 30x^2(1 - x)^2$ khi $0 \\le x \\le 1$, và $f(x) = 0$ với các giá trị khác của $x$.\n\n- **(a)** Chứng minh rằng $f$ là một hàm mật độ xác suất.\n- **(b)** Tìm $P\\!\\left(X \\le \\frac{1}{3}\\right)$.",
+      "stem": "Cho hàm $f(x) = 30x^2(1 - x)^2$ khi $0 \\le x \\le 1$, và $f(x) = 0$ với các giá trị khác của $x$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $f$ là một hàm mật độ xác suất.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra điều kiện không âm $f(x) \\ge 0$",
+                "content": "Với mọi $x \\in \\mathbb{R}$, các bình phương $x^2 \\ge 0$ và $(1 - x)^2 \\ge 0$ nên $30x^2(1 - x)^2 \\ge 0$ trên $[0, 1]$, và $f(x) = 0$ ngoài $[0, 1]$. Do đó $f(x) \\ge 0$ với mọi $x \\in \\mathbb{R}$."
+              },
+              {
+                "stepTitle": "Kiểm tra tổng tích phân bằng $1$",
+                "content": "Khai triển $(1 - x)^2 = 1 - 2x + x^2$:$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = \\int_0^1 30(x^2 - 2x^3 + x^4)\\,dx = 30\\left[\\frac{x^3}{3} - \\frac{x^4}{2} + \\frac{x^5}{5}\\right]_0^1 = 30\\left(\\frac{1}{3} - \\frac{1}{2} + \\frac{1}{5}\\right) = 30\\cdot\\frac{10 - 15 + 6}{30} = 1.$$Cả hai điều kiện đều thỏa mãn nên $f$ là hàm mật độ xác suất."
+              }
+            ],
+            "finalAnswer": "$$f(x) \\ge 0\\;\\;\\forall x \\in \\mathbb{R} \\quad \\text{và} \\quad \\int_{-\\infty}^{\\infty} f(x)\\,dx = 1 \\implies f \\text{ là hàm mật độ xác suất}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm $P\\!\\left(X \\le \\frac{1}{3}\\right)$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Sử dụng lại nguyên hàm đã tìm trên $[0, 1/3]$",
+                "content": "$$P\\!\\left(X \\le \\frac{1}{3}\\right) = \\int_0^{1/3} 30(x^2 - 2x^3 + x^4)\\,dx = \\left[10x^3 - 15x^4 + 6x^5\\right]_0^{1/3}.$$"
+              },
+              {
+                "stepTitle": "Thay $x = \\frac{1}{3}$ và quy đồng rút gọn",
+                "content": "$$= \\frac{10}{27} - \\frac{15}{81} + \\frac{6}{243} = \\frac{10}{27} - \\frac{5}{27} + \\frac{2}{81} = \\frac{5}{27} + \\frac{2}{81} = \\frac{15 + 2}{81} = \\frac{17}{81} \\approx 0.2099.$$"
+              }
+            ],
+            "finalAnswer": "$$P\\!\\left(X \\le \\frac{1}{3}\\right) = \\frac{17}{81} \\approx 0.2099$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$f(x) \\ge 0\\;\\;\\forall x \\in \\mathbb{R} \\quad \\text{và} \\quad \\int_{-\\infty}^{\\infty} f(x)\\,dx = 1 \\implies f \\text{ là hàm mật độ xác suất}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$P\\!\\left(X \\le \\frac{1}{3}\\right) = \\frac{17}{81} \\approx 0.2099$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "pdf",
+        "polynomial-density"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median"
+    },
+    {
+      "id": "gt1-ch8-ex14",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 14: Khảo sát phân phối logistic",
+      "problem": "Hàm mật độ $f(x) = \\frac{e^{3 - x}}{(1 + e^{3 - x})^2}$ là một ví dụ của phân phối logistic.\n\n- **(a)** Chứng minh rằng $f$ là một hàm mật độ xác suất.\n- **(b)** Tìm $P(3 \\le X \\le 4)$.\n- **(c)** Nhận xét hình dạng đồ thị $f$. Giá trị trung bình và trung vị bằng bao nhiêu?",
+      "stem": "Hàm mật độ $f(x) = \\frac{e^{3 - x}}{(1 + e^{3 - x})^2}$ là một ví dụ của phân phối logistic.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Chứng minh rằng $f$ là một hàm mật độ xác suất.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Kiểm tra điều kiện không âm $f(x) \\ge 0$",
+                "content": "Với mọi $x \\in \\mathbb{R}$, $e^{3 - x} > 0$ và $(1 + e^{3 - x})^2 > 0$, suy ra $f(x) > 0$ trên toàn trục $\\mathbb{R}$."
+              },
+              {
+                "stepTitle": "Tính tích phân suy rộng bằng phép đổi biến $u = 1 + e^{3 - x}$",
+                "content": "Đặt $u = 1 + e^{3 - x} \\implies du = -e^{3 - x}\\,dx$. Nguyên hàm là:$$\\int \\frac{e^{3 - x}}{(1 + e^{3 - x})^2}\\,dx = \\int -\\frac{du}{u^2} = \\frac{1}{u} + C = \\frac{1}{1 + e^{3 - x}} + C.$$Lấy giới hạn hai phía:$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = \\lim_{b \\to +\\infty} \\frac{1}{1 + e^{3 - b}} - \\lim_{a \\to -\\infty} \\frac{1}{1 + e^{3 - a}} = \\frac{1}{1 + 0} - 0 = 1.$$Vậy $f$ là hàm mật độ xác suất."
+              }
+            ],
+            "finalAnswer": "$$f(x) > 0 \\quad \\text{và} \\quad \\int_{-\\infty}^{\\infty} f(x)\\,dx = 1 \\implies f \\text{ là hàm mật độ xác suất}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tìm $P(3 \\le X \\le 4)$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Áp dụng nguyên hàm $F(x) = \\frac{1}{1 + e^{3 - x}}$ trên $[3, 4]$",
+                "content": "$$P(3 \\le X \\le 4) = \\left[\\frac{1}{1 + e^{3 - x}}\\right]_3^4 = \\frac{1}{1 + e^{-1}} - \\frac{1}{1 + e^0} = \\frac{e}{e + 1} - \\frac{1}{2} = \\frac{e - 1}{2(e + 1)} \\approx 0.2311.$$"
+              }
+            ],
+            "finalAnswer": "$$P(3 \\le X \\le 4) = \\frac{e - 1}{2(e + 1)} \\approx 0.2311$$"
+          }
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Nhận xét hình dạng đồ thị $f$. Giá trị trung bình và trung vị bằng bao nhiêu?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chứng minh đồ thị hình chuông đối xứng quanh $x = 3$",
+                "content": "Đặt $t = x - 3$, ta viết lại:$$f(3 + t) = \\frac{e^{-t}}{(1 + e^{-t})^2} = \\frac{e^t}{(e^t + 1)^2} = f(3 - t).$$Vậy đồ thị $f$ có dạng hình chuông đối xứng hoàn toàn qua đường thẳng đứng $x = 3$ (đạt cực đại tại $x = 3$ với $f(3) = \\frac{1}{4}$)."
+              },
+              {
+                "stepTitle": "Suy ra trung bình và trung vị từ tính đối xứng",
+                "content": "Kiểm tra trung vị trực tiếp: $F(3) = \\frac{1}{1 + e^0} = \\frac{1}{2} \\implies m = 3$. Vì đồ thị đối xứng quanh $x = 3$ và kỳ vọng tồn tại hữu hạn (mật độ giảm theo hàm mũ ở cả hai đuôi), trung bình cũng đúng bằng $\\mu = 3$."
+              }
+            ],
+            "finalAnswer": "$$\\mu = 3 \\quad \\text{và} \\quad m = 3 \\text{ (đồ thị hình chuông đối xứng qua } x = 3\\text{)}$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$f(x) > 0 \\quad \\text{và} \\quad \\int_{-\\infty}^{\\infty} f(x)\\,dx = 1 \\implies f \\text{ là hàm mật độ xác suất}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$P(3 \\le X \\le 4) = \\frac{e - 1}{2(e + 1)} \\approx 0.2311$$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$$\\mu = 3 \\quad \\text{và} \\quad m = 3 \\text{ (đồ thị hình chuông đối xứng qua } x = 3\\text{)}$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b), (c) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "logistic-distribution",
+        "pdf",
+        "symmetry"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median"
+    },
+    {
+      "id": "gt1-ch8-ex15",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 15: Xác định hằng số chuẩn hóa của phân phối Cauchy",
+      "problem": "Cho hàm $f(x) = \\frac{c}{1 + x^2}$ trên toàn trục $\\mathbb{R}$.\n\n- **(a)** Với giá trị nào của $c$ thì $f$ là một hàm mật độ xác suất?\n- **(b)** Với giá trị $c$ đó, hãy tìm $P(-1 < X < 1)$.",
+      "stem": "Cho hàm $f(x) = \\frac{c}{1 + x^2}$ trên toàn trục $\\mathbb{R}$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Với giá trị nào của $c$ thì $f$ là một hàm mật độ xác suất?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Điều kiện không âm và tính tích phân suy rộng",
+                "content": "Vì $1 + x^2 > 0$, điều kiện $f(x) \\ge 0$ đòi hỏi $c \\ge 0$. Tính tổng tích phân bằng tính chẵn:$$\\int_{-\\infty}^{\\infty} \\frac{c}{1 + x^2}\\,dx = 2c \\lim_{t \\to +\\infty} \\int_0^t \\frac{dx}{1 + x^2} = 2c \\lim_{t \\to +\\infty} \\left(\\arctan t - \\arctan 0\\right) = 2c \\cdot \\frac{\\pi}{2} = c\\pi.$$"
+              },
+              {
+                "stepTitle": "Giải điều kiện chuẩn hóa $c\\pi = 1$",
+                "content": "$$c\\pi = 1 \\iff c = \\frac{1}{\\pi} > 0.$$"
+              }
+            ],
+            "finalAnswer": "$$c = \\frac{1}{\\pi}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Với giá trị $c$ đó, hãy tìm $P(-1 < X < 1)$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính tích phân xác định trên $[-1, 1]$",
+                "content": "$$P(-1 < X < 1) = \\frac{1}{\\pi}\\int_{-1}^1 \\frac{dx}{1 + x^2} = \\frac{1}{\\pi}\\big[\\arctan x\\big]_{-1}^1 = \\frac{1}{\\pi}\\left(\\frac{\\pi}{4} - \\left(-\\frac{\\pi}{4}\\right)\\right) = \\frac{1}{\\pi}\\cdot\\frac{\\pi}{2} = \\frac{1}{2}.$$"
+              }
+            ],
+            "finalAnswer": "$$P(-1 < X < 1) = \\frac{1}{2}$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$c = \\frac{1}{\\pi}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$P(-1 < X < 1) = \\frac{1}{2}$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "cauchy-distribution",
+        "improper-integral",
+        "pdf"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median"
+    },
+    {
+      "id": "gt1-ch8-ex16",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 16: Tìm hằng số chuẩn hóa, xác suất và kỳ vọng của hàm mật độ bậc hai",
+      "problem": "Cho $f(x) = k(3x - x^2)$ nếu $0 \\le x \\le 3$, và $f(x) = 0$ nếu $x < 0$ hoặc $x > 3$.\n\n- **(a)** Với giá trị nào của $k$ thì $f$ là một hàm mật độ xác suất?\n- **(b)** Với giá trị $k$ đó, hãy tìm $P(X > 1)$.\n- **(c)** Tìm kỳ vọng (trung bình) của $X$.",
+      "stem": "Cho $f(x) = k(3x - x^2)$ nếu $0 \\le x \\le 3$, và $f(x) = 0$ nếu $x < 0$ hoặc $x > 3$.",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Với giá trị nào của $k$ thì $f$ là một hàm mật độ xác suất?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Giải điều kiện không âm và chuẩn hóa",
+                "content": "Trên $[0, 3]$, $3x - x^2 = x(3 - x) \\ge 0$ nên cần $k \\ge 0$. Áp dụng $\\int_0^3 f(x)\\,dx = 1$:$$1 = k\\int_0^3 (3x - x^2)\\,dx = k\\left[\\frac{3}{2}x^2 - \\frac{x^3}{3}\\right]_0^3 = k\\left(\\frac{27}{2} - 9\\right) = \\frac{9}{2}k \\implies k = \\frac{2}{9}.$$"
+              }
+            ],
+            "finalAnswer": "$$k = \\frac{2}{9}$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Với giá trị $k$ đó, hãy tìm $P(X > 1)$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tích phân trên phần giao $(1, \\infty) \\cap [0, 3] = [1, 3]$",
+                "content": "$$P(X > 1) = \\frac{2}{9}\\int_1^3 (3x - x^2)\\,dx = \\frac{2}{9}\\left[\\frac{3}{2}x^2 - \\frac{x^3}{3}\\right]_1^3 = \\frac{2}{9}\\left[\\left(\\frac{27}{2} - 9\\right) - \\left(\\frac{3}{2} - \\frac{1}{3}\\right)\\right] = \\frac{2}{9}\\left(\\frac{9}{2} - \\frac{7}{6}\\right) = \\frac{2}{9}\\cdot\\frac{20}{6} = \\frac{20}{27}.$$"
+              }
+            ],
+            "finalAnswer": "$$P(X > 1) = \\frac{20}{27} \\approx 0.7407$$"
+          }
+        },
+        {
+          "id": "sub-c",
+          "label": "(c)",
+          "prompt": "Tìm kỳ vọng (trung bình) của $X$.",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Tính trực tiếp $\\mu = \\int_0^3 x f(x)\\,dx$",
+                "content": "$$\\mu = \\frac{2}{9}\\int_0^3 (3x^2 - x^3)\\,dx = \\frac{2}{9}\\left[x^3 - \\frac{x^4}{4}\\right]_0^3 = \\frac{2}{9}\\left(27 - \\frac{81}{4}\\right) = \\frac{2}{9}\\cdot\\frac{27}{4} = \\frac{3}{2} = 1.5.$$Nhận xét: parabol $f(x) = \\frac{2}{9}x(3 - x)$ đối xứng qua $x = 1.5$ nên $\\mu = 1.5$ hoàn toàn khớp trực giác hình học."
+              }
+            ],
+            "finalAnswer": "$$\\mu = \\frac{3}{2} = 1.5$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$k = \\frac{2}{9}$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$P(X > 1) = \\frac{20}{27} \\approx 0.7407$$"
+          },
+          {
+            "stepTitle": "Ý (c)",
+            "content": "$$\\mu = \\frac{3}{2} = 1.5$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b), (c) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "pdf",
+        "expected-value"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median"
+    },
+    {
+      "id": "gt1-ch8-ex17",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 17: Xác suất phân phối chuẩn về chiều cao nam giới",
+      "problem": "Chiều cao của nam giới trưởng thành tuân theo phân phối chuẩn $X \\sim N(69.0,\\; 2.8^2)$ (đơn vị: inch).\n\n- **(a)** Xác suất để một người chọn ngẫu nhiên cao trong khoảng từ $65$ đến $73$ inches là bao nhiêu?\n- **(b)** Tỉ lệ phần trăm nam giới trưởng thành cao hơn $6$ feet là bao nhiêu?",
+      "stem": "Chiều cao của nam giới trưởng thành tuân theo phân phối chuẩn $X \\sim N(69.0,\\; 2.8^2)$ (đơn vị: inch).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Xác suất để một người chọn ngẫu nhiên cao trong khoảng từ $65$ đến $73$ inches là bao nhiêu?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chuẩn hóa về biến chuẩn tắc $Z = \\frac{X - 69.0}{2.8}$",
+                "content": "$$z_1 = \\frac{65 - 69.0}{2.8} = -\\frac{4}{2.8} \\approx -1.4286, \\qquad z_2 = \\frac{73 - 69.0}{2.8} = \\frac{4}{2.8} \\approx 1.4286.$$"
+              },
+              {
+                "stepTitle": "Áp dụng tính đối xứng của phân phối chuẩn tắc",
+                "content": "$$P(65 \\le X \\le 73) = P(-1.4286 \\le Z \\le 1.4286) = 2\\Phi(1.4286) - 1 \\approx 2(0.92344) - 1 \\approx 0.8469.$$"
+              }
+            ],
+            "finalAnswer": "$$P(65 \\le X \\le 73) \\approx 0.8469 \\;\\; (84.69\\%)$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Tỉ lệ phần trăm nam giới trưởng thành cao hơn $6$ feet là bao nhiêu?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Quy đổi $6$ feet sang inches rồi chuẩn hóa",
+                "content": "Vì $1\\text{ foot} = 12\\text{ inches}$ nên $6\\text{ feet} = 72\\text{ inches}$. Chuẩn hóa:$$z = \\frac{72 - 69.0}{2.8} = \\frac{3}{2.8} \\approx 1.0714.$$"
+              },
+              {
+                "stepTitle": "Tính phần bù $1 - \\Phi(z)$",
+                "content": "$$P(X > 72) = P(Z > 1.0714) = 1 - \\Phi(1.0714) \\approx 1 - 0.85801 \\approx 0.1420 = 14.20\\%.$$"
+              }
+            ],
+            "finalAnswer": "$$P(X > 72) \\approx 14.20\\%$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$P(65 \\le X \\le 73) \\approx 0.8469 \\;\\; (84.69\\%)$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$P(X > 72) \\approx 14.20\\%$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "normal-distribution",
+        "standardization"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-normal-distribution"
+    },
+    {
+      "id": "gt1-ch8-ex18",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 18: Tỉ lệ hộ gia đình thải bỏ ít nhất 10 lb giấy mỗi tuần",
+      "problem": "Lượng giấy bị thải bỏ mỗi tuần của các hộ gia đình được phân phối chuẩn với trung bình $\\mu = 9.4\\text{ lb}$ và độ lệch chuẩn $\\sigma = 4.2\\text{ lb}$. Tìm tỉ lệ phần trăm hộ gia đình thải bỏ ít nhất $10\\text{ lb}$ giấy mỗi tuần.",
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Chuẩn hóa giá trị $x = 10$ về $Z = \\frac{X - 9.4}{4.2}$",
+            "content": "$$z = \\frac{10 - 9.4}{4.2} = \\frac{0.6}{4.2} = \\frac{1}{7} \\approx 0.1429.$$"
+          },
+          {
+            "stepTitle": "Tính xác suất đuôi phải $P(X \\ge 10)$",
+            "content": "Vì biến liên tục nên $P(X \\ge 10) = P(X > 10) = 1 - \\Phi(0.1429) \\approx 1 - 0.55680 = 0.4432 = 44.32\\%$."
+          }
+        ],
+        "finalAnswer": "$$P(X \\ge 10) \\approx 44.32\\%$$"
+      },
+      "isCompleted": false,
+      "difficulty": "foundation",
+      "conceptTags": [
+        "normal-distribution",
+        "standardization"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-normal-distribution"
+    },
+    {
+      "id": "gt1-ch8-ex19",
+      "subjectId": "giai-tich-1",
+      "chapterId": "mat1041-gt1-ch8",
+      "title": "Câu 19: Kiểm soát chất lượng khối lượng hộp ngũ cốc",
+      "problem": "Máy đóng gói tạo ra khối lượng hộp ngũ cốc tuân theo phân phối chuẩn với độ lệch chuẩn $\\sigma = 12\\text{ g}$ (nhãn ghi $500\\text{ g}$).\n\n- **(a)** Nếu khối lượng mục tiêu là $\\mu = 500\\text{ g}$, xác suất để một hộp có ít hơn $480\\text{ g}$ là bao nhiêu?\n- **(b)** Nếu luật quy định không quá $5\\%$ số hộp chứa ít hơn $500\\text{ g}$, máy đóng gói nên đặt khối lượng mục tiêu $\\mu$ ở mức nào?",
+      "stem": "Máy đóng gói tạo ra khối lượng hộp ngũ cốc tuân theo phân phối chuẩn với độ lệch chuẩn $\\sigma = 12\\text{ g}$ (nhãn ghi $500\\text{ g}$).",
+      "subQuestions": [
+        {
+          "id": "sub-a",
+          "label": "(a)",
+          "prompt": "Nếu khối lượng mục tiêu là $\\mu = 500\\text{ g}$, xác suất để một hộp có ít hơn $480\\text{ g}$ là bao nhiêu?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chuẩn hóa $x = 480$ với $\\mu = 500$, $\\sigma = 12$",
+                "content": "$$z = \\frac{480 - 500}{12} = -\\frac{20}{12} = -\\frac{5}{3} \\approx -1.6667.$$"
+              },
+              {
+                "stepTitle": "Tra bảng phân phối chuẩn tắc",
+                "content": "$$P(X < 480) = \\Phi(-1.6667) = 1 - \\Phi(1.6667) \\approx 1 - 0.95221 \\approx 0.0478 = 4.78\\%.$$"
+              }
+            ],
+            "finalAnswer": "$$P(X < 480) \\approx 0.0478 \\;\\; (4.78\\%)$$"
+          }
+        },
+        {
+          "id": "sub-b",
+          "label": "(b)",
+          "prompt": "Nếu luật quy định không quá $5\\%$ số hộp chứa ít hơn $500\\text{ g}$, máy đóng gói nên đặt khối lượng mục tiêu $\\mu$ ở mức nào?",
+          "solution": {
+            "steps": [
+              {
+                "stepTitle": "Chuyển điều kiện $P(X < 500) \\le 0.05$ sang biến chuẩn tắc $Z$",
+                "content": "$$P(X < 500) = P\\!\\left(Z < \\frac{500 - \\mu}{12}\\right) = \\Phi\\!\\left(\\frac{500 - \\mu}{12}\\right) \\le 0.05.$$"
+              },
+              {
+                "stepTitle": "Tìm phân vị $z_{0.05}$ và giải bất phương trình tìm $\\mu$",
+                "content": "Từ bảng phân phối chuẩn tắc, $\\Phi(z) = 0.05 \\iff z \\approx -1.64485$ (hay lấy $-1.645$). Do $\\Phi$ đồng biến:$$\\frac{500 - \\mu}{12} \\le -1.64485 \\iff 500 - \\mu \\le -19.738 \\iff \\mu \\ge 519.74\\text{ g}.$$"
+              }
+            ],
+            "finalAnswer": "$$\\mu \\ge 519.74\\text{ g} \\;\\; (\\text{nên đặt ít nhất } 519.8\\text{ g hay } 520\\text{ g})$$"
+          }
+        }
+      ],
+      "solution": {
+        "steps": [
+          {
+            "stepTitle": "Ý (a)",
+            "content": "$$P(X < 480) \\approx 0.0478 \\;\\; (4.78\\%)$$"
+          },
+          {
+            "stepTitle": "Ý (b)",
+            "content": "$$\\mu \\ge 519.74\\text{ g} \\;\\; (\\text{nên đặt ít nhất } 519.8\\text{ g hay } 520\\text{ g})$$"
+          }
+        ],
+        "finalAnswer": "Đã trình bày lời giải chi tiết từng bước cho các ý (a), (b) ngay bên trên."
+      },
+      "isCompleted": false,
+      "difficulty": "application",
+      "conceptTags": [
+        "normal-distribution",
+        "inverse-normal",
+        "quality-control"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-normal-distribution"
+    }
+  ]
+}

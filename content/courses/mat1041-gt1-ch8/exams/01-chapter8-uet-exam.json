@@ -1,0 +1,335 @@
+{
+  "id": "01-chapter8-uet-exam",
+  "courseId": "mat1041-gt1-ch8",
+  "title": "Đề luyện tập chuẩn UET — Giải tích 1 Chương 8",
+  "durationMinutes": 90,
+  "examStyle": "closed_book",
+  "totalPoints": 10.0,
+  "description": "Đề thi tổng hợp thang điểm 10.0 gồm trắc nghiệm, Đúng/Sai giải thích và tự luận bao quát độ dài cung, diện tích mặt tròn xoay, lực thủy tĩnh, trọng tâm, ứng dụng kinh tế – sinh học và xác suất chuẩn.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "arc-length"
+      ],
+      "relatedLessonId": "01-arc-length",
+      "relatedSectionId": "sec-8-1-arc-length-formula",
+      "promptMarkdown": "Tích phân nào biểu diễn **chính xác và thuận tiện nhất** độ dài cung của parabol $y^2 = x$ từ $(0, 0)$ đến $(4, 2)$?",
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\int_0^4 \\sqrt{1 + 4x}\\,dx$"
+        },
+        {
+          "id": "b",
+          "text": "$\\int_0^2 \\sqrt{1 + 4y^2}\\,dy$"
+        },
+        {
+          "id": "c",
+          "text": "$\\int_0^4 \\sqrt{1 + \\frac{1}{2x}}\\,dx$"
+        },
+        {
+          "id": "d",
+          "text": "$\\int_0^2 \\sqrt{1 + y^4}\\,dy$"
+        }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Viết $x = y^2$ với $y \\in [0, 2]$ để tránh đạo hàm không bị chặn của $y = \\sqrt{x}$ tại $x = 0$. Ta có $\\frac{dx}{dy} = 2y \\implies L = \\int_0^2 \\sqrt{1 + (2y)^2}\\,dy = \\int_0^2 \\sqrt{1 + 4y^2}\\,dy$.",
+      "rubric": [
+        {
+          "id": "q1-r1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "surface-area"
+      ],
+      "relatedLessonId": "02-surface-area-revolution",
+      "relatedSectionId": "sec-8-2-surface-area-core",
+      "promptMarkdown": "Quay cung đường cong trơn $y = f(x)$ ($a \\le x \\le b$, $a > 0$) quanh trục $Oy$. Công thức tính diện tích mặt tròn xoay là:",
+      "options": [
+        {
+          "id": "a",
+          "text": "$2\\pi \\int_a^b |f(x)|\\sqrt{1 + [f'(x)]^2}\\,dx$"
+        },
+        {
+          "id": "b",
+          "text": "$\\pi \\int_a^b x^2\\,dx$"
+        },
+        {
+          "id": "c",
+          "text": "$2\\pi \\int_a^b x\\sqrt{1 + [f'(x)]^2}\\,dx$"
+        },
+        {
+          "id": "d",
+          "text": "$2\\pi \\int_a^b x f(x)\\,dx$"
+        }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Quay quanh trục $Oy$ có bán kính quay là $r = |x| = x$ (vì $x \\ge a > 0$) và vi phân cung theo $x$ là $ds = \\sqrt{1 + [f'(x)]^2}\\,dx$. Vậy $S_{Oy} = 2\\pi \\int_a^b x\\sqrt{1 + [f'(x)]^2}\\,dx$.",
+      "rubric": [
+        {
+          "id": "q2-r1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "type": "mcq",
+      "difficulty": "application",
+      "points": 0.5,
+      "conceptTags": [
+        "poiseuille-law"
+      ],
+      "relatedLessonId": "04-economics-biology-applications",
+      "relatedSectionId": "sec-8-4-poiseuille-cardiac",
+      "promptMarkdown": "Theo Định luật Poiseuille $Q = \\frac{\\pi \\Delta P R^4}{8\\eta\\ell}$, nếu bán kính mạch máu giảm $20\\%$ (còn $0.8R$) trong khi $\\Delta P, \\eta, \\ell$ giữ nguyên, lưu lượng máu $Q$ xấp xỉ:",
+      "options": [
+        {
+          "id": "a",
+          "text": "Giảm $20\\%$"
+        },
+        {
+          "id": "b",
+          "text": "Giảm $36\\%$"
+        },
+        {
+          "id": "c",
+          "text": "Giảm $59\\%$"
+        },
+        {
+          "id": "d",
+          "text": "Giảm $80\\%$"
+        }
+      ],
+      "correctOptionId": "c",
+      "solutionMarkdown": "Vì $Q$ tỉ lệ thuận với $R^4$, khi $R' = 0.8R$ thì $Q' = (0.8)^4 Q = 0.4096Q$. Tỉ lệ phần trăm giảm là $1 - 0.4096 = 0.5904 \\approx 59\\%$.",
+      "rubric": [
+        {
+          "id": "q3-r1",
+          "criterion": "Chọn đúng đáp án C",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "type": "mcq",
+      "difficulty": "foundation",
+      "points": 0.5,
+      "conceptTags": [
+        "exponential-distribution",
+        "median"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median",
+      "promptMarkdown": "Biến ngẫu nhiên $T$ có mật độ mũ $f(t) = ce^{-ct}$ với $t \\ge 0$ ($c > 0$). Khẳng định nào sau đây **đúng**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Kỳ vọng $\\mu = c$ và trung vị $m = \\frac{1}{c}$"
+        },
+        {
+          "id": "b",
+          "text": "Kỳ vọng $\\mu = \\frac{1}{c}$ và trung vị $m = \\frac{\\ln 2}{c} < \\mu$"
+        },
+        {
+          "id": "c",
+          "text": "Kỳ vọng bằng trung vị vì đồ thị đối xứng"
+        },
+        {
+          "id": "d",
+          "text": "Trung vị $m = \\frac{1}{c\\ln 2} > \\mu$"
+        }
+      ],
+      "correctOptionId": "b",
+      "solutionMarkdown": "Tích phân từng phần cho $\\mu = \\int_0^{\\infty} tce^{-ct}\\,dt = \\frac{1}{c}$. Trung vị thỏa $1 - e^{-cm} = \\frac{1}{2} \\iff e^{-cm} = \\frac{1}{2} \\iff m = \\frac{\\ln 2}{c} \\approx \\frac{0.693}{c} < \\frac{1}{c} = \\mu$.",
+      "rubric": [
+        {
+          "id": "q4-r1",
+          "criterion": "Chọn đúng đáp án B",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "type": "true_false_explain",
+      "difficulty": "application",
+      "points": 1.0,
+      "conceptTags": [
+        "pappus-theorem"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-moments-centroids-pappus",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích ngắn gọn:** Có thể áp dụng trực tiếp Định lý Pappus $V = 2\\pi R A$ cho bất kỳ miền phẳng $D$ nào quay quanh một đường thẳng $\\Delta$ nằm trong mặt phẳng chứa $D$, kể cả khi $\\Delta$ cắt qua phần trong của $D$.",
+      "solutionMarkdown": "**SAI.** Định lý Pappus yêu cầu miền phẳng $D$ nằm **hoàn toàn về một phía** của trục quay $\\Delta$ (trục không cắt vào phần trong của $D$). Nếu $\\Delta$ cắt qua $D$, khi quay hai phía sẽ tạo thể tích chồng lấp nhau nên công thức $V = 2\\pi R A$ không còn đúng (phản ví dụ: hình tròn tâm $O$ quay quanh đường kính có $R = 0$ nhưng thể tích hình cầu là $\\frac{4}{3}\\pi r^3 \\ne 0$).",
+      "rubric": [
+        {
+          "id": "q5-r1",
+          "criterion": "Kết luận đúng là SAI",
+          "points": 0.25
+        },
+        {
+          "id": "q5-r2",
+          "criterion": "Nêu điều kiện miền nằm hoàn toàn về một phía trục quay và nêu đúng phản ví dụ hoặc lý do chồng thể tích",
+          "points": 0.75
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "type": "true_false_explain",
+      "difficulty": "foundation",
+      "points": 1.0,
+      "conceptTags": [
+        "pdf"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-pdf-mean-median",
+      "promptMarkdown": "**Đúng hay Sai? Giải thích ngắn gọn:** Với mọi biến ngẫu nhiên liên tục $X$ có hàm mật độ xác suất $f$ và mọi $a < b$, ta luôn có $P(a < X < b) = P(a \\le X \\le b)$.",
+      "solutionMarkdown": "**ĐÚNG.** Xác suất tại một điểm đơn lẻ bất kỳ đối với biến ngẫu nhiên liên tục bằng tích phân trên đoạn có độ dài $0$: $P(X = a) = \\int_a^a f(x)\\,dx = 0$ và $P(X = b) = \\int_b^b f(x)\\,dx = 0$. Do đó cộng hoặc bỏ hai đầu mút không làm thay đổi xác suất khoảng.",
+      "rubric": [
+        {
+          "id": "q6-r1",
+          "criterion": "Kết luận đúng là ĐÚNG",
+          "points": 0.25
+        },
+        {
+          "id": "q6-r2",
+          "criterion": "Giải thích được P(X = a) = P(X = b) = 0 qua tích phân trên đoạn suy biến",
+          "points": 0.75
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": [
+        "arc-length-function",
+        "surface-area"
+      ],
+      "relatedLessonId": "02-surface-area-revolution",
+      "relatedSectionId": "sec-8-2-surface-area-core",
+      "promptMarkdown": "**(a) (1.0 điểm)** Tính độ dài cung của đường cong $y = \\frac{1}{4}x^2 - \\frac{1}{2}\\ln x$ trên đoạn $[1, e]$.\n\n**(b) (1.0 điểm)** Tính diện tích mặt tròn xoay thu được khi quay cung $y = \\sqrt{4 - x^2}$ ($-1 \\le x \\le 1$) quanh trục $Ox$.",
+      "solutionMarkdown": "**(a)** Đạo hàm: $y' = \\frac{x}{2} - \\frac{1}{2x}$.\nBiến đổi biểu thức dưới căn:\n$$1 + (y')^2 = 1 + \\frac{x^2}{4} - \\frac{1}{2} + \\frac{1}{4x^2} = \\frac{x^2}{4} + \\frac{1}{2} + \\frac{1}{4x^2} = \\left(\\frac{x}{2} + \\frac{1}{2x}\\right)^2$$\nVì $x \\in [1, e] \\implies x > 0$, nên:\n$$L = \\int_1^e \\left(\\frac{x}{2} + \\frac{1}{2x}\\right)dx = \\left[\\frac{x^2}{4} + \\frac{1}{2}\\ln x\\right]_1^e = \\left(\\frac{e^2}{4} + \\frac{1}{2}\\right) - \\left(\\frac{1}{4} + 0\\right) = \\frac{e^2 + 1}{4}$$\n\n**(b)** Đạo hàm: $y' = \\frac{-x}{\\sqrt{4 - x^2}} \\implies \\sqrt{1 + (y')^2} = \\sqrt{1 + \\frac{x^2}{4 - x^2}} = \\frac{2}{\\sqrt{4 - x^2}}$.\nQuay quanh trục $Ox$ với $y \\ge 0$ nên $r = y = \\sqrt{4 - x^2}$:\n$$S = 2\\pi \\int_{-1}^1 \\sqrt{4 - x^2} \\cdot \\frac{2}{\\sqrt{4 - x^2}}\\,dx = 4\\pi \\int_{-1}^1 1\\,dx = 4\\pi(2) = 8\\pi$$",
+      "rubric": [
+        {
+          "id": "q7-r1",
+          "criterion": "(a) Đưa được 1 + (y')² về (x/2 + 1/(2x))² và khai căn đúng dấu",
+          "points": 0.5
+        },
+        {
+          "id": "q7-r2",
+          "criterion": "(a) Tính đúng tích phân và ra (e² + 1)/4",
+          "points": 0.5
+        },
+        {
+          "id": "q7-r3",
+          "criterion": "(b) Thiết lập đúng S = 2π∫ y √(1+(y')²) dx và rút gọn căn",
+          "points": 0.5
+        },
+        {
+          "id": "q7-r4",
+          "criterion": "(b) Tính đúng kết quả S = 8π",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "type": "essay",
+      "difficulty": "application",
+      "points": 2.0,
+      "conceptTags": [
+        "hydrostatic-force",
+        "centroid"
+      ],
+      "relatedLessonId": "03-physics-engineering-applications",
+      "relatedSectionId": "sec-8-3-hydrostatic-force",
+      "promptMarkdown": "**(a) (1.0 điểm)** Một đập nước có mặt phẳng đứng hình thang cân: đỉnh rộng $40\\text{ m}$, đáy rộng $20\\text{ m}$, chiều cao $10\\text{ m}$. Tính lực thủy tĩnh tác dụng lên mặt đập khi nước dâng đầy tới đỉnh đập (lấy $\\rho = 1000\\text{ kg/m}^3$, $g = 9.8\\text{ m/s}^2$).\n\n**(b) (1.0 điểm)** Tìm tọa độ trọng tâm $(\\bar{x}, \\bar{y})$ của tấm phẳng đồng chất giới hạn bởi hai đường cong $y = x$ và $y = x^2$.",
+      "solutionMarkdown": "**(a)** Đặt trục $x$ hướng xuống, $x = 0$ tại mặt nước (đỉnh đập), $x = 10$ tại đáy đập. Độ rộng giảm tuyến tính từ $40\\text{ m}$ xuống $20\\text{ m}$ trên chiều cao $10\\text{ m}$ nên $w(x) = 40 - 2x$:\n$$F = 9800 \\int_0^{10} x(40 - 2x)\\,dx = 9800\\left[20x^2 - \\frac{2}{3}x^3\\right]_0^{10} = 9800\\left(2000 - \\frac{2000}{3}\\right) = \\frac{39\\,200\\,000}{3}\\text{ N} \\approx 1.31 \\times 10^7\\text{ N}$$\n\n**(b)** Giao điểm: $x^2 = x \\iff x = 0$ hoặc $x = 1$. Trên $[0, 1]$, đường $y = x$ nằm trên $y = x^2$:\n- Diện tích: $A = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{6}$.\n- Hoành độ: $\\bar{x} = \\frac{1}{A}\\int_0^1 x(x - x^2)\\,dx = 6\\left[\\frac{x^3}{3} - \\frac{x^4}{4}\\right]_0^1 = 6\\cdot\\frac{1}{12} = \\frac{1}{2}$.\n- Tung độ: $\\bar{y} = \\frac{1}{2A}\\int_0^1 (x^2 - x^4)\\,dx = 3\\left[\\frac{x^3}{3} - \\frac{x^5}{5}\\right]_0^1 = 3\\cdot\\frac{2}{15} = \\frac{2}{5}$.\nVậy trọng tâm là $\\left(\\frac{1}{2}, \\frac{2}{5}\\right)$.",
+      "rubric": [
+        {
+          "id": "q8-r1",
+          "criterion": "(a) Lập đúng hàm w(x) = 40 - 2x và tích phân lực thủy tĩnh",
+          "points": 0.5
+        },
+        {
+          "id": "q8-r2",
+          "criterion": "(a) Tính đúng F ≈ 1.31 × 10⁷ N",
+          "points": 0.5
+        },
+        {
+          "id": "q8-r3",
+          "criterion": "(b) Tính đúng diện tích A = 1/6 và x̄ = 1/2",
+          "points": 0.5
+        },
+        {
+          "id": "q8-r4",
+          "criterion": "(b) Tính đúng ȳ = 2/5 bằng công thức f² - g²",
+          "points": 0.5
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "type": "essay",
+      "difficulty": "advanced",
+      "points": 2.0,
+      "conceptTags": [
+        "pdf",
+        "normal-distribution"
+      ],
+      "relatedLessonId": "05-probability-normal-distribution",
+      "relatedSectionId": "sec-8-5-normal-distribution",
+      "promptMarkdown": "**(a) (1.0 điểm)** Cho $f(x) = k(4x - x^2)$ khi $0 \\le x \\le 4$ và $f(x) = 0$ ngoài đoạn $[0, 4]$. Tìm hằng số $k$ để $f$ là hàm mật độ xác suất và tính kỳ vọng $\\mu = E(X)$.\n\n**(b) (1.0 điểm)** Giả sử điểm thi tuân theo phân phối chuẩn $X \\sim N(70, 5^2)$. Tính $P(65 \\le X \\le 80)$ (biết $\\Phi(1) \\approx 0.8413$, $\\Phi(2) \\approx 0.9772$).",
+      "solutionMarkdown": "**(a)** Trên $[0, 4]$, $4x - x^2 = x(4 - x) \\ge 0$ nên cần $k \\ge 0$. Điều kiện chuẩn hóa:\n$$1 = k \\int_0^4 (4x - x^2)\\,dx = k\\left[2x^2 - \\frac{x^3}{3}\\right]_0^4 = k\\left(32 - \\frac{64}{3}\\right) = \\frac{32}{3}k \\implies k = \\frac{3}{32}$$\nTính kỳ vọng:\n$$\\mu = \\frac{3}{32}\\int_0^4 (4x^2 - x^3)\\,dx = \\frac{3}{32}\\left[\\frac{4x^3}{3} - \\frac{x^4}{4}\\right]_0^4 = \\frac{3}{32}\\left(\\frac{256}{3} - 64\\right) = \\frac{3}{32}\\cdot\\frac{64}{3} = 2$$\n(Phù hợp với trục đối xứng $x = 2$ của parabol trên $[0, 4]$.)\n\n**(b)** Chuẩn hóa $Z = \\frac{X - 70}{5}$:\n- $x = 65 \\implies z_1 = \\frac{65 - 70}{5} = -1$.\n- $x = 80 \\implies z_2 = \\frac{80 - 70}{5} = 2$.\nSử dụng $\\Phi(-1) = 1 - \\Phi(1) \\approx 1 - 0.8413 = 0.1587$:\n$$P(65 \\le X \\le 80) = P(-1 \\le Z \\le 2) = \\Phi(2) - \\Phi(-1) \\approx 0.9772 - 0.1587 = 0.8185$$",
+      "rubric": [
+        {
+          "id": "q9-r1",
+          "criterion": "(a) Tìm đúng k = 3/32 và nêu điều kiện k ≥ 0",
+          "points": 0.5
+        },
+        {
+          "id": "q9-r2",
+          "criterion": "(a) Tính đúng kỳ vọng μ = 2",
+          "points": 0.5
+        },
+        {
+          "id": "q9-r3",
+          "criterion": "(b) Chuẩn hóa đúng z₁ = -1 và z₂ = 2",
+          "points": 0.5
+        },
+        {
+          "id": "q9-r4",
+          "criterion": "(b) Tính đúng P ≈ 0.8185 bằng Φ(2) - (1 - Φ(1))",
+          "points": 0.5
+        }
+      ]
+    }
+  ]
+}
