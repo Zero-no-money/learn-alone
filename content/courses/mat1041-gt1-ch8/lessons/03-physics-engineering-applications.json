@@ -39,8 +39,8 @@
               "badge": "w(x) = 42 - x",
               "interactiveSpec": {
                 "mode": "slider-states",
-                "label": "Độ sâu dải nước x =",
-                "unit": " m",
+                "label": "Độ sâu dải nước:",
+                "unit": "",
                 "defaultIndex": 1,
                 "states": [
                   {

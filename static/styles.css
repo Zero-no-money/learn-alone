@@ -12590,3 +12590,170 @@ body,
     padding: 10px 12px;
   }
 }
+
+
+/* ==========================================================================
+   V44: Light SVG Lab, Warning Contrast & Modal Dark-Mode Polish
+   ========================================================================== */
+
+:root .svg-subcard,
+html[data-theme="light"] .svg-subcard {
+  --svg-card-bg: #F8FAFC;
+  --svg-card-border: #E2E8F0;
+  --svg-grid: rgba(15, 23, 42, 0.08);
+  --svg-axis: #475569;
+  --svg-axis-arrow: #334155;
+  --svg-text: #0F172A;
+  --svg-text-muted: #475569;
+  --svg-origin: #0F172A;
+  --svg-u: #059669;
+  --svg-au: #2563EB;
+  --svg-v: #D97706;
+  --svg-av: #7C3AED;
+  --svg-plane-fill-a: rgba(5, 150, 105, 0.14);
+  --svg-plane-fill-b: rgba(37, 99, 235, 0.08);
+  --svg-plane-stroke: rgba(5, 150, 105, 0.55);
+  background: #F8FAFC;
+  background-image: none;
+  border-color: #E2E8F0;
+  color: #0F172A;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .svg-subcard {
+  --svg-card-bg: #111827;
+  --svg-card-border: rgba(255, 255, 255, 0.08);
+  --svg-grid: rgba(255, 255, 255, 0.07);
+  --svg-axis: rgba(255, 255, 255, 0.34);
+  --svg-axis-arrow: rgba(255, 255, 255, 0.55);
+  --svg-text: #F1F5F9;
+  --svg-text-muted: #94A3B8;
+  --svg-origin: #F1F5F9;
+  --svg-u: #10B981;
+  --svg-au: #3B82F6;
+  --svg-v: #F59E0B;
+  --svg-av: #818CF8;
+  --svg-plane-fill-a: rgba(16, 185, 129, 0.16);
+  --svg-plane-fill-b: rgba(59, 130, 246, 0.09);
+  --svg-plane-stroke: rgba(16, 185, 129, 0.55);
+  background: #111827;
+  background-image: none;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #F1F5F9;
+  box-shadow: none;
+}
+
+.svg-subcard .svg-subcard-title {
+  border-bottom-color: var(--border);
+  color: var(--text);
+}
+.svg-subcard .svg-subcard-title-row {
+  color: var(--text);
+}
+.svg-subcard .svg-subcard-badge {
+  background: var(--accent-soft);
+  border-color: rgba(37, 99, 235, 0.24);
+  color: var(--ink-primary);
+}
+.svg-subcard .eigen-slider-label {
+  color: var(--text-muted);
+}
+.svg-subcard .eigen-slider-label strong,
+.svg-subcard .schema-state-val {
+  color: var(--text);
+}
+.svg-subcard .eigen-slider-bound,
+.svg-subcard .schema-state-caption {
+  color: var(--text-dim);
+}
+.svg-subcard .eigen-lambda-slider {
+  background: var(--border-strong);
+  border: none;
+}
+.svg-subcard .eigen-lambda-slider::-webkit-slider-thumb {
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.svg-subcard .eigen-lambda-slider::-moz-range-thumb {
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.svg-subcard .svg-canvas svg line.svg-draw,
+.svg-subcard .svg-canvas svg .eigen-au-line,
+.svg-subcard .svg-canvas svg .eigen-au-head {
+  filter: none;
+}
+.svg-subcard .schema-state-btn,
+.svg-subcard .eigen-preset-btn {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+.svg-subcard .schema-state-btn.is-active,
+.svg-subcard .eigen-preset-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+/* Fix white-on-yellow <strong> inside Bẫy hay gặp */
+.block-warning .warning-body strong,
+.block-warning .warning-body b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Immediate dark theme painting on Settings & Modals while open */
+html[data-theme="dark"] .la-modal-dialog,
+html[data-theme="dark"] .la-settings-dialog,
+html[data-theme="dark"] .settings-dialog,
+html[data-theme="dark"] .new-modal-dialog,
+html[data-theme="dark"] .sp-dialog,
+html[data-theme="dark"] .cg-modal-card {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .la-settings-dialog .la-modal-head,
+html[data-theme="dark"] .la-modal-head {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .la-modal-title-wrap h2,
+html[data-theme="dark"] .settings-pane-title,
+html[data-theme="dark"] .settings-switch-info strong {
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .la-modal-sub,
+html[data-theme="dark"] .settings-pane-desc,
+html[data-theme="dark"] .settings-switch-info span {
+  color: #94A3B8;
+}
+html[data-theme="dark"] .settings-nav {
+  background: #0B0F17;
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .settings-nav-btn {
+  color: #94A3B8;
+}
+html[data-theme="dark"] .settings-nav-btn:hover,
+html[data-theme="dark"] .settings-nav-btn.is-active {
+  background: #161F30;
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .settings-switch-row {
+  background: #161F30;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .settings-theme-btn {
+  background: #161F30;
+  color: #94A3B8;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .settings-theme-btn.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
