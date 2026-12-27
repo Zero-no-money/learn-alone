@@ -24,7 +24,7 @@
           "id": "b23-def-laws",
           "type": "definition",
           "title": "Các Quy tắc Giới hạn và 5 Kỹ thuật Khử 0/0",
-          "markdown": "- **Quy tắc Đại số (khi $\\lim f = L$ và $\\lim g = M$ đều TỒN TẠI HỮU HẠN):**\n  + $\\lim(f \\pm g) = L \\pm M$, $\\qquad \\lim(c f) = c L$, $\\qquad \\lim(f \\cdot g) = L \\cdot M$.\n  + $\\lim \\frac{f}{g} = \\frac{L}{M}$ (với điều kiện $M \\ne 0$).\n  + $\\lim [f(x)]^n = L^n$ và $\\lim \\sqrt[n]{f(x)} = \\sqrt[n]{L}$ (nếu $n$ chẵn thì cần $L > 0$, hoặc $f(x) \\ge 0$ trong lân cận khi $L = 0$).\n- **Quy tắc thay thế trực tiếp:** Mọi đa thức và hàm phân thức (tại điểm mẫu khác $0$) đều thỏa $\\lim_{x \\to a} f(x) = f(a)$.\n- **Công thức tách đa thức hữu ích:**\n\n$$\\frac{x^n - 1}{x^m - 1} \\xrightarrow{x \\to 1} \\frac{n}{m}, \\qquad \\frac{\\sqrt[n]{1+x} - 1}{x} \\xrightarrow{x \\to 0} \\frac{1}{n}$$",
+          "markdown": "- **Quy tắc đại số** (khi $\\lim f = L, \\lim g = M$ **hữu hạn**):\n  + $\\lim(f \\pm g) = L \\pm M$, $\\lim(cf) = cL$, $\\lim(fg) = LM$, $\\lim\\frac{f}{g} = \\frac{L}{M}$ ($M \\ne 0$).\n  + $\\lim[f]^n = L^n$; $\\lim\\sqrt[n]{f} = \\sqrt[n]{L}$ ($n$ chẵn cần $L > 0$, hoặc $f \\ge 0$ quanh $a$ khi $L = 0$).\n- **Thay trực tiếp:** đa thức, phân thức (mẫu $\\ne 0$) thỏa $\\lim_{x \\to a} f(x) = f(a)$.\n- **Công thức tách nhanh:**\n\n$$\\frac{x^n - 1}{x^m - 1} \\xrightarrow{x \\to 1} \\frac{n}{m}, \\qquad \\frac{\\sqrt[n]{1+x} - 1}{x} \\xrightarrow{x \\to 0} \\frac{1}{n}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b23-algo-00",
           "type": "algorithm",
           "title": "Thuật toán 5 bước chọn phép khử dạng 0/0",
-          "markdown": "1. **Đa thức hoặc phân thức đơn thuần:** Chia sơ đồ Horner hoặc phân tích tử mẫu thành nhân tử $(x - a)$ để triệt tiêu.\n2. **Chứa hiệu hoặc tổng căn bậc hai ($\\sqrt{A} - \\sqrt{B}$):** Nhân tử và mẫu với lượng liên hợp $(\\sqrt{A} + \\sqrt{B})$ để biến thành $A - B$.\n3. **Chứa nhiều căn khác bậc (như $\\sqrt[3]{1+x}$ và $\\sqrt[5]{1+x}$):** Thêm bớt hằng số tại điểm giới hạn (ví dụ $(\\sqrt[3]{1+x} - 1) - (\\sqrt[5]{1+x} - 1)$) rồi tách từng phần, hoặc đặt $t = \\sqrt[k]{1+x}$ với $k = \\text{BCNN}$ các bậc căn.\n4. **Hiệu hai phân thức dạng $\\infty - \\infty$:** Quy đồng mẫu số chung trước để chuyển về $\\frac{0}{0}$ rồi mới rút gọn.",
+          "markdown": "1. **Đa thức / phân thức:** phân tích nhân tử $(x - a)$ (hoặc Horner) rồi rút gọn.\n2. **Hiệu/tổng căn bậc hai:** nhân liên hợp $\\sqrt{A} \\pm \\sqrt{B}$ để chuyển thành $A - B$.\n3. **Nhiều căn khác bậc:** thêm bớt hằng số (tách từng căn) hoặc đặt $t = \\sqrt[k]{\\dots}$ với $k = \\text{BCNN}$ các bậc căn.\n4. **Dạng $\\infty - \\infty$ (hiệu phân thức):** quy đồng về $0/0$ trước khi rút gọn.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b23-ex-mixed-roots",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Khử dạng $0/0$ kết hợp hai căn bậc khác nhau và hiệu phân thức\n\nTính hai giới hạn sau:\n1. $L_1 = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1 + x} - \\sqrt[5]{1 + x}}{x}$.\n2. $L_2 = \\lim_{x \\to 1} \\left(\\frac{3}{1 - \\sqrt{x}} - \\frac{2}{1 - \\sqrt[3]{x}}\\right)$.\n\n💡 **Gợi ý hướng đi:** Ở $L_1$, thêm bớt $1$ ở tử số để tận dụng hiệu lũy thừa $u^n - 1$; ở $L_2$, đặt $t = \\sqrt[6]{x} \\to 1$ để xóa sạch mọi căn thức!\n\n📝 **Lời giải chi tiết:**\n- **Tính $L_1$:** Thêm bớt $1$ rồi tách đôi:\n\n$$L_1 = \\lim_{x \\to 0} \\left(\\frac{\\sqrt[3]{1+x} - 1}{x} - \\frac{\\sqrt[5]{1+x} - 1}{x}\\right)$$\n\n  Với từng cụm, dùng $u^n - 1 = (u-1)(u^{n-1}+\\dots+1)$: khi $u = \\sqrt[3]{1+x} \\to 1$ thì $\\frac{u-1}{u^3-1} = \\frac{1}{u^2+u+1} \\to \\frac{1}{3}$; tương tự cụm thứ hai về $\\frac{1}{5}$. Vậy:\n\n$$L_1 = \\frac{1}{3} - \\frac{1}{5} = \\frac{2}{15}$$\n\n- **Tính $L_2$:** Đặt $t = \\sqrt[6]{x}$ (khi $x \\to 1$ thì $t \\to 1$), khi đó $\\sqrt{x} = t^3$ và $\\sqrt[3]{x} = t^2$:\n\n$$L_2 = \\lim_{t \\to 1} \\left(\\frac{3}{1 - t^3} - \\frac{2}{1 - t^2}\\right) = \\lim_{t \\to 1} \\frac{3(1+t) - 2(1+t+t^2)}{(1-t)(1+t+t^2)(1+t)}$$\n\n  Tử số bằng $-2t^2 + t + 1 = (1-t)(2t+1)$. Triệt tiêu $(1-t)$ còn:\n\n$$L_2 = \\lim_{t \\to 1} \\frac{2t + 1}{(1 + t + t^2)(1 + t)} = \\frac{3}{3 \\cdot 2} = \\frac{1}{2}$$",
+          "markdown": "Tính: (1) $L_1 = \\lim_{x \\to 0} \\frac{\\sqrt[3]{1+x} - \\sqrt[5]{1+x}}{x}$, (2) $L_2 = \\lim_{x \\to 1} \\left(\\frac{3}{1-\\sqrt{x}} - \\frac{2}{1-\\sqrt[3]{x}}\\right)$.\n\n📝 **Lời giải:**\n- **Ý 1:** Thêm bớt $1$ ở tử số để tách đôi:\n\n$$L_1 = \\lim_{x \\to 0} \\left(\\frac{\\sqrt[3]{1+x} - 1}{x} - \\frac{\\sqrt[5]{1+x} - 1}{x}\\right)$$\n\n  Dùng $\\frac{u-1}{u^n-1} = \\frac{1}{u^{n-1}+\\dots+1} \\xrightarrow{u \\to 1} \\frac{1}{n}$ cho hai cụm (với $n=3, 5$) ⇒ $L_1 = \\frac{1}{3} - \\frac{1}{5} = \\frac{2}{15}$.\n- **Ý 2:** Đặt $t = \\sqrt[6]{x} \\to 1$ ($\\sqrt{x}=t^3, \\sqrt[3]{x}=t^2$) để khử căn:\n\n$$L_2 = \\lim_{t \\to 1} \\left(\\frac{3}{1-t^3} - \\frac{2}{1-t^2}\\right) = \\lim_{t \\to 1} \\frac{3(1+t) - 2(1+t+t^2)}{(1-t)(1+t+t^2)(1+t)}$$\n\n  Tử bằng $-2t^2 + t + 1 = (1-t)(2t+1)$; triệt tiêu $(1-t)$ còn $\\lim_{t \\to 1} \\frac{2t+1}{(1+t+t^2)(1+t)} = \\frac{3}{3\\cdot 2} = \\frac{1}{2}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b23-pitfall-laws",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Tách $\\lim(f + g) = \\lim f + \\lim g$ khi một vế không tồn tại hoặc bằng $\\infty$:** Ví dụ $\\lim_{x \\to 0} \\left(\\frac{1}{x} - \\frac{1}{x}\\right) = 0$ vẫn tồn tại, nhưng tách thành $\\lim \\frac{1}{x} - \\lim \\frac{1}{x}$ là sai quy tắc vì từng thành phần không hữu hạn.\n- **Quên $f$ và $g$ bị cắt bớt nhân tử triệt tiêu làm sai hàm phần nguyên:** Với $\\lfloor x \\rfloor$, phải tách $x \\to n^-$ (ra $n-1$) và $x \\to n^+$ (ra $n$).",
+          "markdown": "- **Tách giới hạn khi thành phần vô hạn / không tồn tại:** $\\lim_{x \\to 0}(\\frac{1}{x} - \\frac{1}{x}) = 0$, nhưng tách thành $\\lim\\frac{1}{x} - \\lim\\frac{1}{x}$ là sai.\n- **Quên tách một phía với phần nguyên $\\lfloor x \\rfloor$:** tại $n \\in \\mathbb{Z}$, $x \\to n^-$ ra $n-1$ còn $x \\to n^+$ ra $n$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -121,7 +121,7 @@
           "id": "b23-thm-squeeze",
           "type": "theorem",
           "title": "Định lý Kẹp, Bảo toàn thứ tự và Hàm Đơn điệu bị chặn",
-          "markdown": "- **Tính chất Bảo toàn thứ tự:** Nếu $f(x) \\le g(x)$ quanh $a$ ($x \\ne a$) và hai giới hạn đều tồn tại thì $\\lim_{x \\to a} f(x) \\le \\lim_{x \\to a} g(x)$ (chú ý dấu $<$ chặt vẫn có thể biến thành $\\le$ khi qua giới hạn!).\n- **Nguyên lý Kẹp (Squeeze Theorem):** Nếu $g(x) \\le f(x) \\le h(x)$ trong một lân cận thủng quanh $a$ và:\n\n$$\\lim_{x \\to a} g(x) = \\lim_{x \\to a} h(x) = L \\implies \\lim_{x \\to a} f(x) = L$$\n\n- **Hệ quả tích (Vô cùng bé × Bị chặn):** Nếu $\\lim_{x \\to a} u(x) = 0$ và $|v(x)| \\le M$ quanh $a$ thì $\\lim_{x \\to a} [u(x) v(x)] = 0$.\n- **Định lý Hàm Đơn điệu bị chặn:** Nếu $f$ đơn điệu tăng (hoặc giảm) trên $(a, b)$ và bị chặn trên (hoặc bị chặn dưới) thì tồn tại giới hạn hữu hạn $\\lim_{x \\to b^-} f(x) = \\sup f$ (tương ứng $\\inf f$).",
+          "markdown": "- **Bảo toàn thứ tự:** $f \\le g$ quanh $a$ ($x \\ne a$) và hai giới hạn tồn tại ⇒ $\\lim f \\le \\lim g$ (dấu $<$ chặt có thể thành $\\le$).\n- **Nguyên lý Kẹp:** nếu $g(x) \\le f(x) \\le h(x)$ quanh $a$ và $\\lim_{x \\to a} g(x) = \\lim_{x \\to a} h(x) = L$ ⇒ $\\lim_{x \\to a} f(x) = L$.\n- **Hệ quả:** $\\lim u(x) = 0$ và $|v(x)| \\le M$ quanh $a$ ⇒ $\\lim[u(x)v(x)] = 0$.\n- **Đơn điệu bị chặn:** $f$ tăng (giảm) và bị chặn trên (dưới) trên $(a,b)$ ⇒ tồn tại $\\lim_{x \\to b^-} f(x) = \\sup f$ ($\\inf f$).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -129,7 +129,7 @@
           "id": "b23-algo-squeeze",
           "type": "algorithm",
           "title": "Thuật toán đánh giá bằng Nguyên lý Kẹp",
-          "markdown": "1. **Khoanh vùng biểu thức dao động bị chặn:** Tìm các thành phần như $\\sin(\\dots), \\cos(\\dots)$ luôn nằm trong $[-1, 1]$, hoặc $\\frac{1}{1 + x^2} \\in (0, 1]$.\n2. **Xây dựng bất đẳng thức kẹp đối xứng:** Nhân phần còn lại vào bất đẳng thức $-1 \\le \\sin(\\dots) \\le 1$ (hoặc lấy trị tuyệt đối $-|u(x)| \\le u(x)\\sin(\\dots) \\le |u(x)|$ nếu dấu của $u(x)$ thay đổi).\n3. **Chứng minh hai đầu cùng tiến về một số $L$:** Tính giới hạn hai hàm biên (thường về $0$) rồi suy ra giới hạn ở giữa bằng $L$.",
+          "markdown": "1. **Tìm phần dao động bị chặn:** như $\\sin(\\dots), \\cos(\\dots) \\in [-1, 1]$ hoặc $\\frac{1}{1+x^2} \\in (0, 1]$.\n2. **Lập kẹp đối xứng:** nhân phần còn lại vào bất đẳng thức (dùng $-|u(x)| \\le u(x)\\sin(\\dots) \\le |u(x)|$ nếu $u$ đổi dấu).\n3. **Chốt giới hạn:** hai hàm biên cùng tiến về $L$ ⇒ hàm giữa tiến về $L$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -137,7 +137,7 @@
           "id": "b23-ex-squeeze",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng Nguyên lý Kẹp cho hàm có tích vô hướng mũ dao động\n\nTính hai giới hạn sau:\n1. $\\lim_{x \\to 0^+} \\sqrt{x}\\, e^{\\sin(\\pi / x)}$.\n2. $\\lim_{x \\to 0} \\sqrt{x^3 + x^2} \\sin\\left(\\frac{\\pi}{x}\\right)$.\n\n💡 **Gợi ý hướng đi:** Chặn $\\sin(\\pi/x) \\in [-1, 1]$ trước; với hàm mũ $e^t$ đồng biến thì $e^{-1} \\le e^{\\sin(\\pi/x)} \\le e^1$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Với mọi $x > 0$, ta có $-1 \\le \\sin(\\pi/x) \\le 1 \\implies e^{-1} \\le e^{\\sin(\\pi/x)} \\le e$. Nhân cả ba vế với $\\sqrt{x} > 0$:\n\n$$e^{-1}\\sqrt{x} \\le \\sqrt{x}\\, e^{\\sin(\\pi/x)} \\le e\\sqrt{x}$$\n\n  Vì $\\lim_{x \\to 0^+} e^{-1}\\sqrt{x} = \\lim_{x \\to 0^+} e\\sqrt{x} = 0$, theo Nguyên lý Kẹp suy ra $\\lim_{x \\to 0^+} \\sqrt{x}\\, e^{\\sin(\\pi / x)} = 0$.\n- **Ý 2:** Với mọi $x \\ne 0$, $|\\sin(\\pi/x)| \\le 1$, suy ra:\n\n$$-\\sqrt{x^3 + x^2} \\le \\sqrt{x^3 + x^2} \\sin\\left(\\frac{\\pi}{x}\\right) \\le \\sqrt{x^3 + x^2}$$\n\n  Khi $x \\to 0$, hai hàm biên đều tiến về $\\sqrt{0 + 0} = 0$. Do đó theo Nguyên lý Kẹp, giới hạn đã cho bằng $0$.",
+          "markdown": "Tính: (1) $\\lim_{x \\to 0^+} \\sqrt{x}\\,e^{\\sin(\\pi/x)}$, (2) $\\lim_{x \\to 0} \\sqrt{x^3+x^2}\\sin\\left(\\frac{\\pi}{x}\\right)$.\n\n📝 **Lời giải:**\n- **Ý 1:** Từ $-1 \\le \\sin(\\pi/x) \\le 1$ và $e^t$ đồng biến ⇒ $e^{-1} \\le e^{\\sin(\\pi/x)} \\le e$. Nhân $\\sqrt{x} > 0$:\n\n$$e^{-1}\\sqrt{x} \\le \\sqrt{x}\\,e^{\\sin(\\pi/x)} \\le e\\sqrt{x}$$\n\n  Hai biên cùng $\\to 0$ khi $x \\to 0^+$ ⇒ giới hạn bằng $0$ (Nguyên lý Kẹp).\n- **Ý 2:** Vì $|\\sin(\\pi/x)| \\le 1$ ($x \\ne 0$):\n\n$$-\\sqrt{x^3+x^2} \\le \\sqrt{x^3+x^2}\\sin\\left(\\frac{\\pi}{x}\\right) \\le \\sqrt{x^3+x^2}$$\n\n  Hai biên cùng $\\to 0$ khi $x \\to 0$ ⇒ giới hạn bằng $0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -145,7 +145,7 @@
           "id": "b23-pitfall-squeeze",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Tách riêng $\\lim_{x \\to 0} x^2 \\sin(1/x) = \\lim x^2 \\cdot \\lim \\sin(1/x) = 0 \\cdot \\text{không tồn tại}$:** Tách tích khi một nhân tử không có giới hạn là **sai quy tắc đại số** — bắt buộc dùng Nguyên lý Kẹp!\n- **Nhầm tính bị chặn địa phương suy ra tồn tại giới hạn:** Hàm $f(x) = \\sin(1/x)$ bị chặn trong $[-1, 1]$ gần $0$, nhưng vẫn không có giới hạn tại $0$ vì thiếu tính đơn điệu.",
+          "markdown": "- **Tách tích khi một nhân tử không có giới hạn:** không viết $\\lim x^2\\sin(1/x) = \\lim x^2 \\cdot \\lim\\sin(1/x)$ — bắt buộc dùng Nguyên lý Kẹp.\n- **Bị chặn chưa đủ kết luận có giới hạn:** $\\sin(1/x)$ bị chặn trong $[-1,1]$ nhưng vẫn không có giới hạn tại $0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

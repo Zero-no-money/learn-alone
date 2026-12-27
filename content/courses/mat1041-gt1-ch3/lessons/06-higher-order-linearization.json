@@ -23,7 +23,7 @@
           "id": "b1-def-leibniz",
           "type": "theorem",
           "title": "Định nghĩa Đệ quy, 4 Mẫu Cấp n và Công thức Leibniz",
-          "markdown": "- **Định nghĩa đệ quy:** $f^{(0)}(x) = f(x)$, và với $n \\ge 1$, $f^{(n)}(x) = \\frac{d}{dx}\\big[f^{(n-1)}(x)\\big]$. Trong vật lý, với $s(t)$ là tọa độ: $s'(t) = v(t)$ (vận tốc), $s''(t) = a(t)$ (gia tốc), $s'''(t)$ là độ giật (jerk).\n- **4 công thức đạo hàm cấp $n$ thường dùng nhất:**\n  + $(e^{kx})^{(n)} = k^n e^{kx}$; $\\qquad (\\sin x)^{(n)} = \\sin\\left(x + \\frac{n\\pi}{2}\\right)$; $\\quad (\\cos x)^{(n)} = \\cos\\left(x + \\frac{n\\pi}{2}\\right)$\n  + $\\left(\\frac{1}{x}\\right)^{(n)} = \\frac{(-1)^n n!}{x^{n+1}}$; $\\qquad (\\ln x)^{(n)} = \\frac{(-1)^{n-1}(n-1)!}{x^n} \\quad (n \\ge 1)$\n- **Công thức Leibniz (đạo hàm cấp $n$ của tích $u \\cdot v$):**\n\n$$(uv)^{(n)} = \\sum_{k=0}^{n} \\binom{n}{k} u^{(k)} v^{(n-k)}$$\n\n<details><summary>Xem chứng minh Công thức Leibniz bằng quy nạp và nhận xét về đa thức bậc m</summary>\n\nVới $n = 1$, công thức cho $\\binom{1}{0}u v' + \\binom{1}{1}u' v = u v' + u' v$, đúng là quy tắc tích. Giả sử đúng tới cấp $n$, lấy đạo hàm lần nữa từng số hạng và gộp các số hạng chứa $u^{(j)}v^{(n+1-j)}$ dùng đồng nhất thức Pascal $\\binom{n}{j-1} + \\binom{n}{j} = \\binom{n+1}{j}$ thu ngay được công thức cấp $n + 1$.\nĐặc biệt, nếu $P(x)$ là đa thức bậc $m$, thì $P^{(k)}(x) = 0$ với mọi $k > m$, nên tổng Leibniz cắt ngắn chỉ còn $m + 1$ số hạng đầu!\n\n</details>",
+          "markdown": "- **Đệ quy:** $f^{(0)} = f$, $f^{(n)} = (f^{(n-1)})'$ (vật lý: $s'=v$, $s''=a$, $s'''$: jerk).\n- **4 mẫu cấp $n$:**\n  + $(e^{kx})^{(n)} = k^ne^{kx}$; $(\\sin x)^{(n)} = \\sin\\left(x+\\frac{n\\pi}{2}\\right)$; $(\\cos x)^{(n)} = \\cos\\left(x+\\frac{n\\pi}{2}\\right)$\n  + $\\left(\\frac{1}{x}\\right)^{(n)} = \\frac{(-1)^n n!}{x^{n+1}}$; $(\\ln x)^{(n)} = \\frac{(-1)^{n-1}(n-1)!}{x^n}$ ($n \\ge 1$)\n- **Công thức Leibniz:**\n\n$$(uv)^{(n)} = \\sum_{k=0}^n \\binom{n}{k} u^{(k)} v^{(n-k)}$$\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\nQuy nạp: $n=1$ đúng là quy tắc tích. Từ cấp $n$ sang $n+1$, đạo hàm từng số hạng rồi gộp theo đồng nhất thức Pascal $\\binom{n}{j-1}+\\binom{n}{j} = \\binom{n+1}{j}$.\nNếu $u$ là đa thức bậc $m$ thì $u^{(k)} = 0$ với $k > m$, tổng cắt gọn còn $m+1$ số hạng.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -31,7 +31,7 @@
           "id": "b1-algo-leibniz",
           "type": "algorithm",
           "title": "Thuật toán tính đạo hàm cấp cao của tích bằng Leibniz",
-          "markdown": "1. **Chọn biến đặt khôn ngoan:** Đặt **$u$ là thừa số đa thức bậc thấp** (như $x^2$, $x^8$...), và đặt **$v$ là thừa số dễ lấy đạo hàm cấp cao** ($e^{kx}$, $\\sin ax$, $\\ln x$).\n2. Tính riêng các đạo hàm $u^{(0)}, u^{(1)}, \\dots, u^{(m)}$ cho tới bậc cuối cùng khác $0$, và viết công thức $v^{(n-k)}$.\n3. Lắp vào tổng $\\sum_{k=0}^{m} \\binom{n}{k} u^{(k)} v^{(n-k)}$ và rút gọn thừa số chung (đặc biệt lưu ý trường hợp đặc biệt như $(x^8 \\ln x)^{(9)}$!).",
+          "markdown": "1. **Đặt $u$ là đa thức bậc thấp** ($x^2, x^8,\\dots$) để tổng tự cắt ngắn; đặt $v$ là hàm dễ lấy cấp cao ($e^{kx}, \\sin ax, \\ln x$).\n2. Tính $u^{(0)},\\dots,u^{(m)}$ và viết công thức $v^{(n-k)}$.\n3. Lắp vào tổng $\\sum_{k=0}^m \\binom{n}{k}u^{(k)}v^{(n-k)}$ rồi rút gọn.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -39,7 +39,7 @@
           "id": "b1-ex-leibniz",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng Công thức Leibniz và mẹo triệt tiêu đa thức bậc thấp\n\n1. Tính đạo hàm cấp $10$ của $y = x^2 e^{3x}$.\n2. Tính $\\frac{d^9}{dx^9}(x^8 \\ln x)$ ($x > 0$).\n\n💡 **Gợi ý hướng đi:** Ở (1) đặt $u = x^2$ nên tổng chỉ còn $k = 0, 1, 2$; ở (2) đặt $u = x^8, v = \\ln x$ trong công thức Leibniz để mọi đạo hàm bậc từ $9$ trở lên của $u$ triệt tiêu, rồi rút gọn tổng hệ số nhị thức.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Đặt $u = x^2$ ($u' = 2x, u'' = 2, u^{(k)} = 0$ với $k \\ge 3$) và $v = e^{3x}$ ($v^{(m)} = 3^m e^{3x}$). Áp dụng Leibniz cho $n = 10$:\n\n$$y^{(10)} = \\binom{10}{0} x^2 (3^{10}e^{3x}) + \\binom{10}{1}(2x)(3^9 e^{3x}) + \\binom{10}{2}(2)(3^8 e^{3x})$$\n\n  Đặt $3^8 e^{3x}$ làm nhân tử chung ($\\binom{10}{2} = 45$):\n\n$$y^{(10)} = 3^8 e^{3x}(9x^2 + 60x + 90)$$\n\n- **Ý 2:** Đặt $u = x^8$, $v = \\ln x$, áp dụng Leibniz với $n = 9$ (mọi $k \\ge 9$ có $u^{(k)} = 0$, nên $k$ chạy từ $0$ đến $8$ và $9 - k \\ge 1$):\n\n$$\\frac{d^9}{dx^9}(x^8\\ln x) = \\sum_{k=0}^{8} \\binom{9}{k} \\frac{8!}{(8-k)!} x^{8-k} \\cdot \\frac{(-1)^{8-k}(8-k)!}{x^{9-k}} = \\frac{8!}{x} \\sum_{k=0}^{8} \\binom{9}{k}(-1)^{8-k}$$\n\n  Nhờ khai triển nhị thức Newton $0 = (1 - 1)^9 = \\sum_{k=0}^{8}\\binom{9}{k}(-1)^{9-k} + \\binom{9}{9} = -\\sum_{k=0}^{8}\\binom{9}{k}(-1)^{8-k} + 1$, suy ra tổng $\\sum_{k=0}^8 \\binom{9}{k}(-1)^{8-k} = 1$, nên:\n\n$$\\frac{d^9}{dx^9}(x^8\\ln x) = \\frac{8!}{x} = \\frac{40320}{x}$$",
+          "markdown": "Tính: (1) $(x^2e^{3x})^{(10)}$, (2) $\\frac{d^9}{dx^9}(x^8\\ln x)$ ($x>0$).\n\n📝 **Lời giải:**\n- **Ý 1:** $u = x^2$ ($u'=2x, u''=2, u^{(k)}=0$ với $k\\ge 3$), $v = e^{3x}$ ($v^{(m)}=3^me^{3x}$):\n\n$$y^{(10)} = \\binom{10}{0}x^2(3^{10}e^{3x}) + \\binom{10}{1}(2x)(3^9e^{3x}) + \\binom{10}{2}(2)(3^8e^{3x}) = 3^8e^{3x}(9x^2+60x+90)$$\n\n- **Ý 2:** $u = x^8, v = \\ln x, n = 9$ (chỉ còn $k = 0,\\dots,8$):\n\n$$\\frac{d^9}{dx^9}(x^8\\ln x) = \\sum_{k=0}^8\\binom{9}{k}\\frac{8!}{(8-k)!}x^{8-k}\\cdot\\frac{(-1)^{8-k}(8-k)!}{x^{9-k}} = \\frac{8!}{x}\\sum_{k=0}^8\\binom{9}{k}(-1)^{8-k}$$\n\n  Từ $0 = (1-1)^9 = -\\sum_{k=0}^8\\binom{9}{k}(-1)^{8-k} + 1$, tổng bằng $1$ ⇒ đáp số $\\frac{8!}{x} = \\frac{40320}{x}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -47,7 +47,7 @@
           "id": "b1-pitfall-leibniz",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Nhầm công thức $(\\ln x)^{(n)}$ với $\\left(\\frac{1}{x}\\right)^{(n)}$:** $(1/x)' = -1/x^2$ có lũy thừa bậc $n+1$ và $(-1)^n n!$; còn $(\\ln x)^{(n)}$ là đạo hàm cấp $n-1$ của $1/x$ nên chỉ có $(n-1)!$, lũy thừa $x^n$ và dấu $(-1)^{n-1}$!\n- **Quên đặt $u$ là đa thức trong Leibniz:** Nếu đặt $u = e^{3x}, v = x^2$, tổng viết thành $11$ số hạng rất dễ nhầm thay vì đặt $u = x^2$ chỉ mất $3$ số hạng.",
+          "markdown": "- **Nhầm $(\\ln x)^{(n)}$ với $(1/x)^{(n)}$:** $(1/x)^{(n)}$ có $(-1)^n n!/x^{n+1}$; $(\\ln x)^{(n)}$ là cấp $n-1$ của $1/x$ nên là $(-1)^{n-1}(n-1)!/x^n$.\n- **Đặt ngược $u$ và $v$:** đặt $u = e^{3x}$ sinh 11 số hạng thay vì 3 số hạng khi đặt $u = x^2$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -120,7 +120,7 @@
           "id": "b2-def-lin",
           "type": "definition",
           "title": "Hàm Tuyến tính hóa L(x), Vi phân dy và Độ thay đổi thực Δy",
-          "markdown": "- **Tuyến tính hóa của $f$ tại $a$:** Chính là đường tiếp tuyến tại $(a, f(a))$ dùng để xấp xỉ $f(x)$ khi $x$ gần $a$:\n\n$$L(x) = f(a) + f'(a)(x - a), \\qquad f(x) \\approx L(x)$$\n\n- **Vi phân và Số gia thực (Differential vs. Increment):** Với biến độc lập $dx = \\Delta x$:\n  + **Vi phân $dy$ (di chuyển dọc đường tiếp tuyến):** $dy = f'(x)\\,dx$.\n  + **Số gia thực $\\Delta y$ (di chuyển dọc đồ thị đường cong):** $\\Delta y = f(x + \\Delta x) - f(x)$.\n  + Khi $\\Delta x$ nhỏ, $\\Delta y \\approx dy$, hay $f(a + dx) \\approx f(a) + f'(a)\\,dx$.\n- **Xấp xỉ góc nhỏ chuẩn (gần $x = 0$, đo bằng radian):** $\\sin x \\approx x$, $\\tan x \\approx x$, $e^x \\approx 1+x$, $\\ln(1+x) \\approx x$.",
+          "markdown": "- **Tuyến tính hóa tại $a$:** $L(x) = f(a) + f'(a)(x-a)$, dùng $f(x) \\approx L(x)$ khi $x$ gần $a$.\n- **Vi phân & số gia** ($dx = \\Delta x$): $dy = f'(x)\\,dx$ (trên tiếp tuyến), $\\Delta y = f(x+\\Delta x)-f(x)$ (trên đồ thị); khi $\\Delta x$ nhỏ, $\\Delta y \\approx dy$.\n- **Xấp xỉ gần $x=0$ (radian):** $\\sin x \\approx x$, $\\tan x \\approx x$, $e^x \\approx 1+x$, $\\ln(1+x) \\approx x$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -128,7 +128,7 @@
           "id": "b2-algo-lin",
           "type": "algorithm",
           "title": "Thuật toán xấp xỉ bằng vi phân & ước lượng sai số đo lường",
-          "markdown": "1. **Xấp xỉ một giá trị số (ví dụ $\\sqrt[4]{80.6}$ hay $\\sqrt{3.98}$):** Chọn hàm $f(x)$ và mốc đẹp $a$ lân cận sao cho tính nhẩm được $f(a), f'(a)$ (ví dụ $a = 81$ cho $\\sqrt[4]{80.6}$). Lập $L(x)$ hoặc dùng $f(a+dx) \\approx f(a) + f'(a)dx$.\n2. **Đánh giá lớn hơn (overestimate) hay nhỏ hơn (underestimate):** Xét dấu $f''(a)$: nếu $f'' < 0$ (lõm xuống) thì tiếp tuyến nằm **trên** đồ thị $\\implies$ xấp xỉ lớn hơn thật; nếu $f'' > 0$ (lõm lên) $\\implies$ xấp xỉ nhỏ hơn thật.\n3. **Ước lượng sai số đo lường (như thể tích $V$, cạnh huyền $c$):** Tính vi phân tối đa $|dQ| = |Q'(x)|\\,|dx|$; **sai số tương đối** là $\\left|\\frac{dQ}{Q}\\right|$ và nhân $100\\%$ để ra phần trăm sai số.",
+          "markdown": "1. **Xấp xỉ số:** chọn $f(x)$ và mốc đẹp $a$ lân cận (ví dụ $a=81$ cho $\\sqrt[4]{80.6}$) → tính $L(x)$ hoặc $f(a)+f'(a)dx$.\n2. **Thừa hay thiếu:** xét $f''(a)$ — nếu $f''<0$ (lõm xuống, tiếp tuyến ở trên) ⇒ **lớn hơn thật**; nếu $f''>0$ ⇒ **nhỏ hơn thật**.\n3. **Sai số đo:** $|dQ| = |Q'(x)|\\,|dx|$; sai số tương đối $|dQ/Q|$, nhân $100\\%$ ra phần trăm.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b2-ex-lin",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Xấp xỉ căn, so sánh $\\Delta y$ với $dy$ và ước lượng sai số lượng giác\n\n1. Tìm tuyến tính hóa của $f(x) = \\sqrt{x + 3}$ tại $a = 1$ để xấp xỉ $\\sqrt{3.98}$ và $\\sqrt{4.05}$, đồng thời cho biết ước lượng là thừa hay thiếu.\n2. Một tam giác vuông có cạnh góc vuông $20\\text{ cm}$ và góc đối diện đo là $30^\\circ$ với sai số $\\pm 1^\\circ$. Dùng vi phân ước lượng sai số cạnh huyền và phần trăm sai số.\n\n💡 **Gợi ý hướng đi:** Ở (1) so sánh tại $a=1$ tương ứng với $x = 0.98$ và $1.05$; ở (2) **bắt buộc đổi $\\pm 1^\\circ = \\pm\\frac{\\pi}{180}\\text{ rad}$** trước khi tính $dc = c'(\\theta)\\,d\\theta$!\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Ta có $f(1) = 2$, $f'(x) = \\frac{1}{2\\sqrt{x+3}} \\Rightarrow f'(1) = \\frac{1}{4}$.\n  Tuyến tính hóa: $L(x) = 2 + \\frac{1}{4}(x - 1) = \\frac{7}{4} + \\frac{x}{4}$.\n  + $\\sqrt{3.98} = f(0.98) \\approx L(0.98) = 1.995$.\n  + $\\sqrt{4.05} = f(1.05) \\approx L(1.05) = 2.0125$.\n  Vì $f''(x) = -\\frac{1}{4}(x+3)^{-3/2} < 0$, đồ thị lõm xuống và tiếp tuyến nằm phía trên đồ thị $\\implies$ cả hai xấp xỉ đều **lớn hơn giá trị thật (overestimate)**.\n- **Ý 2:** Gọi cạnh huyền là $c(\\theta) = \\frac{20}{\\sin\\theta} = 20\\csc\\theta$.\n  Tại $\\theta = 30^\\circ = \\frac{\\pi}{6}\\text{ rad}$: $c(\\pi/6) = \\frac{20}{1/2} = 40\\text{ cm}$, và $|d\\theta| = 1^\\circ = \\frac{\\pi}{180}\\text{ rad}$.\n  Đạo hàm: $c'(\\theta) = -20\\csc\\theta\\cot\\theta \\Rightarrow |dc| = 20\\csc(\\pi/6)\\cot(\\pi/6)\\,|d\\theta| = 20(2)(\\sqrt{3})\\cdot\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$.\n  **Phần trăm sai số:** $\\frac{|dc|}{c} \\times 100\\% = \\frac{2\\sqrt{3}\\pi / 9}{40} \\times 100\\% = \\frac{\\sqrt{3}\\pi}{180} \\times 100\\% \\approx 3.02\\%$.",
+          "markdown": "(1) Tuyến tính hóa $f(x)=\\sqrt{x+3}$ tại $a=1$ để xấp xỉ $\\sqrt{3.98}, \\sqrt{4.05}$ và xét thừa/thiếu.\n(2) Tam giác vuông có cạnh $20\\text{ cm}$ đối diện góc $30^\\circ \\pm 1^\\circ$. Ước lượng sai số và phần trăm sai số cạnh huyền.\n\n📝 **Lời giải:**\n- **Ý 1:** $f(1)=2$, $f'(1)=\\frac{1}{4}$ ⇒ $L(x) = 2 + \\frac{1}{4}(x-1)$.\n  + $\\sqrt{3.98} = f(0.98) \\approx L(0.98) = 1.995$; $\\sqrt{4.05} = f(1.05) \\approx L(1.05) = 2.0125$.\n  + Do $f''(x) = -\\frac{1}{4}(x+3)^{-3/2} < 0$ (lõm xuống) ⇒ cả hai **lớn hơn thật**.\n- **Ý 2:** $c(\\theta) = 20\\csc\\theta$; tại $\\theta = \\frac{\\pi}{6}$ có $c = 40\\text{ cm}$, $|d\\theta| = 1^\\circ = \\frac{\\pi}{180}\\text{ rad}$:\n\n$$|dc| = 20\\csc\\frac{\\pi}{6}\\cot\\frac{\\pi}{6}\\cdot\\frac{\\pi}{180} = 20(2)(\\sqrt{3})\\frac{\\pi}{180} = \\frac{2\\sqrt{3}\\pi}{9} \\approx 1.21\\text{ cm}$$\n\n  Phần trăm sai số: $\\frac{|dc|}{c}\\cdot 100\\% = \\frac{\\sqrt{3}\\pi}{180}\\cdot 100\\% \\approx 3.02\\%$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b2-pitfall-lin",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên đổi sai số góc $d\\theta$ từ Độ sang Radian:** Thay thẳng $d\\theta = \\pm 1$ thay vì $\\pm\\frac{\\pi}{180}$ sẽ làm sai số vọt lên gấp $57.3$ lần!\n- **Nhầm giá trị $x$ với $x+3$ khi thế vào $L(x)$:** Với $f(x) = \\sqrt{x+3}$, để xấp xỉ $\\sqrt{3.98}$ phải chọn $x = 0.98$ (chứ không phải $x = 3.98$!).",
+          "markdown": "- **Quên đổi $d\\theta$ sang radian:** thay $d\\theta = \\pm 1$ thay vì $\\pm\\frac{\\pi}{180}$ làm sai lệch gấp $57.3$ lần.\n- **Thế nhầm $x$ vào $L(x)$:** với $\\sqrt{x+3}$, xấp xỉ $\\sqrt{3.98}$ phải thế $x = 0.98$ (không phải $3.98$).",
           "sourceType": "slide",
           "slidePages": "internal"
         }

@@ -1,19 +1,28 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark" data-theme="dark" style="background:#0B0F17;color-scheme:dark">
+<html lang="vi" data-theme="light" style="background:#F8F9FB;color-scheme:light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Learn Alone</title>
   <style>
-    html, body, #app { background: #0B0F17; color: #F1F5F9; margin: 0; min-height: 100dvh; overflow-x: clip; }
-    .topbar, .lesson-topbar { height: 56px; }
+    html, body, #app { background: #F8F9FB; color: #111827; margin: 0; min-height: 100dvh; overflow-x: clip; }
+    .topbar, .lesson-topbar { height: 52px; }
   </style>
   <script>
     (function () {
       try {
         var r = document.documentElement;
-        r.dataset.theme = "dark";
-        r.classList.add("dark");
+        var t = localStorage.getItem("la_theme_v3") === "dark" ? "dark" : "light";
+        r.dataset.theme = t;
+        if (t === "dark") {
+          r.classList.add("dark");
+          r.style.background = "#0B0F17";
+          r.style.colorScheme = "dark";
+        } else {
+          r.classList.remove("dark");
+          r.style.background = "#F8F9FB";
+          r.style.colorScheme = "light";
+        }
         if (localStorage.getItem("la_effects_lock_v1") === "1") {
           r.classList.add("effects-locked");
         }
@@ -23,13 +32,13 @@
   <link rel="icon" type="image/svg+xml" href="./static/favicon.svg" />
   <link rel="apple-touch-icon" href="./static/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0B0F17" />
+  <meta name="theme-color" content="#F8F9FB" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css" />
-  <link rel="stylesheet" href="./static/styles.css?v=42" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github.min.css" />
+  <link rel="stylesheet" href="./static/styles.css?v=43" />
 </head>
 <body>
   <div class="reading-progress-track" aria-hidden="true">
@@ -90,39 +99,39 @@
   <script type="importmap">
   {
     "imports": {
-      "./static/js/api.js": "./static/js/api.js?v=42",
-      "./static/js/backup.js": "./static/js/backup.js?v=42",
-      "./static/js/concept_graph.js": "./static/js/concept_graph.js?v=42",
-      "./static/js/content_hydrator.js": "./static/js/content_hydrator.js?v=42",
-      "./static/js/dashboard.js": "./static/js/dashboard.js?v=42",
-      "./static/js/example_generators.js": "./static/js/example_generators.js?v=42",
-      "./static/js/exercises_view.js": "./static/js/exercises_view.js?v=42",
-      "./static/js/exam_view.js": "./static/js/exam_view.js?v=42",
-      "./static/js/extras.js": "./static/js/extras.js?v=42",
-      "./static/js/highlighter.js": "./static/js/highlighter.js?v=42",
-      "./static/js/icons.js": "./static/js/icons.js?v=42",
-      "./static/js/lesson_view.js": "./static/js/lesson_view.js?v=42",
-      "./static/js/main.js": "./static/js/main.js?v=42",
-      "./static/js/mistakes_view.js": "./static/js/mistakes_view.js?v=42",
-      "./static/js/motion_clock.js": "./static/js/motion_clock.js?v=42",
-      "./static/js/new_modal.js": "./static/js/new_modal.js?v=42",
-      "./static/js/renderer.js": "./static/js/renderer.js?v=42",
-      "./static/js/schema.js": "./static/js/schema.js?v=42",
-      "./static/js/scratchpad.js": "./static/js/scratchpad.js?v=42",
-      "./static/js/scrubbable.js": "./static/js/scrubbable.js?v=42",
-      "./static/js/search_palette.js": "./static/js/search_palette.js?v=42",
-      "./static/js/settings_modal.js": "./static/js/settings_modal.js?v=42",
-      "./static/js/srs.js": "./static/js/srs.js?v=42",
-      "./static/js/subjects.js": "./static/js/subjects.js?v=42",
-      "./static/js/subject_view.js": "./static/js/subject_view.js?v=42",
-      "./static/js/theory_panel.js": "./static/js/theory_panel.js?v=42",
-      "./static/js/ui_engine.js": "./static/js/ui_engine.js?v=42",
-      "./static/js/webgl_engine.js": "./static/js/webgl_engine.js?v=42"
+      "./static/js/api.js": "./static/js/api.js?v=43",
+      "./static/js/backup.js": "./static/js/backup.js?v=43",
+      "./static/js/concept_graph.js": "./static/js/concept_graph.js?v=43",
+      "./static/js/content_hydrator.js": "./static/js/content_hydrator.js?v=43",
+      "./static/js/dashboard.js": "./static/js/dashboard.js?v=43",
+      "./static/js/example_generators.js": "./static/js/example_generators.js?v=43",
+      "./static/js/exercises_view.js": "./static/js/exercises_view.js?v=43",
+      "./static/js/exam_view.js": "./static/js/exam_view.js?v=43",
+      "./static/js/extras.js": "./static/js/extras.js?v=43",
+      "./static/js/highlighter.js": "./static/js/highlighter.js?v=43",
+      "./static/js/icons.js": "./static/js/icons.js?v=43",
+      "./static/js/lesson_view.js": "./static/js/lesson_view.js?v=43",
+      "./static/js/main.js": "./static/js/main.js?v=43",
+      "./static/js/mistakes_view.js": "./static/js/mistakes_view.js?v=43",
+      "./static/js/motion_clock.js": "./static/js/motion_clock.js?v=43",
+      "./static/js/new_modal.js": "./static/js/new_modal.js?v=43",
+      "./static/js/renderer.js": "./static/js/renderer.js?v=43",
+      "./static/js/schema.js": "./static/js/schema.js?v=43",
+      "./static/js/scratchpad.js": "./static/js/scratchpad.js?v=43",
+      "./static/js/scrubbable.js": "./static/js/scrubbable.js?v=43",
+      "./static/js/search_palette.js": "./static/js/search_palette.js?v=43",
+      "./static/js/settings_modal.js": "./static/js/settings_modal.js?v=43",
+      "./static/js/srs.js": "./static/js/srs.js?v=43",
+      "./static/js/subjects.js": "./static/js/subjects.js?v=43",
+      "./static/js/subject_view.js": "./static/js/subject_view.js?v=43",
+      "./static/js/theory_panel.js": "./static/js/theory_panel.js?v=43",
+      "./static/js/ui_engine.js": "./static/js/ui_engine.js?v=43",
+      "./static/js/webgl_engine.js": "./static/js/webgl_engine.js?v=43"
     }
   }
   </script>
-  <script defer src="./content/manifest.js?v=42"></script>
-  <script type="module" src="./static/js/main.js?v=42"></script>
+  <script defer src="./content/manifest.js?v=43"></script>
+  <script type="module" src="./static/js/main.js?v=43"></script>
   <script>
     setTimeout(function () {
       if (window.__LEARN_ALONE_BOOTED__) return;

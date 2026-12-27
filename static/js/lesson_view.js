@@ -46,6 +46,11 @@ const MASTERY_META = {
   mastered: { label: "Thành thạo", short: "Thành thạo" },
 };
 
+function renderInlineMarkdown(md) {
+  const html = renderMarkdownHtml(md || "");
+  return html.replace(/^\s*<p>([\s\S]*)<\/p>\s*$/i, "$1");
+}
+
 function loadMasteryMap() {
   try {
     const raw = localStorage.getItem(MASTERY_STORAGE_KEY);
@@ -251,7 +256,7 @@ export async function renderLessonView(
                    data-sec-id="${escapeHtml(s.id)}"
                    data-lid="${escapeHtml(l.id)}"
                    href="#/course/${encodeURIComponent(courseId)}/lesson/${encodeURIComponent(l.id)}?section=${encodeURIComponent(s.id)}">
-                  <span class="sb-sublink-text">${escapeHtml(s.title)}</span>
+                  <span class="sb-sublink-text">${renderInlineMarkdown(s.title)}</span>
                 </a>
               </div>
             `;
@@ -301,14 +306,14 @@ export async function renderLessonView(
               .join(" · ");
 
             return `
-              <div class="content-block university_reference">
+              <div class="content-block university_reference block-collapsed">
                 <div class="block-meta">
                   <div class="block-meta-left">
-                    <span class="ref-cap-badge">${icon("graduationCap")} <span>Mở rộng chuẩn đại học</span></span>
+                    <span class="ref-cap-badge">${icon("graduationCap")} <span>Mở rộng</span></span>
                     ${refSummary ? `<span class="ref-source-summary">${escapeHtml(refSummary)}</span>` : ""}
                   </div>
-                  <button class="btn btn-ghost btn-xs btn-toggle-block" type="button" aria-expanded="true">
-                    <span>Thu gọn</span>
+                  <button class="btn btn-ghost btn-xs btn-toggle-block" type="button" aria-expanded="false">
+                    <span>Mở rộng</span>
                     ${icon("chevronDown")}
                   </button>
                 </div>
@@ -517,13 +522,13 @@ export async function renderLessonView(
                             <div class="srs-question md-body">${renderMarkdownHtml(ar.question || "")}</div>
                             ${ar.hint ? `<div class="srs-hint-box hidden md-body">${renderMarkdownHtml(ar.hint)}</div>` : ""}
                             <div class="srs-front-foot">
-                              <button type="button" class="btn btn-secondary btn-xs srs-flip-btn">🔄 Lật xem đáp án</button>
+                              <button type="button" class="btn btn-secondary btn-xs srs-flip-btn">${icon("refresh")} Lật xem đáp án</button>
                             </div>
                           </div>
                           <div class="srs-card-face srs-back">
                             <div class="srs-card-top">
                               <span class="srs-answer-kicker">Đáp án cốt lõi</span>
-                              <button type="button" class="btn btn-ghost btn-xs srs-flip-back-btn">↺ Mặt trước</button>
+                              <button type="button" class="btn btn-ghost btn-xs srs-flip-back-btn">Mặt trước</button>
                             </div>
                             <div class="srs-answer md-body">${renderMarkdownHtml(answerMd)}</div>
                             <div class="srs-rate-prompt">Bạn nhớ kiến thức này ở mức nào?</div>
@@ -549,7 +554,7 @@ export async function renderLessonView(
             <div class="section-header">
               <button type="button" class="section-collapse-btn" data-sec-toggle="${escapeHtml(sec.id)}" aria-expanded="true" title="Thu gọn / mở rộng mục này">
                 ${icon("chevronDown")}
-                <h2>${escapeHtml(sec.title)}</h2>
+                <h2>${renderInlineMarkdown(sec.title)}</h2>
               </button>
               <button type="button" class="complete-btn ${isDone ? "is-done" : ""}" data-sec-id="${escapeHtml(sec.id)}" aria-pressed="${isDone}">
                 <span class="complete-icon-ring">${icon("check")}</span>
@@ -591,7 +596,6 @@ export async function renderLessonView(
         ? `<section class="comparison-card" aria-label="${escapeHtml(cleanLessonTitle(compTable.title) || "Bảng đối chiếu nhanh")}">
             <div class="comparison-header">
               <div class="comparison-title">${icon("layers")} <span>${escapeHtml(cleanLessonTitle(compTable.title) || "Bảng đối chiếu nhanh")}</span></div>
-              <span class="comparison-badge">Đối chiếu nhanh</span>
             </div>
             <div class="comparison-table-wrap">
               <table class="comparison-table">
@@ -1233,7 +1237,7 @@ export async function renderLessonView(
       meta?.addEventListener("click", (e) => {
         if (e.target.closest("a")) return;
         const collapsed = blk.classList.toggle("block-collapsed");
-        if (labelSpan) labelSpan.textContent = collapsed ? "Mở xem chi tiết" : "Thu gọn";
+        if (labelSpan) labelSpan.textContent = collapsed ? "Mở rộng" : "Thu gọn";
         btn?.setAttribute("aria-expanded", String(!collapsed));
       });
     });

@@ -24,7 +24,7 @@
           "id": "b1-def-log",
           "type": "theorem",
           "title": "Công thức Đạo hàm Logarit & Quy tắc Logarit hóa",
-          "markdown": "- **Đạo hàm Logarit cơ bản và hàm hợp ($u = u(x)$):**\n\n$$\\frac{d}{dx}\\ln|x| = \\frac{1}{x} \\quad (x \\ne 0), \\qquad \\frac{d}{dx}\\ln u = \\frac{u'}{u}$$\n\n$$\\frac{d}{dx}(\\log_a x) = \\frac{1}{x\\ln a}, \\qquad \\frac{d}{dx}(\\log_a u) = \\frac{u'}{u\\ln a} \\quad (a > 0, a \\ne 1)$$\n\n- **Kỹ thuật Logarit hóa hai vế cho $y = [u(x)]^{v(x)} > 0$:** Lấy $\\ln$ để hạ số mũ rồi đạo hàm hàm ẩn theo $x$:\n\n$$\\ln y = v\\ln u \\implies \\frac{y'}{y} = v'\\ln u + v\\frac{u'}{u} \\implies y' = u^v\\left(v'\\ln u + v\\frac{u'}{u}\\right)$$\n\n<details><summary>Xem chứng minh (ln|x|)' = 1/x và (log_a x)' = 1/(x ln a)</summary>\n\n1. Với $x > 0$: đặt $y = \\ln x \\Leftrightarrow e^y = x$. Theo định lý hàm ngược, $y' = \\frac{1}{(e^y)'} = \\frac{1}{e^y} = \\frac{1}{x}$. Với $x < 0$: $\\ln|x| = \\ln(-x)$, dây chuyền cho $\\frac{1}{-x}(-1) = \\frac{1}{x}$.\n2. Với $\\log_a x$: dùng công thức đổi cơ số $\\log_a x = \\frac{\\ln x}{\\ln a}$ cho ngay $(\\log_a x)' = \\frac{1}{x\\ln a}$.\n\n</details>",
+          "markdown": "- **Đạo hàm logarit** ($a > 0, a \\ne 1$):\n\n$$(\\ln|x|)' = \\frac{1}{x}, \\quad (\\ln u)' = \\frac{u'}{u}, \\quad (\\log_a x)' = \\frac{1}{x\\ln a}, \\quad (\\log_a u)' = \\frac{u'}{u\\ln a}$$\n\n- **Logarit hóa** cho $y = u^v > 0$: $\\ln y = v\\ln u \\implies \\frac{y'}{y} = v'\\ln u + v\\frac{u'}{u} \\implies y' = u^v\\left(v'\\ln u + v\\frac{u'}{u}\\right)$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. $x>0$: $y=\\ln x \\iff e^y=x \\implies y' = 1/e^y = 1/x$. $x<0$: $(\\ln(-x))' = \\frac{-1}{-x} = \\frac{1}{x}$.\n2. $\\log_a x = \\frac{\\ln x}{\\ln a} \\implies (\\log_a x)' = \\frac{1}{x\\ln a}$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b1-algo-logdiff",
           "type": "algorithm",
           "title": "Thuật toán 4 bước Đạo hàm Logarit hóa",
-          "markdown": "1. **Lấy $\\ln$ hai vế** của $y = f(x)$ (nếu $f(x)$ có thể âm hoặc đổi dấu tại tích/thương phức tạp, viết $|y| = |f(x)|$).\n2. **Dùng luật logarit tách gọn vế phải** TRƯỚC khi đạo hàm: $\\ln(AB) = \\ln A + \\ln B$, $\\ln(A/B) = \\ln A - \\ln B$, $\\ln(A^r) = r\\ln A$.\n3. **Đạo hàm hai vế theo $x$:** vế trái luôn ra $\\frac{y'}{y}$, vế phải chỉ là tổng các $\\frac{u'}{u}$ đơn giản.\n4. **Nhân $y$ sang vế phải** và thay $y$ bằng biểu thức $f(x)$ ban đầu (không để lại chữ $y$ ở đáp án cuối).",
+          "markdown": "1. Lấy $\\ln$ hai vế (viết $\\ln|y| = \\ln|f(x)|$ nếu $f$ có thể âm).\n2. Tách tích/thương/lũy thừa bằng luật logarit **trước** khi đạo hàm.\n3. Đạo hàm theo $x$: vế trái luôn là $y'/y$, vế phải là tổng các $u'/u$.\n4. Nhân $y$ sang vế phải và thay lại biểu thức $f(x)$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-logdiff",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Kết hợp luật logarit rút gọn và logarit hóa hàm mũ $x^y = y^x$ / $x^x$\n\n1. Tính đạo hàm của $g(t) = \\ln\\left(\\frac{t(t^2+1)^4}{\\sqrt[3]{2t-1}}\\right)$.\n2. Tìm $y'$ nếu $y = x^x$ ($x > 0$) và nếu $x^y = y^x$ ($x, y > 0$).\n\n💡 **Gợi ý hướng đi:** Ở (1) tuyệt đối KHÔNG dùng quy tắc thương bên trong $\\frac{u'}{u}$; tách ngay $\\ln$ thành tổng/hiệu 3 số hạng! Ở (2) lấy $\\ln$ hai vế trước rồi mới đạo hàm theo $x$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Khai triển bằng các luật logarit trước khi đạo hàm:\n\n$$g(t) = \\ln t + 4\\ln(t^2 + 1) - \\frac{1}{3}\\ln(2t - 1) \\implies g'(t) = \\frac{1}{t} + \\frac{8t}{t^2 + 1} - \\frac{2}{3(2t - 1)}$$\n\n- **Ý 2:**\n  + Với $y = x^x$: $\\ln y = x\\ln x \\Rightarrow \\frac{y'}{y} = \\ln x + 1 \\Rightarrow y' = x^x(\\ln x + 1)$.\n  + Với phương trình ẩn $x^y = y^x$: lấy $\\ln$ hai vế được $y\\ln x = x\\ln y$. Đạo hàm hai vế theo $x$:\n\n$$y'\\ln x + \\frac{y}{x} = \\ln y + \\frac{x}{y}y' \\implies y'\\left(\\ln x - \\frac{x}{y}\\right) = \\ln y - \\frac{y}{x} \\implies y' = \\frac{y(x\\ln y - y)}{x(y\\ln x - x)}$$",
+          "markdown": "(1) Tính $g'(t)$ với $g(t) = \\ln\\left(\\frac{t(t^2+1)^4}{\\sqrt[3]{2t-1}}\\right)$.\n(2) Tìm $y'$ với $y = x^x$ ($x>0$) và với $x^y = y^x$ ($x,y>0$).\n\n📝 **Lời giải:**\n- **Ý 1:** Tách $\\ln$ trước: $g(t) = \\ln t + 4\\ln(t^2+1) - \\frac{1}{3}\\ln(2t-1)$ ⇒\n\n$$g'(t) = \\frac{1}{t} + \\frac{8t}{t^2+1} - \\frac{2}{3(2t-1)}$$\n\n- **Ý 2:** $y = x^x \\implies \\ln y = x\\ln x \\implies \\frac{y'}{y} = \\ln x + 1 \\implies y' = x^x(\\ln x + 1)$.\n  Với $x^y = y^x$: $y\\ln x = x\\ln y \\implies y'\\ln x + \\frac{y}{x} = \\ln y + \\frac{x}{y}y' \\implies y' = \\frac{y(x\\ln y - y)}{x(y\\ln x - x)}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b1-pitfall-log",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Nhầm $(x^x)' = x \\cdot x^{x-1}$ hoặc $x^x \\ln x$:** Cả cơ số lẫn số mũ đều chứa biến $x$, không thể dùng quy tắc lũy thừa hay quy tắc hàm mũ; thiếu bất kỳ số hạng nào trong $(\\ln x + 1)x^x$ đều sai.\n- **Đạo hàm thẳng $\\frac{u'}{u}$ cho phân thức cồng kềnh mà không tách $\\ln$:** Vừa dễ nhầm dấu vừa dài gấp năm lần so với tách thành $\\ln A + \\ln B - \\ln C$.\n- **Quên nhân $\\ln b$ ở mẫu của $(\\log_b u)'$:** Khác với $(\\ln u)' = u'/u$, cơ số $b \\ne e$ bắt buộc có thêm $\\ln b$ dưới mẫu!",
+          "markdown": "- **Nhầm $(x^x)' = x\\cdot x^{x-1}$ hoặc $x^x\\ln x$:** cả cơ số lẫn mũ đều có $x$, thiếu số hạng nào cũng sai.\n- **Không tách $\\ln$ trước khi đạo hàm:** vừa dài vừa dễ nhầm dấu.\n- **Quên $\\ln b$ ở mẫu** của $(\\log_b u)'$ khi $b \\ne e$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -120,7 +120,7 @@
           "id": "b2-thm-e-real",
           "type": "theorem",
           "title": "Mở rộng Số mũ thực & Hai giới hạn đặc trưng của số e",
-          "markdown": "- **Quy tắc Lũy thừa tổng quát cho mọi số mũ thực $n \\in \\mathbb{R}$ ($x > 0$):**\n\n$$\\frac{d}{dx}(x^n) = n x^{n-1} \\qquad (\\text{chứng minh nhanh qua } x^n = e^{n\\ln x})$$\n\n- **Biểu diễn số $e$ và $e^x$ qua giới hạn:**\n\n$$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = \\lim_{h \\to 0} (1 + h)^{1/h}, \\qquad e^x = \\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n \\quad (\\forall x \\in \\mathbb{R})$$\n\n<details><summary>Xem chứng minh lim(1+x/n)^n = e^x từ đạo hàm của ln x</summary>\n\n1. Xét đạo hàm của $f(t) = \\ln t$ tại $t = 1$: $f'(1) = \\frac{1}{1} = 1$. Theo định nghĩa đạo hàm:\n\n$$\\lim_{h \\to 0} \\frac{\\ln(1+h) - \\ln 1}{h} = \\lim_{h \\to 0} \\frac{\\ln(1+h)}{h} = 1$$\n\n2. Với $x \\ne 0$ cố định, đặt $h = \\frac{x}{n}$. Khi $n \\to \\infty$ thì $h \\to 0$, do đó:\n\n$$\\ln\\left(1 + \\frac{x}{n}\\right)^n = n\\ln\\left(1 + \\frac{x}{n}\\right) = x \\cdot \\frac{\\ln(1 + x/n)}{x/n} \\xrightarrow{n \\to \\infty} x \\cdot 1 = x$$\n\n3. Vì hàm $e^u$ liên tục, suy ra $\\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n = e^x$. Trường hợp $x = 0$ hiển nhiên đúng ($1^n = 1 = e^0$).\n\n</details>",
+          "markdown": "- **Lũy thừa số mũ thực** ($n \\in \\mathbb{R}, x > 0$): $(x^n)' = nx^{n-1}$ (suy từ $x^n = e^{n\\ln x}$).\n- **Giới hạn số $e$ và $e^x$:**\n\n$$e = \\lim_{n \\to \\infty}\\left(1+\\frac{1}{n}\\right)^n = \\lim_{h \\to 0}(1+h)^{1/h}, \\qquad e^x = \\lim_{n \\to \\infty}\\left(1+\\frac{x}{n}\\right)^n$$\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. Với $f(t)=\\ln t$: $\\lim_{h \\to 0}\\frac{\\ln(1+h)}{h} = f'(1) = 1$.\n2. Với $x \\ne 0$, đặt $h = x/n \\to 0$: $\\ln\\left(1+\\frac{x}{n}\\right)^n = x\\cdot\\frac{\\ln(1+x/n)}{x/n} \\to x$.\n3. Do $e^u$ liên tục, $\\lim_{n \\to \\infty}\\left(1+\\frac{x}{n}\\right)^n = e^x$ (đúng cả khi $x=0$).\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -128,7 +128,7 @@
           "id": "b2-algo-e",
           "type": "algorithm",
           "title": "Thuật toán xử lý hàm lũy thừa vô tỷ và giới hạn dạng số e",
-          "markdown": "1. Nếu gặp lũy thừa hằng số vô tỷ ở số mũ (ví dụ $x^{\\sqrt{2}}$, $x^\\pi$ với $x > 0$): áp dụng thẳng công thức $nx^{n-1}$.\n2. Nếu cả biến và số mũ vô tỷ hoán vị ($x^e$ vs $e^x$ vs $\\pi^x$): kiểm tra kỹ biến nằm ở **cơ số** hay ở **số mũ** trước khi chọn công thức.\n3. Với bài chứng minh giới hạn cơ bản $\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1$ bằng định nghĩa đạo hàm: nhận diện $\\frac{\\ln(1+x) - \\ln 1}{x} = (\\ln t)'|_{t=1}$.",
+          "markdown": "1. Mũ hằng vô tỷ ($x^{\\sqrt{2}}, x^\\pi$, $x>0$): dùng thẳng $nx^{n-1}$.\n2. Phân biệt vị trí biến: $x^e$ (lũy thừa) ≠ $e^x$ (mũ) ≠ $\\pi^\\pi$ (hằng số).\n3. Chứng minh $\\lim_{x \\to 0}\\frac{\\ln(1+x)}{x} = 1$: nhận diện đúng định nghĩa $(\\ln t)'|_{t=1}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b2-ex-e",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Phân biệt 4 loại hàm lũy thừa / mũ và giới hạn định nghĩa đạo hàm\n\n1. Tính đạo hàm các hàm sau: $f_1(x) = x^\\pi$, $f_2(x) = \\pi^x$, $f_3(x) = \\pi^\\pi$, $f_4(x) = x^x$ ($x > 0$).\n2. Chứng minh $\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = 1$ chỉ dùng định nghĩa đạo hàm, từ đó suy ra $\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^n = e^3$.\n\n💡 **Gợi ý hướng đi:** Phân biệt rõ vai trò hằng số hay biến ở cơ số và số mũ trong 4 hàm của ý (1); ý (2) đặt $f(t) = \\ln t$ tại $t = 1$.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:**\n  + $f_1'(x) = \\pi x^{\\pi - 1}$ (lũy thừa hằng số thực).\n  + $f_2'(x) = \\pi^x \\ln\\pi$ (hàm mũ cơ số hằng $\\pi$).\n  + $f_3'(x) = 0$ (hằng số thuần túy).\n  + $f_4'(x) = x^x(\\ln x + 1)$ (logarit hóa hai vế vì cả hai đều chứa biến $x$).\n- **Ý 2:** Xét $f(t) = \\ln t$ khả vi tại $t = 1$ với $f'(1) = 1$:\n\n$$\\lim_{x \\to 0} \\frac{\\ln(1+x)}{x} = \\lim_{x \\to 0} \\frac{\\ln(1+x) - \\ln 1}{(1+x) - 1} = f'(1) = 1$$\n\n  Do đó với $h = \\frac{3}{n} \\to 0$ khi $n \\to \\infty$: $\\ln\\left(1 + \\frac{3}{n}\\right)^n = 3 \\cdot \\frac{\\ln(1+3/n)}{3/n} \\to 3$, suy ra $\\lim_{n \\to \\infty}\\left(1 + \\frac{3}{n}\\right)^n = e^3$.",
+          "markdown": "(1) Tính đạo hàm: $f_1(x)=x^\\pi$, $f_2(x)=\\pi^x$, $f_3(x)=\\pi^\\pi$, $f_4(x)=x^x$ ($x>0$).\n(2) Chứng minh $\\lim_{x \\to 0}\\frac{\\ln(1+x)}{x}=1$ từ định nghĩa đạo hàm, suy ra $\\lim_{n \\to \\infty}(1+\\frac{3}{n})^n = e^3$.\n\n📝 **Lời giải:**\n- **Ý 1:** $f_1' = \\pi x^{\\pi-1}$ (lũy thừa); $f_2' = \\pi^x\\ln\\pi$ (hàm mũ); $f_3' = 0$ (hằng số); $f_4' = x^x(\\ln x + 1)$ (logarit hóa).\n- **Ý 2:** Với $f(t)=\\ln t$, $\\lim_{x \\to 0}\\frac{\\ln(1+x)-\\ln 1}{x} = f'(1) = 1$.\n  Suy ra $\\ln\\left(1+\\frac{3}{n}\\right)^n = 3\\cdot\\frac{\\ln(1+3/n)}{3/n} \\to 3 \\implies \\lim_{n \\to \\infty}\\left(1+\\frac{3}{n}\\right)^n = e^3$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b2-pitfall-e",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Nhầm $(\\pi^\\pi)' = \\pi\\cdot\\pi^{\\pi-1}$:** Cả cơ số và số mũ đều là hằng số nên đạo hàm bằng $0$.\n- **Lặp logic (circular reasoning) khi chứng minh $\\lim \\frac{\\ln(1+x)}{x} = 1$:** Không được dùng L'Hospital nếu chưa chứng minh xong công thức đạo hàm này!",
+          "markdown": "- **Nhầm $(\\pi^\\pi)' = \\pi\\cdot\\pi^{\\pi-1}$:** đây là hằng số nên đạo hàm bằng $0$.\n- **Lập luận vòng tròn:** không dùng L'Hospital để chứng minh $\\lim\\frac{\\ln(1+x)}{x}=1$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

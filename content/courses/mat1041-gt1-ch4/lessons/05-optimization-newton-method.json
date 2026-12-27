@@ -24,7 +24,7 @@
           "id": "b1-def-opt",
           "type": "theorem",
           "title": "Nguyên tắc khử biến & Tiêu chuẩn cực trị tuyệt đối bậc nhất",
-          "markdown": "- **Mô hình tổng quát:** Mọi bài toán tối ưu hóa thực tế gồm một **Hàm mục tiêu** $Q$ (diện tích, thể tích, chi phí, quãng đường...) và một hoặc nhiều **Phương trình ràng buộc** (chu vi cố định, thể tích cho trước, định lý Pythagore...).\n- **Tiêu chuẩn đạo hàm bậc nhất cho cực trị tuyệt đối (khi miền là khoảng mở $(a, b)$ hoặc $(0, +\\infty)$):** Giả sử $c$ là điểm tới hạn duy nhất của hàm liên tục $f$ trên khoảng $I$:\n  + Nếu $f'(x) > 0$ với mọi $x < c$ và $f'(x) < 0$ với mọi $x > c$, thì $f(c)$ là **GTLN tuyệt đối** trên toàn khoảng $I$.\n  + Nếu $f'(x) < 0$ với mọi $x < c$ và $f'(x) > 0$ với mọi $x > c$, thì $f(c)$ là **GTNN tuyệt đối** trên toàn khoảng $I$.",
+          "markdown": "- **Mô hình:** **Hàm mục tiêu** $Q$ + **ràng buộc** (chu vi, thể tích, Pythagore) → khử về hàm 1 biến.\n- **Tiêu chuẩn bậc 1 toàn cục** ($c$ là điểm tới hạn duy nhất của $f$ liên tục trên khoảng mở $I$):\n  + $f' > 0$ ($x < c$) và $f' < 0$ ($x > c$) ⇒ **GTLN tuyệt đối** tại $c$.\n  + $f' < 0$ ($x < c$) và $f' > 0$ ($x > c$) ⇒ **GTNN tuyệt đối** tại $c$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b1-algo-opt",
           "type": "algorithm",
           "title": "Thuật toán 6 bước giải bài toán Tối ưu hóa",
-          "markdown": "1. **Đọc & Vẽ hình:** Đặt tên biến rõ ràng (kèm đơn vị) cho đại lượng cần tối ưu $Q$ và các kích thước liên quan.\n2. **Viết biểu thức $Q$:** Biểu diễn đại lượng cần cực đại/cực tiểu theo các biến đã đặt.\n3. **Khử biến bằng ràng buộc:** Dùng điều kiện cố định của đề bài biểu diễn các biến phụ theo $1$ biến độc lập $x$, thu được $Q = f(x)$.\n4. **Xác định miền hợp lệ của $x$:** Từ các điều kiện hình học ($x > 0$, cạnh dương...).\n5. **Tìm điểm tới hạn:** Giải $f'(x) = 0$ trong miền hợp lệ.\n6. **Chứng minh cực trị tuyệt đối & Trả lời đúng câu hỏi đề:** Dùng Phương pháp khoảng đóng (nếu miền $[a, b]$) hoặc Tiêu chuẩn bậc 1 tuyệt đối / dấu $f''$ (nếu miền mở) để khẳng định Max/Min, rồi tính đại lượng đề hỏi.",
+          "markdown": "1. Vẽ hình, đặt biến (kèm đơn vị) và viết hàm mục tiêu $Q$.\n2. Dùng ràng buộc khử biến phụ → $Q = f(x)$ và xác định miền hợp lệ.\n3. Giải $f'(x) = 0$ (và điểm $f'$ không tồn tại) trong miền.\n4. **Chứng minh cực trị tuyệt đối** (khoảng đóng / bậc 1 toàn cục / dấu $f''$) → trả lời đúng đại lượng đề hỏi.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-opt",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Tối ưu hình trụ có thể tích cố định\n\nMột lon hình trụ tròn xoay đóng kín hai nắp cần chứa thể tích cố định $V = 1\\text{ lít} = 1000\\text{ cm}^3$. Tìm bán kính $r$ và chiều cao $h$ để tổng diện tích kim loại làm vỏ là nhỏ nhất.\n\n💡 **Gợi ý hướng đi:** Viết tổng diện tích $S = 2\\pi r^2 + 2\\pi rh$, dùng $V = \\pi r^2 h$ để rút $h = \\frac{V}{\\pi r^2}$ thế vào $S$.\n\n📝 **Lời giải chi tiết:**\n- Gọi bán kính đáy là $r > 0$ và chiều cao là $h > 0$. Thể tích cố định cho ràng buộc $\\pi r^2 h = V \\Rightarrow h = \\frac{V}{\\pi r^2}$.\n- Hàm mục tiêu diện tích toàn phần theo $r \\in (0, +\\infty)$:\n\n$$S(r) = 2\\pi r^2 + 2\\pi r \\left(\\frac{V}{\\pi r^2}\\right) = 2\\pi r^2 + \\frac{2V}{r}$$\n\n- Tìm điểm tới hạn:\n\n$$S'(r) = 4\\pi r - \\frac{2V}{r^2} = 0 \\iff 4\\pi r^3 = 2V \\iff r = \\sqrt[3]{\\frac{V}{2\\pi}} = \\sqrt[3]{\\frac{500}{\\pi}} \\approx 5.419\\text{ cm}$$\n\n- Chứng minh GTNN tuyệt đối: Với $r \\in (0, r_0)$ thì $S'(r) < 0$, và với $r \\in (r_0, +\\infty)$ thì $S'(r) > 0$ (hoặc $S''(r) = 4\\pi + \\frac{4V}{r^3} > 0$ với mọi $r > 0$). Do đó $S(r_0)$ là GTNN tuyệt đối.\n- Suy ra chiều cao tương ứng: $h = \\frac{V}{\\pi r^2} = \\frac{2\\pi r^3}{\\pi r^2} = 2r \\approx 10.839\\text{ cm}$ (chiều cao bằng đường kính đáy).",
+          "markdown": "Lon trụ đóng kín hai nắp có thể tích $V = 1000\\text{ cm}^3$. Tìm $r, h$ để diện tích vỏ nhỏ nhất.\n\n- Ràng buộc: $\\pi r^2 h = V \\implies h = \\frac{V}{\\pi r^2}$. Hàm mục tiêu ($r > 0$):\n\n$$S(r) = 2\\pi r^2 + 2\\pi r\\left(\\frac{V}{\\pi r^2}\\right) = 2\\pi r^2 + \\frac{2V}{r}$$\n\n- Giải $S'(r) = 4\\pi r - \\frac{2V}{r^2} = 0 \\iff r = \\sqrt[3]{\\frac{V}{2\\pi}} = \\sqrt[3]{\\frac{500}{\\pi}} \\approx 5.419\\text{ cm}$.\n- $S''(r) = 4\\pi + \\frac{4V}{r^3} > 0$ ∀$r > 0$ ⇒ GTNN tuyệt đối. Suy ra $h = \\frac{V}{\\pi r^2} = 2r \\approx 10.839\\text{ cm}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b1-pitfall-opt",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên chứng minh nghiệm vừa tìm thực sự là Max/Min toàn cục:** Chỉ dừng ở bước giải $f'(x) = 0$ mà không kiểm tra dấu $f'(x)$ hay $f''(x)$ sẽ mất điểm phần khẳng định cực trị.\n- **Nhầm lẫn số nắp hoặc cạnh không rào:** Lon mở nắp chỉ có $1$ đáy ($\\pi r^2$) thay vì $2$ đáy ($2\\pi r^2$); rào sát bờ sông không rào cạnh giáp sông.\n- **Giải nhầm căn bậc ba thành căn bậc hai:** Trong bài lon trụ, $4\\pi r - \\frac{2V}{r^2} = 0$ dẫn tới $r^3 = \\frac{V}{2\\pi}$ nên $r = \\sqrt[3]{\\frac{V}{2\\pi}}$ (căn bậc ba!).",
+          "markdown": "- **Quên chứng minh Max/Min toàn cục** sau khi giải $f'(x) = 0$.\n- **Nhầm số nắp/cạnh:** Lon mở nắp chỉ $1$ đáy ($\\pi r^2$); rào ven sông không rào cạnh giáp nước.\n- **Lấy nhầm căn bậc hai** thay vì căn bậc ba ở $r^3 = \\frac{V}{2\\pi}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -120,7 +120,7 @@
           "id": "b2-def-newton",
           "type": "definition",
           "title": "Công thức truy hồi Newton",
-          "markdown": "- **Ý tưởng hình học:** Thay đường cong $y = f(x)$ bằng **tiếp tuyến** tại $(x_n, f(x_n))$, rồi lấy hoành độ giao điểm của tiếp tuyến này với trục hoành làm xấp xỉ tốt hơn $x_{n+1}$ cho nghiệm của $f(x) = 0$.\n- **Công thức lặp Newton:** Nếu $f'(x_n) \\ne 0$, thì:\n\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$\n\n<details><summary>Xem cách suy ra công thức từ phương trình tiếp tuyến</summary>\n\nPhương trình tiếp tuyến của đồ thị $y = f(x)$ tại điểm $(x_n, f(x_n))$ là:\n\n$$y - f(x_n) = f'(x_n)(x - x_n)$$\n\nCho đường thẳng này cắt trục hoành ($y = 0$, $x = x_{n+1}$) ta có $-f(x_n) = f'(x_n)(x_{n+1} - x_n)$. Chia hai vế cho $f'(x_n) \\ne 0$ thu được $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$.\n\n</details>",
+          "markdown": "- **Ý tưởng:** Lấy hoành độ giao điểm tiếp tuyến tại $(x_n, f(x_n))$ với trục hoành làm xấp xỉ $x_{n+1}$ ($f'(x_n) \\ne 0$):\n\n$$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$$\n\n<details><summary>Xem dẫn xuất từ tiếp tuyến</summary>\n\nTiếp tuyến $y - f(x_n) = f'(x_n)(x - x_n)$ cắt $y = 0$ tại $x = x_{n+1} \\implies x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -128,7 +128,7 @@
           "id": "b2-algo-newton",
           "type": "algorithm",
           "title": "Thuật toán thực hiện k bước lặp Newton",
-          "markdown": "1. **Đưa về dạng chuẩn $f(x) = 0$:** Chuyển toàn bộ vế phải sang vế trái (ví dụ $x^5 = x^2 + 1 \\Rightarrow f(x) = x^5 - x^2 - 1 = 0$).\n2. **Tính đúng $f'(x)$** (kiểm tra kỹ từng dấu hạng tử) và chọn hoặc nhận giá trị khởi đầu $x_1$.\n3. **Tính từng bước $x_2, x_3, \\dots$:** Ở mỗi bước, giữ ít nhất $6$ chữ số thập phân (hoặc phân số chính xác) cho giá trị trung gian để tránh sai số làm tròn tích lũy.\n4. **Dừng thuật toán:** Dừng khi đạt đủ số bước đề yêu cầu (ví dụ tìm $x_3$) hoặc khi $|x_{n+1} - x_n|$ nhỏ hơn sai số quy định (như $10^{-4}$ hoặc $10^{-6}$).",
+          "markdown": "1. Đưa phương trình về $f(x) = 0$ và tính đúng $f'(x)$.\n2. Khởi tạo $x_1$, lặp $x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$ (giữ phân số hoặc $\\ge 6$ chữ số thập phân).\n3. Dừng khi đủ bước yêu cầu hoặc $|x_{n+1} - x_n| < \\varepsilon$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b2-ex-newton",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Thực hiện 2 lần lặp tìm xấp xỉ $x_3$ chính xác 4 chữ số thập phân\n\nSử dụng Phương pháp Newton với $x_1 = -1$ để tìm $x_3$ cho phương trình $2x^3 - 3x^2 + 2 = 0$.\n\n💡 **Gợi ý hướng đi:** Giữ giá trị phân số ở $x_2$ để thay vào $x_3$ chính xác tuyệt đối, rồi mới chia ra số thập phân cuối cùng.\n\n📝 **Lời giải chi tiết:**\n- Đặt $f(x) = 2x^3 - 3x^2 + 2 \\Rightarrow f'(x) = 6x^2 - 6x$.\n- **Từ $x_1 = -1$ tính $x_2$:**\n  + $f(-1) = 2(-1) - 3(1) + 2 = -3$; $f'(-1) = 6(1) - 6(-1) = 12$.\n\n$$x_2 = -1 - \\frac{-3}{12} = -1 + \\frac{1}{4} = -\\frac{3}{4} = -0.75$$\n\n- **Từ $x_2 = -3/4$ tính $x_3$:**\n  + $f(-3/4) = 2\\left(-\\frac{27}{64}\\right) - 3\\left(\\frac{9}{16}\\right) + 2 = -\\frac{17}{32} = -0.53125$.\n  + $f'(-3/4) = 6\\left(\\frac{9}{16}\\right) - 6\\left(-\\frac{3}{4}\\right) = \\frac{63}{8} = 7.875$.\n\n$$x_3 = -\\frac{3}{4} - \\frac{-17/32}{63/8} = -\\frac{3}{4} + \\frac{17}{252} = -\\frac{43}{63} \\approx -0.6825$$",
+          "markdown": "Tìm $x_3$ cho $2x^3 - 3x^2 + 2 = 0$ với $x_1 = -1$.\n\n- $f(x) = 2x^3 - 3x^2 + 2$, $f'(x) = 6x^2 - 6x$.\n- $x_1 = -1$: $f(-1) = -3$, $f'(-1) = 12 \\implies x_2 = -1 - \\frac{-3}{12} = -\\frac{3}{4} = -0.75$.\n- $x_2 = -\\frac{3}{4}$: $f(-\\frac{3}{4}) = -\\frac{17}{32}$, $f'(-\\frac{3}{4}) = \\frac{63}{8}$:\n\n$$x_3 = -\\frac{3}{4} - \\frac{-17/32}{63/8} = -\\frac{3}{4} + \\frac{17}{252} = -\\frac{43}{63} \\approx -0.6825$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b2-pitfall-newton",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên đạo hàm cả hạng tử tự do hay hạng tử $-x$:** Với $f(x) = \\cos x - x$, đạo hàm đúng là $f'(x) = -\\sin x - 1$ (rất dễ gõ nhầm mất số $-1$).\n- **Làm tròn quá sớm ở $x_2$:** Làm tròn $x_2$ còn $2$ chữ số rồi mới tính $x_3$ làm sai lệch chữ số thứ $3, 4$ của $x_3$.\n- **Chọn $x_1$ tại hoặc gần nơi $f'(x_1) \\approx 0$:** Tiếp tuyến nằm ngang khiến $x_2$ bắn ra rất xa hoặc phương pháp phân kỳ/dao động chu kỳ $2$.",
+          "markdown": "- **Quên đạo hàm hạng tử $-x$** (vd. $(\\cos x - x)' = -\\sin x - 1$).\n- **Làm tròn $x_2$ quá sớm** gây lệch chữ số cuối.\n- **Chọn $x_1$ gần cực trị** ($f'(x_1) \\approx 0$) làm phân kỳ/dao động.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

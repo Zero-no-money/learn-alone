@@ -80,7 +80,7 @@ function buildHeroHtml(courses, subjects) {
   const srsBannerHtml = srs.totalTracked > 0
     ? srs.dueCount > 0 && srs.firstDue
       ? `<a class="srs-due-banner is-due" href="#/course/${encodeURIComponent(srs.firstDue.courseId)}/lesson/${encodeURIComponent(srs.firstDue.lessonId)}?section=${encodeURIComponent(srs.firstDue.sectionId || "")}">
-           <span>🧠 <strong>${srs.dueCount} thẻ ghi nhớ</strong> cần ôn hôm nay</span>
+           <span>${icon("sparkles")} <strong>${srs.dueCount} thẻ ghi nhớ</strong> cần ôn hôm nay</span>
            <span aria-hidden="true">→</span>
          </a>`
       : `<div class="srs-due-banner is-clear">✓ Đã ôn xong toàn bộ thẻ hôm nay (${srs.totalTracked} thẻ)</div>`
@@ -103,7 +103,7 @@ function buildHeroHtml(courses, subjects) {
             ${sectionPillHtml}
             <span class="hero-progress"><span class="hero-progress-fill" style="width:${pct}%"></span></span>
             <span class="hero-foot">
-              <span>${done}/${total} mục · ${pct}%${srs.dueCount > 0 ? `<span class="hero-srs-chip">🧠 ${srs.dueCount} thẻ cần ôn</span>` : ""}</span>
+              <span>${done}/${total} mục · ${pct}%${srs.dueCount > 0 ? `<span class="hero-srs-chip">${srs.dueCount} thẻ cần ôn</span>` : ""}</span>
               <a class="hero-cta" href="${href}">${cta} →</a>
             </span>
           </div>
@@ -137,7 +137,7 @@ function buildHeroHtml(courses, subjects) {
               })
               .join("")}
           </div>
-          <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi 👏" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi!" : "Mở một bài để bắt đầu chuỗi"}</span>
+          <span class="streak-note">${streak.studiedToday ? "Hôm nay bạn đã học rồi" : streak.current ? "Học 1 bài hôm nay để giữ chuỗi." : "Mở một bài để bắt đầu chuỗi."}</span>
           ${srsBannerHtml}
         </div>
 

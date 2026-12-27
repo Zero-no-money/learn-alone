@@ -25,7 +25,7 @@
           "id": "b1-def-mono-conc",
           "type": "definition",
           "title": "Quy tắc dấu đạo hàm bậc nhất và bậc hai",
-          "markdown": "- **Tính đơn điệu (suy từ Lagrange):** Trên một khoảng, nếu $f'(x) > 0$ thì $f$ **đồng biến** (đồ thị đi lên); nếu $f'(x) < 0$ thì $f$ **nghịch biến** (đồ thị đi xuống).\n- **Quy ước độ cong theo dấu $f''(x)$:**\n  + **Lõm lên — hàm lồi ($f''(x) > 0$):** Đường cong uốn ngửa lên như chữ $\\cup$, đồ thị nằm **phía trên** các tiếp tuyến.\n  + **Lõm xuống — hàm lõm ($f''(x) < 0$):** Đường cong uốn úp xuống như chữ $\\cap$, đồ thị nằm **phía dưới** các tiếp tuyến.\n- **Điểm uốn (Inflection point):** Điểm $(c, f(c))$ nơi hàm $f$ liên tục và **tính lồi-lõm đổi chiều** (tức $f''(x)$ **đổi dấu** qua $x = c$).\n- **Hai tiêu chuẩn phân loại cực trị tại điểm tới hạn $c$:**\n  + **Bậc 1:** $f'$ đổi từ $(+) \\to (-)$ là cực đại; từ $(-) \\to (+)$ là cực tiểu; không đổi dấu thì không có cực trị.\n  + **Bậc 2:** Khi $f'(c) = 0$ và $f''$ liên tục gần $c$: $f''(c) > 0 \\Rightarrow$ **cực tiểu**; $f''(c) < 0 \\Rightarrow$ **cực đại**; $f''(c) = 0 \\Rightarrow$ **chưa kết luận được** (phải quay lại bậc 1).",
+          "markdown": "- **Đơn điệu:** $f' > 0$ → đồng biến (đi lên); $f' < 0$ → nghịch biến (đi xuống).\n- **Độ cong theo $f''$:**\n  + **Lõm lên ($f'' > 0$, hàm lồi):** Hình $\\cup$, đồ thị nằm **trên** tiếp tuyến.\n  + **Lõm xuống ($f'' < 0$, hàm lõm):** Hình $\\cap$, đồ thị nằm **dưới** tiếp tuyến.\n- **Điểm uốn:** $(c, f(c))$ nơi $f$ liên tục và **$f''$ đổi dấu** qua $c$.\n- **Phân loại cực trị tại $c$:**\n  + **Bậc 1:** $f'$ đổi $(+) \\to (-)$ → cực đại; $(-) \\to (+)$ → cực tiểu.\n  + **Bậc 2** ($f'(c)=0$): $f''(c) > 0$ → cực tiểu; $f''(c) < 0$ → cực đại; $f''(c) = 0$ → quay lại bậc 1.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -33,7 +33,7 @@
           "id": "b1-algo-conc",
           "type": "algorithm",
           "title": "Thuật toán khảo sát cực trị và điểm uốn",
-          "markdown": "1. Tìm tập xác định $D_f$; tính $f'(x)$, tìm tất cả nghiệm $f'(x) = 0$ và điểm $f'$ không xác định thuộc $D_f$.\n2. Lập bảng xét dấu $f'(x)$ để suy khoảng đơn điệu và cực trị địa phương (ưu tiên Tiêu chuẩn bậc 1 khi có điểm không khả vi hoặc khi $f''(c) = 0$).\n3. Tính $f''(x)$, tìm các điểm $f''(x) = 0$ hoặc $f''(x)$ không tồn tại nhưng thuộc $D_f$.\n4. Lập bảng xét dấu $f''(x)$: chỉ những điểm $c \\in D_f$ nơi $f$ liên tục và **$f''$ thực sự đổi dấu** mới tạo thành điểm uốn $(c, f(c))$.",
+          "markdown": "1. Tìm $D_f$; tính $f'(x)$, liệt kê nghiệm $f' = 0$ và điểm $f'$ không xác định thuộc $D_f$.\n2. Xét dấu $f'(x)$ → đơn điệu & cực trị (dùng bậc 1 khi có điểm không khả vi hoặc $f''(c)=0$).\n3. Tính $f''(x)$, liệt kê điểm $f'' = 0$ hoặc không tồn tại thuộc $D_f$.\n4. Xét dấu $f''(x)$ → chỉ điểm liên tục và **$f''$ đổi dấu** mới là điểm uốn.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -41,7 +41,7 @@
           "id": "b1-ex-conc",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Điểm tới hạn không khả vi và điểm dừng bậc cao\n\nTìm các khoảng đơn điệu, cực trị địa phương, khoảng lồi/lõm và điểm uốn của $f(x) = x^{2/3}(x - 3)$.\n\n💡 **Gợi ý hướng đi:** Viết $f(x) = x^{5/3} - 3x^{2/3}$ để tính $f'$ và $f''$ nhanh gọn bằng quy tắc lũy thừa.\n\n📝 **Lời giải chi tiết:**\n- Miền xác định $D_f = \\mathbb{R}$. Khai triển $f(x) = x^{5/3} - 3x^{2/3}$.\n- Đạo hàm bậc nhất:\n\n$$f'(x) = \\frac{5}{3}x^{2/3} - 2x^{-1/3} = \\frac{5x - 6}{3x^{1/3}}$$\n\n  Điểm tới hạn gồm $x = 0$ ($f'$ không tồn tại) và $x = \\frac{6}{5}$ ($f' = 0$).\n  Xét dấu $f'(x)$: trên $(-\\infty, 0)$ mang dấu $(+)$; trên $(0, 6/5)$ mang dấu $(-)$; trên $(6/5, +\\infty)$ mang dấu $(+)$.\n  Suy ra hàm đồng biến trên $(-\\infty, 0)$ và $(6/5, +\\infty)$; nghịch biến trên $(0, 6/5)$.\n  + **Cực đại địa phương:** $f(0) = 0$ tại $x = 0$.\n  + **Cực tiểu địa phương:** $f(6/5) = -\\frac{9}{5}\\left(\\frac{6}{5}\\right)^{2/3}$ tại $x = \\frac{6}{5}$.\n- Đạo hàm bậc hai:\n\n$$f''(x) = \\frac{10}{9}x^{-1/3} + \\frac{2}{3}x^{-4/3} = \\frac{10x + 6}{9x^{4/3}}$$\n\n  Mẫu $x^{4/3} > 0$ với mọi $x \\ne 0$, nên dấu của $f''$ chỉ phụ thuộc $10x + 6$.\n  $f''(x) < 0$ khi $x < -\\frac{3}{5}$ (lõm xuống / hàm lõm); $f''(x) > 0$ khi $x \\in (-3/5, 0) \\cup (0, +\\infty)$ (lõm lên / hàm lồi).\n  Qua $x = 0$, $f''$ đều mang dấu $(+)$ nên $x = 0$ **không** phải điểm uốn; điểm uốn duy nhất là $\\left(-\\frac{3}{5}, f\\!\\left(-\\frac{3}{5}\\right)\\right)$.",
+          "markdown": "Khảo sát đơn điệu, cực trị, lồi/lõm và điểm uốn của $f(x) = x^{2/3}(x - 3) = x^{5/3} - 3x^{2/3}$.\n\n- $D_f = \\mathbb{R}$. Đạo hàm bậc nhất:\n\n$$f'(x) = \\frac{5}{3}x^{2/3} - 2x^{-1/3} = \\frac{5x - 6}{3x^{1/3}}$$\n\n  Điểm tới hạn: $x = 0$ ($f'$ không tồn tại), $x = \\frac{6}{5}$ ($f' = 0$). Dấu $f'$: $(+)$ trên $(-\\infty, 0)$, $(-)$ trên $(0, 6/5)$, $(+)$ trên $(6/5, +\\infty)$.\n  → **Cực đại:** $f(0) = 0$; **Cực tiểu:** $f(6/5) = -\\frac{9}{5}\\left(\\frac{6}{5}\\right)^{2/3}$.\n- Đạo hàm bậc hai:\n\n$$f''(x) = \\frac{10}{9}x^{-1/3} + \\frac{2}{3}x^{-4/3} = \\frac{10x + 6}{9x^{4/3}}$$\n\n  Vì $x^{4/3} > 0$ (∀$x \\ne 0$): $f'' < 0$ khi $x < -\\frac{3}{5}$ (lõm xuống); $f'' > 0$ trên $(-\\frac{3}{5}, 0) \\cup (0, +\\infty)$ (lõm lên).\n  → Qua $x = 0$, $f''$ không đổi dấu; **điểm uốn duy nhất:** $\\left(-\\frac{3}{5}, f(-\\frac{3}{5})\\right)$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -49,7 +49,7 @@
           "id": "b1-pitfall-conc",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Thấy $f''(c) = 0$ vội kết luận điểm uốn:** Với $f(x) = x^4$, $f''(0) = 0$ nhưng $f''(x) = 12x^2 \\ge 0$ không đổi dấu qua $0$ → đây là cực tiểu, **không** phải điểm uốn.\n- **Nhầm thuật ngữ lồi/lõm giữa hai trường phái:** Luôn ghi kèm dấu cụ thể: **\"lõm lên ($f'' > 0$, hàm lồi)\"** hay **\"lõm xuống ($f'' < 0$, hàm lõm)\"** để bài thi UET rõ nghĩa tuyệt đối.",
+          "markdown": "- **Vội kết luận điểm uốn khi $f''(c) = 0$:** $f(x) = x^4$ có $f''(0)=0$ nhưng $12x^2 \\ge 0$ (không đổi dấu).\n- **Nhầm tên gọi lồi/lõm:** Luôn ghi kèm dấu: **lõm lên ($f'' > 0$)** / **lõm xuống ($f'' < 0$)**.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -129,7 +129,7 @@
           "id": "b2-def-asym",
           "type": "definition",
           "title": "Định nghĩa ba loại tiệm cận",
-          "markdown": "- **Tiệm cận đứng (VA):** Đường $x = a$ nếu ít nhất một giới hạn một phía $\\lim_{x \\to a^+} f(x)$ hoặc $\\lim_{x \\to a^-} f(x)$ bằng $+\\infty$ hoặc $-\\infty$.\n- **Tiệm cận ngang (HA):** Đường $y = L$ nếu $\\lim_{x \\to +\\infty} f(x) = L$ hoặc $\\lim_{x \\to -\\infty} f(x) = L$.\n- **Tiệm cận xiên (Slant Asymptote):** Đường $y = mx + b$ ($m \\ne 0$) nếu:\n\n$$\\lim_{x \\to +\\infty} [f(x) - (mx + b)] = 0 \\quad \\text{hoặc} \\quad \\lim_{x \\to -\\infty} [f(x) - (mx + b)] = 0$$\n\n  Trong đó công thức tổng quát là $m = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}$ và $b = \\lim_{x \\to \\pm\\infty} [f(x) - mx]$.",
+          "markdown": "- **TCĐ:** $x = a$ khi $\\lim_{x \\to a^+} f$ hoặc $\\lim_{x \\to a^-} f = \\pm\\infty$.\n- **TCN:** $y = L$ khi $\\lim_{x \\to +\\infty} f = L$ hoặc $\\lim_{x \\to -\\infty} f = L$.\n- **TCX:** $y = mx + b$ ($m \\ne 0$) khi $\\lim_{x \\to \\pm\\infty} [f(x) - (mx + b)] = 0$, với $m = \\lim \\frac{f(x)}{x}$ và $b = \\lim [f(x) - mx]$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -137,7 +137,7 @@
           "id": "b2-algo-sketch",
           "type": "algorithm",
           "title": "Thuật toán 7 bước Khảo sát và Vẽ đồ thị chuẩn",
-          "markdown": "1. **Tập xác định** $D_f$ và xét tính đối xứng ($f(-x) = f(x)$ chẵn, $f(-x) = -f(x)$ lẻ, tuần hoàn $T$).\n2. **Giao điểm hai trục:** Giao $Oy$ tại $(0, f(0))$; giao $Ox$ giải $f(x) = 0$ (nếu dễ giải).\n3. **Tiệm cận:** Kiểm tra các điểm gián đoạn biên làm mẫu bằng $0$ để tìm TCĐ; tính $\\lim_{x \\to \\pm\\infty}$ để tìm TCN hoặc chia đa thức / dùng công thức $(m, b)$ tìm TCX.\n4. **Đạo hàm $f'(x)$:** Tìm khoảng đồng biến, nghịch biến và cực trị địa phương.\n5. **Đạo hàm $f''(x)$:** Tìm khoảng lõm lên ($f'' > 0$), lõm xuống ($f'' < 0$) và điểm uốn.\n6. **Lập bảng biến thiên** hợp nhất cả $f', f'', f$ kèm các đường tiệm cận đứng.\n7. **Phác thảo đồ thị** đi qua giao điểm, cực trị, điểm uốn và bám sát tiệm cận.",
+          "markdown": "1. **Miền xác định** $D_f$ và tính chẵn/lẻ/tuần hoàn.\n2. **Giao trục:** $(0, f(0))$ và nghiệm $f(x) = 0$.\n3. **Tiệm cận:** Xét gián đoạn (TCĐ) và $\\lim_{x\\to\\pm\\infty}$ (TCN / TCX).\n4. **Dấu $f'$ & $f''$:** Đơn điệu, cực trị, lõm lên/xuống, điểm uốn.\n5. **Bảng biến thiên & vẽ:** Nối điểm đặc trưng và bám sát tiệm cận.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -145,7 +145,7 @@
           "id": "b2-ex-sketch",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Phân thức có tiệm cận đứng và tiệm cận xiên\n\nTìm mọi tiệm cận, khoảng đơn điệu và cực trị địa phương của $f(x) = \\frac{x^2 - 24}{x - 5}$.\n\n💡 **Gợi ý hướng đi:** Thực hiện chia đa thức $x^2 - 24$ cho $x - 5$ trước khi làm mọi bước khác; vừa lộ tiệm cận xiên vừa tính đạo hàm siêu nhanh.\n\n📝 **Lời giải chi tiết:**\n- Miền xác định $D_f = \\mathbb{R} \\setminus \\{5\\}$. Chia đa thức theo $x - 5$:\n\n$$f(x) = \\frac{(x^2 - 25) + 1}{x - 5} = x + 5 + \\frac{1}{x - 5}$$\n\n- **Tiệm cận:**\n  + Khi $x \\to 5^\\pm$, $\\frac{1}{x-5} \\to \\pm\\infty \\Rightarrow x = 5$ là **tiệm cận đứng**.\n  + Vì $\\lim_{x \\to \\pm\\infty} [f(x) - (x + 5)] = \\lim_{x \\to \\pm\\infty} \\frac{1}{x - 5} = 0$, đường thẳng $y = x + 5$ là **tiệm cận xiên** ở cả hai phía $\\pm\\infty$.\n- **Đạo hàm & Cực trị:**\n\n$$f'(x) = 1 - \\frac{1}{(x - 5)^2} = \\frac{(x - 4)(x - 6)}{(x - 5)^2}$$\n\n  Bảng dấu cho $f'(x) > 0$ trên $(-\\infty, 4)$ và $(6, +\\infty)$ (đồng biến); $f'(x) < 0$ trên $(4, 5)$ và $(5, 6)$ (nghịch biến).\n  + **Cực đại địa phương:** $f(4) = 8$ tại $x = 4$.\n  + **Cực tiểu địa phương:** $f(6) = 12$ tại $x = 6$.",
+          "markdown": "Tìm tiệm cận, đơn điệu và cực trị của $f(x) = \\frac{x^2 - 24}{x - 5}$ ($D_f = \\mathbb{R} \\setminus \\{5\\}$).\n\n- Chia đa thức: $f(x) = x + 5 + \\frac{1}{x - 5}$.\n- **Tiệm cận:** $x = 5$ (TCĐ do $\\lim_{5^\\pm} f = \\pm\\infty$); $y = x + 5$ (TCX do $\\frac{1}{x-5} \\to 0$ khi $x \\to \\pm\\infty$).\n- **Đạo hàm:** $f'(x) = 1 - \\frac{1}{(x-5)^2} = \\frac{(x-4)(x-6)}{(x-5)^2}$.\n  → Đồng biến trên $(-\\infty, 4)$, $(6, +\\infty)$; nghịch biến trên $(4, 5)$, $(5, 6)$.\n  → **Cực đại:** $f(4) = 8$; **Cực tiểu:** $f(6) = 12$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -153,7 +153,7 @@
           "id": "b2-pitfall-sketch",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Thấy mẫu bằng $0$ là kết luận ngay TCĐ:** Nếu cả tử và mẫu đều triệt tiêu như $\\frac{x^2-1}{x-1}$ tại $x = 1$ (giới hạn hữu hạn bằng $2$), đó chỉ là **lỗ thủng (removable discontinuity)**, không phải tiệm cận đứng.\n- **Tính một phía bỏ phía kia ở hàm căn/mũ:** Khi xét $x \\to -\\infty$ đối với hàm chứa $\\sqrt{x^2+1}$ hoặc $e^x$, cần tính riêng cả hai giới hạn $x \\to +\\infty$ và $x \\to -\\infty$ vì tiệm cận ở hai đầu có thể khác hẳn nhau.",
+          "markdown": "- **Nhầm lỗ thủng thành TCĐ:** $\\frac{x^2-1}{x-1}$ tại $x = 1$ có giới hạn hữu hạn $2$ → không là TCĐ.\n- **Bỏ sót 1 phía vô cực:** Với $\\sqrt{x^2+1}$ hoặc $e^x$, phải tính riêng cả $x \\to +\\infty$ và $x \\to -\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

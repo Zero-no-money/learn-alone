@@ -12,20 +12,16 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Liên hệ diện tích với quãng đường",
-            "content": "Vận tốc không âm nên quãng đường là diện tích dưới đồ thị vận tốc. Với giả thiết vận tốc tăng trên từng khoảng đo, mỗi dải diện tích nằm giữa hai hình chữ nhật có chiều cao bằng vận tốc ở hai mút. Đơn vị $\\mathrm{ft/s}$ nhân với giây cho feet."
+            "stepTitle": "Bước chia và tính đơn điệu",
+            "content": "Trên $[0, 3]$ với $n = 6$: $\\Delta t = 0.5\\text{ s}$. Do $v(t)$ tăng đều → $L_6$ là chặn dưới, $R_6$ là chặn trên."
           },
           {
-            "stepTitle": "Xác định bước chia và tính đơn điệu",
-            "content": "- Chia đoạn $[0, 3]$ thành $n = 6$ khoảng đều nhau có độ dài $\\Delta t = 0.5\\text{ s}$.\n- Do $v(t)$ tăng đều nên trên mỗi khoảng con $[t_{i-1}, t_i]$, vận tốc nhỏ nhất tại $t_{i-1}$ (mút trái) và lớn nhất tại $t_i$ (mút phải)."
+            "stepTitle": "Chặn dưới $L_6$",
+            "content": "$$L_6 = 0.5(0 + 6.2 + 10.8 + 14.9 + 18.1 + 19.4) = 0.5 \\times 69.4 = 34.7\\text{ ft}$$"
           },
           {
-            "stepTitle": "Tính chặn dưới bằng tổng mút trái $L_6$",
-            "content": "$$L_6 = \\Delta t\\big[v(0) + v(0.5) + v(1.0) + v(1.5) + v(2.0) + v(2.5)\\big]$$\n$$L_6 = 0.5 \\times (0 + 6.2 + 10.8 + 14.9 + 18.1 + 19.4) = 0.5 \\times 69.4 = 34.7\\text{ ft}$$"
-          },
-          {
-            "stepTitle": "Tính chặn trên bằng tổng mút phải $R_6$",
-            "content": "$$R_6 = \\Delta t\\big[v(0.5) + v(1.0) + v(1.5) + v(2.0) + v(2.5) + v(3.0)\\big]$$\n$$R_6 = 0.5 \\times (6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2) = 0.5 \\times 89.6 = 44.8\\text{ ft}$$"
+            "stepTitle": "Chặn trên $R_6$",
+            "content": "$$R_6 = 0.5(6.2 + 10.8 + 14.9 + 18.1 + 19.4 + 20.2) = 0.5 \\times 89.6 = 44.8\\text{ ft}$$"
           }
         ],
         "finalAnswer": "$34.7\\,\\mathrm{ft}\\le s\\le44.8\\,\\mathrm{ft}$"
@@ -50,19 +46,11 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn quy tắc hình thang",
-            "content": "Khi xe phanh, tốc độ giảm nên tổng mút trái ước lượng thừa còn tổng mút phải ước lượng thiếu. Lấy trung bình hai tổng tương đương nối từng cặp điểm đo bằng đoạn thẳng rồi cộng diện tích hình thang. Kết quả phụ thuộc độ chính xác khi đọc đồ thị."
+            "stepTitle": "Bước chia và chặn $L_6, R_6$",
+            "content": "Với $\\Delta t = 1\\text{ s}$, $v(t)$ giảm → $L_6$ chặn trên, $R_6$ chặn dưới:\n$$L_6 = 54 + 43 + 33 + 24 + 16 + 9 = 179\\text{ ft}, \\qquad R_6 = 43 + 33 + 24 + 16 + 9 + 4 = 129\\text{ ft}$$"
           },
           {
-            "stepTitle": "Chia khoảng và đọc giá trị tại các nút $t = 0, 1, 2, 3, 4, 5, 6$",
-            "content": "- Chọn $n = 6$ khoảng đều nhau trên $[0, 6]$ có $\\Delta t = 1\\text{ s}$.\n- Đọc giá trị từ đồ thị giảm ngặt $v(t)$:\n  $v(0) \\approx 54$, $v(1) \\approx 43$, $v(2) \\approx 33$, $v(3) \\approx 24$, $v(4) \\approx 16$, $v(5) \\approx 9$, $v(6) \\approx 4\\text{ (ft/s)}$."
-          },
-          {
-            "stepTitle": "Tính chặn trên $L_6$ và chặn dưới $R_6$",
-            "content": "- Vì $v(t)$ **giảm** trên $[0, 6]$, mút trái cho ước lượng trên và mút phải cho ước lượng dưới:\n$$L_6 = 1 \\times (54 + 43 + 33 + 24 + 16 + 9) = 179\\text{ ft}$$\n$$R_6 = 1 \\times (43 + 33 + 24 + 16 + 9 + 4) = 129\\text{ ft}$$"
-          },
-          {
-            "stepTitle": "Ước lượng quãng đường theo trung bình $L_6$ và $R_6$",
+            "stepTitle": "Ước lượng bằng trung bình cộng",
             "content": "$$d \\approx \\frac{L_6 + R_6}{2} = \\frac{179 + 129}{2} = 154\\text{ ft}$$"
           }
         ],
@@ -123,12 +111,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận dạng tổng Riemann",
-                "content": "Đối chiếu với $\\sum f(x_i)\\Delta x$. Hệ số $1/n$ cho độ rộng mỗi dải, nên tổng độ rộng là $n/n=1$. Chọn điểm đầu $0$ thì mút phải $x_i=i/n$ và chiều cao $x_i^3$ không âm."
-              },
-              {
-                "stepTitle": "Xác định miền",
-                "content": "Chọn $\\Delta x = \\frac{1}{n}$ và $x_i = \\frac{i}{n}$ trên $[0, 1]$:\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{1}{n}\\left(\\frac{i}{n}\\right)^3 = \\int_0^1 x^3\\,dx.$$\nMiền cần tìm nằm dưới đường cong $y = x^3$, phía trên trục $Ox$, từ $x = 0$ đến $x = 1$."
+                "stepTitle": "Nhận dạng $\\Delta x$ và $x_i$",
+                "content": "Chọn $\\Delta x = \\frac{1}{n}$, $x_i = \\frac{i}{n}$ trên $[0, 1]$: $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{1}{n}(\\frac{i}{n})^3 = \\int_0^1 x^3\\,dx$."
               }
             ],
             "finalAnswer": "Miền $0\\le x\\le1,\\ 0\\le y\\le x^3$."
@@ -141,12 +125,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đọc độ rộng và chiều cao",
-                "content": "Hệ số $2/n$ cho đoạn dài $2$. Chọn mút trái ban đầu là $0$ thì $x_i=2i/n$. Mẫu số trở thành $1+x_i$ nên chiều cao là $1/(1+x_i)$. Mẫu luôn dương trên đoạn đã chọn."
-              },
-              {
-                "stepTitle": "Xác định miền",
-                "content": "Chọn $\\Delta x = \\frac{2}{n}$ và $x_i = \\frac{2i}{n}$ trên $[0, 2]$ (hoặc $x_i = 1 + \\frac{2i}{n}$ trên $[1, 3]$):\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{2}{n}\\cdot \\frac{1}{1 + 2i/n} = \\int_0^2 \\frac{1}{1 + x}\\,dx = \\int_1^3 \\frac{1}{x}\\,dx.$$\nMiền nằm dưới đường cong $y = \\frac{1}{1+x}$ trên đoạn $[0, 2]$ (tương đương miền dưới $y = \\frac{1}{x}$ trên đoạn $[1, 3]$)."
+                "stepTitle": "Nhận dạng $\\Delta x$ và $x_i$",
+                "content": "Chọn $\\Delta x = \\frac{2}{n}$, $x_i = \\frac{2i}{n}$ trên $[0, 2]$ (hoặc $x_i = 1 + \\frac{2i}{n}$ trên $[1, 3]$):\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{2}{n}\\cdot\\frac{1}{1+2i/n} = \\int_0^2 \\frac{dx}{1+x} = \\int_1^3 \\frac{dx}{x}$$"
               }
             ],
             "finalAnswer": "Miền $0\\le x\\le2,\\ 0\\le y\\le1/(1+x)$."
@@ -159,12 +139,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn các điểm mẫu",
-                "content": "Với $\\Delta x=3/n$, ta có $n\\Delta x=3$. Bắt đầu từ $0$, mút phải dải thứ $i$ là $x_i=3i/n$. Thay vào căn cho $\\sqrt{1+x_i}$, không âm trên toàn đoạn."
-              },
-              {
-                "stepTitle": "Xác định miền",
-                "content": "Chọn $\\Delta x = \\frac{3}{n}$ và $x_i = \\frac{3i}{n}$ trên $[0, 3]$ (hoặc $x_i = 1 + \\frac{3i}{n}$ trên $[1, 4]$):\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{3}{n}\\sqrt{1 + \\frac{3i}{n}} = \\int_0^3 \\sqrt{1 + x}\\,dx = \\int_1^4 \\sqrt{x}\\,dx.$$\nMiền nằm dưới đường cong $y = \\sqrt{1 + x}$ trên $[0, 3]$ (hoặc dưới $y = \\sqrt{x}$ trên $[1, 4]$)."
+                "stepTitle": "Nhận dạng $\\Delta x$ và $x_i$",
+                "content": "Chọn $\\Delta x = \\frac{3}{n}$, $x_i = \\frac{3i}{n}$ trên $[0, 3]$ (hoặc $x_i = 1 + \\frac{3i}{n}$ trên $[1, 4]$):\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{3}{n}\\sqrt{1+\\frac{3i}{n}} = \\int_0^3 \\sqrt{1+x}\\,dx = \\int_1^4 \\sqrt{x}\\,dx$$"
               }
             ],
             "finalAnswer": "Miền $0\\le x\\le3,\\ 0\\le y\\le\\sqrt{1+x}$."
@@ -177,12 +153,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận dạng góc tại mút phải",
-                "content": "Thừa số $\\pi/(4n)$ là độ rộng một dải. Góc trong tan bằng $i$ lần độ rộng nên đoạn bắt đầu ở $0$ và kết thúc tại $n\\Delta x=\\pi/4$. Hàm tan liên tục và không âm trên đoạn này."
-              },
-              {
-                "stepTitle": "Xác định miền",
-                "content": "Chọn $\\Delta x = \\frac{\\pi}{4n}$ và $x_i = \\frac{i\\pi}{4n}$ trên $[0, \\frac{\\pi}{4}]$:\n$$\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{\\pi}{4n}\\tan\\left(\\frac{i\\pi}{4n}\\right) = \\int_0^{\\pi/4}\\tan x\\,dx.$$\nMiền nằm dưới đồ thị $y = \\tan x$, phía trên trục $Ox$, từ $x = 0$ đến $x = \\frac{\\pi}{4}$."
+                "stepTitle": "Nhận dạng $\\Delta x$ và $x_i$",
+                "content": "Chọn $\\Delta x = \\frac{\\pi}{4n}$, $x_i = \\frac{i\\pi}{4n}$ trên $[0, \\frac{\\pi}{4}]$: $\\lim_{n\\to\\infty}\\sum_{i=1}^n \\frac{\\pi}{4n}\\tan(\\frac{i\\pi}{4n}) = \\int_0^{\\pi/4}\\tan x\\,dx$."
               }
             ],
             "finalAnswer": "Miền $0\\le x\\le\\pi/4,\\ 0\\le y\\le\\tan x$."
@@ -244,12 +216,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét dấu diện tích",
-                "content": "Giải $10-5x=0$ được $x=2$. Từ $-2$ đến $2$, tam giác trên trục có đáy $4$ và cao $20$, diện tích $40$. Từ $2$ đến $5$, tam giác dưới trục có đáy $3$, cao $15$ nên phải trừ $45/2$. Hiệu bằng $(80-45)/2$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Diện tích có dấu hoặc nguyên hàm trên $[-2, 5]$:\n$$\\int_{-2}^5 (10 - 5x)\\,dx = \\left[10x - \\frac{5}{2}x^2\\right]_{-2}^5 = \\left(50 - \\frac{125}{2}\\right) - \\left(-20 - 10\\right) = -\\frac{25}{2} + 30 = \\frac{35}{2}.$$"
+                "stepTitle": "Tính nguyên hàm (hoặc tam giác)",
+                "content": "Cắt $Ox$ tại $x=2$ ($A_{\\text{trên}} = 40$, $A_{\\text{dưới}} = \\frac{45}{2}$):\n$$\\left[10x - \\frac{5}{2}x^2\\right]_{-2}^5 = \\left(50 - \\frac{125}{2}\\right) - (-20 - 10) = -\\frac{25}{2} + 30 = \\frac{35}{2}$$"
               }
             ],
             "finalAnswer": "$\\frac{35}{2}$"
@@ -262,12 +230,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét dấu diện tích",
-                "content": "Đường thẳng cắt trục tại $x=1/2$. Tam giác dưới trục có đáy $3/2$ và chiều cao $3$ nên đóng góp $-9/4$. Tam giác trên trục có đáy $5/2$ và cao $5$, đóng góp $25/4$. Hiệu là $16/4$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Trên $[-1, 3]$:\n$$\\int_{-1}^3 (2x - 1)\\,dx = \\Big[x^2 - x\\Big]_{-1}^3 = (9 - 3) - (1 + 1) = 4.$$"
+                "stepTitle": "Tính nguyên hàm (hoặc tam giác)",
+                "content": "Cắt $Ox$ tại $x=\\frac{1}{2}$ ($A_{\\text{trên}} = \\frac{25}{4}$, $A_{\\text{dưới}} = \\frac{9}{4}$):\n$$\\Big[x^2 - x\\Big]_{-1}^3 = (9 - 3) - (1 + 1) = 4$$"
               }
             ],
             "finalAnswer": "$4$"
@@ -280,12 +244,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách tại gốc",
-                "content": "Với $x<0$, $|x|=-x$, còn với $x\\ge0$, $|x|=x$. Cả hai phần nằm trên trục nên cộng diện tích hai tam giác. Đáy lần lượt là $4,3$ và chiều cao là $2,3/2$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Tách tại $x = 0$ (nơi $|x|$ đổi dấu):\n$$\\int_{-4}^3 \\frac{1}{2}|x|\\,dx = \\frac{1}{2}\\left(\\int_{-4}^0 (-x)\\,dx + \\int_0^3 x\\,dx\\right) = \\frac{1}{2}\\left(\\frac{16}{2} + \\frac{9}{2}\\right) = \\frac{25}{4}.$$"
+                "stepTitle": "Tách tại $x = 0$",
+                "content": "Vì $|x|$ đổi dấu tại $0$:\n$$\\frac{1}{2}\\left(\\int_{-4}^0 (-x)\\,dx + \\int_0^3 x\\,dx\\right) = \\frac{1}{2}\\left(\\frac{16}{2} + \\frac{9}{2}\\right) = \\frac{25}{4}$$"
               }
             ],
             "finalAnswer": "$\\frac{25}{4}$"
@@ -298,12 +258,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xác định điểm gấp",
-                "content": "Từ $2x-1=0$ được $x=1/2$. Bên trái lấy $1-2x$, bên phải lấy $2x-1$. Hai tam giác có cùng đáy $1/2$ và cao $1$, mỗi tam giác đóng góp $(1/2)(1/2)\\cdot1=1/4$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Giải $2x - 1 = 0 \\iff x = \\frac{1}{2} \\in (0, 1)$, tách hai đoạn:\n$$\\int_0^1 |2x - 1|\\,dx = \\int_0^{1/2} (1 - 2x)\\,dx + \\int_{1/2}^1 (2x - 1)\\,dx = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}.$$"
+                "stepTitle": "Tách tại $x = \\frac{1}{2}$",
+                "content": "Giải $2x-1 = 0 \\iff x = \\frac{1}{2}$:\n$$\\int_0^{1/2}(1 - 2x)\\,dx + \\int_{1/2}^1(2x - 1)\\,dx = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$$"
               }
             ],
             "finalAnswer": "$\\frac{1}{2}$"
@@ -316,12 +272,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận dạng cung tròn",
-                "content": "Với $y=\\sqrt{9-x^2}$ ta có $x^2+y^2=9$ và $y\\ge0$. Điều kiện $-3\\le x\\le0$ chỉ lấy một phần tư đường tròn bán kính $3$. Hạng $1$ tạo thêm hình chữ nhật rộng $3$, cao $1$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Tách hàm hằng $1$ và $1/4$ đường tròn $y = \\sqrt{9 - x^2}$ ($r = 3$, phần tư II):\n$$\\int_{-3}^0 1\\,dx + \\int_{-3}^0 \\sqrt{9 - x^2}\\,dx = 3 + \\frac{1}{4}\\pi(3^2) = 3 + \\frac{9\\pi}{4}.$$"
+                "stepTitle": "Tách hình chữ nhật và cung tròn",
+                "content": "$y = \\sqrt{9 - x^2}$ trên $[-3, 0]$ là $1/4$ đường tròn bán kính $3$:\n$$\\int_{-3}^0 1\\,dx + \\int_{-3}^0 \\sqrt{9 - x^2}\\,dx = 3 + \\frac{1}{4}\\pi(3^2) = 3 + \\frac{9\\pi}{4}$$"
               }
             ],
             "finalAnswer": "$3 + \\frac{9\\pi}{4}$"
@@ -334,12 +286,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách phần lẻ và phần chẵn",
-                "content": "Trên đoạn đối xứng, $2x$ có hai phần diện tích trái dấu triệt tiêu. Đồ thị $y=\\sqrt{16-x^2}$ thỏa $x^2+y^2=16$ và $y\\ge0$, tạo nửa hình tròn bán kính $4$. Dấu trừ trước căn làm diện tích đóng góp âm."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Trên $[-4, 4]$, hàm $2x$ là hàm lẻ nên $\\int_{-4}^4 2x\\,dx = 0$; phần $\\int_{-4}^4 \\sqrt{16 - x^2}\\,dx$ là nửa hình tròn bán kính $r = 4$ có diện tích $\\frac{1}{2}\\pi(4^2) = 8\\pi$:\n$$\\int_{-4}^4 \\big(2x - \\sqrt{16 - x^2}\\big)\\,dx = 0 - 8\\pi = -8\\pi.$$"
+                "stepTitle": "Dùng tính lẻ và nửa đường tròn",
+                "content": "Trên $[-4, 4]$, $2x$ lẻ (bằng $0$) và $\\sqrt{16 - x^2}$ là nửa tròn $r = 4$ (diện tích $8\\pi$):\n$$\\int_{-4}^4 (2x - \\sqrt{16 - x^2})\\,dx = 0 - \\frac{1}{2}\\pi(4^2) = -8\\pi$$"
               }
             ],
             "finalAnswer": "$-8\\pi$"
@@ -357,16 +305,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Xác định công thức trên mỗi đoạn",
-            "content": "Không thể lấy một trong hai biểu thức cho cả đoạn. Từ $0$ đến $3$ chiều cao cố định bằng $3$. Từ $3$ đến $5$ chiều cao bằng $x$, tăng từ $3$ lên $5$. Có thể kiểm tra diện tích phần sau bằng hình thang $(5-3)(3+5)/2=8$."
+            "stepTitle": "Tách cận tại $x = 3$",
+            "content": "Hàm đổi công thức tại $x = 3$ nên dùng tính cộng đoạn:\n$$\\int_0^5 f(x)\\,dx = \\int_0^3 3\\,dx + \\int_3^5 x\\,dx$$"
           },
           {
-            "stepTitle": "Tách tích phân tại điểm đổi công thức $x = 3$",
-            "content": "$$\\int_0^5 f(x)\\,dx = \\int_0^3 f(x)\\,dx + \\int_3^5 f(x)\\,dx = \\int_0^3 3\\,dx + \\int_3^5 x\\,dx$$"
-          },
-          {
-            "stepTitle": "Tính từng tích phân con",
-            "content": "- $\\int_0^3 3\\,dx = 3 \\times (3 - 0) = 9$.\n- $\\int_3^5 x\\,dx = \\left[\\frac{x^2}{2}\\right]_3^5 = \\frac{25}{2} - \\frac{9}{2} = 8$."
+            "stepTitle": "Tính từng phần",
+            "content": "$$\\int_0^3 3\\,dx = 9, \\qquad \\int_3^5 x\\,dx = \\left[\\frac{x^2}{2}\\right]_3^5 = \\frac{25 - 9}{2} = 8 \\implies 9 + 8 = 17$$"
           }
         ],
         "finalAnswer": "$\\int_0^5 f(x)\\,dx=17$"
@@ -441,12 +385,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra miền của căn",
-                "content": "Vì $t+t^3=t(1+t^2)$ và $1+t^2>0$, hàm dưới dấu tích phân liên tục với $t\\ge0$. Khi tăng cận trên từ $x$ đến $x+h$, phần tăng của $g$ là tích phân trên đoạn nhỏ này. Chia cho $h$ rồi lấy giới hạn cho giá trị hàm tại $x$."
-              },
-              {
-                "stepTitle": "Áp dụng định lý cơ bản",
-                "content": "Thay $t=x$ vào $\\sqrt{t+t^3}$ và nhân với đạo hàm cận trên bằng $1$. Tại $0$ xét đạo hàm phải."
+                "stepTitle": "Áp dụng FTC Phần 1",
+                "content": "$f(t) = \\sqrt{t+t^3}$ liên tục với $t \\ge 0$. Thay $t = x$ (tại $0$ lấy đạo hàm phải) → $g'(x) = \\sqrt{x + x^3}$."
               }
             ],
             "finalAnswer": "$g'(x)=\\sqrt{x+x^3}$ với $x>0$, $g'_+(0)=0$."
@@ -459,12 +399,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra tính liên tục",
-                "content": "Vì $1+t^2\\ge1$, logarit xác định và liên tục với mọi $t$. Đặt $H$ là nguyên hàm của $\\ln(1+t^2)$ thì $g(x)=H(x)-H(1)$."
-              },
-              {
-                "stepTitle": "Lấy đạo hàm",
-                "content": "Hạng $H(1)$ là hằng số nên $g'(x)=H'(x)-0$. Theo định lý cơ bản, $H'(x)$ bằng giá trị hàm dưới dấu tích phân tại $t=x$."
+                "stepTitle": "Áp dụng FTC Phần 1",
+                "content": "$1+t^2 \\ge 1$ nên $\\ln(1+t^2)$ liên tục trên $\\mathbb{R}$. Thay $t = x$ → $g'(x) = \\ln(1 + x^2)$."
               }
             ],
             "finalAnswer": "$g'(x)=\\ln(1+x^2)$"
@@ -477,12 +413,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Phân biệt biến tích phân và cận",
-                "content": "Hàm $f(t)=\\sin(1+t^3)$ liên tục trên $\\mathbb R$. Biến $t$ chỉ dùng trong tích phân, còn $w$ quyết định cận trên. Viết $g(w)=H(w)-H(0)$ với $H'=f$."
-              },
-              {
-                "stepTitle": "Thay cận trên",
-                "content": "Đạo hàm của $H(w)$ là $f(w)$, còn $H(0)$ là hằng số. Không có hệ số $3w^2$ vì ta đang lấy đạo hàm của nguyên hàm $H$."
+                "stepTitle": "Áp dụng FTC Phần 1",
+                "content": "$\\sin(1+t^3)$ liên tục trên $\\mathbb{R}$. Đạo hàm theo cận trên $w$ → $g'(w) = \\sin(1 + w^3)$."
               }
             ],
             "finalAnswer": "$g'(w)=\\sin(1+w^3)$"
@@ -495,12 +427,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra điều kiện",
-                "content": "Trên $t\\ge0$, căn xác định và $t+1\\ge1$. Vì vậy $f(t)=\\sqrt t/(t+1)$ liên tục trên mọi đoạn $[0,u]$ với $u>0$."
-              },
-              {
-                "stepTitle": "Dùng định lý cơ bản",
-                "content": "Đặt $H'=f$, ta có $h(u)=H(u)-H(0)$ nên $h'(u)=H'(u)=f(u)$. Ở đầu mút $0$ chỉ lấy giới hạn phải."
+                "stepTitle": "Áp dụng FTC Phần 1",
+                "content": "$f(t) = \\frac{\\sqrt{t}}{t+1}$ liên tục với $t \\ge 0$. Thay $t = u$ (tại $0$ lấy đạo hàm phải) → $h'(u) = \\frac{\\sqrt{u}}{u+1}$."
               }
             ],
             "finalAnswer": "$h'(u)=\\sqrt u/(u+1)$ với $u>0$, $h'_+(0)=0$."
@@ -513,12 +441,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi cận để xác định dấu",
-                "content": "Trên $(-\\pi/2,\\pi/2)$ chứa $0$, $\\cos t>0$ nên hàm liên tục. Do $x$ nằm ở cận dưới, tăng $x$ làm mất đi phần tích phân tính từ cận dưới cũ. Đổi thứ tự cận đưa biến lên trên và thêm dấu âm."
-              },
-              {
-                "stepTitle": "Áp dụng định lý cơ bản",
-                "content": "Đảo cận $F(x) = -\\int_0^x \\sqrt{1 + \\sec t}\\,dt \\implies F'(x) = -\\sqrt{1 + \\sec x}$."
+                "stepTitle": "Đảo cận và dùng FTC Phần 1",
+                "content": "Trên $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$, $\\sec t > 0$ liên tục. Đảo cận: $F(x) = -\\int_0^x \\sqrt{1+\\sec t}\\,dt \\implies F'(x) = -\\sqrt{1 + \\sec x}$."
               }
             ],
             "finalAnswer": "$F'(x)=-\\sqrt{1+\\sec x}$ với $|x|<\\pi/2$."
@@ -531,12 +455,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xác định cận thay đổi",
-                "content": "Hàm mũ liên tục với mọi $t$. Viết $A(w)=H(-1)-H(w)$ với $H'(t)=e^{t+t^2}$. Vì $H(-1)$ là hằng số nên chỉ có $-H(w)$ đóng góp vào đạo hàm."
-              },
-              {
-                "stepTitle": "Thay cận dưới",
-                "content": "Đảo cận $A(w) = -\\int_{-1}^w e^{t + t^2}\\,dt \\implies A'(w) = -e^{w + w^2}$."
+                "stepTitle": "Đảo cận và dùng FTC Phần 1",
+                "content": "Đảo cận: $A(w) = -\\int_{-1}^w e^{t+t^2}\\,dt \\implies A'(w) = -e^{w+w^2}$."
               }
             ],
             "finalAnswer": "$A'(w)=-e^{w+w^2}$"
@@ -549,12 +469,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách hàm hợp",
-                "content": "Đặt $H(u)=\\int_1^u\\ln t\\,dt$. Vì $u=e^x>0$, hàm dưới dấu tích phân liên tục giữa hai cận. Theo định lý cơ bản $H'(u)=\\ln u$. Với $h=H\\circ u$ cần nhân thêm $u'=e^x$."
-              },
-              {
-                "stepTitle": "Áp dụng quy tắc dây chuyền",
-                "content": "Áp dụng quy tắc dây chuyền với $u = e^x$ ($u' = e^x$):\n$$h'(x) = \\ln(e^x)\\cdot(e^x)' = x e^x.$$"
+                "stepTitle": "FTC Phần 1 + quy tắc dây chuyền",
+                "content": "Với $u = e^x > 0$ ($u' = e^x$): $h'(x) = \\ln(e^x)\\cdot(e^x)' = xe^x$."
               }
             ],
             "finalAnswer": "$h'(x)=xe^x$"
@@ -567,12 +483,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách hàm hợp",
-                "content": "Với $x>0$, cận trên $u=\\sqrt x$ có đạo hàm $1/(2\\sqrt x)$. Vì $z^4+1>0$, có thể áp dụng định lý cơ bản. Thay $z=u$ cho $u^2=x,u^4=x^2$, rồi dùng $x/\\sqrt x=\\sqrt x$."
-              },
-              {
-                "stepTitle": "Nhân với đạo hàm của cận",
-                "content": "Áp dụng quy tắc dây chuyền với $u = \\sqrt{x}$ ($u' = \\frac{1}{2\\sqrt{x}}$, $x > 0$):\n$$h'(x) = \\frac{(\\sqrt{x})^2}{(\\sqrt{x})^4 + 1}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{x}{x^2 + 1}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{\\sqrt{x}}{2(x^2 + 1)}.$$"
+                "stepTitle": "FTC Phần 1 + quy tắc dây chuyền",
+                "content": "Với $u = \\sqrt{x}$ ($x > 0$, $u' = \\frac{1}{2\\sqrt{x}}$):\n$$h'(x) = \\frac{(\\sqrt{x})^2}{(\\sqrt{x})^4+1}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{x}{x^2+1}\\cdot\\frac{1}{2\\sqrt{x}} = \\frac{\\sqrt{x}}{2(x^2+1)}$$"
               }
             ],
             "finalAnswer": "$h'(x)=\\frac{\\sqrt x}{2(x^2+1)}$ với $x>0$."
@@ -673,12 +585,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm nguyên hàm từng hạng",
-                "content": "Áp dụng $\\int x^m dx=x^{m+1}/(m+1)+C$ cho $m=2,1,0$ được $F=x^3/3+x^2-4x$. Tại $3$ có $9+9-12=6$, tại $1$ có $1/3+1-4=-8/3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\left[\\frac{x^3}{3} + x^2 - 4x\\right]_1^3 = (9 + 9 - 12) - \\left(\\frac{1}{3} + 1 - 4\\right) = 6 - \\left(-\\frac{8}{3}\\right) = \\frac{26}{3}$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\left[\\frac{x^3}{3} + x^2 - 4x\\right]_1^3 = (9 + 9 - 12) - \\left(\\frac{1}{3} + 1 - 4\\right) = 6 + \\frac{8}{3} = \\frac{26}{3}$$"
               }
             ],
             "finalAnswer": "$\\frac{26}{3}$"
@@ -691,12 +599,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra tính chẵn",
-                "content": "Vì $100$ chẵn nên hai nửa đóng góp bằng nhau. Nguyên hàm có số mũ $101$ lẻ nên tại $-1$ nhận giá trị $-1/101$. Khi lấy hiệu hai cận, hai phần sẽ cộng lại."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\left[\\frac{x^{101}}{101}\\right]_{-1}^1 = \\frac{1}{101} - \\left(-\\frac{1}{101}\\right) = \\frac{2}{101}$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\left[\\frac{x^{101}}{101}\\right]_{-1}^1 = \\frac{1}{101} - \\left(-\\frac{1}{101}\\right) = \\frac{2}{101}$$"
               }
             ],
             "finalAnswer": "$\\frac{2}{101}$"
@@ -709,12 +613,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tích phân theo lũy thừa",
-                "content": "Tăng mỗi số mũ lên một rồi chia hệ số cho số mũ mới. Ba hệ số lần lượt là $(4/5)/4=1/5$, $(-3/4)/3=-1/4$ và $(2/5)/2=1/5$. Tại $0$, cả ba hạng đều triệt tiêu."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\left[\\frac{1}{5}t^4 - \\frac{1}{4}t^3 + \\frac{1}{5}t^2\\right]_0^2 = \\frac{16}{5} - 2 + \\frac{4}{5} = 2$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\left[\\frac{1}{5}t^4 - \\frac{1}{4}t^3 + \\frac{1}{5}t^2\\right]_0^2 = \\frac{16}{5} - 2 + \\frac{4}{5} = 2$$"
               }
             ],
             "finalAnswer": "$2$"
@@ -727,12 +627,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm nguyên hàm",
-                "content": "Hạng $1$ cho $v$. Với hai lũy thừa còn lại, tăng số mũ từ $3,7$ lên $4,8$ và chia hệ số tương ứng cho $4,8$, được $-8/4=-2$ và $16/8=2$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\Big[v - 2v^4 + 2v^8\\Big]_0^1 = 1 - 2 + 2 = 1$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\Big[v - 2v^4 + 2v^8\\Big]_0^1 = 1 - 2 + 2 = 1$$"
               }
             ],
             "finalAnswer": "$1$"
@@ -745,12 +641,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đưa căn về lũy thừa",
-                "content": "Viết $\\sqrt{x}=x^{1/2}$. Số mũ mới là $3/2$ nên hệ số nguyên hàm là $2/3$. Tại cận trên $9^{3/2}=(\\sqrt9)^3=27$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\left[\\frac{2}{3}x^{3/2}\\right]_1^9 = \\frac{2}{3}(27 - 1) = \\frac{52}{3}$."
+                "stepTitle": "Đổi $\\sqrt{x} = x^{1/2}$ và tính",
+                "content": "$$\\left[\\frac{2}{3}x^{3/2}\\right]_1^9 = \\frac{2}{3}(27 - 1) = \\frac{52}{3}$$"
               }
             ],
             "finalAnswer": "$\\frac{52}{3}$"
@@ -763,12 +655,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra số mũ",
-                "content": "Đoạn $[1,8]$ không chứa $0$. Cộng $1$ vào $-2/3$ được $1/3$, nên chia cho $1/3$ tức nhân với $3$. Hai căn bậc ba ở cận là $2$ và $1$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\Big[3x^{1/3}\\Big]_1^8 = 3(2 - 1) = 3$."
+                "stepTitle": "Newton–Leibniz ($0 \\notin [1,8]$)",
+                "content": "$$\\Big[3x^{1/3}\\Big]_1^8 = 3(2 - 1) = 3$$"
               }
             ],
             "finalAnswer": "$3$"
@@ -781,12 +669,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách hai lũy thừa",
-                "content": "Nguyên hàm là $t^3/3+(2/5)t^{5/2}$. Tại $4$, $4^3=64$ và $4^{5/2}=2^5=32$. Quy đồng $64/3+64/5$ cho tử số $320+192=512$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\left[\\frac{t^3}{3} + \\frac{2}{5}t^{5/2}\\right]_0^4 = \\frac{64}{3} + \\frac{64}{5} = \\frac{512}{15}$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\left[\\frac{t^3}{3} + \\frac{2}{5}t^{5/2}\\right]_0^4 = \\frac{64}{3} + \\frac{64}{5} = \\frac{512}{15}$$"
               }
             ],
             "finalAnswer": "$\\frac{512}{15}$"
@@ -799,12 +683,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi mẫu sang lũy thừa âm",
-                "content": "Vì $z>0$, viết $z^{-2}+z^{-3}$. Cộng một vào từng số mũ rồi chia cho số mũ mới được $-z^{-1}-z^{-2}/2$. Tại $3$ có $-1/3-1/18=-7/18$, tại $1$ có $-1-1/2=-3/2$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\left[-\\frac{1}{z} - \\frac{1}{2z^2}\\right]_1^3 = \\left(-\\frac{1}{3} - \\frac{1}{18}\\right) - \\left(-1 - \\frac{1}{2}\\right) = -\\frac{7}{18} + \\frac{3}{2} = \\frac{10}{9}$."
+                "stepTitle": "Đổi về $z^{-2} + z^{-3}$ và tính",
+                "content": "$$\\left[-\\frac{1}{z} - \\frac{1}{2z^2}\\right]_1^3 = \\left(-\\frac{1}{3} - \\frac{1}{18}\\right) - \\left(-1 - \\frac{1}{2}\\right) = -\\frac{7}{18} + \\frac{3}{2} = \\frac{10}{9}$$"
               }
             ],
             "finalAnswer": "$\\frac{10}{9}$"
@@ -817,12 +697,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra thứ tự cận",
-                "content": "Nguyên hàm của cos là sin. Vì cận trên $0$ nhỏ hơn cận dưới $\\pi/2$, tích phân phải âm dù cos không âm trên đoạn này. Lấy giá trị ở $0$ trừ giá trị ở $\\pi/2$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\Big[\\sin\\theta\\Big]_{\\pi/2}^0 = \\sin 0 - \\sin\\left(\\frac{\\pi}{2}\\right) = -1$."
+                "stepTitle": "Newton–Leibniz (lưu ý thứ tự cận)",
+                "content": "$$\\Big[\\sin\\theta\\Big]_{\\pi/2}^0 = \\sin 0 - \\sin\\frac{\\pi}{2} = -1$$"
               }
             ],
             "finalAnswer": "$-1$"
@@ -835,12 +711,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận dạng nguyên hàm",
-                "content": "Hàm $e^x$ có đạo hàm bằng chính nó. Hai cận đối xứng nhưng $e^{-x}=1/e^x$ nên không thể triệt tiêu hai nửa. Tại cận âm ta được $e^{-5}=1/e^5$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\Big[e^x\\Big]_{-5}^5 = e^5 - e^{-5}$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\Big[e^x\\Big]_{-5}^5 = e^5 - e^{-5}$$"
               }
             ],
             "finalAnswer": "$e^5 - e^{-5}$"
@@ -853,12 +725,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khai triển tích",
-                "content": "Nhân phân phối cho $u^2-3u+2u-6=u^2-u-6$. Tích phân từng hạng được $u^3/3-u^2/2-6u$. Tại $1$ quy đồng mẫu $6$ cho tử $2-3-36=-37$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Khai triển $(u+2)(u-3) = u^2 - u - 6$:\n$$\\left[\\frac{u^3}{3} - \\frac{u^2}{2} - 6u\\right]_0^1 = \\frac{1}{3} - \\frac{1}{2} - 6 = -\\frac{37}{6}.$$"
+                "stepTitle": "Khai triển và tính",
+                "content": "$(u+2)(u-3) = u^2 - u - 6$:\n$$\\left[\\frac{u^3}{3} - \\frac{u^2}{2} - 6u\\right]_0^1 = \\frac{1}{3} - \\frac{1}{2} - 6 = -\\frac{37}{6}$$"
               }
             ],
             "finalAnswer": "$-\\frac{37}{6}$"
@@ -871,12 +739,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Phân phối căn",
-                "content": "Ta có $(4-t)\\sqrt t=4t^{1/2}-t^{3/2}$. Tăng số mũ và chia cho số mũ mới cho nguyên hàm $8t^{3/2}/3-2t^{5/2}/5$. Tại $4$ hai lũy thừa lần lượt là $8$ và $32$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Khai triển $(4 - t)\\sqrt{t} = 4t^{1/2} - t^{3/2}$:\n$$\\left[\\frac{8}{3}t^{3/2} - \\frac{2}{5}t^{5/2}\\right]_0^4 = \\frac{64}{3} - \\frac{64}{5} = \\frac{128}{15}.$$"
+                "stepTitle": "Phân phối căn và tính",
+                "content": "$(4 - t)\\sqrt{t} = 4t^{1/2} - t^{3/2}$:\n$$\\left[\\frac{8}{3}t^{3/2} - \\frac{2}{5}t^{5/2}\\right]_0^4 = \\frac{64}{3} - \\frac{64}{5} = \\frac{128}{15}$$"
               }
             ],
             "finalAnswer": "$\\frac{128}{15}$"
@@ -889,12 +753,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chia từng hạng cho căn",
-                "content": "Trên $[1,4]$ có $x>0$. Chia cho $x^{1/2}$ cho $2x^{-1/2}+x^{3/2}$, nguyên hàm là $4\\sqrt x+2x^{5/2}/5$. Hiệu của hai căn là $2-1$, hiệu hai lũy thừa là $32-1$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia từng số hạng cho $\\sqrt{x}$: $2x^{-1/2} + x^{3/2}$:\n$$\\left[4\\sqrt{x} + \\frac{2}{5}x^{5/2}\\right]_1^4 = \\left(8 + \\frac{64}{5}\\right) - \\left(4 + \\frac{2}{5}\\right) = 4 + \\frac{62}{5} = \\frac{82}{5}.$$"
+                "stepTitle": "Chia từng hạng cho $\\sqrt{x}$",
+                "content": "$\\frac{2+x^2}{\\sqrt{x}} = 2x^{-1/2} + x^{3/2}$:\n$$\\left[4\\sqrt{x} + \\frac{2}{5}x^{5/2}\\right]_1^4 = \\left(8 + \\frac{64}{5}\\right) - \\left(4 + \\frac{2}{5}\\right) = \\frac{82}{5}$$"
               }
             ],
             "finalAnswer": "$\\frac{82}{5}$"
@@ -907,12 +767,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khai triển tích",
-                "content": "Ta có $3u^2+3u-2u-2=3u^2+u-2$. Nguyên hàm là $u^3+u^2/2-2u$. Khi thay $-1$, lũy thừa bậc ba đổi dấu nhưng bình phương giữ dấu dương."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Khai triển $(3u-2)(u+1) = 3u^2 + u - 2$:\n$$\\left[u^3 + \\frac{u^2}{2} - 2u\\right]_{-1}^2 = (8 + 2 - 4) - \\left(-1 + \\frac{1}{2} + 2\\right) = 6 - \\frac{3}{2} = \\frac{9}{2}.$$"
+                "stepTitle": "Khai triển và tính",
+                "content": "$(3u-2)(u+1) = 3u^2 + u - 2$:\n$$\\left[u^3 + \\frac{u^2}{2} - 2u\\right]_{-1}^2 = (8 + 2 - 4) - \\left(-1 + \\frac{1}{2} + 2\\right) = 6 - \\frac{3}{2} = \\frac{9}{2}$$"
               }
             ],
             "finalAnswer": "$\\frac{9}{2}$"
@@ -925,12 +781,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách hạng logarit",
-                "content": "Hạng $2x$ cho nguyên hàm $x^2$. Riêng $1/x$ có số mũ $-1$ nên dùng $\\ln|x|$. Trên đoạn dương, $\\ln|3|=\\ln3$ và $\\ln|1|=0$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "$\\Big[x^2 + \\ln|x|\\Big]_1^3 = (9 + \\ln 3) - (1 + 0) = 8 + \\ln 3$."
+                "stepTitle": "Newton–Leibniz",
+                "content": "$$\\Big[x^2 + \\ln|x|\\Big]_1^3 = (9 + \\ln 3) - (1 + 0) = 8 + \\ln 3$$"
               }
             ],
             "finalAnswer": "$8 + \\ln 3$"
@@ -943,12 +795,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra hai cận",
-                "content": "Hai cận đều là $5$, nơi $25+\\sin5\\ge24>0$ nên hàm xác định. Đoạn tích phân có độ dài bằng không. Với bất kỳ nguyên hàm địa phương $F$ nào cũng có $F(5)-F(5)=0$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Hai cận bằng nhau $a = b = 5 \\implies \\int_5^5 \\sqrt{t^2 + \\sin t}\\,dt = 0$."
+                "stepTitle": "Hai cận trùng nhau",
+                "content": "Hàm xác định tại $t = 5$ ($25 + \\sin 5 > 0$); hai cận bằng nhau $a = b = 5 \\implies \\int_5^5 = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1001,12 +849,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách ở điểm kỳ dị",
-                "content": "Mẫu $x^4$ bằng không tại $0$ nằm trong đoạn. Trên nhánh phải, $\\int_a^1 x^{-4}dx=[-1/(3x^3)]_a^1=1/(3a^3)-1/3\\to+\\infty$ khi $a\\to0^+$. Chỉ một nhánh phân kỳ là đủ để bác bỏ kết quả hữu hạn."
-              },
-              {
-                "stepTitle": "Kiểm tra điều kiện Newton–Leibniz",
-                "content": "Hàm $f(x) = x^{-4} = \\frac{1}{x^4}$ không xác định và tiến ra $+\\infty$ tại **$x = 0 \\in (-2, 1)$**. Hơn nữa $x^{-4} > 0$ không thể cho tích phân bằng $-\\frac{3}{8} < 0$; tích phân suy rộng thực chất phân kỳ ra $+\\infty$."
+                "stepTitle": "Điểm kỳ dị $x = 0 \\in (-2, 1)$",
+                "content": "$x^{-4} > 0$ gián đoạn vô hạn tại $x = 0$ nên không áp dụng được Newton–Leibniz (và không thể ra âm). Nhánh phải: $\\lim_{a\\to 0^+}\\int_a^1 x^{-4}\\,dx = \\lim_{a\\to 0^+}(\\frac{1}{3a^3} - \\frac{1}{3}) = +\\infty$."
               }
             ],
             "finalAnswer": "Phân kỳ tới $+\\infty$."
@@ -1019,12 +863,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét hai giới hạn riêng",
-                "content": "Vì $x=0$ nằm trong đoạn, phải tách hai phía. Với $a>0$, phần trái đến $-a$ bằng $-2/a^2+2\\to-\\infty$, còn phần phải từ $a$ bằng $-1/2+2/a^2\\to+\\infty$. Hai giới hạn vô hạn trái dấu không được cộng lại."
-              },
-              {
-                "stepTitle": "Kiểm tra điều kiện Newton–Leibniz",
-                "content": "Hàm $f(x) = \\frac{4}{x^3}$ có gián đoạn vô hạn tại **$x = 0 \\in (-1, 2)$**; cả hai tích phân suy rộng $\\int_{-1}^0$ và $\\int_0^2$ đều phân kỳ."
+                "stepTitle": "Điểm kỳ dị $x = 0 \\in (-1, 2)$",
+                "content": "$\\frac{4}{x^3}$ gián đoạn vô hạn tại $x = 0$. Tách hai phía ($a > 0$): $\\int_{-1}^{-a} = 2 - \\frac{2}{a^2} \\to -\\infty$ và $\\int_a^2 = \\frac{2}{a^2} - \\frac{1}{2} \\to +\\infty$; hai nhánh đều phân kỳ."
               }
             ],
             "finalAnswer": "Tích phân phân kỳ."
@@ -1037,12 +877,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xác định điểm gián đoạn",
-                "content": "Viết $\\sec\\theta\\tan\\theta=\\sin\\theta/\\cos^2\\theta$. Khi $b\\to(\\pi/2)^-$, $\\cos b\\to0^+$ nên $\\int_{\\pi/3}^b\\sec\\theta\\tan\\theta\\,d\\theta=\\sec b-2\\to+\\infty$. Không thể dùng một hiệu nguyên hàm xuyên qua điểm này."
-              },
-              {
-                "stepTitle": "Kiểm tra điều kiện Newton–Leibniz",
-                "content": "Hàm $\\sec\\theta\\tan\\theta = \\frac{\\sin\\theta}{\\cos^2\\theta}$ không xác định và gián đoạn vô hạn tại **$\\theta = \\frac{\\pi}{2} \\in (\\frac{\\pi}{3}, \\pi)$** (vì $\\cos\\frac{\\pi}{2} = 0$)."
+                "stepTitle": "Điểm kỳ dị $\\theta = \\frac{\\pi}{2} \\in (\\frac{\\pi}{3}, \\pi)$",
+                "content": "$\\sec\\theta\\tan\\theta = \\frac{\\sin\\theta}{\\cos^2\\theta}$ gián đoạn vô hạn tại $\\theta = \\frac{\\pi}{2}$ (vì $\\cos\\frac{\\pi}{2} = 0$): $\\lim_{b\\to(\\pi/2)^-}(\\sec b - 2) = +\\infty$."
               }
             ],
             "finalAnswer": "Phân kỳ tới $+\\infty$."
@@ -1055,12 +891,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét bên trái tiệm cận",
-                "content": "Với $0<b<\\pi/2$, áp dụng Newton–Leibniz trên đoạn không có điểm kỳ dị cho $\\int_0^b\\sec^2x\\,dx=\\tan b-\\tan0$. Khi $b\\to(\\pi/2)^-$, tỉ số $\\sin b/\\cos b$ tiến tới $+\\infty$."
-              },
-              {
-                "stepTitle": "Kiểm tra điều kiện Newton–Leibniz",
-                "content": "Hàm $\\sec^2 x = \\frac{1}{\\cos^2 x}$ có tiệm cận đứng tại **$x = \\frac{\\pi}{2} \\in (0, \\pi)$** (và $\\sec^2 x \\ge 1 > 0$ không thể có tích phân bằng $0$; tích phân này phân kỳ ra $+\\infty$)."
+                "stepTitle": "Điểm kỳ dị $x = \\frac{\\pi}{2} \\in (0, \\pi)$",
+                "content": "$\\sec^2 x = \\frac{1}{\\cos^2 x} \\ge 1 > 0$ có tiệm cận đứng tại $x = \\frac{\\pi}{2}$ nên không thể bằng $0$: $\\lim_{b\\to(\\pi/2)^-}\\int_0^b \\sec^2 x\\,dx = \\lim_{b\\to(\\pi/2)^-}\\tan b = +\\infty$."
               }
             ],
             "finalAnswer": "Phân kỳ tới $+\\infty$."
@@ -1117,12 +949,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách hai cận biến thiên",
-                "content": "Đặt $f(u)=(u^2-1)/(u^2+1)$, liên tục do $u^2+1>0$. Với $H'=f$, viết $g=H(3x)-H(2x)$. Đạo hàm từng hàm hợp cho $3f(3x)-2f(2x)$, nên tử thứ nhất là $3(9x^2-1)$ và tử thứ hai là $2(4x^2-1)$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Tách $\\int_{2x}^{3x} = \\int_0^{3x} - \\int_0^{2x}$, với $f(u) = \\frac{u^2-1}{u^2+1}$:\n$$g'(x) = \\frac{(3x)^2 - 1}{(3x)^2 + 1}\\cdot 3 - \\frac{(2x)^2 - 1}{(2x)^2 + 1}\\cdot 2 = \\frac{27x^2 - 3}{9x^2 + 1} - \\frac{8x^2 - 2}{4x^2 + 1}.$$"
+                "stepTitle": "Quy tắc Leibniz hai cận biến",
+                "content": "$$g'(x) = \\frac{(3x)^2-1}{(3x)^2+1}\\cdot 3 - \\frac{(2x)^2-1}{(2x)^2+1}\\cdot 2 = \\frac{27x^2-3}{9x^2+1} - \\frac{8x^2-2}{4x^2+1}$$"
               }
             ],
             "finalAnswer": "$\\frac{27x^2 - 3}{9x^2 + 1} - \\frac{8x^2 - 2}{4x^2 + 1}$"
@@ -1135,12 +963,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Theo dõi dấu của cận dưới",
-                "content": "Đặt $H'(t)=t\\sin t$. Khi đó $g(x)=H(1+2x)-H(1-2x)$. Đạo hàm cận trên là $2$ và cận dưới là $-2$, nên dấu trừ trước $H(1-2x)$ biến thành dấu cộng sau khi nhân $-2$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $g(x) = \\int_0^{1+2x} t\\sin t\\,dt - \\int_0^{1-2x} t\\sin t\\,dt$:\n$$g'(x) = (1+2x)\\sin(1+2x)\\cdot 2 - (1-2x)\\sin(1-2x)\\cdot(-2) = 2(1+2x)\\sin(1+2x) + 2(1-2x)\\sin(1-2x).$$"
+                "stepTitle": "Quy tắc Leibniz (đạo hàm cận dưới âm)",
+                "content": "$$g'(x) = (1+2x)\\sin(1+2x)\\cdot 2 - (1-2x)\\sin(1-2x)\\cdot(-2) = 2(1+2x)\\sin(1+2x) + 2(1-2x)\\sin(1-2x)$$"
               }
             ],
             "finalAnswer": "$2(1+2x)\\sin(1+2x) + 2(1-2x)\\sin(1-2x)$"
@@ -1153,12 +977,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Áp dụng quy tắc dây chuyền",
-                "content": "Với $H'(t)=e^{t^2}$, viết $F(x)=H(x^2)-H(x)$. Ở cận trên, đạo hàm $x^2$ cho hệ số $2x$ còn số mũ là $(x^2)^2=x^4$. Ở cận dưới, đạo hàm $x$ bằng $1$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Với $h(x) = x$, $g(x) = x^2$:\n$$F'(x) = e^{(x^2)^2}\\cdot 2x - e^{x^2}\\cdot 1 = 2x e^{x^4} - e^{x^2}.$$"
+                "stepTitle": "Quy tắc Leibniz",
+                "content": "$$F'(x) = e^{(x^2)^2}\\cdot(x^2)' - e^{x^2}\\cdot(x)' = 2xe^{x^4} - e^{x^2}$$"
               }
             ],
             "finalAnswer": "$2x e^{x^4} - e^{x^2}$"
@@ -1171,12 +991,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét miền khả vi",
-                "content": "Với $x>0$, đạo hàm hai cận $2x$ và $\\sqrt x$ lần lượt là $2$ và $1/(2\\sqrt x)$. Viết tích phân thành $H(2x)-H(\\sqrt x)$ với $H'(t)=\\arctan t$ để thấy cận dưới đóng góp với dấu trừ."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Với $x > 0$, $h(x) = \\sqrt{x} \\implies h'(x) = \\frac{1}{2\\sqrt{x}}$ và $g(x) = 2x \\implies g'(x) = 2$:\n$$F'(x) = 2\\arctan(2x) - \\frac{\\arctan(\\sqrt{x})}{2\\sqrt{x}}.$$"
+                "stepTitle": "Quy tắc Leibniz ($x > 0$)",
+                "content": "$$F'(x) = \\arctan(2x)\\cdot 2 - \\arctan(\\sqrt{x})\\cdot\\frac{1}{2\\sqrt{x}} = 2\\arctan(2x) - \\frac{\\arctan(\\sqrt{x})}{2\\sqrt{x}}$$"
               }
             ],
             "finalAnswer": "$F'(x)=2\\arctan(2x)-\\frac{\\arctan(\\sqrt x)}{2\\sqrt x}$ với $x>0$."
@@ -1189,12 +1005,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra điều kiện logarit",
-                "content": "Cần cả $\\sin x>-1/2$ và $\\cos x>-1/2$ để $1+2v>0$ suốt đoạn nối hai cận. Với $H'(v)=\\ln(1+2v)$ ta có $y=H(\\sin x)-H(\\cos x)$. Hệ số ở cận dưới là $-(\\cos x)'=\\sin x$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Trên miền có $1 + 2\\sin x > 0$ và $1 + 2\\cos x > 0$:\n$$y' = \\ln(1 + 2\\sin x)\\cdot(\\sin x)' - \\ln(1 + 2\\cos x)\\cdot(\\cos x)' = \\cos x\\ln(1 + 2\\sin x) + \\sin x\\ln(1 + 2\\cos x).$$"
+                "stepTitle": "Quy tắc Leibniz (đk $1+2\\sin x, 1+2\\cos x > 0$)",
+                "content": "$$y' = \\ln(1+2\\sin x)\\cdot(\\sin x)' - \\ln(1+2\\cos x)\\cdot(\\cos x)' = \\cos x\\ln(1+2\\sin x) + \\sin x\\ln(1+2\\cos x)$$"
               }
             ],
             "finalAnswer": "$\\cos x\\ln(1 + 2\\sin x) + \\sin x\\ln(1 + 2\\cos x)$"
@@ -1296,12 +1108,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi góc",
-                "content": "Đặt $u=\\pi t/2$ để cos chỉ còn một biến đơn. Vì $du=(\\pi/2)dt$, phải nhân nguyên hàm với $2/\\pi$. Hai cận cho $\\sin(\\pi/2)-\\sin0=1$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = \\frac{\\pi t}{2}$ ($0 \\to \\frac{\\pi}{2}$): $\\frac{2}{\\pi}\\int_0^{\\pi/2}\\cos u\\,du = \\frac{2}{\\pi}$."
+                "stepTitle": "Đổi biến $u = \\frac{\\pi t}{2}$",
+                "content": "$du = \\frac{\\pi}{2}dt$; $t: 0\\to 1 \\implies u: 0\\to \\frac{\\pi}{2}$:\n$$\\frac{2}{\\pi}\\int_0^{\\pi/2}\\cos u\\,du = \\frac{2}{\\pi}[\\sin u]_0^{\\pi/2} = \\frac{2}{\\pi}$$"
               }
             ],
             "finalAnswer": "$\\frac{2}{\\pi}$"
@@ -1314,12 +1122,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đưa về lũy thừa đơn",
-                "content": "Đặt $u=3t-1$ vì $du=3dt$ có hệ số không đổi. Tích phân trở thành $\\frac13\\int_{-1}^{2}u^{50}du$. Chia thêm cho $51$ được mẫu $153$. Vì $51$ lẻ, trừ $(-1)^{51}$ tức cộng $1$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = 3t - 1$ ($t=0 \\to -1$, $t=1 \\to 2$):\n$$\\frac{1}{3}\\int_{-1}^2 u^{50}\\,du = \\frac{2^{51} - (-1)^{51}}{153} = \\frac{2^{51} + 1}{153}.$$"
+                "stepTitle": "Đổi biến $u = 3t - 1$",
+                "content": "$du = 3\\,dt$; $t: 0\\to 1 \\implies u: -1\\to 2$:\n$$\\frac{1}{3}\\int_{-1}^2 u^{50}\\,du = \\frac{2^{51} - (-1)^{51}}{153} = \\frac{2^{51}+1}{153}$$"
               }
             ],
             "finalAnswer": "$\\frac{2^{51} + 1}{153}$"
@@ -1332,12 +1136,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi biểu thức trong căn",
-                "content": "Đặt $u=1+7x$ cho $dx=du/7$, hai cận là $1,8$. Viết căn bậc ba thành $u^{1/3}$ rồi cộng một vào số mũ được $4/3$. Vì $8^{4/3}=2^4=16$, hiệu ở hai cận bằng $15$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = 1 + 7x$ ($1 \\to 8$):\n$$\\frac{1}{7}\\int_1^8 u^{1/3}\\,du = \\frac{1}{7}\\cdot\\frac{3}{4}\\big[u^{4/3}\\big]_1^8 = \\frac{3}{28}(16 - 1) = \\frac{45}{28}.$$"
+                "stepTitle": "Đổi biến $u = 1 + 7x$",
+                "content": "$dx = \\frac{du}{7}$; $x: 0\\to 1 \\implies u: 1\\to 8$:\n$$\\frac{1}{7}\\int_1^8 u^{1/3}\\,du = \\frac{3}{28}[u^{4/3}]_1^8 = \\frac{3}{28}(16 - 1) = \\frac{45}{28}$$"
               }
             ],
             "finalAnswer": "$\\frac{45}{28}$"
@@ -1350,12 +1150,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đưa về đạo hàm của cot",
-                "content": "Đặt $u=t/2$ nên $dt=2du$ và các cận mới là $\\pi/6,\\pi/3$. Vì $(\\cot u)'=-\\csc^2u$, dùng nguyên hàm $-2\\cot u$. Hai giá trị cot lần lượt là $\\sqrt3,1/\\sqrt3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = \\frac{t}{2}$ ($\\frac{\\pi}{6} \\to \\frac{\\pi}{3}$):\n$$2\\int_{\\pi/6}^{\\pi/3}\\csc^2 u\\,du = 2\\Big[-\\cot u\\Big]_{\\pi/6}^{\\pi/3} = 2\\left(\\sqrt{3} - \\frac{1}{\\sqrt{3}}\\right) = \\frac{4}{\\sqrt{3}}.$$"
+                "stepTitle": "Đổi biến $u = \\frac{t}{2}$",
+                "content": "$dt = 2\\,du$; $t: \\frac{\\pi}{3}\\to \\frac{2\\pi}{3} \\implies u: \\frac{\\pi}{6}\\to \\frac{\\pi}{3}$:\n$$2\\int_{\\pi/6}^{\\pi/3}\\csc^2 u\\,du = 2[-\\cot u]_{\\pi/6}^{\\pi/3} = 2\\left(\\sqrt{3} - \\frac{1}{\\sqrt{3}}\\right) = \\frac{4}{\\sqrt{3}}$$"
               }
             ],
             "finalAnswer": "$\\frac{4}{\\sqrt{3}}$"
@@ -1368,12 +1164,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận dạng đạo hàm mẫu",
-                "content": "Đặt $u=\\cos t$ để $\\sin t\\,dt=-du$. Hai cận mới là $1,\\sqrt3/2$. Đảo cận khử dấu âm rồi tích phân $u^{-2}$ được $-1/u$. Ở cận nhỏ $1/u=2/\\sqrt3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = \\cos t$ ($1 \\to \\frac{\\sqrt{3}}{2}$):\n$$\\int_{\\sqrt{3}/2}^1 \\frac{du}{u^2} = \\left[-\\frac{1}{u}\\right]_{\\sqrt{3}/2}^1 = \\frac{2}{\\sqrt{3}} - 1.$$"
+                "stepTitle": "Đổi biến $u = \\cos t$",
+                "content": "$du = -\\sin t\\,dt$; $t: 0\\to \\frac{\\pi}{6} \\implies u: 1\\to \\frac{\\sqrt{3}}{2}$:\n$$\\int_{\\sqrt{3}/2}^1 \\frac{du}{u^2} = \\left[-\\frac{1}{u}\\right]_{\\sqrt{3}/2}^1 = \\frac{2}{\\sqrt{3}} - 1$$"
               }
             ],
             "finalAnswer": "$\\frac{2}{\\sqrt{3}} - 1$"
@@ -1386,12 +1178,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khử căn ở mẫu",
-                "content": "Chọn $u=2+\\sqrt x$ vì $du=dx/(2\\sqrt x)$, nên $dx/\\sqrt x=2du$. Tại $x=1,4$ có $u=3,4$. Nguyên hàm của $2\\sqrt u$ là $4u^{3/2}/3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = 2 + \\sqrt{x} \\implies du = \\frac{dx}{2\\sqrt{x}}$ ($x=1 \\to u=3$, $x=4 \\to u=4$):\n$$2\\int_3^4 \\sqrt{u}\\,du = \\frac{4}{3}\\big(4^{3/2} - 3^{3/2}\\big) = \\frac{4}{3}(8 - 3\\sqrt{3}).$$"
+                "stepTitle": "Đổi biến $u = 2 + \\sqrt{x}$",
+                "content": "$du = \\frac{dx}{2\\sqrt{x}}$; $x: 1\\to 4 \\implies u: 3\\to 4$:\n$$2\\int_3^4 \\sqrt{u}\\,du = \\frac{4}{3}(4^{3/2} - 3^{3/2}) = \\frac{4}{3}(8 - 3\\sqrt{3})$$"
               }
             ],
             "finalAnswer": "$\\frac{4}{3}(8 - 3\\sqrt{3})$"
@@ -1404,12 +1192,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi số mũ",
-                "content": "Vì $(1/x)'=-1/x^2$, chọn $u=1/x$ để $dx/x^2=-du$. Khi $x$ tăng từ $1$ đến $2$, $u$ giảm từ $1$ đến $1/2$. Đảo cận khử dấu trừ và dùng $e^{1/2}=\\sqrt e$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = \\frac{1}{x} \\implies du = -\\frac{dx}{x^2}$ ($1 \\to \\frac{1}{2}$):\n$$\\int_{1/2}^1 e^u\\,du = e - \\sqrt{e}.$$"
+                "stepTitle": "Đổi biến $u = \\frac{1}{x}$",
+                "content": "$du = -\\frac{dx}{x^2}$; $x: 1\\to 2 \\implies u: 1\\to \\frac{1}{2}$:\n$$\\int_{1/2}^1 e^u\\,du = e - \\sqrt{e}$$"
               }
             ],
             "finalAnswer": "$e - \\sqrt{e}$"
@@ -1422,12 +1206,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khớp vi phân với tử",
-                "content": "Đặt $u=e^x$ cho $du=e^xdx$. Mẫu trở thành $1+u^2$ vì $e^{2x}=(e^x)^2$. Cận mới $1,e$ cho nguyên hàm $\\arctan u$ với $\\arctan1=\\pi/4$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = e^x \\implies du = e^x\\,dx$ ($1 \\to e$):\n$$\\int_1^e \\frac{du}{1 + u^2} = \\arctan e - \\frac{\\pi}{4}.$$"
+                "stepTitle": "Đổi biến $u = e^x$",
+                "content": "$du = e^x\\,dx$; $x: 0\\to 1 \\implies u: 1\\to e$:\n$$\\int_1^e \\frac{du}{1+u^2} = [\\arctan u]_1^e = \\arctan e - \\frac{\\pi}{4}$$"
               }
             ],
             "finalAnswer": "$\\arctan e - \\frac{\\pi}{4}$"
@@ -1440,12 +1220,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra đối xứng",
-                "content": "Trên đoạn đã cho, $\\cos x>0$ nên tan liên tục. Thay $x$ bằng $-x$ được $(-x)^3+(-x)^4\\tan(-x)=-x^3-x^4\\tan x$. Hai dải tại $x$ và $-x$ có cùng độ lớn, trái dấu."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Hàm $f(x) = x^3 + x^4\\tan x$ liên tục và lẻ trên $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$ $\\implies \\int_{-\\pi/4}^{\\pi/4} f(x)\\,dx = 0$."
+                "stepTitle": "Hàm lẻ liên tục trên $[-a, a]$",
+                "content": "Trên $[-\\frac{\\pi}{4}, \\frac{\\pi}{4}]$, $\\cos x > 0$ nên $f(x) = x^3 + x^4\\tan x$ liên tục và $f(-x) = -f(x) \\implies \\int_{-\\pi/4}^{\\pi/4} f(x)\\,dx = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1458,12 +1234,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận dạng hàm hợp",
-                "content": "Hàm sin bên trong có đạo hàm là thừa số $\\cos x$ bên ngoài. Đặt $u=\\sin x$ cho $du=\\cos x\\,dx$. Cận đổi từ $0,\\pi/2$ sang $0,1$ và nguyên hàm của $\\sin u$ là $-\\cos u$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = \\sin x$ ($0 \\to 1$):\n$$\\int_0^1 \\sin u\\,du = \\Big[-\\cos u\\Big]_0^1 = 1 - \\cos 1.$$"
+                "stepTitle": "Đổi biến $u = \\sin x$",
+                "content": "$du = \\cos x\\,dx$; $x: 0\\to \\frac{\\pi}{2} \\implies u: 0\\to 1$:\n$$\\int_0^1 \\sin u\\,du = [-\\cos u]_0^1 = 1 - \\cos 1$$"
               }
             ],
             "finalAnswer": "$1 - \\cos 1$"
@@ -1476,12 +1248,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Viết dưới dạng lũy thừa",
-                "content": "Vì $1+2x>0$, lấy $u=1+2x$ để hàm dưới dấu tích phân thành $u^{-2/3}$. Với $dx=du/2$, nguyên hàm là $3u^{1/3}/2$. Hai cận mới $1,27$ có căn bậc ba là $1,3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = 1 + 2x$ ($1 \\to 27$):\n$$\\frac{1}{2}\\int_1^{27} u^{-2/3}\\,du = \\frac{3}{2}\\big[u^{1/3}\\big]_1^{27} = \\frac{3}{2}(3 - 1) = 3.$$"
+                "stepTitle": "Đổi biến $u = 1 + 2x$",
+                "content": "$dx = \\frac{du}{2}$; $x: 0\\to 13 \\implies u: 1\\to 27$:\n$$\\frac{1}{2}\\int_1^{27} u^{-2/3}\\,du = \\frac{3}{2}[u^{1/3}]_1^{27} = \\frac{3}{2}(3 - 1) = 3$$"
               }
             ],
             "finalAnswer": "$3$"
@@ -1494,12 +1262,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khử thừa số x",
-                "content": "Chọn $u=a^2-x^2$ vì $du=-2x\\,dx$. Cận mới là $a^2,0$, đảo thứ tự để bỏ dấu âm. Hệ số sau tích phân là $(1/2)(2/3)=1/3$. Vì $a>0$, $(a^2)^{3/2}=a^3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = a^2 - x^2$ ($a^2 \\to 0$):\n$$\\frac{1}{2}\\int_0^{a^2}\\sqrt{u}\\,du = \\frac{1}{3}\\big[u^{3/2}\\big]_0^{a^2} = \\frac{a^3}{3}.$$"
+                "stepTitle": "Đổi biến $u = a^2 - x^2$",
+                "content": "$du = -2x\\,dx$; $x: 0\\to a \\implies u: a^2\\to 0$:\n$$\\frac{1}{2}\\int_0^{a^2}\\sqrt{u}\\,du = \\frac{1}{3}[u^{3/2}]_0^{a^2} = \\frac{a^3}{3}$$"
               }
             ],
             "finalAnswer": "$\\frac{a^3}{3}$"
@@ -1512,12 +1276,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi biểu thức dưới căn",
-                "content": "Đặt $u=x^2+a^2$, do đó $x\\,dx=du/2$ và hai cận là $a^2,2a^2$. Nguyên hàm của $\\sqrt u/2$ là $u^{3/2}/3$. Ở cận trên, $(2a^2)^{3/2}=2\\sqrt2\\,a^3$ vì $a>0$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = x^2 + a^2$ ($a^2 \\to 2a^2$):\n$$\\frac{1}{2}\\int_{a^2}^{2a^2}\\sqrt{u}\\,du = \\frac{1}{3}\\big((2a^2)^{3/2} - a^3\\big) = \\frac{2\\sqrt{2} - 1}{3}a^3.$$"
+                "stepTitle": "Đổi biến $u = x^2 + a^2$",
+                "content": "$du = 2x\\,dx$; $x: 0\\to a \\implies u: a^2\\to 2a^2$:\n$$\\frac{1}{2}\\int_{a^2}^{2a^2}\\sqrt{u}\\,du = \\frac{1}{3}((2a^2)^{3/2} - a^3) = \\frac{2\\sqrt{2}-1}{3}a^3$$"
               }
             ],
             "finalAnswer": "$\\frac{2\\sqrt{2} - 1}{3}a^3$"
@@ -1530,12 +1290,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra tính lẻ",
-                "content": "Với $f(x)=x^4\\sin x$, ta có $f(-x)=(-x)^4\\sin(-x)=-x^4\\sin x$. Đổi biến $x=-u$ trên nửa trái biến tích phân đó thành đối của tích phân trên nửa phải."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Hàm $x^4\\sin x$ liên tục và lẻ trên $[-\\frac{\\pi}{3}, \\frac{\\pi}{3}]$ $\\implies \\int_{-\\pi/3}^{\\pi/3} x^4\\sin x\\,dx = 0$."
+                "stepTitle": "Hàm lẻ liên tục trên $[-a, a]$",
+                "content": "$f(x) = x^4\\sin x$ liên tục trên $[-\\frac{\\pi}{3}, \\frac{\\pi}{3}]$ và $f(-x) = (-x)^4\\sin(-x) = -f(x) \\implies \\int_{-\\pi/3}^{\\pi/3} f(x)\\,dx = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1548,12 +1304,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi cả thừa số ngoài căn",
-                "content": "Đặt $u=x-1$ thì $dx=du$ và $x=u+1$. Vì thế $x\\sqrt{x-1}$ trở thành $(u+1)\\sqrt u=u^{3/2}+u^{1/2}$. Hai cận mới là $0,1$ và hệ số nguyên hàm tương ứng là $2/5,2/3$."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = x - 1 \\implies x = u + 1$ ($0 \\to 1$):\n$$\\int_0^1 (u+1)\\sqrt{u}\\,du = \\left[\\frac{2}{5}u^{5/2} + \\frac{2}{3}u^{3/2}\\right]_0^1 = \\frac{2}{5} + \\frac{2}{3} = \\frac{16}{15}.$$"
+                "stepTitle": "Đổi biến $u = x - 1$",
+                "content": "$x = u + 1$, $dx = du$; $x: 1\\to 2 \\implies u: 0\\to 1$:\n$$\\int_0^1 (u+1)\\sqrt{u}\\,du = \\left[\\frac{2}{5}u^{5/2} + \\frac{2}{3}u^{3/2}\\right]_0^1 = \\frac{2}{5} + \\frac{2}{3} = \\frac{16}{15}$$"
               }
             ],
             "finalAnswer": "$\\frac{16}{15}$"
@@ -1566,12 +1318,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi tử và mẫu cùng lúc",
-                "content": "Với $u=1+2x$, ta có $x=(u-1)/2$ và $dx=du/2$. Tích phân trở thành $\\frac14\\int_1^9(u^{1/2}-u^{-1/2})du$. Nguyên hàm trong ngoặc là $2u^{3/2}/3-2\\sqrt u$, nhận giá trị $12$ và $-4/3$ ở hai cận."
-              },
-              {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Đặt $u = \\sqrt{1 + 2x} \\implies x = \\frac{u^2 - 1}{2},\\ dx = u\\,du$ ($x=0 \\to u=1$; $x=4 \\to u=3$):\n$$\\int_1^3 \\frac{u^2 - 1}{2 u}\\cdot u\\,du = \\frac{1}{2}\\left[\\frac{u^3}{3} - u\\right]_1^3 = \\frac{1}{2}\\left(6 - \\left(-\\frac{2}{3}\\right)\\right) = \\frac{10}{3}.$$"
+                "stepTitle": "Đổi biến $u = \\sqrt{1 + 2x}$",
+                "content": "$x = \\frac{u^2-1}{2}$, $dx = u\\,du$; $x: 0\\to 4 \\implies u: 1\\to 3$:\n$$\\int_1^3 \\frac{u^2-1}{2u}\\cdot u\\,du = \\frac{1}{2}\\left[\\frac{u^3}{3} - u\\right]_1^3 = \\frac{1}{2}\\left(6 + \\frac{2}{3}\\right) = \\frac{10}{3}$$"
               }
             ],
             "finalAnswer": "$\\frac{10}{3}$"
@@ -1589,20 +1337,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Hoán đổi hai thừa số",
-            "content": "Muốn đổi vai trò của $x$ và $1-x$, phản xạ đoạn $[0,1]$ qua trung điểm bằng $u=1-x$. Khi đó $x=1-u$, $1-x=u$ và $dx=-du$. Cận đảo chiều triệt tiêu dấu trừ. Vì $a,b>0$ hai hàm đều liên tục cả ở đầu mút."
-          },
-          {
-            "stepTitle": "Đặt biến mới $u = 1 - x$",
-            "content": "- Từ $u = 1 - x \\implies x = 1 - u$ và $dx = -du$.\n- Đổi cận: khi $x = 0 \\to u = 1$; khi $x = 1 \\to u = 0$."
-          },
-          {
-            "stepTitle": "Thay vào tích phân và đảo cận",
-            "content": "$$\\int_0^1 x^a(1 - x)^b\\,dx = \\int_1^0 (1 - u)^a u^b(-du) = \\int_0^1 u^b(1 - u)^a\\,du$$"
-          },
-          {
-            "stepTitle": "Đổi lại tên biến câm $u \\to x$",
-            "content": "$$\\int_0^1 u^b(1 - u)^a\\,du = \\int_0^1 x^b(1 - x)^a\\,dx \\quad (\\text{điều phải chứng minh}).$$"
+            "stepTitle": "Đổi biến $u = 1 - x$",
+            "content": "$x = 1 - u$, $dx = -du$; $x: 0\\to 1 \\implies u: 1\\to 0$ (đảo cận khử dấu trừ):\n$$\\int_0^1 x^a(1-x)^b\\,dx = \\int_1^0 (1-u)^a u^b(-du) = \\int_0^1 u^b(1-u)^a\\,du = \\int_0^1 x^b(1-x)^a\\,dx.$$"
           }
         ],
         "finalAnswer": "$\\int_0^1 x^a(1-x)^b\\,dx=\\int_0^1 x^b(1-x)^a\\,dx$."
@@ -1626,12 +1362,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Dùng đối xứng để loại x",
-            "content": "Đặt $w(x)=\\sin x/(1+\\cos^2x)$. Vì $\\sin(\\pi-x)=\\sin x$ và $\\cos(\\pi-x)=-\\cos x$, ta có $w(\\pi-x)=w(x)$. Khi cộng hai biểu thức tích phân, hệ số $x+(\\pi-x)=\\pi$ trở thành hằng số."
+            "stepTitle": "Chứng minh phép thế $u = \\pi - x$",
+            "content": "Đặt $K = \\int_0^\\pi xf(\\sin x)\\,dx$. Với $u = \\pi - x$ ($dx = -du$, $\\sin(\\pi - u) = \\sin u$):\n$$K = \\int_0^\\pi (\\pi - u)f(\\sin u)\\,du = \\pi\\int_0^\\pi f(\\sin x)\\,dx - K \\implies K = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$$"
           },
           {
-            "stepTitle": "Tính và rút gọn",
-            "content": "**Phần 1 (Chứng minh đẳng thức đối xứng):**\n- Ký hiệu $K = \\int_0^\\pi x f(\\sin x)\\,dx$. Đặt $u = \\pi - x \\implies x = \\pi - u,\\ dx = -du$ ($x=0 \\to u=\\pi$, $x=\\pi \\to u=0$):\n$$K = \\int_\\pi^0 (\\pi - u)f\\big(\\sin(\\pi - u)\\big)(-du) = \\int_0^\\pi (\\pi - u)f(\\sin u)\\,du = \\pi\\int_0^\\pi f(\\sin x)\\,dx - K$$\n- Chuyển $-K$ sang vế trái: $2K = \\pi\\int_0^\\pi f(\\sin x)\\,dx \\implies K = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,dx$.\n\n**Phần 2 (Tính tích phân áp dụng):**\n- Vì $1 + \\cos^2 x = 2 - \\sin^2 x$ chỉ phụ thuộc vào $\\sin x$, áp dụng đẳng thức vừa chứng minh:\n$$I = \\int_0^\\pi \\frac{x\\sin x}{1 + \\cos^2 x}\\,dx = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin x}{1 + \\cos^2 x}\\,dx$$\n- Đặt $t = \\cos x \\implies dt = -\\sin x\\,dx$ ($x=0 \\to t=1$, $x=\\pi \\to t=-1$):\n$$I = \\frac{\\pi}{2}\\int_1^{-1} \\frac{-dt}{1 + t^2} = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{dt}{1 + t^2} = \\frac{\\pi}{2}\\Big[\\arctan t\\Big]_{-1}^1 = \\frac{\\pi}{2}\\left(\\frac{\\pi}{4} - \\left(-\\frac{\\pi}{4}\\right)\\right) = \\frac{\\pi^2}{4}.$$"
+            "stepTitle": "Áp dụng tính tích phân",
+            "content": "Vì $1+\\cos^2 x = 2 - \\sin^2 x$ chỉ phụ thuộc $\\sin x$, đặt $t = \\cos x$ ($dt = -\\sin x\\,dx$):\n$$I = \\frac{\\pi}{2}\\int_0^\\pi \\frac{\\sin x\\,dx}{1+\\cos^2 x} = \\frac{\\pi}{2}\\int_{-1}^1 \\frac{dt}{1+t^2} = \\frac{\\pi}{2}[\\arctan t]_{-1}^1 = \\frac{\\pi}{2}\\cdot\\frac{\\pi}{2} = \\frac{\\pi^2}{4}$$"
           }
         ],
         "finalAnswer": "$\\pi^2/4$"
@@ -1682,12 +1418,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đổi sang góc phụ",
-                "content": "Muốn thay cos bằng sin, dùng $\\cos x=\\sin(\\pi/2-x)$. Phép đặt $u=\\pi/2-x$ giữ nguyên đoạn nhưng đảo hai đầu. Vì $du=-dx$ nên dấu âm triệt tiêu khi đảo cận. Hai đối số của $f$ đều nằm trong $[0,1]$."
-              },
-              {
-                "stepTitle": "Thực hiện đổi biến",
-                "content": "Đặt $u = \\frac{\\pi}{2} - x \\implies x = \\frac{\\pi}{2} - u$ và $dx = -du$.\n- Đổi cận: $x = 0 \\to u = \\frac{\\pi}{2}$; $x = \\frac{\\pi}{2} \\to u = 0$.\n- Sử dụng $\\cos\\left(\\frac{\\pi}{2} - u\\right) = \\sin u$:\n$$\\int_0^{\\pi/2} f(\\cos x)\\,dx = \\int_{\\pi/2}^0 f\\left(\\cos\\left(\\frac{\\pi}{2} - u\\right)\\right)(-du) = \\int_0^{\\pi/2} f(\\sin u)\\,du = \\int_0^{\\pi/2} f(\\sin x)\\,dx.$$"
+                "stepTitle": "Đổi biến $u = \\frac{\\pi}{2} - x$",
+                "content": "$dx = -du$, $\\cos(\\frac{\\pi}{2} - u) = \\sin u$; cận đảo $\\frac{\\pi}{2}\\to 0$ khử dấu trừ:\n$$\\int_0^{\\pi/2} f(\\cos x)\\,dx = \\int_{\\pi/2}^0 f(\\sin u)(-du) = \\int_0^{\\pi/2} f(\\sin u)\\,du = \\int_0^{\\pi/2} f(\\sin x)\\,dx.$$"
               }
             ],
             "finalAnswer": "$\\int_0^{\\pi/2}f(\\cos x)dx=\\int_0^{\\pi/2}f(\\sin x)dx$."
@@ -1700,12 +1432,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tạo hệ hai phương trình",
-                "content": "Chọn $f(t)=t^2$ liên tục trên $[0,1]$. Theo ý trước, hai tích phân bằng nhau. Tổng của chúng là tích phân của $\\sin^2x+\\cos^2x=1$, bằng chiều dài đoạn $\\pi/2$."
-              },
-              {
-                "stepTitle": "Chia đều tổng",
-                "content": "Áp dụng phần (a) với $f(t) = t^2$:\n$$I = \\int_0^{\\pi/2} \\cos^2 x\\,dx = \\int_0^{\\pi/2} \\sin^2 x\\,dx$$\nCộng hai biểu thức lại:\n$$2I = \\int_0^{\\pi/2} (\\cos^2 x + \\sin^2 x)\\,dx = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}.$$\nVậy $\\int_0^{\\pi/2} \\cos^2 x\\,dx = \\int_0^{\\pi/2} \\sin^2 x\\,dx = \\frac{\\pi}{4}$."
+                "stepTitle": "Áp dụng phần (a) với $f(t) = t^2$",
+                "content": "Đặt $I = \\int_0^{\\pi/2}\\cos^2 x\\,dx = \\int_0^{\\pi/2}\\sin^2 x\\,dx$. Cộng hai biểu thức:\n$$2I = \\int_0^{\\pi/2}(\\cos^2 x + \\sin^2 x)\\,dx = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}.$$"
               }
             ],
             "finalAnswer": "Mỗi tích phân bằng $\\pi/4$."

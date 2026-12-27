@@ -23,7 +23,7 @@
           "id": "b1-def-imp",
           "type": "definition",
           "title": "Phương pháp Đạo hàm Ngầm định và Công thức Tham số",
-          "markdown": "- **Đạo hàm hàm ẩn (Implicit Differentiation):** Khi $x, y$ thỏa phương trình $F(x, y) = 0$, coi $y = y(x)$ là hàm khả vi của $x$ và lấy đạo hàm hai vế theo $x$; mọi số hạng chứa $y$ đều áp dụng Quy tắc dây chuyền:\n\n$$\\frac{d}{dx}[g(y)] = g'(y)\\cdot y'$$\n\n- **Đạo hàm đường cong tham số:** Nếu $x = f(t)$ và $y = g(t)$ khả vi với $f'(t) \\ne 0$:\n\n$$\\frac{dy}{dx} = \\frac{g'(t)}{f'(t)} = \\frac{dy/dt}{dx/dt}$$",
+          "markdown": "- **Hàm ẩn** $F(x,y)=0$: coi $y = y(x)$, đạo hàm hai vế theo $x$ với $\\frac{d}{dx}[g(y)] = g'(y)\\cdot y'$.\n- **Tham số** $x = f(t), y = g(t)$ ($f'(t) \\ne 0$):\n\n$$\\frac{dy}{dx} = \\frac{g'(t)}{f'(t)} = \\frac{dy/dt}{dx/dt}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -31,7 +31,7 @@
           "id": "b1-algo-imp",
           "type": "algorithm",
           "title": "Thuật toán 4 bước tìm y' và y'' của hàm ẩn",
-          "markdown": "1. Lấy đạo hàm hai vế phương trình gốc theo biến $x$ (cẩn thận quy tắc tích cho hạng tử như $xy$, $2xy^3$ hay hàm hợp như $\\sin(xy)$).\n2. Gom tất cả số hạng có chứa $y'$ về vế trái, chuyển các số hạng không chứa $y'$ sang vế phải.\n3. Đặt $y'$ làm nhân tử chung rồi chia để cô lập $y'$ theo $x$ và $y$.\n4. **Nếu cần tính $y''$ tại điểm $(x_0, y_0)$:** Thay ngay $(x_0, y_0)$ tìm giá trị số $y'(x_0)$, đồng thời lấy đạo hàm lần nữa phương trình ở Bước 1 (hoặc dùng quy tắc thương trên $y'$) và thế ngược giá trị $y'$ vừa tính (không để dư $y'$ trong đáp số $y''$).",
+          "markdown": "1. Đạo hàm hai vế theo $x$ (chú ý quy tắc tích cho $xy, xy^3$, dây chuyền cho $\\sin(xy)$).\n2. Gom mọi số hạng chứa $y'$ về một vế, phần còn lại sang vế kia.\n3. Đặt $y'$ chung rồi chia để rút $y'$ theo $x, y$.\n4. **Tìm $y''$ tại $(x_0, y_0)$:** tính số $y'(x_0)$ trước → đạo hàm lại phương trình Bước 1 → thế $x_0, y_0, y'$ (không để dư $y'$).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -39,7 +39,7 @@
           "id": "b1-ex-imp",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Đạo hàm cấp một (Lá Descartes) và cấp hai của hàm ẩn\n\n1. Cho đường cong Lá Descartes $x^3 + y^3 = 3axy$. Tìm $y' = \\frac{dy}{dx}$.\n2. Cho $x^2 + xy + 2y^2 = 11$. Tính $y''$ tại điểm $(1, 2)$.\n\n💡 **Gợi ý hướng đi:** Ở (2), nhớ kiểm tra $(1, 2)$ thuộc đường cong ($1 + 2 + 8 = 11$), tính $y'(1,2)$ trước rồi đạo hàm phương trình bậc nhất của $y'$ thêm lần nữa.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Đạo hàm hai vế theo $x$:\n\n$$3x^2 + 3y^2 y' = 3a(y + xy') \\implies (y^2 - ax)y' = ay - x^2 \\implies y' = \\frac{ay - x^2}{y^2 - ax}$$\n\n- **Ý 2:** Đạo hàm lần 1 theo $x$:\n\n$$2x + (y + xy') + 4yy' = 0 \\implies y' = -\\frac{2x + y}{x + 4y}$$\n\n  Tại $(1, 2)$: $y' = -\\frac{2(1) + 2}{1 + 4(2)} = -\\frac{4}{9}$.\n  Đạo hàm phương trình $2x + y + (x + 4y)y' = 0$ thêm lần nữa theo $x$ (hoặc dùng quy tắc thương cho $-\\frac{2x+y}{x+4y}$):\n\n$$2 + y' + (1 + 4y')y' + (x + 4y)y'' = 0$$\n\n  Thay $x = 1, y = 2, y' = -\\frac{4}{9}$:\n\n$$2 - \\frac{4}{9} + \\left(1 - \\frac{16}{9}\\right)\\left(-\\frac{4}{9}\\right) + 9y'' = 0 \\iff \\frac{14}{9} + \\frac{28}{81} + 9y'' = 0 \\iff y'' = -\\frac{154}{729}$$",
+          "markdown": "(1) Tìm $y'$ của $x^3 + y^3 = 3axy$.\n(2) Tìm $y''$ của $x^2 + xy + 2y^2 = 11$ tại $(1,2)$.\n\n📝 **Lời giải:**\n- **Ý 1:** $3x^2 + 3y^2y' = 3a(y + xy') \\implies (y^2 - ax)y' = ay - x^2 \\implies y' = \\frac{ay - x^2}{y^2 - ax}$.\n- **Ý 2:** Đạo hàm lần 1: $2x + y + (x+4y)y' = 0 \\implies y' = -\\frac{2x+y}{x+4y}$. Tại $(1,2)$: $y' = -\\frac{4}{9}$.\n  Đạo hàm tiếp: $2 + y' + (1+4y')y' + (x+4y)y'' = 0$. Thế $x=1, y=2, y'=-\\frac{4}{9}$:\n\n$$2 - \\frac{4}{9} + \\left(1 - \\frac{16}{9}\\right)\\left(-\\frac{4}{9}\\right) + 9y'' = 0 \\iff \\frac{14}{9} + \\frac{28}{81} + 9y'' = 0 \\iff y'' = -\\frac{154}{729}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -47,7 +47,7 @@
           "id": "b1-pitfall-imp",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên nhân $y'$ khi đạo hàm hạng tử chứa $y$:** Ví dụ viết $(y^2)' = 2y$ thay vì $2y y'$, hoặc viết $(xy)' = y$ thay vì $y + xy'$.\n- **Quên thay $y'$ khi tính $y''$:** Rất nhiều bài dừng ở $y'' = -\\frac{2 + 2y' + 4(y')^2}{x+4y}$ mà quên thế biểu thức $y'$ (hoặc giá trị số $y'$ tại điểm cho trước) vào!\n- **Nhầm đạo hàm cấp hai tham số:** Với đường tham số, $\\frac{d^2y}{dx^2} \\ne \\frac{g''(t)}{f''(t)}$ mà phải tính $\\frac{d}{dt}(y'_x) / f'(t)$.",
+          "markdown": "- **Quên $y'$ khi đạo hàm $y$:** $(y^2)' = 2yy'$, $(xy)' = y + xy'$.\n- **Để sót $y'$ trong đáp số $y''$:** phải thế biểu thức hoặc giá trị số của $y'$ vào.\n- **Sai $y''$ tham số:** $\\frac{d^2y}{dx^2} = \\frac{d(y'_x)/dt}{f'(t)} \\ne \\frac{g''(t)}{f''(t)}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -120,7 +120,7 @@
           "id": "b2-thm-inv-trig",
           "type": "theorem",
           "title": "Định lý Hàm ngược & 6 công thức Lượng giác ngược",
-          "markdown": "- **Định lý Đạo hàm Hàm ngược:** Nếu $f$ liên tục, đơn điệu nghiêm ngặt, khả vi tại $g(x_0)$ với $g = f^{-1}$ và $f'(g(x_0)) \\ne 0$, thì:\n\n$$g'(x_0) = \\frac{1}{f'(g(x_0))}$$\n\n- **6 công thức Đạo hàm Lượng giác ngược (lưu ý nhóm co- mang dấu âm):**\n  + $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}, \\qquad (\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}} \\quad (|x| < 1)$\n  + $(\\arctan x)' = \\frac{1}{1 + x^2}, \\qquad (\\operatorname{arccot} x)' = -\\frac{1}{1 + x^2} \\quad (x \\in \\mathbb{R})$\n  + $(\\operatorname{arcsec} x)' = \\frac{1}{|x|\\sqrt{x^2 - 1}}, \\qquad (\\operatorname{arccsc} x)' = -\\frac{1}{|x|\\sqrt{x^2 - 1}} \\quad (|x| > 1)$\n\n<details><summary>Xem chứng minh (arcsin x)' và (arcsec x)' theo nhánh đơn điệu</summary>\n\n1. Với $y = \\arcsin x \\in (-\\pi/2, \\pi/2)$: $\\sin y = x$, lấy đạo hàm ngầm theo $x$ cho $(\\cos y)y' = 1$. Vì $y \\in (-\\pi/2, \\pi/2)$ nên $\\cos y = +\\sqrt{1 - \\sin^2 y} = \\sqrt{1 - x^2} > 0$, suy ra $y' = \\frac{1}{\\sqrt{1-x^2}}$.\n2. Với $y = \\operatorname{arcsec} x \\in [0, \\pi] \\setminus \\{\\pi/2\\}$: $\\sec y = x \\Rightarrow (\\sec y\\tan y)y' = 1$. Trên nhánh này, nếu $x > 1$ thì $y \\in (0, \\pi/2)$ nên $\\tan y > 0$; nếu $x < -1$ thì $y \\in (\\pi/2, \\pi)$ nên $\\tan y < 0$. Cả hai trường hợp đều cho $\\sec y\\tan y = |x|\\sqrt{x^2 - 1} > 0$, do đó có trị tuyệt đối $|x|$ ở mẫu!\n\n</details>",
+          "markdown": "- **Hàm ngược** ($g = f^{-1}$, $f'(g(x_0)) \\ne 0$): $g'(x_0) = \\frac{1}{f'(g(x_0))}$.\n- **6 đạo hàm lượng giác ngược** (nhóm `co-` mang dấu âm):\n  + $(\\arcsin x)' = -(\\arccos x)' = \\frac{1}{\\sqrt{1-x^2}}$ ($|x| < 1$)\n  + $(\\arctan x)' = -(\\operatorname{arccot} x)' = \\frac{1}{1+x^2}$ ($x \\in \\mathbb{R}$)\n  + $(\\operatorname{arcsec} x)' = -(\\operatorname{arccsc} x)' = \\frac{1}{|x|\\sqrt{x^2-1}}$ ($|x| > 1$)\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. $y = \\arcsin x \\in (-\\pi/2, \\pi/2)$: $(\\cos y)y' = 1$, $\\cos y = +\\sqrt{1-x^2} > 0 \\implies y' = \\frac{1}{\\sqrt{1-x^2}}$.\n2. $y = \\operatorname{arcsec} x \\in [0,\\pi]\\setminus\\{\\pi/2\\}$: $(\\sec y\\tan y)y' = 1$. Với $x>1$, $y\\in(0,\\pi/2)$ ($\\tan y>0$); với $x<-1$, $y\\in(\\pi/2,\\pi)$ ($\\tan y<0$) ⇒ cả hai đều cho $\\sec y\\tan y = |x|\\sqrt{x^2-1} > 0$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -128,7 +128,7 @@
           "id": "b2-algo-inv-trig",
           "type": "algorithm",
           "title": "Thuật toán đạo hàm hàm hợp lượng giác ngược",
-          "markdown": "1. Nhận diện hàm ngoài thuộc cặp nào ($\\arcsin/\\arccos$, $\\arctan/\\operatorname{arccot}$, $\\operatorname{arcsec}/\\operatorname{arccsc}$) và biểu thức ruột $u(x)$.\n2. Thay trực tiếp $u(x)$ vào chỗ của $x$ trong công thức chuẩn rồi **nhân thêm $u'(x)$** (theo Quy tắc dây chuyền).\n3. Rút gọn biểu thức căn thức dưới mẫu (lưu ý $\\sqrt{A^2} = |A|$) và quy đồng tử số nếu $u'(x)$ chứa phân số hoặc căn thức.",
+          "markdown": "1. Nhận diện hàm ngược ngoài và ruột $u(x)$.\n2. Thay $u(x)$ vào công thức chuẩn rồi **nhân $u'(x)$**.\n3. Rút gọn căn ($\\sqrt{A^2} = |A|$) và quy đồng nếu $u'$ có phân số/căn.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b2-ex-inv-trig",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Kết hợp dây chuyền và rút gọn đại số sâu\n\nTính đạo hàm các hàm số:\n1. $g(x) = \\operatorname{arcsec}(e^x)$ ($x > 0$)\n2. $y = \\arctan\\left(x - \\sqrt{1 + x^2}\\right)$\n\n💡 **Gợi ý hướng đi:** Ở (1) do $e^x > 0$ nên $|e^x| = e^x$ rút gọn trực tiếp với $u' = e^x$; ở (2) khai triển mẫu $1 + (x - \\sqrt{1+x^2})^2 = 2(1 + x^2) - 2x\\sqrt{1+x^2}$ để đặt nhân tử chung khử căn!\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Vì $x > 0 \\Rightarrow e^x > 1 > 0$:\n\n$$g'(x) = \\frac{1}{|e^x|\\sqrt{(e^x)^2 - 1}} \\cdot e^x = \\frac{e^x}{e^x\\sqrt{e^{2x} - 1}} = \\frac{1}{\\sqrt{e^{2x} - 1}}$$\n\n- **Ý 2:** Áp dụng $(\\arctan u)' = \\frac{u'}{1+u^2}$ với $u = x - \\sqrt{1+x^2}$:\n\n$$u' = 1 - \\frac{x}{\\sqrt{1+x^2}} = \\frac{\\sqrt{1+x^2} - x}{\\sqrt{1+x^2}}$$\n\n  Mẫu số $1 + u^2 = 1 + x^2 - 2x\\sqrt{1+x^2} + (1 + x^2) = 2\\sqrt{1+x^2}(\\sqrt{1+x^2} - x)$.\n  Chia tử cho mẫu và rút gọn nhân tử chung $\\sqrt{1+x^2} - x \\ne 0$:\n\n$$y' = \\frac{\\frac{\\sqrt{1+x^2} - x}{\\sqrt{1+x^2}}}{2\\sqrt{1+x^2}(\\sqrt{1+x^2} - x)} = \\frac{1}{2(1 + x^2)}$$",
+          "markdown": "Tính đạo hàm: (1) $g(x) = \\operatorname{arcsec}(e^x)$ ($x > 0$), (2) $y = \\arctan(x - \\sqrt{1+x^2})$.\n\n📝 **Lời giải:**\n- **Ý 1:** Vì $x > 0 \\implies e^x > 1 > 0$:\n\n$$g'(x) = \\frac{e^x}{|e^x|\\sqrt{e^{2x}-1}} = \\frac{1}{\\sqrt{e^{2x}-1}}$$\n\n- **Ý 2:** Đặt $u = x - \\sqrt{1+x^2} \\implies u' = 1 - \\frac{x}{\\sqrt{1+x^2}} = \\frac{\\sqrt{1+x^2}-x}{\\sqrt{1+x^2}}$.\n  Mẫu $1 + u^2 = 2(1+x^2) - 2x\\sqrt{1+x^2} = 2\\sqrt{1+x^2}(\\sqrt{1+x^2}-x)$. Rút gọn $\\sqrt{1+x^2}-x \\ne 0$:\n\n$$y' = \\frac{u'}{1+u^2} = \\frac{1}{2(1+x^2)}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b2-pitfall-inv-trig",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Nhầm $(f^{-1})'(x_0)$ với $\\frac{1}{f'(x_0)}$:** Sai cực kỳ phổ biến! Điểm lấy đạo hàm của $f'$ là $y_0 = f^{-1}(x_0)$, tức phải giải $f(y_0) = x_0$ trước rồi mới tính $\\frac{1}{f'(y_0)}$.\n- **Thiếu dấu trị tuyệt đối $|x|$ ở $\\operatorname{arcsec}$ và $\\operatorname{arccsc}$:** Với nhánh chuẩn $[0, \\pi]\\setminus\\{\\pi/2\\}$, $(\\operatorname{arcsec} x)'$ luôn **dương** khi $x < -1$ nên mẫu phải là $|x|\\sqrt{x^2-1}$.",
+          "markdown": "- **Nhầm $(f^{-1})'(x_0)$ với $\\frac{1}{f'(x_0)}$:** phải tìm $y_0 = f^{-1}(x_0)$ trước rồi tính $\\frac{1}{f'(y_0)}$.\n- **Thiếu $|x|$ ở $\\operatorname{arcsec}, \\operatorname{arccsc}$:** nhánh chuẩn luôn có $\\sec y\\tan y > 0$ nên cần $|x|\\sqrt{x^2-1}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

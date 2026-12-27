@@ -25,7 +25,7 @@
           "id": "b12-def-rep",
           "type": "definition",
           "title": "Bốn cách biểu diễn, Phép thử đường thẳng đứng và Ba điều kiện miền xác định",
-          "markdown": "- **Bốn cách biểu diễn hàm số:** Bằng **công thức**, bằng **bảng giá trị**, bằng **đồ thị** $\\Gamma_f = \\{(x, f(x)) : x \\in D\\}$ (chiếu lên trục $Ox$ cho miền xác định, chiếu lên trục $Oy$ cho tập giá trị), và bằng **mô tả lời**.\n- **Phép thử đường thẳng đứng:** Đường cong trong mặt phẳng $Oxy$ là đồ thị của một hàm số $y = f(x)$ $\\iff$ **không có** đường thẳng đứng nào cắt đồ thị tại nhiều hơn **1 điểm**.\n- **Ba điều kiện xác định thường gặp** (kết hợp bằng phép **giao** $\\cap$):\n\n$$\\sqrt[2k]{u(x)} : u(x) \\ge 0, \\qquad \\frac{1}{v(x)} : v(x) \\ne 0, \\qquad \\ln w(x) : w(x) > 0$$\n\n- **Hàm xác định từng phần:** Mỗi khoảng giá trị $x$ dùng một công thức riêng — điển hình là giá trị tuyệt đối $|x|$ và hàm bước nhảy Heaviside $H(t)$:\n\n$$|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases} \\qquad H(t) = \\begin{cases} 0, & t < 0 \\\\ 1, & t \\ge 0 \\end{cases}$$",
+          "markdown": "- **4 cách biểu diễn:** công thức, bảng giá trị, đồ thị $\\Gamma_f$ (chiếu $Ox$ → miền $D$, chiếu $Oy$ → tập giá trị), mô tả lời.\n- **Phép thử đường đứng:** đường cong là đồ thị hàm số ⇔ mọi đường đứng cắt tối đa **1 điểm**.\n- **3 điều kiện xác định** (giao $\\cap$):\n\n$$\\sqrt[2k]{u}: u\\ge 0, \\qquad \\frac{1}{v}: v\\ne 0, \\qquad \\ln w: w>0$$\n\n- **Hàm từng phần điển hình:**\n\n$$|x| = \\begin{cases} x, & x\\ge 0 \\\\ -x, & x<0 \\end{cases} \\qquad H(t) = \\begin{cases} 0, & t<0 \\\\ 1, & t\\ge 0 \\end{cases}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -33,7 +33,7 @@
           "id": "b12-algo-domain",
           "type": "algorithm",
           "title": "Thuật toán tìm miền xác định của hàm số phức hợp",
-          "markdown": "1. **Liệt kê mọi biểu thức có điều kiện:** Đánh dấu tất cả mẫu số, căn bậc chẵn, logarit, hàm lượng giác $\\tan x$ ($\\cos x \\ne 0$), $\\cot x$ ($\\sin x \\ne 0$).\n2. **Chú ý căn bậc chẵn nằm ở mẫu:** Viết thẳng bất đẳng thức **nghiêm ngặt** $u(x) > 0$ (căn bậc lẻ $\\sqrt[3]{u(x)}$ xác định với mọi $u(x) \\in \\mathbb{R}$).\n3. **Giao toàn bộ điều kiện trên trục số:** Kết luận miền $D$ dưới dạng khoảng, nửa khoảng hoặc hiệu tập hợp $\\mathbb{R} \\setminus \\{\\dots\\}$.",
+          "markdown": "1. Đánh dấu mẫu số, căn bậc chẵn, logarit, $\\tan x$ ($\\cos x\\ne 0$), $\\cot x$ ($\\sin x\\ne 0$).\n2. Căn bậc chẵn ở mẫu → đặt **nghiêm ngặt** $u(x)>0$ (căn bậc lẻ không cần điều kiện).\n3. Giao mọi điều kiện trên trục số → ghi dưới dạng khoảng hoặc $\\mathbb{R}\\setminus\\{\\dots\\}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -41,7 +41,7 @@
           "id": "b12-ex-domain-piecewise",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng tìm miền xác định có căn lồng và hàm từng phần\n\n(a) Tìm miền xác định của $h(x) = \\frac{1}{\\sqrt[4]{x^2 - 5x}}$ và $F(p) = \\sqrt{2 - \\sqrt{p}}$.\n(b) Với $f(x) = \\begin{cases} 1 - x & \\text{nếu } x \\le 1 \\\\ x^2 & \\text{nếu } x > 1 \\end{cases}$, tính $f(0), f(1), f(2)$.\n\n💡 **Gợi ý hướng đi:** Với (a), căn bậc 4 ở mẫu đòi hỏi biểu thức dưới căn dương hẳn; với (b), nhìn dấu $\\le$ và $>$ tại mốc $x = 1$.\n\n📝 **Lời giải chi tiết:**\n- **(a) Miền xác định:**\n  + $h(x)$: $x^2 - 5x > 0 \\iff x(x - 5) > 0 \\iff D_h = (-\\infty, 0) \\cup (5, +\\infty)$.\n  + $F(p)$: Cần đồng thời $p \\ge 0$ và $2 - \\sqrt{p} \\ge 0 \\iff 0 \\le \\sqrt{p} \\le 2 \\iff D_F = [0, 4]$.\n- **(b) Giá trị hàm từng phần:**\n  + $0 \\le 1 \\implies f(0) = 1 - 0 = 1$.\n  + $1 \\le 1 \\implies f(1) = 1 - 1 = 0$ (điểm đặc tại $(1, 0)$, nhánh $x^2$ có điểm rỗng tại $(1, 1)$).\n  + $2 > 1 \\implies f(2) = 2^2 = 4$.",
+          "markdown": "(a) Tìm miền $h(x)=\\frac{1}{\\sqrt[4]{x^2-5x}}$ và $F(p)=\\sqrt{2-\\sqrt{p}}$.\n(b) Với $f(x)=\\begin{cases} 1-x & x\\le 1 \\\\ x^2 & x>1 \\end{cases}$, tính $f(0),f(1),f(2)$.\n\n📝 **Lời giải:**\n- **(a)** $h$: $x^2-5x>0 \\iff x(x-5)>0 \\implies D_h=(-\\infty,0)\\cup(5,+\\infty)$.\n  + $F$: $p\\ge 0$ và $2-\\sqrt{p}\\ge 0 \\iff 0\\le\\sqrt{p}\\le 2 \\implies D_F=[0,4]$.\n- **(b)** $0\\le 1 \\Rightarrow f(0)=1$; $1\\le 1 \\Rightarrow f(1)=0$ (chấm đặc tại $(1,0)$, rỗng tại $(1,1)$); $2>1 \\Rightarrow f(2)=4$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -49,7 +49,7 @@
           "id": "b12-pitfall-domain",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Đặt điều kiện $u(x) \\ge 0$ cho căn bậc chẵn ở mẫu:** Quên loại nghiệm làm mẫu bằng $0$ (như $x = 0, x = 5$ trong $\\frac{1}{\\sqrt[4]{x^2 - 5x}}$).\n- **Nhầm điểm rỗng và điểm đặc trên đồ thị hàm từng phần:** Tại $x = 1$, chỉ nhánh chứa dấu bằng mới nhận điểm đặc; đường đứng đi qua hai điểm đặc cùng $x = 1$ sẽ vi phạm định nghĩa hàm số.",
+          "markdown": "- **Đặt $u\\ge 0$ cho căn chẵn ở mẫu:** quên loại nghiệm làm mẫu $0$ ($x=0,5$ ở $\\frac{1}{\\sqrt[4]{x^2-5x}}$).\n- **Nhầm điểm rỗng/đặc tại mốc chuyển nhánh:** chỉ nhánh chứa dấu `=` mới nhận điểm đặc.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -140,7 +140,7 @@
           "id": "b12-def-sym",
           "type": "definition",
           "title": "Định nghĩa Tính chẵn lẻ, Tuần hoàn và Đơn điệu",
-          "markdown": "- **Điều kiện đối xứng miền:** Trước khi xét chẵn/lẻ, tập xác định $D$ bắt buộc **đối xứng qua $0$** ($x \\in D \\implies -x \\in D$).\n  + **Hàm chẵn:** $f(-x) = f(x)$ với mọi $x \\in D$ $\\implies$ đồ thị đối xứng qua **trục tung $Oy$**.\n  + **Hàm lẻ:** $f(-x) = -f(x)$ với mọi $x \\in D$ $\\implies$ đồ thị đối xứng qua **gốc tọa độ $O$**.\n- **Hàm tuần hoàn:** Tồn tại $T > 0$ sao cho $D + T = D$ và $f(x + T) = f(x)$ với mọi $x \\in D$. Giá trị $T > 0$ nhỏ nhất (nếu có) gọi là **chu kỳ cơ bản**.\n- **Tính đơn điệu trên khoảng $I$** (với mọi $x_1 < x_2$ trong $I$):\n  + Tăng (không nghiêm ngặt): $f(x_1) \\le f(x_2)$; **tăng nghiêm ngặt:** $f(x_1) < f(x_2)$.\n  + Giảm (không nghiêm ngặt): $f(x_1) \\ge f(x_2)$; **giảm nghiêm ngặt:** $f(x_1) > f(x_2)$.",
+          "markdown": "- **Điều kiện cần xét chẵn/lẻ:** miền $D$ đối xứng qua $0$ ($x\\in D \\implies -x\\in D$).\n  + **Chẵn:** $f(-x)=f(x)$ (đối xứng $Oy$).\n  + **Lẻ:** $f(-x)=-f(x)$ (đối xứng $O$).\n- **Tuần hoàn:** tồn tại $T>0$ sao cho $D+T=D$ và $f(x+T)=f(x)$; $T>0$ nhỏ nhất là **chu kỳ cơ bản**.\n- **Đơn điệu trên $I$** ($\\forall x_1<x_2$ trong $I$): tăng $f(x_1)\\le f(x_2)$ (ngặt: $<$); giảm $f(x_1)\\ge f(x_2)$ (ngặt: $>$).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -148,7 +148,7 @@
           "id": "b12-algo-sym",
           "type": "algorithm",
           "title": "Quy trình kiểm tra chẵn lẻ và chứng minh tính đơn điệu",
-          "markdown": "1. **Xét chẵn/lẻ:** Tìm miền $D$ → kiểm tra $D$ có đối xứng qua $0$ không (nếu không thì kết luận ngay *không chẵn, không lẻ*).\n2. **Tính $f(-x)$:** So sánh trực tiếp $f(-x)$ với $f(x)$ và $-f(x)$; nếu đều khác nhau thì tìm một điểm số cụ thể $x_0$ chứng minh.\n3. **Chứng minh đơn điệu bằng định nghĩa:** Lấy $x_1 < x_2$ tùy ý trong $I$, xét dấu hiệu $f(x_2) - f(x_1)$ (ví dụ $x_2^3 - x_1^3 = (x_2 - x_1)\\frac{(x_1+x_2)^2 + x_1^2 + x_2^2}{2} > 0$).",
+          "markdown": "1. **Kiểm tra $D$ đối xứng qua $0$:** sai → *không chẵn, không lẻ*.\n2. **Tính $f(-x)$:** so với $f(x)$ và $-f(x)$ (nếu lệch → nêu phản ví dụ số $x_0$).\n3. **Chứng minh đơn điệu:** lấy $x_1<x_2\\in I$, xét dấu $f(x_2)-f(x_1)$ (ví dụ: $x_2^3-x_1^3=(x_2-x_1)\\frac{(x_1+x_2)^2+x_1^2+x_2^2}{2}>0$).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -156,7 +156,7 @@
           "id": "b12-ex-sym",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Nền tảng và vận dụng xét tính chẵn lẻ\n\nXác định tính chẵn, lẻ của: (a) $f(x) = x^5 + x$, (b) $g(x) = 1 - x^4$, (c) $h(x) = 2x - x^2$.\n\n💡 **Gợi ý hướng đi:** Thay $-x$ vào từng hàm rồi so sánh với biểu thức gốc và số đối của nó.\n\n📝 **Lời giải chi tiết:**\n- Cả ba hàm đều có tập xác định $D = \\mathbb{R}$ (đối xứng qua $0$).\n- **(a)** $f(-x) = (-x)^5 + (-x) = -(x^5 + x) = -f(x) \\implies$ **hàm lẻ**.\n- **(b)** $g(-x) = 1 - (-x)^4 = 1 - x^4 = g(x) \\implies$ **hàm chẵn**.\n- **(c)** $h(-x) = -2x - x^2$; thử tại $x = 1$: $h(1) = 1$ và $h(-1) = -3$ nên $h(-1) \\ne h(1)$ và $h(-1) \\ne -h(1) \\implies$ **không chẵn, không lẻ**.",
+          "markdown": "Xét chẵn/lẻ: (a) $f(x)=x^5+x$, (b) $g(x)=1-x^4$, (c) $h(x)=2x-x^2$.\n\n📝 **Lời giải:** Cả ba có $D=\\mathbb{R}$ (đối xứng qua $0$).\n- **(a)** $f(-x)=-x^5-x=-f(x)$ ⇒ **lẻ**.\n- **(b)** $g(-x)=1-x^4=g(x)$ ⇒ **chẵn**.\n- **(c)** $h(1)=1,\\ h(-1)=-3$ ($h(-1)\\ne\\pm h(1)$) ⇒ **không chẵn, không lẻ**.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -164,7 +164,7 @@
           "id": "b12-pitfall-sym",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên kiểm tra miền đối xứng:** Cho rằng biểu thức chẵn thì luôn là hàm chẵn kể cả khi bị cắt miền thành $[0, +\\infty)$.\n- **Nói \"hàm $f(x) = x^2$ tăng\" mà thiếu khoảng:** Bắt buộc ghi rõ $x^2$ giảm trên $(-\\infty, 0]$ và tăng trên $[0, +\\infty)$.",
+          "markdown": "- **Quên kiểm tra miền đối xứng:** $x^2$ trên $[0,+\\infty)$ không chẵn.\n- **Nói đơn điệu thiếu khoảng:** phải ghi rõ $x^2$ giảm trên $(-\\infty,0]$, tăng trên $[0,+\\infty)$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

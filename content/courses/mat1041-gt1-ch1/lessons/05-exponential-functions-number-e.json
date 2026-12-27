@@ -23,7 +23,7 @@
           "id": "b15-def-exp",
           "type": "definition",
           "title": "Định nghĩa và Tính chất Hàm mũ",
-          "markdown": "- **Hàm mũ cơ số $a$:** $f(x) = a^x$ với $a > 0, a \\ne 1$. Miền xác định là $\\mathbb{R}$, tập giá trị là $(0, +\\infty)$, mọi đồ thị đi qua $(0, 1)$ và nhận $y = 0$ làm tiệm cận ngang.\n- **Tính đơn điệu:**\n  + Nếu $a > 1$: hàm **đồng biến** (ví dụ $y = 2^x$ tăng nhanh hơn mọi lũy thừa $x^n$ khi $x \\to +\\infty$).\n  + Nếu $0 < a < 1$: hàm **nghịch biến** (ví dụ $y = (1/2)^x = 2^{-x}$).\n- **Luật số mũ** (với $a, b > 0$ và $x, y \\in \\mathbb{R}$):\n\n$$b^{x+y} = b^x b^y, \\qquad b^{x-y} = \\frac{b^x}{b^y}, \\qquad (b^x)^y = b^{xy}, \\qquad (ab)^x = a^x b^x$$",
+          "markdown": "- **Hàm mũ** $f(x)=a^x$ ($a>0, a\\ne 1$): miền $\\mathbb{R}$, giá trị $(0,+\\infty)$, qua $(0,1)$, TCN $y=0$.\n  + $a>1$: **đồng biến** (tăng nhanh hơn mọi $x^n$ khi $x\\to+\\infty$); $0<a<1$: **nghịch biến**.\n- **Luật số mũ** ($a,b>0$):\n\n$$b^{x+y}=b^xb^y, \\qquad b^{x-y}=\\frac{b^x}{b^y}, \\qquad (b^x)^y=b^{xy}, \\qquad (ab)^x=a^xb^x$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -31,7 +31,7 @@
           "id": "b15-algo-exp",
           "type": "algorithm",
           "title": "Các bước giải phương trình và bất phương trình mũ cơ bản",
-          "markdown": "1. **Đưa về cùng cơ số $a$:** Biến đổi hai vế thành dạng $a^{u(x)}$ và $a^{v(x)}$ (hoặc lấy $\\ln$ hai vế nếu khác cơ số).\n2. **Xét chiều bất đẳng thức theo cơ số $a$:** Nếu $a > 1$ thì **giữ nguyên chiều**; nếu $0 < a < 1$ thì **đổi chiều** bất đẳng thức.\n3. **Giải điều kiện xác định kèm theo:** Ví dụ với biểu thức $\\sqrt{10^t - 100}$, giải $10^t \\ge 10^2 \\implies t \\ge 2$.",
+          "markdown": "1. Đưa về cùng cơ số $a$ (hoặc lấy $\\ln$ hai vế).\n2. Bất phương trình: $a>1$ **giữ chiều**; $0<a<1$ **đổi chiều**.\n3. Kết hợp ĐKXĐ (ví dụ $\\sqrt{10^t-100} \\Rightarrow 10^t\\ge 10^2 \\Rightarrow t\\ge 2$).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -39,7 +39,7 @@
           "id": "b15-ex-exp",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Nền tảng áp dụng tính chất hàm mũ và biến đổi đồ thị\n\n(a) Tìm miền xác định của $g(t) = \\sqrt{10^t - 100}$ và $f(x) = \\frac{1 - e^{x^2}}{1 - e^{1 - x^2}}$.\n(b) Nêu dáng điệu và tiệm cận ngang của $y = 3 - 2^x$.\n\n💡 **Gợi ý hướng đi:** Chú ý $e^u = 1 \\iff u = 0$, và hàm $10^t$ đồng biến nên giữ nguyên chiều bất đẳng thức.\n\n📝 **Lời giải chi tiết:**\n- **(a)** $g(t)$: $10^t - 100 \\ge 0 \\iff 10^t \\ge 10^2 \\iff t \\ge 2 \\implies D_g = [2, +\\infty)$.\n  + $f(x)$: Mẫu $1 - e^{1 - x^2} \\ne 0 \\iff 1 - x^2 \\ne 0 \\iff x \\ne \\pm 1 \\implies D_f = \\mathbb{R} \\setminus \\{-1, 1\\}$.\n- **(b)** Từ $y = 2^x$, lật qua $Ox$ được $-2^x$ rồi dịch lên $3$ đơn vị: đồ thị **nghịch biến** trên $\\mathbb{R}$, cắt $Oy$ tại $(0, 2)$ và nhận $y = 3$ làm tiệm cận ngang khi $x \\to -\\infty$.",
+          "markdown": "(a) Tìm miền $g(t)=\\sqrt{10^t-100}$ và $f(x)=\\frac{1-e^{x^2}}{1-e^{1-x^2}}$.\n(b) Nêu dáng điệu và TCN của $y=3-2^x$.\n\n📝 **Lời giải:**\n- **(a)** $g$: $10^t\\ge 10^2 \\iff t\\ge 2 \\implies D_g=[2,+\\infty)$.\n  + $f$: mẫu $\\ne 0 \\iff 1-x^2\\ne 0 \\iff x\\ne\\pm 1 \\implies D_f=\\mathbb{R}\\setminus\\{-1,1\\}$.\n- **(b)** Từ $2^x$ lật qua $Ox$, nâng lên $3$: **nghịch biến** trên $\\mathbb{R}$, cắt $Oy$ tại $(0,2)$, TCN $y=3$ khi $x\\to-\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -47,7 +47,7 @@
           "id": "b15-pitfall-exp",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên đổi chiều khi bỏ cơ số $0 < a < 1$:** Từ $(0.5)^x > (0.5)^3$ lại suy ra $x > 3$ thay vì $x < 3$.\n- **Tưởng hàm $e^x$ có thể bằng $0$:** Với mọi $x \\in \\mathbb{R}$, $e^x > 0$ nghiêm ngặt nên biểu thức $\\frac{1+x}{e^{\\cos x}}$ xác định trên toàn $\\mathbb{R}$.",
+          "markdown": "- **Quên đổi chiều khi $0<a<1$:** $(0.5)^x>(0.5)^3 \\implies x<3$ (không phải $x>3$).\n- **Tưởng $e^x=0$ có nghiệm:** luôn $e^x>0$, nên $\\frac{1+x}{e^{\\cos x}}$ xác định trên $\\mathbb{R}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -137,7 +137,7 @@
           "id": "b15-def-e",
           "type": "definition",
           "title": "Định nghĩa Số e, Biểu diễn chuỗi và Ba mô hình ứng dụng",
-          "markdown": "- **Số $e$ (hằng số Euler):** Giới hạn của dãy tăng và bị chặn trên $u_n = \\left(1 + \\frac{1}{n}\\right)^n$:\n\n$$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = \\sum_{k=0}^{\\infty} \\frac{1}{k!} \\approx 2.71828$$\n\n- **Ba mô hình kinh điển:**\n  + Tăng trưởng vi khuẩn (gấp đôi sau mỗi giờ): $p(t) = p_0 \\cdot 2^t$.\n  + Phân rã phóng xạ ($\\lambda > 0$): $N(t) = N_0 e^{-\\lambda t}$.\n  + Hàm Sigmoid (ước lượng xác suất nhị phân): $\\sigma(x) = \\frac{1}{1 + e^{-x}} \\in (0, 1)$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Chứng minh $u_n$ tăng (Bernoulli):** $\\frac{u_{n+1}}{u_n} = \\left(1 - \\frac{1}{(n+1)^2}\\right)^n \\left(1 + \\frac{1}{n+1}\\right) \\ge \\left(1 - \\frac{n}{(n+1)^2}\\right)\\left(1 + \\frac{1}{n+1}\\right) = 1 + \\frac{1}{(n+1)^3} > 1 \\implies u_{n+1} > u_n$.\n- **Chứng minh $u_n < 3$ (Nhị thức Newton):** $u_n = \\sum_{k=0}^n \\binom{n}{k}\\frac{1}{n^k} \\le \\sum_{k=0}^n \\frac{1}{k!} \\le 2 + \\sum_{k=2}^n \\left(\\frac{1}{k-1} - \\frac{1}{k}\\right) = 3 - \\frac{1}{n} < 3$.\n- Dãy đơn điệu tăng và bị chặn trên bởi $3$ nên có giới hạn hữu hạn $e \\in [2, 3]$.\n\n</details>",
+          "markdown": "- **Số $e$** (giới hạn dãy tăng bị chặn $u_n=(1+1/n)^n$):\n\n$$e=\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n=\\sum_{k=0}^\\infty\\frac{1}{k!}\\approx 2.71828$$\n\n- **3 mô hình kinh điển:** vi khuẩn $p(t)=p_0\\cdot 2^t$; phân rã phóng xạ $N(t)=N_0e^{-\\lambda t}$ ($\\lambda>0$); Sigmoid $\\sigma(x)=\\frac{1}{1+e^{-x}}\\in(0,1)$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Tăng (Bernoulli):** $\\frac{u_{n+1}}{u_n}=\\left(1-\\frac{1}{(n+1)^2}\\right)^n\\left(1+\\frac{1}{n+1}\\right)\\ge\\left(1-\\frac{n}{(n+1)^2}\\right)\\left(1+\\frac{1}{n+1}\\right)=1+\\frac{1}{(n+1)^3}>1$.\n- **Bị chặn trên:** $u_n=\\sum_{k=0}^n\\binom{n}{k}\\frac{1}{n^k}\\le\\sum_{k=0}^n\\frac{1}{k!}\\le 2+\\sum_{k=2}^n\\left(\\frac{1}{k-1}-\\frac{1}{k}\\right)=3-\\frac{1}{n}<3$.\n- Vậy $u_n$ hội tụ về $e\\in[2,3]$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -145,7 +145,7 @@
           "id": "b15-algo-models",
           "type": "algorithm",
           "title": "Các bước giải bài toán mô hình mũ (tăng trưởng / phân rã)",
-          "markdown": "1. **Xác định giá trị ban đầu $N_0 = N(0)$:** Đọc tại mốc $t = 0$.\n2. **Tìm hằng số tốc độ $k$ hoặc $\\lambda$:** Thay cặp mốc $(t_1, N_1)$ vào công thức $N(t) = N_0 e^{kt}$ rồi lấy $\\ln$ hai vế.\n3. **Dự đoán hoặc tìm thời gian đạt ngưỡng:** Giải ngược $t$ bằng $\\ln$ và kiểm tra đơn vị thời gian.",
+          "markdown": "1. Đọc giá trị đầu $N_0=N(0)$.\n2. Thay mốc $(t_1,N_1)$ vào $N_0e^{kt}$, lấy $\\ln$ → tìm $k$ (hoặc $\\lambda$).\n3. Giải $t$ bằng $\\ln$ và kiểm tra đơn vị.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -153,7 +153,7 @@
           "id": "b15-ex-decay",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng hàm mũ và hàm Sigmoid\n\nMột quần thể vi khuẩn bắt đầu từ $p(0) = 1000$ và tăng gấp đôi sau mỗi giờ.\n(a) Viết công thức $p(t)$ theo giờ $t$ và tính $p(5)$.\n(b) Tính thời gian $t$ để quần thể đạt $10\\,000$ vi khuẩn.\n\n💡 **Gợi ý hướng đi:** Sau $t$ giờ, số lượng nhân $2$ đúng $t$ lần; dùng $\\ln$ hoặc $\\log_2$ để rút $t$.\n\n📝 **Lời giải chi tiết:**\n- **(a)** $p(1) = 2 \\cdot 1000$, $p(2) = 2^2 \\cdot 1000 \\implies p(t) = 1000 \\cdot 2^t$. Do đó $p(5) = 1000 \\cdot 32 = 32\\,000$.\n- **(b)** $1000 \\cdot 2^t = 10\\,000 \\iff 2^t = 10 \\iff t = \\frac{\\ln 10}{\\ln 2} \\approx 3.32\\,\\text{giờ}$.",
+          "markdown": "Vi khuẩn có $p(0)=1000$, gấp đôi mỗi giờ. (a) Tìm $p(t)$ và $p(5)$. (b) Khi nào đạt $10\\,000$?\n\n📝 **Lời giải:**\n- **(a)** $p(t)=1000\\cdot 2^t \\implies p(5)=1000\\cdot 32=32\\,000$.\n- **(b)** $2^t=10 \\iff t=\\frac{\\ln 10}{\\ln 2}\\approx 3.32\\,\\text{giờ}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -161,7 +161,7 @@
           "id": "b15-pitfall-e",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Đoán sai $\\lim (1+1/n)^n = 1$:** Vì số mũ $n$ đồng thời tiến tới $+\\infty$, đây là dạng vô định $1^\\infty$ hội tụ về $e \\approx 2.71828$, không phải $1$.\n- **Nhầm mô hình tăng trưởng tuyến tính với tăng trưởng mũ:** \"Tăng gấp đôi mỗi giờ\" là hàm mũ $2^t$, không phải $+2t$.",
+          "markdown": "- **Đoán $\\lim(1+1/n)^n=1$:** đây là dạng vô định $1^\\infty$, hội tụ về $e\\approx 2.71828$.\n- **Nhầm tăng mũ với tuyến tính:** gấp đôi mỗi giờ là $2^t$, không phải $+2t$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

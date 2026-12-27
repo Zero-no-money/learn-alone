@@ -24,7 +24,7 @@
           "id": "b13-def-linear",
           "type": "definition",
           "title": "Hàm bậc nhất và Đường hồi quy Bình phương tối thiểu",
-          "markdown": "- **Hàm tuyến tính (bậc nhất):** $y = f(x) = ax + b$, trong đó $a = \\frac{\\Delta y}{\\Delta x}$ là **hệ số góc** (tốc độ thay đổi của $y$ khi $x$ tăng 1 đơn vị) và $b = f(0)$ là **tung độ gốc**.\n- **Đường hồi quy bình phương tối thiểu:** Cho $n$ điểm $(x_i, y_i)$ (các $x_i$ không đồng thời bằng nhau). Đặt sai lệch đứng $e_i = y_i - (ax_i + b)$, tổng bình phương sai số $S(a, b) = \\sum_{i=1}^n e_i^2$ đạt **giá trị nhỏ nhất** tại:\n\n$$a = \\frac{\\sum_i (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum_i (x_i - \\bar{x})^2}, \\qquad b = \\bar{y} - a\\bar{x}$$\n\nvới $\\bar{x} = \\frac{1}{n}\\sum_i x_i$, $\\bar{y} = \\frac{1}{n}\\sum_i y_i$. Đường hồi quy **luôn đi qua tâm dữ liệu $(\\bar{x}, \\bar{y})$**.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- Đặt $X_i = x_i - \\bar{x}$ và $Y_i = y_i - \\bar{y}$ (suy ra $\\sum_i X_i = 0$ và $\\sum_i Y_i = 0$).\n- Khai triển: $S(a, b) = \\sum_i \\big[(Y_i - aX_i) - (b + a\\bar{x} - \\bar{y})\\big]^2 = \\sum_i (Y_i - aX_i)^2 + n(b + a\\bar{x} - \\bar{y})^2$.\n- Với mỗi $a$ cố định, hạng tử thứ hai $\\ge 0$ và bằng $0$ khi và chỉ khi $b = \\bar{y} - a\\bar{x}$.\n- Hạng tử đầu là tam thức bậc hai theo $a$: $\\left(\\sum_i X_i^2\\right)a^2 - 2\\left(\\sum_i X_i Y_i\\right)a + \\sum_i Y_i^2$ với hệ số bậc hai dương, đạt cực tiểu đúng tại $a = \\frac{\\sum_i X_i Y_i}{\\sum_i X_i^2}$.\n\n</details>",
+          "markdown": "- **Hàm tuyến tính:** $y=ax+b$ ($a=\\frac{\\Delta y}{\\Delta x}$: hệ số góc; $b=f(0)$: tung độ gốc).\n- **Hồi quy bình phương tối thiểu:** cho $n$ điểm $(x_i,y_i)$ ($x_i$ không đồng nhất). Cực tiểu $S(a,b)=\\sum(y_i-ax_i-b)^2$ tại:\n\n$$a = \\frac{\\sum_i (x_i-\\bar{x})(y_i-\\bar{y})}{\\sum_i (x_i-\\bar{x})^2}, \\qquad b = \\bar{y}-a\\bar{x}$$\n\nvới $\\bar{x}=\\frac{1}{n}\\sum x_i$, $\\bar{y}=\\frac{1}{n}\\sum y_i$ (đường luôn qua $(\\bar{x},\\bar{y})$).\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- Đặt $X_i=x_i-\\bar{x}$, $Y_i=y_i-\\bar{y}$ ($\\sum X_i=\\sum Y_i=0$).\n- $S(a,b)=\\sum(Y_i-aX_i)^2 + n(b+a\\bar{x}-\\bar{y})^2$.\n- Cố định $a$, số hạng sau $=0 \\iff b=\\bar{y}-a\\bar{x}$.\n- Số hạng đầu là tam thức bậc hai theo $a$ có hệ số $\\sum X_i^2>0$, đạt min tại $a=\\frac{\\sum X_iY_i}{\\sum X_i^2}$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b13-algo-linear",
           "type": "algorithm",
           "title": "Các bước lập mô hình tuyến tính và hồi quy",
-          "markdown": "1. **Lập đường thẳng qua 2 điểm:** Tính $a = \\frac{y_2 - y_1}{x_2 - x_1}$, sau đó suy ra $b = y_1 - a x_1$.\n2. **Nếu có nhiều điểm nhiễu (hồi quy):** Tính giá trị trung bình $\\bar{x}, \\bar{y}$, lập bảng $x_i - \\bar{x}$ và $y_i - \\bar{y}$ rồi áp dụng công thức $a, b$.\n3. **Diễn giải thực tế:** Nêu rõ đơn vị của $a$ (đơn vị $y$ trên mỗi đơn vị $x$) và phạm vi dữ liệu hợp lệ (cẩn trọng khi ngoại suy quá xa).",
+          "markdown": "1. **Qua 2 điểm:** $a=\\frac{y_2-y_1}{x_2-x_1}$, $b=y_1-ax_1$.\n2. **Nhiều điểm (hồi quy):** tính $\\bar{x},\\bar{y}$ → bảng $x_i-\\bar{x}$, $y_i-\\bar{y}$ → thế công thức $a,b$.\n3. **Diễn giải:** gắn đơn vị cho $a$ và lưu ý phạm vi ngoại suy.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b13-ex-temp",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Nền tảng lập mô hình tuyến tính và ý nghĩa hệ số góc\n\nKhi không khí khô bốc lên cao, nhiệt độ $T$ ($^\\circ\\text{C}$) theo độ cao $h$ (km) tuân theo mô hình tuyến tính. Biết mặt đất $T(0) = 20^\\circ\\text{C}$ và ở độ cao $1\\,\\text{km}$ là $T(1) = 10^\\circ\\text{C}$. Tìm $T(h)$, giải thích ý nghĩa hệ số góc và tính nhiệt độ tại $h = 2.5\\,\\text{km}$.\n\n💡 **Gợi ý hướng đi:** Gọi $T(h) = ah + b$, thay $h = 0$ tìm $b$ rồi thay $h = 1$ tìm $a$.\n\n📝 **Lời giải chi tiết:**\n- Từ $T(0) = 20 \\implies b = 20$.\n- Từ $T(1) = 10 \\implies a \\cdot 1 + 20 = 10 \\implies a = -10$.\n- Vậy $T(h) = -10h + 20$. Ý nghĩa: mỗi khi độ cao tăng thêm $1\\,\\text{km}$, nhiệt độ giảm $10^\\circ\\text{C}$.\n- Tại $h = 2.5\\,\\text{km}$: $T(2.5) = -10(2.5) + 20 = -5^\\circ\\text{C}$.",
+          "markdown": "Nhiệt độ $T$ ($^\\circ\\text{C}$) theo độ cao $h$ (km) là hàm tuyến tính, biết $T(0)=20^\\circ\\text{C}$, $T(1)=10^\\circ\\text{C}$. Tìm $T(h)$, ý nghĩa $a$ và $T(2.5)$.\n\n📝 **Lời giải:**\n- Đặt $T(h)=ah+b$: $T(0)=20\\implies b=20$; $T(1)=10\\implies a+20=10\\implies a=-10$.\n- $T(h)=-10h+20$: cao thêm $1\\,\\text{km}$ thì giảm $10^\\circ\\text{C}$.\n- $T(2.5)=-10(2.5)+20=-5^\\circ\\text{C}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b13-pitfall-linear",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Đảo ngược tử và mẫu khi tính hệ số góc:** Nhầm $\\frac{\\Delta x}{\\Delta y}$ thay vì $\\frac{\\Delta y}{\\Delta x}$.\n- **Quên kiểm tra giả thiết mẫu số hồi quy:** Nếu tất cả các $x_i$ bằng nhau (đường thẳng đứng) thì $\\sum (x_i - \\bar{x})^2 = 0$, không tồn tại đường hồi quy hàm theo $x$.",
+          "markdown": "- **Đảo tử/mẫu hệ số góc:** nhầm $\\frac{\\Delta x}{\\Delta y}$ thay vì $\\frac{\\Delta y}{\\Delta x}$.\n- **Mẫu hồi quy bằng 0:** mọi $x_i$ bằng nhau (đường đứng) ⇒ $\\sum(x_i-\\bar{x})^2=0$, vô nghĩa.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -96,7 +96,7 @@
           "id": "b13-def-poly",
           "type": "definition",
           "title": "Đa thức, Phép chia có dư, Nội suy Lagrange và Hàm hữu tỉ",
-          "markdown": "- **Đa thức bậc $n$:** $P(x) = a_n x^n + \\dots + a_1 x + a_0$ ($a_n \\ne 0$, tập xác định $\\mathbb{R}$). Với $P, Q \\ne 0$: $\\deg(PQ) = \\deg P + \\deg Q$ và $\\deg(P+Q) \\le \\max\\{\\deg P, \\deg Q\\}$.\n- **Phép chia đa thức & tiêu chuẩn nhân tử:** Với $Q \\ne 0$, tồn tại **duy nhất** $A, R$ sao cho $P = QA + R$ ($R = 0$ hoặc $\\deg R < \\deg Q$). Đặc biệt số dư khi chia $P(x)$ cho $x - c$ là $P(c)$, do đó:\n\n$$P(c) = 0 \\iff (x - c) \\mid P(x)$$\n\n- **Định lý số nghiệm:** Đa thức khác $0$ bậc $n$ có **tối đa $n$** nghiệm thực phân biệt. Tại nghiệm bội lẻ đồ thị **cắt** trục hoành (đổi dấu); tại nghiệm bội chẵn đồ thị **tiếp xúc** (không đổi dấu).\n- **Định lý nội suy đa thức:** Với $n + 1$ điểm $(x_i, y_i)$ có hoành độ $x_i$ đôi một khác nhau, tồn tại **duy nhất** đa thức bậc không quá $n$ đi qua tất cả các điểm:\n\n$$P(x) = \\sum_{i=0}^{n} y_i L_i(x), \\qquad L_i(x) = \\prod_{j \\ne i} \\frac{x - x_j}{x_i - x_j}$$\n\n- **Hàm hữu tỉ:** $f(x) = \\frac{P(x)}{Q(x)}$ với $P, Q$ là đa thức ($Q \\not\\equiv 0$), miền xác định $D = \\{x \\in \\mathbb{R} : Q(x) \\ne 0\\}$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Duy nhất phép chia:** Nếu $P = QA + R = Q\\tilde{A} + \\tilde{R}$ thì $Q(A - \\tilde{A}) = \\tilde{R} - R$. Nếu $A \\ne \\tilde{A}$, bậc vế trái $\\ge \\deg Q$ trong khi vế phải bằng $0$ hoặc bậc $< \\deg Q$ (mâu thuẫn). Vậy $A = \\tilde{A}, R = \\tilde{R}$.\n- **Duy nhất đa thức nội suy:** Nếu $P$ và $Q$ (bậc $\\le n$) cùng đi qua $n + 1$ điểm phân biệt thì $P - Q$ có ít nhất $n + 1$ nghiệm mà bậc $\\le n$, buộc $P - Q \\equiv 0$.\n\n</details>",
+          "markdown": "- **Đa thức bậc $n$:** $P(x)=a_nx^n+\\dots+a_0$ ($a_n\\ne 0$, $D=\\mathbb{R}$). Với $P,Q\\ne 0$: $\\deg(PQ)=\\deg P+\\deg Q$, $\\deg(P+Q)\\le\\max\\{\\deg P,\\deg Q\\}$.\n- **Chia có dư:** với $Q\\ne 0$, duy nhất $A,R$ sao cho $P=QA+R$ ($R=0$ hoặc $\\deg R<\\deg Q$); dư khi chia cho $x-c$ là $P(c)$ ⇒ $P(c)=0 \\iff (x-c)\\mid P(x)$.\n- **Nghiệm:** bậc $n$ có tối đa $n$ nghiệm thực; bội lẻ **cắt** $Ox$, bội chẵn **tiếp xúc** $Ox$.\n- **Nội suy Lagrange:** qua $n+1$ điểm có $x_i$ phân biệt, duy nhất $P$ bậc $\\le n$:\n\n$$P(x)=\\sum_{i=0}^n y_i L_i(x), \\qquad L_i(x)=\\prod_{j\\ne i}\\frac{x-x_j}{x_i-x_j}$$\n\n- **Hàm hữu tỉ:** $f(x)=P(x)/Q(x)$ ($Q\\not\\equiv 0$), miền $Q(x)\\ne 0$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **Duy nhất phép chia:** $P=QA+R=Q\\tilde A+\\tilde R \\implies Q(A-\\tilde A)=\\tilde R-R$. Nếu $A\\ne\\tilde A$ thì $\\deg(\\text{VT})\\ge\\deg Q>\\deg(\\text{VP})$ (mâu thuẫn).\n- **Duy nhất nội suy:** $P-Q$ (bậc $\\le n$) có $n+1$ nghiệm phân biệt ⇒ $P-Q\\equiv 0$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -104,7 +104,7 @@
           "id": "b13-algo-lagrange",
           "type": "algorithm",
           "title": "Các bước tìm đa thức nội suy qua 3 điểm phân biệt",
-          "markdown": "1. **Cách 1 (hệ số bất định):** Đặt $P(x) = ax^2 + bx + c$, thay lần lượt 3 cặp $(x_i, y_i)$ để lập hệ phương trình tuyến tính 3 ẩn.\n2. **Cách 2 (Lagrange):** Tính từng đa thức cơ sở $L_i(x)$ (bằng $1$ tại $x_i$ và bằng $0$ tại hai mốc còn lại) rồi cộng $\\sum y_i L_i(x)$.\n3. **Kiểm chứng nhanh:** Thay lại cả 3 hoành độ $x_0, x_1, x_2$ vào kết quả để chắc chắn đúng giá trị $y_0, y_1, y_2$.",
+          "markdown": "1. **Hệ số bất định:** đặt $P(x)=ax^2+bx+c$, thế 3 điểm → giải hệ 3 ẩn.\n2. **Lagrange:** tính $L_i(x)$ (bằng $1$ tại $x_i$, $0$ tại 2 mốc kia) → cộng $\\sum y_i L_i(x)$.\n3. **Thử lại:** thế 3 hoành độ $x_i$ kiểm tra khớp $y_i$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -112,7 +112,7 @@
           "id": "b13-ex-lagrange",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng tìm đa thức nội suy duy nhất và nghiệm bội\n\n(a) Tìm đa thức bậc không quá $2$ đi qua 3 điểm $(0, 1)$, $(1, 3)$ và $(2, 9)$.\n(b) Phân tích $P(x) = x^3 - 8x^2 + 21x - 18$ và mô tả dáng điệu tại các nghiệm.\n\n💡 **Gợi ý hướng đi:** Với (a), thay trực tiếp $(0, 1)$ suy ngay $c = 1$; với (b), thử nghiệm $x = 2$ rồi chia đa thức.\n\n📝 **Lời giải chi tiết:**\n- **(a)** Đặt $P(x) = ax^2 + bx + c$:\n  + $P(0) = 1 \\implies c = 1$.\n  + $P(1) = 3 \\implies a + b = 2$; $P(2) = 9 \\implies 4a + 2b + 1 = 9 \\iff 2a + b = 4$.\n  + Giải hệ được $a = 2, b = 0, c = 1 \\implies P(x) = 2x^2 + 1$.\n- **(b)** $P(2) = 0 \\implies$ chia cho $(x - 2)$ được $x^2 - 6x + 9 = (x - 3)^2$. Vậy $P(x) = (x - 2)(x - 3)^2$: **cắt** trục hoành tại $x = 2$ (bội 1, đổi dấu) và **tiếp xúc** tại $x = 3$ (bội 2, không đổi dấu).",
+          "markdown": "(a) Tìm đa thức bậc $\\le 2$ qua $(0,1),(1,3),(2,9)$.\n(b) Phân tích $P(x)=x^3-8x^2+21x-18$ và nêu dáng điệu tại nghiệm.\n\n📝 **Lời giải:**\n- **(a)** Đặt $P(x)=ax^2+bx+c$: $P(0)=1\\Rightarrow c=1$; $P(1)=3\\Rightarrow a+b=2$; $P(2)=9\\Rightarrow 2a+b=4$. Giải được $a=2,b=0,c=1 \\implies P(x)=2x^2+1$.\n- **(b)** $P(2)=0$ → chia cho $(x-2)$ được $x^2-6x+9=(x-3)^2$. Vậy $P(x)=(x-2)(x-3)^2$: **cắt** $Ox$ tại $x=2$ (bội 1), **tiếp xúc** tại $x=3$ (bội 2).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -120,7 +120,7 @@
           "id": "b13-pitfall-poly",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Khẳng định bậc của tổng luôn bằng $\\max(\\deg P, \\deg Q)$:** Sai khi hạng tử bậc cao triệt tiêu nhau (ví dụ $(x^2 + x) + (-x^2 + 1) = x + 1$ chỉ có bậc $1$).\n- **Rút gọn nhân tử ở hàm hữu tỉ rồi quên loại nghiệm mẫu:** Ví dụ $f(x) = \\frac{x^2 - 4}{x - 2}$ vẫn không xác định tại $x = 2$.",
+          "markdown": "- **Nhầm $\\deg(P+Q)=\\max(\\deg P,\\deg Q)$:** sai khi bậc cao triệt tiêu, ví dụ $(x^2+x)+(-x^2+1)=x+1$.\n- **Rút gọn phân thức quên loại nghiệm mẫu:** $\\frac{x^2-4}{x-2}$ vẫn không xác định tại $x=2$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -168,7 +168,7 @@
           "id": "b13-def-trig",
           "type": "definition",
           "title": "Hàm lũy thừa, Quy tắc số mũ và Hệ thức lượng giác cơ bản",
-          "markdown": "- **Hàm lũy thừa:** $f(x) = x^\\alpha$ ($\\alpha$ cố định, biến ở cơ số). Với $\\alpha \\in \\mathbb{R}$ bất kỳ dùng $x > 0$ (một số mũ đặc biệt như $x^2, \\sqrt{x}, \\sqrt[3]{x}, x^{-1}$ có miền rộng hơn).\n- **Quy tắc lũy thừa** (với $a, b > 0$ và $u, v \\in \\mathbb{R}$): $a^{u+v} = a^u a^v$, $a^{u-v} = a^u/a^v$, $(a^u)^v = a^{uv}$, $(ab)^u = a^u b^u$, $a^0 = 1$, $a^{-u} = 1/a^u$.\n- **Bốn hàm lượng giác cơ bản (góc đo bằng radian):** $\\sin x, \\cos x$ (miền $\\mathbb{R}$, tập giá trị $[-1, 1]$, chu kỳ $2\\pi$); $\\tan x = \\frac{\\sin x}{\\cos x}$ (loại $\\frac{\\pi}{2} + k\\pi$, chu kỳ $\\pi$); $\\cot x = \\frac{\\cos x}{\\sin x}$ (loại $k\\pi$, chu kỳ $\\pi$).\n- **Hai hàm nghịch đảo giá trị:** $\\sec x = \\frac{1}{\\cos x}$, $\\csc x = \\frac{1}{\\sin x}$ (tập giá trị chung $(-\\infty, -1] \\cup [1, +\\infty)$); đẳng thức $1 + \\tan^2 x = \\sec^2 x$, $1 + \\cot^2 x = \\csc^2 x$.\n- **Công thức cộng góc & biến đổi tổng thành tích:**\n\n$$\\sin(u+v) = \\sin u\\cos v + \\cos u\\sin v, \\qquad \\cos(u+v) = \\cos u\\cos v - \\sin u\\sin v$$\n\n$$\\sin u + \\sin v = 2\\sin\\frac{u+v}{2}\\cos\\frac{u-v}{2}, \\qquad \\cos u - \\cos v = -2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$$",
+          "markdown": "- **Lũy thừa** $x^\\alpha$ ($\\alpha$ cố định, biến ở cơ số): mặc định $x>0$ (vài mũ đặc biệt như $x^2,\\sqrt{x},\\sqrt[3]{x},x^{-1}$ rộng hơn).\n- **Quy tắc** ($a,b>0$): $a^{u+v}=a^ua^v$, $a^{u-v}=a^u/a^v$, $(a^u)^v=a^{uv}$, $(ab)^u=a^ub^u$, $a^0=1$, $a^{-u}=1/a^u$.\n- **Lượng giác (radian):** $\\sin,\\cos$ (miền $\\mathbb{R}$, $[-1,1]$, $T=2\\pi$); $\\tan$ (loại $\\frac{\\pi}{2}+k\\pi$, $T=\\pi$); $\\cot$ (loại $k\\pi$, $T=\\pi$); $\\sec=1/\\cos$, $\\csc=1/\\sin$ (giá trị $(-\\infty,-1]\\cup[1,+\\infty)$); $1+\\tan^2=\\sec^2$, $1+\\cot^2=\\csc^2$.\n- **Công thức cộng & tổng → tích:**\n\n$$\\sin(u+v)=\\sin u\\cos v+\\cos u\\sin v, \\qquad \\cos(u+v)=\\cos u\\cos v-\\sin u\\sin v$$\n\n$$\\sin u+\\sin v=2\\sin\\frac{u+v}{2}\\cos\\frac{u-v}{2}, \\qquad \\cos u-\\cos v=-2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -176,7 +176,7 @@
           "id": "b13-algo-trig",
           "type": "algorithm",
           "title": "Cách suy diễn nhanh công thức cộng góc bằng phép quay",
-          "markdown": "1. **Đặt điểm trên đường tròn đơn vị:** $M(\\cos u, \\sin u)$ ứng với góc $u$ (radian).\n2. **Áp dụng phép quay góc $v$ quanh gốc $O$:** Điểm $(a, b)$ quay thành $(a\\cos v - b\\sin v,\\; a\\sin v + b\\cos v)$.\n3. **Đọc trực tiếp tọa độ ảnh:** Thay $a = \\cos u, b = \\sin u$ thu ngay $(\\cos(u+v), \\sin(u+v))$; cho $v = u$ thu công thức nhân đôi.",
+          "markdown": "1. Lấy $M(\\cos u, \\sin u)$ trên đường tròn đơn vị.\n2. Quay góc $v$: $(a,b) \\mapsto (a\\cos v-b\\sin v,\\ a\\sin v+b\\cos v)$.\n3. Đọc $(\\cos(u+v),\\sin(u+v))$; đặt $v=u$ → nhân đôi.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -184,7 +184,7 @@
           "id": "b13-ex-power",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Nền tảng phân loại họ hàm số và miền xác định lượng giác\n\nPhân loại các hàm sau: (a) $r(t) = t^{\\sqrt{3}}$, (b) $v(t) = 8^t$, (c) $m(v) = \\frac{m_0}{\\sqrt{1 - v^2/c^2}}$ và tìm miền xác định của $m(v)$ ($v \\ge 0$).\n\n💡 **Gợi ý hướng đi:** Nhìn vị trí biến số (ở cơ số hay ở số mũ) và kiểm tra phép toán đại số (cộng, trừ, nhân, chia, khai căn).\n\n📝 **Lời giải chi tiết:**\n- **(a) $r(t) = t^{\\sqrt{3}}$:** Biến ở cơ số, số mũ thực cố định $\\implies$ **hàm lũy thừa** (miền $t > 0$).\n- **(b) $v(t) = 8^t$:** Cơ số cố định $8$, biến ở số mũ $\\implies$ **hàm mũ** (miền $\\mathbb{R}$).\n- **(c) $m(v)$:** Chỉ tạo từ phép toán đại số và căn bậc hai $\\implies$ **hàm đại số** (mô hình khối lượng tương đối tính). Điều kiện $1 - v^2/c^2 > 0 \\iff 0 \\le v < c$.",
+          "markdown": "Phân loại: (a) $r(t)=t^{\\sqrt{3}}$, (b) $v(t)=8^t$, (c) $m(v)=\\frac{m_0}{\\sqrt{1-v^2/c^2}}$ và tìm miền ($v\\ge 0$).\n\n📝 **Lời giải:**\n- **(a)** Biến ở cơ số, mũ hằng ⇒ **lũy thừa** ($t>0$).\n- **(b)** Cơ số hằng $8$, biến ở mũ ⇒ **hàm mũ** ($\\mathbb{R}$).\n- **(c)** Chỉ gồm phép đại số và căn ⇒ **hàm đại số**; điều kiện $1-v^2/c^2>0 \\iff 0\\le v<c$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -192,7 +192,7 @@
           "id": "b13-pitfall-trig",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Nhầm lẫn hàm lũy thừa $x^\\alpha$ với hàm mũ $a^x$:** Khác nhau hoàn toàn ở vị trí biến số (ví dụ $x^2$ tăng chậm hơn rất nhiều so với $2^x$ khi $x$ lớn).\n- **Dùng sai dấu trừ trong $\\cos u - \\cos v$:** Công thức đúng bắt buộc có dấu trừ: $-2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$.",
+          "markdown": "- **Nhầm $x^\\alpha$ với $a^x$:** khác vị trí biến ($x^2 \\ll 2^x$ khi $x$ lớn).\n- **Mất dấu trừ:** $\\cos u-\\cos v = -2\\sin\\frac{u+v}{2}\\sin\\frac{u-v}{2}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

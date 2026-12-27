@@ -24,7 +24,7 @@
           "id": "b1-def-fermat",
           "type": "definition",
           "title": "Định nghĩa & Định lý Fermat",
-          "markdown": "- **Giá trị lớn nhất / nhỏ nhất toàn cục:** $f(c)$ là giá trị lớn nhất (cực đại tuyệt đối) trên $D$ nếu $f(c) \\ge f(x)$ với mọi $x \\in D$; là giá trị nhỏ nhất (cực tiểu tuyệt đối) nếu $f(c) \\le f(x)$ với mọi $x \\in D$.\n- **Cực trị địa phương:** $f(c)$ là cực đại (hoặc cực tiểu) địa phương nếu bất đẳng thức $f(c) \\ge f(x)$ (hoặc $f(c) \\le f(x)$) đúng trên **một khoảng mở** chứa $c$.\n- **Điểm tới hạn (Critical number):** Số $c$ thuộc **miền xác định** $D$ của $f$ sao cho $f'(c) = 0$ **hoặc** $f'(c)$ không tồn tại.\n- **Định lý Fermat:** Nếu $f$ đạt cực đại hoặc cực tiểu địa phương tại $c$ và $f'(c)$ tồn tại, thì bắt buộc:\n\n$$f'(c) = 0$$\n\n<details><summary>Xem chứng minh Định lý Fermat</summary>\n\nGiả sử $f$ đạt cực đại địa phương tại $c$ và $f'(c)$ tồn tại. Với $|h|$ đủ nhỏ, ta có $f(c+h) - f(c) \\le 0$.\n- Khi $h > 0$: $\\frac{f(c+h) - f(c)}{h} \\le 0 \\Rightarrow f'_+(c) = \\lim_{h \\to 0^+} \\frac{f(c+h)-f(c)}{h} \\le 0$.\n- Khi $h < 0$: chia hai vế cho $h < 0$ đổi chiều bất đẳng thức nên $\\frac{f(c+h) - f(c)}{h} \\ge 0 \\Rightarrow f'_-(c) \\ge 0$.\nVì $f'(c)$ tồn tại nên $f'_+(c) = f'_-(c) = f'(c)$, suy ra $0 \\le f'(c) \\le 0 \\Rightarrow f'(c) = 0$.\n\n</details>",
+          "markdown": "- **Cực trị toàn cục (trên $D$):** $f(c)$ là GTLN (GTNN) toàn cục nếu $f(c) \\ge f(x)$ ($f(c) \\le f(x)$) với mọi $x \\in D$.\n- **Cực trị địa phương:** Đúng trên **một khoảng mở** chứa $c$.\n- **Điểm tới hạn:** $c \\in D_f$ thỏa $f'(c) = 0$ **hoặc** $f'(c)$ không tồn tại.\n- **Định lý Fermat:** Nếu $f$ đạt cực trị địa phương tại $c$ và $f'(c)$ tồn tại ⇒ $f'(c) = 0$.\n\n<details><summary>Xem chứng minh Định lý Fermat</summary>\n\nGiả sử $f$ đạt cực đại địa phương tại $c$ và $f'(c)$ tồn tại. Với $|h|$ đủ nhỏ, $f(c+h) - f(c) \\le 0$:\n- $h > 0 \\implies f'_+(c) = \\lim_{h\\to 0^+}\\frac{f(c+h)-f(c)}{h} \\le 0$.\n- $h < 0 \\implies f'_-(c) = \\lim_{h\\to 0^-}\\frac{f(c+h)-f(c)}{h} \\ge 0$.\nVì $f'_+(c) = f'_-(c) = f'(c) \\implies f'(c) = 0$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b1-algo-crit",
           "type": "algorithm",
           "title": "Thuật toán tìm tập điểm tới hạn",
-          "markdown": "1. Xác định rõ **miền xác định** $D$ của hàm số $f(x)$ trước khi tính đạo hàm.\n2. Tính đạo hàm $f'(x)$ và rút gọn thành dạng phân thức tích/thương hoàn chỉnh.\n3. Giải phương trình $f'(x) = 0$ (tử số bằng $0$) và tìm các điểm làm $f'(x)$ không xác định (mẫu số của $f'(x)$ bằng $0$ hoặc điểm chuyển nhánh).\n4. **Lọc nghiệm:** Chỉ giữ lại các giá trị $c$ thực sự thuộc miền xác định $D$ của $f(x)$ ban đầu.",
+          "markdown": "1. Tìm miền xác định $D_f$.\n2. Tính $f'(x)$ và rút gọn về dạng phân thức tích/thương.\n3. Giải $f'(x) = 0$ (tử $= 0$) và tìm điểm $f'(x)$ không xác định (mẫu $= 0$ hoặc điểm chuyển nhánh).\n4. **Lọc nghiệm:** Chỉ giữ $c \\in D_f$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-crit",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Nhận biết điểm tới hạn đủ hai loại\n\nTìm tất cả điểm tới hạn của hàm số $f(x) = x^{3/5}(4 - x)$ trên $\\mathbb{R}$.\n\n💡 **Gợi ý hướng đi:** Đừng nhân tung vội; dùng quy tắc tích rồi quy đồng về một phân thức có $x^{2/5}$ ở mẫu số.\n\n📝 **Lời giải chi tiết:**\n- Miền xác định của $f$ là toàn bộ $\\mathbb{R}$ (vì căn bậc $5$ xác định với mọi số thực).\n- Tính đạo hàm:\n\n$$f'(x) = \\frac{3}{5}x^{-2/5}(4 - x) + x^{3/5}(-1) = \\frac{3(4 - x) - 5x}{5x^{2/5}} = \\frac{12 - 8x}{5x^{2/5}}$$\n\n- Điểm làm $f'(x) = 0$: $12 - 8x = 0 \\Leftrightarrow x = \\frac{3}{2}$.\n- Điểm làm $f'(x)$ không tồn tại: $5x^{2/5} = 0 \\Leftrightarrow x = 0$. Vì $0 \\in \\mathbb{R}$ nên $x = 0$ là điểm tới hạn hợp lệ.\n- **Kết luận:** Tập điểm tới hạn là $x = 0$ và $x = \\frac{3}{2}$.",
+          "markdown": "Tìm điểm tới hạn của $f(x) = x^{3/5}(4 - x)$ trên $\\mathbb{R}$.\n\n- $D_f = \\mathbb{R}$. Dùng quy tắc tích rồi quy đồng:\n\n$$f'(x) = \\frac{3}{5}x^{-2/5}(4 - x) - x^{3/5} = \\frac{3(4 - x) - 5x}{5x^{2/5}} = \\frac{12 - 8x}{5x^{2/5}}$$\n\n- $f'(x) = 0 \\iff x = \\frac{3}{2}$; $f'(x)$ không tồn tại tại $x = 0 \\in \\mathbb{R}$.\n- **Kết luận:** $x = 0$ và $x = \\frac{3}{2}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b1-pitfall-fermat",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên điểm không khả vi:** Chỉ giải $f'(x) = 0$ mà bỏ sót điểm làm mẫu của $f'(x)$ bằng $0$ (như $t = 0$ ở hàm $t - \\sqrt[3]{t}$ hay điểm góc $|x|$).\n- **Nhận nhầm điểm ngoài miền xác định:** Với $f(x) = x + \\frac{1}{x}$, $f'(x) = 1 - \\frac{1}{x^2}$ không xác định tại $x = 0$, nhưng $0 \\notin D_f$ nên $x = 0$ **không** phải điểm tới hạn.\n- **Ngộ nhận chiều đảo Fermat:** Thấy $f'(0) = 0$ của $f(x) = x^3$ rồi kết luận $x = 0$ có cực trị là sai hoàn toàn.",
+          "markdown": "- **Bỏ sót điểm không khả vi:** Quên nghiệm mẫu của $f'(x)$ bằng $0$ (như $t = 0$ của $t - \\sqrt[3]{t}$ hay điểm góc $|x|$).\n- **Nhận điểm ngoài $D_f$:** Với $f(x) = x + \\frac{1}{x}$, $0 \\notin D_f$ nên $x = 0$ **không** là điểm tới hạn.\n- **Ngộ nhận đảo Fermat:** $f(x) = x^3$ có $f'(0) = 0$ nhưng không có cực trị.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -127,7 +127,7 @@
           "id": "b2-thm-evt",
           "type": "theorem",
           "title": "Định lý Giá trị Cực trị (EVT) & Công thức khoảng đóng",
-          "markdown": "- **Định lý Giá trị Cực trị (Extreme Value Theorem):** Nếu $f$ **liên tục** trên một **đoạn đóng** $[a, b]$, thì $f$ chắc chắn đạt cả giá trị lớn nhất toàn cục $M = f(c_1)$ lẫn giá trị nhỏ nhất toàn cục $m = f(c_2)$ tại ít nhất hai điểm $c_1, c_2 \\in [a, b]$.\n- **Công thức so sánh tập ứng cử viên:**\n\n$$\\max_{[a,b]} f = \\max\\Big(\\{f(a), f(b)\\} \\cup \\{f(c) : c \\in (a,b) \\text{ là điểm tới hạn}\\}\\Big)$$\n\n$$\\min_{[a,b]} f = \\min\\Big(\\{f(a), f(b)\\} \\cup \\{f(c) : c \\in (a,b) \\text{ là điểm tới hạn}\\}\\Big)$$",
+          "markdown": "- **EVT:** Nếu $f$ **liên tục** trên đoạn đóng $[a, b]$ → luôn đạt cả GTLN và GTNN toàn cục trên $[a, b]$.\n- **Tập ứng cử viên:**\n\n$$\\max/\\min_{[a,b]} f = \\max/\\min\\Big(\\{f(a), f(b)\\} \\cup \\{f(c) : c \\in (a,b) \\text{ là điểm tới hạn}\\}\\Big)$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -135,7 +135,7 @@
           "id": "b2-algo-closed",
           "type": "algorithm",
           "title": "Thuật toán Phương pháp Khoảng đóng trên [a, b]",
-          "markdown": "1. **Kiểm tra điều kiện:** Xác nhận $f$ liên tục trên toàn bộ đoạn $[a, b]$.\n2. **Tìm ứng cử viên nội bộ:** Tìm mọi điểm tới hạn $c$ thỏa $f'(c)=0$ hoặc $f'(c)$ không tồn tại, và **lọc lấy những điểm nằm trong khoảng mở $(a, b)$**.\n3. **Tính giá trị hàm $f$:** Tính lần lượt $f(c)$ tại các điểm tới hạn đã lọc ở Bước 2, cùng với hai giá trị ở đầu mút $f(a)$ và $f(b)$.\n4. **Kết luận:** Giá trị lớn nhất trong bảng là GTLN toàn cục; giá trị nhỏ nhất trong bảng là GTNN toàn cục.",
+          "markdown": "1. Xác nhận $f$ liên tục trên $[a, b]$.\n2. Tìm các điểm tới hạn $c \\in (a, b)$ ($f'(c) = 0$ hoặc không tồn tại).\n3. Tính $f(c)$ cho từng $c$ và hai đầu mút $f(a), f(b)$.\n4. Chọn giá trị lớn nhất (GTLN) và nhỏ nhất (GTNN).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -143,7 +143,7 @@
           "id": "b2-ex-closed",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Điểm tới hạn cả hai loại trên đoạn đóng\n\nTìm giá trị lớn nhất và nhỏ nhất toàn cục của $f(t) = t - \\sqrt[3]{t}$ trên đoạn $[-1, 4]$.\n\n💡 **Gợi ý hướng đi:** Viết $\\sqrt[3]{t} = t^{1/3}$ để tính đạo hàm, lưu ý mẫu số $t^{2/3}$ triệt tiêu tại $t=0 \\in [-1, 4]$ và đừng quên lọc dấu nghiệm trong $(-1, 4)$.\n\n📝 **Lời giải chi tiết:**\n- Hàm $f(t) = t - t^{1/3}$ liên tục trên đoạn đóng $[-1, 4]$.\n- Đạo hàm:\n\n$$f'(t) = 1 - \\frac{1}{3}t^{-2/3} = \\frac{3t^{2/3} - 1}{3t^{2/3}}$$\n\n- Điểm tới hạn bên trong $(-1, 4)$:\n  + $f'(t)$ không tồn tại tại $t = 0 \\in (-1, 4)$.\n  + $f'(t) = 0 \\Leftrightarrow t^{2/3} = \\frac{1}{3} \\Leftrightarrow t = \\pm \\frac{1}{3\\sqrt{3}} \\approx \\pm 0.1925$, cả hai đều thuộc $(-1, 4)$.\n- So sánh giá trị $f(t)$ tại các ứng cử viên:\n  + Đầu mút: $f(-1) = -1 - (-1) = 0$; $f(4) = 4 - \\sqrt[3]{4} \\approx 2.4126$.\n  + Điểm tới hạn: $f(0) = 0$; $f\\!\\left(-\\frac{1}{3\\sqrt{3}}\\right) = \\frac{2}{3\\sqrt{3}} \\approx 0.3849$; $f\\!\\left(\\frac{1}{3\\sqrt{3}}\\right) = -\\frac{2}{3\\sqrt{3}} \\approx -0.3849$.\n- **Kết luận:** GTLN trên $[-1, 4]$ là $4 - \\sqrt[3]{4}$ (tại $t = 4$) và GTNN là $-\\frac{2}{3\\sqrt{3}}$ (tại $t = \\frac{1}{3\\sqrt{3}}$).",
+          "markdown": "Tìm GTLN, GTNN của $f(t) = t - \\sqrt[3]{t}$ trên $[-1, 4]$.\n\n- $f$ liên tục trên $[-1, 4]$. Đạo hàm: $f'(t) = 1 - \\frac{1}{3}t^{-2/3} = \\frac{3t^{2/3} - 1}{3t^{2/3}}$.\n- Điểm tới hạn trong $(-1, 4)$: $t = 0$ ($f'$ không tồn tại) và $t^{2/3} = \\frac{1}{3} \\iff t = \\pm \\frac{1}{3\\sqrt{3}} \\approx \\pm 0.1925$.\n- So sánh: $f(-1) = 0$, $f(0) = 0$, $f(4) = 4 - \\sqrt[3]{4} \\approx 2.4126$, $f\\!\\left(-\\frac{1}{3\\sqrt{3}}\\right) = \\frac{2}{3\\sqrt{3}} \\approx 0.3849$, $f\\!\\left(\\frac{1}{3\\sqrt{3}}\\right) = -\\frac{2}{3\\sqrt{3}} \\approx -0.3849$.\n- **Kết luận:** Max $= 4 - \\sqrt[3]{4}$ (tại $t = 4$), Min $= -\\frac{2}{3\\sqrt{3}}$ (tại $t = \\frac{1}{3\\sqrt{3}}$).",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -151,7 +151,7 @@
           "id": "b2-pitfall-closed",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên tính hai đầu mút $f(a), f(b)$:** Nếu hàm đơn điệu trên $[a, b]$ hoặc cực đại rơi vào biên như $f(4)$ ở trên, bỏ đầu mút sẽ mất đáp án.\n- **Lấy nhầm điểm tới hạn ngoài $[a, b]$:** Giải $f'(x) = 0$ ra nghiệm nằm ngoài đoạn đang xét (ví dụ $x=-1 \\notin [0, 3]$) mà vẫn đưa vào bảng so sánh là sai ngay.",
+          "markdown": "- **Quên tính hai đầu mút $f(a), f(b)$** (rất dễ mất đáp án khi cực trị rơi vào biên như $f(4)$).\n- **Giữ nghiệm ngoài $(a, b)$** khi lập bảng so sánh.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

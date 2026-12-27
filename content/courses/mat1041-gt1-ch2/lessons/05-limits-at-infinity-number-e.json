@@ -24,7 +24,7 @@
           "id": "b25-def-inf",
           "type": "definition",
           "title": "Định nghĩa Giới hạn tại ±∞ và Tiệm cận Ngang",
-          "markdown": "- **Giới hạn hữu hạn tại vô cùng:** Ta viết $\\lim_{x \\to +\\infty} f(x) = L$ nếu với mọi $\\varepsilon > 0$, tồn tại $N > 0$ sao cho $x > N \\implies |f(x) - L| < \\varepsilon$ (tương tự $x < M$ cho $x \\to -\\infty$).\n- **Tiệm cận ngang (Horizontal Asymptote):** Đường thẳng $y = L$ là tiệm cận ngang của đồ thị $y = f(x)$ nếu $\\lim_{x \\to +\\infty} f(x) = L$ **hoặc** $\\lim_{x \\to -\\infty} f(x) = L$ (một đồ thị có thể có tối đa 2 tiệm cận ngang phân biệt, ví dụ $\\arctan x$ có $y = \\pm \\frac{\\pi}{2}$).\n- **Quy tắc cơ bản & Tỉ số đa thức:** Với $r > 0$ hữu tỷ: $\\lim_{x \\to +\\infty} \\frac{1}{x^r} = 0$. Với $P(x) = a_n x^n + \\dots$ và $Q(x) = b_m x^m + \\dots$:\n  + Nếu $n < m \\implies \\lim = 0$.\n  + Nếu $n = m \\implies \\lim = \\frac{a_n}{b_m}$.\n  + Nếu $n > m \\implies \\lim = \\pm\\infty$ (tùy dấu $a_n/b_m$ và $x \\to \\pm\\infty$).",
+          "markdown": "- **Giới hạn tại $+\\infty$:** $\\lim_{x \\to +\\infty} f(x) = L \\iff \\forall\\varepsilon > 0, \\exists N > 0: x > N \\implies |f(x)-L| < \\varepsilon$ (tương tự cho $-\\infty$).\n- **Tiệm cận ngang (TCN):** $y = L$ là TCN nếu $\\lim_{x \\to +\\infty} f(x) = L$ hoặc $\\lim_{x \\to -\\infty} f(x) = L$ (tối đa 2 TCN, ví dụ $\\arctan x$ có $y = \\pm\\pi/2$).\n- **Tỉ số đa thức** bậc $n/m$ (hệ số đầu $a_n, b_m$): $n<m \\to 0$; $n=m \\to a_n/b_m$; $n>m \\to \\pm\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b25-algo-inf",
           "type": "algorithm",
           "title": "Thuật toán xử lý giới hạn tại ±∞ chứa căn và hiệu ∞ - ∞",
-          "markdown": "1. **Đưa bậc cao nhất ra khỏi căn (đặc biệt khi $x \\to -\\infty$):** Luôn ghi rõ $\\sqrt[2k]{x^{2k}} = |x| = \\begin{cases} x & \\text{nếu } x \\to +\\infty \\\\ -x & \\text{nếu } x \\to -\\infty \\end{cases}$ (còn căn bậc lẻ giữ nguyên dấu $\\sqrt[3]{x^3} = x$).\n2. **Dạng phân thức $\\infty / \\infty$:** Chia cả tử và mẫu cho lũy thừa $x^k$ bậc lớn nhất của mẫu số.\n3. **Dạng hiệu căn $\\infty - \\infty$ (như $\\sqrt{x^2+x} - x$ hoặc $\\sqrt{x+\\sqrt{x}} - \\sqrt{x}$):** Nhân liên hợp để đưa về $\\infty/\\infty$ nếu hệ số đầu triệt tiêu; nếu hệ số đầu không triệt tiêu (ví dụ $\\sqrt{4x^2+1} + x$ khi $x \\to +\\infty$) thì chỉ cần rút $|x|$ ra ngoài.",
+          "markdown": "1. **Rút bậc cao nhất khỏi căn:** căn chẵn ghi rõ $\\sqrt[2k]{x^{2k}} = |x|$ ($= x$ khi $x \\to +\\infty$, $= -x$ khi $x \\to -\\infty$); căn lẻ giữ dấu.\n2. **Dạng $\\infty/\\infty$:** chia tử và mẫu cho lũy thừa cao nhất của mẫu.\n3. **Dạng $\\infty - \\infty$:** nhân liên hợp nếu hệ số đầu triệt tiêu; nếu không triệt tiêu thì rút thẳng $|x|$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b25-ex-inf",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng rút căn khi $x \\to -\\infty$ và liên hợp tầng căn\n\nTính hai giới hạn sau:\n1. $A = \\lim_{x \\to -\\infty} \\frac{\\sqrt{1 + 4x^6}}{2 - x^3}$.\n2. $B = \\lim_{x \\to +\\infty} \\left(\\sqrt{x + \\sqrt{x}} - \\sqrt{x}\\right)$.\n\n💡 **Gợi ý hướng đi:** Ở $A$, chú ý $\\sqrt{x^6} = |x^3| = -x^3$ khi $x < 0$; ở $B$, nhân liên hợp ở tử số để xuất hiện $\\sqrt{x}$ rồi chia tử mẫu cho $\\sqrt{x}$.\n\n📝 **Lời giải chi tiết:**\n- **Tính $A$:** Khi $x \\to -\\infty$ ta có $x < 0 \\implies x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$. Do đó:\n\n$$A = \\lim_{x \\to -\\infty} \\frac{|x^3|\\sqrt{x^{-6} + 4}}{x^3(2x^{-3} - 1)} = \\lim_{x \\to -\\infty} \\frac{-x^3\\sqrt{x^{-6} + 4}}{x^3(2x^{-3} - 1)} = \\frac{-\\sqrt{0 + 4}}{0 - 1} = \\frac{-2}{-1} = 2$$\n\n  *(Chú ý: nếu $x \\to +\\infty$ thì $\\sqrt{x^6} = +x^3$ nên giới hạn ra $-2$, tạo 2 tiệm cận ngang $y = \\pm 2$).*\n- **Tính $B$:** Nhân và chia cho biểu thức liên hợp:\n\n$$B = \\lim_{x \\to +\\infty} \\frac{(x + \\sqrt{x}) - x}{\\sqrt{x + \\sqrt{x}} + \\sqrt{x}} = \\lim_{x \\to +\\infty} \\frac{\\sqrt{x}}{\\sqrt{x}\\left(\\sqrt{1 + x^{-1/2}} + 1\\right)} = \\frac{1}{\\sqrt{1 + 0} + 1} = \\frac{1}{2}$$",
+          "markdown": "Tính: (1) $A = \\lim_{x \\to -\\infty} \\frac{\\sqrt{1+4x^6}}{2-x^3}$, (2) $B = \\lim_{x \\to +\\infty} \\left(\\sqrt{x+\\sqrt{x}} - \\sqrt{x}\\right)$.\n\n📝 **Lời giải:**\n- **Ý 1:** Khi $x \\to -\\infty$, $x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$:\n\n$$A = \\lim_{x \\to -\\infty} \\frac{-x^3\\sqrt{x^{-6}+4}}{x^3(2x^{-3}-1)} = \\frac{-\\sqrt{4}}{-1} = 2$$\n\n  *(Nếu $x \\to +\\infty$ thì $\\sqrt{x^6} = +x^3$ nên giới hạn bằng $-2$.)*\n- **Ý 2:** Nhân chia liên hợp:\n\n$$B = \\lim_{x \\to +\\infty} \\frac{\\sqrt{x}}{\\sqrt{x+\\sqrt{x}}+\\sqrt{x}} = \\lim_{x \\to +\\infty} \\frac{1}{\\sqrt{1+x^{-1/2}}+1} = \\frac{1}{2}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b25-pitfall-inf",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Viết $\\sqrt{x^2} = x$ khi $x \\to -\\infty$:** Đây là lỗi mất điểm phổ biến nhất trong đề thi Giải tích 1 — luôn nhớ $\\sqrt{x^{2k}} = |x^k|$, âm hay dương tùy $x \\to \\pm\\infty$ và tính chẵn lẻ của $k$.\n- **Nhân liên hợp khi không có dạng $\\infty - \\infty$:** Ví dụ $\\lim_{x \\to -\\infty} (\\sqrt{x^2+x} + x)$ là $-\\infty$ cộng $-\\infty$ (thực ra khi $x \\to -\\infty$, $\\sqrt{x^2+x} \\approx -x$ nên ĐÂY MỚI LÀ $\\infty - \\infty$ — còn khi $x \\to +\\infty$ thì nó bằng $+\\infty + \\infty = +\\infty$, không phải vô định!).",
+          "markdown": "- **Viết $\\sqrt{x^2} = x$ khi $x \\to -\\infty$:** luôn dùng $\\sqrt{x^{2k}} = |x^k|$ để tránh sai dấu.\n- **Nhận nhầm dạng $\\infty - \\infty$:** $\\sqrt{x^2+x} + x$ chỉ là $\\infty - \\infty$ khi $x \\to -\\infty$; khi $x \\to +\\infty$ nó bằng $+\\infty + \\infty = +\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -120,7 +120,7 @@
           "id": "b25-thm-e",
           "type": "theorem",
           "title": "Thứ tự Tăng trưởng và Định nghĩa Số e",
-          "markdown": "- **Thang tăng trưởng khi $x \\to +\\infty$ ($k > 0, a > 1$):**\n\n$$c \\ll \\ln x \\ll x^k \\ll a^x \\ll x! \\ll x^x$$\n\n  Nghĩa là $\\lim_{x \\to +\\infty} \\frac{\\ln x}{x^k} = 0$ và $\\lim_{x \\to +\\infty} \\frac{x^k}{a^x} = 0$ (mũ đè đa thức, đa thức đè logarit).\n- **Ba dạng biểu diễn chuẩn của số $e \\approx 2.71828$:**\n\n$$e = \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n = \\lim_{x \\to \\pm\\infty} \\left(1 + \\frac{1}{x}\\right)^x = \\lim_{u \\to 0} (1 + u)^{1/u}$$\n\n- **Công thức tổng quát cho dạng vô định $1^\\infty$:** Nếu $\\lim f(x) = 1$, $\\lim \\varphi(x) = \\pm\\infty$, và $\\lim (f(x) - 1)\\varphi(x) = K$ thì:\n\n$$\\lim [f(x)]^{\\varphi(x)} = e^K = \\exp\\left(\\lim [f(x) - 1]\\varphi(x)\\right)$$",
+          "markdown": "- **Thang tăng trưởng ($x \\to +\\infty$, $k > 0, a > 1$):**\n\n$$c \\ll \\ln x \\ll x^k \\ll a^x \\ll x! \\ll x^x$$\n\n- **Số $e \\approx 2.71828$:**\n\n$$e = \\lim_{n \\to \\infty}\\left(1+\\frac{1}{n}\\right)^n = \\lim_{x \\to \\pm\\infty}\\left(1+\\frac{1}{x}\\right)^x = \\lim_{u \\to 0}(1+u)^{1/u}$$\n\n- **Công thức dạng $1^\\infty$:** nếu $\\lim f = 1$, $\\lim\\varphi = \\pm\\infty$ và $\\lim(f-1)\\varphi = K$ ⇒ $\\lim f^\\varphi = e^K$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -128,7 +128,7 @@
           "id": "b25-algo-e",
           "type": "algorithm",
           "title": "Thuật toán xử lý biểu thức mũ dạng [f(x)]^φ(x)",
-          "markdown": "1. **Nhận dạng trước khi biến đổi (CỰC QUAN TRỌNG):** Tính riêng $\\lim f(x) = A$ và $\\lim \\varphi(x) = B$.\n   - Nếu $A \\ne 1$ (như $\\frac{1}{2}$ hoặc $0$) và $B$ hữu hạn hay $\\infty$ không tạo $0^0, \\infty^0$ thì **không phải vô định**, đọc kết quả ngay (ví dụ $(1/2)^0 = 1$, $(1/2)^{+\\infty} = 0$).\n2. **Chỉ khi thực sự là dạng $1^\\infty$ ($A = 1, B = \\pm\\infty$):** Biến đổi cơ số thành $f(x) = 1 + [f(x) - 1]$.\n3. **Nhân tách số mũ với $e$:** Viết $[1 + u]^{\\varphi} = \\left[(1 + u)^{1/u}\\right]^{u \\cdot \\varphi}$ (hoặc lấy $\\ln$ rồi đưa $\\lim$ vào hàm $e^{(\\cdot)}$ liên tục) và tính giới hạn tích $K = \\lim (f(x) - 1)\\varphi(x)$.",
+          "markdown": "1. **Kiểm tra dạng trước:** tính riêng $\\lim f = A$ và $\\lim\\varphi = B$. Nếu $A \\ne 1$ và không phải $0^0, \\infty^0$ → đọc thẳng kết quả (ví dụ $(1/2)^{+\\infty} = 0$).\n2. **Chỉ khi đúng $1^\\infty$:** viết $f = 1 + (f - 1)$.\n3. **Tính số mũ:** $K = \\lim (f(x) - 1)\\varphi(x)$ → kết quả $e^K$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b25-ex-e",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng dạng $1^\\infty$ kết hợp lượng giác và phân biệt bẫy không vô định\n\nTính hai giới hạn sau:\n1. $I = \\lim_{x \\to 0} \\left(\\frac{\\cos x}{\\cos 2x}\\right)^{1/x^2}$.\n2. $J = \\lim_{x \\to +\\infty} \\left(\\frac{x + 1}{2x + 1}\\right)^{\\frac{1 - x}{1 - \\sqrt{x}}}$.\n\n💡 **Gợi ý hướng đi:** Kiểm tra dạng của cơ số và số mũ trước! Ở $I$, cơ số $\\to 1$ và mũ $\\to \\infty$ (dạng $1^\\infty$); ở $J$, cơ số $\\to \\frac{1}{2}$ chứ không phải $1$!\n\n📝 **Lời giải chi tiết:**\n- **Tính $I$ (dạng $1^\\infty$):** Khi $x \\to 0$, $\\frac{\\cos x}{\\cos 2x} \\to 1$ và $\\frac{1}{x^2} \\to +\\infty$. Áp dụng công thức $e^{\\lim (f-1)\\varphi}$:\n\n$$K = \\lim_{x \\to 0} \\left(\\frac{\\cos x}{\\cos 2x} - 1\\right)\\cdot\\frac{1}{x^2} = \\lim_{x \\to 0} \\frac{\\cos x - \\cos 2x}{x^2 \\cos 2x}$$\n\n  Dùng $\\cos x - \\cos 2x = -2\\sin\\frac{3x}{2}\\sin\\left(-\\frac{x}{2}\\right) = 2\\sin\\frac{3x}{2}\\sin\\frac{x}{2}$:\n\n$$K = \\lim_{x \\to 0} \\frac{2 \\cdot \\frac{3x}{2} \\cdot \\frac{x}{2}}{x^2 \\cdot \\cos 2x} \\cdot \\frac{\\sin(3x/2)}{3x/2} \\cdot \\frac{\\sin(x/2)}{x/2} = \\frac{3}{2}$$\n\n  Vậy $I = e^{3/2}$.\n- **Tính $J$ (KHÔNG phải $1^\\infty$):** Khi $x \\to +\\infty$:\n  + Cơ số: $\\lim_{x \\to +\\infty} \\frac{x + 1}{2x + 1} = \\frac{1}{2} \\in (0, 1)$.\n  + Số mũ: $\\lim_{x \\to +\\infty} \\frac{1 - x}{1 - \\sqrt{x}} = \\lim_{x \\to +\\infty} \\frac{x - 1}{\\sqrt{x} - 1} = \\lim_{x \\to +\\infty} (\\sqrt{x} + 1) = +\\infty$.\n  + Do đó $J$ có dạng $\\left(\\frac{1}{2}\\right)^{+\\infty} = 0$ (tuyệt đối không dùng công thức $e^{\\lim(f-1)\\varphi}$!).",
+          "markdown": "Tính: (1) $I = \\lim_{x \\to 0}\\left(\\frac{\\cos x}{\\cos 2x}\\right)^{1/x^2}$, (2) $J = \\lim_{x \\to +\\infty}\\left(\\frac{x+1}{2x+1}\\right)^{\\frac{1-x}{1-\\sqrt{x}}}$.\n\n📝 **Lời giải:**\n- **Ý 1 (dạng $1^\\infty$):** cơ số $\\to 1$, mũ $\\to +\\infty$. Áp dụng $I = e^K$ với:\n\n$$K = \\lim_{x \\to 0} \\frac{\\cos x - \\cos 2x}{x^2\\cos 2x} = \\lim_{x \\to 0} \\frac{2\\sin\\frac{3x}{2}\\sin\\frac{x}{2}}{x^2\\cos 2x} = \\frac{2\\cdot\\frac{3}{2}\\cdot\\frac{1}{2}}{1} = \\frac{3}{2}$$\n\n  (dùng $\\frac{\\sin(kx)}{kx} \\to 1$) ⇒ $I = e^{3/2}$.\n- **Ý 2 (KHÔNG phải $1^\\infty$):** cơ số $\\to \\frac{1}{2}$; mũ $\\frac{x-1}{\\sqrt{x}-1} = \\sqrt{x}+1 \\to +\\infty$ ⇒ $J$ có dạng $\\left(\\frac{1}{2}\\right)^{+\\infty} = 0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b25-pitfall-e",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Áp dụng công thức $e^{\\lim(f-1)\\varphi}$ cho mọi bài lũy thừa:** Nếu $\\lim f(x) \\ne 1$ (như $1/2$ hay $2$), dùng công thức $e^{\\lim(f-1)\\varphi}$ sẽ cho kết quả **sai hoàn toàn**!\n- **Bỏ qua phép phân tích $1 - x = (1 - \\sqrt{x})(1 + \\sqrt{x})$ ở phần số mũ:** Khi thấy cơ số không về $1$, cần tính chuẩn giới hạn của cả cơ số và số mũ trước khi kết luận $0, 1$ hay $+\\infty$.",
+          "markdown": "- **Dùng $e^{\\lim(f-1)\\varphi}$ khi $\\lim f \\ne 1$:** sai hoàn toàn (phải kiểm tra dạng $1^\\infty$ trước).\n- **Bỏ qua rút gọn số mũ:** với $\\frac{1-x}{1-\\sqrt{x}}$, tách $1-x = (1-\\sqrt{x})(1+\\sqrt{x})$ để chốt đúng mũ $\\to +\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

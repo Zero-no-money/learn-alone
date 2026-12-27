@@ -1,35 +1,44 @@
 /**
  * Learn Alone — Unified Settings Modal
- * Locked to the single dark design-token system (#0B0F17 / #111827 / #161F30).
+ * Default: Bright Minimalist Light (#F8F9FB / #FFFFFF / #E5E7EB) with optional Dark mode.
  * Tabs:
- *   1. Chế độ học (Learn Mode): Learn Only switch, Default Formula Cloze switch, Reduce motion
+ *   1. Chế độ học (Learn Mode): Giao diện Sáng/Tối, Learn Only, Default Formula Cloze, Reduce motion
  *   2. Mở rộng: Future feature placeholders
  */
 
 import { icon } from "./icons.js";
 import { getEffectsLock, setEffectsLock } from "./ui_engine.js";
 
-const THEME_KEY = "uet_study_theme_v2";
+const THEME_KEY = "la_theme_v3";
 const CRAM_KEY = "uet_cram_mode";
 const DEFAULT_CLOZE_KEY = "la_default_cloze_v1";
 
 export function getTheme() {
-  return "dark";
+  try {
+    return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
 }
 
-export function applyTheme() {
-  document.documentElement.setAttribute("data-theme", "dark");
-  document.documentElement.classList.add("dark");
+export function applyTheme(theme) {
+  const next = theme === "dark" || theme === "light" ? theme : getTheme();
+  const isDark = next === "dark";
+  const r = document.documentElement;
+  r.setAttribute("data-theme", next);
+  r.classList.toggle("dark", isDark);
+  r.style.background = isDark ? "#0B0F17" : "#F8F9FB";
+  r.style.colorScheme = isDark ? "dark" : "light";
   try {
-    localStorage.setItem(THEME_KEY, "dark");
+    localStorage.setItem(THEME_KEY, next);
   } catch {
     // ignore storage errors
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", "#0B0F17");
+    meta.setAttribute("content", isDark ? "#0B0F17" : "#F8F9FB");
   }
-  window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: "dark" } }));
+  window.dispatchEvent(new CustomEvent("uet:themechange", { detail: { theme: next } }));
 }
 
 export function getLearnOnly() {
@@ -114,9 +123,19 @@ export function openSettingsModal(initialTab = "learn") {
       const clozeOn = getDefaultCloze();
       const lockOn = getEffectsLock();
 
+      const curTheme = getTheme();
+
       pane.innerHTML = `
         <h3 class="settings-pane-title">Chế độ học (Learn Mode)</h3>
-        <p class="settings-pane-desc">Giao diện sử dụng bảng màu tối đồng nhất (#0B0F17 / #111827 / #161F30) để giảm mỏi mắt khi học lâu.</p>
+        <p class="settings-pane-desc">Chọn nền sáng tối giản để đọc lâu như trang sách, hoặc chuyển nền tối khi học ban đêm.</p>
+        <div class="settings-theme-row" role="group" aria-label="Chọn giao diện sáng hoặc tối">
+          <button type="button" class="settings-theme-btn ${curTheme === "light" ? "is-active" : ""}" data-theme-choice="light">
+            ${icon("sun")} <span>Sáng tối giản</span>
+          </button>
+          <button type="button" class="settings-theme-btn ${curTheme === "dark" ? "is-active" : ""}" data-theme-choice="dark">
+            ${icon("moon")} <span>Tối dịu mắt</span>
+          </button>
+        </div>
         <div class="settings-switch-list">
           <label class="settings-switch-row" for="set-learn-only">
             <div class="settings-switch-info">
@@ -152,6 +171,15 @@ export function openSettingsModal(initialTab = "learn") {
           </label>
         </div>`;
 
+      pane.querySelectorAll("[data-theme-choice]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.themeChoice;
+          applyTheme(next);
+          pane.querySelectorAll("[data-theme-choice]").forEach((b) => {
+            b.classList.toggle("is-active", b.dataset.themeChoice === next);
+          });
+        });
+      });
       pane.querySelector("#set-learn-only")?.addEventListener("change", (e) => {
         setLearnOnly(e.target.checked);
       });

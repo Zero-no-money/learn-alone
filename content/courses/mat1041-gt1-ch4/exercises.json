@@ -84,12 +84,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn các điểm cần so sánh",
-                "content": "Đa thức liên tục trên đoạn đóng nên đạt cả hai cực trị. Trong khoảng mở, cực trị chỉ có thể xảy ra khi $f'=0$. Đạo hàm từng hạng cho $0+4-2x$, bằng không khi $2x=4$."
+                "stepTitle": "Tìm điểm dừng trong $(0, 5)$",
+                "content": "$f'(x) = 4 - 2x = 0 \\iff x = 2 \\in (0, 5)$."
               },
               {
                 "stepTitle": "So sánh với hai đầu mút",
-                "content": "Thế $x=0,2,5$ lần lượt được $12$, $12+8-4=16$ và $12+20-25=7$. Vì $7<12<16$, điểm dừng cho giá trị lớn nhất và đầu mút phải cho giá trị nhỏ nhất."
+                "content": "$f(0) = 12$, $f(2) = 12 + 8 - 4 = 16$, $f(5) = 12 + 20 - 25 = 7$."
               }
             ],
             "finalAnswer": "$\\max = 16$ tại $x=2$, $\\min = 7$ tại $x=5$."
@@ -102,12 +102,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm điểm dừng trong đoạn",
-                "content": "Đạo hàm của $-2x^3$ là $-6x^2$, nên $f'=6(9-x^2)=6(3-x)(3+x)$. Hai nghiệm là $\\pm3$, nhưng chỉ $3$ thuộc đoạn. Để tìm cực trị toàn cục còn phải xét cả hai đầu mút."
+                "stepTitle": "Tìm điểm dừng trong $(0, 4)$",
+                "content": "$f'(x) = 54 - 6x^2 = 6(3-x)(3+x) = 0 \\iff x = \\pm 3$ (giữ $x = 3$)."
               },
               {
-                "stepTitle": "So sánh giá trị",
-                "content": "Ta có $f(0)=5$, $f(3)=5+162-54=113$ và $f(4)=5+216-128=93$. Sắp thứ tự được $5<93<113$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(0) = 5$, $f(3) = 5 + 162 - 54 = 113$, $f(4) = 5 + 216 - 128 = 93$."
               }
             ],
             "finalAnswer": "$\\max = 113$ tại $x=3$, $\\min = 5$ tại $x=0$."
@@ -120,12 +120,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm điểm dừng",
-                "content": "Đạo hàm là $6x^2-6x-12=6(x+1)(x-2)$. Cả $-1$ và $2$ đều nằm trong đoạn nên cần so sánh chúng với $-2,3$."
+                "stepTitle": "Tìm điểm dừng trong $(-2, 3)$",
+                "content": "$f'(x) = 6x^2 - 6x - 12 = 6(x+1)(x-2) = 0 \\iff x = -1,\\ 2$."
               },
               {
-                "stepTitle": "Thế từng ứng viên",
-                "content": "Tại hai đầu mút, $f(-2)=-16-12+24+1=-3$ và $f(3)=54-27-36+1=-8$. Bên trong, $f(-1)=-2-3+12+1=8$ và $f(2)=16-12-24+1=-19$. Do đó $-19<-8<-3<8$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(-2) = -3$, $f(-1) = 8$, $f(2) = -19$, $f(3) = -8$."
               }
             ],
             "finalAnswer": "$\\max = 8$ tại $x=-1$, $\\min = -19$ tại $x=2$."
@@ -138,12 +138,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm điểm dừng",
-                "content": "Từ $f'=3x^2-12x=3x(x-4)$ có hai nghiệm $0,4$ trong đoạn. Nghiệm của đạo hàm chỉ là ứng viên, vì cực trị toàn cục có thể nằm ở biên."
+                "stepTitle": "Tìm điểm dừng trong $(-3, 5)$",
+                "content": "$f'(x) = 3x^2 - 12x = 3x(x-4) = 0 \\iff x = 0,\\ 4$."
               },
               {
-                "stepTitle": "So sánh cả bốn điểm",
-                "content": "Ta có $f(-3)=-27-54+5=-76$, $f(0)=5$, $f(4)=64-96+5=-27$, $f(5)=125-150+5=-20$. Vì $-76<-27<-20<5$, giá trị nhỏ nhất nằm ở biên trái."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(-3) = -76$, $f(0) = 5$, $f(4) = -27$, $f(5) = -20$."
               }
             ],
             "finalAnswer": "$\\max = 5$ tại $x=0$, $\\min = -76$ tại $x=-3$."
@@ -156,12 +156,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Phân tích đạo hàm",
-                "content": "Từ $f'=12x^3-12x^2-24x=12x(x+1)(x-2)$ có ba nghiệm $-1,0,2$ nằm giữa hai đầu mút. Giữ cả nghiệm $0$ bằng cách đặt nhân tử chung thay vì chia hai vế cho $x$."
+                "stepTitle": "Tìm điểm dừng trong $(-2, 3)$",
+                "content": "$f'(x) = 12x^3 - 12x^2 - 24x = 12x(x+1)(x-2) = 0 \\iff x = -1,\\ 0,\\ 2$."
               },
               {
-                "stepTitle": "So sánh năm ứng viên",
-                "content": "Ở biên, $f(-2)=48+32-48+1=33$ và $f(3)=243-108-108+1=28$. Ở các điểm dừng, $f(-1)=3+4-12+1=-4$, $f(0)=1$, $f(2)=48-32-48+1=-31$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(-2) = 33$, $f(-1) = -4$, $f(0) = 1$, $f(2) = -31$, $f(3) = 28$."
               }
             ],
             "finalAnswer": "$\\max = 33$ tại $x=-2$, $\\min = -31$ tại $x=2$."
@@ -174,12 +174,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Giải phương trình đạo hàm",
-                "content": "Theo quy tắc dây chuyền, $f'(t)=3(t^2-4)^2\\cdot2t$. Tích này bằng không khi $t=0$ hoặc $t^2=4$. Vậy $-2$ là đầu mút, còn $0$ và $2$ đều là điểm dừng trong khoảng mở."
+                "stepTitle": "Tìm điểm dừng trong $(-2, 3)$",
+                "content": "$f'(t) = 6t(t^2-4)^2 = 0 \\iff t = 0,\\ \\pm 2$ (lấy $t = 0,\\ 2$ bên trong)."
               },
               {
-                "stepTitle": "Kiểm tra cả nghiệm kép",
-                "content": "Tại $t=2$ thừa số bình phương triệt tiêu mà đạo hàm không đổi dấu. Ta vẫn tính $f(-2)=f(2)=0$, $f(0)=(-4)^3=-64$ và $f(3)=(9-4)^3=125$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(-2) = f(2) = 0$, $f(0) = (-4)^3 = -64$, $f(3) = 5^3 = 125$."
               }
             ],
             "finalAnswer": "$\\max = 125$ tại $t=3$, $\\min = -64$ tại $t=0$."
@@ -192,12 +192,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét miền và nghiệm",
-                "content": "Đoạn nằm trong nửa trục dương nên $1/x$ liên tục. Ta có $f'=1-1/x^2=(x-1)(x+1)/x^2$. Chỉ $1$ là nghiệm thuộc đoạn."
+                "stepTitle": "Tìm điểm dừng trong $(0.2, 4)$",
+                "content": "$f'(x) = 1 - \\frac{1}{x^2} = \\frac{(x-1)(x+1)}{x^2} = 0 \\implies x = 1$."
               },
               {
-                "stepTitle": "So sánh giá trị",
-                "content": "Vì $0.2=1/5$, ta có $f(0.2)=1/5+5=5.2$. Hai giá trị còn lại là $f(1)=1+1=2$ và $f(4)=4+1/4=4.25$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(0.2) = 0.2 + 5 = 5.2$, $f(1) = 2$, $f(4) = 4.25$."
               }
             ],
             "finalAnswer": "$\\max = 5.2$ tại $x=0.2$, $\\min = 2$ tại $x=1$."
@@ -210,12 +210,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra mẫu và tính đạo hàm",
-                "content": "Mẫu $D=x^2-x+1=(x-1/2)^2+3/4$ luôn dương. Theo quy tắc thương, $f'=(D-xD')/D^2$ với tử $x^2-x+1-x(2x-1)=1-x^2$."
+                "stepTitle": "Tìm điểm dừng trong $(0, 3)$",
+                "content": "Mẫu $x^2-x+1 > 0$. $f'(x) = \\frac{(x^2-x+1) - x(2x-1)}{(x^2-x+1)^2} = \\frac{1-x^2}{(x^2-x+1)^2} = 0 \\implies x = 1$."
               },
               {
-                "stepTitle": "Lọc nghiệm và so sánh",
-                "content": "Giải $1-x^2=0$ cho $\\pm1$, chỉ giữ $1$ trong đoạn. Khi đó $f(0)=0$, $f(1)=1/(1-1+1)=1$ và $f(3)=3/(9-3+1)=3/7$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(0) = 0$, $f(1) = 1$, $f(3) = \\frac{3}{7}$."
               }
             ],
             "finalAnswer": "$\\max = 1$ tại $x=1$, $\\min = 0$ tại $x=0$."
@@ -228,12 +228,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét cả nơi mất đạo hàm",
-                "content": "Căn bậc ba liên tục tại $0$ nhưng thương sai phân $1-t^{-2/3}$ không có giới hạn hữu hạn ở đó. Với $t\\ne0$, $f'=0$ tương đương $(\\sqrt[3]t)^2=1/3$. Lấy cả hai dấu rồi lập phương cho $t=\\pm1/(3\\sqrt3)$."
+                "stepTitle": "Tìm đủ hai loại điểm tới hạn",
+                "content": "$f'(t) = 1 - \\frac{1}{3}t^{-2/3} = \\frac{3t^{2/3}-1}{3t^{2/3}}$. Trong $(-1, 4)$: $t = 0$ ($f'$ không tồn tại) và $t = \\pm a$ với $a = \\frac{1}{3\\sqrt{3}}$ ($f' = 0$)."
               },
               {
-                "stepTitle": "So sánh với hai biên",
-                "content": "Gọi $a=1/(3\\sqrt3)$ thì $\\sqrt[3]a=1/\\sqrt3$, nên $f(a)=-2/(3\\sqrt3)$ và $f(-a)=-f(a)$ do tính lẻ. Ta còn có $f(-1)=f(0)=0$ và $f(4)=4-\\sqrt[3]4>2>f(-a)$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(-1) = f(0) = 0$, $f(-a) = \\frac{2}{3\\sqrt{3}}$, $f(a) = -\\frac{2}{3\\sqrt{3}}$, $f(4) = 4 - \\sqrt[3]{4} > 2$."
               }
             ],
             "finalAnswer": "$\\max = 4 - \\sqrt[3]{4}$ tại $t=4$, $\\min = -\\frac{2}{3\\sqrt{3}}$ tại $t = \\frac{1}{3\\sqrt{3}}$."
@@ -246,12 +246,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét dấu đạo hàm",
-                "content": "Mẫu $1+x^2>0$. Quy tắc thương cho tử của đạo hàm là $e^x(1+x^2)-2xe^x=e^x(x-1)^2$. Vì $e^x>0$, đạo hàm dương ở cả hai phía của $1$ và chỉ bằng không tại $1$."
+                "stepTitle": "Xét dấu đạo hàm trên $[0, 3]$",
+                "content": "$f'(x) = \\frac{e^x(1+x^2)-2xe^x}{(1+x^2)^2} = \\frac{e^x(x-1)^2}{(1+x^2)^2} \\ge 0$ ⇒ hàm đồng biến trên $[0, 3]$."
               },
               {
-                "stepTitle": "Chọn hai đầu mút",
-                "content": "Hàm tăng trên cả đoạn nên không có cực trị ở điểm dừng $1$. Thế $0$ và $3$ cho $e^0/(1+0)=1$ và $e^3/(1+9)=e^3/10$."
+                "stepTitle": "Tính hai đầu mút",
+                "content": "$f(0) = \\frac{e^0}{1} = 1$, $f(3) = \\frac{e^3}{10}$."
               }
             ],
             "finalAnswer": "$\\max = \\frac{e^3}{10}$ tại $x=3$, $\\min = 1$ tại $x=0$."
@@ -264,12 +264,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Giải bằng ẩn phụ",
-                "content": "Từ $f'=-2\\sin t+2\\cos2t$, đặt $s=\\sin t$ và dùng $\\cos2t=1-2s^2$. Khi đó $f'=0$ tương đương $2s^2+s-1=(2s-1)(s+1)=0$. Trên khoảng đã cho $0<s<1$ nên chỉ giữ $s=1/2$, tức $t=\\pi/6$."
+                "stepTitle": "Tìm điểm dừng trong $(0, \\frac{\\pi}{2})$",
+                "content": "$f'(t) = -2\\sin t + 2(1 - 2\\sin^2 t) = -2(2\\sin t - 1)(\\sin t + 1) = 0 \\implies \\sin t = \\frac{1}{2} \\implies t = \\frac{\\pi}{6}$."
               },
               {
-                "stepTitle": "So sánh ba giá trị",
-                "content": "Ta có $f(0)=2$, $f(\\pi/2)=0$ và $f(\\pi/6)=2(\\sqrt3/2)+\\sqrt3/2=3\\sqrt3/2$. Giá trị sau lớn hơn $2$ vì $27>16$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(0) = 2$, $f(\\frac{\\pi}{2}) = 0$, $f(\\frac{\\pi}{6}) = \\sqrt{3} + \\frac{\\sqrt{3}}{2} = \\frac{3\\sqrt{3}}{2} > 2$."
               }
             ],
             "finalAnswer": "$\\max = \\frac{3\\sqrt{3}}{2}$ tại $t = \\frac{\\pi}{6}$, $\\min = 0$ tại $t = \\frac{\\pi}{2}$."
@@ -282,12 +282,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét khoảng giá trị",
-                "content": "Vì $-1\\le\\cos\\theta\\le1$, ta có $0\\le\\cos^2\\theta\\le1$. Do đó $1\\le f(\\theta)\\le2$. Để kết luận hai cận là cực trị, cần tìm điểm đạt dấu bằng trên đoạn."
-              },
-              {
-                "stepTitle": "Tìm nơi đạt dấu bằng",
-                "content": "Cận dưới đạt khi $\\cos\\theta=0$, tức $\\theta=\\pi/2$. Cận trên đạt khi $|\\cos\\theta|=1$, tức $\\theta=\\pi$ trong đoạn đã cho."
+                "stepTitle": "Chặn theo $\\cos^2\\theta$",
+                "content": "Vì $0 \\le \\cos^2\\theta \\le 1 \\implies 1 \\le f(\\theta) \\le 2$. Trên $[\\frac{\\pi}{2}, \\pi]$: min tại $\\cos\\theta = 0$ ($\\theta = \\frac{\\pi}{2}$), max tại $\\cos\\theta = -1$ ($\\theta = \\pi$)."
               }
             ],
             "finalAnswer": "$\\max = 2$ tại $\\theta=\\pi$, $\\min = 1$ tại $\\theta=\\frac{\\pi}{2}$."
@@ -300,12 +296,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đạo hàm tích",
-                "content": "Trên đoạn dương, $f'=(-2x^{-3})\\ln x+x^{-2}/x=(1-2\\ln x)/x^3$. Mẫu dương, còn tử giảm qua $0$ khi $\\ln x=1/2$, tức $x=\\sqrt e$."
+                "stepTitle": "Tìm điểm dừng trong $(\\frac{1}{2}, 4)$",
+                "content": "$f'(x) = \\frac{1 - 2\\ln x}{x^3} = 0 \\iff \\ln x = \\frac{1}{2} \\iff x = \\sqrt{e} \\in (\\frac{1}{2}, 4)$."
               },
               {
-                "stepTitle": "Xét dấu và hai đầu mút",
-                "content": "Hàm tăng trước $\\sqrt e$ rồi giảm sau đó, nên cực đại toàn cục là $(1/2)/e$. Giá trị nhỏ nhất ở một đầu mút. Ta có $f(1/2)=4\\ln(1/2)=-4\\ln2<0$ còn $f(4)=\\ln4/16>0$."
+                "stepTitle": "So sánh với hai đầu mút",
+                "content": "$f(\\frac{1}{2}) = -4\\ln 2 < 0$, $f(\\sqrt{e}) = \\frac{1}{2e}$, $f(4) = \\frac{\\ln 4}{16} < \\frac{1}{2e}$."
               }
             ],
             "finalAnswer": "$\\max = \\frac{1}{2e}$ tại $x=\\sqrt{e}$, $\\min = -4\\ln 2$ tại $x=\\frac{1}{2}$."
@@ -323,12 +319,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Đưa hiệu về đạo hàm",
-            "content": "Giả thiết chặn $f'$ trong khi đề hỏi hiệu hai giá trị. Vì $f$ khả vi nên liên tục trên $[2,8]$ và khả vi trong đoạn. Định lý Lagrange cho $c\\in(2,8)$ sao cho $f'(c)=[f(8)-f(2)]/(8-2)$."
+            "stepTitle": "Áp dụng Định lý Lagrange trên $[2, 8]$",
+            "content": "$f$ liên tục $[2,8]$, khả vi $(2,8)$ ⇒ $\\exists c \\in (2, 8): f(8) - f(2) = f'(c)(8 - 2) = 6f'(c)$."
           },
           {
-            "stepTitle": "Nhân với độ dài đoạn",
-            "content": "Ta có $3\\le f'(c)\\le5$. Nhân cả ba vế với $6>0$ giữ chiều bất đẳng thức, được $18\\le6f'(c)\\le30$. Thay $6f'(c)$ bằng hiệu đã cho."
+            "stepTitle": "Chặn bằng giả thiết",
+            "content": "Nhân $3 \\le f'(c) \\le 5$ với $6 > 0 \\implies 18 \\le f(8) - f(2) \\le 30$."
           }
         ],
         "finalAnswer": "$18\\le f(8)-f(2)\\le30$."
@@ -352,12 +348,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Tính hệ số góc dây cung",
-            "content": "Nếu có hàm như đề, hệ số góc giữa hai điểm đã cho sẽ là $[f(2)-f(0)]/(2-0)=[4-(-1)]/2=5/2$."
-          },
-          {
-            "stepTitle": "Đối chiếu với chặn đạo hàm",
-            "content": "Vì $f$ khả vi khắp nơi nên đủ điều kiện Lagrange trên $[0,2]$. Suy ra tồn tại $c\\in(0,2)$ với $f'(c)=5/2>2$, trái giả thiết."
+            "stepTitle": "Phản chứng bằng Lagrange trên $[0, 2]$",
+            "content": "Nếu tồn tại $f$ thỏa mãn, Lagrange cho $c \\in (0, 2)$ sao cho:\n$$f'(c) = \\frac{f(2)-f(0)}{2-0} = \\frac{4-(-1)}{2} = \\frac{5}{2} > 2$$\nMâu thuẫn với giả thiết $f'(x) \\le 2$."
           }
         ],
         "finalAnswer": "Không tồn tại hàm thỏa mãn."
@@ -381,12 +373,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Xét hiệu hai hàm",
-            "content": "Đặt $h=f-g$ để biến điều cần chứng minh thành $h(b)<0$. Giả thiết cho $h(a)=0$ và $h'=f'-g'<0$ trên $(a,b)$."
-          },
-          {
-            "stepTitle": "Áp dụng Lagrange",
-            "content": "Hiệu hai hàm giữ tính liên tục trên đoạn và khả vi trong khoảng. Do đó $h(b)-h(a)=h'(c)(b-a)$ với $a<c<b$. Vì $b-a>0$ và $h'(c)<0$ nên $h(b)<0$."
+            "stepTitle": "Đặt hàm hiệu và dùng Lagrange",
+            "content": "Đặt $h = f - g$ ($h(a) = 0$, $h' = f' - g' < 0$ trên $(a, b)$). Lagrange cho $c \\in (a, b)$:\n$$h(b) = h(b) - h(a) = h'(c)(b - a) < 0 \\implies f(b) < g(b)$$"
           }
         ],
         "finalAnswer": "$f(b)<g(b)$."
@@ -410,12 +398,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn hàm hiệu",
-            "content": "Đặt $h(t)=t-\\sin t$ vì $h(0)=0$ và ta cần $h(x)>0$. Hàm khả vi với $h'(t)=1-\\cos t=2\\sin^2(t/2)$."
-          },
-          {
-            "stepTitle": "Chứng minh dấu nghiêm ngặt",
-            "content": "Khi $0<t<2\\pi$, ta có $0<t/2<\\pi$ nên $\\sin(t/2)>0$. Theo Lagrange trên $[0,x]$, $h(x)-h(0)=xh'(c)>0$ với $0<c<x$."
+            "stepTitle": "Đặt $h(t) = t - \\sin t$ và dùng Lagrange",
+            "content": "Có $h(0) = 0$ và $h'(t) = 1 - \\cos t = 2\\sin^2(t/2) > 0$ với $t \\in (0, 2\\pi)$. Lagrange trên $[0, x]$ cho $c \\in (0, x)$: $h(x) = x h'(c) > 0 \\implies \\sin x < x$."
           }
         ],
         "finalAnswer": "$\\sin x<x$ với $0<x<2\\pi$."
@@ -439,12 +423,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Giả sử có hai điểm bất động",
-            "content": "Giả sử $a<b$ và $f(a)=a,f(b)=b$. Đặt $h(x)=f(x)-x$ để hai điểm bất động trở thành hai nghiệm $h(a)=h(b)=0$."
-          },
-          {
-            "stepTitle": "Dùng định lý Rolle",
-            "content": "Vì $f$ khả vi nên $h$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$. Rolle cho $h'(c)=0$ ở một điểm bên trong, tức $f'(c)-1=0$. Điều này trái với giả thiết."
+            "stepTitle": "Phản chứng bằng Định lý Rolle",
+            "content": "Giả sử có $2$ điểm bất động $a < b$. Đặt $h(x) = f(x) - x$ thì $h(a) = h(b) = 0$. Rolle cho $c \\in (a, b): h'(c) = 0 \\iff f'(c) = 1$ (mâu thuẫn giả thiết $f'(x) \\ne 1$)."
           }
         ],
         "finalAnswer": "Hàm $f$ có tối đa một điểm bất động."
@@ -521,12 +501,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lập bảng dấu",
-                "content": "Lấy đạo hàm từng hạng được $6x^2-30x+24=6(x^2-5x+4)$. Hai số có tổng $5$, tích $4$ là $1,4$. Vì thế đạo hàm có dấu $+,-,+$ khi đi qua $1,4$ từ trái sang phải."
+                "stepTitle": "Xét dấu $f'(x)$",
+                "content": "$f'(x) = 6x^2 - 30x + 24 = 6(x-1)(x-4)$ có dấu $(+, -, +)$ qua $x = 1,\\ 4$."
               },
               {
-                "stepTitle": "Xét sự đổi dấu",
-                "content": "Tại $1$, đạo hàm đổi từ dương sang âm nên có cực đại $2-15+24-5=6$. Tại $4$, đạo hàm đổi từ âm sang dương nên có cực tiểu $128-240+96-5=-21$."
+                "stepTitle": "Tính cực trị",
+                "content": "Đổi dấu $(+)\\to(-)$ tại $1$: $f(1) = 6$ (CĐ); $(-)\\to(+)$ tại $4$: $f(4) = -21$ (CT)."
               }
             ],
             "finalAnswer": "Đồng biến trên $(-\\infty, 1)$ và $(4, +\\infty)$. Nghịch biến trên $(1, 4)$. Cực đại địa phương $f(1) = 6$. Cực tiểu địa phương $f(4) = -21$."
@@ -539,12 +519,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lập bảng dấu",
-                "content": "Đạo hàm $3x^2-12x-135=3(x+5)(x-9)$. Ngoài hai nghiệm $-5,9$ hai thừa số cùng dấu, còn giữa chúng hai thừa số trái dấu."
+                "stepTitle": "Xét dấu $f'(x)$",
+                "content": "$f'(x) = 3x^2 - 12x - 135 = 3(x+5)(x-9)$ có dấu $(+, -, +)$ qua $-5,\\ 9$."
               },
               {
                 "stepTitle": "Tính cực trị",
-                "content": "Đạo hàm đổi từ dương sang âm tại $-5$ nên giá trị cực đại là $-125-150+675=400$. Tại $9$ dấu đổi ngược lại, cho cực tiểu $729-486-1215=-972$."
+                "content": "CĐ tại $-5$: $f(-5) = 400$; CT tại $9$: $f(9) = -972$."
               }
             ],
             "finalAnswer": "Đồng biến trên $(-\\infty, -5)$ và $(9, +\\infty)$. Nghịch biến trên $(-5, 9)$. Cực đại địa phương $f(-5) = 400$. Cực tiểu địa phương $f(9) = -972$."
@@ -557,12 +537,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách nhân tử bình phương",
-                "content": "Từ $24x^3-48x^2=24x^2(x-2)$ ta thấy ngoài $0$, dấu đạo hàm là dấu của $x-2$. Tại $0$ đạo hàm bằng không nhưng vẫn âm ở cả hai phía gần đó."
+                "stepTitle": "Xét dấu $f'(x)$",
+                "content": "$f'(x) = 24x^2(x-2)$: âm trên $(-\\infty, 0) \\cup (0, 2)$ (liên tục tại $0$ ⇒ giảm trên $(-\\infty, 2)$), dương trên $(2, +\\infty)$."
               },
               {
-                "stepTitle": "Xác định cực trị",
-                "content": "Hàm liên tục qua $0$ nên hai khoảng giảm nối thành một khoảng. Chỉ $2$ làm đạo hàm đổi từ âm sang dương, cho cực tiểu $6\\cdot16-16\\cdot8+1=-31$."
+                "stepTitle": "Tính cực trị",
+                "content": "Chỉ đổi dấu $(-)\\to(+)$ tại $x = 2$: $f(2) = -31$ (CT); không có CĐ."
               }
             ],
             "finalAnswer": "Nghịch biến trên $(-\\infty, 0)$ và $(0, 2)$ (tức toàn $(-\\infty, 2)$). Đồng biến trên $(2, +\\infty)$. $x=0$ không đổi dấu. Cực tiểu địa phương $f(2) = -31$, không có Cực đại địa phương."
@@ -575,12 +555,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra điểm mất đạo hàm",
-                "content": "Với $x\\ne0$, quy tắc tích cho $f'=\\frac{2(x-3)}{3\\sqrt[3]x}+x^{2/3}=\\frac{5x-6}{3\\sqrt[3]x}$. Hàm vẫn xác định và liên tục ở $0$ nên phải xét cả $0$ và nghiệm $6/5$ của tử."
+                "stepTitle": "Xét dấu $f'(x)$",
+                "content": "$f'(x) = \\frac{5x-6}{3x^{1/3}}$ (điểm tới hạn $x = 0,\\ \\frac{6}{5}$) có dấu $(+, -, +)$ qua $0,\\ \\frac{6}{5}$."
               },
               {
-                "stepTitle": "Xét dấu hai phía",
-                "content": "Trước $0$ tử và mẫu đều âm. Giữa $0$ và $6/5$ chỉ tử âm. Sau $6/5$ cả hai dương. Dấu $+,-,+$ cho cực đại tại $0$ và cực tiểu tại $6/5$, nơi $x-3=-9/5$."
+                "stepTitle": "Tính cực trị",
+                "content": "CĐ tại $0$: $f(0) = 0$; CT tại $\\frac{6}{5}$: $f(\\frac{6}{5}) = -\\frac{9}{5}(\\frac{6}{5})^{2/3}$."
               }
             ],
             "finalAnswer": "Đồng biến trên $(-\\infty, 0)$ và $(6/5, +\\infty)$. Nghịch biến trên $(0, 6/5)$. Cực đại địa phương $f(0) = 0$. Cực tiểu địa phương $f(6/5) = -\\frac{9}{5}(6/5)^{2/3}$."
@@ -593,12 +573,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách miền tại tiệm cận",
-                "content": "Loại $x=5$. Quy tắc thương cho tử của đạo hàm $2x(x-5)-(x^2-24)=x^2-10x+24=(x-4)(x-6)$. Mẫu là $(x-5)^2$ dương trên miền xác định."
+                "stepTitle": "Xét dấu $f'(x)$ ($x \\ne 5$)",
+                "content": "$f'(x) = \\frac{x^2-10x+24}{(x-5)^2} = \\frac{(x-4)(x-6)}{(x-5)^2}$: dấu $(+)$ trên $(-\\infty,4), (6,+\\infty)$; $(-)$ trên $(4,5), (5,6)$."
               },
               {
-                "stepTitle": "Xét dấu và thế nghiệm",
-                "content": "Đạo hàm âm giữa $4$ và $6$ trừ $5$, dương ở ngoài. Vì $5$ không thuộc miền xác định nên phải tách hai khoảng giảm. Tại hai lần đổi dấu, $f(4)=(16-24)/(-1)=8$ và $f(6)=(36-24)/1=12$."
+                "stepTitle": "Tính cực trị",
+                "content": "CĐ tại $4$: $f(4) = 8$; CT tại $6$: $f(6) = 12$."
               }
             ],
             "finalAnswer": "Đồng biến trên $(-\\infty, 4)$ và $(6, +\\infty)$. Nghịch biến trên $(4, 5)$ và $(5, 6)$. Cực đại địa phương $f(4) = 8$. Cực tiểu địa phương $f(6) = 12$."
@@ -611,12 +591,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra miền và đạo hàm",
-                "content": "Với $x\\ne0$, đạo hàm của $4x^{-2}$ là $-8x^{-3}$. Quy đồng cho $f'=(x^3-8)/x^3$. Tử đổi dấu tại $2$, mẫu đổi dấu tại $0$."
+                "stepTitle": "Xét dấu $f'(x)$ ($x \\ne 0$)",
+                "content": "$f'(x) = 1 - \\frac{8}{x^3} = \\frac{x^3-8}{x^3}$: dấu $(+)$ trên $(-\\infty, 0), (2, +\\infty)$; $(-)$ trên $(0, 2)$."
               },
               {
-                "stepTitle": "Xét dấu",
-                "content": "Khi $x<0$ cả tử lẫn mẫu âm. Khi $0<x<2$ chỉ tử âm, còn sau $2$ cả hai dương. Vì $0$ bị loại, chỉ $2$ cho cực trị với $f(2)=2+4/4=3$."
+                "stepTitle": "Tính cực trị",
+                "content": "Loại $x = 0$; CT tại $2$: $f(2) = 2 + \\frac{4}{4} = 3$."
               }
             ],
             "finalAnswer": "Đồng biến trên $(-\\infty, 0)$ và $(2, +\\infty)$. Nghịch biến trên $(0, 2)$. Cực tiểu địa phương $f(2) = 3$, không có Cực đại địa phương."
@@ -629,12 +609,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đưa về một hàm lượng giác",
-                "content": "Đạo hàm là $\\cos x-\\sin x=\\sqrt2\\cos(x+\\pi/4)$. Giải $x+\\pi/4=\\pi/2+k\\pi$ trong đoạn đã cho thu được $\\pi/4,5\\pi/4$."
+                "stepTitle": "Xét dấu $f'(x)$ trên $(0, 2\\pi)$",
+                "content": "$f'(x) = \\cos x - \\sin x = \\sqrt{2}\\cos(x + \\frac{\\pi}{4}) = 0 \\iff x = \\frac{\\pi}{4},\\ \\frac{5\\pi}{4}$. Dấu: $(+, -, +)$."
               },
               {
-                "stepTitle": "Xét dấu trên ba khoảng",
-                "content": "Thử $x=0,\\pi,2\\pi$ cho dấu lần lượt $+,-,+$. Hai điểm đổi dấu trong khoảng có giá trị $2(\\sqrt2/2)=\\sqrt2$ và $2(-\\sqrt2/2)=-\\sqrt2$."
+                "stepTitle": "Tính cực trị",
+                "content": "CĐ $f(\\frac{\\pi}{4}) = \\sqrt{2}$; CT $f(\\frac{5\\pi}{4}) = -\\sqrt{2}$."
               }
             ],
             "finalAnswer": "Đồng biến trên $(0, \\pi/4)$ và $(5\\pi/4, 2\\pi)$. Nghịch biến trên $(\\pi/4, 5\\pi/4)$. Cực đại địa phương $f(\\pi/4) = \\sqrt{2}$. Cực tiểu địa phương $f(5\\pi/4) = -\\sqrt{2}$."
@@ -647,12 +627,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét dấu tích",
-                "content": "Quy tắc tích cho $f'=4x^3e^{-x}-x^4e^{-x}=x^3(4-x)e^{-x}$. Vì hàm mũ luôn dương, dấu của đạo hàm là dấu của $x^3(4-x)$, lần lượt $-,+,-$ qua hai mốc $0,4$."
+                "stepTitle": "Xét dấu $f'(x)$",
+                "content": "$f'(x) = x^3(4-x)e^{-x}$ có dấu $(-, +, -)$ qua $x = 0,\\ 4$ (do $e^{-x} > 0$)."
               },
               {
-                "stepTitle": "Tính giá trị tại điểm đổi dấu",
-                "content": "Tại $0$, hàm chuyển từ giảm sang tăng nên đạt cực tiểu $0$. Tại $4$, hàm chuyển từ tăng sang giảm nên đạt cực đại $4^4e^{-4}=256e^{-4}$."
+                "stepTitle": "Tính cực trị",
+                "content": "CT $f(0) = 0$; CĐ $f(4) = 256e^{-4}$."
               }
             ],
             "finalAnswer": "Đồng biến trên $(0, 4)$. Nghịch biến trên $(-\\infty, 0)$ và $(4, +\\infty)$. Cực tiểu địa phương $f(0) = 0$. Cực đại địa phương $f(4) = 256 e^{-4}$."
@@ -714,12 +694,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm nơi đổi độ cong",
-                "content": "Từ $f'=3x^2-6x-9$ suy ra $f''=6(x-1)$. Hệ số $6$ dương nên đạo hàm cấp hai đổi từ âm sang dương khi đi qua $1$."
-              },
-              {
-                "stepTitle": "Xác định tung độ",
-                "content": "Hàm liên tục tại $1$ và đổi độ cong tại đó. Thế vào hàm gốc được $1-3-9+4=-7$."
+                "stepTitle": "Tính $f''$ và xét dấu",
+                "content": "$f'(x) = 3x^2 - 6x - 9 \\implies f''(x) = 6(x-1)$ đổi dấu $(-)\\to(+)$ tại $x = 1$; $f(1) = -7$."
               }
             ],
             "finalAnswer": "$f''<0$ trên $(-\\infty,1)$, $f''>0$ trên $(1,+\\infty)$. Điểm uốn $(1,-7)$."
@@ -732,12 +708,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Giải phương trình đạo hàm cấp hai",
-                "content": "Đạo hàm lần lượt là $6x^2-18x+12$ và $12x-18=6(2x-3)$. Đặt $2x-3=0$ cho $x=3/2$."
-              },
-              {
-                "stepTitle": "Kiểm tra đổi dấu",
-                "content": "Vì $2x-3$ tăng qua $0$ nên đồ thị chuyển từ lõm xuống sang lõm lên. Tung độ là $27/4-81/4+18-3=3/2$."
+                "stepTitle": "Tính $f''$ và xét dấu",
+                "content": "$f'(x) = 6x^2 - 18x + 12 \\implies f''(x) = 6(2x-3)$ đổi dấu $(-)\\to(+)$ tại $x = \\frac{3}{2}$; $f(\\frac{3}{2}) = \\frac{3}{2}$."
               }
             ],
             "finalAnswer": "$f''<0$ khi $x<3/2$, $f''>0$ khi $x>3/2$. Điểm uốn $(3/2,3/2)$."
@@ -750,12 +722,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xác định góc đổi dấu",
-                "content": "Dùng $\\sin^2x=(1-\\cos2x)/2$ để đưa hai hạng về cùng góc. Khi $x$ chạy từ $0$ đến $\\pi$, góc $2x$ chạy từ $0$ đến $2\\pi$. Cos đổi dấu tại $\\pi/2,3\\pi/2$ nên chia đôi hai góc để lấy hoành độ. Ở đó hạng chứa cos bằng không."
+                "stepTitle": "Hạ bậc và tính $f''$",
+                "content": "$f(x) = \\frac{1-\\cos 2x}{2} - \\cos 2x = \\frac{1}{2} - \\frac{3}{2}\\cos 2x \\implies f'(x) = 3\\sin 2x \\implies f''(x) = 6\\cos 2x$."
               },
               {
-                "stepTitle": "Tính đạo hàm và xét dấu",
-                "content": "Rút gọn $f(x) = \\frac{1-\\cos 2x}{2} - \\cos 2x = \\frac{1}{2} - \\frac{3}{2}\\cos 2x \\Rightarrow f'(x) = 3\\sin 2x \\Rightarrow f''(x) = 6\\cos 2x$. Trên $[0, \\pi]$: lõm lên ($f'' > 0$) trên $(0, \\pi/4)$ và $(3\\pi/4, \\pi)$; lõm xuống ($f'' < 0$) trên $(\\pi/4, 3\\pi/4)$. Điểm uốn: $\\left(\\frac{\\pi}{4}, \\frac{1}{2}\\right)$ và $\\left(\\frac{3\\pi}{4}, \\frac{1}{2}\\right)$."
+                "stepTitle": "Xét dấu trên $[0, \\pi]$",
+                "content": "$f'' > 0$ trên $(0, \\frac{\\pi}{4}), (\\frac{3\\pi}{4}, \\pi)$; $f'' < 0$ trên $(\\frac{\\pi}{4}, \\frac{3\\pi}{4})$. Đổi dấu tại $x = \\frac{\\pi}{4}, \\frac{3\\pi}{4}$ (đều có $f = \\frac{1}{2}$)."
               }
             ],
             "finalAnswer": "Điểm uốn: $\\left(\\frac{\\pi}{4}, \\frac{1}{2}\\right)$ và $\\left(\\frac{3\\pi}{4}, \\frac{1}{2}\\right)$."
@@ -768,12 +740,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dấu mẫu",
-                "content": "Vì $2+\\sin x\\ge1$, mẫu của đạo hàm cấp hai luôn dương. Khi khai triển tử theo quy tắc thương, dùng $\\sin^2x+\\cos^2x=1$. Dấu dương xuất hiện khi $\\sin x<-1/2$, tức giữa hai nghiệm ở nửa dưới đường tròn. Tại hai nghiệm $2+\\sin x=3/2$."
+                "stepTitle": "Tính $f'$ và $f''$",
+                "content": "$f'(x) = \\frac{\\cos x}{2+\\sin x} \\implies f''(x) = \\frac{-\\sin x(2+\\sin x)-\\cos^2 x}{(2+\\sin x)^2} = \\frac{-(2\\sin x + 1)}{(2+\\sin x)^2}$."
               },
               {
-                "stepTitle": "Xét dấu và tìm tọa độ",
-                "content": "$f'(x) = \\frac{\\cos x}{2 + \\sin x} \\Rightarrow f''(x) = \\frac{-\\sin x(2+\\sin x) - \\cos^2 x}{(2+\\sin x)^2} = \\frac{-(2\\sin x + 1)}{(2+\\sin x)^2}$. Trên $[0, 2\\pi]$: $f''(x) = 0 \\Leftrightarrow \\sin x = -\\frac{1}{2} \\Leftrightarrow x = \\frac{7\\pi}{6}, \\frac{11\\pi}{6}$. Lõm xuống ($f'' < 0$) trên $(0, 7\\pi/6)$ và $(11\\pi/6, 2\\pi)$; lõm lên ($f'' > 0$) trên $(7\\pi/6, 11\\pi/6)$. Điểm uốn: $\\left(\\frac{7\\pi}{6}, \\ln\\frac{3}{2}\\right)$ và $\\left(\\frac{11\\pi}{6}, \\ln\\frac{3}{2}\\right)$."
+                "stepTitle": "Xét dấu trên $[0, 2\\pi]$",
+                "content": "Mẫu $> 0$; $f'' = 0 \\iff \\sin x = -\\frac{1}{2} \\iff x = \\frac{7\\pi}{6}, \\frac{11\\pi}{6}$. Lõm xuống trên $(0, \\frac{7\\pi}{6}), (\\frac{11\\pi}{6}, 2\\pi)$; lõm lên trên $(\\frac{7\\pi}{6}, \\frac{11\\pi}{6})$; $f = \\ln\\frac{3}{2}$."
               }
             ],
             "finalAnswer": "Điểm uốn: $\\left(\\frac{7\\pi}{6}, \\ln\\frac{3}{2}\\right)$ và $\\left(\\frac{11\\pi}{6}, \\ln\\frac{3}{2}\\right)$."
@@ -786,12 +758,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tính đạo hàm hai lần",
-                "content": "Vì $x^2+5>0$ nên $f'=2x/(x^2+5)$. Quy tắc thương cho tử của $f''$ là $2(x^2+5)-2x\\cdot2x=2(5-x^2)$. Mẫu luôn dương, nên chỉ cần so sánh $x^2$ với $5$."
-              },
-              {
-                "stepTitle": "Xét dấu và tìm tọa độ",
-                "content": "$f''(x) = \\frac{10 - 2x^2}{(x^2+5)^2}$. Lõm lên ($f'' > 0$) trên $(-\\sqrt{5}, \\sqrt{5})$; lõm xuống ($f'' < 0$) trên $(-\\infty, -\\sqrt{5})$ và $(\\sqrt{5}, +\\infty)$. Điểm uốn: $(-\\sqrt{5}, \\ln 10)$ và $(\\sqrt{5}, \\ln 10)$."
+                "stepTitle": "Tính $f'$ và $f''$",
+                "content": "$f'(x) = \\frac{2x}{x^2+5} \\implies f''(x) = \\frac{2(5-x^2)}{(x^2+5)^2}$. Lõm lên trên $(-\\sqrt{5}, \\sqrt{5})$, lõm xuống ngoài khoảng; $f(\\pm\\sqrt{5}) = \\ln 10$."
               }
             ],
             "finalAnswer": "Điểm uốn: $(-\\sqrt{5}, \\ln 10)$ và $(\\sqrt{5}, \\ln 10)$."
@@ -804,12 +772,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đặt biến phụ để đạo hàm",
-                "content": "Đặt $u=e^x>0$ thì $u'=u$ và $f'=2u/(u+2)^2$. Đạo hàm tiếp được $2u/(u+2)^2-4u^2/(u+2)^3=2u(2-u)/(u+2)^3$. Chỉ $2-u$ đổi dấu, tại $e^x=2$."
-              },
-              {
-                "stepTitle": "Xét dấu và tìm tọa độ",
-                "content": "$f''(x) = \\frac{2e^x(2 - e^x)}{(e^x+2)^3}$. Lõm lên ($f'' > 0$) trên $(-\\infty, \\ln 2)$; lõm xuống ($f'' < 0$) trên $(\\ln 2, +\\infty)$. Điểm uốn: $\\left(\\ln 2, \\frac{1}{2}\\right)$."
+                "stepTitle": "Tính $f'$ và $f''$",
+                "content": "$f'(x) = \\frac{2e^x}{(e^x+2)^2} \\implies f''(x) = \\frac{2e^x(2-e^x)}{(e^x+2)^3}$. Đổi dấu $(+)\\to(-)$ tại $e^x = 2 \\iff x = \\ln 2$; $f(\\ln 2) = \\frac{1}{2}$."
               }
             ],
             "finalAnswer": "Điểm uốn: $\\left(\\ln 2, \\frac{1}{2}\\right)$."
@@ -827,12 +791,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Diễn giải chiều biến thiên",
-            "content": "Gọi $S(t)$ là điểm trung bình. Điểm đang giảm nên hệ số góc tiếp tuyến âm, tức $S'(t)<0$."
-          },
-          {
-            "stepTitle": "Phân biệt tốc độ giảm với đạo hàm",
-            "content": "Độ lớn tốc độ giảm là $|S'(t)|=-S'(t)$. Giảm chậm hơn nghĩa là độ lớn này giảm, nên $-S''(t)<0$, tức $S''(t)>0$. Chẳng hạn độ dốc chuyển từ $-5$ sang $-2$ là tăng dù cả hai đều âm."
+            "stepTitle": "Dấu $S'$ và $S''$",
+            "content": "Điểm giảm ⇒ $S'(t) < 0$. Tốc độ giảm $|S'(t)| = -S'(t)$ giảm dần ⇒ $-S''(t) < 0 \\implies S''(t) > 0$ (đồ thị đi xuống, lõm lên)."
           }
         ],
         "finalAnswer": "$S'(t)<0$ và $S''(t)>0$. Đồ thị đi xuống và lõm lên."
@@ -856,16 +816,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Liên hệ độ sâu và thể tích",
-            "content": "Gọi $A(h)>0$ là diện tích tiết diện ngang ở độ cao $h$. Lớp cà phê dày $dh$ có thể tích $dV=A(h)dh$. Vì tốc độ rót $dV/dt=c>0$ nên $h'=c/A(h)>0$."
+            "stepTitle": "Liên hệ độ cao và tiết diện",
+            "content": "Với tốc độ rót $dV/dt = c > 0$ và tiết diện $A(h) > 0$: $dV = A(h)\\,dh \\implies h' = \\frac{c}{A(h)} > 0$."
           },
           {
-            "stepTitle": "Xác định độ cong",
-            "content": "Đạo hàm theo thời gian cho $h''=-cA'(h)h'/A(h)^2=-c^2A'(h)/A(h)^3$. Cốc rộng dần thì $A'>0$ nên đồ thị lõm xuống. Cốc hẹp dần thì $A'<0$ nên đồ thị lõm lên."
-          },
-          {
-            "stepTitle": "Phác thảo từ đáy lên miệng",
-            "content": "Vẽ đường luôn tăng, ban đầu bớt dốc ở phần phình, sau đó dốc hơn khi tiến đến eo và lại bớt dốc khi cốc loe ra. Tại tiết diện rộng nhất phần bụng, tốc độ dâng nhỏ nhất cục bộ. Tại eo, tốc độ dâng lớn nhất cục bộ."
+            "stepTitle": "Xét dấu $h''$ & hình dạng",
+            "content": "$h'' = -\\frac{c^2 A'(h)}{A(h)^3}$: cốc phình ($A' > 0$) → lõm xuống; cốc thắt eo ($A' < 0$) → lõm lên. Hai điểm uốn ở bụng rộng nhất và eo hẹp nhất."
           }
         ],
         "finalAnswer": "Đồ thị tăng, lần lượt lõm xuống, lõm lên rồi lõm xuống. Hai điểm uốn ứng với phần bụng rộng nhất và eo hẹp nhất."
@@ -1013,12 +969,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Cả $\\sqrt x$ và $1+e^x$ đều tăng vô hạn, cho dạng $\\infty/\\infty$. Đạo hàm tử là $(1/2)x^{-1/2}$, đạo hàm mẫu là $e^x$. Sau khi chia, tử tiến về $0$ còn mẫu tăng vô hạn nên dừng sau một lần."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{\\infty}{\\infty}$: $\\lim_{x\\to\\infty}\\frac{\\frac{1}{2\\sqrt{x}}}{e^x} = \\lim_{x\\to\\infty}\\frac{1}{2\\sqrt{x}e^x} = 0$."
+                "stepTitle": "L'Hospital ($\\infty/\\infty$)",
+                "content": "$\\lim_{x\\to\\infty}\\frac{1/(2\\sqrt{x})}{e^x} = \\lim_{x\\to\\infty}\\frac{1}{2\\sqrt{x}e^x} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1031,12 +983,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tử tiến tới $+\\infty$ còn mẫu tiến tới $-\\infty$. Sau một lần lấy đạo hàm ta được $1+2x$ và $-4x$, vẫn có độ lớn vô hạn nên được áp dụng L'Hôpital lần nữa. Hai đạo hàm tiếp theo là $2$ và $-4$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{\\infty}{-\\infty}$: L'Hospital $2$ lần $\\lim_{x\\to\\infty}\\frac{1+2x}{-4x} = \\lim_{x\\to\\infty}\\frac{2}{-4} = -\\frac{1}{2}$."
+                "stepTitle": "L'Hospital 2 lần ($\\infty/(-\\infty)$)",
+                "content": "$\\lim_{x\\to\\infty}\\frac{1+2x}{-4x} = \\lim_{x\\to\\infty}\\frac{2}{-4} = -\\frac{1}{2}$."
               }
             ],
             "finalAnswer": "$-1/2$"
@@ -1049,12 +997,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét dấu và độ lớn",
-                "content": "Khi $x\\to0^+$, $\\ln x\\to-\\infty$ và $x\\to0^+$. Đây không phải dạng $0/0$ hay $\\infty/\\infty$ nên không áp dụng L'Hôpital."
-              },
-              {
-                "stepTitle": "Chặn thương từ trên",
-                "content": "Với $0<x<e^{-1}$ có $\\ln x<-1$. Chia cho $x>0$ được $\\ln x/x<-1/x$. Vế phải tiến tới $-\\infty$, nên thương cũng tiến tới $-\\infty$."
+                "stepTitle": "Không bất định ($-\\infty/0^+$)",
+                "content": "Không dùng L'Hospital: với $0 < x < e^{-1}$ có $\\ln x < -1 \\implies \\frac{\\ln x}{x} < -\\frac{1}{x} \\to -\\infty$."
               }
             ],
             "finalAnswer": "$-\\infty$"
@@ -1067,12 +1011,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Với $x>0$, $\\ln\\sqrt x=\\frac12\\ln x$. Cả tử và mẫu đều tiến ra $+\\infty$. Đạo hàm riêng từng phần được $1/(2x)$ và $2x$. Chia cho $2x$ tức nhân với $1/(2x)$ nên mẫu mới là $4x^2$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Viết $\\frac{\\frac{1}{2}\\ln x}{x^2}$ (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{1/(2x)}{2x} = \\lim_{x\\to\\infty}\\frac{1}{4x^2} = 0$."
+                "stepTitle": "Đổi $\\ln\\sqrt{x}=\\frac{1}{2}\\ln x$ & L'Hospital",
+                "content": "$\\lim_{x\\to\\infty}\\frac{1/(2x)}{2x} = \\lim_{x\\to\\infty}\\frac{1}{4x^2} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1085,12 +1025,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Thế $x=3$ được $\\ln1=0$ và $3-3=0$. Gần $3$ hàm logarit khả vi. Theo quy tắc dây chuyền, $(\\ln(x/3))'=(1/3)/(x/3)=1/x$, còn $(3-x)'=-1$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 3}\\frac{1/x}{-1} = -\\frac{1}{3}$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{x\\to 3}\\frac{1/x}{-1} = -\\frac{1}{3}$."
               }
             ],
             "finalAnswer": "$-1/3$"
@@ -1103,12 +1039,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tại $t=0$, tử bằng $1-1=0$ và mẫu bằng $0$. Dùng $a^t=e^{t\\ln a}$ nên $(a^t)'=a^t\\ln a$. Sau một lần L'Hôpital, mẫu thành $1$ và có thể thế $t=0$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{t\\to 0}\\frac{8^t\\ln 8 - 5^t\\ln 5}{1} = \\ln 8 - \\ln 5 = \\ln\\left(\\frac{8}{5}\\right)$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{t\\to 0}\\frac{8^t\\ln 8 - 5^t\\ln 5}{1} = \\ln 8 - \\ln 5 = \\ln(8/5)$."
               }
             ],
             "finalAnswer": "$\\ln(8/5)$"
@@ -1121,12 +1053,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Hai căn đều tiến tới $1$, cho dạng $0/0$. Cả hai biểu thức dưới căn đều dương gần $0$. Áp dụng $(\\sqrt u)'=u'/(2\\sqrt u)$, đạo hàm căn đầu có hệ số $2/2=1$ và căn bị trừ có hệ số $-(-4)/2=2$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\left(\\frac{1}{\\sqrt{1+2x}} + \\frac{2}{\\sqrt{1-4x}}\\right) = 1 + 2 = 3$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\left(\\frac{1}{\\sqrt{1+2x}} + \\frac{2}{\\sqrt{1-4x}}\\right) = 1 + 2 = 3$."
               }
             ],
             "finalAnswer": "$3$"
@@ -1139,16 +1067,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xét dạng vô định",
-                "content": "Tử mũ và mẫu bậc ba đều tiến ra $+\\infty$. Mỗi lần lấy đạo hàm của $e^{u/10}$ xuất hiện hệ số $1/10$, còn số mũ đa thức giảm một đơn vị."
-              },
-              {
-                "stepTitle": "Giảm bậc mẫu",
-                "content": "Lần đầu cho $\\frac{e^{u/10}}{30u^2}$. Đây vẫn là $\\infty/\\infty$ nên lấy tiếp, được $\\frac{e^{u/10}}{600u}$. Cả hai phần vẫn tăng vô hạn."
-              },
-              {
-                "stepTitle": "Kết thúc khi mẫu là hằng số",
-                "content": "Lần thứ ba cho $\\frac{e^{u/10}}{6000}$. Mẫu dương cố định và tử tiến đến $+\\infty$."
+                "stepTitle": "L'Hospital 3 lần ($\\infty/\\infty$)",
+                "content": "$\\lim_{u\\to\\infty}\\frac{e^{u/10}}{30u^2} = \\lim_{u\\to\\infty}\\frac{e^{u/10}}{600u} = \\lim_{u\\to\\infty}\\frac{e^{u/10}}{6000} = +\\infty$."
               }
             ],
             "finalAnswer": "$+\\infty$"
@@ -1161,12 +1081,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Thế $0$ được $(1+1-2)/(1-0-1)$, dạng $0/0$. Đạo hàm $e^{-x}$ là $-e^{-x}$, nên lần đầu cho $(e^x-e^{-x})/(e^x-1)$ vẫn là $0/0$. Lần hai, dấu âm trước $e^{-x}$ đổi thành dương."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$, L'Hospital $2$ lần: $\\lim_{x\\to 0}\\frac{e^x - e^{-x}}{e^x - 1} = \\lim_{x\\to 0}\\frac{e^x + e^{-x}}{e^x} = 2$."
+                "stepTitle": "L'Hospital 2 lần ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{e^x - e^{-x}}{e^x - 1} = \\lim_{x\\to 0}\\frac{e^x + e^{-x}}{e^x} = 2$."
               }
             ],
             "finalAnswer": "$2$"
@@ -1179,12 +1095,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Vì $\\sinh0=0$ nên có dạng $0/0$. Lần đầu cho $(\\cosh x-1)/(3x^2)$ vẫn là $0/0$ vì $\\cosh0=1$. Lần hai được $\\sinh x/(6x)$ vẫn là $0/0$. Lần ba mẫu trở thành $6$ nên thế trực tiếp được."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$, L'Hospital $3$ lần: $\\lim_{x\\to 0}\\frac{\\cosh x - 1}{3x^2} = \\lim_{x\\to 0}\\frac{\\sinh x}{6x} = \\lim_{x\\to 0}\\frac{\\cosh x}{6} = \\frac{1}{6}$."
+                "stepTitle": "L'Hospital 3 lần ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{\\cosh x - 1}{3x^2} = \\lim_{x\\to 0}\\frac{\\sinh x}{6x} = \\lim_{x\\to 0}\\frac{\\cosh x}{6} = \\frac{1}{6}$."
               }
             ],
             "finalAnswer": "$1/6$"
@@ -1197,12 +1109,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tại $0$ cả $\\tanh$ và $\\tan$ đều bằng $0$. Viết $\\tanh x=\\sinh x/\\cosh x$ rồi dùng quy tắc thương cho $(\\cosh^2x-\\sinh^2x)/\\cosh^2x=1/\\cosh^2x$. Đạo hàm mẫu là $1/\\cos^2x$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{\\operatorname{sech}^2 x}{\\sec^2 x} = \\frac{1}{1} = 1$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{\\operatorname{sech}^2 x}{\\sec^2 x} = \\frac{1}{1} = 1$."
               }
             ],
             "finalAnswer": "$1$"
@@ -1215,16 +1123,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đạo hàm lần đầu",
-                "content": "Tử và mẫu đều bằng $0$ tại $0$. L'Hôpital cho thương mới $(1-\\cos x)/(1-\\sec^2x)$. Vì $\\cos0=\\sec0=1$, thương này vẫn là $0/0$."
-              },
-              {
-                "stepTitle": "Đạo hàm lần hai",
-                "content": "Dùng $(\\sec^2x)'=2\\sec^2x\\tan x$ được $\\sin x/(-2\\sec^2x\\tan x)$. Thay $\\sec x=1/\\cos x$ và $\\tan x=\\sin x/\\cos x$ để viết mẫu là $-2\\sin x/\\cos^3x$."
-              },
-              {
-                "stepTitle": "Khử nhân tử chung",
-                "content": "Trong lân cận đủ nhỏ của $0$ với $x\\ne0$, ta có $\\sin x\\ne0$. Rút gọn cho $-\\cos^3x/2\\to-1/2$."
+                "stepTitle": "L'Hospital 2 lần ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{1-\\cos x}{1-\\sec^2 x} = \\lim_{x\\to 0}\\frac{\\sin x}{-2\\sec^2 x\\tan x} = \\lim_{x\\to 0}\\left(-\\frac{\\cos^3 x}{2}\\right) = -\\frac{1}{2}$."
               }
             ],
             "finalAnswer": "$-1/2$"
@@ -1237,12 +1137,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Hiểu $\\sin^{-1}x$ là $\\arcsin x$. Đặt $y=\\arcsin x$ thì $\\sin y=x$ nên $\\cos y\\,y'=1$. Gần $0$ có $\\cos y>0$, do đó $y'=1/\\sqrt{1-x^2}$. Thương ban đầu là $0/0$, đủ điều kiện lấy tỉ số đạo hàm."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{1/\\sqrt{1-x^2}}{1} = 1$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{1/\\sqrt{1-x^2}}{1} = 1$."
               }
             ],
             "finalAnswer": "$1$"
@@ -1255,12 +1151,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tử và mẫu cùng tiến tới $+\\infty$. Đạo hàm của $(\\ln x)^2$ là $2\\ln x\\cdot1/x$. Sau lần đầu thu được $2\\ln x/x$, vẫn là $\\infty/\\infty$, nên lấy đạo hàm tử và mẫu lần nữa."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{\\infty}{\\infty}$, L'Hospital $2$ lần: $\\lim_{x\\to\\infty}\\frac{2\\ln x/x}{1} = \\lim_{x\\to\\infty}\\frac{2}{x} = 0$."
+                "stepTitle": "L'Hospital 2 lần ($\\infty/\\infty$)",
+                "content": "$\\lim_{x\\to\\infty}\\frac{2\\ln x/x}{1} = \\lim_{x\\to\\infty}\\frac{2}{x} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1273,12 +1165,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Thế $0$ được tử $0\\cdot1$ và mẫu $1-1$, nên áp dụng L'Hôpital. Quy tắc tích cho $(x3^x)'=3^x+x3^x\\ln3$. Đạo hàm mẫu là $3^x\\ln3$ khác không. Chia cả hai cho $3^x$ được $(1+x\\ln3)/\\ln3$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 0}\\frac{3^x + x3^x\\ln 3}{3^x\\ln 3} = \\frac{1}{\\ln 3}$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{3^x + x3^x\\ln 3}{3^x\\ln 3} = \\frac{1}{\\ln 3}$."
               }
             ],
             "finalAnswer": "$1/\\ln3$"
@@ -1291,12 +1179,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tử bằng $1+1-2=0$ và mẫu bằng $0$. Lần đầu cho tử $e^x-e^{-x}+2\\sin x$, mẫu $\\sin x+x\\cos x$ đều triệt tiêu tại $0$. Tiếp tục đạo hàm mẫu theo quy tắc tích được $\\cos x+\\cos x-x\\sin x$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$, L'Hospital $2$ lần: $\\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} = \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{4}{2} = 2$."
+                "stepTitle": "L'Hospital 2 lần ($0/0$)",
+                "content": "$\\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} = \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{4}{2} = 2$."
               }
             ],
             "finalAnswer": "$2$"
@@ -1309,12 +1193,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Thay trực tiếp",
-                "content": "Tử tiến tới $\\ln(1+0)=0$. Mẫu tiến tới $\\cos0+e^0-1=1+1-1=1$. Do đó đây là dạng $0/1$ và không thỏa điều kiện của quy tắc L'Hôpital."
-              },
-              {
-                "stepTitle": "Dùng tính liên tục",
-                "content": "Các hàm thành phần liên tục gần $0$ và giới hạn mẫu khác không, nên giới hạn thương bằng thương hai giới hạn, tức $0/1=0$."
+                "stepTitle": "Không bất định ($0/1$)",
+                "content": "Thay trực tiếp $x = 0$: $\\frac{\\ln 1}{\\cos 0 + e^0 - 1} = \\frac{0}{1} = 0$ (không dùng L'Hospital)."
               }
             ],
             "finalAnswer": "$0$"
@@ -1327,12 +1207,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tại $1$ tử bằng $\\sin0=0$ và mẫu bằng $2-1-1=0$. Đạo hàm tích ở tử gồm $\\sin(x-1)$ và $x\\cos(x-1)$. Đạo hàm mẫu $4x-1$ tiến về $3\\ne0$ nên dừng sau một lần."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 1}\\frac{\\sin(x-1) + x\\cos(x-1)}{4x - 1} = \\frac{1}{3}$."
+                "stepTitle": "L'Hospital ($0/0$)",
+                "content": "$\\lim_{x\\to 1}\\frac{\\sin(x-1) + x\\cos(x-1)}{4x - 1} = \\frac{1}{3}$."
               }
             ],
             "finalAnswer": "$1/3$"
@@ -1345,12 +1221,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xác định hai giới hạn",
-                "content": "Với $x\\to0^+$, $\\arctan(2x)\\to0$ còn $\\ln x\\to-\\infty$. Đây không phải dạng vô định nên không dùng L'Hôpital."
-              },
-              {
-                "stepTitle": "Chuyển thành tích",
-                "content": "Viết thương thành $\\arctan(2x)\\cdot(1/\\ln x)$. Cả hai thừa số có giới hạn bằng $0$ nên tích tiến về $0$."
+                "stepTitle": "Không bất định ($0/(-\\infty)$)",
+                "content": "Không dùng L'Hospital: $\\arctan(2x) \\to 0$ và $\\frac{1}{\\ln x} \\to 0$ khi $x \\to 0^+ \\implies$ tích bằng $0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1363,12 +1235,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tại $0$, tử và mẫu đồng thời triệt tiêu. Quy tắc tích cho $(x^2\\sin x)'=2x\\sin x+x^2\\cos x$. Lấy tiếp đạo hàm, hai hạng $2x\\cos x$ cộng thành $4x\\cos x$. Mẫu sau hai lần là $-\\sin x$, vẫn tiến về $0$ cùng tử nên cần lần thứ ba."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: rút gọn $x^2\\sin x$: đạo hàm $3$ lần:\n  Lần 1: $\\frac{2x\\sin x + x^2\\cos x}{\\cos x - 1}$ ($\\frac{0}{0}$); Lần 2: $\\frac{2\\sin x + 4x\\cos x - x^2\\sin x}{-\\sin x}$ ($\\frac{0}{0}$); Lần 3: $\\frac{6\\cos x - 6x\\sin x - x^2\\cos x}{-\\cos x} \\to -6$."
+                "stepTitle": "L'Hospital 3 lần ($0/0$)",
+                "content": "$$\\lim_{x\\to 0}\\frac{2x\\sin x + x^2\\cos x}{\\cos x - 1} = \\lim_{x\\to 0}\\frac{2\\sin x + 4x\\cos x - x^2\\sin x}{-\\sin x} = \\lim_{x\\to 0}\\frac{6\\cos x - 6x\\sin x - x^2\\cos x}{-\\cos x} = -6$$"
               }
             ],
             "finalAnswer": "$-6$"
@@ -1381,12 +1249,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Vì $1^a=1^b=1$, thương có dạng $0/0$. Gần $1$ ta có $x>0$ nên có thể đạo hàm với mọi số mũ thực. Điều kiện $b\\ne0$ bảo đảm $bx^{b-1}\\ne0$. Thương mới rút gọn thành $(a/b)x^{a-b}$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to 1}\\frac{ax^{a-1}}{bx^{b-1}} = \\frac{a}{b}$."
+                "stepTitle": "L'Hospital ($0/0$, $b \\ne 0$)",
+                "content": "$\\lim_{x\\to 1}\\frac{ax^{a-1}}{bx^{b-1}} = \\frac{a}{b}$."
               }
             ],
             "finalAnswer": "$a/b$"
@@ -1399,12 +1263,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Vì $\\arctan x\\to\\pi/2$ và $e^{-x}\\to0$, dạng đầu là $0/0$. Đạo hàm mẫu là $-1/(1+x^2)$, nên thương mới bằng $(1+x^2)/e^x$. Đây là $\\infty/\\infty$, và sau khi đạo hàm tiếp, $2x/e^x$ cũng vậy. Lần cuối cho tử hằng $2$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Dạng $\\frac{0}{0}$: $\\lim_{x\\to\\infty}\\frac{-e^{-x}}{-1/(1+x^2)} = \\lim_{x\\to\\infty}\\frac{1+x^2}{e^x} = \\lim_{x\\to\\infty}\\frac{2x}{e^x} = \\lim_{x\\to\\infty}\\frac{2}{e^x} = 0$."
+                "stepTitle": "L'Hospital ($0/0$ rồi $\\infty/\\infty$)",
+                "content": "$$\\lim_{x\\to\\infty}\\frac{-e^{-x}}{-1/(1+x^2)} = \\lim_{x\\to\\infty}\\frac{1+x^2}{e^x} = \\lim_{x\\to\\infty}\\frac{2x}{e^x} = \\lim_{x\\to\\infty}\\frac{2}{e^x} = 0$$"
               }
             ],
             "finalAnswer": "$0$"
@@ -1417,12 +1277,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đạo hàm hai lần",
-                "content": "Thế $0$ cho $0/0$. Lần một thu được $(x-\\sin x)/(4x^3)$, vẫn là $0/0$. Lần hai cho $(1-\\cos x)/(12x^2)$, vẫn là $0/0$."
-              },
-              {
-                "stepTitle": "Kiểm tra sau từng lần",
-                "content": "Lần ba cho $\\sin x/(24x)$ có dạng $0/0$. Lấy đạo hàm thêm lần nữa được $\\cos x/24$. Mẫu khác không nên thay $x=0$, được $1/24$."
+                "stepTitle": "L'Hospital 4 lần ($0/0$)",
+                "content": "$$\\lim_{x\\to 0}\\frac{x-\\sin x}{4x^3} = \\lim_{x\\to 0}\\frac{1-\\cos x}{12x^2} = \\lim_{x\\to 0}\\frac{\\sin x}{24x} = \\lim_{x\\to 0}\\frac{\\cos x}{24} = \\frac{1}{24}$$"
               }
             ],
             "finalAnswer": "$1/24$"
@@ -1435,16 +1291,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lấy đạo hàm lần đầu",
-                "content": "Tại $0$ tử và mẫu cùng bằng $0$. Đạo hàm của $x\\sin(x^2)$ theo quy tắc tích là $\\sin(x^2)+2x^2\\cos(x^2)$, còn đạo hàm tử là $1-\\cos x$. Cả hai lại tiến về $0$."
-              },
-              {
-                "stepTitle": "Lấy đạo hàm lần hai",
-                "content": "Đạo hàm mẫu mới là $2x\\cos(x^2)+4x\\cos(x^2)-4x^3\\sin(x^2)$. Tử mới là $\\sin x$."
-              },
-              {
-                "stepTitle": "Chia cho x",
-                "content": "Với $x\\ne0$, thương bằng $\\frac{\\sin x/x}{6\\cos(x^2)-4x^2\\sin(x^2)}$. Vì $\\sin x/x\\to1$ và mẫu tiến về $6$, kết quả là $1/6$."
+                "stepTitle": "L'Hospital 2 lần ($0/0$)",
+                "content": "$$\\lim_{x\\to 0}\\frac{1-\\cos x}{\\sin(x^2)+2x^2\\cos(x^2)} = \\lim_{x\\to 0}\\frac{\\sin x}{6x\\cos(x^2)-4x^3\\sin(x^2)} = \\lim_{x\\to 0}\\frac{\\sin x / x}{6\\cos(x^2)-4x^2\\sin(x^2)} = \\frac{1}{6}$$"
               }
             ],
             "finalAnswer": "$1/6$"
@@ -1457,12 +1305,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tích có dạng $\\infty\\cdot0$ nên viết thành $\\sin(\\pi/x)/(1/x)$. Cả tử và mẫu đều tiến về $0$. Đạo hàm các biểu thức trong sin và ở mẫu lần lượt là $-\\pi/x^2$ và $-1/x^2$, chia nhau còn $\\pi$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Đưa $0 \\cdot \\infty$ về $\\frac{\\sin(\\pi/x)}{1/x}$ (dạng $\\frac{0}{0}$): $\\lim_{x\\to\\infty}\\frac{\\cos(\\pi/x)\\cdot(-\\pi/x^2)}{-1/x^2} = \\pi$."
+                "stepTitle": "Đưa $\\infty\\cdot 0 \\to 0/0$ & L'Hospital",
+                "content": "$\\lim_{x\\to\\infty}\\frac{\\sin(\\pi/x)}{1/x} = \\lim_{x\\to\\infty}\\frac{\\cos(\\pi/x)(-\\pi/x^2)}{-1/x^2} = \\pi$."
               }
             ],
             "finalAnswer": "$\\pi$"
@@ -1475,12 +1319,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tích có dạng $\\infty\\cdot0$. Chuyển $e^{-x/2}$ xuống mẫu thành $e^{x/2}$ để có $\\infty/\\infty$. Đạo hàm tử là $1/(2\\sqrt x)$, đạo hàm mẫu là $e^{x/2}/2$. Hai hệ số $1/2$ triệt tiêu."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Viết $\\frac{\\sqrt{x}}{e^{x/2}}$ (dạng $\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{\\frac{1}{2\\sqrt{x}}}{\\frac{1}{2}e^{x/2}} = \\lim_{x\\to\\infty}\\frac{1}{\\sqrt{x}e^{x/2}} = 0$."
+                "stepTitle": "Đưa $\\infty\\cdot 0 \\to \\infty/\\infty$ & L'Hospital",
+                "content": "$\\lim_{x\\to\\infty}\\frac{\\sqrt{x}}{e^{x/2}} = \\lim_{x\\to\\infty}\\frac{1/(2\\sqrt{x})}{e^{x/2}/2} = \\lim_{x\\to\\infty}\\frac{1}{\\sqrt{x}e^{x/2}} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1623,11 +1463,7 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Dùng $\\csc(3x)=1/\\sin(3x)$ để đưa tích về thương $0/0$. Quy tắc dây chuyền cho $(\\sin5x)'=5\\cos5x$ và $(\\sin3x)'=3\\cos3x$. Tại $0$, cả hai hàm cos đều bằng $1$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
+                "stepTitle": "Đổi $\\csc 3x = \\frac{1}{\\sin 3x}$ & L'Hospital ($0/0$)",
                 "content": "$\\lim_{x\\to 0}\\frac{\\sin 5x}{\\sin 3x} = \\lim_{x\\to 0}\\frac{5\\cos 5x}{3\\cos 3x} = \\frac{5}{3}$."
               }
             ],
@@ -1641,12 +1477,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Khi $x\\to-\\infty$, $1-1/x\\to1^+$ nên logarit tiến về $0$. Viết tích thành $\\ln(1-1/x)/(1/x)$ để được $0/0$. Vì $(-1/x)'=1/x^2$, hai đạo hàm chứa $1/x^2$ trái dấu. Sau khi khử còn $-1/(1-1/x)$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\lim_{x\\to -\\infty}\\frac{\\ln(1 - 1/x)}{1/x} = \\lim_{x\\to -\\infty}\\frac{\\frac{1/x^2}{1-1/x}}{-1/x^2} = \\lim_{x\\to -\\infty}\\frac{-1}{1 - 1/x} = -1$."
+                "stepTitle": "Đưa về $0/0$ & L'Hospital",
+                "content": "$\\lim_{x\\to-\\infty}\\frac{\\ln(1-1/x)}{1/x} = \\lim_{x\\to-\\infty}\\frac{(1/x^2)/(1-1/x)}{-1/x^2} = \\lim_{x\\to-\\infty}\\frac{-1}{1-1/x} = -1$."
               }
             ],
             "finalAnswer": "$-1$"
@@ -1659,12 +1491,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chuyển về thương",
-                "content": "Tích ban đầu có dạng $\\infty\\cdot0$. Viết lại thành $x^3/e^{x^2}$ để có $\\infty/\\infty$. Đạo hàm mẫu là $2xe^{x^2}$, nên L'Hôpital lần đầu cho $3x^2/(2xe^{x^2})=3x/(2e^{x^2})$."
-              },
-              {
-                "stepTitle": "Áp dụng lần hai",
-                "content": "Cả tử và mẫu vẫn tăng vô hạn. Đạo hàm tử bằng $3$, đạo hàm mẫu bằng $4xe^{x^2}$. Do đó giới hạn bằng $\\lim_{x\\to\\infty}3/(4xe^{x^2})=0$."
+                "stepTitle": "Đưa về $\\infty/\\infty$ & L'Hospital 2 lần",
+                "content": "$\\lim_{x\\to\\infty}\\frac{x^3}{e^{x^2}} = \\lim_{x\\to\\infty}\\frac{3x^2}{2xe^{x^2}} = \\lim_{x\\to\\infty}\\frac{3x}{2e^{x^2}} = \\lim_{x\\to\\infty}\\frac{3}{4xe^{x^2}} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1677,12 +1505,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tích có dạng $\\infty\\cdot0$. Viết thành $\\sin(1/x)/x^{-3/2}$ cho $0/0$. Đạo hàm tử là $-x^{-2}\\cos(1/x)$, mẫu là $-(3/2)x^{-5/2}$. Chia hai lũy thừa được $x^{-2+5/2}=\\sqrt x$, còn $\\cos(1/x)\\to1>0$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Viết $\\frac{\\sin(1/x)}{x^{-3/2}}$ (dạng $\\frac{0}{0}$): $\\lim_{x\\to\\infty}\\frac{\\cos(1/x)(-x^{-2})}{-\\frac{3}{2}x^{-5/2}} = \\lim_{x\\to\\infty}\\frac{2}{3}\\sqrt{x}\\cos(1/x) = +\\infty$."
+                "stepTitle": "Đưa về $0/0$ & L'Hospital",
+                "content": "$\\lim_{x\\to\\infty}\\frac{\\sin(1/x)}{x^{-3/2}} = \\lim_{x\\to\\infty}\\frac{-x^{-2}\\cos(1/x)}{-\\frac{3}{2}x^{-5/2}} = \\lim_{x\\to\\infty}\\frac{2}{3}\\sqrt{x}\\cos(1/x) = +\\infty$."
               }
             ],
             "finalAnswer": "$+\\infty$"
@@ -1695,11 +1519,7 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Khi $x\\to1^+$, góc $\\pi x/2$ tiến đến $\\pi/2$ từ phải, nên tan tiến ra $-\\infty$. Dùng $\\tan u=1/\\cot u$ để được $\\ln x/\\cot(\\pi x/2)$ có dạng $0/0$. Đạo hàm mẫu tại giới hạn là $-(\\pi/2)\\csc^2(\\pi/2)=-\\pi/2$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
+                "stepTitle": "Đổi $\\tan = 1/\\cot$ ($0/0$) & L'Hospital",
                 "content": "$\\lim_{x\\to 1^+}\\frac{\\ln x}{\\cot(\\pi x/2)} = \\lim_{x\\to 1^+}\\frac{1/x}{-\\frac{\\pi}{2}\\csc^2(\\pi x/2)} = -\\frac{2}{\\pi}$."
               }
             ],
@@ -1713,12 +1533,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Viết $\\sec5x=1/\\cos5x$. Tại $\\pi/2$ cả $\\cos x$ và $\\cos5x$ đều bằng $0$. Khi đạo hàm mẫu, hệ số $5$ xuất hiện do góc $5x$. Dùng $\\sin(5\\pi/2)=\\sin(\\pi/2+2\\pi)=1$ để tính dấu."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Viết $\\frac{\\cos x}{\\cos 5x}$ (dạng $\\frac{0}{0}$ khi $x \\to (\\pi/2)^-$): $\\lim_{x\\to(\\pi/2)^-}\\frac{-\\sin x}{-5\\sin 5x} = \\frac{1}{5\\sin(5\\pi/2)} = \\frac{1}{5}$."
+                "stepTitle": "Đổi $\\sec 5x = 1/\\cos 5x$ ($0/0$) & L'Hospital",
+                "content": "$\\lim_{x\\to(\\pi/2)^-}\\frac{\\cos x}{\\cos 5x} = \\lim_{x\\to(\\pi/2)^-}\\frac{-\\sin x}{-5\\sin 5x} = \\frac{1}{5\\sin(5\\pi/2)} = \\frac{1}{5}$."
               }
             ],
             "finalAnswer": "$1/5$"
@@ -1731,11 +1547,7 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Quy đồng hai phân thức vì không thể áp dụng L'Hôpital trực tiếp cho hiệu. Tử mới $x\\ln x-x+1$ và mẫu $(x-1)\\ln x$ cùng tiến tới $0$. Tỉ số đạo hàm là $\\ln x/[\\ln x+(x-1)/x]$. Nhân cả hai với $x$ để bỏ phân thức lồng, vẫn được $0/0$ nên đạo hàm tiếp."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
+                "stepTitle": "Quy đồng ($0/0$) & L'Hospital 2 lần",
                 "content": "$\\lim_{x\\to 1}\\frac{x\\ln x - x + 1}{(x-1)\\ln x} = \\lim_{x\\to 1}\\frac{x\\ln x}{x\\ln x + x - 1} = \\lim_{x\\to 1}\\frac{\\ln x + 1}{\\ln x + 2} = \\frac{1}{2}$."
               }
             ],
@@ -1749,12 +1561,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Đổi cả hai hàm về cùng mẫu $\\sin x$ vì $\\csc x=1/\\sin x$ và $\\cot x=\\cos x/\\sin x$. Tử mới tiến về $1-\\cos0=0$ và mẫu tiến về $0$. Đạo hàm mẫu tiến về $\\cos0=1$, nên một lần L'Hôpital là đủ."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\lim_{x\\to 0}\\frac{1 - \\cos x}{\\sin x} = \\lim_{x\\to 0}\\frac{\\sin x}{\\cos x} = 0$."
+                "stepTitle": "Quy đồng ($0/0$) & L'Hospital",
+                "content": "$\\lim_{x\\to 0}\\frac{1-\\cos x}{\\sin x} = \\lim_{x\\to 0}\\frac{\\sin x}{\\cos x} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1767,12 +1575,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Quy đồng được tử $e^x-1-x$ và mẫu $x(e^x-1)$, cùng tiến về $0$. Lần đầu cho $e^x-1$ và $e^x-1+xe^x$, vẫn là $0/0$. Đạo hàm tiếp mẫu theo quy tắc tích cho $e^x+(e^x+xe^x)$, tiến về $2$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\lim_{x\\to 0^+}\\frac{e^x - 1 - x}{x(e^x - 1)} = \\lim_{x\\to 0^+}\\frac{e^x - 1}{e^x - 1 + xe^x} = \\lim_{x\\to 0^+}\\frac{e^x}{2e^x + xe^x} = \\frac{1}{2}$."
+                "stepTitle": "Quy đồng ($0/0$) & L'Hospital 2 lần",
+                "content": "$\\lim_{x\\to 0^+}\\frac{e^x-1-x}{x(e^x-1)} = \\lim_{x\\to 0^+}\\frac{e^x-1}{e^x-1+xe^x} = \\lim_{x\\to 0^+}\\frac{e^x}{2e^x+xe^x} = \\frac{1}{2}$."
               }
             ],
             "finalAnswer": "$1/2$"
@@ -1785,12 +1589,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Quy đồng được $(\\arctan x-x)/(x\\arctan x)$, dạng $0/0$. Sau một lần L'Hôpital, nhân tử và mẫu mới với $1+x^2$ để rút gọn $1-(1+x^2)=-x^2$. Vẫn là $0/0$, nên lấy đạo hàm tiếp. Đạo hàm của $(1+x^2)\\arctan x$ bằng $2x\\arctan x+1$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\lim_{x\\to 0^+}\\frac{\\arctan x - x}{x\\arctan x} = \\lim_{x\\to 0^+}\\frac{\\frac{1}{1+x^2}-1}{\\arctan x + \\frac{x}{1+x^2}} = \\lim_{x\\to 0^+}\\frac{-x^2}{(1+x^2)\\arctan x + x} = \\lim_{x\\to 0^+}\\frac{-2x}{2x\\arctan x + 2} = 0$."
+                "stepTitle": "Quy đồng ($0/0$) & L'Hospital 2 lần",
+                "content": "$$\\lim_{x\\to 0^+}\\frac{\\arctan x - x}{x\\arctan x} = \\lim_{x\\to 0^+}\\frac{-x^2}{(1+x^2)\\arctan x + x} = \\lim_{x\\to 0^+}\\frac{-2x}{2x\\arctan x + 2} = 0$$"
               }
             ],
             "finalAnswer": "$0$"
@@ -1803,12 +1603,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Quy đồng được $(\\tan x-x)/(x\\tan x)$ có dạng $0/0$. Đạo hàm tử và mẫu được $\\sec^2x-1$ và $\\tan x+x\\sec^2x$, vẫn là $0/0$. Vì $(\\sec^2x)'=2\\sec^2x\\tan x$, lần tiếp theo cho tử tiến về $0$ và mẫu tiến về $2$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\lim_{x\\to 0^+}\\frac{\\tan x - x}{x\\tan x} = \\lim_{x\\to 0^+}\\frac{\\sec^2 x - 1}{\\tan x + x\\sec^2 x} = \\lim_{x\\to 0^+}\\frac{2\\sec^2 x\\tan x}{2\\sec^2 x + 2x\\sec^2 x\\tan x} = 0$."
+                "stepTitle": "Quy đồng ($0/0$) & L'Hospital 2 lần",
+                "content": "$$\\lim_{x\\to 0^+}\\frac{\\tan x - x}{x\\tan x} = \\lim_{x\\to 0^+}\\frac{\\sec^2 x - 1}{\\tan x + x\\sec^2 x} = \\lim_{x\\to 0^+}\\frac{2\\sec^2 x\\tan x}{2\\sec^2 x + 2x\\sec^2 x\\tan x} = 0$$"
               }
             ],
             "finalAnswer": "$0$"
@@ -1821,12 +1617,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách nhân tử lớn",
-                "content": "Hiệu $\\infty-\\infty$ chưa có dạng thương. Với $x>0$, viết $x-\\ln x=x(1-\\ln x/x)$. Chỉ cần biết $\\ln x$ lớn đến đâu so với $x$."
-              },
-              {
-                "stepTitle": "Tính tỉ số",
-                "content": "Thương $\\ln x/x$ có dạng $\\infty/\\infty$. L'Hôpital cho $\\lim_{x\\to\\infty}(1/x)/1=0$. Vì thế thừa số trong ngoặc tiến về $1$, cuối cùng lớn hơn $1/2$, nên tích lớn hơn $x/2$."
+                "stepTitle": "Đặt $x$ chung & L'Hospital cho $\\frac{\\ln x}{x}$",
+                "content": "$\\lim_{x\\to\\infty} x(1 - \\frac{\\ln x}{x})$ với $\\lim_{x\\to\\infty}\\frac{\\ln x}{x} = \\lim_{x\\to\\infty}\\frac{1}{x} = 0 \\implies +\\infty$."
               }
             ],
             "finalAnswer": "$+\\infty$"
@@ -1839,12 +1631,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Dạng $0^0$ có cơ số dương nên đặt $y=x^{\\sqrt x}$ và lấy logarit. Khi ấy $\\ln y=\\ln x/x^{-1/2}$ có dạng $-\\infty/\\infty$. Đạo hàm mẫu là $-x^{-3/2}/2$, nên tỉ số đạo hàm bằng $-2x^{3/2}/x=-2\\sqrt x$. Khi $\\ln y\\to0$ thì $y\\to e^0$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{\\ln x}{x^{-1/2}} \\xrightarrow{\\text{L'H}} -2\\sqrt{x} \\to 0 \\implies e^0 = 1$."
+                "stepTitle": "Logarit hóa ($0^0$) & L'Hospital",
+                "content": "$\\ln y = \\frac{\\ln x}{x^{-1/2}} \\xrightarrow{\\text{L'H}} \\frac{1/x}{-\\frac{1}{2}x^{-3/2}} = -2\\sqrt{x} \\to 0 \\implies e^0 = 1$."
               }
             ],
             "finalAnswer": "$1$"
@@ -1857,16 +1645,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lấy logarit",
-                "content": "Gần $0$ bên phải, $\\tan2x>0$ và biểu thức có dạng $0^0$. Đặt $y=(\\tan2x)^x$. Khi đó $\\ln y=\\ln(\\tan2x)/(1/x)$ có dạng $-\\infty/\\infty$."
-              },
-              {
-                "stepTitle": "Áp dụng L'Hôpital",
-                "content": "Đạo hàm tử là $2\\sec^2(2x)/\\tan(2x)=2/(\\sin2x\\cos2x)$, mẫu là $-1/x^2$. Tỉ số bằng $-x\\cdot(2x/\\sin2x)\\cdot(1/\\cos2x)$."
-              },
-              {
-                "stepTitle": "Trở lại lũy thừa",
-                "content": "Vì $\\sin2x/(2x)\\to1$ và $\\cos2x\\to1$, giới hạn logarit là $0$. Hàm mũ liên tục nên $y\\to e^0$."
+                "stepTitle": "Logarit hóa ($0^0$) & L'Hospital",
+                "content": "$\\ln y = \\frac{\\ln(\\tan 2x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{2/(\\sin 2x\\cos 2x)}{-1/x^2} = -x\\cdot\\frac{2x}{\\sin 2x}\\cdot\\frac{1}{\\cos 2x} \\to 0 \\implies e^0 = 1$."
               }
             ],
             "finalAnswer": "$1$"
@@ -1879,12 +1659,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Gần $0$, $1-2x>0$ nên có thể lấy logarit cả hai phía. Đặt $y=(1-2x)^{1/x}$. Khi ấy $\\ln y=\\ln(1-2x)/x$ có dạng $0/0$. Tỉ số đạo hàm bằng $-2/(1-2x)$, tiến tới $-2$. Dùng tính liên tục của hàm mũ để quay lại $y$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{\\ln(1-2x)}{x} \\xrightarrow{\\text{L'H}} -2 \\implies e^{-2}$."
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital",
+                "content": "$\\ln y = \\frac{\\ln(1-2x)}{x} \\xrightarrow{\\text{L'H}} \\frac{-2}{1-2x} \\to -2 \\implies e^{-2}$."
               }
             ],
             "finalAnswer": "$e^{-2}$"
@@ -1897,12 +1673,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Với $x$ đủ lớn, $1+a/x>0$. Đặt $y=(1+a/x)^{bx}$. Logarit biến tích $bx\\ln(1+a/x)$ thành thương $b\\ln(1+a/x)/(1/x)$ có dạng $0/0$. Khi đạo hàm, hai thừa số $-1/x^2$ triệt tiêu, còn $ab/(1+a/x)$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{b\\ln(1+a/x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{b(-a/x^2)/(1+a/x)}{-1/x^2} \\to ab \\implies e^{ab}$."
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital",
+                "content": "$\\ln y = \\frac{b\\ln(1+a/x)}{1/x} \\xrightarrow{\\text{L'H}} \\frac{b(-a/x^2)/(1+a/x)}{-1/x^2} = \\frac{ab}{1+a/x} \\to ab \\implies e^{ab}$."
               }
             ],
             "finalAnswer": "$e^{ab}$"
@@ -1915,12 +1687,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Đặt $y=x^{1/(1-x)}$ vì cơ số dương. Khi $x\\to1^+$, $\\ln y=\\ln x/(1-x)$ có dạng $0/0$. Đạo hàm tử là $1/x$, mẫu là $-1$, nên $\\ln y\\to-1$. Lấy hàm mũ cho giới hạn ban đầu."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{\\ln x}{1 - x} \\xrightarrow{\\text{L'H}} -1 \\implies e^{-1}$."
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital",
+                "content": "$\\ln y = \\frac{\\ln x}{1-x} \\xrightarrow{\\text{L'H}} \\frac{1/x}{-1} \\to -1 \\implies e^{-1}$."
               }
             ],
             "finalAnswer": "$e^{-1}$"
@@ -1933,12 +1701,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Cơ số tiến đến vô cực và số mũ về $0$. Lấy logarit được $\\ln(e^x+10x)/x$, dạng $\\infty/\\infty$. Đạo hàm tử dùng quy tắc dây chuyền cho $(e^x+10)/(e^x+10x)$. Sau khi chia cho $e^x$, dùng $x/e^x\\to0$ vì L'Hôpital cho $1/e^x\\to0$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{\\ln(e^x + 10x)}{x} \\xrightarrow{\\text{L'H}} \\frac{e^x + 10}{e^x + 10x} = \\frac{1 + 10e^{-x}}{1 + 10xe^{-x}} \\to 1 \\implies e^1 = e$."
+                "stepTitle": "Logarit hóa ($\\infty^0$) & L'Hospital",
+                "content": "$\\ln y = \\frac{\\ln(e^x+10x)}{x} \\xrightarrow{\\text{L'H}} \\frac{e^x+10}{e^x+10x} = \\frac{1+10e^{-x}}{1+10xe^{-x}} \\to 1 \\implies e^1 = e$."
               }
             ],
             "finalAnswer": "$e$"
@@ -1951,11 +1715,7 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Đặt $y=x^{1/x}$ để chuyển dạng $\\infty^0$ thành $\\ln y=\\ln x/x$ có dạng $\\infty/\\infty$. Đạo hàm mẫu bằng $1$, còn đạo hàm tử $1/x$ tiến về $0$. Khi đó $y=\\exp(\\ln y)\\to\\exp(0)$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
+                "stepTitle": "Logarit hóa ($\\infty^0$) & L'Hospital",
                 "content": "$\\ln y = \\frac{\\ln x}{x} \\xrightarrow{\\text{L'H}} \\frac{1}{x} \\to 0 \\implies e^0 = 1$."
               }
             ],
@@ -1969,12 +1729,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Tích $x e^{-x}$ có dạng $\\infty\\cdot0$. Vì $e^{-x}=1/e^x$, chuyển thành $x/e^x$ để có $\\infty/\\infty$. Đạo hàm tử thành $1$ trong khi mẫu vẫn là hàm mũ tăng vô hạn."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "Viết $\\frac{x}{e^x}$ ($\\frac{\\infty}{\\infty}$): $\\lim_{x\\to\\infty}\\frac{1}{e^x} = 0$."
+                "stepTitle": "Đưa về $\\infty/\\infty$ & L'Hospital",
+                "content": "$\\lim_{x\\to\\infty}\\frac{x}{e^x} = \\lim_{x\\to\\infty}\\frac{1}{e^x} = 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -1987,11 +1743,7 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Cơ số tiến về $1$ còn $\\cot x\\to+\\infty$. Đặt $y=(4x+1)^{\\cot x}$ rồi dùng $\\cot x=1/\\tan x$ để viết $\\ln y=\\ln(4x+1)/\\tan x$. Đây là $0/0$. Hai đạo hàm lần lượt tiến về $4$ và $1$ nên $\\ln y\\to4$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital",
                 "content": "$\\ln y = \\frac{\\ln(4x+1)}{\\tan x} \\xrightarrow{\\text{L'H}} \\frac{4/(4x+1)}{\\sec^2 x} \\to 4 \\implies e^4$."
               }
             ],
@@ -2005,12 +1757,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Với $x>0$ đủ nhỏ, $1-\\cos x>0$. Đặt $y=(1-\\cos x)^{\\sin x}$, lấy logarit và viết $\\sin x=1/\\csc x$ để có dạng $-\\infty/\\infty$. Sau khi đạo hàm, dùng $\\sin^2x=(1-\\cos x)(1+\\cos x)$ để khử nhân tử $1-\\cos x$ khác không."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{\\ln(1-\\cos x)}{\\csc x} \\xrightarrow{\\text{L'H}} \\frac{\\sin x/(1-\\cos x)}{-\\csc x\\cot x} = -\\frac{\\sin^3 x}{\\cos x(1-\\cos x)} = -\\frac{\\sin x(1+\\cos x)}{\\cos x} \\to 0 \\implies e^0 = 1$."
+                "stepTitle": "Logarit hóa ($0^0$) & L'Hospital",
+                "content": "$$\\ln y = \\frac{\\ln(1-\\cos x)}{\\csc x} \\xrightarrow{\\text{L'H}} \\frac{\\sin x/(1-\\cos x)}{-\\csc x\\cot x} = -\\frac{\\sin x(1+\\cos x)}{\\cos x} \\to 0 \\implies e^0 = 1$$"
               }
             ],
             "finalAnswer": "$1$"
@@ -2023,11 +1771,7 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Vì cơ số dương gần $0$, đặt $y=(1+\\sin3x)^{1/x}$. Khi đó $\\ln y=\\ln(1+\\sin3x)/x$ có dạng $0/0$. Đạo hàm hàm trong là $3\\cos3x$, nên đạo hàm logarit là $3\\cos3x/(1+\\sin3x)$. Giá trị tại $0$ là $3$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital",
                 "content": "$\\ln y = \\frac{\\ln(1+\\sin 3x)}{x} \\xrightarrow{\\text{L'H}} \\frac{3\\cos 3x}{1+\\sin 3x} \\to 3 \\implies e^3$."
               }
             ],
@@ -2041,12 +1785,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Đặt $y=(\\cos x)^{1/x^2}$ vì $\\cos x>0$ gần $0$. Logarit cho $\\ln(\\cos x)/x^2$ dạng $0/0$. Lần đầu được $-\\tan x/(2x)$ vẫn là $0/0$. Lần hai cho $-\\sec^2x/2\\to-1/2$. Lấy hàm mũ của giới hạn này."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = \\frac{\\ln(\\cos x)}{x^2} \\xrightarrow{\\text{L'H}} \\frac{-\\tan x}{2x} \\to -\\frac{1}{2} \\implies e^{-1/2}$."
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital 2 lần",
+                "content": "$\\ln y = \\frac{\\ln(\\cos x)}{x^2} \\xrightarrow{\\text{L'H}} \\frac{-\\tan x}{2x} \\xrightarrow{\\text{L'H}} \\frac{-\\sec^2 x}{2} \\to -\\frac{1}{2} \\implies e^{-1/2}$."
               }
             ],
             "finalAnswer": "$e^{-1/2}$"
@@ -2059,12 +1799,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Xử lý lũy thừa ở tử",
-                "content": "Đặt $y=x^x$ thì $\\ln y=x\\ln x=\\ln x/(1/x)$ có dạng $-\\infty/\\infty$. L'Hôpital cho $(1/x)/(-1/x^2)=-x\\to0$, nên $x^x\\to e^0=1$."
-              },
-              {
-                "stepTitle": "Xét lại thương ban đầu",
-                "content": "Tử $x^x-1\\to0$ và mẫu $\\ln x+x-1\\to-\\infty$. Đây là tích của tử với nghịch đảo mẫu, cả hai cùng về $0$. Không cần và không được áp dụng L'Hôpital trực tiếp cho thương này."
+                "stepTitle": "Tìm $\\lim x^x$ rồi kết luận (không bất định)",
+                "content": "$\\ln(x^x) = \\frac{\\ln x}{1/x} \\xrightarrow{\\text{L'H}} -x \\to 0 \\implies x^x \\to 1$. Do đó thương có dạng $\\frac{0}{-\\infty} = 0$ (cấm L'Hospital)."
               }
             ],
             "finalAnswer": "$0$"
@@ -2077,12 +1813,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra dạng giới hạn",
-                "content": "Cơ số dương khi $x>3/2$ và tiến tới $1$. Đặt $y$ bằng lũy thừa đã cho rồi lấy logarit. Chia hiệu logarit cho $1/(2x+1)$ để có $0/0$. Đạo hàm tử bằng $2/(2x-3)-2/(2x+5)=16/[(2x-3)(2x+5)]$. Đạo hàm mẫu là $-2/(2x+1)^2$. Tỉ số các đa thức bậc hai sau khi khử hệ số tiến về $1$."
-              },
-              {
-                "stepTitle": "Tính giới hạn",
-                "content": "$\\ln y = (2x+1)\\ln\\left(\\frac{2x-3}{2x+5}\\right) = \\frac{\\ln(2x-3)-\\ln(2x+5)}{1/(2x+1)}$. Áp dụng L'Hospital:\n  $\\lim_{x\\to\\infty}\\frac{\\frac{2}{2x-3}-\\frac{2}{2x+5}}{-2/(2x+1)^2} = \\lim_{x\\to\\infty}\\frac{-8(2x+1)^2}{(2x-3)(2x+5)} = -8 \\implies \\text{kết quả bằng } e^{-8}$."
+                "stepTitle": "Logarit hóa ($1^\\infty$) & L'Hospital",
+                "content": "$$\\ln y = \\frac{\\ln(2x-3)-\\ln(2x+5)}{1/(2x+1)} \\xrightarrow{\\text{L'H}} \\frac{\\frac{2}{2x-3}-\\frac{2}{2x+5}}{-2/(2x+1)^2} = \\frac{-8(2x+1)^2}{(2x-3)(2x+5)} \\to -8 \\implies e^{-8}$$"
               }
             ],
             "finalAnswer": "$e^{-8}$"
@@ -2100,16 +1832,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Tách phần lũy thừa",
-            "content": "Đặt $y=(1+r/n)^{nt}$. Với $n$ đủ lớn, cơ số dương nên $\\ln y=nt\\ln(1+r/n)$. Để áp dụng L'Hôpital cho biến thực, đặt $u=1/n\\to0^+$ và xét $t\\ln(1+ru)/u$ trên một khoảng phải của $0$."
+            "stepTitle": "Logarit hóa và đổi biến $u = \\frac{1}{n} \\to 0^+$",
+            "content": "Đặt $y = (1 + r/n)^{nt} \\implies \\ln y = nt\\ln(1+r/n) = \\frac{t\\ln(1+ru)}{u}$ (dạng $0/0$)."
           },
           {
-            "stepTitle": "Tính giới hạn logarit",
-            "content": "Cả tử và mẫu tiến về $0$. Đạo hàm tử theo $u$ là $tr/(1+ru)$ còn đạo hàm mẫu bằng $1$. L'Hôpital cho $\\lim_{u\\to0^+}t\\ln(1+ru)/u=tr$. Kết quả cũng đúng dọc theo dãy $u=1/n$."
-          },
-          {
-            "stepTitle": "Khôi phục số tiền",
-            "content": "Hàm mũ liên tục nên $y=e^{\\ln y}\\to e^{rt}$. Nhân với số tiền ban đầu $A_0$ không phụ thuộc $n$."
+            "stepTitle": "L'Hospital và hoàn trả mũ",
+            "content": "$\\lim_{u\\to 0^+}\\frac{tr/(1+ru)}{1} = tr \\implies \\lim_{n\\to\\infty} A_0 y = A_0 e^{rt}$."
           }
         ],
         "finalAnswer": "$\\displaystyle\\lim_{n\\to\\infty}A_0(1+r/n)^{nt}=A_0e^{rt}$."
@@ -2133,12 +1861,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Đổi biến để gộp hiệu",
-            "content": "Viết $(1+x)/x=1+1/x$. Đặt $t=1/x$ thì $t\\to0^+$ và hiệu trở thành $1/t-\\ln(1+t)/t^2=[t-\\ln(1+t)]/t^2$."
+            "stepTitle": "Đổi biến $t = \\frac{1}{x} \\to 0^+$",
+            "content": "Quy đồng: $\\frac{1}{t} - \\frac{\\ln(1+t)}{t^2} = \\frac{t - \\ln(1+t)}{t^2}$ (dạng $0/0$)."
           },
           {
-            "stepTitle": "Áp dụng L'Hôpital",
-            "content": "Ở $t=0$, cả tử và mẫu bằng không. Tỉ số đạo hàm là $\\frac{1-1/(1+t)}{2t}=\\frac{t}{2t(1+t)}$. Vì $t>0$, khử $t$ rồi lấy giới hạn của $1/[2(1+t)]$."
+            "stepTitle": "Áp dụng L'Hospital",
+            "content": "$\\lim_{t\\to 0^+}\\frac{1 - 1/(1+t)}{2t} = \\lim_{t\\to 0^+}\\frac{1}{2(1+t)} = \\frac{1}{2}$."
           }
         ],
         "finalAnswer": "$1/2$"
@@ -2162,16 +1890,8 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn lân cận đủ nhỏ",
-            "content": "Do $f(x)>0$ và $f(x)\\to0$, gần $a$ ta có $0<f(x)<1$. Vì $g(x)\\to+\\infty$, đồng thời có thể yêu cầu $g(x)\\ge1$."
-          },
-          {
-            "stepTitle": "So sánh lũy thừa",
-            "content": "Với cơ số thuộc $(0,1)$, tăng số mũ làm giá trị giảm. Cụ thể $0<f(x)^{g(x)-1}\\le1$. Nhân với $f(x)>0$ cho $0<f(x)^{g(x)}\\le f(x)$."
-          },
-          {
-            "stepTitle": "Dùng định lý kẹp",
-            "content": "Chặn dưới bằng $0$ và chặn trên $f(x)$ cũng tiến về $0$, nên giới hạn ở giữa bằng $0$."
+            "stepTitle": "Chặn và dùng Định lý Kẹp",
+            "content": "Gần $a$: $0 < f(x) < 1$ và $g(x) \\ge 1 \\implies 0 < f(x)^{g(x)-1} \\le 1 \\implies 0 < f(x)^{g(x)} \\le f(x)$. Vì $f(x) \\to 0$, theo Định lý Kẹp ⇒ $\\lim_{x\\to a} f(x)^{g(x)} = 0$."
           }
         ],
         "finalAnswer": "$\\displaystyle\\lim_{x\\to a}f(x)^{g(x)}=0$."
@@ -2195,24 +1915,16 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Phân biệt cạnh xiên và chiều cao",
-            "content": "Gọi $h$ là khoảng cách giữa hai cạnh song song dài $x$ và $3x$. Đó cũng là chiều dài đoạn dọc bờ sông, không cần rào. Đoạn rào nối hai đầu xa bờ dài $s=1200-x-3x=1200-4x$. Vì hai đầu này cách bờ chênh nhau $2x$, ta có $s^2=h^2+(2x)^2$."
+            "stepTitle": "Lập hàm diện tích qua Pythagore",
+            "content": "Cạnh xiên $s = 1200 - 4x$, độ chênh đầu xa bờ $2x \\implies h = \\sqrt{(1200-4x)^2 - 4x^2}$ ($0 < x < 200$). Diện tích $A = \\frac{x+3x}{2}h = 2xh$."
           },
           {
-            "stepTitle": "Lập hàm diện tích",
-            "content": "Muốn $h>0$ phải có $s>2x$, tức $0<x<200$. Theo Pythagore, $h=\\sqrt{(1200-4x)^2-4x^2}$. Diện tích bằng trung bình hai cạnh song song nhân với khoảng cách giữa chúng, nên $A=(x+3x)h/2=2xh$."
+            "stepTitle": "Tối ưu $B = A^2/4 = x^2h^2$",
+            "content": "$$B = 1440000x^2 - 9600x^3 + 12x^4 \\implies B' = 48x(x^2 - 600x + 60000) = 0$$\nNghiệm hợp lệ: $x_* = 300 - 100\\sqrt{3} \\approx 126.795$ ($B'$ đổi $(+)\\to(-)$ ⇒ cực đại tuyệt đối)."
           },
           {
-            "stepTitle": "Tối ưu bình phương diện tích",
-            "content": "Vì $A>0$, ta tối đa hóa $B=A^2/4=x^2h^2$ để bỏ căn. Khai triển được $B=1440000x^2-9600x^3+12x^4$. Suy ra $B'=2880000x-28800x^2+48x^3=48x(x^2-600x+60000)$."
-          },
-          {
-            "stepTitle": "Chọn nghiệm hợp lệ",
-            "content": "Hoàn thành bình phương cho $(x-300)^2=30000$, tức $x=300\\pm100\\sqrt3$. Chỉ $x_*=300-100\\sqrt3\\approx126.795$ thuộc $(0,200)$. Trong khoảng này $B'$ đổi từ dương sang âm tại $x_*$ nên diện tích đạt cực đại toàn cục."
-          },
-          {
-            "stepTitle": "Thế lại vào công thức hình học",
-            "content": "Tại nghiệm, $s=1200-4x_*=400\\sqrt3$ và $h=\\sqrt{480000-4x_*^2}$. Do đó $A_{\\max}=2x_*\\sqrt{480000-4x_*^2}\\approx163500.0093$."
+            "stepTitle": "Tính $A_{\\max}$",
+            "content": "$s = 400\\sqrt{3}$, $h = \\sqrt{480000 - 4x_*^2} \\implies A_{\\max} = 2x_* h \\approx 163\\,500.01\\text{ ft}^2$."
           }
         ],
         "finalAnswer": "$A_{\\max}\\approx163\\,500.01\\,\\mathrm{ft}^2$ khi $x=300-100\\sqrt3\\,\\mathrm{ft}$."
@@ -2236,16 +1948,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn góc làm biến",
-            "content": "Thanh dọc chia diều thành hai tam giác bằng nhau. Mỗi tam giác có hai cạnh cố định $a,b$ và góc xen giữa $\\theta$. Chiều cao ứng với cạnh $a$ là $b\\sin\\theta$, nên diện tích cả diều bằng $2\\cdot ab\\sin\\theta/2=ab\\sin\\theta$."
+            "stepTitle": "Tối ưu theo góc $\\theta$",
+            "content": "Diện tích hai tam giác: $A(\\theta) = 2\\cdot\\frac{1}{2}ab\\sin\\theta = ab\\sin\\theta$ ($0 < \\theta < \\pi$). Đạt cực đại duy nhất khi $\\theta = \\frac{\\pi}{2}$ (tam giác vuông)."
           },
           {
-            "stepTitle": "Xác định hình có diện tích lớn nhất",
-            "content": "Vì $0<\\theta<\\pi$, ta có $\\sin\\theta\\le1$ với dấu bằng duy nhất khi $\\theta=\\pi/2$. Mỗi nửa diều khi đó là tam giác vuông, nên đường chéo dọc là cạnh huyền $d=\\sqrt{a^2+b^2}$."
-          },
-          {
-            "stepTitle": "Tìm chiều dài thanh ngang",
-            "content": "Gọi $h$ là đường cao từ đỉnh vuông xuống cạnh huyền. Tính diện tích một tam giác theo hai cách được $dh/2=ab/2$, tức $h=ab/d$. Đối xứng qua thanh dọc nên thanh ngang dài $2h$."
+            "stepTitle": "Tính hai thanh chéo",
+            "content": "Thanh dọc là cạnh huyền $d = \\sqrt{a^2+b^2}$. Đường cao $h = \\frac{ab}{d} \\implies$ thanh ngang $2h = \\frac{2ab}{\\sqrt{a^2+b^2}}$."
           }
         ],
         "finalAnswer": "$L_{\\mathrm{dọc}}=\\sqrt{a^2+b^2}$ và $L_{\\mathrm{ngang}}=\\frac{2ab}{\\sqrt{a^2+b^2}}$."
@@ -2300,16 +2008,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lập phép lặp Newton",
-                "content": "Tiếp tuyến tại $x_n$ cắt trục hoành khi $0=f(x_n)+f'(x_n)(x_{n+1}-x_n)$, nên $x_{n+1}=x_n-f(x_n)/f'(x_n)$. Ở đây $f'=6x^2-6x$."
+                "stepTitle": "Tính $x_2$ ($f' = 6x^2 - 6x$)",
+                "content": "$f(-1) = -3$, $f'(-1) = 12 \\implies x_2 = -1 - \\frac{-3}{12} = -\\frac{3}{4}$."
               },
               {
-                "stepTitle": "Từ điểm đầu đến x₂",
-                "content": "Ta có $f(-1)=-2-3+2=-3$ và $f'(-1)=6+6=12$. Suy ra $x_2=-1-(-3)/12=-3/4$."
-              },
-              {
-                "stepTitle": "Từ x₂ đến x₃",
-                "content": "Thế $-3/4$ cho $f=-27/32-27/16+2=-17/32$ và $f'=54/16+18/4=63/8$. Do đó $x_3=-3/4+17\\cdot8/(32\\cdot63)=-3/4+17/252=-43/63$."
+                "stepTitle": "Tính $x_3$",
+                "content": "$f(-\\frac{3}{4}) = -\\frac{17}{32}$, $f'(-\\frac{3}{4}) = \\frac{63}{8} \\implies x_3 = -\\frac{3}{4} + \\frac{17}{252} = -\\frac{43}{63} \\approx -0.6825$."
               }
             ],
             "finalAnswer": "$x_3\\approx-0.6825$"
@@ -2322,16 +2026,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lập phép lặp",
-                "content": "Vì $x\\ne0$, giữ nguyên $f(x)=2/x-x^2+1$ và tính $f'(x)=-2/x^2-2x$. Giao của tiếp tuyến tại $x_n$ với trục hoành cho $x_{n+1}=x_n-f(x_n)/f'(x_n)$."
+                "stepTitle": "Tính $x_2$ ($f' = -\\frac{2}{x^2} - 2x$)",
+                "content": "$f(2) = -2$, $f'(2) = -\\frac{9}{2} \\implies x_2 = 2 - \\frac{4}{9} = \\frac{14}{9}$."
               },
               {
-                "stepTitle": "Tính x₂",
-                "content": "Tại $2$ có $f=1-4+1=-2$ và $f'=-1/2-4=-9/2$. Vì vậy $x_2=2-4/9=14/9$. Giữ phân số để tránh sai số làm tròn."
-              },
-              {
-                "stepTitle": "Tính x₃",
-                "content": "Tại $14/9$, $f=9/7-196/81+1=(729-1372+567)/567=-76/567$. Đạo hàm bằng $-81/98-28/9=(-729-2744)/882=-3473/882$. Do đó $x_3=14/9-(76\\cdot882)/(567\\cdot3473)=47558/31257$."
+                "stepTitle": "Tính $x_3$",
+                "content": "$f(\\frac{14}{9}) = -\\frac{76}{567}$, $f'(\\frac{14}{9}) = -\\frac{3473}{882} \\implies x_3 = \\frac{14}{9} - \\frac{76\\cdot 882}{567\\cdot 3473} = \\frac{47558}{31257} \\approx 1.5215$."
               }
             ],
             "finalAnswer": "$x_3\\approx1.5215$"
@@ -2344,16 +2044,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Đưa phương trình về dạng tìm nghiệm",
-                "content": "Đặt $f(x)=x^5-x^2-1$ thì $f'(x)=5x^4-2x$. Dùng giao điểm tiếp tuyến với trục hoành để cập nhật $x_{n+1}=x_n-f(x_n)/f'(x_n)$."
+                "stepTitle": "Tính $x_2$ ($f = x^5-x^2-1$, $f' = 5x^4-2x$)",
+                "content": "$f(1) = -1$, $f'(1) = 3 \\implies x_2 = 1 + \\frac{1}{3} = \\frac{4}{3}$."
               },
               {
-                "stepTitle": "Tính x₂",
-                "content": "Thế $1$ cho $f(1)=1-1-1=-1$ và $f'(1)=5-2=3$. Vậy $x_2=1+1/3=4/3$."
-              },
-              {
-                "stepTitle": "Tính x₃",
-                "content": "Tại $4/3$, quy đồng cho $f=(1024-432-243)/243=349/243$, $f'=(1280-216)/81=1064/81$. Do đó $x_3=4/3-349/(3\\cdot1064)=3907/3192$."
+                "stepTitle": "Tính $x_3$",
+                "content": "$f(\\frac{4}{3}) = \\frac{349}{243}$, $f'(\\frac{4}{3}) = \\frac{1064}{81} \\implies x_3 = \\frac{4}{3} - \\frac{349}{3\\cdot 1064} = \\frac{3907}{3192} \\approx 1.2240$."
               }
             ],
             "finalAnswer": "$x_3\\approx1.2240$"
@@ -2426,12 +2122,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khôi phục đạo hàm bậc nhất",
-                "content": "Đề cho đạo hàm cấp hai nên phải lấy nguyên hàm hai lần. Lần đầu, $\\int24x\\,dx=24x^2/2+C_1=12x^2+C_1$."
-              },
-              {
-                "stepTitle": "Khôi phục hàm số",
-                "content": "Lần hai, $12x^2$ cho $12x^3/3=4x^3$. Hằng số $C_1$ cho $C_1x$, đồng thời xuất hiện hằng số độc lập $C_2$."
+                "stepTitle": "Nguyên hàm 2 lần",
+                "content": "$f'(x) = 12x^2 + C_1 \\implies f(x) = 4x^3 + C_1 x + C_2$."
               }
             ],
             "finalAnswer": "$f(x)=4x^3+C_1x+C_2$"
@@ -2444,12 +2136,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tích phân từng hạng",
-                "content": "Tăng số mũ lên một rồi chia cho số mũ mới. Vì $f''(t)=t^2-4$ nên $f'(t)=t^3/3-4t+C_1$."
-              },
-              {
-                "stepTitle": "Tích phân lần nữa",
-                "content": "Hạng $t^3/3$ cho $t^4/(3\\cdot4)$, hạng $-4t$ cho $-4t^2/2$ và $C_1$ cho $C_1t$. Thêm hằng số $C_2$ vì chưa có điều kiện đầu."
+                "stepTitle": "Nguyên hàm 2 lần",
+                "content": "$f'(t) = \\frac{t^3}{3} - 4t + C_1 \\implies f(t) = \\frac{t^4}{12} - 2t^2 + C_1 t + C_2$."
               }
             ],
             "finalAnswer": "$f(t)=t^4/12-2t^2+C_1t+C_2$"
@@ -2462,12 +2150,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tích phân lần đầu",
-                "content": "Tính tuyến tính cho phép lấy nguyên hàm riêng của $4x^3,24x,-1$. Ta được $f'=4x^4/4+24x^2/2-x+C_1=x^4+12x^2-x+C_1$."
-              },
-              {
-                "stepTitle": "Tích phân lần hai",
-                "content": "Tăng các số mũ $4,2,1$ thành $5,3,2$ và chia hệ số tương ứng. Riêng $C_1$ sinh ra $C_1x$ và cần thêm $C_2$."
+                "stepTitle": "Nguyên hàm 2 lần",
+                "content": "$f'(x) = x^4 + 12x^2 - x + C_1 \\implies f(x) = \\frac{x^5}{5} + 4x^3 - \\frac{x^2}{2} + C_1 x + C_2$."
               }
             ],
             "finalAnswer": "$f(x)=x^5/5+4x^3-x^2/2+C_1x+C_2$"
@@ -2480,12 +2164,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khôi phục đạo hàm bậc nhất",
-                "content": "Lấy nguyên hàm từng hạng cho $f'=6x^2/2-x^5/5+3x^6/6+C_1=3x^2-x^5/5+x^6/2+C_1$."
-              },
-              {
-                "stepTitle": "Khôi phục hàm số",
-                "content": "Chia các hệ số cho số mũ mới lần lượt được $3/3=1$, $-1/(5\\cdot6)=-1/30$ và $1/(2\\cdot7)=1/14$. Hai hằng số tùy ý tạo phần tuyến tính $C_1x+C_2$."
+                "stepTitle": "Nguyên hàm 2 lần",
+                "content": "$f'(x) = 3x^2 - \\frac{x^5}{5} + \\frac{x^6}{2} + C_1 \\implies f(x) = x^3 - \\frac{x^6}{30} + \\frac{x^7}{14} + C_1 x + C_2$."
               }
             ],
             "finalAnswer": "$f(x)=x^3-x^6/30+x^7/14+C_1x+C_2$"
@@ -2498,12 +2178,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách đa thức và hàm mũ",
-                "content": "Nguyên hàm của $2x$ là $x^2$, còn $e^x$ có đạo hàm bằng chính nó. Do đó $f'=x^2+3e^x+C_1$."
-              },
-              {
-                "stepTitle": "Lấy nguyên hàm lần hai",
-                "content": "Hạng $x^2$ cho $x^3/3$, $3e^x$ giữ nguyên và $C_1$ cho $C_1x$. Thêm hằng số độc lập $C_2$."
+                "stepTitle": "Nguyên hàm 2 lần",
+                "content": "$f'(x) = x^2 + 3e^x + C_1 \\implies f(x) = \\frac{x^3}{3} + 3e^x + C_1 x + C_2$."
               }
             ],
             "finalAnswer": "$f(x)=x^3/3+3e^x+C_1x+C_2$"
@@ -2516,12 +2192,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Dùng quy tắc lũy thừa",
-                "content": "Viết $1/x^2=x^{-2}$ nên $f'=x^{-1}/(-1)+C_1=-1/x+C_1$."
-              },
-              {
-                "stepTitle": "Nhận ra trường hợp logarit",
-                "content": "Ở lần thứ hai số mũ là $-1$, vì vậy dùng $\\int dx/x=\\ln|x|+C$. Miền $x>0$ cho $\\ln|x|=\\ln x$."
+                "stepTitle": "Nguyên hàm 2 lần ($x > 0$)",
+                "content": "$f'(x) = -x^{-1} + C_1 \\implies f(x) = -\\ln x + C_1 x + C_2$."
               }
             ],
             "finalAnswer": "$f(x)=-\\ln x+C_1x+C_2$ với $x>0$."
@@ -2534,12 +2206,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khôi phục hai đạo hàm",
-                "content": "Vì $(-\\cos t)'=\\sin t$, tích phân lần đầu cho $f''=12t-\\cos t+A$. Tích phân tiếp cho $f'=6t^2-\\sin t+At+B$."
-              },
-              {
-                "stepTitle": "Tích phân lần ba",
-                "content": "Nguyên hàm của $6t^2$ là $2t^3$, của $-\\sin t$ là $\\cos t$. Phần còn lại là $At^2/2+Bt+C$. Đặt $C_1=A/2,C_2=B,C_3=C$ vì cả ba tùy ý."
+                "stepTitle": "Nguyên hàm 3 lần",
+                "content": "$f''(t) = 12t - \\cos t + A \\implies f'(t) = 6t^2 - \\sin t + At + B \\implies f(t) = 2t^3 + \\cos t + C_1 t^2 + C_2 t + C_3$ ($C_1 = A/2, C_2 = B, C_3 = C$)."
               }
             ],
             "finalAnswer": "$f(t)=2t^3+\\cos t+C_1t^2+C_2t+C_3$"
@@ -2552,12 +2220,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Khôi phục hai đạo hàm",
-                "content": "Viết $\\sqrt t=t^{1/2}$. Lần đầu cho $f''=(2/3)t^{3/2}-2\\sin t+A$. Lần hai cho $f'=(4/15)t^{5/2}+2\\cos t+At+B$ vì $(2/3)/(5/2)=4/15$."
-              },
-              {
-                "stepTitle": "Tích phân lần ba",
-                "content": "Hệ số lũy thừa trở thành $(4/15)/(7/2)=8/105$. Nguyên hàm của $2\\cos t$ là $2\\sin t$. Gộp $At^2/2+Bt+C$ thành đa thức bậc không quá hai với ba hệ số tùy ý."
+                "stepTitle": "Nguyên hàm 3 lần ($\\sqrt{t} = t^{1/2}$)",
+                "content": "$f''(t) = \\frac{2}{3}t^{3/2} - 2\\sin t + A \\implies f'(t) = \\frac{4}{15}t^{5/2} + 2\\cos t + At + B \\implies f(t) = \\frac{8}{105}t^{7/2} + 2\\sin t + C_1 t^2 + C_2 t + C_3$."
               }
             ],
             "finalAnswer": "$f(t)=\\frac8{105}t^{7/2}+2\\sin t+C_1t^2+C_2t+C_3$"
@@ -2570,12 +2234,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Lấy nguyên hàm",
-                "content": "Vì $x>0$, nguyên hàm của $1/x$ là $\\ln x$. Còn $\\int8x^3dx=8x^4/4+C$. Do đó $f=2x^4+\\ln x+C$."
-              },
-              {
-                "stepTitle": "Dùng điều kiện đầu",
-                "content": "Thay $x=1$ cho $2+\\ln1+C=-3$. Vì $\\ln1=0$, suy ra $C=-3-2=-5$."
+                "stepTitle": "Nguyên hàm & chốt $C$ ($x > 0$)",
+                "content": "$f(x) = 2x^4 + \\ln x + C$. Thế $f(1) = 2 + 0 + C = -3 \\implies C = -5$."
               }
             ],
             "finalAnswer": "$f(x)=2x^4+\\ln x-5$"
@@ -2636,12 +2296,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tích phân vận tốc",
-                "content": "Do $s'=v$, lấy nguyên hàm $2\\cos t+4\\sin t$ được $s=2\\sin t-4\\cos t+C$. Dấu trừ xuất hiện vì $(\\cos t)'=-\\sin t$."
-              },
-              {
-                "stepTitle": "Xác định vị trí ban đầu",
-                "content": "Tại $0$ ta có $\\sin0=0,\\cos0=1$, nên $s(0)=-4+C=3$. Cộng $4$ vào hai vế cho $C=7$."
+                "stepTitle": "Nguyên hàm $v(t)$ & chốt $C$",
+                "content": "$s(t) = 2\\sin t - 4\\cos t + C$. Thế $s(0) = -4 + C = 3 \\implies C = 7$."
               }
             ],
             "finalAnswer": "$s(t)=2\\sin t-4\\cos t+7$"
@@ -2654,12 +2310,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tích phân vận tốc",
-                "content": "Viết $\\sqrt t=t^{1/2}$, dùng $s'=v$ để được $s=t^3/3-3t^{3/2}/(3/2)+C=t^3/3-2t^{3/2}+C$."
-              },
-              {
-                "stepTitle": "Dùng mốc đã cho",
-                "content": "Vì $4^{3/2}=8$ nên $s(4)=64/3-16+C=16/3+C$. Đặt bằng $8$ cho $C=24/3-16/3=8/3$."
+                "stepTitle": "Nguyên hàm $v(t)$ & chốt $C$",
+                "content": "$s(t) = \\frac{t^3}{3} - 2t^{3/2} + C$. Thế $s(4) = \\frac{64}{3} - 16 + C = \\frac{16}{3} + C = 8 \\implies C = \\frac{8}{3}$."
               }
             ],
             "finalAnswer": "$s(t)=t^3/3-2t^{3/2}+8/3$"
@@ -2672,12 +2324,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm vận tốc",
-                "content": "Từ $v'=a$ suy ra $v=t^2+t+C_1$. Tại $t=0$, hai hạng chứa $t$ triệt tiêu nên $C_1=v(0)=-2$."
-              },
-              {
-                "stepTitle": "Tìm vị trí",
-                "content": "Vì $s'=v$, lấy nguyên hàm $t^2+t-2$ được $s=t^3/3+t^2/2-2t+C_2$. Thế $t=0$ cho $C_2=3$."
+                "stepTitle": "Tìm $v(t)$ rồi $s(t)$",
+                "content": "$v(t) = t^2 + t + C_1$, $v(0) = -2 \\implies C_1 = -2$. Tiếp theo $s(t) = \\frac{t^3}{3} + \\frac{t^2}{2} - 2t + C_2$, $s(0) = 3 \\implies C_2 = 3$."
               }
             ],
             "finalAnswer": "$s(t)=t^3/3+t^2/2-2t+3$"
@@ -2690,12 +2338,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tìm vận tốc",
-                "content": "Nguyên hàm của $3\\cos t-2\\sin t$ là $3\\sin t+2\\cos t+C_1$. Thế $t=0$ cho $2+C_1=4$ nên $C_1=2$."
-              },
-              {
-                "stepTitle": "Tìm vị trí",
-                "content": "Lấy nguyên hàm vận tốc thu được $s=-3\\cos t+2\\sin t+2t+C_2$. Vì $s(0)=-3+C_2=0$, ta có $C_2=3$."
+                "stepTitle": "Tìm $v(t)$ rồi $s(t)$",
+                "content": "$v(t) = 3\\sin t + 2\\cos t + C_1$, $v(0) = 4 \\implies C_1 = 2$. Tiếp theo $s(t) = -3\\cos t + 2\\sin t + 2t + C_2$, $s(0) = 0 \\implies C_2 = 3$."
               }
             ],
             "finalAnswer": "$s(t)=-3\\cos t+2\\sin t+2t+3$"
@@ -2708,12 +2352,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Giữ hai hằng số",
-                "content": "Đề cho hai vị trí nên chưa thể xác định hằng số ngay ở vận tốc. Tích phân gia tốc cho $v=-\\cos t-\\sin t+C_1$, rồi $s=-\\sin t+\\cos t+C_1t+C_2$."
-              },
-              {
-                "stepTitle": "Thế hai mốc thời gian",
-                "content": "Từ $s(0)=1+C_2=0$ có $C_2=-1$. Tại $\\pi$ ta có $\\sin\\pi=0,\\cos\\pi=-1$ nên $-1+C_1\\pi-1=6$, tức $C_1=8/\\pi$."
+                "stepTitle": "Nguyên hàm 2 lần & chốt $C_1, C_2$",
+                "content": "$v(t) = -\\cos t - \\sin t + C_1 \\implies s(t) = -\\sin t + \\cos t + C_1 t + C_2$.\n$s(0) = 1 + C_2 = 0 \\implies C_2 = -1$; $s(\\pi) = -1 + C_1\\pi - 1 = 6 \\implies C_1 = \\frac{8}{\\pi}$."
               }
             ],
             "finalAnswer": "$s(t)=-\\sin t+\\cos t+(8/\\pi)t-1$"
@@ -2726,12 +2366,8 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tích phân hai lần",
-                "content": "Vì $s''=a$, ta có $v=t^3/3-2t^2+6t+C_1$ và $s=t^4/12-2t^3/3+3t^2+C_1t+C_2$. Giữ cả hai hằng số để dùng hai điều kiện vị trí."
-              },
-              {
-                "stepTitle": "Giải các điều kiện",
-                "content": "Từ $s(0)=0$ được $C_2=0$. Tại $1$, phần đã biết là $1/12-2/3+3=(1-8+36)/12=29/12$. Do đó $C_1=20-29/12=211/12$."
+                "stepTitle": "Nguyên hàm 2 lần & chốt $C_1, C_2$",
+                "content": "$v(t) = \\frac{t^3}{3} - 2t^2 + 6t + C_1 \\implies s(t) = \\frac{t^4}{12} - \\frac{2t^3}{3} + 3t^2 + C_1 t + C_2$.\n$s(0) = 0 \\implies C_2 = 0$; $s(1) = \\frac{29}{12} + C_1 = 20 \\implies C_1 = \\frac{211}{12}$."
               }
             ],
             "finalAnswer": "$s(t)=t^4/12-2t^3/3+3t^2+211t/12$"
@@ -2749,20 +2385,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn chiều dương",
-            "content": "Chọn chiều xuống để vận tốc ban đầu là $10$ và quãng đường cần đạt là $500$ m. Vì gia tốc đổi công thức tại $10$ giây, trước hết phải xác định hạt đã rơi bao xa vào thời điểm đó."
+            "stepTitle": "Giai đoạn 1 ($0 \\le t \\le 10$)",
+            "content": "Chọn chiều dương hướng xuống ($s(0)=0, v(0)=10$):\n$$v(t) = 10 + 9t - 0.45t^2 \\implies v(10) = 55\\text{ m/s}$$\n$$s(t) = 10t + 4.5t^2 - 0.15t^3 \\implies s(10) = 400\\text{ m}$$"
           },
           {
-            "stepTitle": "Tính giai đoạn đầu",
-            "content": "Từ $v'=9-0.9t$ và $v(0)=10$, ta được $v=10+9t-0.45t^2$. Tích phân tiếp với $s(0)=0$ cho $s=10t+4.5t^2-0.15t^3$. Vì gia tốc không âm trong giai đoạn này, hạt luôn đi xuống."
-          },
-          {
-            "stepTitle": "Kiểm tra mốc chuyển động",
-            "content": "Tại $10$ giây, $s=100+450-150=400$ m và $v=10+90-45=55$ m/s. Còn $500-400=100$ m nên phải xét thêm giai đoạn sau."
-          },
-          {
-            "stepTitle": "Cộng thời gian",
-            "content": "Sau $10$ giây, gia tốc bằng không nên vận tốc giữ ở $55$ m/s. Thời gian thêm là $100/55=20/11$ giây, do đó tổng thời gian là $10+20/11=130/11$ giây."
+            "stepTitle": "Giai đoạn 2 ($t > 10$, $a = 0$)",
+            "content": "Quãng đường còn $500 - 400 = 100\\text{ m}$, vận tốc đều $55\\text{ m/s} \\implies \\Delta t = \\frac{100}{55} = \\frac{20}{11}\\text{ s}$. Tổng $T = 10 + \\frac{20}{11} = \\frac{130}{11}\\text{ s}$."
           }
         ],
         "finalAnswer": "$T=130/11\\approx11.82$ giây."
@@ -2787,16 +2415,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Đổi về cùng đơn vị",
-            "content": "Gia tốc tính theo feet và giây nên đổi $50$ dặm mỗi giờ thành $v_0=50\\cdot5280/3600=220/3$ ft/s. Chọn chiều chuyển động làm chiều dương, khi đó $a=-22$ ft/s²."
+            "stepTitle": "Đổi đơn vị & tìm lúc dừng",
+            "content": "$v_0 = 50\\cdot\\frac{5280}{3600} = \\frac{220}{3}\\text{ ft/s}$, $a = -22\\text{ ft/s}^2$. $v(t) = \\frac{220}{3} - 22t = 0 \\iff T = \\frac{10}{3}\\text{ s}$."
           },
           {
-            "stepTitle": "Tìm lúc dừng",
-            "content": "Vận tốc là $v(t)=220/3-22t$ vì $v'=a$. Giải $v(T)=0$ được $T=(220/3)/22=10/3$ giây."
-          },
-          {
-            "stepTitle": "Tính quãng đường",
-            "content": "Trước lúc dừng $v\\ge0$, nên quãng đường bằng $\\int_0^T v(t)dt=[220t/3-11t^2]_0^{10/3}=2200/9-1100/9=1100/9$ feet."
+            "stepTitle": "Tính quãng đường dừng",
+            "content": "$$s(T) = \\int_0^{10/3}\\left(\\frac{220}{3} - 22t\\right)dt = \\left[\\frac{220}{3}t - 11t^2\\right]_0^{10/3} = \\frac{2200}{9} - \\frac{1100}{9} = \\frac{1100}{9}\\text{ ft}$$"
           }
         ],
         "finalAnswer": "$\\frac{1100}{9}\\,\\mathrm{ft}\\approx122.22\\,\\mathrm{ft}$."

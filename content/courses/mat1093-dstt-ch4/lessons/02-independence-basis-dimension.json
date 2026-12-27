@@ -13,20 +13,28 @@
     {
       "id": "sec-4-3-indep-basis",
       "title": "4.3. Độc lập tuyến tính, Định lý tập sinh & Cơ sở của Nul(A), Col(A), Row(A)",
-      "conceptTags": ["linear-independence", "basis", "spanning-set-theorem", "matrix-subspace-bases"],
+      "conceptTags": [
+        "linear-independence",
+        "basis",
+        "spanning-set-theorem",
+        "matrix-subspace-bases"
+      ],
       "blocks": [
         {
           "id": "b-4-3-indep-basis",
           "sourceType": "slide",
           "slidePages": "internal",
           "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
-          "markdown": "### Định nghĩa 7–8 & Định lý 4–5: Độc lập tuyến tính, Định lý tập sinh & Cơ sở\n\n- **Bản chất:** Độc lập tuyến tính nghĩa là không có vector nào thừa (không biểu diễn được qua các vector còn lại); một **cơ sở** là tập sinh tối thiểu vừa đủ dựng toàn bộ không gian con mà không dư phần tử nào.\n- **Công thức cốt lõi:**\n\n$$\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_p\\} \\text{ độc lập tuyến tính} \\iff \\left( c_1\\mathbf{v}_1 + \\cdots + c_p\\mathbf{v}_p = \\mathbf{0} \\implies c_1 = \\cdots = c_p = 0 \\right)$$\n\n$$\\mathcal{B} = (\\mathbf{b}_1, \\dots, \\mathbf{b}_n) \\text{ là cơ sở của } H \\iff \\begin{cases} 1.\\ \\mathcal{B} \\text{ độc lập tuyến tính} \\\\ 2.\\ \\text{Span}(\\mathcal{B}) = H \\end{cases}$$\n\n- **Các cơ sở chuẩn tắc cần nhớ:**\n  - $\\mathbb{R}^n$: $\\mathcal{E} = (\\mathbf{e}_1, \\dots, \\mathbf{e}_n)$.\n  - Không gian đa thức $\\mathbb{P}_n$: $(1,\\ t,\\ t^2,\\ \\dots,\\ t^n)$ (có **$n + 1$** phần tử!).\n  - Không gian ma trận đối xứng $M_{n\\times n}^{\\text{sym}}$: gồm $n$ ma trận đơn vị trên đường chéo $E_{ii}$ và $\\frac{n(n-1)}{2}$ ma trận $E_{ij} + E_{ji}\\ (i < j)$.\n- **Thuật toán giải nhanh (Rút trích cơ sở cho 3 không gian của ma trận $A$ cỡ $m \\times n$):**\n  1. **Khử Gauss đưa $A$ về dạng bậc thang $U$** (hoặc bậc thang rút gọn $B$), xác định vị trí các **cột chốt**.\n  2. **Cơ sở của $\\text{Col}(A)$:** Lấy đúng các cột tại vị trí cột chốt của **ma trận $A$ BAN ĐẦU** (vì phép biến đổi sơ cấp dòng giữ nguyên quan hệ tuyến tính giữa các cột $A\\mathbf{x} = \\mathbf{0} \\iff U\\mathbf{x} = \\mathbf{0}$, nhưng làm thay đổi chính $\\text{Col}(A)$!).\n  3. **Cơ sở của $\\text{Row}(A)$:** Lấy các **hàng khác $\\mathbf{0}$** của ma trận bậc thang $U$ hoặc $B$ (vì biến đổi dòng không làm đổi không gian dòng).\n  4. **Cơ sở của $\\text{Nul}(A)$:** Giải $B\\mathbf{x} = \\mathbf{0}$ theo các ẩn tự do (gán lần lượt một ẩn tự do bằng $1$, còn lại bằng $0$).\n- **Ví dụ đặc trưng [Mức 2: Tìm cơ sở $\\text{Col}(A)$, $\\text{Row}(A)$, $\\text{Nul}(A)$]:** Cho ma trận $A = \\begin{bmatrix} 1 & 2 & 3 & 1 \\\\ 2 & 4 & 7 & 4 \\\\ 1 & 2 & 4 & 3 \\end{bmatrix}$. Hãy tìm một cơ sở cho $\\text{Col}(A)$, $\\text{Row}(A)$ và $\\text{Nul}(A)$.\n  - Đưa $A$ về bậc thang rút gọn $B$:\n    $$\\begin{bmatrix} 1 & 2 & 3 & 1 \\\\ 2 & 4 & 7 & 4 \\\\ 1 & 2 & 4 & 3 \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 - R_1}} \\begin{bmatrix} 1 & 2 & 3 & 1 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 1 & 2 \\end{bmatrix} \\xrightarrow{\\substack{R_3 - R_2 \\\\ R_1 - 3R_2}} \\begin{bmatrix} 1 & 2 & 0 & -5 \\\\ 0 & 0 & 1 & 2 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$$\n  - Hai cột chốt nằm ở **cột 1 và cột 3** ⇒\n    - Cơ sở $\\text{Col}(A)$ (lấy từ **$A$ ban đầu**): $\\left\\{(1, 2, 1)^T,\\ (3, 7, 4)^T\\right\\}$.\n    - Cơ sở $\\text{Row}(A)$ (hàng khác không của $B$): $\\left\\{(1, 2, 0, -5),\\ (0, 0, 1, 2)\\right\\}$.\n    - Với $B\\mathbf{x} = \\mathbf{0}$: $x_1 = -2x_2 + 5x_4,\\ x_3 = -2x_4$ (ẩn tự do $x_2, x_4$) ⇒ cơ sở $\\text{Nul}(A)$: $\\left\\{(-2, 1, 0, 0)^T,\\ (5, 0, -2, 1)^T\\right\\}$.\n- **Bẫy hay gặp:**\n  - Lấy các cột chốt của ma trận **bậc thang $U$** làm cơ sở cho $\\text{Col}(A)$ — đây là lỗi mất điểm kinh điển (cột của $U$ có các số $0$ ở cuối nên sinh ra một không gian khác hẳn $\\text{Col}(A)$!).\n  - Khi cho $n$ vector trong $\\mathbb{R}^n$, tính $\\det[\\mathbf{v}_1\\ \\cdots\\ \\mathbf{v}_n]$: chỉ dùng được khi số vector **đúng bằng số tọa độ** (ma trận vuông)."
+          "markdown": "### Định nghĩa 7–8 & Định lý 4–5: Độc lập tuyến tính & Cơ sở\n\n- **Bản chất:** ĐLTT nghĩa là không có vector thừa; **cơ sở** là tập sinh tối thiểu vừa đủ dựng $H$.\n$$\\{\\mathbf{v}_1,\\dots,\\mathbf{v}_p\\}\\text{ ĐLTT} \\iff (\\sum c_i\\mathbf{v}_i=\\mathbf{0}\\implies c_i=0),\\qquad \\mathcal{B}\\text{ cơ sở của }H \\iff \\mathcal{B}\\text{ ĐLTT và }\\text{Span}(\\mathcal{B})=H$$\n- **Cơ sở chuẩn tắc:** $\\mathbb{R}^n$: $(\\mathbf{e}_1,\\dots,\\mathbf{e}_n)$; $\\mathbb{P}_n$: $(1,t,\\dots,t^n)$ ($n+1$ phần tử); $M_{n\\times n}^{\\text{sym}}$: $E_{ii}$ và $E_{ij}+E_{ji}$ ($i<j$).\n- **Thuật toán giải nhanh (Cơ sở $\\text{Col}(A),\\ \\text{Row}(A),\\ \\text{Nul}(A)$):**\n  1. Khử Gauss $A\\to U$ (hoặc rút gọn $B$), đánh dấu các **cột chốt**.\n  2. **$\\text{Col}(A)$:** Lấy đúng các cột chốt từ **$A$ ban đầu**.\n  3. **$\\text{Row}(A)$:** Lấy các **hàng khác $\\mathbf{0}$** của $U$ (hoặc $B$).\n  4. **$\\text{Nul}(A)$:** Giải $B\\mathbf{x}=\\mathbf{0}$, gán lần lượt từng ẩn tự do $=1$, còn lại $=0$.\n- **Ví dụ đặc trưng [Mức 2]:** Với $A=\\begin{bmatrix}1&2&3&1\\\\2&4&7&4\\\\1&2&4&3\\end{bmatrix}$:\n$$A \\xrightarrow{\\substack{R_2-2R_1\\\\R_3-R_1}} \\begin{bmatrix}1&2&3&1\\\\0&0&1&2\\\\0&0&1&2\\end{bmatrix} \\xrightarrow{\\substack{R_3-R_2\\\\R_1-3R_2}} \\begin{bmatrix}1&2&0&-5\\\\0&0&1&2\\\\0&0&0&0\\end{bmatrix}=B$$\n  → Cột chốt 1, 3 ⇒ cơ sở $\\text{Col}(A)$: $\\{(1,2,1)^T,(3,7,4)^T\\}$ (từ $A$); $\\text{Row}(A)$: $\\{(1,2,0,-5),(0,0,1,2)\\}$; từ $x_1=-2x_2+5x_4,\\ x_3=-2x_4$ ⇒ $\\text{Nul}(A)$: $\\{(-2,1,0,0)^T,(5,0,-2,1)^T\\}$.\n- **Bẫy hay gặp:** Lấy cột của $U$ làm cơ sở $\\text{Col}(A)$ (sai vì đổi dòng làm đổi không gian cột); chỉ dùng $\\det$ khi ma trận vuông."
         },
         {
           "id": "b-4-3-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-lay-ch4", "ref-friedberg-ch4"],
-          "markdown": "### Công cụ giải nhanh: Xét độc lập tuyến tính trên Đa thức, Ma trận & Hàm số\n\n- **Bản chất:** Mọi đẳng thức $c_1\\mathbf{v}_1 + \\cdots + c_p\\mathbf{v}_p = \\mathbf{0}_V$ trong $\\mathbb{P}_n$ hoặc $M_{m\\times n}$ đều biến đổi thành một hệ đồng nhất theo các hệ số $c_i$ bằng cách đồng nhất hệ số hai vế.\n- **Dấu hiệu nhận biết nhanh:**\n  - Hai vector phụ thuộc tuyến tính $\\iff$ một vector là bội của vector kia (nhớ ngay: $\\{\\sin t\\cos t,\\ \\sin 2t\\}$ **phụ thuộc tuyến tính** vì $\\sin 2t = 2\\sin t\\cos t$, còn $\\{\\sin t,\\ \\cos t\\}$ **độc lập tuyến tính**).\n  - Tập các đa thức có **bậc đôi một khác nhau** (ví dụ $\\{1,\\ t + 1,\\ t^2 - 3t\\}$) luôn **độc lập tuyến tính**.\n- **Ví dụ đặc trưng [Mức 2: Độc lập tuyến tính trên $\\mathbb{P}_2$ và Ma trận]:**\n  - **(a)** Xét sự độc lập tuyến tính của $\\{p_1(t) = 1,\\ p_2(t) = t,\\ p_3(t) = 4 - t\\}$ trong $\\mathbb{P}_2$.\n    - Nhận xét ngay $p_3(t) = 4p_1(t) - p_2(t) \\iff 4p_1(t) - p_2(t) - p_3(t) = 0$ ⇒ **phụ thuộc tuyến tính**.\n  - **(b)** Cho $4$ ma trận $\\begin{bmatrix}1&0\\\\0&0\\end{bmatrix}, \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}, \\begin{bmatrix}0&0\\\\0&1\\end{bmatrix}$ trong không gian ma trận đối xứng $M_{2\\times 2}^{\\text{sym}}$.\n    - Đồng nhất $\\begin{bmatrix} c_1 & c_2 \\\\ c_2 & c_3 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix} \\implies c_1 = c_2 = c_3 = 0$, và mọi ma trận đối xứng $\\begin{bmatrix} a & b \\\\ b & d \\end{bmatrix}$ đều tách thành $a E_{11} + b (E_{12}+E_{21}) + d E_{22}$ ⇒ đây là **cơ sở** của $M_{2\\times 2}^{\\text{sym}}$ (vậy $\\dim M_{2\\times 2}^{\\text{sym}} = 3$).\n- **Bẫy hay gặp:** Tập hợp chứa vector $\\mathbf{0}$ (ví dụ $\\{0,\\ t,\\ t^2\\}$) **luôn phụ thuộc tuyến tính** vì có thể chọn hệ số cho $\\mathbf{0}$ bằng $1 \\ne 0$."
+          "referenceIds": [
+            "ref-lay-ch4",
+            "ref-friedberg-ch4"
+          ],
+          "markdown": "### Tham khảo nhanh: Xét ĐLTT trên Đa thức, Ma trận & Hàm số\n\n- **Nguyên tắc:** Đồng nhất hệ số của $c_1\\mathbf{v}_1+\\cdots+c_p\\mathbf{v}_p=\\mathbf{0}_V$ thành hệ tuyến tính thuần nhất theo $c_i$.\n- **Nhận nhanh:** Tập chứa $\\mathbf{0}$ luôn PTTT; hai hàm tỉ lệ (vd. $\\sin t\\cos t$ và $\\sin 2t=2\\sin t\\cos t$) luôn PTTT; $\\{\\sin t,\\cos t\\}$ ĐLTT; các đa thức **bậc đôi một khác nhau** luôn ĐLTT.\n- **Ví dụ $\\mathbb{P}_2$:** $\\{1,\\ t,\\ 4-t\\}$ PTTT vì $4(1)-t-(4-t)=0$.\n- **Ví dụ $M_{2\\times 2}^{\\text{sym}}$:** $\\{E_{11},\\ E_{12}+E_{21},\\ E_{22}\\}$ ĐLTT và sinh mọi $\\begin{bmatrix}a&b\\\\b&d\\end{bmatrix}$ ⇒ $\\dim M_{2\\times 2}^{\\text{sym}}=3$."
         }
       ],
       "diagrams": [
@@ -60,27 +68,37 @@
           "question": "Cho ma trận $A$ được biến đổi dòng sơ cấp về bậc thang $U = \\begin{bmatrix} 1 & 2 & 0 & -3 \\\\ 0 & 0 & 1 & 4 \\\\ 0 & 0 & 0 & 0 \\end{bmatrix}$. Có kết luận được $\\{(1,0,0)^T, (0,1,0)^T\\}$ là cơ sở của $\\text{Col}(A)$ không?",
           "hint": "Phép biến đổi dòng có bảo toàn không gian cột của ma trận không?",
           "answerMarkdown": "**KHÔNG.** Hai cột chốt ở $U$ là cột $1$ và cột $3$, nên ta phải quay lại lấy **cột $1$ và cột $3$ của ma trận $A$ ban đầu** mới tạo thành cơ sở của $\\text{Col}(A)$. Ngược lại, hai hàng khác không của $U$ đúng là cơ sở của $\\text{Row}(A)$.",
-          "conceptTags": ["matrix-subspace-bases"]
+          "conceptTags": [
+            "matrix-subspace-bases"
+          ]
         }
       ]
     },
     {
       "id": "sec-4-5-dim-rank",
       "title": "4.5. Số chiều, Định lý cơ sở, Định lý Hạng - Số khuyết & Định lý ma trận khả nghịch",
-      "conceptTags": ["dimension", "basis-theorem", "rank-nullity", "invertible-matrix-theorem"],
+      "conceptTags": [
+        "dimension",
+        "basis-theorem",
+        "rank-nullity",
+        "invertible-matrix-theorem"
+      ],
       "blocks": [
         {
           "id": "b-4-5-dim-rank-nullity",
           "sourceType": "slide",
           "slidePages": "internal",
           "sourceFile": "LA_Chuong4_Khong_gian_vector_UET_(1).pdf",
-          "markdown": "### Định nghĩa 10–11 & Định lý 8–12: Số chiều, Định lý Cơ sở & Hạng - Số khuyết\n\n- **Bản chất:** Mọi cơ sở của một không gian hữu hạn chiều đều có cùng một số lượng phần tử gọi là **số chiều**, và tổng số chiều của không gian ảnh cộng không gian hạt nhân luôn đúng bằng số biến đầu vào.\n- **Công thức cốt lõi:**\n\n$$\\dim(\\{\\mathbf{0}\\}) = 0, \\quad \\dim(\\mathbb{R}^n) = n, \\quad \\dim(\\mathbb{P}_n) = n + 1, \\quad \\dim(M_{m\\times n}) = mn$$\n\n$$\\text{rank}(A) + \\text{nullity}(A) = n \\qquad (A \\text{ cỡ } m \\times n,\\ \\text{rank}(A) = \\dim\\text{Col}(A) = \\dim\\text{Row}(A),\\ \\text{nullity}(A) = \\dim\\text{Nul}(A))$$\n\n$$\\dim\\text{Ker}(T) + \\dim\\text{Im}(T) = \\dim(V) \\qquad (T: V \\to W \\text{ tuyến tính})$$\n\n- **Định lý Cơ sở (\"Đếm trước khi chứng minh\"):** Nếu biết trước $\\dim(V) = p \\ge 1$, thì bất kỳ tập hợp gồm **đúng $p$ vector** nào trong $V$:\n  - Độc lập tuyến tính $\\iff$ Là tập sinh của $V$ $\\iff$ Là **cơ sở** của $V$ *(chỉ cần kiểm tra 1 trong 2 điều kiện!)*. \n  - Tập có **nhiều hơn $p$** vector trong $V$ **chắc chắn phụ thuộc tuyến tính**; tập có **ít hơn $p$** vector **không thể sinh ra $V$**.\n- **Mở rộng Định lý Ma trận khả nghịch (cho $A$ vuông cỡ $n \\times n$):** Các cột của $A$ tạo thành cơ sở $\\mathbb{R}^n \\iff \\text{Col}(A) = \\mathbb{R}^n \\iff \\text{Nul}(A) = \\{\\mathbf{0}\\} \\iff \\text{rank}(A) = n \\iff \\text{nullity}(A) = 0$.\n- **Thuật toán giải nhanh:**\n  1. **Bài toán ma trận cỡ lớn ($6\\times 9$, $4\\times 7$):** Áp dụng ngay $\\text{rank}(A) \\le \\min(m, n)$ và $\\text{nullity}(A) = n - \\text{rank}(A)$ (ví dụ ma trận $6 \\times 9$ có hạng tối đa là $6$, nên $\\dim\\text{Nul}(A) \\ge 9 - 6 = 3$!).\n  2. **Kiểm tra tập con bằng số chiều:** Nếu $H \\le V$ và $\\dim(H) = \\dim(V) < \\infty$ ⇒ suy ra ngay $H = V$.\n  3. **Kiểm tra ánh xạ $T: V \\to W$ khi $\\dim V = \\dim W$:** $T$ đơn ánh $\\iff T$ toàn ánh $\\iff T$ song ánh.\n- **Ví dụ đặc trưng [Mức 2: Tính số chiều từ dạng tham số & Rank-Nullity]:** Cho $H = \\text{Span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_3, \\mathbf{v}_4\\}$ biết $2\\mathbf{v}_2 + \\mathbf{v}_3 = \\mathbf{0}$ và $A$ là một ma trận cỡ $5 \\times 8$ có $\\dim\\text{Nul}(A) = 3$. Tính chặn trên $\\dim(H)$, $\\text{rank}(A)$ và $\\dim\\text{Row}(A)$.\n  - Vì $\\mathbf{v}_3 = -2\\mathbf{v}_2 \\in \\text{Span}\\{\\mathbf{v}_2\\}$ nên $\\mathbf{v}_3$ dư ⇒ $H = \\text{Span}\\{\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_4\\} \\implies \\dim(H) \\le 3$ (và bằng $3$ nếu $\\mathbf{v}_1, \\mathbf{v}_2, \\mathbf{v}_4$ độc lập tuyến tính).\n  - Với ma trận $A$ cỡ $5 \\times 8$ ($n = 8$ cột): $\\text{rank}(A) = n - \\text{nullity}(A) = 8 - 3 = 5$. Vì $\\dim\\text{Row}(A) = \\text{rank}(A)$ nên $\\dim\\text{Row}(A) = 5$ và $\\text{Col}(A) = \\mathbb{R}^5$!\n- **Bẫy hay gặp:** Quên $\\dim(\\mathbb{P}_n) = n + 1$ (chẳng hạn $\\mathbb{P}_3$ có số chiều là **$4$**, không phải $3$!), và dùng $m$ thay cho $n$ trong công thức $\\text{rank}(A) + \\text{nullity}(A) = n$.\n\n<details>\n<summary>Xem chứng minh ngắn gọn Định lý số chiều của cơ sở & Định lý Grassmann</summary>\n\n- **Mọi cơ sở có cùng số phần tử:** Giả sử $\\mathcal{B}$ có $n$ phần tử và $\\mathcal{C}$ có nhiều hơn $n$ phần tử; biểu diễn $\\mathcal{C}$ qua hệ tọa độ $\\mathcal{B}$ sẽ cho một ma trận cỡ $n \\times k$ với $k > n$, luôn có nghiệm không tầm thường ⇒ $\\mathcal{C}$ phụ thuộc tuyến tính (mâu thuẫn!).\n- **Công thức giao và tổng (Grassmann):** Lấy cơ sở của $H \\cap K$ rồi mở rộng sang $H$ và $K$ ta được $\\dim(H + K) = \\dim(H) + \\dim(K) - \\dim(H \\cap K)$. $\\blacksquare$\n\n</details>"
+          "markdown": "### Định nghĩa 10–11 & Định lý 8–12: Số chiều, Định lý Cơ sở & Hạng - Số khuyết\n\n- **Số chiều chuẩn:** $\\dim\\{\\mathbf{0}\\}=0$, $\\dim\\mathbb{R}^n=n$, $\\dim\\mathbb{P}_n=n+1$, $\\dim M_{m\\times n}=mn$.\n- **Định lý Hạng - Số khuyết:**\n$$\\text{rank}(A)+\\text{nullity}(A)=n \\quad (A_{m\\times n}),\\qquad \\dim\\text{Ker}(T)+\\dim\\text{Im}(T)=\\dim V$$\n- **Định lý Cơ sở (đếm trước):** Biết $\\dim V=p$, tập đúng **$p$** vector: ĐLTT $\\iff$ sinh $V$ $\\iff$ cơ sở; **$>p$** vector chắc chắn PTTT; **$<p$** không sinh nổi $V$.\n- **Ma trận khả nghịch ($A_{n\\times n}$):** Cột là cơ sở $\\mathbb{R}^n\\iff\\text{Col}(A)=\\mathbb{R}^n\\iff\\text{Nul}(A)=\\{\\mathbf{0}\\}\\iff\\text{rank}(A)=n\\iff\\text{nullity}(A)=0$.\n- **Thuật toán giải nhanh:**\n  1. Dùng $\\text{rank}(A)\\le\\min(m,n)$ để chặn $\\text{nullity}(A)=n-\\text{rank}(A)$.\n  2. Nếu $H\\le V$ và $\\dim H=\\dim V<\\infty \\implies H=V$. Nếu $\\dim V=\\dim W$: đơn ánh $\\iff$ toàn ánh $\\iff$ song ánh.\n- **Ví dụ đặc trưng [Mức 2]:** $H=\\text{Span}\\{\\mathbf{v}_1,\\dots,\\mathbf{v}_4\\}$ với $2\\mathbf{v}_2+\\mathbf{v}_3=\\mathbf{0}$ ⇒ bỏ $\\mathbf{v}_3$ nên $\\dim H\\le 3$. Nếu $A$ cỡ $5\\times 8$ có $\\dim\\text{Nul}(A)=3$ ⇒ $\\text{rank}(A)=8-3=5=\\dim\\text{Row}(A)$ và $\\text{Col}(A)=\\mathbb{R}^5$.\n- **Bẫy hay gặp:** Quên $\\dim\\mathbb{P}_n=n+1$ ($\\dim\\mathbb{P}_3=4$); thay nhầm $n$ (số cột) bằng $m$ (số hàng) trong Rank–Nullity.\n\n<details>\n<summary>Xem chứng minh ngắn gọn</summary>\n\n- **Cùng số phần tử:** Nếu cơ sở $\\mathcal{B}$ có $n$ phần tử, mọi tập $\\mathcal{C}$ có $k>n$ phần tử cho ma trận tọa độ $n\\times k$ luôn có nghiệm không tầm thường ⇒ PTTT.\n- **Grassmann:** Mở rộng cơ sở của $H\\cap K$ sang $H$ và $K$ suy ra $\\dim(H+K)=\\dim H+\\dim K-\\dim(H\\cap K)$. $\\blacksquare$\n\n</details>"
         },
         {
           "id": "b-4-5-ref",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-mit1806-ch4", "ref-friedberg-ch4"],
-          "markdown": "### Công cụ giải nhanh: Công thức Grassmann $\\dim(H + K) = \\dim H + \\dim K - \\dim(H \\cap K)$\n\n- **Bản chất:** Liên kết chặt chẽ số chiều của không gian tổng và không gian giao, giúp tìm kích thước giao điểm của hai mặt phẳng/không gian con trong $\\mathbb{R}^n$ mà không cần giải cả hệ phức tạp.\n- **Công thức cốt lõi:**\n\n$$\\dim(H + K) = \\dim(H) + \\dim(K) - \\dim(H \\cap K), \\qquad \\dim(H \\cap K) \\ge \\dim(H) + \\dim(K) - \\dim(V)$$\n\n- **Ví dụ đặc trưng [Mức 3: Chặn dưới số chiều giao của hai không gian con]:** Trong $\\mathbb{R}^5$, cho hai không gian con $H, K$ có $\\dim(H) = 3$ và $\\dim(K) = 4$. Tìm giá trị nhỏ nhất có thể của $\\dim(H \\cap K)$.\n  - Do $H + K \\le \\mathbb{R}^5$ nên $\\dim(H + K) \\le 5$.\n  - Theo Grassmann: $\\dim(H \\cap K) = \\dim(H) + \\dim(K) - \\dim(H + K) \\ge 3 + 4 - 5 = 2$. Vậy $H \\cap K$ phải có số chiều **ít nhất bằng $2$**.\n- **Bẫy hay gặp:** Tưởng $\\dim(H \\cup K)$ tuân theo công thức Grassmann — hợp $H \\cup K$ không phải không gian vector nên **không có khái niệm số chiều**, công thức chỉ áp dụng cho tổng **$H + K$**."
+          "referenceIds": [
+            "ref-mit1806-ch4",
+            "ref-friedberg-ch4"
+          ],
+          "markdown": "### Tham khảo nhanh: Công thức Grassmann\n\n- **Công thức:** $\\dim(H+K)=\\dim H+\\dim K-\\dim(H\\cap K) \\implies \\dim(H\\cap K)\\ge\\dim H+\\dim K-\\dim V$.\n- **Ví dụ:** Trong $\\mathbb{R}^5$, $\\dim H=3,\\ \\dim K=4 \\implies \\dim(H+K)\\le 5 \\implies \\dim(H\\cap K)\\ge 3+4-5=2$.\n- **Bẫy:** Không có $\\dim(H\\cup K)$ vì $H\\cup K$ không phải không gian vector."
         }
       ],
       "diagrams": [
@@ -114,14 +132,21 @@
           "question": "Một ma trận $A$ cỡ $4 \\times 7$ có tối đa bao nhiêu cột chốt, và $\\dim\\text{Nul}(A)$ ít nhất bằng bao nhiêu?",
           "hint": "Số cột chốt tối đa không vượt quá số hàng $m = 4$.",
           "answerMarkdown": "- Số cột chốt tối đa: $\\text{rank}(A) \\le \\min(4, 7) = 4$.\n- Do $\\dim\\text{Nul}(A) = 7 - \\text{rank}(A)$, nên $\\dim\\text{Nul}(A) \\ge 7 - 4 = 3$ (hệ $A\\mathbf{x} = \\mathbf{0}$ luôn có vô số nghiệm!).",
-          "conceptTags": ["rank-nullity", "dimension"]
+          "conceptTags": [
+            "rank-nullity",
+            "dimension"
+          ]
         }
       ]
     }
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Cơ sở, Số chiều & Định lý Hạng - Số khuyết",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Cơ sở $\\text{Col}(A)$ vs. $\\text{Row}(A)$**",

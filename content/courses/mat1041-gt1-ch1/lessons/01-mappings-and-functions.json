@@ -26,7 +26,7 @@
           "id": "b11-def-mapping",
           "type": "definition",
           "title": "Định nghĩa Ánh xạ, Ảnh, Nghịch ảnh và Tích Descartes",
-          "markdown": "- **Ánh xạ:** Quy tắc $f : X \\to Y$ gán **mỗi** phần tử $x \\in X$ với **đúng một** phần tử $f(x) \\in Y$ (ký hiệu $x \\mapsto f(x)$).\n  + $X$ là **tập nguồn**, $Y$ là **tập đích**, $f(x)$ là **ảnh** của $x$ qua $f$.\n  + Hai đầu vào khác nhau được phép có chung một ảnh, nhưng một đầu vào **không** được sinh hai ảnh.\n- **Ảnh và nghịch ảnh của tập hợp** (với $A \\subseteq X$, $B \\subseteq Y$):\n\n$$f(A) = \\{f(x) : x \\in A\\}, \\qquad f^{-1}(B) = \\{x \\in X : f(x) \\in B\\}$$\n\n- **Đồ thị ánh xạ:** Tập con của tích Descartes $X \\times Y = \\{(x, y) : x \\in X,\\, y \\in Y\\}$ xác định bởi:\n\n$$\\Gamma_f = \\{(x, f(x)) : x \\in X\\} \\subseteq X \\times Y$$\n\n- **Bản chất trực quan:** Ảnh đi **xuôi** từ nguồn sang đích; nghịch ảnh đi **ngược** gom mọi đầu vào rơi vào $B$ mà **không đòi hỏi** $f$ có hàm ngược.",
+          "markdown": "- **Ánh xạ** $f: X \\to Y$: gán mỗi $x \\in X$ với **đúng một** $f(x) \\in Y$ ($X$: nguồn, $Y$: đích; hai đầu vào chung ảnh hợp lệ, một đầu vào hai ảnh thì không).\n- **Ảnh & nghịch ảnh** ($A \\subseteq X, B \\subseteq Y$):\n\n$$f(A) = \\{f(x): x \\in A\\}, \\qquad f^{-1}(B) = \\{x \\in X: f(x) \\in B\\}$$\n\n- **Đồ thị:** $\\Gamma_f = \\{(x, f(x)) : x \\in X\\} \\subseteq X \\times Y$.\n- Ảnh đi xuôi; nghịch ảnh gom mọi $x$ rơi vào $B$, **không cần** $f$ có hàm ngược.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -34,7 +34,7 @@
           "id": "b11-algo-image-preimage",
           "type": "algorithm",
           "title": "Thuật toán tìm ảnh f(A) và nghịch ảnh f⁻¹(B)",
-          "markdown": "1. **Kiểm tra tính ánh xạ:** Xác nhận với mọi $x \\in X$ quy tắc chỉ trả về duy nhất một giá trị thuộc $Y$.\n2. **Tìm ảnh $f(A)$:** Cho $x$ chạy khắp tập $A$, xác định toàn bộ giá trị $y = f(x)$ đạt được (nếu $f$ đơn điệu liên tục trên đoạn $[a, b]$ thì chỉ cần lấy hai đầu mút).\n3. **Tìm nghịch ảnh $f^{-1}(B)$:** Giải điều kiện $f(x) \\in B$ kết hợp điều kiện $x \\in X$; hợp tất cả các nhánh nghiệm thu được.",
+          "markdown": "1. **Kiểm tra ánh xạ:** mỗi $x \\in X$ → đúng 1 giá trị thuộc $Y$.\n2. **Tìm $f(A)$:** quét $x \\in A$ (nếu $f$ đơn điệu liên tục trên $[a,b]$ → lấy 2 đầu mút).\n3. **Tìm $f^{-1}(B)$:** giải $f(x) \\in B$ với $x \\in X$ → hợp mọi nhánh nghiệm.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -42,7 +42,7 @@
           "id": "b11-ex-image-preimage",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Nền tảng về ảnh và nghịch ảnh của tập hợp\n\nCho ánh xạ $f : \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Hãy tìm:\n(a) Ảnh $f(A)$ với $A = [1, 2]$.\n(b) Nghịch ảnh $f^{-1}(B)$ với $B = [4, 9]$.\n\n💡 **Gợi ý hướng đi:** Với ảnh, quét $x \\in [1, 2]$; với nghịch ảnh, giải bất đẳng thức kép $4 \\le x^2 \\le 9$ trên toàn bộ tập nguồn $\\mathbb{R}$.\n\n📝 **Lời giải chi tiết:**\n- **(a) Ảnh $f(A)$:** Trên $[1, 2]$, hàm $f(x) = x^2$ tăng nghiêm ngặt nên:\n\n$$f([1, 2]) = [f(1),\\, f(2)] = [1,\\, 4]$$\n\n- **(b) Nghịch ảnh $f^{-1}(B)$:** Tìm mọi $x \\in \\mathbb{R}$ sao cho $f(x) \\in [4, 9]$:\n\n$$4 \\le x^2 \\le 9 \\iff 2 \\le |x| \\le 3 \\iff x \\in [-3, -2] \\cup [2, 3]$$\n\n- Vậy $f^{-1}([4, 9]) = [-3, -2] \\cup [2, 3]$ dù $f(x) = x^2$ không có hàm ngược trên $\\mathbb{R}$.",
+          "markdown": "Cho $f: \\mathbb{R} \\to \\mathbb{R}$, $f(x) = x^2$. Tìm (a) $f([1,2])$, (b) $f^{-1}([4,9])$.\n\n📝 **Lời giải:**\n- **(a)** Trên $[1,2]$, $x^2$ tăng ngặt ⇒ $f([1,2]) = [f(1), f(2)] = [1,4]$.\n- **(b)** Giải trên $\\mathbb{R}$:\n\n$$4 \\le x^2 \\le 9 \\iff 2 \\le |x| \\le 3 \\iff x \\in [-3,-2] \\cup [2,3]$$\n\n- Vậy $f^{-1}([4,9]) = [-3,-2] \\cup [2,3]$ dù $f$ không có hàm ngược.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -50,7 +50,7 @@
           "id": "b11-pitfall-preimage",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Nhầm ký hiệu nghịch ảnh $f^{-1}(B)$ với hàm ngược:** Nghịch ảnh luôn tồn tại với **mọi** ánh xạ (kể cả $f(x) = x^2$ hay hàm hằng); khi gặp $4 \\le x^2 \\le 9$ đừng bỏ quên nhánh âm $[-3, -2]$.\n- **Nhầm hai chiều mũi tên:** Một đầu vào $x = 2$ bắn tới cả $a$ lẫn $b$ **không phải ánh xạ**; ngược lại hai đầu vào $1, 2$ cùng bắn tới $a$ vẫn là ánh xạ hợp lệ.",
+          "markdown": "- **Nhầm $f^{-1}(B)$ với hàm ngược:** nghịch ảnh luôn tồn tại với mọi ánh xạ → gặp $4 \\le x^2 \\le 9$ đừng mất nhánh âm $[-3,-2]$.\n- **Nhầm chiều mũi tên:** $x=2 \\to \\{a,b\\}$ không là ánh xạ; $\\{1,2\\} \\to a$ vẫn hợp lệ.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -142,7 +142,7 @@
           "id": "b11-def-types",
           "type": "definition",
           "title": "Định nghĩa Đơn ánh, Toàn ánh và Song ánh",
-          "markdown": "- Cho ánh xạ $f : X \\to Y$:\n  + **Đơn ánh (injective):** $f(x_1) = f(x_2) \\implies x_1 = x_2$ với mọi $x_1, x_2 \\in X$ (phương trình $f(x) = y$ có **tối đa 1** nghiệm).\n  + **Toàn ánh (surjective):** $f(X) = Y$ (phương trình $f(x) = y$ có **ít nhất 1** nghiệm với mọi $y \\in Y$).\n  + **Song ánh (bijective):** Vừa đơn ánh vừa toàn ánh (mỗi $y \\in Y$ có **đúng 1** nghịch ảnh trong $X$).\n- **Định lý tồn tại ánh xạ ngược:** Nếu $f : X \\to Y$ song ánh thì tồn tại duy nhất $f^{-1} : Y \\to X$ thỏa:\n\n$$y = f(x) \\iff x = f^{-1}(y), \\qquad f^{-1} \\circ f = \\operatorname{id}_X, \\qquad f \\circ f^{-1} = \\operatorname{id}_Y$$\n\n- **Lưu ý cốt lõi:** Cùng một công thức (ví dụ $f(x) = x^2$), **đổi tập nguồn hoặc tập đích sẽ làm đổi hẳn** tính đơn ánh và toàn ánh.",
+          "markdown": "Cho $f: X \\to Y$:\n- **Đơn ánh:** $f(x_1) = f(x_2) \\implies x_1 = x_2$ ($f(x)=y$ có ≤ 1 nghiệm).\n- **Toàn ánh:** $f(X) = Y$ ($f(x)=y$ có ≥ 1 nghiệm với mọi $y \\in Y$).\n- **Song ánh:** vừa đơn ánh vừa toàn ánh (mỗi $y \\in Y$ có **đúng 1** nghịch ảnh).\n- **Ánh xạ ngược** (khi song ánh): duy nhất $f^{-1}: Y \\to X$ thỏa:\n\n$$y = f(x) \\iff x = f^{-1}(y), \\quad f^{-1}\\circ f = \\operatorname{id}_X, \\quad f\\circ f^{-1} = \\operatorname{id}_Y$$\n\n- Đổi $X$ hoặc $Y$ có thể làm đổi hẳn tính đơn ánh/toàn ánh.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -150,7 +150,7 @@
           "id": "b11-algo-classify",
           "type": "algorithm",
           "title": "Thuật toán xét đơn ánh, toàn ánh và song ánh",
-          "markdown": "1. **Xét đơn ánh:** Giả sử $f(x_1) = f(x_2)$ với $x_1, x_2 \\in X$; biến đổi xem có bắt buộc suy ra $x_1 = x_2$ không (hoặc tìm một phản ví dụ $x_1 \\ne x_2$ có cùng ảnh).\n2. **Xét toàn ánh:** Lấy $y \\in Y$ bất kỳ, giải phương trình $f(x) = y$ theo ẩn $x$; kiểm tra nghiệm có luôn tồn tại và nằm trong $X$ với **mọi** $y \\in Y$ hay không.\n3. **Kết luận song ánh và ánh xạ ngược:** Chỉ khi đạt cả hai bước trên mới kết luận song ánh, rồi rút trực tiếp biểu thức $x = f^{-1}(y)$.",
+          "markdown": "1. **Đơn ánh:** giả sử $f(x_1)=f(x_2)$ → rút $x_1=x_2$ (hoặc nêu phản ví dụ $x_1 \\ne x_2$ cùng ảnh).\n2. **Toàn ánh:** giải $f(x)=y$ với $y \\in Y$ bất kỳ → kiểm tra nghiệm luôn thuộc $X$.\n3. **Song ánh:** đạt cả 2 → rút $x = f^{-1}(y)$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -158,7 +158,7 @@
           "id": "b11-ex-square-domains",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng phân biệt vai trò của tập nguồn và tập đích\n\nCùng công thức $f(x) = x^2$, hãy xét tính đơn ánh, toàn ánh và song ánh của ba ánh xạ sau:\n(a) $f_1 : \\mathbb{R} \\to \\mathbb{R}$.\n(b) $f_2 : \\mathbb{R} \\to [0, +\\infty)$.\n(c) $f_3 : [0, +\\infty) \\to [0, +\\infty)$.\n\n💡 **Gợi ý hướng đi:** Kiểm tra phản ví dụ $x_1 = -2, x_2 = 2$ cho tính đơn ánh, và kiểm tra phương trình $x^2 = -1$ cho tính toàn ánh.\n\n📝 **Lời giải chi tiết:**\n- **(a) $f_1 : \\mathbb{R} \\to \\mathbb{R}$:** Không đơn ánh (vì $f_1(-2) = f_1(2) = 4$), không toàn ánh (vì $-1 \\in \\mathbb{R}$ vô nghiệm $x^2 = -1$) $\\implies$ **không song ánh**.\n- **(b) $f_2 : \\mathbb{R} \\to [0, +\\infty)$:** Không đơn ánh (vẫn có $f_2(-2) = f_2(2)$); nhưng **toàn ánh** vì với mọi $y \\ge 0$ luôn tồn tại $x = \\sqrt{y} \\in \\mathbb{R}$ để $x^2 = y$.\n- **(c) $f_3 : [0, +\\infty) \\to [0, +\\infty)$:** **Đơn ánh** (trên $[0,+\\infty)$, $x_1^2 = x_2^2 \\implies x_1 = x_2$) và **toàn ánh** ($x = \\sqrt{y} \\ge 0$) $\\implies$ **song ánh**, có ánh xạ ngược $f_3^{-1}(y) = \\sqrt{y}$.",
+          "markdown": "Xét đơn ánh, toàn ánh, song ánh của $f(x)=x^2$ trên: (a) $\\mathbb{R}\\to\\mathbb{R}$, (b) $\\mathbb{R}\\to[0,+\\infty)$, (c) $[0,+\\infty)\\to[0,+\\infty)$.\n\n📝 **Lời giải:**\n- **(a)** Không đơn ánh ($f(-2)=f(2)=4$), không toàn ánh ($x^2=-1$ vô nghiệm) ⇒ **không song ánh**.\n- **(b)** Không đơn ánh ($f(-2)=f(2)$); **toàn ánh** (mọi $y\\ge 0$ có $x=\\sqrt{y}\\in\\mathbb{R}$) ⇒ không song ánh.\n- **(c)** Đơn ánh ($x_1,x_2\\ge 0,\\ x_1^2=x_2^2 \\implies x_1=x_2$) & toàn ánh ($x=\\sqrt{y}\\ge 0$) ⇒ **song ánh**, $f_3^{-1}(y)=\\sqrt{y}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -166,7 +166,7 @@
           "id": "b11-pitfall-codomain",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Chỉ nhìn công thức mà bỏ quên tập nguồn/đích:** Kết luận \"hàm $x^2$ không bao giờ có hàm ngược\" là sai — khi thu hẹp thành $[0, +\\infty) \\to [0, +\\infty)$ nó là song ánh hoàn hảo.\n- **Đánh đồng tập đích $Y$ với tập giá trị $f(X)$:** Toàn ánh chỉ xảy ra khi $f(X)$ lấp đầy 100% tập đích $Y$, không được bỏ sót dù chỉ 1 phần tử.",
+          "markdown": "- **Bỏ quên $X, Y$:** nói \"$x^2$ không có hàm ngược\" là sai — thu hẹp $[0,+\\infty)\\to[0,+\\infty)$ nó song ánh.\n- **Nhầm tập đích $Y$ với tập giá trị $f(X)$:** toàn ánh đòi hỏi $f(X) = Y$ (không dư phần tử nào).",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -256,7 +256,7 @@
           "id": "b11-def-comp",
           "type": "definition",
           "title": "Định nghĩa Phép toán và Phép hợp hai hàm số",
-          "markdown": "- Trên miền giao chung $D_f \\cap D_g$:\n\n$$(f \\pm g)(x) = f(x) \\pm g(x), \\qquad (fg)(x) = f(x)g(x), \\qquad \\left(\\frac{f}{g}\\right)(x) = \\frac{f(x)}{g(x)} \\; (g(x) \\ne 0)$$\n\n- **Hàm hợp:** Với $f : X \\to Y$ và $g : Y \\to Z$, hàm hợp $g \\circ f : X \\to Z$ (đọc: thực hiện $f$ trước, rồi đến $g$) được định nghĩa:\n\n$$(g \\circ f)(x) = g(f(x)), \\qquad D_{g \\circ f} = \\{x \\in D_f : f(x) \\in D_g\\}$$\n\n- **Tính chất quan trọng:** Phép hợp **không giao hoán** — nói chung $g \\circ f \\ne f \\circ g$.",
+          "markdown": "- Trên $D_f \\cap D_g$: $(f\\pm g)(x)=f(x)\\pm g(x)$, $(fg)(x)=f(x)g(x)$, $(f/g)(x)=f(x)/g(x)$ ($g(x)\\ne 0$).\n- **Hàm hợp** ($f$ trước, $g$ sau):\n\n$$(g\\circ f)(x) = g(f(x)), \\qquad D_{g\\circ f} = \\{x \\in D_f : f(x) \\in D_g\\}$$\n\n- Phép hợp **không giao hoán**: nói chung $g\\circ f \\ne f\\circ g$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -264,7 +264,7 @@
           "id": "b11-algo-comp",
           "type": "algorithm",
           "title": "Thuật toán tính hàm hợp và miền xác định D(g ∘ f)",
-          "markdown": "1. **Xác định thứ tự tác động:** Với $(g \\circ f)(x) = g(f(x))$, hàm **trong** là $f$ (chạy trước), hàm **ngoài** là $g$ (chạy sau).\n2. **Thay công thức:** Đem toàn bộ biểu thức $f(x)$ thay vào vị trí biến của $g$, sau đó rút gọn.\n3. **Chốt miền xác định:** Giao hai điều kiện $x \\in D_f$ **và** $f(x) \\in D_g$ (tuyệt đối không chỉ nhìn công thức sau khi đã rút gọn!).",
+          "markdown": "1. **Thứ tự:** $(g\\circ f)(x)=g(f(x))$ → hàm trong $f$ trước, hàm ngoài $g$ sau.\n2. **Thay & rút gọn:** thế $f(x)$ vào biến của $g$.\n3. **Chốt miền:** giao $x\\in D_f$ và $f(x)\\in D_g$ **trước** khi rút gọn.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -272,7 +272,7 @@
           "id": "b11-ex-comp",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng tính cả công thức lẫn miền xác định hàm hợp\n\nCho $f(x) = \\sqrt{x}$ và $g(x) = \\sqrt{2 - x}$. Tìm công thức và miền xác định của $f \\circ g$ và $g \\circ f$.\n\n💡 **Gợi ý hướng đi:** Giữ nguyên điều kiện của hàm trong $x \\in D_{\\text{trong}}$, rồi đặt biểu thức hàm trong vào điều kiện của hàm ngoài.\n\n📝 **Lời giải chi tiết:**\n- Ta có $D_f = [0, +\\infty)$ và $D_g = (-\\infty, 2]$.\n- **Với $(f \\circ g)(x) = f(g(x)) = \\sqrt{\\sqrt{2 - x}} = (2 - x)^{1/4}$:**\n  + Điều kiện: $2 - x \\ge 0$ và $\\sqrt{2 - x} \\ge 0$ (luôn đúng khi $x \\le 2$) $\\implies D_{f \\circ g} = (-\\infty, 2]$.\n- **Với $(g \\circ f)(x) = g(f(x)) = \\sqrt{2 - \\sqrt{x}}$:**\n  + Điều kiện: $x \\ge 0$ và $2 - \\sqrt{x} \\ge 0 \\iff \\sqrt{x} \\le 2 \\iff x \\le 4 \\implies D_{g \\circ f} = [0, 4]$.",
+          "markdown": "Cho $f(x)=\\sqrt{x}$, $g(x)=\\sqrt{2-x}$. Tìm công thức và miền của $f\\circ g$, $g\\circ f$.\n\n📝 **Lời giải:** Ta có $D_f=[0,+\\infty)$, $D_g=(-\\infty,2]$.\n- $(f\\circ g)(x) = \\sqrt{\\sqrt{2-x}} = (2-x)^{1/4}$; điều kiện $2-x\\ge 0$ và $\\sqrt{2-x}\\ge 0$ ⇒ $D_{f\\circ g}=(-\\infty,2]$.\n- $(g\\circ f)(x) = \\sqrt{2-\\sqrt{x}}$; điều kiện $x\\ge 0$ và $2-\\sqrt{x}\\ge 0 \\iff x\\le 4$ ⇒ $D_{g\\circ f}=[0,4]$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -280,7 +280,7 @@
           "id": "b11-pitfall-comp",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Đổi ngược thứ tự hàm hợp:** Viết $(f \\circ g)(x) = g(f(x))$ là sai; luôn đọc từ **phải sang trái** (hàm đứng sát $x$ chạy trước).\n- **Rút gọn trước khi tìm miền:** Ví dụ $f(x) = \\sqrt{x}$, $g(x) = x^2$ thì $(g \\circ f)(x) = (\\sqrt{x})^2 = x$ nhưng miền xác định vẫn chỉ là $[0, +\\infty)$, **không** phải $\\mathbb{R}$.",
+          "markdown": "- **Ngược thứ tự:** $(f\\circ g)(x) \\ne g(f(x))$; luôn đọc phải → trái.\n- **Rút gọn trước khi tìm miền:** với $f=\\sqrt{x}, g=x^2$, $(g\\circ f)(x)=x$ nhưng $D=[0,+\\infty)$ (không phải $\\mathbb{R}$).",
           "sourceType": "slide",
           "slidePages": "internal"
         }

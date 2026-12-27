@@ -37,7 +37,7 @@ function renderStructuredSolutionHtml(rawSol) {
       (step, idx) => `
         <li class="ex-sol-step">
           <div class="ex-sol-step-head">
-            <span class="ex-sol-step-badge">Bước ${idx + 1}</span>
+            <span class="ex-sol-step-num">Bước ${idx + 1}.</span>
             ${step.stepTitle ? `<span class="ex-sol-step-title">${renderInlineMarkdown(step.stepTitle)}</span>` : ""}
           </div>
           <div class="ex-sol-step-body md-body">${renderMarkdownHtml(step.content)}</div>
@@ -126,7 +126,7 @@ export async function renderExercisesView(
             <div>
               <a class="subject-back-link" href="#/">${icon("arrowLeft")} Trang chủ</a>
               <h1 class="ex-hero-title">${icon("checkSquare")} Kho Bài tập theo Môn &amp; Chương</h1>
-              <p class="ex-hero-sub">Tách riêng bài tập từ PDF bài tập theo từng môn và từng chương. Bấm vào môn hoặc chương bên dưới để làm bài, đối chiếu lời giải chi tiết từng bước và đáp số.</p>
+              <p class="ex-hero-sub">Bài tập tách riêng theo môn và chương, kèm lời giải chi tiết từng bước và đáp số.</p>
             </div>
             <div class="ex-hero-stat">
               <span class="ex-stat-big">${totalEx > 0 ? `${doneEx}/${totalEx} bài (${pctEx}%)` : "Kho đang trống"}</span>
@@ -551,13 +551,9 @@ export async function renderExercisesView(
                 <span class="tag ${dMeta.cls}">${escapeHtml(dMeta.label)}</span>
                 ${
                   ex.isCompleted
-                    ? `<span class="tag tag-success">${icon("checkCircle")} Đã hoàn thành</span>`
+                    ? `<span class="tag tag-success">${icon("checkCircle")} Hoàn thành</span>`
                     : ""
                 }
-                ${(ex.conceptTags || [])
-                  .slice(0, 3)
-                  .map((t) => `<span class="tag mono">#${escapeHtml(t)}</span>`)
-                  .join("")}
               </div>
               <div class="ex-card-top-actions">
                 <button type="button"
@@ -578,7 +574,7 @@ export async function renderExercisesView(
               </div>
             </div>
 
-            <h3 class="ex-card-title">${escapeHtml(ex.title)}</h3>
+            <h3 class="ex-card-title">${renderInlineMarkdown(ex.title)}</h3>
             <div class="ex-card-collapsible">
               ${bodyHtml}
 

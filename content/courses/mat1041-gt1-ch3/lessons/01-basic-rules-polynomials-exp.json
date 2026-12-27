@@ -24,7 +24,7 @@
           "id": "b1-def-diff-alg",
           "type": "definition",
           "title": "Định nghĩa Đạo hàm, Khả vi và Bộ quy tắc Đại số",
-          "markdown": "- **Đạo hàm tại $x$:** $f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$; hàm **khả vi** tại $c$ khi và chỉ khi đạo hàm trái $f'_-(c) = \\lim_{x \\to c^-} \\frac{f(x)-f(c)}{x-c}$ và đạo hàm phải $f'_+(c) = \\lim_{x \\to c^+} \\frac{f(x)-f(c)}{x-c}$ cùng tồn tại hữu hạn và **bằng nhau**.\n- **Định lý Khả vi kéo theo Liên tục:** Nếu $f$ khả vi tại $a$ thì $f$ liên tục tại $a$ (mệnh đề đảo KHÔNG đúng, ví dụ $y = |x|$ liên tục nhưng gãy góc tại $0$).\n- **Quy tắc Tổng, Hằng số, Tích và Thương:**\n  + $(cf)' = cf'$, $\\quad (f \\pm g)' = f' \\pm g'$, $\\quad (c)' = 0$\n  + $(fg)' = f'g + fg'$\n  + $\\left(\\frac{f}{g}\\right)' = \\frac{gf' - fg'}{g^2} \\quad (g \\ne 0)$\n\n<details><summary>Xem chứng minh Quy tắc Tích và Quy tắc Thương bằng định nghĩa</summary>\n\n1. **Quy tắc Tích:** Thêm bớt $f(x+h)g(x)$ ở tử số:\n\n$$\\frac{f(x+h)g(x+h) - f(x)g(x)}{h} = f(x+h)\\frac{g(x+h)-g(x)}{h} + g(x)\\frac{f(x+h)-f(x)}{h} \\xrightarrow{h \\to 0} f(x)g'(x) + g(x)f'(x)$$\n\n2. **Quy tắc Thương:** Trước hết $\\left(\\frac{1}{g}\\right)' = \\lim_{h\\to 0} \\frac{g(x) - g(x+h)}{h\\,g(x+h)g(x)} = -\\frac{g'(x)}{g(x)^2}$. Sau đó dùng quy tắc tích cho $f \\cdot \\frac{1}{g}$ thu được $\\frac{f'}{g} - \\frac{fg'}{g^2} = \\frac{gf' - fg'}{g^2}$.\n\n</details>",
+          "markdown": "- **Đạo hàm & khả vi:** $f'(x) = \\lim_{h \\to 0}\\frac{f(x+h)-f(x)}{h}$; $f$ **khả vi** tại $c$ ⇔ $f'_-(c)$ và $f'_+(c)$ cùng tồn tại hữu hạn và bằng nhau.\n- **Khả vi ⇒ liên tục** (đảo sai, ví dụ $|x|$ tại $0$).\n- **Quy tắc đại số:** $(c)' = 0$, $(cf)' = cf'$, $(f \\pm g)' = f' \\pm g'$,\n\n$$(fg)' = f'g + fg', \\qquad \\left(\\frac{f}{g}\\right)' = \\frac{gf' - fg'}{g^2} \\quad (g \\ne 0)$$\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. **Tích:** thêm bớt $f(x+h)g(x)$ ở tử:\n\n$$\\frac{f(x+h)g(x+h)-f(x)g(x)}{h} = f(x+h)\\frac{g(x+h)-g(x)}{h} + g(x)\\frac{f(x+h)-f(x)}{h} \\xrightarrow{h \\to 0} fg' + gf'$$\n\n2. **Thương:** $\\left(\\frac{1}{g}\\right)' = \\lim_{h \\to 0}\\frac{g(x)-g(x+h)}{h\\,g(x+h)g(x)} = -\\frac{g'}{g^2}$; áp dụng quy tắc tích cho $f\\cdot\\frac{1}{g}$ cho $\\frac{gf'-fg'}{g^2}$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b1-algo-diff-alg",
           "type": "algorithm",
           "title": "Thuật toán xử lý hàm phân mảnh và biểu thức tích thương",
-          "markdown": "1. **Với hàm từng mảnh tại điểm nối $x = c$:** Bước 1 kiểm tra tính **liên tục** $\\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x) = f(c)$ (nếu gián đoạn thì kết luận ngay không khả vi); Bước 2 tính $f'_-(c)$ và $f'_+(c)$ bằng định nghĩa giới hạn sai phân rồi đối chiếu.\n2. **Với tích / thương đơn giản:** Ưu tiên **rút gọn hoặc khai triển đại số** trước (ví dụ nhân $\\sqrt[3]{t}(a-bt)$ thành $a t^{1/3} - b t^{4/3}$) để chuyển về tổng lũy thừa gọn nhẹ.\n3. **Với thương bắt buộc:** Ghi rõ mẫu bình phương $g^2$ và tử số theo thứ tự $(g \\cdot f' - f \\cdot g')$.",
+          "markdown": "1. **Hàm từng mảnh tại $x = c$:** kiểm tra **liên tục** trước ($L_- = L_+ = f(c)$), rồi mới tính và so $f'_-(c), f'_+(c)$.\n2. **Tích/thương đơn giản:** khai triển hoặc rút gọn về tổng lũy thừa trước khi đạo hàm.\n3. **Thương bắt buộc:** giữ đúng mẫu $g^2$ và thứ tự tử $(gf' - fg')$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-diff-alg",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Tìm tham số để hàm từng mảnh khả vi khắp nơi\n\nTìm $m$ và $b$ để hàm số $f(x) = \\begin{cases} x^2 & \\text{nếu } x \\le 2 \\\\ mx + b & \\text{nếu } x > 2 \\end{cases}$ khả vi trên toàn trục số $\\mathbb{R}$.\n\n💡 **Gợi ý hướng đi:** Cần hai phương trình: (1) liên tục tại $x = 2$ (hai giới hạn trái/phải bằng nhau) và (2) đạo hàm trái bằng đạo hàm phải tại $x = 2$.\n\n📝 **Lời giải chi tiết:**\n- Trên $(-\\infty, 2)$ và $(2, +\\infty)$ hàm là đa thức nên luôn khả vi. Xét tại điểm chuyển nhánh $x = 2$:\n- **Điều kiện cần (liên tục tại $x = 2$):**\n\n$$\\lim_{x \\to 2^-} x^2 = 4, \\qquad \\lim_{x \\to 2^+} (mx + b) = 2m + b \\implies 2m + b = 4$$\n\n- **Điều kiện đạo hàm hai phía bằng nhau tại $x = 2$:**\n  + Đạo hàm trái: $f'_-(2) = (x^2)'|_{x=2} = 2(2) = 4$.\n  + Vì đã liên tục nên $f(2) = 4 = 2m + b$, do đó đạo hàm phải:\n\n$$f'_+(2) = \\lim_{x \\to 2^+} \\frac{(mx + b) - (2m + b)}{x - 2} = m$$\n\n- Cho $f'_-(2) = f'_+(2) \\Rightarrow m = 4$. Thay vào $2(4) + b = 4 \\Rightarrow b = -4$.",
+          "markdown": "Tìm $m, b$ để $f(x) = \\begin{cases} x^2 & x \\le 2 \\\\ mx+b & x > 2 \\end{cases}$ khả vi trên $\\mathbb{R}$.\n\n📝 **Lời giải:** Các khoảng mở $(-\\infty,2), (2,+\\infty)$ đã khả vi. Xét tại $x=2$:\n- **Liên tục:** $\\lim_{x \\to 2^-} x^2 = 4$ và $\\lim_{x \\to 2^+}(mx+b) = 2m+b$ ⇒ $2m + b = 4$.\n- **Đạo hàm hai phía:** $f'_-(2) = (x^2)'|_{x=2} = 4$; do $f(2) = 2m+b$, có $f'_+(2) = \\lim_{x \\to 2^+}\\frac{(mx+b)-(2m+b)}{x-2} = m$.\n- Cho $f'_-(2) = f'_+(2)$ ⇒ $m = 4$; thế lại được $b = -4$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b1-pitfall-diff-alg",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên kiểm tra liên tục cho hàm từng mảnh:** Chỉ cho $f'_{\\text{trái}}(c) = f'_{\\text{phải}}(c)$ (lấy đạo hàm hai biểu thức rồi thay $c$) mà quên cho hai nhánh khớp giá trị tại $c$ sẽ ra hàm bị nhảy bậc có cùng hệ số góc hai bên — hoàn toàn **không** khả vi!\n- **Tách sai quy tắc tích/thương:** Viết $(fg)' = f'g'$ hoặc đảo dấu tử quy tắc thương thành $(fg' - gf')/g^2$.",
+          "markdown": "- **Quên liên tục ở hàm từng mảnh:** chỉ cho $f'_- = f'_+$ có thể tạo hàm nhảy bậc cùng độ dốc — vẫn không khả vi.\n- **Sai quy tắc tích/thương:** tránh viết $(fg)' = f'g'$ hoặc đảo dấu thành $(fg' - gf')/g^2$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -128,7 +128,7 @@
           "id": "b2-def-pow-exp",
           "type": "theorem",
           "title": "Quy tắc Lũy thừa, Đạo hàm e^x và Pháp tuyến",
-          "markdown": "- **Quy tắc Lũy thừa:** Với $n \\in \\mathbb{R}$ ($x > 0$, hoặc mọi $x \\in \\mathbb{R}$ khi $n$ nguyên dương):\n\n$$\\frac{d}{dx}(x^n) = n x^{n-1}$$\n\n- **Đạo hàm Hàm mũ tự nhiên & Đặc trưng duy nhất:**\n\n$$\\frac{d}{dx}(e^x) = e^x \\qquad \\text{và} \\qquad f'(x) = f(x) \\text{ trên } \\mathbb{R} \\iff f(x) = Ce^x$$\n\n- **Phương trình Tiếp tuyến và Pháp tuyến tại $P(a, f(a))$:**\n  + Hệ số góc tiếp tuyến $m_T = f'(a)$ $\\implies$ tiếp tuyến: $y - f(a) = m_T(x - a)$.\n  + Pháp tuyến đi qua $P$ và **vuông góc** tiếp tuyến: nếu $m_T \\ne 0$ thì $m_N = -\\frac{1}{m_T}$ $\\implies$ pháp tuyến: $y - f(a) = -\\frac{1}{m_T}(x - a)$.\n\n<details><summary>Xem chứng minh Quy tắc Lũy thừa nguyên dương và hàm mũ e^x</summary>\n\n- **Với $n \\in \\mathbb{Z}^+$:** Khai triển hằng đẳng thức hiệu lũy thừa:\n\n$$\\frac{(x+h)^n - x^n}{h} = \\sum_{j=0}^{n-1} (x+h)^{n-1-j}x^j \\xrightarrow{h \\to 0} n x^{n-1}$$\n\n- **Với $e^x$:** Dùng $e = \\lim_{h \\to 0} (1+h)^{1/h} \\iff \\lim_{h \\to 0} \\frac{e^h - 1}{h} = 1$, ta có $\\frac{e^{x+h} - e^x}{h} = e^x \\cdot \\frac{e^h - 1}{h} \\xrightarrow{h \\to 0} e^x$.\n\n</details>",
+          "markdown": "- **Lũy thừa** ($n \\in \\mathbb{R}$, $x > 0$; hoặc $x \\in \\mathbb{R}$ nếu $n \\in \\mathbb{Z}^+$): $\\frac{d}{dx}(x^n) = nx^{n-1}$.\n- **Hàm mũ tự nhiên:** $\\frac{d}{dx}(e^x) = e^x$ (và $f'(x) = f(x)$ trên $\\mathbb{R} \\iff f(x) = Ce^x$).\n- **Tiếp tuyến & pháp tuyến tại $(a, f(a))$:** $m_T = f'(a)$ ⇒ tiếp tuyến $y - f(a) = m_T(x - a)$; nếu $m_T \\ne 0$, pháp tuyến có $m_N = -1/m_T$.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n- **$n \\in \\mathbb{Z}^+$:** $\\frac{(x+h)^n-x^n}{h} = \\sum_{j=0}^{n-1}(x+h)^{n-1-j}x^j \\xrightarrow{h \\to 0} nx^{n-1}$.\n- **$e^x$:** từ $\\lim_{h \\to 0}\\frac{e^h-1}{h} = 1$, có $\\frac{e^{x+h}-e^x}{h} = e^x\\cdot\\frac{e^h-1}{h} \\xrightarrow{h \\to 0} e^x$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b2-algo-tan",
           "type": "algorithm",
           "title": "Thuật toán viết tiếp tuyến và pháp tuyến (kể cả qua điểm ngoài)",
-          "markdown": "1. **Trường hợp cho sẵn tiếp điểm $(x_0, y_0)$:** Tính $y'(x)$, thay $x_0$ tìm $m_T = y'(x_0)$; viết tiếp tuyến $y = y_0 + m_T(x - x_0)$ và pháp tuyến $y = y_0 - \\frac{1}{m_T}(x - x_0)$ (hoặc $x = x_0$ nếu $m_T = 0$).\n2. **Trường hợp tiếp tuyến đi qua điểm $A(x_1, y_1)$ chưa chắc là tiếp điểm:** Gọi tiếp điểm là $(a, f(a))$, lập phương trình tiếp tuyến $y - f(a) = f'(a)(x - a)$, rồi **thay tọa độ $(x_1, y_1)$** để giải tìm $a$.\n3. **Trường hợp cho sẵn hệ số góc $m_0$ (tiếp tuyến song song đường $y = m_0 x + b$):** Giải phương trình $f'(a) = m_0$ tìm hoành độ tiếp điểm $a$, sau đó tính $f(a)$ và viết phương trình.",
+          "markdown": "1. **Cho tiếp điểm $(x_0, y_0)$:** tính $m_T = y'(x_0)$ → tiếp tuyến $y = y_0 + m_T(x-x_0)$; pháp tuyến $y = y_0 - \\frac{1}{m_T}(x-x_0)$ (hoặc $x = x_0$ nếu $m_T = 0$).\n2. **Đi qua điểm ngoài $A(x_1, y_1)$:** gọi tiếp điểm $(a, f(a))$, lập phương trình rồi thay $(x_1, y_1)$ giải $a$.\n3. **Cho hệ số góc $m_0$:** giải $f'(a) = m_0$ tìm $a$ trước.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b2-ex-tan",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng quy tắc thương với $e^x$ và pháp tuyến tại tiếp điểm\n\n1. Viết phương trình tiếp tuyến và pháp tuyến của $y = x^4 + 2e^x$ tại điểm $(0, 2)$.\n2. Tìm phương trình tiếp tuyến của $y = \\frac{e^x}{2 + x^2}$ tại $(1, e/3)$.\n\n💡 **Gợi ý hướng đi:** Ở (1) thay $x = 0$ vào $y'$; ở (2) dùng quy tắc thương giữ nguyên thừa số chung $e^x$ ở tử số để rút gọn đẹp.\n\n📝 **Lời giải chi tiết:**\n- **Ý 1:** Đạo hàm $y' = 4x^3 + 2e^x$. Tại $(0, 2)$: $m_T = y'(0) = 2$.\n  + **Tiếp tuyến:** $y - 2 = 2(x - 0) \\Leftrightarrow y = 2x + 2$.\n  + **Pháp tuyến:** $m_N = -\\frac{1}{2} \\Rightarrow y - 2 = -\\frac{1}{2}x \\Leftrightarrow y = -\\frac{1}{2}x + 2$.\n- **Ý 2:** Đạo hàm theo quy tắc thương:\n\n$$y' = \\frac{(2+x^2)e^x - e^x(2x)}{(2+x^2)^2} = \\frac{e^x(x^2 - 2x + 2)}{(2+x^2)^2}$$\n\n  Tại $x = 1$: $m_T = y'(1) = \\frac{e(1 - 2 + 2)}{9} = \\frac{e}{9}$.\n  Vậy tiếp tuyến tại $(1, e/3)$ là: $y - \\frac{e}{3} = \\frac{e}{9}(x - 1) \\Leftrightarrow y = \\frac{e}{9}x + \\frac{2e}{9}$.",
+          "markdown": "(1) Viết tiếp tuyến, pháp tuyến của $y = x^4 + 2e^x$ tại $(0,2)$.\n(2) Viết tiếp tuyến của $y = \\frac{e^x}{2+x^2}$ tại $(1, e/3)$.\n\n📝 **Lời giải:**\n- **Ý 1:** $y' = 4x^3 + 2e^x \\implies m_T = y'(0) = 2$, $m_N = -\\frac{1}{2}$.\n  + Tiếp tuyến: $y = 2x + 2$; pháp tuyến: $y = -\\frac{1}{2}x + 2$.\n- **Ý 2:** Dùng quy tắc thương:\n\n$$y' = \\frac{(2+x^2)e^x - 2xe^x}{(2+x^2)^2} = \\frac{e^x(x^2-2x+2)}{(2+x^2)^2} \\implies m_T = y'(1) = \\frac{e}{9}$$\n\n  Tiếp tuyến: $y - \\frac{e}{3} = \\frac{e}{9}(x-1) \\iff y = \\frac{e}{9}x + \\frac{2e}{9}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -152,7 +152,7 @@
           "id": "b2-pitfall-pow",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Áp dụng công thức lũy thừa cho $e^x$:** Viết sai $(e^x)' = x e^{x-1}$ (cơ số $e$ là hằng số, biến nằm ở số mũ nên giữ nguyên $e^x$).\n- **Nhầm \"tiếp tuyến đi qua $(x_1, y_1)$\" thành \"tiếp tuyến tại $(x_1, y_1)$\":** Điểm $(0, 0)$ có thể đi qua tới hai tiếp tuyến với đường cong $y = \\frac{2x}{(x+1)^2}$ (gồm tiếp tuyến tại $x=0$ và tiếp tuyến tại tiếp điểm khác $a \\ne 0$ đi qua $(0,0)$!).\n- **Nhầm $(e)' = 1$:** Hằng số $e$ hoặc $\\pi^2$ có đạo hàm bằng **$0$**, không dùng quy tắc lũy thừa.",
+          "markdown": "- **Dùng quy tắc lũy thừa cho $e^x$:** $(e^x)' = e^x$, không phải $xe^{x-1}$; còn $(e)' = (\\pi^2)' = 0$.\n- **Nhầm \"qua $A$\" với \"tại $A$\":** một điểm (kể cả $(0,0)$ với $y = \\frac{2x}{(x+1)^2}$) có thể có nhiều tiếp tuyến qua nó.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

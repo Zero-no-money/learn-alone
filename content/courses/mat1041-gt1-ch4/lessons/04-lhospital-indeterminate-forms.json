@@ -24,7 +24,7 @@
           "id": "b1-thm-lhospital",
           "type": "theorem",
           "title": "Định lý Quy tắc L'Hospital",
-          "markdown": "- **Điều kiện kích hoạt:** Giả sử $f, g$ khả vi và $g'(x) \\ne 0$ trên một khoảng mở chứa $a$ (trừ có thể tại $a$), đồng thời giới hạn $\\lim_{x \\to a} \\frac{f(x)}{g(x)}$ rơi vào đúng một trong hai dạng bất định **$\\frac{0}{0}$** hoặc **$\\frac{\\pm\\infty}{\\pm\\infty}$**.\n- **Công thức Quy tắc L'Hospital:** Nếu $\\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$ tồn tại (hữu hạn hoặc bằng $\\pm\\infty$), thì:\n\n$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$$\n\n- **Phạm vi mở rộng:** Quy tắc giữ nguyên hiệu lực cho giới hạn một phía ($x \\to a^+$, $x \\to a^-$) và giới hạn tại vô cực ($x \\to +\\infty$, $x \\to -\\infty$).\n\n<details><summary>Xem cơ sở chứng minh từ Định lý Cauchy (dạng 0/0)</summary>\n\nNếu $f(a) = g(a) = 0$ và $f, g$ liên tục tại $a$, áp dụng Định lý Cauchy trên đoạn $[a, x]$ (hoặc $[x, a]$) cho tồn tại $c$ nằm giữa $a$ và $x$ thỏa:\n\n$$\\frac{f(x)}{g(x)} = \\frac{f(x) - f(a)}{g(x) - g(a)} = \\frac{f'(c)}{g'(c)}$$\n\nKhi $x \\to a$ thì $c$ bị kẹp giữa $a$ và $x$ nên $c \\to a$, kéo theo $\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{c \\to a} \\frac{f'(c)}{g'(c)}$.\n\n</details>",
+          "markdown": "- **Điều kiện:** $f, g$ khả vi, $g'(x) \\ne 0$ quanh $a$ (trừ có thể tại $a$) và $\\lim_{x\\to a}\\frac{f}{g}$ có dạng **$0/0$** hoặc **$(\\pm\\infty)/(\\pm\\infty)$**.\n- **Công thức** (đúng cả giới hạn một phía và $x \\to \\pm\\infty$):\n\n$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\text{(nếu vế phải tồn tại hoặc } \\pm\\infty\\text{)}$$\n\n<details><summary>Xem chứng minh từ Định lý Cauchy (dạng 0/0)</summary>\n\nVới $f(a)=g(a)=0$, Cauchy trên $[a, x]$ cho $c$ giữa $a, x$ để $\\frac{f(x)}{g(x)} = \\frac{f(x)-f(a)}{g(x)-g(a)} = \\frac{f'(c)}{g'(c)}$. Khi $x \\to a \\implies c \\to a$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b1-algo-lhospital",
           "type": "algorithm",
           "title": "Thuật toán xử lý giới hạn bằng L'Hospital an toàn",
-          "markdown": "1. **Kiểm tra dạng bắt buộc:** Thay trực tiếp điểm giới hạn để xác nhận chắc chắn tử và mẫu tạo dạng $\\frac{0}{0}$ hoặc $\\frac{\\pm\\infty}{\\pm\\infty}$.\n2. **Rút gọn trước khi đạo hàm:** Tách các thừa số có giới hạn khác $0$ hữu hạn ra ngoài, hoặc khử mẫu gọn để tránh đạo hàm tích/thương cồng kềnh.\n3. **Lấy đạo hàm RIÊNG tử và mẫu:** Viết $\\frac{f'(x)}{g'(x)}$ (tuyệt đối không dùng quy tắc đạo hàm thương $(\\frac{f}{g})'$).\n4. **Kiểm tra lại dạng sau mỗi bước:** Dừng ngay lập tức khi hết bất định; chỉ lặp tiếp L'Hospital nếu kết quả vẫn còn là $\\frac{0}{0}$ hoặc $\\frac{\\pm\\infty}{\\pm\\infty}$.",
+          "markdown": "1. **Kiểm tra dạng:** Xác nhận $0/0$ hoặc $\\pm\\infty/\\pm\\infty$ trước mỗi bước.\n2. **Rút gọn:** Tách nhân tử khác $0$ hữu hạn ra ngoài trước khi đạo hàm.\n3. **Đạo hàm RIÊNG** tử và mẫu: $\\frac{f'(x)}{g'(x)}$ (không dùng $(f/g)'$).\n4. **Dừng ngay** khi hết bất định.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-lhospital",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Áp dụng nhiều lần kèm phân biệt khi không được dùng\n\nTính các giới hạn sau (giải thích rõ nếu không dùng được L'Hospital):\n1. $I_1 = \\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2\\cos x}{x\\sin x}$\n2. $I_2 = \\lim_{x \\to 0^+} \\frac{\\arctan(2x)}{\\ln x}$\n\n💡 **Gợi ý hướng đi:** Ở $I_1$, nhận ra ngay mẫu $x\\sin x \\sim x^2$ hoặc kiểm $0/0$ hai lần; ở $I_2$, thay $x \\to 0^+$ vào tử và mẫu trước khi vội viết đạo hàm!\n\n📝 **Lời giải chi tiết:**\n- **Tính $I_1$:** Khi $x \\to 0$, tử $\\to 1 + 1 - 2 = 0$ và mẫu $\\to 0$, là dạng $\\frac{0}{0}$. Áp dụng L'Hospital lần 1:\n\n$$I_1 = \\lim_{x \\to 0} \\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x}$$\n\n  Vẫn có dạng $\\frac{0}{0}$ khi $x \\to 0$. Áp dụng L'Hospital lần 2:\n\n$$I_1 = \\lim_{x \\to 0} \\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{1 + 1 + 2}{2 - 0} = 2$$\n\n- **Tính $I_2$:** Khi $x \\to 0^+$, $\\arctan(2x) \\to 0$ còn $\\ln x \\to -\\infty$. Biểu thức có dạng $\\frac{0}{-\\infty}$, **không phải dạng bất định**, do đó **không áp dụng được Quy tắc L'Hospital**. Trực tiếp tính:\n\n$$I_2 = 0 \\cdot 0 = 0$$",
+          "markdown": "Tính: (1) $I_1 = \\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2\\cos x}{x\\sin x}$; (2) $I_2 = \\lim_{x \\to 0^+} \\frac{\\arctan(2x)}{\\ln x}$.\n\n- **$I_1$ (dạng $0/0$ hai lần):**\n\n$$I_1 = \\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} \\stackrel{0/0}{=} \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{1+1+2}{2} = 2$$\n\n- **$I_2$:** Khi $x \\to 0^+$, dạng $\\frac{0}{-\\infty}$ (không bất định → **cấm** dùng L'Hospital) ⇒ $I_2 = 0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b1-pitfall-lhospital",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Áp dụng khi hết bất định:** Đạo hàm tiếp biểu thức $\\frac{0}{-\\infty}$ hoặc $\\frac{1}{0}$ (như $\\frac{\\ln x}{x}$ khi $x \\to 0^+$ hay $\\frac{\\arctan 2x}{\\ln x}$) sẽ ra đáp số sai hoàn toàn!\n- **Dùng nhầm quy tắc $(\\frac{f}{g})'$:** L'Hospital là $\\frac{f'(x)}{g'(x)}$, không phải $\\frac{f'g - fg'}{g^2}$.\n- **Bẫy vòng lặp với $\\sin, \\cos$ hoặc căn ở vô cực:** Ví dụ $\\lim_{x \\to \\infty} \\frac{x + \\sin x}{x}$ hoặc $\\lim_{x \\to \\infty} \\frac{x}{\\sqrt{x^2+1}}$, đạo hàm chỉ làm mất giới hạn hoặc xoay vòng; hãy chia cả tử và mẫu cho $x$.",
+          "markdown": "- **Dùng khi hết bất định** ($0/(-\\infty)$, $1/0$) → sai hoàn toàn.\n- **Nhầm $(f/g)'$** thay vì $f'(x)/g'(x)$.\n- **Vòng lặp ở vô cực** ($\\frac{x+\\sin x}{x}$, $\\frac{x}{\\sqrt{x^2+1}}$) → chia tử và mẫu cho $x$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -121,7 +121,7 @@
           "id": "b2-def-7forms",
           "type": "definition",
           "title": "Phân loại 7 dạng bất định và nguyên tắc quy đổi",
-          "markdown": "- **7 dạng bất định hợp lệ của Giải tích:**\n  1. Dạng thương trực tiếp: **$\\frac{0}{0}$** và **$\\frac{\\infty}{\\infty}$**.\n  2. Dạng tích: **$0 \\cdot \\infty$** $\\longrightarrow$ viết lại thành $\\frac{f}{1/g}$ hoặc $\\frac{g}{1/f}$ để chuyển về $\\frac{0}{0}$ hoặc $\\frac{\\infty}{\\infty}$.\n  3. Dạng hiệu: **$\\infty - \\infty$** $\\longrightarrow$ quy đồng mẫu số chung, đặt nhân tử chung, hoặc nhân liên hợp.\n  4. Ba dạng lũy thừa: **$0^0$**, **$\\infty^0$**, **$1^\\infty$** $\\longrightarrow$ viết $[f(x)]^{g(x)} = e^{g(x)\\ln f(x)}$.\n- **Các dạng KHÔNG bất định (kết luận ngay, cấm dùng L'Hospital):** $0^\\infty = 0$ (với $f \\to 0^+, g \\to +\\infty$), $\\infty^\\infty = \\infty$, $\\infty + \\infty = \\infty$, $\\frac{0}{\\infty} = 0$.",
+          "markdown": "- **7 dạng bất định:**\n  1. **Thương:** $0/0$, $\\infty/\\infty$ → dùng L'Hospital.\n  2. **Tích $0 \\cdot \\infty$:** viết $\\frac{f}{1/g}$ (ưu tiên giữ $\\ln$ trên tử).\n  3. **Hiệu $\\infty - \\infty$:** quy đồng, đặt nhân tử chung hoặc liên hợp.\n  4. **Lũy thừa $0^0, \\infty^0, 1^\\infty$:** viết $f^g = e^{g\\ln f}$.\n- **KHÔNG bất định:** $0^\\infty = 0$, $\\infty^\\infty = \\infty$, $\\infty + \\infty = \\infty$, $0/\\infty = 0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -129,7 +129,7 @@
           "id": "b2-algo-7forms",
           "type": "algorithm",
           "title": "Thuật toán xử lý 3 dạng lũy thừa 0⁰, ∞⁰, 1^∞",
-          "markdown": "1. Đặt $y = [f(x)]^{g(x)}$ (với $f(x) > 0$ gần điểm giới hạn) và lấy logarit hai vế: $\\ln y = g(x)\\ln f(x)$.\n2. Chuyển biểu thức tích $g(x)\\ln f(x)$ (thường là $0 \\cdot (\\pm\\infty)$) thành thương $\\frac{\\ln f(x)}{1/g(x)}$ hoặc $\\frac{g(x)}{1/\\ln f(x)}$ — **ưu tiên giữ $\\ln f(x)$ ở tử số** để khi đạo hàm mất hẳn $\\ln$.\n3. Áp dụng L'Hospital để tìm giới hạn $L = \\lim_{x \\to a} \\ln y$.\n4. **Hoàn trả mũ hóa:** Kết luận giới hạn cần tìm là $\\lim_{x \\to a} y = e^L$.",
+          "markdown": "1. Đặt $y = f^g$ ($f > 0$) ⇒ $\\ln y = g\\ln f$.\n2. Đưa về thương $\\frac{\\ln f}{1/g}$ (**giữ $\\ln f$ ở tử** cho gọn).\n3. Tính $L = \\lim_{x\\to a} \\ln y$ bằng L'Hospital.\n4. **Hoàn trả mũ:** $\\lim_{x\\to a} y = e^L$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -137,7 +137,7 @@
           "id": "b2-ex-7forms",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng quy đồng ($\\infty - \\infty$) và logarit hóa ($1^\\infty$)\n\nTính hai giới hạn:\n1. $A = \\lim_{x \\to 1} \\left(\\frac{x}{x - 1} - \\frac{1}{\\ln x}\\right)$\n2. $B = \\lim_{x \\to 0^+} (4x + 1)^{\\cot x}$\n\n💡 **Gợi ý hướng đi:** Với $A$, quy đồng mẫu chung đưa từ $\\infty - \\infty$ về $0/0$; với $B$, dùng bước logarit hóa giữ $\\ln(4x+1)$ trên tử và $\\tan x$ dưới mẫu.\n\n📝 **Lời giải chi tiết:**\n- **Tính $A$ (Dạng $\\infty - \\infty$):** Quy đồng mẫu chung $(x-1)\\ln x$:\n\n$$A = \\lim_{x \\to 1} \\frac{x\\ln x - x + 1}{(x - 1)\\ln x}$$\n\n  Khi $x \\to 1$, tử $\\to 0$ và mẫu $\\to 0$ (dạng $\\frac{0}{0}$). Áp dụng L'Hospital lần 1:\n\n$$A = \\lim_{x \\to 1} \\frac{\\ln x + 1 - 1}{\\ln x + \\frac{x-1}{x}} = \\lim_{x \\to 1} \\frac{x\\ln x}{x\\ln x + x - 1}$$\n\n  Vẫn có dạng $\\frac{0}{0}$ khi $x \\to 1$. Áp dụng L'Hospital lần 2:\n\n$$A = \\lim_{x \\to 1} \\frac{\\ln x + 1}{\\ln x + 1 + 1} = \\frac{1}{2}$$\n\n- **Tính $B$ (Dạng $1^\\infty$):** Đặt $y = (4x + 1)^{\\cot x} \\Rightarrow \\ln y = \\frac{\\ln(4x + 1)}{\\tan x}$ (dạng $\\frac{0}{0}$ khi $x \\to 0^+$).\n\n$$L = \\lim_{x \\to 0^+} \\ln y = \\lim_{x \\to 0^+} \\frac{\\frac{4}{4x+1}}{\\sec^2 x} = \\frac{4}{1} = 4$$\n\n  Hoàn trả mũ: $B = e^L = e^4$.",
+          "markdown": "Tính: (1) $A = \\lim_{x\\to 1}\\left(\\frac{x}{x-1} - \\frac{1}{\\ln x}\\right)$; (2) $B = \\lim_{x\\to 0^+}(4x+1)^{\\cot x}$.\n\n- **$A$ ($\\infty - \\infty$ → quy đồng):**\n\n$$A = \\lim_{x\\to 1}\\frac{x\\ln x - x + 1}{(x-1)\\ln x} \\stackrel{0/0}{=} \\lim_{x\\to 1}\\frac{\\ln x}{\\ln x + \\frac{x-1}{x}} = \\lim_{x\\to 1}\\frac{x\\ln x}{x\\ln x + x - 1} \\stackrel{0/0}{=} \\lim_{x\\to 1}\\frac{\\ln x + 1}{\\ln x + 2} = \\frac{1}{2}$$\n\n- **$B$ ($1^\\infty$ → logarit hóa):** $\\ln y = \\frac{\\ln(4x+1)}{\\tan x}$ ($0/0$ khi $x \\to 0^+$):\n\n$$L = \\lim_{x\\to 0^+}\\frac{4/(4x+1)}{\\sec^2 x} = 4 \\implies B = e^4$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -145,7 +145,7 @@
           "id": "b2-pitfall-7forms",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên lấy $e^L$ ở bước cuối:** Rất nhiều bài tính ra $\\lim \\ln y = 4$ rồi ghi luôn đáp số là $4$ thay vì $e^4$.\n- **Đưa nhầm thừa số khi gặp $0 \\cdot \\infty$:** Ví dụ $\\lim_{x \\to 0^+} x \\ln x$: nếu đẩy $x$ xuống mẫu thành $\\frac{\\ln x}{1/x}$ thì đạo hàm ra $-x$ rất sạch; nếu đẩy $\\ln x$ xuống mẫu thành $\\frac{x}{1/\\ln x}$ thì càng đạo hàm càng rối.\n- **Ngộ nhận $0^\\infty$ là dạng bất định:** Khi $f \\to 0^+$ và $g \\to +\\infty$, $g\\ln f \\to (+\\infty)(-\\infty) = -\\infty \\Rightarrow [f(x)]^{g(x)} \\to e^{-\\infty} = 0$ ngay.",
+          "markdown": "- **Quên trả $e^L$:** Ra $\\lim \\ln y = 4$ phải kết luận $e^4$.\n- **Đưa nhầm thừa số $0 \\cdot \\infty$:** Với $x\\ln x$, viết $\\frac{\\ln x}{1/x}$ (không đẩy $\\ln x$ xuống mẫu).\n- **Nhầm $0^\\infty$:** $g\\ln f \\to -\\infty \\implies e^{-\\infty} = 0$ ngay.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

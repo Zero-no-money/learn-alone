@@ -24,7 +24,7 @@
           "id": "b24-def-cont",
           "type": "definition",
           "title": "Định nghĩa Liên tục, Phân loại Gián đoạn và Tính chất Hàm hợp",
-          "markdown": "- **Liên tục tại $a$:** $f$ liên tục tại $a$ khi và chỉ khi đồng thời thỏa **3 điều kiện**:\n  1. $f(a)$ xác định ($a \\in D_f$);\n  2. $\\lim_{x \\to a} f(x)$ tồn tại hữu hạn;\n  3. $\\lim_{x \\to a} f(x) = f(a)$.\n- **Liên tục trên đoạn $[a, b]$:** Liên tục trên khoảng mở $(a, b)$, liên tục phải tại $a$ ($\\lim_{x \\to a^+} f(x) = f(a)$) và liên tục trái tại $b$ ($\\lim_{x \\to b^-} f(x) = f(b)$).\n- **Phân loại điểm gián đoạn:**\n  + **Gián đoạn bỏ được:** $\\lim_{x \\to a} f(x)$ tồn tại hữu hạn, nhưng khác $f(a)$ hoặc $f(a)$ không xác định (sửa giá trị $f(a) = L$ là liền mạch).\n  + **Gián đoạn nhảy bậc (loại 1):** $\\lim_{x \\to a^-} f(x)$ và $\\lim_{x \\to a^+} f(x)$ cùng hữu hạn nhưng **khác nhau** (như $\\lfloor x \\rfloor$ hoặc $\\frac{|x|}{x}$).\n  + **Gián đoạn loại 2 (vô cực / dao động):** Ít nhất một giới hạn một phía bằng $\\pm\\infty$ hoặc không tồn tại (như $\\frac{1}{x}, e^{1/x}, \\sin(1/x)$ tại $0$).\n- **Quy tắc Hàm hợp & Ba giới hạn đặc biệt:** Mọi hàm sơ cấp đều liên tục trên từng khoảng trong tập xác định; nếu $f$ liên tục tại $b = \\lim_{x \\to a} g(x)$ thì $\\lim_{x \\to a} f(g(x)) = f(\\lim_{x \\to a} g(x))$. Từ đó suy ra:\n\n$$\\lim_{x \\to 0} \\frac{\\log_a(1+x)}{x} = \\log_a e = \\frac{1}{\\ln a}, \\qquad \\lim_{x \\to 0} \\frac{a^x - 1}{x} = \\ln a, \\qquad \\lim_{x \\to 0} \\frac{(1+x)^\\mu - 1}{x} = \\mu$$",
+          "markdown": "- **Liên tục tại $a$:** thỏa đồng thời: (1) $f(a)$ xác định, (2) $\\lim_{x \\to a} f(x)$ hữu hạn, (3) $\\lim_{x \\to a} f(x) = f(a)$.\n- **Liên tục trên $[a,b]$:** liên tục trên $(a,b)$, liên tục phải tại $a$, liên tục trái tại $b$.\n- **Phân loại gián đoạn:**\n  + **Bỏ được:** $\\lim_{x \\to a} f(x)$ hữu hạn nhưng $\\ne f(a)$ hoặc thiếu $f(a)$.\n  + **Nhảy bậc (loại 1):** $L_-, L_+$ cùng hữu hạn nhưng $L_- \\ne L_+$ (ví dụ $\\lfloor x \\rfloor, |x|/x$).\n  + **Loại 2 (vô cực / dao động):** ít nhất một phía $= \\pm\\infty$ hoặc không tồn tại (ví dụ $1/x, e^{1/x}, \\sin(1/x)$).\n- **Hàm hợp & 3 giới hạn đặc biệt:** $f$ liên tục tại $b = \\lim_{x \\to a} g(x) \\implies \\lim_{x \\to a} f(g(x)) = f(b)$. Từ đó:\n\n$$\\lim_{x \\to 0} \\frac{\\log_a(1+x)}{x} = \\frac{1}{\\ln a}, \\qquad \\lim_{x \\to 0} \\frac{a^x - 1}{x} = \\ln a, \\qquad \\lim_{x \\to 0} \\frac{(1+x)^\\mu - 1}{x} = \\mu$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b24-algo-cont",
           "type": "algorithm",
           "title": "Thuật toán tìm tham số để hàm từng mảnh liên tục trên ℝ",
-          "markdown": "1. **Xác định các khoảng mở tách rời:** Chỉ ra từng mảnh là đa thức, phân thức hay lượng giác nên tự động liên tục trên khoảng con tương ứng (kiểm tra thêm mẫu số có bị triệt tiêu trong khoảng đó không).\n2. **Xét từng điểm chuyển nhánh $x = c$:** Tính riêng ba đại lượng $f(c)$, $\\lim_{x \\to c^-} f(x)$ và $\\lim_{x \\to c^+} f(x)$.\n3. **Lập hệ phương trình gắn kết:** Cho $\\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x) = f(c)$ tại mọi điểm rẽ nhánh rồi giải tìm tham số.",
+          "markdown": "1. **Các khoảng mở:** nêu từng mảnh là hàm sơ cấp xác định (mẫu $\\ne 0$) nên liên tục trên khoảng con.\n2. **Tại điểm nối $x = c$:** tính $f(c)$, $\\lim_{x \\to c^-} f(x)$, $\\lim_{x \\to c^+} f(x)$.\n3. **Lập hệ:** cho $L_- = L_+ = f(c)$ tại mọi điểm rẽ nhánh rồi giải tham số.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b24-ex-cont",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Tìm hai tham số ghép nối hàm liên tục tại hai điểm rẽ nhánh\n\nTìm $a$ và $b$ để hàm số sau liên tục trên toàn bộ $\\mathbb{R}$:\n\n$$f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2} & \\text{nếu } x < 2 \\\\ ax^2 - bx + 3 & \\text{nếu } 2 \\le x < 3 \\\\ 2x - a + b & \\text{nếu } x \\ge 3 \\end{cases}$$\n\n💡 **Gợi ý hướng đi:** Rút gọn nhánh đầu trước khi lấy giới hạn trái tại $2$, rồi thiết lập 2 phương trình bậc nhất theo $a, b$ tại $x = 2$ và $x = 3$.\n\n📝 **Lời giải chi tiết:**\n- Trên $(-\\infty, 2)$, $(2, 3)$ và $(3, +\\infty)$, $f$ đều là hàm phân thức/đa thức xác định nên đã liên tục. Ta chỉ cần ghép liên tục tại $x = 2$ và $x = 3$.\n- **Tại $x = 2$:**\n  + $\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\frac{(x-2)(x+2)}{x-2} = 4$.\n  + $f(2) = \\lim_{x \\to 2^+} f(x) = 4a - 2b + 3$.\n  + Điều kiện liên tục tại $2$: $4a - 2b + 3 = 4 \\iff 4a - 2b = 1 \\quad (1)$.\n- **Tại $x = 3$:**\n  + $\\lim_{x \\to 3^-} f(x) = 9a - 3b + 3$.\n  + $f(3) = \\lim_{x \\to 3^+} f(x) = 6 - a + b$.\n  + Điều kiện liên tục tại $3$: $9a - 3b + 3 = 6 - a + b \\iff 10a - 4b = 3 \\quad (2)$.\n- Giải hệ $(1)$ và $(2)$: nhân đôi $(1)$ được $8a - 4b = 2$, trừ vào $(2)$ thu được $2a = 1 \\implies a = \\frac{1}{2}$, thay lại được $b = \\frac{1}{2}$.",
+          "markdown": "Tìm $a, b$ để hàm sau liên tục trên $\\mathbb{R}$:\n\n$$f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2} & x < 2 \\\\ ax^2 - bx + 3 & 2 \\le x < 3 \\\\ 2x - a + b & x \\ge 3 \\end{cases}$$\n\n📝 **Lời giải:** Các khoảng $(-\\infty,2), (2,3), (3,+\\infty)$ đã liên tục; xét tại $x=2, x=3$:\n- **Tại $x=2$:** $\\lim_{x \\to 2^-} (x+2) = 4$; $f(2) = \\lim_{x \\to 2^+} f(x) = 4a-2b+3$ ⇒ $4a-2b = 1\\;(1)$.\n- **Tại $x=3$:** $\\lim_{x \\to 3^-} f(x) = 9a-3b+3$; $f(3) = \\lim_{x \\to 3^+} f(x) = 6-a+b$ ⇒ $10a-4b = 3\\;(2)$.\n- Lấy $(2) - 2(1)$: $2a = 1 \\implies a = \\frac{1}{2}$, thế lại được $b = \\frac{1}{2}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b24-pitfall-cont",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Quên kiểm tra hàm hợp khi chuyển giới hạn qua dấu ngoặc:** Đưa $\\lim$ vào trong $f(\\lim g)$ chỉ đúng khi $f$ **liên tục** tại điểm $\\lim g$ (ví dụ với hàm phần nguyên $\\lfloor g(x)\\rfloor$ tại số nguyên thì không được đưa $\\lim$ vào trong!).\n- **Nhầm $e^{1/x}$ tại $x = 0$ là gián đoạn bỏ được:** Khi $x \\to 0^-$, $e^{1/x} \\to 0$; nhưng khi $x \\to 0^+$, $e^{1/x} \\to +\\infty$, nên $x = 0$ là gián đoạn **vô cực / loại 2**.",
+          "markdown": "- **Đưa $\\lim$ vào hàm không liên tục:** $\\lim f(g) = f(\\lim g)$ chỉ đúng khi $f$ liên tục tại $\\lim g$ (cấm áp dụng tùy tiện với $\\lfloor g(x) \\rfloor$).\n- **Nhầm $e^{1/x}$ tại $0$ là bỏ được:** $x \\to 0^-$ về $0$, $x \\to 0^+$ về $+\\infty$ ⇒ gián đoạn **loại 2**.",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -128,7 +128,7 @@
           "id": "b24-thm-ivt",
           "type": "theorem",
           "title": "Định lý Giá trị Trung gian (IVT) và Định lý Weierstrass",
-          "markdown": "- **Định lý Giá trị Trung gian (IVT — Bolzano-Cauchy):** Nếu $f$ **liên tục trên đoạn đóng $[a, b]$** và $N$ là số nằm giữa $f(a)$ và $f(b)$ (với $f(a) \\ne f(b)$) thì tồn tại ít nhất một điểm $c \\in (a, b)$ sao cho $f(c) = N$.\n  + **Hệ quả tìm nghiệm ($N = 0$):** Nếu $f$ liên tục trên $[a, b]$ và $f(a) \\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có ít nhất một nghiệm $c \\in (a, b)$.\n  + **Hệ quả đơn điệu:** Mọi hàm liên tục và **đơn ánh** trên một khoảng đều phải đơn điệu ngặt (chỉ tăng hoặc chỉ giảm) trên khoảng đó.\n- **Định lý Giá trị Cực trị (Weierstrass):** Nếu $f$ **liên tục trên đoạn đóng hữu hạn $[a, b]$** thì $f$ đạt được cả giá trị lớn nhất $M = \\max_{[a,b]} f$ và giá trị nhỏ nhất $m = \\min_{[a,b]} f$ tại một số điểm thuộc $[a, b]$.",
+          "markdown": "- **IVT (Bolzano–Cauchy):** $f$ liên tục trên $[a,b]$, $N$ nằm giữa $f(a)$ và $f(b)$ ($f(a) \\ne f(b)$) ⇒ tồn tại $c \\in (a,b)$ sao cho $f(c) = N$.\n  + **Tìm nghiệm:** $f(a)f(b) < 0 \\implies \\exists c \\in (a,b): f(c) = 0$.\n  + **Hệ quả:** $f$ liên tục và đơn ánh trên một khoảng ⇒ đơn điệu ngặt trên khoảng đó.\n- **Weierstrass:** $f$ liên tục trên đoạn đóng hữu hạn $[a,b]$ ⇒ đạt cả $\\max$ lẫn $\\min$ trên $[a,b]$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -136,7 +136,7 @@
           "id": "b24-algo-ivt",
           "type": "algorithm",
           "title": "Thuật toán chứng minh có nghiệm và Chia đôi khoảng",
-          "markdown": "1. **Chuyển phương trình về dạng $f(x) = 0$:** Chọn một đoạn con $[\\alpha, \\beta]$ nằm hẳn trong tập xác định (tránh điểm làm mẫu số bằng $0$ hoặc căn âm!).\n2. **Kiểm tra điều kiện liên tục và đổi dấu:** Khẳng định $f$ liên tục trên $[\\alpha, \\beta]$ rồi tính $f(\\alpha)$ và $f(\\beta)$ thấy trái dấu ($f(\\alpha)f(\\beta) < 0$).\n3. **Chia đôi khoảng (nếu cần ước lượng độ chính xác):** Tính trung điểm $m = \\frac{\\alpha + \\beta}{2}$ và giữ lại nửa đoạn vẫn đổi dấu; sau $k$ bước sai số giảm còn $\\frac{\\beta - \\alpha}{2^{k+1}}$.",
+          "markdown": "1. **Đưa về $f(x) = 0$:** chọn đoạn $[\\alpha, \\beta]$ nằm trọn trong tập xác định (không chứa điểm gián đoạn).\n2. **Kiểm tra:** khẳng định $f$ liên tục trên $[\\alpha, \\beta]$ và $f(\\alpha)f(\\beta) < 0$.\n3. **Chia đôi (nếu ước lượng):** giữ nửa đoạn đổi dấu tại $m = (\\alpha+\\beta)/2$; sau $k$ bước sai số $\\le \\frac{\\beta-\\alpha}{2^{k+1}}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -144,7 +144,7 @@
           "id": "b24-ex-ivt",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng tinh tế IVT khi phương trình có điểm gián đoạn bên trong khoảng\n\nChứng minh rằng với mọi $a > 0, b > 0$, phương trình $\\frac{a}{x^3 + 2x^2 - 1} + \\frac{b}{x^3 + x - 2} = 0$ luôn có ít nhất một nghiệm thuộc khoảng $(-1, 1)$.\n\n💡 **Gợi ý hướng đi:** Phân tích hai mẫu số thành nhân tử để phát hiện nghiệm $x_0 = \\frac{\\sqrt{5}-1}{2} \\in (-1, 1)$ của mẫu thứ nhất — trên khoảng $(x_0, 1)$, hàm liên tục và đi từ $+\\infty$ xuống $-\\infty$!\n\n📝 **Lời giải chi tiết:**\n- Phân tích hai mẫu số:\n  + $Q_1(x) = x^3 + 2x^2 - 1 = (x + 1)(x^2 + x - 1)$ có nghiệm $x_0 = \\frac{\\sqrt{5} - 1}{2} \\approx 0.618 \\in (-1, 1)$.\n  + $Q_2(x) = x^3 + x - 2 = (x - 1)(x^2 + x + 2)$ (chú ý $x^2 + x + 2 > 0$ với mọi $x$).\n- Xét vế trái $f(x) = \\frac{a}{Q_1(x)} + \\frac{b}{Q_2(x)}$ trên khoảng con $(x_0, 1) \\subset (-1, 1)$:\n  + Trên $(x_0, 1)$, cả hai mẫu đều khác $0$ nên $f(x)$ **liên tục** trên toàn $(x_0, 1)$.\n  + Khi $x \\to x_0^+$: $Q_1(x) \\to 0^+$ và $a > 0$ nên $\\frac{a}{Q_1(x)} \\to +\\infty$, trong khi $\\frac{b}{Q_2(x)}$ hữu hạn $\\implies \\lim_{x \\to x_0^+} f(x) = +\\infty$ (chọn được $x_1 \\in (x_0, 1)$ đủ gần $x_0$ sao cho $f(x_1) > 0$).\n  + Khi $x \\to 1^-$: $Q_2(x) \\to 0^-$ và $b > 0$ nên $\\frac{b}{Q_2(x)} \\to -\\infty$, trong khi $\\frac{a}{Q_1(x)}$ hữu hạn $\\implies \\lim_{x \\to 1^-} f(x) = -\\infty$ (chọn được $x_2 \\in (x_1, 1)$ đủ gần $1$ sao cho $f(x_2) < 0$).\n- Vì $f$ liên tục trên $[x_1, x_2] \\subset (-1, 1)$ và $f(x_1)f(x_2) < 0$, theo Định lý Giá trị Trung gian tồn tại $c \\in (x_1, x_2) \\subset (-1, 1)$ sao cho $f(c) = 0$.",
+          "markdown": "Chứng minh với mọi $a, b > 0$, phương trình $\\frac{a}{x^3+2x^2-1} + \\frac{b}{x^3+x-2} = 0$ có nghiệm trong $(-1,1)$.\n\n📝 **Lời giải:**\n- Phân tích mẫu: $Q_1(x) = (x+1)(x^2+x-1)$ có nghiệm $x_0 = \\frac{\\sqrt{5}-1}{2} \\in (-1,1)$; $Q_2(x) = (x-1)(x^2+x+2)$ (có $x^2+x+2 > 0$).\n- Đặt $f(x) = \\frac{a}{Q_1(x)} + \\frac{b}{Q_2(x)}$. Trên $(x_0, 1) \\subset (-1,1)$, hai mẫu khác $0$ nên $f$ **liên tục**.\n- Khi $x \\to x_0^+$: $Q_1 \\to 0^+$ ($a>0$), $Q_2$ hữu hạn ⇒ $f(x) \\to +\\infty$ → tồn tại $x_1 \\in (x_0,1)$ có $f(x_1) > 0$.\n- Khi $x \\to 1^-$: $Q_2 \\to 0^-$ ($b>0$), $Q_1$ hữu hạn ⇒ $f(x) \\to -\\infty$ → tồn tại $x_2 \\in (x_1,1)$ có $f(x_2) < 0$.\n- Theo IVT trên $[x_1, x_2]$, tồn tại $c \\in (x_1, x_2) \\subset (-1,1)$ sao cho $f(c) = 0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -152,7 +152,7 @@
           "id": "b24-pitfall-ivt",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Thấy $f(1)f(3) < 0$ là kết luận có nghiệm ngay khi hàm bị gián đoạn giữa $[1, 3]$:** Ví dụ $f(x) = \\frac{1}{x - 2}$ có $f(1) = -1 < 0$ và $f(3) = 1 > 0$ nhưng phương trình $f(x) = 0$ **vô nghiệm** vì gián đoạn tại $x = 2$!\n- **Quên điều kiện đoạn ĐÓNG $[a, b]$ của Weierstrass:** Hàm $f(x) = x$ liên tục trên khoảng mở $(0, 1)$ nhưng không có cả max lẫn min trên $(0, 1)$.",
+          "markdown": "- **Dùng IVT qua điểm gián đoạn:** $f(x) = \\frac{1}{x-2}$ có $f(1)f(3) < 0$ nhưng vô nghiệm vì gián đoạn tại $x=2$.\n- **Quên đoạn đóng ở Weierstrass:** $f(x) = x$ liên tục trên $(0,1)$ nhưng không có $\\max$ hay $\\min$.",
           "sourceType": "slide",
           "slidePages": "internal"
         }

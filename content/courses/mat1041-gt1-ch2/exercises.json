@@ -12,12 +12,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Đổi sai số thành khoảng",
-            "content": "Điều kiện $|f(x)-1|<0.2$ tương đương $0.8<f(x)<1.2$. Theo nhánh giảm đã cho, hai mức biên đạt lần lượt tại $1.1$ và $0.7$. Vì vậy cần giữ $x$ trong $(0.7,1.1)$."
+            "stepTitle": "Đổi sai số sang khoảng",
+            "content": "$|f(x)-1|<0.2 \\iff 0.8<f(x)<1.2$; trên nhánh giảm hai biên đạt tại $x=1.1$ và $0.7 \\implies x\\in(0.7,1.1)$."
           },
           {
-            "stepTitle": "Tìm bán kính đối xứng",
-            "content": "Khoảng $|x-1|<\\delta$ kéo dài sang trái và phải như nhau. Hai khoảng cách đến biên là $1-0.7=0.3$ và $1.1-1=0.1$. Chọn số nhỏ hơn. Nếu tăng thêm thì $x=1.1$ lọt vào khoảng nhưng sai số bằng $0.2$, vi phạm dấu nhỏ hơn nghiêm ngặt."
+            "stepTitle": "Bán kính đối xứng",
+            "content": "Hai khoảng cách đến $1$: $1-0.7=0.3$ và $1.1-1=0.1$. Chọn số nhỏ hơn ($0.1$) để $|x-1|<\\delta$ nằm gọn trong $(0.7,1.1)$."
           }
         ],
         "finalAnswer": "$\\delta_{\\max}=0.1$"
@@ -42,11 +42,11 @@
         "steps": [
           {
             "stepTitle": "Giải bất đẳng thức",
-            "content": "Từ $-0.5<x^2-1<0.5$ suy ra $0.5<x^2<1.5$. Gần $1$ ta xét nhánh dương nên $\\sqrt{0.5}<x<\\sqrt{1.5}$."
+            "content": "$-0.5<x^2-1<0.5 \\iff 0.5<x^2<1.5$; nhánh dương quanh $1$: $\\sqrt{0.5}<x<\\sqrt{1.5}$."
           },
           {
-            "stepTitle": "So sánh hai khoảng cách",
-            "content": "Bán kính đối xứng không vượt quá $1-\\sqrt{0.5}\\approx0.2929$ bên trái và $\\sqrt{1.5}-1\\approx0.2247$ bên phải. Cận phải gần hơn. Nếu chọn lớn hơn, $x=\\sqrt{1.5}$ sẽ vi phạm điều kiện sai số."
+            "stepTitle": "Chọn bán kính",
+            "content": "Trái: $1-\\sqrt{0.5}\\approx0.2929$; phải: $\\sqrt{1.5}-1\\approx0.2247$ (nhỏ hơn → chọn)."
           }
         ],
         "finalAnswer": "$\\delta_{\\max}=\\sqrt{1.5}-1\\approx0.2247$"
@@ -70,19 +70,15 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Tách khoảng cách đến 2",
-            "content": "Cho $\\varepsilon>0$. Quy đồng được $|1/x-1/2|=|2-x|/(2|x|)$. Muốn chặn biểu thức theo $|x-2|$, cần giữ mẫu cách xa không."
+            "stepTitle": "Phân tích & chặn mẫu",
+            "content": "Cho $\\varepsilon>0$: $|1/x-1/2|=\\frac{|x-2|}{2|x|}$. Chặn $|x-2|<1 \\implies 1<x<3 \\implies \\frac{1}{2|x|}<\\frac{1}{2}$."
           },
           {
-            "stepTitle": "Chặn mẫu",
-            "content": "Chọn trước $|x-2|<1$ để $1<x<3$. Khi đó $1/(2|x|)<1/2$, nên chỉ cần thêm $|x-2|<2\\varepsilon$."
-          },
-          {
-            "stepTitle": "Kiểm tra lựa chọn",
-            "content": "Đặt $\\delta=\\min(1,2\\varepsilon)$. Nếu $0<|x-2|<\\delta$ thì $|1/x-1/2|<|x-2|/2<\\delta/2\\le\\varepsilon$."
+            "stepTitle": "Chọn $\\delta$ & kiểm tra",
+            "content": "Đặt $\\delta=\\min(1,2\\varepsilon)$: khi $0<|x-2|<\\delta$ thì $|1/x-1/2|<\\frac{|x-2|}{2}<\\frac{\\delta}{2}\\le\\varepsilon$."
           }
         ],
-        "finalAnswer": "$\\displaystyle\\lim_{x\\to2}1/x=1/2$ với $\\delta=\\min(1,2\\varepsilon)$."
+        "finalAnswer": "$\\lim_{x\\to2}\\frac{1}{x}=\\frac{1}{2}$ với $\\delta=\\min(1,2\\varepsilon)$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -104,14 +100,14 @@
         "steps": [
           {
             "stepTitle": "Nhân liên hợp",
-            "content": "Muốn xuất hiện $|x-a|$, nhân hiệu hai căn với tổng của chúng. Với $x\\ge0$ và $a>0$, $|\\sqrt x-\\sqrt a|=|x-a|/(\\sqrt x+\\sqrt a)\\le |x-a|/\\sqrt a$."
+            "content": "Với $x\\ge0, a>0$: $|\\sqrt{x}-\\sqrt{a}|=\\frac{|x-a|}{\\sqrt{x}+\\sqrt{a}}\\le\\frac{|x-a|}{\\sqrt{a}}$."
           },
           {
-            "stepTitle": "Chọn bán kính",
-            "content": "Cho $\\varepsilon>0$. Để bảo đảm $x>0$ và sai số nhỏ hơn $\\varepsilon$, chọn $\\delta=\\min(a,\\varepsilon\\sqrt a)$. Khi $0<|x-a|<\\delta$, ta có $x>a-\\delta\\ge0$ và $|\\sqrt x-\\sqrt a|<\\delta/\\sqrt a\\le\\varepsilon$."
+            "stepTitle": "Chọn $\\delta$ & kiểm tra",
+            "content": "Cho $\\varepsilon>0$, đặt $\\delta=\\min(a,\\varepsilon\\sqrt{a})$: khi $0<|x-a|<\\delta$ thì $x>0$ và $|\\sqrt{x}-\\sqrt{a}|<\\frac{\\delta}{\\sqrt{a}}\\le\\varepsilon$."
           }
         ],
-        "finalAnswer": "$\\displaystyle\\lim_{x\\to a}\\sqrt x=\\sqrt a$ với mọi $a>0$."
+        "finalAnswer": "$\\lim_{x\\to a}\\sqrt{x}=\\sqrt{a}$ ($a>0$)."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -132,19 +128,15 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Giả sử có giới hạn",
-            "content": "Giả sử giới hạn là $L$. Hai giá trị của hàm cách nhau $1$, nên chọn $\\varepsilon=1/2$. Khi đó phải tồn tại $\\delta>0$ sao cho $0<|t|<\\delta$ kéo theo $|H(t)-L|<1/2$."
+            "stepTitle": "Phản chứng",
+            "content": "Giả sử $\\lim_{t\\to0}H(t)=L$. Chọn $\\varepsilon=1/2$, tồn tại $\\delta>0$ để $0<|t|<\\delta \\implies |H(t)-L|<1/2$."
           },
           {
-            "stepTitle": "Chọn hai điểm hai phía",
-            "content": "Lấy $t_1=-\\delta/2$ và $t_2=\\delta/2$. Cả hai thỏa điều kiện nhưng $H(t_1)=0$ và $H(t_2)=1$. Vì vậy $|L|<1/2$ và $|1-L|<1/2$."
-          },
-          {
-            "stepTitle": "Dẫn tới mâu thuẫn",
-            "content": "Bất đẳng thức tam giác cho $1=|(1-L)+L|\\le|1-L|+|L|<1$, vô lý."
+            "stepTitle": "Chọn 2 điểm & mâu thuẫn",
+            "content": "Lấy $t_1=-\\delta/2$ ($H=0$), $t_2=\\delta/2$ ($H=1$) ⇒ $|L|<1/2$ và $|1-L|<1/2$; suy ra $1=|(1-L)+L|\\le|1-L|+|L|<1$ (vô lý)."
           }
         ],
-        "finalAnswer": "$\\displaystyle\\lim_{t\\to0}H(t)$ không tồn tại."
+        "finalAnswer": "$\\lim_{t\\to0}H(t)$ không tồn tại."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -165,16 +157,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn sai số",
-            "content": "Giả sử giới hạn là $L$. Với $\\varepsilon=1/2$, định nghĩa đòi hỏi một $\\delta>0$ sao cho $0<|x|<\\delta$ kéo theo $|f(x)-L|<1/2$."
+            "stepTitle": "Phản chứng",
+            "content": "Giả sử giới hạn là $L$; với $\\varepsilon=1/2$ tồn tại $\\delta>0$ sao cho $0<|x|<\\delta \\implies |f(x)-L|<1/2$."
           },
           {
-            "stepTitle": "Dựng hai điểm gần 0",
-            "content": "Chọn số nguyên $n>\\sqrt2/\\delta$. Khi ấy $0<1/n<\\sqrt2/n<\\delta$. Điểm đầu hữu tỉ nên giá trị là $0$, điểm sau vô tỉ nên giá trị là $1$."
-          },
-          {
-            "stepTitle": "Bác bỏ giới hạn chung",
-            "content": "Hai điểm buộc $|L|<1/2$ và $|1-L|<1/2$. Cộng lại mâu thuẫn với $1\\le|L|+|1-L|$."
+            "stepTitle": "Chọn 2 điểm & mâu thuẫn",
+            "content": "Chọn $n>\\sqrt{2}/\\delta$: $1/n\\in\\mathbb{Q}$ ($f=0$), $\\sqrt{2}/n\\notin\\mathbb{Q}$ ($f=1$) đều trong $(0,\\delta)$ ⇒ $1\\le|L|+|1-L|<1$ (vô lý)."
           }
         ],
         "finalAnswer": "Giới hạn tại $0$ không tồn tại."
@@ -198,15 +186,15 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Giải điều kiện vượt ngưỡng",
-            "content": "Cho $M>0$ tùy ý. Khi $x\\ne-3$, bất đẳng thức $1/(x+3)^2>M$ tương đương $(x+3)^2<1/M$, tức $|x+3|<1/\\sqrt M$."
+            "stepTitle": "Giải ngưỡng $M>0$",
+            "content": "$\\frac{1}{(x+3)^2}>M \\iff (x+3)^2<\\frac{1}{M} \\iff |x+3|<\\frac{1}{\\sqrt{M}}$ ($x\\ne-3$)."
           },
           {
-            "stepTitle": "Kiểm tra định nghĩa",
-            "content": "Chọn $\\delta=1/\\sqrt M$. Nếu $0<|x-(-3)|<\\delta$ thì $0<(x+3)^2<1/M$. Lấy nghịch đảo các số dương đảo chiều bất đẳng thức, được $1/(x+3)^2>M$."
+            "stepTitle": "Kiểm chứng",
+            "content": "Chọn $\\delta=1/\\sqrt{M}$: $0<|x+3|<\\delta \\implies 0<(x+3)^2<1/M \\implies \\frac{1}{(x+3)^2}>M$."
           }
         ],
-        "finalAnswer": "$\\displaystyle\\lim_{x\\to-3}\\frac1{(x+3)^2}=+\\infty$."
+        "finalAnswer": "$\\lim_{x\\to-3}\\frac{1}{(x+3)^2}=+\\infty$."
       },
       "isCompleted": false,
       "difficulty": "foundation",
@@ -227,19 +215,19 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Đọc giá trị tại điểm ghép",
-            "content": "Liên tục bên nào thì giới hạn bên đó phải bằng giá trị tại chấm đặc. Ở $-4$, lỗ thủng cho thấy giá trị bị thiếu hoặc không khớp với giới hạn chung nên không liên tục từ phía nào."
+            "stepTitle": "Tại $-4$",
+            "content": "Lỗ thủng ⇒ $f(-4)$ thiếu hoặc lệch giới hạn chung ⇒ không liên tục phía nào."
           },
           {
-            "stepTitle": "Xét hai bước nhảy",
-            "content": "Tại $-2$, chấm đặc trên nhánh trái nên chỉ giới hạn trái bằng $f(-2)$. Tại $2$, chấm đặc trên nhánh phải nên chỉ giới hạn phải bằng $f(2)$."
+            "stepTitle": "Tại $-2$ và $2$",
+            "content": "Tại $-2$: chấm đặc bên trái ⇒ chỉ liên tục trái. Tại $2$: chấm đặc bên phải ⇒ chỉ liên tục phải."
           },
           {
-            "stepTitle": "Phân biệt phần dữ kiện còn thiếu",
-            "content": "Ở $4$ đề chỉ nói có gián đoạn. Muốn xác định tính liên tục từng phía phải biết vị trí chấm đặc và hai giới hạn một phía. Chẳng hạn một bước nhảy có chấm đặc bên trái khác với một lỗ thủng."
+            "stepTitle": "Tại $4$",
+            "content": "Đề chỉ nêu có gián đoạn, thiếu vị trí chấm đặc và hai giới hạn một phía ⇒ chưa đủ dữ kiện phân loại."
           }
         ],
-        "finalAnswer": "Gián đoạn tại $-4,-2,2,4$. Tại $-4$ không liên tục bên nào, tại $-2$ chỉ liên tục trái, tại $2$ chỉ liên tục phải. Chưa đủ dữ kiện phân loại từng phía tại $4$."
+        "finalAnswer": "Gián đoạn: $-4$ (không phía nào), $-2$ (trái), $2$ (phải), $4$ (thiếu dữ kiện)."
       },
       "isCompleted": false,
       "difficulty": "foundation",
@@ -287,12 +275,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra giá trị hàm",
-                "content": "Tại $-2$, mẫu $x+2$ bằng không nên hàm không xác định. Muốn liên tục tại một điểm trước hết cần có giá trị hàm tại đó."
+                "stepTitle": "Kiểm tra tại $-2$",
+                "content": "Mẫu $x+2=0$ nên $f(-2)$ không xác định."
               },
               {
-                "stepTitle": "Kiểm tra hai phía",
-                "content": "Đặt $x=-2+h$. Khi ấy $f(x)=1/h$, tiến tới $-\\infty$ nếu $h\\to0^-$ và $+\\infty$ nếu $h\\to0^+$. Do đó không thể lấp chỗ trống bằng một số hữu hạn."
+                "stepTitle": "Hai phía",
+                "content": "Đặt $x=-2+h$: $f(x)=1/h \\to -\\infty$ ($h\\to0^-$) và $+\\infty$ ($h\\to0^+$)."
               }
             ],
             "finalAnswer": "Gián đoạn vô cực tại $x=-2$."
@@ -305,15 +293,15 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Kiểm tra giá trị được gán",
-                "content": "Đề đã đặt $f(-2)=1$. Để xét giới hạn, chỉ xét $x\\ne-2$ nên giá trị riêng này không ảnh hưởng đến hành vi lân cận."
+                "stepTitle": "So giá trị & giới hạn",
+                "content": "Giới hạn chỉ xét $x\\ne-2$, không phụ thuộc $f(-2)=1$."
               },
               {
-                "stepTitle": "So sánh với giới hạn",
-                "content": "Đặt $x=-2+h$ với $h\\ne0$. Khi ấy $f=1/h$, tiến về $-\\infty$ bên trái và $+\\infty$ bên phải. Không bên nào tiến về $1$."
+                "stepTitle": "Hai phía",
+                "content": "Với $x=-2+h$ ($h\\ne0$), $f=1/h \\to \\pm\\infty$ (không tiến về $1$)."
               }
             ],
-            "finalAnswer": "Hàm vẫn gián đoạn vô cực tại $-2$ dù $f(-2)=1$."
+            "finalAnswer": "Gián đoạn vô cực tại $x=-2$ (dù $f(-2)=1$)."
           }
         }
       ]
@@ -328,12 +316,12 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Tìm điểm cần kiểm tra",
-            "content": "Với $R>0$, nhánh trong là hàm tuyến tính của $r$ nên liên tục kể cả bên phải tại $0$. Nhánh ngoài có mẫu $r^2>0$ với $r\\ge R$. Chỉ còn điểm ghép $R$."
+            "stepTitle": "Điểm ghép $r=R$",
+            "content": "Nhánh trong (tuyến tính) liên tục trên $[0,R]$; nhánh ngoài (mẫu $r^2>0$) liên tục trên $[R,+\\infty)$."
           },
           {
-            "stepTitle": "So sánh hai giới hạn",
-            "content": "Từ trong ra, $\\lim_{r\\to R^-}F(r)=GMR/R^3=GM/R^2$. Từ ngoài vào, $\\lim_{r\\to R^+}F(r)=GM/R^2=F(R)$. Hai giới hạn trùng giá trị hàm."
+            "stepTitle": "So hai phía tại $R$",
+            "content": "$\\lim_{r\\to R^-}F=\\frac{GMR}{R^3}=\\frac{GM}{R^2}=\\lim_{r\\to R^+}F=F(R)$."
           }
         ],
         "finalAnswer": "$F$ liên tục trên $[0,+\\infty)$."
@@ -357,16 +345,16 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Ghép tại 2",
-            "content": "Với $x<2$, phân tích $x^2-4=(x-2)(x+2)$ cho nhánh đầu bằng $x+2$. Giới hạn trái tại $2$ bằng $4$, nên $4a-2b+3=4$, hay $4a-2b=1$."
+            "stepTitle": "Ghép tại $x=2$",
+            "content": "$x<2$: $\\frac{x^2-4}{x-2}=x+2\\to4$; cho bằng $f(2)=4a-2b+3 \\implies 4a-2b=1\\;(1)$."
           },
           {
-            "stepTitle": "Ghép tại 3",
-            "content": "Giới hạn trái $9a-3b+3$ phải bằng $f(3)=6-a+b$. Chuyển vế được $10a-4b=3$."
+            "stepTitle": "Ghép tại $x=3$",
+            "content": "$9a-3b+3=f(3)=6-a+b \\implies 10a-4b=3\\;(2)$."
           },
           {
             "stepTitle": "Giải hệ",
-            "content": "Nhân phương trình đầu với $2$ được $8a-4b=2$. Lấy phương trình sau trừ phương trình này cho $2a=1$, tức $a=1/2$. Thế lại $2-2b=1$ cho $b=1/2$. Các nhánh đều liên tục bên trong nên hai điều kiện là đủ."
+            "content": "$(2)-2(1)$: $2a=1 \\implies a=1/2 \\implies b=1/2$."
           }
         ],
         "finalAnswer": "$a=b=1/2$"
@@ -390,15 +378,15 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn hai dãy cùng tiến tới một điểm",
-            "content": "Lấy $a$ thực bất kỳ. Vì cả số hữu tỉ và vô tỉ đều trù mật, trong mỗi khoảng $(a,a+1/n)$ chọn được $r_n$ hữu tỉ và $s_n$ vô tỉ. Hai dãy cùng tiến tới $a$ vì khoảng cách tới $a$ nhỏ hơn $1/n$."
+            "stepTitle": "Hai dãy tiến về $a$",
+            "content": "Với mọi $a\\in\\mathbb{R}$, do $\\mathbb{Q}$ và $\\mathbb{R}\\setminus\\mathbb{Q}$ trù mật, chọn $r_n\\in\\mathbb{Q}$ và $s_n\\notin\\mathbb{Q}$ trong $(a,a+1/n)$ ⇒ $r_n, s_n \\to a$."
           },
           {
-            "stepTitle": "So sánh giá trị hàm",
-            "content": "Theo định nghĩa, $f(r_n)=0$ và $f(s_n)=1$ với mọi $n$. Nếu hàm liên tục tại $a$ thì cả hai dãy giá trị phải tiến đến cùng $f(a)$. Hai giới hạn khác nhau nên điều đó không xảy ra."
+            "stepTitle": "Mâu thuẫn",
+            "content": "$f(r_n)=0\\to0$ còn $f(s_n)=1\\to1$; hai giới hạn lệch nên không liên tục tại $a$."
           }
         ],
-        "finalAnswer": "Hàm gián đoạn tại mọi $a\\in\\mathbb R$."
+        "finalAnswer": "Gián đoạn tại mọi $a\\in\\mathbb{R}$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -419,15 +407,15 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Kiểm tra tại 0",
-            "content": "Trong cả hai trường hợp hữu tỉ và vô tỉ, $0\\le|g(x)|\\le|x|$. Vì $|x|\\to0$ khi $x\\to0$, định lý kẹp cho $g(x)\\to0=g(0)$."
+            "stepTitle": "Tại $x=0$",
+            "content": "$0\\le|g(x)|\\le|x|\\to0$; theo Nguyên lý Kẹp, $g(x)\\to0=g(0)$ ⇒ liên tục."
           },
           {
-            "stepTitle": "Loại các điểm khác",
-            "content": "Với $a\\ne0$, chọn hai dãy hữu tỉ $r_n$ và vô tỉ $s_n$ cùng tiến đến $a$. Ta có $g(r_n)=0\\to0$, trong khi $g(s_n)=s_n\\to a\\ne0$. Vì hai giới hạn khác nhau, hàm không liên tục tại $a$."
+            "stepTitle": "Tại $a\\ne0$",
+            "content": "Chọn $r_n\\in\\mathbb{Q}, s_n\\notin\\mathbb{Q}$ cùng $\\to a$: $g(r_n)=0\\to0 \\ne a\\leftarrow g(s_n)$ ⇒ gián đoạn."
           }
         ],
-        "finalAnswer": "Tập điểm liên tục là $\\{0\\}$."
+        "finalAnswer": "Tập liên tục: $\\{0\\}$."
       },
       "isCompleted": false,
       "difficulty": "advanced",
@@ -448,15 +436,15 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Xét ngoài gốc",
-            "content": "Khi $x\\ne0$, hàm $1/x$ liên tục. Hợp với sin rồi nhân đa thức $x^4$ vẫn liên tục. Không thể dùng lập luận này tại $0$ vì $1/x$ không xác định ở đó."
+            "stepTitle": "Ngoài $x=0$",
+            "content": "Với $x\\ne0$, $x^4\\sin(1/x)$ là tích và hợp các hàm liên tục."
           },
           {
-            "stepTitle": "Dùng định lý kẹp tại gốc",
-            "content": "Vì $|\\sin(1/x)|\\le1$, ta có $0\\le|x^4\\sin(1/x)|\\le x^4$. Chặn trên tiến tới $0$, nên $\\lim_{x\\to0}f(x)=0=f(0)$."
+            "stepTitle": "Tại $x=0$",
+            "content": "$0\\le|x^4\\sin(1/x)|\\le x^4\\to0$; theo Nguyên lý Kẹp, $\\lim_{x\\to0}f(x)=0=f(0)$."
           }
         ],
-        "finalAnswer": "Hàm liên tục trên $\\mathbb R$."
+        "finalAnswer": "Liên tục trên $\\mathbb{R}$."
       },
       "isCompleted": false,
       "difficulty": "foundation",
@@ -477,19 +465,19 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Chọn khoảng không có cực",
-            "content": "Đặt $Q_1=x^3+2x^2-1=(x+1)(x^2+x-1)$ và $Q_2=x^3+x-2=(x-1)(x^2+x+2)$. Gọi $r=(\\sqrt5-1)/2$ là nghiệm dương của $Q_1$. Trên $(r,1)$ có $Q_1>0$ và $Q_2<0$ vì $x^2+x+2=(x+1/2)^2+7/4>0$."
+            "stepTitle": "Chọn khoảng không cực",
+            "content": "$Q_1=(x+1)(x^2+x-1)$ có nghiệm $r=(\\sqrt{5}-1)/2\\in(-1,1)$; $Q_2=(x-1)(x^2+x+2)$ ($x^2+x+2>0$). Trên $(r,1)$: $Q_1>0, Q_2<0$."
           },
           {
-            "stepTitle": "Xét tử sau khi quy đồng",
-            "content": "Trong khoảng này phương trình tương đương $P(x)=aQ_2(x)+bQ_1(x)=0$. Đa thức $P$ liên tục cả trên đoạn đóng $[r,1]$, dù phân thức ban đầu không xác định tại hai đầu."
+            "stepTitle": "Quy đồng tử số",
+            "content": "Trên $(r,1)$, phương trình tương đương đa thức $P(x)=aQ_2(x)+bQ_1(x)=0$ (liên tục trên $[r,1]$)."
           },
           {
-            "stepTitle": "Kiểm tra dấu hai đầu",
-            "content": "Tại $r$ có $P(r)=aQ_2(r)<0$ do $a>0$. Tại $1$ có $P(1)=bQ_1(1)=2b>0$. Định lý giá trị trung gian cho $c\\in(r,1)$ thỏa $P(c)=0$. Hai mẫu đều khác không tại $c$ nên đây là nghiệm thật của phương trình gốc."
+            "stepTitle": "Áp dụng IVT",
+            "content": "$P(r)=aQ_2(r)<0$ ($a>0$), $P(1)=bQ_1(1)=2b>0$ ⇒ tồn tại $c\\in(r,1)$ có $P(c)=0$ (hai mẫu khác $0$)."
           }
         ],
-        "finalAnswer": "Có ít nhất một nghiệm trong $\\left((\\sqrt5-1)/2,1\\right)\\subset(-1,1)$."
+        "finalAnswer": "Có nghiệm trong $((\\sqrt{5}-1)/2,1)\\subset(-1,1)$."
       },
       "isCompleted": false,
       "difficulty": "advanced",
@@ -577,12 +565,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Cả tử và mẫu bậc một nên chia cho $x$ để tách hệ số dẫn đầu. Vì $3/x$ và $1/x$ đều tiến về $0$, tử mới tiến đến $4$ và mẫu mới đến $5\\ne0$."
+                "stepTitle": "Chia $x$",
+                "content": "Chia tử và mẫu cho $x$ được $\\frac{4+3/x}{5-1/x}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{4 + 3/x}{5 - 1/x} = \\frac{4}{5}$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "$3/x, 1/x \\to 0 \\implies \\frac{4}{5}$."
               }
             ],
             "finalAnswer": "$4/5$"
@@ -595,12 +583,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Mẫu tăng theo $x$ còn tử cố định. Chia cả hai cho $x$ được tử $-2/x\\to0$ và mẫu $3+7/x\\to3$. Mẫu có giới hạn khác không nên có thể lấy thương hai giới hạn."
+                "stepTitle": "Chia $x$",
+                "content": "Được $\\frac{-2/x}{3+7/x}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{-2/x}{3 + 7/x} = 0$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Tử $\\to 0$, mẫu $\\to 3 \\implies 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -613,12 +601,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Vì bậc cao nhất của mẫu là $3$, chia cả hai cho $t^3$ được $\\frac{3/t+1/t^2}{1-4/t^2+1/t^3}$. Từng lũy thừa nghịch đảo tiến đến không nên tử mới về $0$, mẫu mới về $1$."
+                "stepTitle": "Chia $t^3$",
+                "content": "Được $\\frac{3/t+1/t^2}{1-4/t^2+1/t^3}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Bậc tử ($2$) $<$ bậc mẫu ($3$): chia $t^3 \\implies \\frac{0}{1} = 0$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Tử $\\to 0$, mẫu $\\to 1 \\implies 0$."
               }
             ],
             "finalAnswer": "$0$"
@@ -631,12 +619,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Khi $t\\to-\\infty$, $1/t$ tiến đến $0$ từ bên âm và $1/t^2$ tiến đến $0$ từ bên dương. Chia cho $t^2$ giữ lại hệ số bậc hai là $6$ ở tử và $-2$ ở mẫu. Dấu âm của kết quả đến từ hệ số mẫu."
+                "stepTitle": "Chia $t^2$",
+                "content": "Được $\\frac{6+1/t-5/t^2}{9/t^2-2}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $t^2$: $\\lim_{t \\to -\\infty} \\frac{6 + 1/t - 5/t^2}{9/t^2 - 2} = \\frac{6}{-2} = -3$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Khi $t\\to-\\infty$: $\\frac{6}{-2}=-3$."
               }
             ],
             "finalAnswer": "$-3$"
@@ -649,12 +637,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Chia cho $r^3$ vì đây là bậc cao nhất. Hạng $r/r^3=1/r^2$ và $-r^2/r^3=-1/r$ đều tiến về $0$, chỉ còn hai hệ số $-1,3$ của các hạng bậc ba."
+                "stepTitle": "Chia $r^3$",
+                "content": "Được $\\frac{1/r^2-1}{2/r^3-1/r+3}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $r^3$: $\\lim_{r \\to \\infty} \\frac{1/r^2 - 1}{2/r^3 - 1/r + 3} = -\\frac{1}{3}$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Cho $r\\to\\infty$: $-\\frac{1}{3}$."
               }
             ],
             "finalAnswer": "$-1/3$"
@@ -667,12 +655,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Tách hệ số bậc cao nhất",
-                "content": "Chia cả tử và mẫu cho $x^3$ được $\\frac{3-8/x^2+2/x^3}{4-5/x-2/x^3}$. Bước này loại dạng thương hai đại lượng tăng vô hạn."
+                "stepTitle": "Chia $x^3$",
+                "content": "Được $\\frac{3-8/x^2+2/x^3}{4-5/x-2/x^3}$."
               },
               {
-                "stepTitle": "Lấy giới hạn từng hạng",
-                "content": "Vì $1/x,1/x^2,1/x^3$ đều tiến về $0$, tử mới về $3$ còn mẫu về $4\\ne0$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Cho $x\\to\\infty$: $\\frac{3}{4}$."
               }
             ],
             "finalAnswer": "$3/4$"
@@ -685,12 +673,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Vì $\\sqrt x\\to+\\infty$, chia cho $\\sqrt x$ để đưa các hằng số thành $4/\\sqrt x$ và $2/\\sqrt x$, đều tiến đến $0$. Hai hạng chứa căn khi chia trở thành $-1$ và $1$."
+                "stepTitle": "Chia $\\sqrt{x}$",
+                "content": "Được $\\frac{4/\\sqrt{x}-1}{2/\\sqrt{x}+1}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $\\sqrt{x}$: $\\lim_{x \\to \\infty} \\frac{4/\\sqrt{x} - 1}{2/\\sqrt{x} + 1} = -1$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Cho $x\\to\\infty$: $-1$."
               }
             ],
             "finalAnswer": "$-1$"
@@ -703,12 +691,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Tử là tích hai đa thức bậc hai, mẫu là bình phương đa thức bậc hai. Chia từng nhân tử cho $u^2$ tương đương chia tử và mẫu cho $u^4$. Vì $1/u^2\\to0$, ba nhân tử chuẩn hóa lần lượt tiến tới $1,2,1$."
+                "stepTitle": "Chia $u^4$",
+                "content": "Được $\\frac{(1+u^{-2})(2-u^{-2})}{(1+2u^{-2})^2}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $u^4$: $\\lim_{u \\to -\\infty} \\frac{(1 + u^{-2})(2 - u^{-2})}{(1 + 2u^{-2})^2} = 2$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Cho $u\\to-\\infty$: $\\frac{1\\cdot2}{1^2}=2$."
               }
             ],
             "finalAnswer": "$2$"
@@ -721,12 +709,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Chia cho $x$ để mẫu tiến đến $4>0$. Ở tử, $\\sqrt x/x=1/\\sqrt x\\to0$ nhưng $3x^2/x=3x\\to+\\infty$. Do mẫu có giới hạn dương hữu hạn, thương tăng không bị chặn."
+                "stepTitle": "Chia $x$",
+                "content": "Được $\\frac{x^{-1/2}+3x}{4-1/x}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Chia $x$: $\\lim_{x \\to \\infty} \\frac{x^{-1/2} + 3x}{4 - 1/x} = +\\infty$ (bậc tử $2 > 1$)."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Tử $\\to+\\infty$, mẫu $\\to4 \\implies +\\infty$."
               }
             ],
             "finalAnswer": "$+\\infty$"
@@ -739,15 +727,15 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Tách $t^2$ trong căn cho $\\sqrt{2t^2-1}=|t|\\sqrt{2-1/t^2}$. Vì $t\\to+\\infty$, có thể thay $|t|$ bằng $t$ rồi chia cả hai cho $t$. Mẫu mới tiến tới $\\sqrt2>0$."
+                "stepTitle": "Rút căn ($t>0$)",
+                "content": "$\\sqrt{2t^2-1}=t\\sqrt{2-1/t^2}$; chia $t$ được $\\frac{1+3/t}{\\sqrt{2-1/t^2}}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Với $t > 0$, $\\sqrt{t^2} = t$: chia $t$ được $\\lim_{t \\to \\infty} \\frac{1 + 3/t}{\\sqrt{2 - 1/t^2}} = \\frac{1}{\\sqrt{2}}$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Cho $t\\to\\infty$: $\\frac{1}{\\sqrt{2}}$."
               }
             ],
-            "finalAnswer": "$1/\\sqrt2$"
+            "finalAnswer": "$1/\\sqrt{2}$"
           }
         },
         {
@@ -757,12 +745,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Viết $\\sqrt{1+4x^6}=|x^3|\\sqrt{4+x^{-6}}$. Khi $x\\to+\\infty$ ta có $|x^3|=x^3$. Chia cho $x^3$ thì tử mới tiến đến $2$ và mẫu $2/x^3-1$ tiến đến $-1$."
+                "stepTitle": "Rút căn ($x\\to+\\infty$)",
+                "content": "$\\sqrt{1+4x^6}=x^3\\sqrt{x^{-6}+4}$; chia $x^3$ được $\\frac{\\sqrt{x^{-6}+4}}{2x^{-3}-1}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Với $x \\to +\\infty$, $\\sqrt{x^6} = x^3$: chia $x^3$ được $\\frac{\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{2}{-1} = -2$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Được $\\frac{2}{-1}=-2$."
               }
             ],
             "finalAnswer": "$-2$"
@@ -775,12 +763,12 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn phương pháp",
-                "content": "Ở phía âm, $\\sqrt{x^6}=|x^3|=-x^3$. Vì vậy khi chia cả hai cho $x^3$, tử là $-\\sqrt{4+x^{-6}}$ và mẫu là $2/x^3-1$. Cả hai giới hạn đều âm nên thương dương."
+                "stepTitle": "Rút căn ($x\\to-\\infty$)",
+                "content": "$x^3<0 \\implies \\sqrt{x^6}=|x^3|=-x^3$; chia $x^3$ được $\\frac{-\\sqrt{x^{-6}+4}}{2x^{-3}-1}$."
               },
               {
-                "stepTitle": "Tính và rút gọn",
-                "content": "Với $x \\to -\\infty$, $x^3 < 0 \\implies \\sqrt{x^6} = |x^3| = -x^3$: chia $x^3$ được $\\frac{-\\sqrt{x^{-6} + 4}}{2x^{-3} - 1} = \\frac{-2}{-1} = 2$."
+                "stepTitle": "Lấy giới hạn",
+                "content": "Được $\\frac{-2}{-1}=2$."
               }
             ],
             "finalAnswer": "$2$"
@@ -798,19 +786,19 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Tính lượng muối và thể tích",
-            "content": "Bể ban đầu không có muối. Mỗi phút thêm $25$ L chứa $30\\cdot25=750$ g muối. Sau $t$ phút lượng muối là $750t$ g và thể tích là $5000+25t$ L theo mô hình chỉ có dòng vào."
+            "stepTitle": "Muối & thể tích",
+            "content": "Sau $t$ phút: muối $25\\cdot30t=750t$ g; thể tích $5000+25t$ L."
           },
           {
-            "stepTitle": "Lập nồng độ",
-            "content": "Chia khối lượng muối cho thể tích được $C(t)=750t/(5000+25t)$. Chia cả hai cho $25$ cho $C(t)=30t/(200+t)$."
+            "stepTitle": "Hàm nồng độ",
+            "content": "$C(t)=\\frac{750t}{5000+25t}=\\frac{30t}{200+t}$ g/L."
           },
           {
-            "stepTitle": "Lấy giới hạn",
-            "content": "Với $t>0$, chia tiếp cho $t$ được $C(t)=30/(200/t+1)\\to30$. Phần nước tinh khiết ban đầu ngày càng chiếm tỉ lệ nhỏ."
+            "stepTitle": "Giới hạn",
+            "content": "Chia $t$: $\\lim_{t\\to\\infty}\\frac{30}{200/t+1}=30$ g/L."
           }
         ],
-        "finalAnswer": "$C(t)=30t/(200+t)$ g/L, $\\displaystyle\\lim_{t\\to\\infty}C(t)=30$ g/L."
+        "finalAnswer": "$C(t)=30t/(200+t)$ g/L; $\\lim=30$ g/L."
       },
       "isCompleted": false,
       "difficulty": "foundation",
@@ -1010,15 +998,15 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn cách ước lượng",
-                "content": "Bảng số liệu không xác định duy nhất độ dốc tiếp tuyến. Nếu đường cong đủ trơn và không thay đổi độ cong quá nhanh gần năm 2010, có thể dùng dây cung đối xứng quanh năm đó để xấp xỉ tiếp tuyến."
+                "stepTitle": "Dây cung đối xứng",
+                "content": "Dùng hai mốc gần nhất $(2008,16680)$ và $(2012,18066)$ để xấp xỉ tiếp tuyến tại 2010."
               },
               {
                 "stepTitle": "Tính độ dốc",
-                "content": "Hai điểm gần nhất ở hai phía là $(2008,16680)$ và $(2012,18066)$. Hệ số góc là $(18066-16680)/(2012-2008)=1386/4=346.5$. Đây là một ước lượng, không phải giá trị chính xác suy ra từ bảng."
+                "content": "$\\frac{18066-16680}{2012-2008}=\\frac{1386}{4}=346.5$ (giá trị ước lượng từ bảng)."
               }
             ],
-            "finalAnswer": "Khoảng $347$ cửa hàng/năm theo dây cung đối xứng."
+            "finalAnswer": "$\\approx347$ cửa hàng/năm."
           }
         }
       ]
@@ -1033,19 +1021,19 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Lập thương sai phân",
-            "content": "Tại $0$, dùng định nghĩa vì công thức chứa $1/x$ không áp dụng ở gốc. Với $h\\ne0$, $\\frac{f(h)-f(0)}h=\\frac{h\\sin(1/h)}h=\\sin(1/h)$."
+            "stepTitle": "Thương sai phân",
+            "content": "Tại $0$: $\\frac{f(h)-f(0)}{h}=\\frac{h\\sin(1/h)}{h}=\\sin(1/h)$ ($h\\ne0$)."
           },
           {
-            "stepTitle": "Dựng hai dãy",
-            "content": "Chọn $h_n=1/(\\pi/2+2n\\pi)$ và $k_n=1/(3\\pi/2+2n\\pi)$. Cả hai tiến về $0$, nhưng $\\sin(1/h_n)=1$ còn $\\sin(1/k_n)=-1$."
+            "stepTitle": "Hai dãy tiến về $0$",
+            "content": "$h_n=\\frac{1}{\\pi/2+2n\\pi}$ ($\\sin=1$) và $k_n=\\frac{1}{3\\pi/2+2n\\pi}$ ($\\sin=-1$) ⇒ không có đạo hàm."
           },
           {
-            "stepTitle": "So sánh với tính liên tục",
-            "content": "Thương sai phân có hai giới hạn khác nhau nên không tồn tại đạo hàm. Tuy vậy $|f(x)|\\le|x|$ cho thấy $f(x)\\to0=f(0)$."
+            "stepTitle": "Tính liên tục",
+            "content": "$|f(x)|\\le|x|\\to0=f(0)$ ⇒ vẫn liên tục tại $0$."
           }
         ],
-        "finalAnswer": "Hàm liên tục nhưng không khả vi tại $0$."
+        "finalAnswer": "Liên tục nhưng không khả vi tại $0$."
       },
       "isCompleted": false,
       "difficulty": "application",
@@ -1066,19 +1054,19 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Xác định độ dốc chắc chắn",
-            "content": "Tại hai cực trị trơn bên trong đoạn, tiếp tuyến nằm ngang nên $f'(1)=f'(5)=0$. Hàm giảm từ $1$ đến $5$ và dốc xuống mạnh nhất ở $3$. Các điểm mô tả trong đề không xác định duy nhất những đạo hàm còn lại."
+            "stepTitle": "Cực trị chắc chắn",
+            "content": "Tiếp tuyến ngang tại $x=1, 5 \\implies f'(1)=f'(5)=0$; giảm mạnh nhất ở $x=3$."
           },
           {
-            "stepTitle": "Chọn một đường cong để ước lượng",
-            "content": "Dùng đường sin gần đúng có đường giữa $(2-1)/2=0.5$, biên độ $(2+1)/2=1.5$ và nửa chu kỳ $5-1=4$. Chọn $p(x)=0.5+1.5\\sin(\\pi(x+1)/4)$ để đạt cực đại ở $1$. Mô hình cho $p(6)\\approx-0.56$, gần dữ kiện $-0.5$."
+            "stepTitle": "Khớp đường sin",
+            "content": "Đường giữa $0.5$, biên độ $1.5$, nửa chu kỳ $4$: $p(x)=0.5+1.5\\sin\\left(\\frac{\\pi(x+1)}{4}\\right)$ (kiểm: $p(6)\\approx-0.56$)."
           },
           {
-            "stepTitle": "Lấy đạo hàm mô hình",
-            "content": "Ta có $p'(x)=(3\\pi/8)\\cos(\\pi(x+1)/4)$. Thế lần lượt $0$ đến $7$, dùng $3\\pi/8\\approx1.18$ và $(3\\pi/8)/\\sqrt2\\approx0.83$. Ở hai đầu đoạn hiểu là độ dốc một phía."
+            "stepTitle": "Đạo hàm $p'(x)$",
+            "content": "$p'(x)=\\frac{3\\pi}{8}\\cos\\left(\\frac{\\pi(x+1)}{4}\\right)$ với $\\frac{3\\pi}{8}\\approx1.18$, $\\frac{3\\pi}{8\\sqrt{2}}\\approx0.83$."
           }
         ],
-        "finalAnswer": "Một ước lượng theo thứ tự từ $0$ đến $7$ là $(0.83,0,-0.83,-1.18,-0.83,0,0.83,1.18)$."
+        "finalAnswer": "$(0.83,0,-0.83,-1.18,-0.83,0,0.83,1.18)$."
       },
       "isCompleted": false,
       "difficulty": "foundation",
@@ -1368,19 +1356,19 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Quy đồng",
-                "content": "Miền của hàm là $x\\ge0$. Với $x>0$, hiệu hai giá trị chia cho $h$ bằng $\\frac{\\sqrt x-\\sqrt{x+h}}{h(1+\\sqrt{x+h})(1+\\sqrt x)}$."
+                "stepTitle": "Quy đồng ($x>0$)",
+                "content": "$D_g=[0,+\\infty)$; $\\frac{g(x+h)-g(x)}{h}=\\frac{\\sqrt{x}-\\sqrt{x+h}}{h(1+\\sqrt{x+h})(1+\\sqrt{x})}$."
               },
               {
-                "stepTitle": "Nhân liên hợp",
-                "content": "Nhân với tổng hai căn để tử thành $x-(x+h)=-h$. Khử $h$ rồi cho $h\\to0$ được $-1/[2\\sqrt x(1+\\sqrt x)^2]$."
+                "stepTitle": "Liên hợp & giới hạn",
+                "content": "Nhân $\\sqrt{x}+\\sqrt{x+h}$ → tử $-h$; khử $h$, cho $h\\to0$: $-\\frac{1}{2\\sqrt{x}(1+\\sqrt{x})^2}$."
               },
               {
-                "stepTitle": "Kiểm tra đầu mút",
-                "content": "Tại $0$, thương sai phân phải bằng $(1/(1+\\sqrt h)-1)/h=-1/[\\sqrt h(1+\\sqrt h)]\\to-\\infty$. Vậy không có đạo hàm hữu hạn tại $0$."
+                "stepTitle": "Tại biên $x=0$",
+                "content": "$\\frac{1/(1+\\sqrt{h})-1}{h}=\\frac{-1}{\\sqrt{h}(1+\\sqrt{h})}\\to-\\infty$ ⇒ không khả vi."
               }
             ],
-            "finalAnswer": "$g'(x)=-1/[2\\sqrt x(1+\\sqrt x)^2]$, $D_g=[0,+\\infty)$, $D_{g'}=(0,+\\infty)$."
+            "finalAnswer": "$g'(x)=-\\frac{1}{2\\sqrt{x}(1+\\sqrt{x})^2}$, $D_g=[0,+\\infty)$, $D_{g'}=(0,+\\infty)$."
           }
         }
       ]
@@ -1448,19 +1436,19 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Chọn công thức theo vị trí",
-                "content": "Các mốc cách nhau hai năm. Ở bên trong, lấy trung bình hai độ dốc kề cho $N'(t)\\approx[N(t+2)-N(t-2)]/4$. Tại hai đầu, chỉ có một khoảng kề nên chia hiệu cho $2$."
+                "stepTitle": "Công thức sai phân",
+                "content": "Mốc giữa: $\\frac{N(t+2)-N(t-2)}{4}$; hai đầu mút: chia $2$."
               },
               {
-                "stepTitle": "Tính các mốc đầu",
-                "content": "Tại 2000 có $(4897-5500)/2=-301.5$. Tại 2002 có $(7470-5500)/4=492.5$. Tại 2004 có $(9138-4897)/4=1060.25$. Tại 2006 có $(10897-7470)/4=856.75$."
+                "stepTitle": "2000–2006",
+                "content": "$2000$: $\\frac{4897-5500}{2}=-301.5$; $2002$: $\\frac{7470-5500}{4}=492.5$; $2004$: $\\frac{9138-4897}{4}=1060.25$; $2006$: $\\frac{10897-7470}{4}=856.75$."
               },
               {
-                "stepTitle": "Tính các mốc sau",
-                "content": "Tại 2008 có $(11561-9138)/4=605.75$. Tại 2010 có $(13035-10897)/4=534.5$. Tại 2012 có $(13945-11561)/4=596$. Tại 2014 có $(13945-13035)/2=455$."
+                "stepTitle": "2008–2014",
+                "content": "$2008$: $\\frac{11561-9138}{4}=605.75$; $2010$: $\\frac{13035-10897}{4}=534.5$; $2012$: $\\frac{13945-11561}{4}=596$; $2014$: $\\frac{13945-13035}{2}=455$."
               }
             ],
-            "finalAnswer": "Theo thứ tự 2000, 2002, …, 2014 (nghìn ca/năm) là $-301.5,\\ 492.5,\\ 1060.25,\\ 856.75,\\ 605.75,\\ 534.5,\\ 596,\\ 455$."
+            "finalAnswer": "$-301.5,\\ 492.5,\\ 1060.25,\\ 856.75,\\ 605.75,\\ 534.5,\\ 596,\\ 455$ (nghìn ca/năm)."
           }
         },
         {
@@ -1470,15 +1458,15 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Phác họa số ca",
-                "content": "Đặt năm trên trục ngang và số nghìn ca trên trục đứng. Nối các điểm bằng đường trơn giảm từ $5500$ xuống $4897$ rồi tăng đến $13945$. Dây cung dốc nhất nối 2002 với 2004 vì $(7470-4897)/2=1286.5$."
+                "stepTitle": "Đồ thị $N(t)$",
+                "content": "Giảm $5500\\to4897$ rồi tăng tới $13945$; dốc nhất trên $[2002,2004]$ ($1286.5$ nghìn/năm)."
               },
               {
-                "stepTitle": "Phác họa tốc độ",
-                "content": "Đồ thị tốc độ bắt đầu dưới trục tại $-301.5$, vượt trục rồi đạt mức ước lượng cao nhất $1060.25$ tại mốc 2004. Sau đó tốc độ nhìn chung giảm, tăng nhẹ từ $534.5$ lên $596$ rồi giảm về $455$. Các cực trị giữa hai mốc không xác định chính xác từ bảng."
+                "stepTitle": "Đồ thị $N'(t)$",
+                "content": "Từ $-301.5$ vượt $0$ lên đỉnh $1060.25$ (2004), giảm dần rồi nhích nhẹ $534.5\\to596$ trước khi về $455$."
               }
             ],
-            "finalAnswer": "$N$ giảm rồi tăng. $N'$ chủ yếu dương, lớn nhất trong các mốc ước lượng ở năm 2004."
+            "finalAnswer": "$N$ giảm rồi tăng; $N'$ chủ yếu dương, cao nhất tại 2004."
           }
         },
         {
@@ -1488,15 +1476,15 @@
           "solution": {
             "steps": [
               {
-                "stepTitle": "Nhận diện nguồn sai số",
-                "content": "Các độ dốc hiện tại dùng số liệu cách nhau hai năm, thậm chí bốn năm với sai phân trung tâm. Nếu tốc độ thay đổi nhiều trong khoảng đó thì độ dốc dây cung có thể khác đáng kể độ dốc tiếp tuyến."
+                "stepTitle": "Nguồn sai số",
+                "content": "Bước $2$–$4$ năm quá thưa nên dây cung dễ lệch tiếp tuyến khi tốc độ đổi nhanh."
               },
               {
-                "stepTitle": "Chọn mốc gần hơn",
-                "content": "Thu thập dữ liệu theo năm hoặc quý và dùng $[N(t+h)-N(t-h)]/(2h)$ với $h$ nhỏ hơn, quy đổi $h$ về năm. Chẳng hạn $h=0.25$ cho khoảng cách hai quan sát là nửa năm."
+                "stepTitle": "Cải thiện",
+                "content": "Thu dữ liệu theo năm/quý và dùng sai phân trung tâm $\\frac{N(t+h)-N(t-h)}{2h}$ ($h$ nhỏ, ví dụ $0.25$ năm)."
               }
             ],
-            "finalAnswer": "Dùng số liệu dày hơn quanh mốc cần tính và lấy sai phân trung tâm khi có đủ hai phía."
+            "finalAnswer": "Thu dữ liệu dày hơn và dùng sai phân trung tâm."
           }
         }
       ]
@@ -1579,19 +1567,19 @@
       "solution": {
         "steps": [
           {
-            "stepTitle": "Liên hệ độ dốc với tốc độ",
-            "content": "Quãng đường tích lũy không giảm và $s'(t)$ biểu thị tốc độ. Tốc độ tăng làm đường cong dốc dần, tốc độ không đổi tạo đoạn thẳng và khi đứng yên độ dốc bằng không."
+            "stepTitle": "Ý nghĩa độ dốc",
+            "content": "$s'(t)$ là tốc độ: tăng dần ⇒ cong lõm lên; đều ⇒ đoạn thẳng; nghỉ ⇒ đoạn ngang ($s'=0$)."
           },
           {
-            "stepTitle": "Vẽ ba chặng đầu",
-            "content": "Từ phút $0$ đến $3$, vẽ đường tăng và lõm lên vì $s'$ tăng. Từ $3$ đến $8$, nối bằng đoạn thẳng có độ dốc dương nhỏ ứng với đi bộ. Từ $8$ đến $10$, vẽ đoạn ngang vì $s'=0$."
+            "stepTitle": "0–10 phút",
+            "content": "$[0,3]$: tăng lõm lên; $[3,8]$: đoạn thẳng thoải (đi bộ); $[8,10]$: ngang (đứng yên)."
           },
           {
-            "stepTitle": "Vẽ hai chặng cuối",
-            "content": "Từ $10$ đến $15$, vẽ đoạn thẳng tăng dốc vì tốc độ chạy nhanh và đều. Từ $15$ đến $19$, vẽ đoạn tăng thoải hơn vì trở lại đi bộ. Nối liên tục các chặng vì vị trí không nhảy đột ngột. Nếu tốc độ đổi tức thời thì tại chỗ gãy có thể không tồn tại đạo hàm."
+            "stepTitle": "10–19 phút",
+            "content": "$[10,15]$: đoạn thẳng dốc (chạy đều); $[15,19]$: đoạn thoải hơn (đi bộ); nối liên tục, có thể gãy góc tại mốc đổi tốc độ."
           }
         ],
-        "finalAnswer": "Độ dốc lần lượt tăng dần, dương nhỏ, bằng không, dương lớn rồi dương nhỏ hơn."
+        "finalAnswer": "Độ dốc: tăng dần → dương nhỏ → $0$ → dương lớn → dương nhỏ."
       },
       "isCompleted": false,
       "difficulty": "foundation",

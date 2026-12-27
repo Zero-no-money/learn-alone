@@ -186,7 +186,7 @@ function buildAlgoBlock(li) {
 
   const header = document.createElement("div");
   header.className = "study-block-header";
-  header.innerHTML = `<span class="study-block-title">${icon("listOrdered")} <span>Thuật toán giải nhanh</span></span><span class="study-block-tag">Quy trình ${steps.length} bước</span>`;
+  header.innerHTML = `<span class="study-block-title">${icon("listOrdered")} <span>Thuật toán giải nhanh</span></span>`;
   card.appendChild(header);
 
   const pipeline = document.createElement("div");
@@ -297,7 +297,7 @@ function buildExampleBlock(li, leadStrong, topicTitle = "") {
       ${
         generatorKey
           ? `<button type="button" class="btn-regen-example" title="Sinh bài toán cùng dạng với số liệu mới">
-               <span class="regen-icon">🔄</span> <span>Đổi số luyện thêm</span>
+               <span class="regen-icon">${icon("refresh")}</span> <span>Đổi số</span>
              </button>`
           : ""
       }
@@ -319,12 +319,12 @@ function buildExampleBlock(li, leadStrong, topicTitle = "") {
   actions.className = "example-actions";
   actions.innerHTML = `
     <button type="button" class="btn-example-action btn-example-hint" aria-expanded="false">
-      💡 Xem gợi ý hướng đi
+      ${icon("lightbulb")} <span>Gợi ý</span>
     </button>
     ${
       nestedSolution
         ? `<button type="button" class="btn-example-action btn-example-sol" aria-expanded="false">
-             📝 Xem lời giải chi tiết
+             ${icon("fileText")} <span>Lời giải</span>
            </button>`
         : ""
     }
@@ -479,7 +479,6 @@ function transformAcademicBlocks(container) {
             <span class="callout-icon-badge">${icon(bType === "theorem" ? "sparkles" : "book")}</span>
             <h3 class="callout-title">${escapeHtml(bTitle || "Kiến thức cốt lõi")}</h3>
           </div>
-          <span class="study-block-tag">Cốt lõi &amp; Công thức</span>
         `;
         const coreBody = document.createElement("div");
         coreBody.className = "callout-body";
@@ -492,7 +491,7 @@ function transformAcademicBlocks(container) {
         const card = document.createElement("div");
         card.className = "study-block block-algo";
         const ol = mdEl.querySelector("ol, ul");
-        card.innerHTML = `<div class="study-block-header"><span class="study-block-title">${icon("listOrdered")} <span>${escapeHtml(bTitle || "Thuật toán giải nhanh")}</span></span><span class="study-block-tag">Quy trình</span></div>`;
+        card.innerHTML = `<div class="study-block-header"><span class="study-block-title">${icon("listOrdered")} <span>${escapeHtml(bTitle || "Thuật toán giải nhanh")}</span></span></div>`;
         if (ol) {
           const pipe = document.createElement("div");
           pipe.className = "algo-pipeline";
@@ -537,7 +536,7 @@ function transformAcademicBlocks(container) {
 
         const actions = document.createElement("div");
         actions.className = "example-actions";
-        actions.innerHTML = `<button type="button" class="btn-example-action btn-example-hint" aria-expanded="false">💡 Xem gợi ý hướng đi</button><button type="button" class="btn-example-action btn-example-sol" aria-expanded="false">📝 Xem lời giải chi tiết</button>`;
+        actions.innerHTML = `<button type="button" class="btn-example-action btn-example-hint" aria-expanded="false">${icon("lightbulb")} <span>Gợi ý</span></button><button type="button" class="btn-example-action btn-example-sol" aria-expanded="false">${icon("fileText")} <span>Lời giải</span></button>`;
         card.appendChild(actions);
 
         const hintCollapse = document.createElement("div");
@@ -705,12 +704,7 @@ function transformAcademicBlocks(container) {
       titleWrap.appendChild(badge);
       titleWrap.appendChild(title);
 
-      const coreTag = document.createElement("span");
-      coreTag.className = "study-block-tag";
-      coreTag.textContent = "Cốt lõi & Công thức";
-
       coreHeader.appendChild(titleWrap);
-      coreHeader.appendChild(coreTag);
       coreCard.appendChild(coreHeader);
 
       const coreBody = document.createElement("div");
@@ -749,7 +743,7 @@ function transformAcademicBlocks(container) {
       card.classList.toggle("is-hint-open", open);
       if (hintBtn) {
         hintBtn.setAttribute("aria-expanded", String(open));
-        hintBtn.textContent = open ? "💡 Ẩn gợi ý" : "💡 Xem gợi ý hướng đi";
+        hintBtn.innerHTML = `${icon("lightbulb")} <span>${open ? "Ẩn gợi ý" : "Gợi ý"}</span>`;
       }
       resizeSmoothScroll();
     };
@@ -758,7 +752,7 @@ function transformAcademicBlocks(container) {
       card.classList.toggle("is-sol-open", open);
       if (solBtn) {
         solBtn.setAttribute("aria-expanded", String(open));
-        solBtn.textContent = open ? "📝 Ẩn lời giải chi tiết" : "📝 Xem lời giải chi tiết";
+        solBtn.innerHTML = `${icon("fileText")} <span>${open ? "Ẩn lời giải" : "Lời giải"}</span>`;
       }
       resizeSmoothScroll();
     };
@@ -1126,7 +1120,7 @@ export function applyClozeToAllBlocks(container, enabled) {
     coreCard.classList.toggle("formula-cloze-on", enabled);
     btn.classList.toggle("is-active", enabled);
     btn.setAttribute("aria-pressed", String(enabled));
-    btn.innerHTML = enabled ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+    btn.innerHTML = enabled ? `${icon("eye")} <span>Hiện công thức</span>` : `${icon("eyeOff")} <span>Che công thức</span>`;
     if (!enabled) {
       coreCard.querySelectorAll(".katex-box").forEach((b) => b.classList.remove("cloze-revealed"));
     }
@@ -1156,7 +1150,7 @@ function initFormulaClozeControls(container) {
       feynmanBtn.className = "btn-feynman-toggle";
       feynmanBtn.setAttribute("aria-expanded", "false");
       feynmanBtn.title = "Giải thích bằng trực giác hình học & ứng dụng Khoa học Máy tính";
-      feynmanBtn.innerHTML = `<span>💡 Giải thích trực quan</span>`;
+      feynmanBtn.innerHTML = `${icon("lightbulb")} <span>Trực quan</span>`;
       rightGroup.appendChild(feynmanBtn);
 
       const drawer = document.createElement("div");
@@ -1199,7 +1193,7 @@ function initFormulaClozeControls(container) {
       btn.className = `btn-formula-cloze${defaultCloze ? " is-active" : ""}`;
       btn.setAttribute("aria-pressed", String(defaultCloze));
       btn.title = "Làm mờ công thức để tự nhẩm lại, bấm vào công thức để lật mở";
-      btn.innerHTML = defaultCloze ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+      btn.innerHTML = defaultCloze ? `${icon("eye")} <span>Hiện công thức</span>` : `${icon("eyeOff")} <span>Che công thức</span>`;
       if (defaultCloze) {
         coreCard.classList.add("formula-cloze-on");
       }
@@ -1209,7 +1203,7 @@ function initFormulaClozeControls(container) {
         const enabled = coreCard.classList.toggle("formula-cloze-on");
         btn.classList.toggle("is-active", enabled);
         btn.setAttribute("aria-pressed", String(enabled));
-        btn.innerHTML = enabled ? `<span>👁️ Hiện công thức</span>` : `<span>👁️ Che công thức</span>`;
+        btn.innerHTML = enabled ? `${icon("eye")} <span>Hiện công thức</span>` : `${icon("eyeOff")} <span>Che công thức</span>`;
         if (!enabled) {
           formulaBoxes.forEach((b) => b.classList.remove("cloze-revealed"));
         }

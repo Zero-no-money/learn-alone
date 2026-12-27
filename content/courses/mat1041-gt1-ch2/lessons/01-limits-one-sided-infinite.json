@@ -24,7 +24,7 @@
           "id": "b21-def-limit",
           "type": "definition",
           "title": "Định nghĩa Giới hạn hai phía và Tiêu chuẩn Một phía",
-          "markdown": "- **Giới hạn hai phía:** Ta viết $\\lim_{x \\to a} f(x) = L$ nếu giá trị của $f(x)$ có thể làm gần tùy ý tới $L$ khi $x$ tiến đủ gần $a$ từ **cả hai phía**, với điều kiện $x \\ne a$.\n- **Giới hạn trái và giới hạn phải:**\n  + Giới hạn trái: $\\lim_{x \\to a^-} f(x) = L$ khi chỉ xét $x < a$ tiến dần về $a$.\n  + Giới hạn phải: $\\lim_{x \\to a^+} f(x) = L$ khi chỉ xét $x > a$ tiến dần về $a$.\n- **Định lý tồn tại cốt lõi:**\n\n$$\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L$$\n\n- **Bản chất hình học:** Giới hạn chỉ quan tâm $f(x)$ đang đi tới đâu trong lân cận thủng $(a-\\delta, a+\\delta) \\setminus \\{a\\}$, hoàn toàn **không phụ thuộc** $f(a)$ có xác định hay bằng bao nhiêu.",
+          "markdown": "- **Giới hạn hai phía** $\\lim_{x \\to a} f(x) = L$: $f(x)$ gần tùy ý tới $L$ khi $x$ tiến đủ gần $a$ từ cả hai phía ($x \\ne a$).\n- **Giới hạn một phía:** $\\lim_{x \\to a^-} f(x)$ chỉ xét $x < a$; $\\lim_{x \\to a^+} f(x)$ chỉ xét $x > a$.\n- **Định lý tồn tại:**\n\n$$\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L$$\n\n- **Bản chất:** giới hạn chỉ xét lân cận thủng $(a-\\delta, a+\\delta)\\setminus\\{a\\}$, **không phụ thuộc** $f(a)$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -32,7 +32,7 @@
           "id": "b21-algo-one-sided",
           "type": "algorithm",
           "title": "Thuật toán xét sự tồn tại giới hạn tại điểm nghi ngờ x = a",
-          "markdown": "1. **Nhận diện điểm rẽ nhánh hoặc điểm chứa trị tuyệt đối / phần nguyên:** Xác định đúng miền công thức khi $x < a$ và khi $x > a$.\n2. **Tính riêng hai giới hạn một phía:** Tính $L_- = \\lim_{x \\to a^-} f(x)$ bằng biểu thức bên trái và $L_+ = \\lim_{x \\to a^+} f(x)$ bằng biểu thức bên phải.\n3. **So sánh và kết luận:** Nếu $L_- = L_+ = L$ hữu hạn thì $\\lim_{x \\to a} f(x) = L$; nếu $L_- \\ne L_+$ hoặc một phía dao động không dừng (như $\\sin(1/x)$) thì **không tồn tại** giới hạn.",
+          "markdown": "1. **Nhận diện điểm rẽ nhánh** (hàm từng mảnh, trị tuyệt đối, phần nguyên): tách rõ công thức khi $x < a$ và $x > a$.\n2. **Tính riêng hai phía:** $L_- = \\lim_{x \\to a^-} f(x)$ và $L_+ = \\lim_{x \\to a^+} f(x)$.\n3. **Kết luận:** $L_- = L_+ = L$ hữu hạn ⇒ giới hạn bằng $L$; ngược lại (hoặc dao động như $\\sin(1/x)$) ⇒ **không tồn tại**.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b21-ex-one-sided",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng tính giới hạn một phía với hàm trị tuyệt đối và hàm từng mảnh\n\nCho $f(x) = \\begin{cases} \\frac{x^2 - 4}{|x - 2|} & \\text{nếu } x \\ne 2 \\\\ 10 & \\text{nếu } x = 2 \\end{cases}$. Tìm $\\lim_{x \\to 2^-} f(x)$, $\\lim_{x \\to 2^+} f(x)$ và xét sự tồn tại của $\\lim_{x \\to 2} f(x)$.\n\n💡 **Gợi ý hướng đi:** Phá dấu giá trị tuyệt đối $|x - 2|$ riêng cho trường hợp $x < 2$ và $x > 2$, đừng bận tâm giá trị $f(2) = 10$.\n\n📝 **Lời giải chi tiết:**\n- Khi $x \\to 2^+$, ta có $x > 2 \\implies |x - 2| = x - 2$:\n\n$$\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} \\frac{(x-2)(x+2)}{x-2} = \\lim_{x \\to 2^+} (x + 2) = 4$$\n\n- Khi $x \\to 2^-$, ta có $x < 2 \\implies |x - 2| = -(x - 2)$:\n\n$$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\frac{(x-2)(x+2)}{-(x-2)} = \\lim_{x \\to 2^-} (-x - 2) = -4$$\n\n- Vì $\\lim_{x \\to 2^-} f(x) = -4 \\ne 4 = \\lim_{x \\to 2^+} f(x)$, nên **không tồn tại** $\\lim_{x \\to 2} f(x)$ (giá trị $f(2) = 10$ không tham gia vào phép tính giới hạn).",
+          "markdown": "Cho $f(x) = \\begin{cases} \\frac{x^2 - 4}{|x - 2|} & x \\ne 2 \\\\ 10 & x = 2 \\end{cases}$. Tính $\\lim_{x \\to 2^\\pm} f(x)$ và xét $\\lim_{x \\to 2} f(x)$.\n\n📝 **Lời giải:** Phá trị tuyệt đối theo từng phía (bỏ qua $f(2)=10$):\n- Khi $x \\to 2^+$ ($x > 2 \\implies |x-2| = x-2$):\n\n$$\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} \\frac{(x-2)(x+2)}{x-2} = 4$$\n\n- Khi $x \\to 2^-$ ($x < 2 \\implies |x-2| = -(x-2)$):\n\n$$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} \\frac{(x-2)(x+2)}{-(x-2)} = -4$$\n\n- Vì $L_- = -4 \\ne 4 = L_+$ ⇒ **không tồn tại** $\\lim_{x \\to 2} f(x)$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -48,7 +48,7 @@
           "id": "b21-pitfall-one-sided",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Thay thẳng $f(a)$ làm giá trị giới hạn:** Thấy $f(2) = 10$ liền kết luận $\\lim_{x \\to 2} f(x) = 10$ là sai bản chất — giá trị tại điểm $a$ chỉ dùng để xét tính liên tục chứ không quyết định giới hạn.\n- **Nhầm kết luận khi dao động:** Với $\\lim_{x \\to 0} \\sin(\\pi/x)$, hàm dao động vô hạn lần giữa $-1$ và $1$ khi $x \\to 0$ nên giới hạn không tồn tại, không được lấy trung bình cộng bằng $0$.",
+          "markdown": "- **Lấy thẳng $f(a)$ làm giới hạn:** $f(2)=10$ chỉ dùng xét liên tục, không quyết định giới hạn.\n- **Dao động không lấy trung bình:** $\\lim_{x \\to 0} \\sin(\\pi/x)$ dao động giữa $-1$ và $1$ ⇒ không tồn tại (không bằng $0$).",
           "sourceType": "slide",
           "slidePages": "internal"
         }
@@ -138,7 +138,7 @@
           "id": "b21-def-inf-lim",
           "type": "definition",
           "title": "Định nghĩa Giới hạn Vô cùng và Tiệm cận Đứng",
-          "markdown": "- **Giới hạn vô cùng:** Ta viết $\\lim_{x \\to a} f(x) = +\\infty$ (hoặc $-\\infty$) nếu $f(x)$ tăng lớn hơn mọi số dương cho trước (hoặc nhỏ hơn mọi số âm cho trước) khi $x$ tiến đủ gần $a$ ($x \\ne a$).\n- **Định nghĩa Tiệm cận đứng (Vertical Asymptote):** Đường thẳng $x = a$ là tiệm cận đứng của đồ thị $y = f(x)$ nếu thỏa mãn **ít nhất một** trong sáu giới hạn sau:\n\n$$\\lim_{x \\to a} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^-} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^+} f(x) = \\pm\\infty$$\n\n- **Quy tắc $\\frac{L}{0^\\pm}$ ($L \\ne 0$):** Khi tử số tiến tới $L \\ne 0$ và mẫu số tiến tới $0$ mang dấu cố định trên phía đang xét:\n  + Cùng dấu ($L > 0, 0^+$ hoặc $L < 0, 0^-$) $\\implies +\\infty$.\n  + Trái dấu ($L > 0, 0^-$ hoặc $L < 0, 0^+$) $\\implies -\\infty$.",
+          "markdown": "- **Giới hạn vô cùng:** $\\lim_{x \\to a} f(x) = +\\infty$ ($-\\infty$) nếu $f(x)$ lớn hơn mọi số dương (nhỏ hơn mọi số âm) khi $x$ đủ gần $a$ ($x \\ne a$).\n- **Tiệm cận đứng (TCĐ):** $x = a$ là TCĐ nếu ít nhất một trong sáu giới hạn sau xảy ra:\n\n$$\\lim_{x \\to a} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^-} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^+} f(x) = \\pm\\infty$$\n\n- **Quy tắc $\\frac{L}{0^\\pm}$ ($L \\ne 0$):** tử và mẫu cùng dấu ⇒ $+\\infty$; trái dấu ⇒ $-\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -146,7 +146,7 @@
           "id": "b21-algo-va",
           "type": "algorithm",
           "title": "Thuật toán tìm Tiệm cận Đứng và xét dấu vô cùng",
-          "markdown": "1. **Tìm các điểm ứng viên $x = a$:** Lấy các nghiệm của mẫu số hoặc biên miền xác định của $\\ln u, \\tan u$.\n2. **Rút gọn nhân tử chung trước (nếu có dạng $0/0$):** Nếu tại $x = a$ cả tử và mẫu đều bằng $0$, phải khử $(x - a)$ để kiểm tra xem thực chất là điểm lỗ thủng hữu hạn hay vẫn còn $(x - a)$ ở mẫu.\n3. **Lập bảng xét dấu trong lân cận trái/phải của $a$:** Thay thử một giá trị rất sát bên trái ($a - 0.01$) và bên phải ($a + 0.01$) để chốt nhanh dấu $0^-$ hay $0^+$ trước khi ghép với dấu tử số.",
+          "markdown": "1. **Tìm điểm ứng viên:** nghiệm mẫu số hoặc biên miền xác định ($\\ln u, \\tan u$).\n2. **Khử dạng $0/0$ trước:** nếu cả tử và mẫu bằng $0$ tại $a$, rút gọn $(x-a)$ để phân biệt lỗ thủng hữu hạn với TCĐ.\n3. **Xét dấu lân cận $a^\\pm$:** thử $a \\pm 0.01$ để chốt dấu $0^-$ hay $0^+$ trước khi ghép với dấu tử.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -154,7 +154,7 @@
           "id": "b21-ex-va",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "**Mức độ:** Vận dụng tìm tiệm cận đứng có phân biệt dạng $0/0$\n\nTìm tất cả đường tiệm cận đứng của $f(x) = \\frac{x^2 - x - 2}{x^3 - 4x}$ và tính $\\lim_{x \\to 2} f(x)$, $\\lim_{x \\to 0^-} f(x)$.\n\n💡 **Gợi ý hướng đi:** Phân tích cả tử và mẫu thành nhân tử để loại ngay nghiệm giả làm tử bằng $0$ trước khi kết luận tiệm cận đứng.\n\n📝 **Lời giải chi tiết:**\n- Phân tích thành nhân tử: $x^2 - x - 2 = (x - 2)(x + 1)$ và $x^3 - 4x = x(x - 2)(x + 2)$.\n- Với $x \\ne 2$, rút gọn được:\n\n$$f(x) = \\frac{x + 1}{x(x + 2)}$$\n\n- **Tại $x = 2$:** $\\lim_{x \\to 2} f(x) = \\frac{2 + 1}{2(2 + 2)} = \\frac{3}{8}$ (hữu hạn) $\\implies x = 2$ **không** phải tiệm cận đứng (chỉ là điểm gián đoạn bỏ được).\n- **Tại $x = 0$:** Tử số tiến tới $1 > 0$; khi $x \\to 0^-$, $x < 0$ và $x + 2 \\to 2 > 0 \\implies$ mẫu tiến tới $0^- \\implies \\lim_{x \\to 0^-} f(x) = -\\infty$.\n- **Tại $x = -2$:** Tử số tiến tới $-1 < 0$, mẫu tiến tới $0 \\implies$ hai phía về $\\pm\\infty$.\n- Vậy đồ thị chỉ có **2 tiệm cận đứng** là $x = 0$ và $x = -2$.",
+          "markdown": "Tìm TCĐ của $f(x) = \\frac{x^2 - x - 2}{x^3 - 4x}$; tính $\\lim_{x \\to 2} f(x)$ và $\\lim_{x \\to 0^-} f(x)$.\n\n📝 **Lời giải:**\n- Phân tích nhân tử: $f(x) = \\frac{(x-2)(x+1)}{x(x-2)(x+2)} = \\frac{x+1}{x(x+2)}$ ($x \\ne 2$).\n- **Tại $x = 2$:** $\\lim_{x \\to 2} f(x) = \\frac{3}{2\\cdot 4} = \\frac{3}{8}$ hữu hạn ⇒ **không** là TCĐ (chỉ là lỗ thủng bỏ được).\n- **Tại $x = 0$:** tử $\\to 1 > 0$; khi $x \\to 0^-$, $x < 0$ và $x+2 \\to 2 > 0$ ⇒ mẫu $\\to 0^-$ ⇒ $\\lim_{x \\to 0^-} f(x) = -\\infty$.\n- **Tại $x = -2$:** tử $\\to -1$, mẫu $\\to 0$ ⇒ giới hạn một phía bằng $\\pm\\infty$.\n- Vậy có đúng **2 TCĐ**: $x = 0$ và $x = -2$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -162,7 +162,7 @@
           "id": "b21-pitfall-va",
           "type": "pitfall",
           "title": "Bẫy hay gặp",
-          "markdown": "- **Thấy mẫu bằng $0$ là kết luận ngay tiệm cận đứng:** Phải kiểm tra tử số; nếu tử số cũng bằng $0$ và bậc của $(x - a)$ ở tử $\\ge$ bậc ở mẫu thì giới hạn hữu hạn — không có tiệm cận đứng!\n- **Viết $\\lim_{x \\to 0} \\frac{1}{x} = \\infty$ không dấu:** Với $\\frac{1}{x}$, bên trái về $-\\infty$ còn bên phải về $+\\infty$, nên giới hạn hai phía không tồn tại (chỉ $\\frac{1}{x^2}$ mới có $\\lim_{x \\to 0} \\frac{1}{x^2} = +\\infty$).",
+          "markdown": "- **Thấy mẫu $= 0$ là kết luận TCĐ:** nếu tử cũng $= 0$ với bội $\\ge$ mẫu thì giới hạn hữu hạn — không có TCĐ.\n- **Viết $\\lim_{x \\to 0} \\frac{1}{x} = \\infty$ không dấu:** bên trái về $-\\infty$, bên phải về $+\\infty$ nên giới hạn hai phía không tồn tại (khác $\\lim_{x \\to 0} \\frac{1}{x^2} = +\\infty$).",
           "sourceType": "slide",
           "slidePages": "internal"
         }
