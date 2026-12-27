@@ -24,7 +24,7 @@
           "id": "b1-def-trig",
           "type": "theorem",
           "title": "Bảng 6 công thức Đạo hàm Lượng giác (góc đo bằng Radian)",
-          "markdown": "Áp dụng với góc $x$ đo bằng **radian** (nhóm `co-` mang dấu trừ):\n\n$$(\\sin x)' = \\cos x, \\qquad (\\cos x)' = -\\sin x$$\n\n$$(\\tan x)' = \\sec^2 x, \\qquad (\\cot x)' = -\\csc^2 x, \\qquad (\\sec x)' = \\sec x\\tan x, \\qquad (\\csc x)' = -\\csc x\\cot x$$\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. $\\frac{\\sin(x+h)-\\sin x}{h} = \\sin x\\cdot\\frac{\\cos h - 1}{h} + \\cos x\\cdot\\frac{\\sin h}{h} \\xrightarrow{h \\to 0} \\sin x(0) + \\cos x(1) = \\cos x$.\n2. $(\\tan x)' = \\left(\\frac{\\sin x}{\\cos x}\\right)' = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\sec^2 x$.\n\n</details>",
+          "markdown": "Áp dụng với góc $x$ đo bằng **radian** (nhóm `co-` mang dấu trừ):\n\n$$(\\sin x)' = \\cos x, \\qquad (\\cos x)' = -\\sin x$$\n\n$$\\begin{aligned}\n&(\\tan x)' = \\sec^2 x, \\qquad (\\cot x)' = -\\csc^2 x, \\qquad (\\sec x)' = \\sec x\\tan x, \\\\\n& (\\csc x)' = -\\csc x\\cot x\n\\end{aligned}$$\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. $\\frac{\\sin(x+h)-\\sin x}{h} = \\sin x\\cdot\\frac{\\cos h - 1}{h} + \\cos x\\cdot\\frac{\\sin h}{h} \\xrightarrow{h \\to 0} \\sin x(0) + \\cos x(1) = \\cos x$.\n2. $(\\tan x)' = \\left(\\frac{\\sin x}{\\cos x}\\right)' = \\frac{\\cos^2 x + \\sin^2 x}{\\cos^2 x} = \\sec^2 x$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-trig",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "(1) Tìm điểm tiếp tuyến ngang của $f(x) = \\frac{\\sin x}{2+\\cos x}$ trên $[0,2\\pi]$.\n(2) Tính $I = \\lim_{x \\to 0}\\frac{\\sin x - \\sin x\\cos x}{x^2}$.\n\n📝 **Lời giải:**\n- **Ý 1:** Quy tắc thương + $\\cos^2 x + \\sin^2 x = 1$:\n\n$$f'(x) = \\frac{(2+\\cos x)\\cos x - \\sin x(-\\sin x)}{(2+\\cos x)^2} = \\frac{2\\cos x + 1}{(2+\\cos x)^2}$$\n\n  $f'(x) = 0 \\iff \\cos x = -\\frac{1}{2} \\iff x = \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3}$.\n- **Ý 2:** $I = \\lim_{x \\to 0}\\left(\\frac{\\sin x}{x}\\right)\\left(\\frac{1-\\cos x}{x}\\right) = 1\\cdot 0 = 0$.",
+          "markdown": "(1) Tìm điểm tiếp tuyến ngang của $f(x) = \\frac{\\sin x}{2+\\cos x}$ trên $[0,2\\pi]$.\n(2) Tính $I = \\lim_{x \\to 0}\\frac{\\sin x - \\sin x\\cos x}{x^2}$.\n\n📝 **Lời giải:**\n- **Ý 1:** Quy tắc thương + $\\cos^2 x + \\sin^2 x = 1$:\n\n$$\\begin{aligned}\nf'(x) &= \\frac{(2+\\cos x)\\cos x - \\sin x(-\\sin x)}{(2+\\cos x)^2} \\\\\n&= \\frac{2\\cos x + 1}{(2+\\cos x)^2}\n\\end{aligned}$$\n\n  $f'(x) = 0 \\iff \\cos x = -\\frac{1}{2} \\iff x = \\frac{2\\pi}{3},\\ \\frac{4\\pi}{3}$.\n- **Ý 2:** $I = \\lim_{x \\to 0}\\left(\\frac{\\sin x}{x}\\right)\\left(\\frac{1-\\cos x}{x}\\right) = 1\\cdot 0 = 0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -121,7 +121,7 @@
           "id": "b2-thm-chain",
           "type": "theorem",
           "title": "Quy tắc Dây chuyền & Đạo hàm hàm mũ cơ số bất kỳ",
-          "markdown": "- **Quy tắc dây chuyền:** nếu $g$ khả vi tại $x$, $f$ khả vi tại $u = g(x)$:\n\n$$(f\\circ g)'(x) = f'(g(x))\\cdot g'(x) \\qquad \\left(\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}\\right)$$\n\n- **Hệ quả:** $([g]^n)' = n[g]^{n-1}g'$; $(a^x)' = a^x\\ln a$ và $(a^u)' = a^u\\ln a\\cdot u'$ ($a > 0$).\n- **Tốc độ liên hoàn:** lấy đạo hàm phương trình liên hệ theo thời gian $t$ bằng quy tắc dây chuyền.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. **$a^x$ ($a > 0$):** viết $a^x = e^{x\\ln a} \\implies (a^x)' = e^{x\\ln a}\\ln a = a^x\\ln a$.\n2. **Dây chuyền:** với $u_0 = g(x_0)$, $f(u_0+t)-f(u_0) = [f'(u_0)+r(t)]t$ ($r(t) \\to 0, r(0)=0$). Thay $t = g(x_0+h)-g(x_0)$, chia $h$ rồi cho $h \\to 0$ thu $f'(u_0)g'(x_0)$.\n\n</details>",
+          "markdown": "- **Quy tắc dây chuyền:** nếu $g$ khả vi tại $x$, $f$ khả vi tại $u = g(x)$:\n\n$$\\begin{aligned}\n&(f\\circ g)'(x) = f'(g(x))\\cdot g'(x) \\\\\n& \\left(\\frac{dy}{dx} = \\frac{dy}{du}\\cdot\\frac{du}{dx}\\right)\n\\end{aligned}$$\n\n- **Hệ quả:** $([g]^n)' = n[g]^{n-1}g'$; $(a^x)' = a^x\\ln a$ và $(a^u)' = a^u\\ln a\\cdot u'$ ($a > 0$).\n- **Tốc độ liên hoàn:** lấy đạo hàm phương trình liên hệ theo thời gian $t$ bằng quy tắc dây chuyền.\n\n<details>\n<summary>Xem chứng minh chi tiết</summary>\n\n1. **$a^x$ ($a > 0$):** viết $a^x = e^{x\\ln a} \\implies (a^x)' = e^{x\\ln a}\\ln a = a^x\\ln a$.\n2. **Dây chuyền:** với $u_0 = g(x_0)$, $f(u_0+t)-f(u_0) = [f'(u_0)+r(t)]t$ ($r(t) \\to 0, r(0)=0$). Thay $t = g(x_0+h)-g(x_0)$, chia $h$ rồi cho $h \\to 0$ thu $f'(u_0)g'(x_0)$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -137,7 +137,7 @@
           "id": "b2-ex-chain",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "(1) Tính $y', y''$ của $y = 5^{\\sqrt{x}}$ ($x>0$) và $f'(t)$ của $f(t) = e^{at}\\sin(bt)$.\n(2) Tam giác có chiều cao $h$ tăng $1\\text{ cm/ph}$, diện tích $S$ tăng $2\\text{ cm}^2\\text{/ph}$. Tìm $\\frac{da}{dt}$ khi $h=10, S=100$.\n\n📝 **Lời giải:**\n- **Ý 1:** $y' = 5^{\\sqrt{x}}\\ln 5\\cdot\\frac{1}{2\\sqrt{x}}$; dùng quy tắc tích:\n\n$$y'' = \\frac{\\ln 5}{2}\\left[\\frac{5^{\\sqrt{x}}\\ln 5}{2x} - \\frac{5^{\\sqrt{x}}}{2x^{3/2}}\\right] = \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x\\sqrt{x}}$$\n\n  và $f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$.\n- **Ý 2:** Từ $2S = ah$, đạo hàm theo $t$: $2\\frac{dS}{dt} = a\\frac{dh}{dt} + h\\frac{da}{dt}$.\n  Tại $h=10, S=100 \\implies a = 20$; thế $\\frac{dS}{dt}=2, \\frac{dh}{dt}=1$: $4 = 20 + 10\\frac{da}{dt} \\implies \\frac{da}{dt} = -1.6\\text{ cm/ph}$.",
+          "markdown": "(1) Tính $y', y''$ của $y = 5^{\\sqrt{x}}$ ($x>0$) và $f'(t)$ của $f(t) = e^{at}\\sin(bt)$.\n(2) Tam giác có chiều cao $h$ tăng $1\\text{ cm/ph}$, diện tích $S$ tăng $2\\text{ cm}^2\\text{/ph}$. Tìm $\\frac{da}{dt}$ khi $h=10, S=100$.\n\n📝 **Lời giải:**\n- **Ý 1:** $y' = 5^{\\sqrt{x}}\\ln 5\\cdot\\frac{1}{2\\sqrt{x}}$; dùng quy tắc tích:\n\n$$\\begin{aligned}\ny'' &= \\frac{\\ln 5}{2}\\left[\\frac{5^{\\sqrt{x}}\\ln 5}{2x} - \\frac{5^{\\sqrt{x}}}{2x^{3/2}}\\right] \\\\\n&= \\frac{5^{\\sqrt{x}}\\ln 5(\\sqrt{x}\\ln 5 - 1)}{4x\\sqrt{x}}\n\\end{aligned}$$\n\n  và $f'(t) = e^{at}[a\\sin(bt) + b\\cos(bt)]$.\n- **Ý 2:** Từ $2S = ah$, đạo hàm theo $t$: $2\\frac{dS}{dt} = a\\frac{dh}{dt} + h\\frac{da}{dt}$.\n  Tại $h=10, S=100 \\implies a = 20$; thế $\\frac{dS}{dt}=2, \\frac{dh}{dt}=1$: $4 = 20 + 10\\frac{da}{dt} \\implies \\frac{da}{dt} = -1.6\\text{ cm/ph}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },

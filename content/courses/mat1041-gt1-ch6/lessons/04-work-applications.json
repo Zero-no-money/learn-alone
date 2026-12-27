@@ -13,7 +13,11 @@
     {
       "id": "sec-6-4-work-hooke",
       "title": "6.4. Công cơ học, Hệ đơn vị & Định luật Hooke",
-      "conceptTags": ["mechanical-work", "hookes-law", "si-vs-imperial"],
+      "conceptTags": [
+        "mechanical-work",
+        "hookes-law",
+        "si-vs-imperial"
+      ],
       "blocks": [
         {
           "id": "b-6-4-work-hooke-core",
@@ -23,7 +27,16 @@
           "markdown": "### Công lực biến thiên & Định luật Hooke\n\n- **Công thức cốt lõi:**\n\n$$W = \\int_a^b f(x)\\,dx, \\qquad \\text{Hooke: } f(x) = kx$$\n\n- **Hệ đơn vị (rất hay bẫy):**\n  - **SI:** Đề cho **khối lượng $m$ (kg)** → nhân $g = 9.8\\text{ m/s}^2$ thành lực $F = mg$ (N), công đơn vị **J**.\n  - **Anh:** Đề cho **trọng lượng $F$ (lb)** đã là lực → **KHÔNG nhân $g$**, công đơn vị **ft-lb**.\n- **Thuật toán giải nhanh (Lò xo):**\n  1. Đặt độ giãn $x = L - L_0$ (đổi `cm → m` nếu dùng SI).\n  2. Tìm $k = \\frac{F_0}{x_0}$ (hoặc từ $W_0 = \\frac{1}{2}k(x_2^2 - x_1^2)$).\n  3. Tính $W = \\int_{x_1}^{x_2} kx\\,dx = \\frac{1}{2}k(x_2^2 - x_1^2)$.\n- **Ví dụ đặc trưng [Mức 1: Kéo tiếp lò xo]:** Lực $40\\text{ N}$ giữ lò xo ($L_0 = 10\\text{ cm}$) ở $15\\text{ cm}$. Tính công kéo từ $15\\text{ cm}$ đến $18\\text{ cm}$.\n  - $x_0 = 0.05\\text{ m} \\implies k = \\frac{40}{0.05} = 800\\text{ N/m}$. Kéo từ $x = 0.05$ đến $0.08\\text{ m}$:\n\n$$W = \\int_{0.05}^{0.08} 800x\\,dx = 400[(0.08)^2 - (0.05)^2] = 1.56\\text{ J}$$\n\n- **Bẫy hay gặp:** Quên trừ $L_0$ (lấy cận $0.15 \\to 0.18$) hoặc giữ nguyên `cm` rồi ghi đơn vị `J`."
         }
       ],
-      "diagrams": [],
+      "diagrams": [
+        {
+          "id": "diag-6-4-hooke-spring",
+          "title": "Định luật Hooke F(x) = kx và công kéo giãn lò xo W = ½kx²",
+          "kind": "svg",
+          "sourceType": "slide",
+          "caption": "Công cần để kéo giãn lò xo một đoạn x từ chiều dài tự nhiên L₀ đúng bằng diện tích tam giác dưới đường thẳng lực F(x) = kx trên đoạn [0, x].",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><line x1=\"40\" y1=\"24\" x2=\"40\" y2=\"96\" stroke=\"var(--svg-axis)\" stroke-width=\"2\"/><line x1=\"32\" y1=\"33\" x2=\"40\" y2=\"28\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"42\" x2=\"40\" y2=\"37\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"51\" x2=\"40\" y2=\"46\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"60\" x2=\"40\" y2=\"55\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"69\" x2=\"40\" y2=\"64\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"78\" x2=\"40\" y2=\"73\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"87\" x2=\"40\" y2=\"82\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><line x1=\"32\" y1=\"96\" x2=\"40\" y2=\"91\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\"/><path d=\"M 40 42 L 50 42 L 53.6 35 L 60.7 49 L 67.9 35 L 75 49 L 82.1 35 L 89.3 49 L 96.4 35 L 103.6 49 L 110.7 35 L 117.9 49 L 125 35 L 132.1 49 L 139.3 35 L 146.4 49 L 150 42 L 160 42\" fill=\"none\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.6\"/><rect x=\"160\" y=\"30\" width=\"22\" height=\"24\" rx=\"3\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1.4\"/><text x=\"171\" y=\"46\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\">m</text><text x=\"190\" y=\"46\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"start\">L₀ (x = 0)</text><path d=\"M 40 78 L 50 78 L 56.7 71 L 70.1 85 L 83.6 71 L 97 85 L 110.4 71 L 123.9 85 L 137.3 71 L 150.7 85 L 164.1 71 L 177.6 85 L 191 71 L 204.4 85 L 217.9 71 L 231.3 85 L 238 78 L 248 78\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"2.0\"/><rect x=\"248\" y=\"66\" width=\"22\" height=\"24\" rx=\"3\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.8\"/><text x=\"259\" y=\"82\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"JetBrains Mono, monospace\">m</text><line x1=\"270\" y1=\"78\" x2=\"314\" y2=\"78\" stroke=\"var(--svg-au)\" stroke-width=\"2.1\"/><polygon points=\"314,78 307.7,81.5 307.7,74.5\" fill=\"var(--svg-au)\"/><text x=\"292\" y=\"70\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"JetBrains Mono, monospace\">F = kx</text><line x1=\"160\" y1=\"54\" x2=\"160\" y2=\"98\" stroke=\"var(--svg-text-muted)\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/><line x1=\"248\" y1=\"90\" x2=\"248\" y2=\"98\" stroke=\"var(--svg-v)\" stroke-width=\"1\" stroke-dasharray=\"3 2\"/><line x1=\"160\" y1=\"97\" x2=\"248\" y2=\"97\" stroke=\"var(--svg-v)\" stroke-width=\"1.5\"/><polygon points=\"248,97 243.5,99.5 243.5,94.5\" fill=\"var(--svg-v)\"/><polygon points=\"160,97 164.5,94.5 164.5,99.5\" fill=\"var(--svg-v)\"/><text x=\"204\" y=\"108\" font-size=\"10\" fill=\"var(--svg-v)\" text-anchor=\"middle\" font-weight=\"700\">độ giãn x</text><line x1=\"62\" y1=\"188\" x2=\"296\" y2=\"188\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"296,188 291.5,190.5 291.5,185.5\" fill=\"var(--svg-axis-arrow)\"/><text x=\"298\" y=\"199\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\" font-family=\"JetBrains Mono, monospace\">x</text><line x1=\"68\" y1=\"192\" x2=\"68\" y2=\"114\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"68,114 70.5,118.5 65.5,118.5\" fill=\"var(--svg-axis-arrow)\"/><text x=\"61\" y=\"122\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\" font-family=\"JetBrains Mono, monospace\">F(x)</text><path d=\"M 68 188 L 68 188 L 76.9 185.3 L 85.8 182.7 L 94.6 180 L 103.5 177.4 L 112.4 174.7 L 121.3 172 L 130.2 169.4 L 139.1 166.7 L 147.9 164.1 L 156.8 161.4 L 165.7 158.7 L 174.6 156.1 L 183.5 153.4 L 192.3 150.8 L 201.2 148.1 L 210.1 145.4 L 219 142.8 L 227.9 140.1 L 236.7 137.5 L 245.6 134.8 L 245.6 188 Z\" fill=\"var(--svg-plane-fill-a)\"/><path d=\"M 68 188 L 78 185 L 88 182 L 98 179 L 108 176 L 118.1 173 L 128.1 170 L 138.1 167 L 148.1 164 L 158.1 161 L 168.1 158 L 178.1 155 L 188.1 152 L 198.2 149 L 208.2 146 L 218.2 143 L 228.2 140 L 238.2 137 L 248.2 134 L 258.2 131 L 268.2 128\" fill=\"none\" stroke=\"var(--svg-au)\" stroke-width=\"2.2\"/><line x1=\"245.6\" y1=\"188\" x2=\"245.6\" y2=\"134.8\" stroke=\"var(--svg-u)\" stroke-width=\"1.4\" stroke-dasharray=\"3 2\"/><circle cx=\"245.6\" cy=\"134.8\" r=\"3.2\" fill=\"var(--svg-au)\"/><text x=\"245.6\" y=\"200\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\">x</text><text x=\"62\" y=\"138.8\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"end\" font-family=\"JetBrains Mono, monospace\">kx</text><line x1=\"68\" y1=\"134.8\" x2=\"245.6\" y2=\"134.8\" stroke=\"var(--svg-text-muted)\" stroke-width=\"0.9\" stroke-dasharray=\"2 2\"/><text x=\"190.7\" y=\"173.9\" font-size=\"11\" fill=\"var(--svg-u)\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"JetBrains Mono, monospace\">W = ½kx²</text><text x=\"180\" y=\"214\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">Công W = ∫₀ˣ kx dx = diện tích tam giác dưới F(x) = kx</text></svg>"
+        }
+      ],
       "examTips": [
         "**Kiểm tra đơn vị ngay ở dòng đầu tiên:** Nếu đề viết $\\text{kg}$ hoặc $\\text{kg/m}^3$ ⇒ nhớ nhân $g = 9.8$; nếu viết $\\text{lb}$ hoặc $\\text{lb/ft}^3$ ⇒ tuyệt đối **không** nhân thêm $g$."
       ],
@@ -39,7 +52,11 @@
     {
       "id": "sec-6-4-cables-pumping",
       "title": "6.4b. Kéo dây cáp, Vật đổi khối lượng & Bơm chất lỏng khỏi bể",
-      "conceptTags": ["cable-lifting-work", "leaking-bucket-rocket", "tank-pumping-work"],
+      "conceptTags": [
+        "cable-lifting-work",
+        "leaking-bucket-rocket",
+        "tank-pumping-work"
+      ],
       "blocks": [
         {
           "id": "b-6-4-cables-rockets",
@@ -51,8 +68,11 @@
         {
           "id": "b-6-4-pumping-tanks",
           "sourceType": "university_reference",
-          "referenceIds": ["ref-stewart-ch6", "ref-mit1801-ch6"],
-          "markdown": "### Bơm chất lỏng ra khỏi bể (Trụ, Hộp, Nón ngược)\n\n- **Công thức cốt lõi:** $W = \\int_a^b \\gamma\\,A(x)\\,d_{\\text{nâng}}(x)\\,dx$ với nước: $\\gamma = 9800\\text{ N/m}^3$ (SI) hoặc $62.5\\text{ lb/ft}^3$ (Anh).\n- **Quy trình nhanh:** Đặt trục dọc ($x=0$ ở miệng hướng xuống → $d = x$; hoặc $y=0$ ở đáy → $d = H - y$) → viết $A(x)$ (nón dùng đồng dạng) → cận $[a, b]$ là **vùng có nước**.\n- **Ví dụ đặc trưng [Mức 3: Bể nón ngược]:** Cao $10\\text{ m}$, miệng $R=4\\text{ m}$, nước sâu $8\\text{ m}$ ($x \\in [2, 10]$ tính từ miệng): $r = \\frac{2}{5}(10 - x)$, $A = \\frac{4\\pi}{25}(10-x)^2$:\n\n$$W = \\int_2^{10} 9800\\cdot\\frac{4\\pi}{25}(10-x)^2 x\\,dx = 1568\\pi\\cdot\\frac{2048}{3} \\approx 3.4\\times 10^6\\text{ J}$$\n\n- **Bẫy hay gặp:** Lấy cận theo chiều cao bể $[0, 10]$ thay vì vùng có nước $[2, 10]$."
+          "referenceIds": [
+            "ref-stewart-ch6",
+            "ref-mit1801-ch6"
+          ],
+          "markdown": "### Bơm chất lỏng ra khỏi bể (Trụ, Hộp, Nón ngược)\n\n- **Công thức cốt lõi:** $W = \\int_a^b \\gamma\\,A(x)\\,d_{\\text{nâng}}(x)\\,dx$ với nước: $\\gamma = 9800\\text{ N/m}^3$ (SI) hoặc $62.5\\text{ lb/ft}^3$ (Anh).\n- **Quy trình nhanh:** Đặt trục dọc ($x=0$ ở miệng hướng xuống → $d = x$; hoặc $y=0$ ở đáy → $d = H - y$) → viết $A(x)$ (nón dùng đồng dạng) → cận $[a, b]$ là **vùng có nước**.\n- **Ví dụ đặc trưng [Mức 3: Bể nón ngược]:** Cao $10\\text{ m}$, miệng $R=4\\text{ m}$, nước sâu $8\\text{ m}$ ($x \\in [2, 10]$ tính từ miệng): $r = \\frac{2}{5}(10 - x)$, $A = \\frac{4\\pi}{25}(10-x)^2$:\n\n$$\\begin{aligned}\nW &= \\int_2^{10} 9800\\cdot\\frac{4\\pi}{25}(10-x)^2 x\\,dx \\\\\n&= 1568\\pi\\cdot\\frac{2048}{3} \\approx 3.4\\times 10^6\\text{ J}\n\\end{aligned}$$\n\n- **Bẫy hay gặp:** Lấy cận theo chiều cao bể $[0, 10]$ thay vì vùng có nước $[2, 10]$."
         }
       ],
       "diagrams": [
@@ -118,7 +138,11 @@
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Các dạng bài tính Công cơ học",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Định luật Hooke (Lò xo)**",

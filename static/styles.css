@@ -12757,3 +12757,178 @@ html[data-theme="dark"] .settings-theme-btn.is-active {
   border-color: #3B82F6;
   color: #93C5FD;
 }
+
+
+/* ==========================================================================
+   V45: Zero-Clip KaTeX Auto-Fit, Exercise Diagrams & Math-Lab Contrast
+   ========================================================================== */
+
+/* Prevent horizontal clipping and Copy LaTeX button overlap */
+.katex-box {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  position: relative;
+  padding: 24px 12px 10px;
+}
+.katex-box.is-overflow-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.katex-box .katex-display {
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  overflow: visible !important;
+  font-size: 1.0em !important;
+  max-width: none !important;
+}
+.katex-box .katex-display > .katex {
+  max-width: none;
+}
+.ex-solution-box .katex-box,
+.ex-sol-step-body .katex-box,
+.example-solution .katex-box {
+  width: 100%;
+  max-width: 100% !important;
+  padding: 20px 6px 6px;
+  margin: 4px 0;
+}
+.ex-final-answer-body .katex-box {
+  width: 100%;
+  max-width: 100% !important;
+  padding: 20px 4px 4px;
+  margin: 2px 0 0;
+}
+.lesson-canvas .katex-box {
+  max-width: 100% !important;
+  width: 100%;
+}
+.copy-latex-btn {
+  top: 3px;
+  right: 5px;
+  padding: 2px 7px;
+  font-size: 0.67rem;
+  line-height: 1.25;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 5px;
+}
+.copy-latex-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+/* Exercise Diagram Cards (theme-aware var(--svg-*)) */
+.ex-diagram-card {
+  margin: 10px 0 8px;
+  max-width: 500px;
+  border: 1px solid var(--svg-card-border);
+  border-radius: 10px;
+  background: var(--svg-card-bg);
+  overflow: hidden;
+  --svg-card-bg: #F8FAFC;
+  --svg-card-border: #E2E8F0;
+  --svg-grid: rgba(15, 23, 42, 0.08);
+  --svg-axis: #475569;
+  --svg-axis-arrow: #334155;
+  --svg-text: #0F172A;
+  --svg-text-muted: #475569;
+  --svg-origin: #0F172A;
+  --svg-u: #059669;
+  --svg-au: #2563EB;
+  --svg-v: #D97706;
+  --svg-av: #7C3AED;
+  --svg-plane-fill-a: rgba(5, 150, 105, 0.14);
+  --svg-plane-fill-b: rgba(37, 99, 235, 0.08);
+  --svg-plane-stroke: rgba(5, 150, 105, 0.55);
+}
+html[data-theme="dark"] .ex-diagram-card {
+  --svg-card-bg: #111827;
+  --svg-card-border: rgba(255, 255, 255, 0.08);
+  --svg-grid: rgba(255, 255, 255, 0.07);
+  --svg-axis: rgba(255, 255, 255, 0.34);
+  --svg-axis-arrow: rgba(255, 255, 255, 0.55);
+  --svg-text: #F1F5F9;
+  --svg-text-muted: #94A3B8;
+  --svg-origin: #F1F5F9;
+  --svg-u: #10B981;
+  --svg-au: #3B82F6;
+  --svg-v: #F59E0B;
+  --svg-av: #818CF8;
+  --svg-plane-fill-a: rgba(16, 185, 129, 0.16);
+  --svg-plane-fill-b: rgba(59, 130, 246, 0.09);
+  --svg-plane-stroke: rgba(16, 185, 129, 0.55);
+}
+.ex-diagram-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.ex-diagram-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ex-diagram-title .ui-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+.ex-diagram-card .svg-canvas {
+  padding: 8px 10px;
+  cursor: zoom-in;
+  aspect-ratio: auto;
+  min-height: 0;
+  background: var(--svg-card-bg);
+}
+.ex-diagram-card .svg-canvas svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ex-diagram-card .diagram-footer {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* Math Lab Toolbar Light-Mode Contrast Fix */
+.math-lab-badge {
+  background: var(--accent-soft);
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  color: var(--ink-primary);
+}
+.math-lab-badge.is-accent {
+  background: var(--ok-soft);
+  border-color: rgba(5, 150, 105, 0.28);
+  color: var(--ink-success);
+}
+.math-lab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.math-lab-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--text);
+}
+.math-lab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}

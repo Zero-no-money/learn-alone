@@ -138,7 +138,7 @@
           "id": "b21-def-inf-lim",
           "type": "definition",
           "title": "Định nghĩa Giới hạn Vô cùng và Tiệm cận Đứng",
-          "markdown": "- **Giới hạn vô cùng:** $\\lim_{x \\to a} f(x) = +\\infty$ ($-\\infty$) nếu $f(x)$ lớn hơn mọi số dương (nhỏ hơn mọi số âm) khi $x$ đủ gần $a$ ($x \\ne a$).\n- **Tiệm cận đứng (TCĐ):** $x = a$ là TCĐ nếu ít nhất một trong sáu giới hạn sau xảy ra:\n\n$$\\lim_{x \\to a} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^-} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^+} f(x) = \\pm\\infty$$\n\n- **Quy tắc $\\frac{L}{0^\\pm}$ ($L \\ne 0$):** tử và mẫu cùng dấu ⇒ $+\\infty$; trái dấu ⇒ $-\\infty$.",
+          "markdown": "- **Giới hạn vô cùng:** $\\lim_{x \\to a} f(x) = +\\infty$ ($-\\infty$) nếu $f(x)$ lớn hơn mọi số dương (nhỏ hơn mọi số âm) khi $x$ đủ gần $a$ ($x \\ne a$).\n- **Tiệm cận đứng (TCĐ):** $x = a$ là TCĐ nếu ít nhất một trong sáu giới hạn sau xảy ra:\n\n$$\\begin{aligned}\n&\\lim_{x \\to a} f(x) = \\pm\\infty, \\qquad \\lim_{x \\to a^-} f(x) = \\pm\\infty, \\\\\n& \\lim_{x \\to a^+} f(x) = \\pm\\infty\n\\end{aligned}$$\n\n- **Quy tắc $\\frac{L}{0^\\pm}$ ($L \\ne 0$):** tử và mẫu cùng dấu ⇒ $+\\infty$; trái dấu ⇒ $-\\infty$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },

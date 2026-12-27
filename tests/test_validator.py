@@ -505,6 +505,47 @@ class TestValidator(unittest.TestCase):
             self.assertTrue(any("subQuestions[0].solution.steps[0].content" in e["path"] for e in errors))
             self.assertTrue(any("subQuestions[0].solution.finalAnswer" in e["path"] for e in errors))
 
+    def test_exercise_diagram_validation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            course_dir = Path(tmp) / "int2210-dsa"
+            _build_valid_course(course_dir)
+            ex_file = course_dir / "exercises.json"
+            payload = {
+                "subjectId": "ctdl-gt",
+                "chapterId": "int2210-dsa",
+                "exercises": [
+                    {
+                        "id": "ex-diag-1",
+                        "subjectId": "ctdl-gt",
+                        "chapterId": "int2210-dsa",
+                        "title": "Câu 1: Hình thang",
+                        "problem": "Tính lực.",
+                        "diagram": {
+                            "title": "Mặt cắt máng dầu",
+                            "svg": "<svg viewBox=\"0 0 100 60\"><rect width=\"50\" height=\"30\"/></svg>",
+                            "caption": "Minh họa hình học",
+                        },
+                        "solution": {
+                            "steps": [{"stepTitle": "Bước 1", "content": "$F = 10$"}],
+                            "finalAnswer": "$10$ N",
+                        },
+                        "isCompleted": False,
+                    }
+                ],
+            }
+            _write_json(ex_file, payload)
+            self.assertEqual(validate_course_dir(course_dir), [])
+
+            payload["exercises"][0]["diagram"] = {"title": "Lỗi", "svg": "not-an-svg"}
+            _write_json(ex_file, payload)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("diagram.svg" in e["path"] for e in errors))
+
+            payload["exercises"][0]["diagram"] = {"title": "Thiếu nguồn"}
+            _write_json(ex_file, payload)
+            errors = validate_course_dir(course_dir)
+            self.assertTrue(any("diagram" in e["path"] for e in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

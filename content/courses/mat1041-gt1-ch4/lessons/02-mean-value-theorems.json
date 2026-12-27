@@ -144,7 +144,7 @@
           "id": "b2-ex-cauchy",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "Chứng minh $\\arctan x + \\arctan\\frac{1}{x} = \\begin{cases} \\pi/2 & x > 0 \\\\ -\\pi/2 & x < 0 \\end{cases}$.\n\n- Đặt $h(x) = \\arctan x + \\arctan\\frac{1}{x}$ trên $(-\\infty, 0) \\cup (0, +\\infty)$:\n\n$$h'(x) = \\frac{1}{1+x^2} + \\frac{1}{1 + 1/x^2}\\left(-\\frac{1}{x^2}\\right) = \\frac{1}{1+x^2} - \\frac{1}{x^2+1} = 0$$\n\n- Trên $(0, +\\infty)$: $h(x) = h(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4} = \\frac{\\pi}{2}$.\n- Trên $(-\\infty, 0)$: $h(x) = h(-1) = -\\frac{\\pi}{4} - \\frac{\\pi}{4} = -\\frac{\\pi}{2}$.",
+          "markdown": "Chứng minh $\\arctan x + \\arctan\\frac{1}{x} = \\begin{cases} \\pi/2 & x > 0 \\\\ -\\pi/2 & x < 0 \\end{cases}$.\n\n- Đặt $h(x) = \\arctan x + \\arctan\\frac{1}{x}$ trên $(-\\infty, 0) \\cup (0, +\\infty)$:\n\n$$\\begin{aligned}\nh'(x) &= \\frac{1}{1+x^2} + \\frac{1}{1 + 1/x^2}\\left(-\\frac{1}{x^2}\\right) \\\\\n&= \\frac{1}{1+x^2} - \\frac{1}{x^2+1} = 0\n\\end{aligned}$$\n\n- Trên $(0, +\\infty)$: $h(x) = h(1) = \\frac{\\pi}{4} + \\frac{\\pi}{4} = \\frac{\\pi}{2}$.\n- Trên $(-\\infty, 0)$: $h(x) = h(-1) = -\\frac{\\pi}{4} - \\frac{\\pi}{4} = -\\frac{\\pi}{2}$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },

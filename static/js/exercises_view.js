@@ -10,7 +10,7 @@ import { api } from "./api.js";
 import { celebrate, touchStudyDay } from "./extras.js";
 import { icon } from "./icons.js";
 import { openNewPromptModal } from "./new_modal.js";
-import { enhanceKatexBoxes, escapeHtml, renderMarkdownHtml } from "./renderer.js";
+import { enhanceKatexBoxes, escapeHtml, fitKatexBoxesIn, openSvgLightbox, renderMarkdownHtml } from "./renderer.js";
 import { normalizeSolution } from "./schema.js";
 import { groupCoursesBySubject } from "./subjects.js";
 
@@ -26,6 +26,25 @@ const EXERCISE_IMPORT_NOTE =
 function renderInlineMarkdown(md) {
   const html = renderMarkdownHtml(md || "");
   return html.replace(/^\s*<p>([\s\S]*)<\/p>\s*$/i, "$1");
+}
+
+function renderExerciseDiagramHtml(diag, fallbackTitle = "Minh họa hình học") {
+  if (!diag || typeof diag !== "object") return "";
+  const hasSvg = typeof diag.svg === "string" && diag.svg.trim().includes("<svg");
+  if (!hasSvg) return "";
+  const title = diag.title || fallbackTitle || "Minh họa hình học";
+  const caption = diag.caption || "";
+  return `
+    <div class="ex-diagram-card" data-caption="${escapeHtml(caption || title)}">
+      <div class="ex-diagram-head">
+        <span class="ex-diagram-title">${icon("layers")} <span>${escapeHtml(title)}</span></span>
+        <button type="button" class="diagram-zoom-btn ex-diagram-zoom" title="Phóng to hình minh họa" aria-label="Phóng to hình minh họa">
+          ${icon("maximize2")}
+        </button>
+      </div>
+      <div class="svg-canvas" title="Bấm để phóng to">${diag.svg}</div>
+      ${caption ? `<div class="diagram-footer">${icon("info")} <span>${escapeHtml(caption)}</span></div>` : ""}
+    </div>`;
 }
 
 function renderStructuredSolutionHtml(rawSol) {
@@ -482,6 +501,7 @@ export async function renderExercisesView(
         const bodyHtml = hasSubQs
           ? `
             ${ex.stem ? `<div class="ex-card-stem md-body">${renderMarkdownHtml(ex.stem)}</div>` : ""}
+            ${renderExerciseDiagramHtml(ex.diagram, ex.title)}
             <div class="ex-subq-list">
               ${subQs
                 .map((sq) => {
@@ -494,6 +514,7 @@ export async function renderExercisesView(
                         <span class="ex-subq-badge mono">${escapeHtml(sq.label)}</span>
                         <div class="ex-subq-prompt md-body">${renderMarkdownHtml(sq.prompt)}</div>
                       </div>
+                      ${renderExerciseDiagramHtml(sq.diagram, `${ex.title} ${sq.label}`)}
                       <div class="ex-subq-actions">
                         <button type="button"
                                 class="btn btn-ghost btn-xs btn-subq-sol ${isSubOpen ? "is-open" : ""}"
@@ -515,7 +536,7 @@ export async function renderExercisesView(
                 })
                 .join("")}
             </div>`
-          : `<div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>`;
+          : `<div class="ex-card-problem md-body">${renderMarkdownHtml(ex.problem)}</div>${renderExerciseDiagramHtml(ex.diagram, ex.title)}`;
 
         const solToggleBtnHtml = hasSubQs
           ? `<button type="button"
@@ -649,6 +670,18 @@ export async function renderExercisesView(
 
       enhanceKatexBoxes(root);
 
+      root.querySelectorAll(".ex-diagram-card").forEach((card) => {
+        const trigger = () => {
+          const canvas = card.querySelector(".svg-canvas");
+          if (canvas) openSvgLightbox(canvas.innerHTML, card.dataset.caption || "");
+        };
+        card.querySelector(".ex-diagram-zoom")?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          trigger();
+        });
+        card.querySelector(".svg-canvas")?.addEventListener("click", trigger);
+      });
+
       const syncCollapseAllBtn = () => {
         const allBtn = root.querySelector(".ex-collapse-all-parts-btn");
         if (!allBtn) return;
@@ -739,6 +772,8 @@ export async function renderExercisesView(
           if (nowOpen) {
             openSubSolutions.add(subKey);
             hydrateLazySlot(panel, subSolutionMap.get(subKey) || "", false);
+            requestAnimationFrame(() => fitKatexBoxesIn(panel));
+            setTimeout(() => fitKatexBoxesIn(panel), 260);
           } else {
             openSubSolutions.delete(subKey);
           }
@@ -763,6 +798,8 @@ export async function renderExercisesView(
             if (nextOpen) {
               openSubSolutions.add(sk);
               hydrateLazySlot(panel, subSolutionMap.get(sk) || "", false);
+              requestAnimationFrame(() => fitKatexBoxesIn(panel));
+              setTimeout(() => fitKatexBoxesIn(panel), 260);
             } else {
               openSubSolutions.delete(sk);
             }
@@ -784,6 +821,8 @@ export async function renderExercisesView(
           if (nowOpen) {
             openSolutions.add(key);
             hydrateLazySlot(panel, singleSolutionMap.get(key) || "", false);
+            requestAnimationFrame(() => fitKatexBoxesIn(panel));
+            setTimeout(() => fitKatexBoxesIn(panel), 260);
           } else {
             openSolutions.delete(key);
           }

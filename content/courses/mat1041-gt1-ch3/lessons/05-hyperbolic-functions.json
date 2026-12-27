@@ -40,7 +40,7 @@
           "id": "b1-ex-hyp",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "(1) Tính $\\lim_{x \\to \\pm\\infty} \\tanh x$.\n(2) Dây treo giữa hai cột $x=\\pm 7\\text{ m}$ có dạng $y = 20\\cosh(x/20) - 15$. Tìm hệ số góc tại $x=7$ và góc $\\theta$ giữa dây với cột đứng.\n\n📝 **Lời giải:**\n- **Ý 1:** $\\lim_{x \\to +\\infty}\\frac{1-e^{-2x}}{1+e^{-2x}} = 1$ (chia $e^x$); $\\lim_{x \\to -\\infty}\\frac{e^{2x}-1}{e^{2x}+1} = -1$ (chia $e^{-x}$).\n- **Ý 2:** $y'(x) = \\sinh(x/20) \\implies m = y'(7) = \\sinh(0.35) \\approx 0.3572$.\n  Góc với phương ngang là $\\alpha = \\arctan(m) \\approx 19.65^\\circ$ ⇒ góc với cột đứng:\n\n$$\\theta = 90^\\circ - \\arctan(\\sinh 0.35) \\approx 70.35^\\circ \\quad (\\approx 1.2278\\text{ rad})$$",
+          "markdown": "(1) Tính $\\lim_{x \\to \\pm\\infty} \\tanh x$.\n(2) Dây treo giữa hai cột $x=\\pm 7\\text{ m}$ có dạng $y = 20\\cosh(x/20) - 15$. Tìm hệ số góc tại $x=7$ và góc $\\theta$ giữa dây với cột đứng.\n\n📝 **Lời giải:**\n- **Ý 1:** $\\lim_{x \\to +\\infty}\\frac{1-e^{-2x}}{1+e^{-2x}} = 1$ (chia $e^x$); $\\lim_{x \\to -\\infty}\\frac{e^{2x}-1}{e^{2x}+1} = -1$ (chia $e^{-x}$).\n- **Ý 2:** $y'(x) = \\sinh(x/20) \\implies m = y'(7) = \\sinh(0.35) \\approx 0.3572$.\n  Góc với phương ngang là $\\alpha = \\arctan(m) \\approx 19.65^\\circ$ ⇒ góc với cột đứng:\n\n$$\\begin{aligned}\n&\\theta = 90^\\circ - \\arctan(\\sinh 0.35) \\approx 70.35^\\circ \\\\\n& (\\approx 1.2278\\text{ rad})\n\\end{aligned}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },

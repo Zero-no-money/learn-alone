@@ -94,6 +94,41 @@ def _validate_solution(
     )
 
 
+def _validate_exercise_diagram(
+    container: dict[str, Any],
+    rel_name: str,
+    parent_path: str,
+    assets_root: Path,
+    errors: list[dict[str, str]],
+) -> None:
+    diag = container.get("diagram")
+    if diag is None:
+        return
+    dpath = f"{parent_path}.diagram"
+    if not isinstance(diag, dict):
+        errors.append(_err(rel_name, dpath, "Field 'diagram' must be an object"))
+        return
+    raw_svg = diag.get("svg")
+    raw_asset = diag.get("assetPath")
+    has_svg = isinstance(raw_svg, str) and bool(raw_svg.strip())
+    has_asset = isinstance(raw_asset, str) and bool(raw_asset.strip())
+    if has_svg:
+        if "<svg" not in raw_svg.lower():
+            errors.append(_err(rel_name, f"{dpath}.svg", "Exercise diagram svg must contain an <svg> element"))
+    elif has_asset:
+        candidate = (assets_root / raw_asset).resolve()
+        if not candidate.is_relative_to(assets_root) or not candidate.is_file():
+            errors.append(
+                _err(rel_name, f"{dpath}.assetPath", f"Asset '{raw_asset}' not found under course assets/")
+            )
+    else:
+        errors.append(_err(rel_name, dpath, "Exercise diagram requires non-empty 'svg' or valid 'assetPath'"))
+    for opt_field in ("title", "caption"):
+        val = diag.get(opt_field)
+        if val is not None and not isinstance(val, str):
+            errors.append(_err(rel_name, f"{dpath}.{opt_field}", f"Field '{opt_field}' must be a string"))
+
+
 def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
     errors: list[dict[str, str]] = []
     course_file = course_dir / "course.json"
@@ -543,6 +578,7 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                             _err(rel, f"{sqpath}.hint", "Unescaped control character found inside LaTeX math")
                                         )
                                 _validate_solution(sq, "solution", rel, sqpath, errors)
+                                _validate_exercise_diagram(sq, rel, sqpath, assets_root, errors)
                     hint = ex.get("hint")
                     if hint is not None:
                         if not isinstance(hint, str):
@@ -552,6 +588,7 @@ def validate_course_dir(course_dir: Path) -> list[dict[str, str]]:
                                 _err(rel, f"{epath}.hint", "Unescaped control character found inside LaTeX math")
                             )
                     _validate_solution(ex, "solution", rel, epath, errors)
+                    _validate_exercise_diagram(ex, rel, epath, assets_root, errors)
                     if not isinstance(ex.get("isCompleted"), bool):
                         errors.append(_err(rel, f"{epath}.isCompleted", "Field 'isCompleted' must be a boolean"))
                     diff = ex.get("difficulty")

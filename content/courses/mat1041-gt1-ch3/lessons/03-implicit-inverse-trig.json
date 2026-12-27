@@ -39,7 +39,7 @@
           "id": "b1-ex-imp",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "(1) Tìm $y'$ của $x^3 + y^3 = 3axy$.\n(2) Tìm $y''$ của $x^2 + xy + 2y^2 = 11$ tại $(1,2)$.\n\n📝 **Lời giải:**\n- **Ý 1:** $3x^2 + 3y^2y' = 3a(y + xy') \\implies (y^2 - ax)y' = ay - x^2 \\implies y' = \\frac{ay - x^2}{y^2 - ax}$.\n- **Ý 2:** Đạo hàm lần 1: $2x + y + (x+4y)y' = 0 \\implies y' = -\\frac{2x+y}{x+4y}$. Tại $(1,2)$: $y' = -\\frac{4}{9}$.\n  Đạo hàm tiếp: $2 + y' + (1+4y')y' + (x+4y)y'' = 0$. Thế $x=1, y=2, y'=-\\frac{4}{9}$:\n\n$$2 - \\frac{4}{9} + \\left(1 - \\frac{16}{9}\\right)\\left(-\\frac{4}{9}\\right) + 9y'' = 0 \\iff \\frac{14}{9} + \\frac{28}{81} + 9y'' = 0 \\iff y'' = -\\frac{154}{729}$$",
+          "markdown": "(1) Tìm $y'$ của $x^3 + y^3 = 3axy$.\n(2) Tìm $y''$ của $x^2 + xy + 2y^2 = 11$ tại $(1,2)$.\n\n📝 **Lời giải:**\n- **Ý 1:** $3x^2 + 3y^2y' = 3a(y + xy') \\implies (y^2 - ax)y' = ay - x^2 \\implies y' = \\frac{ay - x^2}{y^2 - ax}$.\n- **Ý 2:** Đạo hàm lần 1: $2x + y + (x+4y)y' = 0 \\implies y' = -\\frac{2x+y}{x+4y}$. Tại $(1,2)$: $y' = -\\frac{4}{9}$.\n  Đạo hàm tiếp: $2 + y' + (1+4y')y' + (x+4y)y'' = 0$. Thế $x=1, y=2, y'=-\\frac{4}{9}$:\n\n$$\\begin{aligned}\n&2 - \\frac{4}{9} + \\left(1 - \\frac{16}{9}\\right)\\left(-\\frac{4}{9}\\right) + 9y'' = 0 \\\\\n&\\iff \\frac{14}{9} + \\frac{28}{81} + 9y'' = 0 \\iff y'' = -\\frac{154}{729}\n\\end{aligned}$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },

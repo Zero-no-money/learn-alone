@@ -754,6 +754,10 @@ function transformAcademicBlocks(container) {
         solBtn.setAttribute("aria-expanded", String(open));
         solBtn.innerHTML = `${icon("fileText")} <span>${open ? "Ẩn lời giải" : "Lời giải"}</span>`;
       }
+      if (open) {
+        requestAnimationFrame(() => fitKatexBoxesIn(card));
+        setTimeout(() => fitKatexBoxesIn(card), 260);
+      }
       resizeSmoothScroll();
     };
 
@@ -1075,6 +1079,40 @@ function initSchemaInteractiveDiagrams(container) {
   });
 }
 
+let katexResizeBound = false;
+let katexResizeTimer = null;
+
+export function fitKatexBoxesIn(rootEl) {
+  if (!rootEl) return;
+  const boxes = rootEl.querySelectorAll(".katex-box");
+  if (!boxes.length) return;
+  boxes.forEach((box) => {
+    const disp = box.querySelector(":scope > .katex-display");
+    const katexEl = disp?.querySelector(":scope > .katex");
+    if (!disp || !katexEl) return;
+    if (box.clientWidth < 60) return;
+
+    // Reset before measuring natural width
+    katexEl.style.fontSize = "";
+    disp.style.textAlign = "";
+    box.classList.remove("is-overflow-scroll");
+
+    const cs = window.getComputedStyle(box);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const avail = Math.max(40, box.clientWidth - padX - 4);
+    const natural = katexEl.scrollWidth;
+
+    if (natural > avail + 1) {
+      const scale = Math.max(0.72, (avail - 2) / natural);
+      katexEl.style.fontSize = `${(scale * 100).toFixed(1)}%`;
+      if (katexEl.scrollWidth > avail + 1) {
+        disp.style.textAlign = "left";
+        box.classList.add("is-overflow-scroll");
+      }
+    }
+  });
+}
+
 export function enhanceKatexBoxes(container) {
   container.querySelectorAll(".katex-display").forEach((disp) => {
     if (disp.parentElement?.classList.contains("katex-box")) return;
@@ -1110,6 +1148,17 @@ export function enhanceKatexBoxes(container) {
       box.appendChild(btn);
     }
   });
+
+  requestAnimationFrame(() => fitKatexBoxesIn(container));
+  if (!katexResizeBound) {
+    katexResizeBound = true;
+    window.addEventListener("resize", () => {
+      clearTimeout(katexResizeTimer);
+      katexResizeTimer = setTimeout(() => {
+        fitKatexBoxesIn(document.getElementById("app") || document.body);
+      }, 120);
+    });
+  }
 }
 
 export function applyClozeToAllBlocks(container, enabled) {

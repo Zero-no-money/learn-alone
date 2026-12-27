@@ -39,7 +39,7 @@
         }
       ],
       "correctOptionId": "a",
-      "solutionMarkdown": "Đặt $u = \\arctan x \\implies du = \\frac{dx}{1+x^2}$ và $dv = dx \\implies v = x$:\n$$\\int_0^1 \\arctan x\\,dx = \\Big[x\\arctan x\\Big]_0^1 - \\int_0^1 \\frac{x}{1+x^2}\\,dx = \\frac{\\pi}{4} - \\frac{1}{2}\\Big[\\ln(1+x^2)\\Big]_0^1 = \\frac{\\pi}{4} - \\frac{1}{2}\\ln 2$$\n**Đáp án đúng: A.**",
+      "solutionMarkdown": "Đặt $u = \\arctan x \\implies du = \\frac{dx}{1+x^2}$ và $dv = dx \\implies v = x$:\n$$\\begin{aligned}\n\\int_0^1 \\arctan x\\,dx &= \\Big[x\\arctan x\\Big]_0^1 - \\int_0^1 \\frac{x}{1+x^2}\\,dx \\\\\n&= \\frac{\\pi}{4} - \\frac{1}{2}\\Big[\\ln(1+x^2)\\Big]_0^1 = \\frac{\\pi}{4} - \\frac{1}{2}\\ln 2\n\\end{aligned}$$\n**Đáp án đúng: A.**",
       "rubric": [
         {
           "id": "q1-r1",
@@ -317,7 +317,7 @@
       "relatedLessonId": "01-integration-by-parts",
       "relatedSectionId": "sec-7-1-ibp-core",
       "promptMarkdown": "**(Tự luận 1.5 điểm):** Tính tích phân $I = \\int_0^{\\pi/2} e^x \\cos x\\,dx$ bằng phương pháp tích phân từng phần quay vòng.",
-      "solutionMarkdown": "**Bước 1 (Từng phần lần 1):** Chọn $u = e^x \\implies du = e^x\\,dx$; $dv = \\cos x\\,dx \\implies v = \\sin x$:\n$$I = \\Big[e^x \\sin x\\Big]_0^{\\pi/2} - \\int_0^{\\pi/2} e^x \\sin x\\,dx = e^{\\pi/2} - \\int_0^{\\pi/2} e^x \\sin x\\,dx$$\n\n**Bước 2 (Từng phần lần 2, giữ nguyên vai trò $u = e^x$):** Chọn $u = e^x \\implies du = e^x\\,dx$; $dv = \\sin x\\,dx \\implies v = -\\cos x$:\n$$\\int_0^{\\pi/2} e^x \\sin x\\,dx = \\Big[-e^x \\cos x\\Big]_0^{\\pi/2} + \\int_0^{\\pi/2} e^x \\cos x\\,dx = (0 - (-1)) + I = 1 + I$$\n\n**Bước 3 (Giải phương trình theo $I$):**\n$$I = e^{\\pi/2} - (1 + I) \\implies 2I = e^{\\pi/2} - 1 \\implies I = \\frac{e^{\\pi/2} - 1}{2}$$",
+      "solutionMarkdown": "**Bước 1 (Từng phần lần 1):** Chọn $u = e^x \\implies du = e^x\\,dx$; $dv = \\cos x\\,dx \\implies v = \\sin x$:\n$$\\begin{aligned}\nI &= \\Big[e^x \\sin x\\Big]_0^{\\pi/2} - \\int_0^{\\pi/2} e^x \\sin x\\,dx \\\\\n&= e^{\\pi/2} - \\int_0^{\\pi/2} e^x \\sin x\\,dx\n\\end{aligned}$$\n\n**Bước 2 (Từng phần lần 2, giữ nguyên vai trò $u = e^x$):** Chọn $u = e^x \\implies du = e^x\\,dx$; $dv = \\sin x\\,dx \\implies v = -\\cos x$:\n$$\\begin{aligned}\n&\\int_0^{\\pi/2} e^x \\sin x\\,dx \\\\\n&= \\Big[-e^x \\cos x\\Big]_0^{\\pi/2} + \\int_0^{\\pi/2} e^x \\cos x\\,dx = (0 - (-1)) + I = 1 + I\n\\end{aligned}$$\n\n**Bước 3 (Giải phương trình theo $I$):**\n$$I = e^{\\pi/2} - (1 + I) \\implies 2I = e^{\\pi/2} - 1 \\implies I = \\frac{e^{\\pi/2} - 1}{2}$$",
       "rubric": [
         {
           "id": "q9-r1",
@@ -349,7 +349,7 @@
       "relatedLessonId": "04-partial-fractions",
       "relatedSectionId": "sec-7-4-quadratic-rationalizing",
       "promptMarkdown": "**(Tự luận 2.0 điểm):** Tính tích phân hàm hữu tỉ $J = \\int_0^1 \\frac{2x^2 + 3x + 2}{(x+1)(x^2+1)}\\,dx$.",
-      "solutionMarkdown": "**Bước 1 (Phân tách thành phân thức đơn giản):**\n$$\\frac{2x^2 + 3x + 2}{(x+1)(x^2+1)} = \\frac{A}{x+1} + \\frac{Bx + C}{x^2 + 1}$$\nQuy đồng tử số: $A(x^2 + 1) + (Bx + C)(x + 1) = 2x^2 + 3x + 2$.\n- Thay $x = -1 \\implies 2A = 1 \\implies A = \\frac{1}{2}$.\n- Thay $x = 0 \\implies A + C = 2 \\implies C = \\frac{3}{2}$.\n- Đồng nhất hệ số $x^2$: $A + B = 2 \\implies B = \\frac{3}{2}$.\n\n**Bước 2 (Tích phân từng phân thức):**\n$$J = \\int_0^1 \\left(\\frac{1}{2(x+1)} + \\frac{3}{4}\\cdot\\frac{2x}{x^2+1} + \\frac{3}{2}\\cdot\\frac{1}{x^2+1}\\right)dx$$\n$$J = \\left[\\frac{1}{2}\\ln(x+1) + \\frac{3}{4}\\ln(x^2+1) + \\frac{3}{2}\\arctan x\\right]_0^1 = \\frac{1}{2}\\ln 2 + \\frac{3}{4}\\ln 2 + \\frac{3\\pi}{8} = \\frac{5}{4}\\ln 2 + \\frac{3\\pi}{8}$$",
+      "solutionMarkdown": "**Bước 1 (Phân tách thành phân thức đơn giản):**\n$$\\frac{2x^2 + 3x + 2}{(x+1)(x^2+1)} = \\frac{A}{x+1} + \\frac{Bx + C}{x^2 + 1}$$\nQuy đồng tử số: $A(x^2 + 1) + (Bx + C)(x + 1) = 2x^2 + 3x + 2$.\n- Thay $x = -1 \\implies 2A = 1 \\implies A = \\frac{1}{2}$.\n- Thay $x = 0 \\implies A + C = 2 \\implies C = \\frac{3}{2}$.\n- Đồng nhất hệ số $x^2$: $A + B = 2 \\implies B = \\frac{3}{2}$.\n\n**Bước 2 (Tích phân từng phân thức):**\n$$J = \\int_0^1 \\left(\\frac{1}{2(x+1)} + \\frac{3}{4}\\cdot\\frac{2x}{x^2+1} + \\frac{3}{2}\\cdot\\frac{1}{x^2+1}\\right)dx$$\n$$\\begin{aligned}\nJ &= \\left[\\frac{1}{2}\\ln(x+1) + \\frac{3}{4}\\ln(x^2+1) + \\frac{3}{2}\\arctan x\\right]_0^1 \\\\\n&= \\frac{1}{2}\\ln 2 + \\frac{3}{4}\\ln 2 + \\frac{3\\pi}{8} = \\frac{5}{4}\\ln 2 + \\frac{3\\pi}{8}\n\\end{aligned}$$",
       "rubric": [
         {
           "id": "q10-r1",

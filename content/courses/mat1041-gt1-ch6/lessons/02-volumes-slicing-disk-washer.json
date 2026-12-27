@@ -13,14 +13,18 @@
     {
       "id": "sec-6-2-disk-washer",
       "title": "6.2. Phương pháp lát cắt A(x), Đĩa tròn & Vòng đệm",
-      "conceptTags": ["disk-method", "washer-method", "shifted-axis-revolution"],
+      "conceptTags": [
+        "disk-method",
+        "washer-method",
+        "shifted-axis-revolution"
+      ],
       "blocks": [
         {
           "id": "b-6-2-disk-washer",
           "sourceType": "slide",
           "slidePages": "internal",
           "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
-          "markdown": "### Lát cắt ngang, Đĩa tròn & Vòng đệm\n\n- **Bản chất:** Cắt vật thể vuông góc trục tọa độ thành lát mỏng diện tích $A(x)$ (hoặc $A(y)$) → tích phân dọc trục:\n\n$$V = \\int_a^b A(x)\\,dx \\qquad \\text{hoặc} \\qquad V = \\int_c^d A(y)\\,dy$$\n\n- **Đĩa tròn** (miền sát trục quay): $A(x) = \\pi [r(x)]^2 \\implies V = \\pi \\int_a^b [r(x)]^2\\,dx$.\n- **Vòng đệm** (có lỗ rỗng quanh trục): $R_{\\text{ngoài}}$ tới biên xa, $r_{\\text{trong}}$ tới biên gần:\n\n$$V = \\pi \\int_a^b \\big(R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2\\big)\\,dx$$\n\n- **Thuật toán giải nhanh (trục quay $y = k$ hoặc $x = k$):**\n  1. **Biến trùng tên trục:** Quanh $Ox$ / $y = k$ → `dx`; quanh $Oy$ / $x = k$ → `dy`.\n  2. **Khoảng cách dương:** $R_{\\text{ngoài}} = |y_{\\text{xa}} - k|$, $r_{\\text{trong}} = |y_{\\text{gần}} - k|$.\n  3. **Bình phương riêng rồi trừ:** $R^2 - r^2$ (không phải $(R - r)^2$).\n- **Ví dụ đặc trưng [Mức 1: Đĩa tròn quanh $Oy$]:** $y = x^3$, $y = 8$, $x = 0$ quanh $Oy$.\n  - Dùng $y \\in [0, 8]$, $r(y) = x = y^{1/3}$:\n\n$$V = \\pi \\int_0^8 y^{2/3}\\,dy = \\pi \\left[\\frac{3}{5}y^{5/3}\\right]_0^8 = \\frac{96\\pi}{5}$$\n\n- **Ví dụ đặc trưng [Mức 2: Vòng đệm trục dịch chuyển]:** Miền $y = x$ và $y = x^2$ ($x, y \\in [0, 1]$).\n  - **(a) Quanh $y = 2$** (ở trên miền → $y = x^2$ xa hơn): $R = 2 - x^2$, $r = 2 - x$:\n\n$$V = \\pi \\int_0^1 [(2 - x^2)^2 - (2 - x)^2]\\,dx = \\pi \\int_0^1 (x^4 - 5x^2 + 4x)\\,dx = \\frac{8\\pi}{15}$$\n\n  - **(b) Quanh $x = -1$** (theo $y$, $x = \\sqrt{y}$ xa hơn): $R = 1 + \\sqrt{y}$, $r = 1 + y$:\n\n$$V = \\pi \\int_0^1 [(1 + \\sqrt{y})^2 - (1 + y)^2]\\,dy = \\pi \\int_0^1 (2\\sqrt{y} - y - y^2)\\,dy = \\frac{\\pi}{2}$$\n\n- **Bẫy hay gặp:** Viết nhầm $(R - r)^2$ thay vì $R^2 - r^2$; đảo biên xa/gần khi trục nằm trên hoặc bên trái miền."
+          "markdown": "### Lát cắt ngang, Đĩa tròn & Vòng đệm\n\n- **Bản chất:** Cắt vật thể vuông góc trục tọa độ thành lát mỏng diện tích $A(x)$ (hoặc $A(y)$) → tích phân dọc trục:\n\n$$V = \\int_a^b A(x)\\,dx \\qquad \\text{hoặc} \\qquad V = \\int_c^d A(y)\\,dy$$\n\n- **Đĩa tròn** (miền sát trục quay): $A(x) = \\pi [r(x)]^2 \\implies V = \\pi \\int_a^b [r(x)]^2\\,dx$.\n- **Vòng đệm** (có lỗ rỗng quanh trục): $R_{\\text{ngoài}}$ tới biên xa, $r_{\\text{trong}}$ tới biên gần:\n\n$$V = \\pi \\int_a^b \\big(R_{\\text{ngoài}}^2 - r_{\\text{trong}}^2\\big)\\,dx$$\n\n- **Thuật toán giải nhanh (trục quay $y = k$ hoặc $x = k$):**\n  1. **Biến trùng tên trục:** Quanh $Ox$ / $y = k$ → `dx`; quanh $Oy$ / $x = k$ → `dy`.\n  2. **Khoảng cách dương:** $R_{\\text{ngoài}} = |y_{\\text{xa}} - k|$, $r_{\\text{trong}} = |y_{\\text{gần}} - k|$.\n  3. **Bình phương riêng rồi trừ:** $R^2 - r^2$ (không phải $(R - r)^2$).\n- **Ví dụ đặc trưng [Mức 1: Đĩa tròn quanh $Oy$]:** $y = x^3$, $y = 8$, $x = 0$ quanh $Oy$.\n  - Dùng $y \\in [0, 8]$, $r(y) = x = y^{1/3}$:\n\n$$V = \\pi \\int_0^8 y^{2/3}\\,dy = \\pi \\left[\\frac{3}{5}y^{5/3}\\right]_0^8 = \\frac{96\\pi}{5}$$\n\n- **Ví dụ đặc trưng [Mức 2: Vòng đệm trục dịch chuyển]:** Miền $y = x$ và $y = x^2$ ($x, y \\in [0, 1]$).\n  - **(a) Quanh $y = 2$** (ở trên miền → $y = x^2$ xa hơn): $R = 2 - x^2$, $r = 2 - x$:\n\n$$\\begin{aligned}\nV &= \\pi \\int_0^1 [(2 - x^2)^2 - (2 - x)^2]\\,dx = \\pi \\int_0^1 (x^4 - 5x^2 + 4x)\\,dx \\\\\n&= \\frac{8\\pi}{15}\n\\end{aligned}$$\n\n  - **(b) Quanh $x = -1$** (theo $y$, $x = \\sqrt{y}$ xa hơn): $R = 1 + \\sqrt{y}$, $r = 1 + y$:\n\n$$\\begin{aligned}\nV &= \\pi \\int_0^1 [(1 + \\sqrt{y})^2 - (1 + y)^2]\\,dy \\\\\n&= \\pi \\int_0^1 (2\\sqrt{y} - y - y^2)\\,dy = \\frac{\\pi}{2}\n\\end{aligned}$$\n\n- **Bẫy hay gặp:** Viết nhầm $(R - r)^2$ thay vì $R^2 - r^2$; đảo biên xa/gần khi trục nằm trên hoặc bên trái miền."
         }
       ],
       "diagrams": [
@@ -86,17 +90,30 @@
     {
       "id": "sec-6-2-known-cross-sections",
       "title": "6.2b. Thể tích vật thể không tròn xoay có thiết diện biết trước",
-      "conceptTags": ["known-cross-sections", "pyramid-volume", "cylindrical-wedge"],
+      "conceptTags": [
+        "known-cross-sections",
+        "pyramid-volume",
+        "cylindrical-wedge"
+      ],
       "blocks": [
         {
           "id": "b-6-2-sections",
           "sourceType": "slide",
           "slidePages": "internal",
           "sourceFile": "Chuong6_Ung_dung_tich_phan.pdf",
-          "markdown": "### Vật thể không tròn xoay: thiết diện biết trước\n\n- **Công thức diện tích mặt cắt** (cạnh đáy $s = y_{\\text{trên}} - y_{\\text{dưới}}$):\n  - **Hình vuông cạnh $s$:** $A = s^2$ · **Tam giác đều cạnh $s$:** $A = \\frac{\\sqrt{3}}{4}s^2$ · **Nửa hình tròn đường kính $s$:** $A = \\frac{\\pi}{8}s^2$.\n- **Thuật toán giải nhanh:** Đặt trục theo đường đối xứng → biểu diễn cạnh lát cắt tại $x$ (biên đáy / tam giác đồng dạng) → tính $V = \\int_a^b A(x)\\,dx$.\n- **Ví dụ đặc trưng [Mức 2: Hình chóp & Hình nêm trụ]:**\n  - **(a) Chóp đáy vuông cạnh $L$, cao $h$:** Đồng dạng $\\frac{s}{L} = \\frac{h - y}{h} \\implies A(y) = \\frac{L^2}{h^2}(h - y)^2 \\implies V = \\int_0^h A(y)\\,dy = \\frac{1}{3}L^2h$.\n  - **(b) Nêm cắt từ trụ $r = 4$** bởi mặt nghiêng $30^\\circ$ qua đường kính $Ox$ ($x \\in [-4, 4]$): tam giác vuông có đáy $y = \\sqrt{16 - x^2}$, cao $y\\tan 30^\\circ = \\frac{y}{\\sqrt{3}}$:\n\n$$A(x) = \\frac{16 - x^2}{2\\sqrt{3}} \\implies V = 2\\int_0^4 \\frac{16 - x^2}{2\\sqrt{3}}\\,dx = \\frac{128}{3\\sqrt{3}}$$\n\n- **Bẫy hay gặp:** Đáy tròn $x^2 + y^2 = r^2$ nhưng lấy cạnh bằng $y$ thay vì toàn bộ dây cung $2y$ (sai gấp $4$ lần)."
+          "markdown": "### Vật thể không tròn xoay: thiết diện biết trước\n\n- **Công thức diện tích mặt cắt** (cạnh đáy $s = y_{\\text{trên}} - y_{\\text{dưới}}$):\n  - **Hình vuông cạnh $s$:** $A = s^2$ · **Tam giác đều cạnh $s$:** $A = \\frac{\\sqrt{3}}{4}s^2$ · **Nửa hình tròn đường kính $s$:** $A = \\frac{\\pi}{8}s^2$.\n- **Thuật toán giải nhanh:** Đặt trục theo đường đối xứng → biểu diễn cạnh lát cắt tại $x$ (biên đáy / tam giác đồng dạng) → tính $V = \\int_a^b A(x)\\,dx$.\n- **Ví dụ đặc trưng [Mức 2: Hình chóp & Hình nêm trụ]:**\n  - **(a) Chóp đáy vuông cạnh $L$, cao $h$:** Đồng dạng $\\frac{s}{L} = \\frac{h - y}{h} \\implies A(y) = \\frac{L^2}{h^2}(h - y)^2 \\implies V = \\int_0^h A(y)\\,dy = \\frac{1}{3}L^2h$.\n  - **(b) Nêm cắt từ trụ $r = 4$** bởi mặt nghiêng $30^\\circ$ qua đường kính $Ox$ ($x \\in [-4, 4]$): tam giác vuông có đáy $y = \\sqrt{16 - x^2}$, cao $y\\tan 30^\\circ = \\frac{y}{\\sqrt{3}}$:\n\n$$\\begin{aligned}\n&A(x) = \\frac{16 - x^2}{2\\sqrt{3}} \\\\\n&\\implies V = 2\\int_0^4 \\frac{16 - x^2}{2\\sqrt{3}}\\,dx = \\frac{128}{3\\sqrt{3}}\n\\end{aligned}$$\n\n- **Bẫy hay gặp:** Đáy tròn $x^2 + y^2 = r^2$ nhưng lấy cạnh bằng $y$ thay vì toàn bộ dây cung $2y$ (sai gấp $4$ lần)."
         }
       ],
-      "diagrams": [],
+      "diagrams": [
+        {
+          "id": "diag-6-2-cross-section-slice",
+          "title": "Lát cắt hình vuông dựng vuông góc trục Ox trên đáy tròn x² + y² = r²",
+          "kind": "svg",
+          "sourceType": "slide",
+          "caption": "Mỗi thiết diện vuông góc Ox tại hoành độ x có cạnh bằng toàn bộ dây cung s = 2y = 2√(r² - x²), nên diện tích A(x) = 4(r² - x²) và dV = A(x) dx.",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" font-family=\"Inter, system-ui, sans-serif\"><path d=\"M 276 158 L 273.7 155 L 270.6 152 L 266.8 149 L 262.2 146 L 257 143.1 L 251.1 140.2 L 244.6 137.4 L 237.5 134.7 L 230 132.2 L 222 129.8 L 213.6 127.6 L 204.9 125.6 L 196 123.7 L 186.9 122.1 L 177.7 120.7 L 168.4 119.6 L 159.1 118.7 L 150 118 L 141 117.6 L 132.3 117.5 L 123.8 117.6 L 115.8 118 L 108.1 118.6 L 100.9 119.6 L 94.3 120.7 L 88.3 122.1 L 82.9 123.7 L 78.2 125.5 L 74.2 127.6 L 70.9 129.8 L 68.4 132.2 L 66.7 134.7 L 65.8 137.4 L 65.8 140.2 L 66.5 143.1 L 68 146 L 70.3 149 L 73.4 152 L 77.2 155 L 81.8 158 L 87 160.9 L 92.9 163.8 L 99.4 166.6 L 106.5 169.3 L 114 171.8 L 122 174.2 L 130.4 176.4 L 139.1 178.4 L 148 180.3 L 157.1 181.9 L 166.3 183.3 L 175.6 184.4 L 184.9 185.3 L 194 186 L 203 186.4 L 211.7 186.5 L 220.2 186.4 L 228.2 186 L 235.9 185.4 L 243.1 184.4 L 249.7 183.3 L 255.7 181.9 L 261.1 180.3 L 265.8 178.5 L 269.8 176.4 L 273.1 174.2 L 275.6 171.8 L 277.3 169.3 L 278.2 166.6 L 278.2 163.8 L 277.5 160.9 L 276 158\" fill=\"var(--svg-plane-fill-a)\" stroke=\"var(--svg-u)\" stroke-width=\"1.9\"/><line x1=\"45.1\" y1=\"144.7\" x2=\"303\" y2=\"159.6\" stroke=\"var(--svg-axis)\" stroke-width=\"1.2\"/><polygon points=\"303,159.6 298.4,161.8 298.7,156.8\" fill=\"var(--svg-axis-arrow)\"/><text x=\"308\" y=\"164.6\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"start\" font-family=\"JetBrains Mono, monospace\">x</text><line x1=\"198.4\" y1=\"192.8\" x2=\"143\" y2=\"107.1\" stroke=\"var(--svg-axis)\" stroke-width=\"1.1\"/><polygon points=\"143,107.1 147.5,109.6 143.3,112.2\" fill=\"var(--svg-axis-arrow)\"/><text x=\"135\" y=\"110.1\" font-size=\"10.5\" fill=\"var(--svg-text-muted)\" text-anchor=\"end\" font-family=\"JetBrains Mono, monospace\">y</text><polygon points=\"121.1,173.9 87.7,122.3 87.7,47.8 121.1,99.5\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"0.9\" stroke-opacity=\"0.35\" stroke-dasharray=\"3 2\"/><polygon points=\"156.2,181.7 115,118.1 115,26.2 156.2,89.9\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"0.9\" stroke-opacity=\"0.35\" stroke-dasharray=\"3 2\"/><polygon points=\"247.6,183.7 210.8,126.9 210.8,45.1 247.6,101.8\" fill=\"none\" stroke=\"var(--svg-u)\" stroke-width=\"0.9\" stroke-opacity=\"0.35\" stroke-dasharray=\"3 2\"/><polygon points=\"214.4,186.5 224.8,187.1 224.8,91.1 214.4,90.5\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><polygon points=\"214.4,90.5 171.2,23.9 181.6,24.5 224.8,91.1\" fill=\"var(--svg-plane-fill-b)\" stroke=\"var(--svg-au)\" stroke-width=\"1.3\"/><polygon points=\"214.4,186.5 171.2,119.9 171.2,23.9 214.4,90.5\" fill=\"var(--svg-v)\" fill-opacity=\"0.22\" stroke=\"var(--svg-v)\" stroke-width=\"2\"/><line x1=\"214.4\" y1=\"186.5\" x2=\"171.2\" y2=\"119.9\" stroke=\"var(--svg-au)\" stroke-width=\"2.4\"/><text x=\"234.8\" y=\"138.5\" font-size=\"10.5\" fill=\"var(--svg-v)\" text-anchor=\"start\" font-weight=\"700\" font-family=\"JetBrains Mono, monospace\">A(x) = s²</text><text x=\"206.4\" y=\"142.5\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"end\" font-weight=\"700\" font-family=\"JetBrains Mono, monospace\">s = 2y</text><text x=\"219.6\" y=\"200.5\" font-size=\"10\" fill=\"var(--svg-au)\" text-anchor=\"middle\" font-weight=\"700\" font-family=\"JetBrains Mono, monospace\">dx</text><text x=\"116.4\" y=\"192.3\" font-size=\"10\" fill=\"var(--svg-u)\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\">x² + y² = r²</text><text x=\"180\" y=\"217\" font-size=\"10\" fill=\"var(--svg-text-muted)\" text-anchor=\"middle\">V = ∫₋ᵣʳ A(x) dx = ∫₋ᵣʳ (2y)² dx (lát cắt vuông)</text></svg>"
+        }
+      ],
       "examTips": [
         "**Nhớ hệ số thiết diện vuông góc đáy $x^2 + y^2 = R^2$:** Dây cung toàn phần là $s = 2y$, nên với tam giác đều cạnh $2y$ ta có $A(x) = \\frac{\\sqrt{3}}{4}(2y)^2 = \\sqrt{3}y^2 = \\sqrt{3}(R^2 - x^2)$."
       ],
@@ -112,7 +129,11 @@
   ],
   "comparisonTable": {
     "title": "Bảng đối chiếu nhanh: Lát cắt, Đĩa tròn & Vòng đệm",
-    "columns": ["Khái niệm", "Điều kiện / Bản chất", "Dấu hiệu nhận biết & Cách tìm khi thi"],
+    "columns": [
+      "Khái niệm",
+      "Điều kiện / Bản chất",
+      "Dấu hiệu nhận biết & Cách tìm khi thi"
+    ],
     "rows": [
       [
         "**Phương pháp Đĩa tròn**",

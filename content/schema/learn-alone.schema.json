@@ -216,6 +216,15 @@
         "finalAnswer": { "type": "string", "minLength": 1 }
       }
     },
+    "ExerciseDiagram": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "svg": { "type": "string" },
+        "assetPath": { "type": "string" },
+        "caption": { "type": "string" }
+      }
+    },
     "Exercise": {
       "type": "object",
       "required": ["id", "subjectId", "chapterId", "title", "problem", "solution", "isCompleted"],
@@ -226,6 +235,7 @@
         "title": { "type": "string", "minLength": 1 },
         "problem": { "type": "string", "minLength": 1 },
         "stem": { "type": "string" },
+        "diagram": { "$ref": "#/$defs/ExerciseDiagram" },
         "subQuestions": {
           "type": "array",
           "items": {
@@ -235,6 +245,7 @@
               "id": { "type": "string" },
               "label": { "type": "string", "minLength": 1 },
               "prompt": { "type": "string", "minLength": 1 },
+              "diagram": { "$ref": "#/$defs/ExerciseDiagram" },
               "hint": { "type": "string" },
               "solution": {
                 "oneOf": [

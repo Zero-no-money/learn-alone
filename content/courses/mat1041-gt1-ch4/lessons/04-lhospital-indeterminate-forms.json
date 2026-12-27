@@ -24,7 +24,7 @@
           "id": "b1-thm-lhospital",
           "type": "theorem",
           "title": "Định lý Quy tắc L'Hospital",
-          "markdown": "- **Điều kiện:** $f, g$ khả vi, $g'(x) \\ne 0$ quanh $a$ (trừ có thể tại $a$) và $\\lim_{x\\to a}\\frac{f}{g}$ có dạng **$0/0$** hoặc **$(\\pm\\infty)/(\\pm\\infty)$**.\n- **Công thức** (đúng cả giới hạn một phía và $x \\to \\pm\\infty$):\n\n$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\quad \\text{(nếu vế phải tồn tại hoặc } \\pm\\infty\\text{)}$$\n\n<details><summary>Xem chứng minh từ Định lý Cauchy (dạng 0/0)</summary>\n\nVới $f(a)=g(a)=0$, Cauchy trên $[a, x]$ cho $c$ giữa $a, x$ để $\\frac{f(x)}{g(x)} = \\frac{f(x)-f(a)}{g(x)-g(a)} = \\frac{f'(c)}{g'(c)}$. Khi $x \\to a \\implies c \\to a$.\n\n</details>",
+          "markdown": "- **Điều kiện:** $f, g$ khả vi, $g'(x) \\ne 0$ quanh $a$ (trừ có thể tại $a$) và $\\lim_{x\\to a}\\frac{f}{g}$ có dạng **$0/0$** hoặc **$(\\pm\\infty)/(\\pm\\infty)$**.\n- **Công thức** (đúng cả giới hạn một phía và $x \\to \\pm\\infty$):\n\n$$\\begin{aligned}\n&\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)} \\\\\n& \\text{(nếu vế phải tồn tại hoặc } \\pm\\infty\\text{)}\n\\end{aligned}$$\n\n<details><summary>Xem chứng minh từ Định lý Cauchy (dạng 0/0)</summary>\n\nVới $f(a)=g(a)=0$, Cauchy trên $[a, x]$ cho $c$ giữa $a, x$ để $\\frac{f(x)}{g(x)} = \\frac{f(x)-f(a)}{g(x)-g(a)} = \\frac{f'(c)}{g'(c)}$. Khi $x \\to a \\implies c \\to a$.\n\n</details>",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -40,7 +40,7 @@
           "id": "b1-ex-lhospital",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "Tính: (1) $I_1 = \\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2\\cos x}{x\\sin x}$; (2) $I_2 = \\lim_{x \\to 0^+} \\frac{\\arctan(2x)}{\\ln x}$.\n\n- **$I_1$ (dạng $0/0$ hai lần):**\n\n$$I_1 = \\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} \\stackrel{0/0}{=} \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} = \\frac{1+1+2}{2} = 2$$\n\n- **$I_2$:** Khi $x \\to 0^+$, dạng $\\frac{0}{-\\infty}$ (không bất định → **cấm** dùng L'Hospital) ⇒ $I_2 = 0$.",
+          "markdown": "Tính: (1) $I_1 = \\lim_{x \\to 0} \\frac{e^x + e^{-x} - 2\\cos x}{x\\sin x}$; (2) $I_2 = \\lim_{x \\to 0^+} \\frac{\\arctan(2x)}{\\ln x}$.\n\n- **$I_1$ (dạng $0/0$ hai lần):**\n\n$$\\begin{aligned}\nI_1 &= \\lim_{x\\to 0}\\frac{e^x - e^{-x} + 2\\sin x}{\\sin x + x\\cos x} \\stackrel{0/0}{=} \\lim_{x\\to 0}\\frac{e^x + e^{-x} + 2\\cos x}{2\\cos x - x\\sin x} \\\\\n&= \\frac{1+1+2}{2} = 2\n\\end{aligned}$$\n\n- **$I_2$:** Khi $x \\to 0^+$, dạng $\\frac{0}{-\\infty}$ (không bất định → **cấm** dùng L'Hospital) ⇒ $I_2 = 0$.",
           "sourceType": "slide",
           "slidePages": "internal"
         },
@@ -137,7 +137,7 @@
           "id": "b2-ex-7forms",
           "type": "example",
           "title": "Ví dụ đặc trưng",
-          "markdown": "Tính: (1) $A = \\lim_{x\\to 1}\\left(\\frac{x}{x-1} - \\frac{1}{\\ln x}\\right)$; (2) $B = \\lim_{x\\to 0^+}(4x+1)^{\\cot x}$.\n\n- **$A$ ($\\infty - \\infty$ → quy đồng):**\n\n$$A = \\lim_{x\\to 1}\\frac{x\\ln x - x + 1}{(x-1)\\ln x} \\stackrel{0/0}{=} \\lim_{x\\to 1}\\frac{\\ln x}{\\ln x + \\frac{x-1}{x}} = \\lim_{x\\to 1}\\frac{x\\ln x}{x\\ln x + x - 1} \\stackrel{0/0}{=} \\lim_{x\\to 1}\\frac{\\ln x + 1}{\\ln x + 2} = \\frac{1}{2}$$\n\n- **$B$ ($1^\\infty$ → logarit hóa):** $\\ln y = \\frac{\\ln(4x+1)}{\\tan x}$ ($0/0$ khi $x \\to 0^+$):\n\n$$L = \\lim_{x\\to 0^+}\\frac{4/(4x+1)}{\\sec^2 x} = 4 \\implies B = e^4$$",
+          "markdown": "Tính: (1) $A = \\lim_{x\\to 1}\\left(\\frac{x}{x-1} - \\frac{1}{\\ln x}\\right)$; (2) $B = \\lim_{x\\to 0^+}(4x+1)^{\\cot x}$.\n\n- **$A$ ($\\infty - \\infty$ → quy đồng):**\n\n$$\\begin{aligned}\nA &= \\lim_{x\\to 1}\\frac{x\\ln x - x + 1}{(x-1)\\ln x} \\stackrel{0/0}{=} \\lim_{x\\to 1}\\frac{\\ln x}{\\ln x + \\frac{x-1}{x}} \\\\\n&= \\lim_{x\\to 1}\\frac{x\\ln x}{x\\ln x + x - 1} \\stackrel{0/0}{=} \\lim_{x\\to 1}\\frac{\\ln x + 1}{\\ln x + 2} \\\\\n&= \\frac{1}{2}\n\\end{aligned}$$\n\n- **$B$ ($1^\\infty$ → logarit hóa):** $\\ln y = \\frac{\\ln(4x+1)}{\\tan x}$ ($0/0$ khi $x \\to 0^+$):\n\n$$L = \\lim_{x\\to 0^+}\\frac{4/(4x+1)}{\\sec^2 x} = 4 \\implies B = e^4$$",
           "sourceType": "slide",
           "slidePages": "internal"
         },
