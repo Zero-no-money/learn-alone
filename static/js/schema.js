@@ -466,6 +466,19 @@ export function solutionToMarkdown(raw) {
  * @param {Object} ex
  * @param {{ subjectId?: string, chapterId?: string }} [fallback]
  */
+function normalizeExerciseDiagram(diag) {
+  if (!diag || typeof diag !== "object" || Array.isArray(diag)) return null;
+  const svg = typeof diag.svg === "string" && diag.svg.trim().includes("<svg") ? diag.svg : "";
+  const assetPath = typeof diag.assetPath === "string" ? diag.assetPath.trim() : "";
+  if (!svg && !assetPath) return null;
+  return {
+    title: String(diag.title || "").trim(),
+    svg,
+    assetPath,
+    caption: String(diag.caption || "").trim(),
+  };
+}
+
 export function normalizeExercise(ex, fallback = {}) {
   const obj = ex && typeof ex === "object" ? ex : {};
   const normRawSol = (sol) =>
@@ -479,6 +492,7 @@ export function normalizeExercise(ex, fallback = {}) {
     title: String(obj.title || "Bài tập").trim(),
     problem: String(obj.problem || ""),
     stem: String(obj.stem || ""),
+    diagram: normalizeExerciseDiagram(obj.diagram),
     subQuestions: Array.isArray(obj.subQuestions)
       ? obj.subQuestions
           .filter((sq) => sq && typeof sq === "object")
@@ -486,6 +500,7 @@ export function normalizeExercise(ex, fallback = {}) {
             id: String(sq.id || `sub-${idx + 1}`).trim(),
             label: String(sq.label || `(${String.fromCharCode(97 + idx)})`).trim(),
             prompt: String(sq.prompt || "").trim(),
+            diagram: normalizeExerciseDiagram(sq.diagram),
             hint: String(sq.hint || "").trim(),
             solution: normRawSol(sq.solution),
           }))
