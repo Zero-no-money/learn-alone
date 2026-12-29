@@ -94,6 +94,8 @@ function setReadingProgressEnabled(enabled) {
 function setActiveNav(key) {
   document.querySelectorAll(".nav-link").forEach((el) => {
     el.classList.toggle("active", el.dataset.nav === key);
+    if (el.dataset.nav === key) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
   });
 }
 
@@ -175,6 +177,7 @@ async function route() {
       await renderExercisesView(app, {
         ...shared,
         viewMode,
+        practiceIds: params.getAll("practice"),
         subjectSlug,
         courseId,
       });

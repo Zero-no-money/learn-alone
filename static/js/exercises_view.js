@@ -6,6 +6,7 @@
  *   3. Chapter (#/exercises/course/:courseId): Exercises inside a Chapter (or clean Empty State)
  */
 
+import { getPracticeItems } from "./practice.js";
 import { api } from "./api.js";
 import { celebrate, touchStudyDay } from "./extras.js";
 import { icon } from "./icons.js";
@@ -47,24 +48,26 @@ function renderExerciseDiagramHtml(diag, fallbackTitle = "Minh họa hình học
     </div>`;
 }
 
-function renderStructuredSolutionHtml(rawSol) {
-  const { steps, finalAnswer } = normalizeSolution(rawSol);
-  if (!steps.length && !finalAnswer) return "";
+function renderStepHtml(step, idx) {
+  return `
+    <li class="ex-sol-step">
+      <div class="ex-sol-step-head">
+        <span class="ex-sol-step-num">Bước ${idx + 1}.</span>
+        ${step.stepTitle ? `<span class="ex-sol-step-title">${renderInlineMarkdown(step.stepTitle)}</span>` : ""}
+      </div>
+      <div class="ex-sol-step-body md-body">${renderMarkdownHtml(step.content)}</div>
+    </li>`;
+}
 
-  const stepsHtml = steps
-    .map(
-      (step, idx) => `
-        <li class="ex-sol-step">
-          <div class="ex-sol-step-head">
-            <span class="ex-sol-step-num">Bước ${idx + 1}.</span>
-            ${step.stepTitle ? `<span class="ex-sol-step-title">${renderInlineMarkdown(step.stepTitle)}</span>` : ""}
-          </div>
-          <div class="ex-sol-step-body md-body">${renderMarkdownHtml(step.content)}</div>
-        </li>`
-    )
-    .join("");
+// A page is one step or the final answer. Only typeset the page in view.
+export function renderStructuredSolutionHtml({ steps, finalAnswer }, page) {
+  const full = page === "full";
+  if (page === undefined || (!steps.length && !finalAnswer)) return "";
+  const stepsHtml = full
+    ? steps.map(renderStepHtml).join("")
+    : steps[page] ? renderStepHtml(steps[page], page) : "";
 
-  const finalHtml = finalAnswer
+  const finalHtml = finalAnswer && (full || page === steps.length)
     ? `
       <div class="ex-final-answer-box">
         <div class="ex-final-answer-label">${icon("checkCircle")} <span>Đáp số</span></div>
@@ -72,15 +75,38 @@ function renderStructuredSolutionHtml(rawSol) {
       </div>`
     : "";
 
-  return `<div class="ex-sol-structured">
+  const content = `<div class="ex-sol-structured">
     ${stepsHtml ? `<ol class="ex-sol-steps">${stepsHtml}</ol>` : ""}
     ${finalHtml}
   </div>`;
+  if (full) return content;
+
+  const count = steps.length + Number(Boolean(finalAnswer));
+  const last = page === count - 1;
+  const nextLabel = last ? "Làm lại" : page + 1 === steps.length ? "Đáp số" : "Tiếp";
+  return `
+    <div class="ex-guide">
+      <div class="ex-guide-bar">
+        <div class="ex-guide-meter">
+          <span>${page === steps.length ? "Đáp số" : `Bước ${page + 1}/${steps.length}`}</span>
+          <span class="ex-guide-track" aria-hidden="true">
+            ${steps.map((_, i) => `<i class="${i <= page ? "is-revealed" : ""}"></i>`).join("")}
+          </span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-xs" data-guide-back title="Bước trước (←)" ${page === 0 ? "disabled" : ""}>
+          ${icon("arrowLeft")} Trước
+        </button>
+        <button type="button" class="btn btn-primary btn-xs" data-guide-next title="${last ? "Làm lại từ đầu" : "Xem tiếp (→)"}">
+          ${nextLabel} ${icon(last ? "refresh" : "chevronRight")}
+        </button>
+      </div>
+      ${content}
+    </div>`;
 }
 
 export async function renderExercisesView(
   root,
-  { viewMode = "hub", subjectSlug = "", courseId = "", showToast, refreshMistakeBadge }
+  { viewMode = "hub", practiceIds = [], subjectSlug = "", courseId = "", showToast, refreshMistakeBadge }
 ) {
   try {
     const { courses } = await api.listCourses();
@@ -304,8 +330,10 @@ export async function renderExercisesView(
         .catch(() => ({ subjectId: ownerSubject.slug, chapterId: chapter.id, exercises: [], pinnedIds: [] }));
     }
 
-    const openSolutions = new Set();
-    const openSubSolutions = new Set();
+    // Preserve each question's view across filters, completion and chapter repaints.
+    const practice = getPracticeItems(pkg.exercises, practiceIds);
+    let current = Math.max(0, practice.findIndex(ex => !ex.isCompleted));
+    const solutionPages = new Map(); // key → "full" | zero-based page, absent when closed
     const collapsedParts = new Set();
     const collapsedCards = new Set();
     let partsInitialized = false;
@@ -323,23 +351,13 @@ export async function renderExercisesView(
       return { key: "", title: "" };
     };
 
-    const hydrateLazySlot = (panelEl, solutionData) => {
-      if (!panelEl || !solutionData) return;
-      const slot = panelEl.querySelector(".ex-lazy-slot");
-      if (!slot || slot.dataset.rendered === "1") return;
-      slot.innerHTML = renderStructuredSolutionHtml(solutionData);
-      enhanceKatexBoxes(slot);
-      slot.dataset.rendered = "1";
-    };
-
     const paintChapter = () => {
       const allEx = pkg.exercises || [];
       const total = allEx.length;
       const done = allEx.filter((e) => e.isCompleted).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-      const subSolutionMap = new Map();
-      const singleSolutionMap = new Map();
+      const solutions = new Map();
 
       const partMap = new Map();
       allEx.forEach((ex) => {
@@ -450,7 +468,7 @@ export async function renderExercisesView(
           <div class="ex-chapter-empty-box">
             <div class="ex-chapter-empty-icon" aria-hidden="true">${icon("checkSquare")}</div>
             <h2>Chương này chưa có bài tập nào</h2>
-            <p>Gửi file PDF chỉ chứa bài tập cho chương này qua nút <strong>+ New</strong>; AI sẽ tự động bóc tách toàn bộ câu hỏi, tự giải chi tiết từng bước chuẩn KaTeX và nạp vào đúng chương này (không trộn vào bài học lý thuyết).</p>
+            <p>Gửi file PDF chỉ chứa bài tập cho chương này qua nút <strong>+ Thêm học liệu</strong>; AI sẽ tự động bóc tách toàn bộ câu hỏi, tự giải chi tiết từng bước chuẩn KaTeX và nạp vào đúng chương này (không trộn vào bài học lý thuyết).</p>
             <div class="ex-chapter-empty-actions">
               <button type="button" id="ex-empty-import-btn" class="btn btn-primary btn-sm">
                 ${icon("plus")} <span>Nạp file bài tập cho chương này</span>
@@ -483,20 +501,53 @@ export async function renderExercisesView(
         return true;
       });
 
+      const solutionLabel = (label, full) =>
+        `${full ? "Ẩn" : "Xem"} lời giải ${label ? `ý ${label}` : "chi tiết"}`;
+
+      const renderSolution = (key, raw, parentKey = "", label = "") => {
+        const sol = normalizeSolution(raw);
+        solutions.set(key, sol);
+        const page = solutionPages.get(key);
+        const full = page === "full";
+        const guided = Number.isInteger(page);
+        const open = full || guided;
+        const canGuide = sol.steps.length + Number(Boolean(sol.finalAnswer)) > 1;
+        const attrs = parentKey
+          ? `data-subq-key="${escapeHtml(key)}" data-subq-label="${escapeHtml(label)}" data-parent-key="${escapeHtml(parentKey)}"`
+          : `data-key="${escapeHtml(key)}"`;
+        const buttons = `
+          <button type="button" data-solution-full ${attrs}
+                  class="btn btn-xs ${parentKey ? "btn-ghost btn-subq-sol" : "btn-primary btn-ex-solution"} ${full ? "is-open" : ""}"
+                  aria-expanded="${full}">
+            ${icon("fileText")} <span>${escapeHtml(solutionLabel(label, full))}</span>
+          </button>
+          ${canGuide ? `
+            <button type="button" class="btn btn-xs btn-guide" aria-expanded="${guided}"
+                    title="Mở từng bước, dùng ← → để chuyển bước và Esc để ẩn">
+              ${icon("listOrdered")} <span>${guided ? "Ẩn từng bước" : "Từng bước"}</span>
+            </button>` : ""}`;
+        const panel = `
+          <div class="ex-collapse ${open ? "is-open" : ""}" ${open ? "" : "inert"}
+               ${parentKey ? "data-subq-panel" : "data-sol-panel"}="${escapeHtml(key)}">
+            <div class="ex-collapse-inner">
+              <div class="ex-solution-box ${parentKey ? "ex-subq-solution-box" : ""}">
+                <div class="ex-lazy-slot" aria-live="polite">${renderStructuredSolutionHtml(sol, page)}</div>
+              </div>
+            </div>
+          </div>`;
+        return { buttons, panel };
+      };
+
       const renderExerciseCard = (ex) => {
         const key = `${chapter.id}::${ex.id}`;
         const rp = resolveExercisePart(ex);
-        const isSolOpen = openSolutions.has(key);
         const isCardCollapsed = collapsedCards.has(key);
         const dMeta = DIFF_META[ex.difficulty] || DIFF_META.application;
 
         const subQs = Array.isArray(ex.subQuestions) ? ex.subQuestions : [];
         const hasSubQs = subQs.length > 0;
-        const allSubsOpen = hasSubQs && subQs.every((sq) => openSubSolutions.has(`${key}::${sq.id}`));
-
-        if (!hasSubQs && ex.solution) {
-          singleSolutionMap.set(key, ex.solution);
-        }
+        const allSubsOpen = hasSubQs && subQs.every((sq) => solutionPages.get(`${key}::${sq.id}`) === "full");
+        const single = hasSubQs ? null : renderSolution(key, ex.solution);
 
         const bodyHtml = hasSubQs
           ? `
@@ -506,8 +557,7 @@ export async function renderExercisesView(
               ${subQs
                 .map((sq) => {
                   const subKey = `${key}::${sq.id}`;
-                  subSolutionMap.set(subKey, sq.solution);
-                  const isSubOpen = openSubSolutions.has(subKey);
+                  const sub = renderSolution(subKey, sq.solution, key, sq.label);
                   return `
                     <div class="ex-subq-item" data-subq-key="${escapeHtml(subKey)}">
                       <div class="ex-subq-head">
@@ -515,23 +565,8 @@ export async function renderExercisesView(
                         <div class="ex-subq-prompt md-body">${renderMarkdownHtml(sq.prompt)}</div>
                       </div>
                       ${renderExerciseDiagramHtml(sq.diagram, `${ex.title} ${sq.label}`)}
-                      <div class="ex-subq-actions">
-                        <button type="button"
-                                class="btn btn-ghost btn-xs btn-subq-sol ${isSubOpen ? "is-open" : ""}"
-                                data-subq-key="${escapeHtml(subKey)}"
-                                data-subq-label="${escapeHtml(sq.label)}"
-                                data-parent-key="${escapeHtml(key)}"
-                                aria-expanded="${isSubOpen ? "true" : "false"}">
-                          ${icon("fileText")} <span>${isSubOpen ? `Ẩn lời giải ý ${escapeHtml(sq.label)}` : `Xem lời giải ý ${escapeHtml(sq.label)}`}</span>
-                        </button>
-                      </div>
-                      <div class="ex-collapse ${isSubOpen ? "is-open" : ""}" data-subq-panel="${escapeHtml(subKey)}">
-                        <div class="ex-collapse-inner">
-                          <div class="ex-solution-box ex-subq-solution-box">
-                            <div class="ex-lazy-slot" data-rendered="${isSubOpen ? "1" : "0"}">${isSubOpen ? renderStructuredSolutionHtml(sq.solution) : ""}</div>
-                          </div>
-                        </div>
-                      </div>
+                      <div class="ex-subq-actions">${sub.buttons}</div>
+                      ${sub.panel}
                     </div>`;
                 })
                 .join("")}
@@ -546,22 +581,7 @@ export async function renderExercisesView(
                      aria-expanded="${allSubsOpen ? "true" : "false"}">
                ${icon("fileText")} <span>${allSubsOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${subQs.length} ý)`}</span>
              </button>`
-          : `<button type="button"
-                     class="btn btn-primary btn-xs btn-ex-solution ${isSolOpen ? "is-open" : ""}"
-                     data-key="${escapeHtml(key)}"
-                     aria-expanded="${isSolOpen ? "true" : "false"}">
-               ${icon("fileText")} <span>${isSolOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết"}</span>
-             </button>`;
-
-        const bottomSolHtml = hasSubQs
-          ? ""
-          : `<div class="ex-collapse ${isSolOpen ? "is-open" : ""}" data-sol-panel="${escapeHtml(key)}">
-               <div class="ex-collapse-inner">
-                 <div class="ex-solution-box">
-                   <div class="ex-lazy-slot" data-rendered="${isSolOpen ? "1" : "0"}">${isSolOpen ? renderStructuredSolutionHtml(ex.solution) : ""}</div>
-                 </div>
-               </div>
-             </div>`;
+          : single.buttons;
 
         return `
           <article class="card exercise-card ${ex.isCompleted ? "is-completed" : ""} ${isCardCollapsed ? "is-card-collapsed" : ""}"
@@ -621,13 +641,15 @@ export async function renderExercisesView(
                 }
               </div>
 
-              ${bottomSolHtml}
+              ${single?.panel || ""}
             </div>
           </article>`;
       };
 
       let cardsHtml = "";
-      if (!filteredEx.length) {
+      if (practice.length) {
+        cardsHtml = renderExerciseCard(practice[current]);
+      } else if (!filteredEx.length) {
         cardsHtml = `<div class="empty-box">Không có bài tập nào khớp bộ lọc trạng thái trong chương này.</div>`;
       } else if (hasMultipleParts && partFilter === "all") {
         const grouped = new Map();
@@ -663,10 +685,45 @@ export async function renderExercisesView(
         cardsHtml = filteredEx.map(renderExerciseCard).join("");
       }
 
+      const quickDone = practice.filter(ex => ex.isCompleted).length;
+      const quickHeader = practice.length ? `
+        <section class="practice-header">
+          <a href="#/exercises/course/${encodeURIComponent(chapter.id)}">${icon("arrowLeft")} Tất cả bài tập chương này</a>
+          <div class="practice-title">
+            <h1>Luyện nhanh</h1>
+            <span>${escapeHtml(ownerSubject.title)} · ${escapeHtml(chapter.chapterTitle)}</span>
+          </div>
+          <div class="practice-controls">
+            <nav aria-label="Chọn câu luyện tập">
+              ${practice.map((ex, i) => `<button type="button" data-question="${i}"
+                aria-label="Câu ${i+1}${ex.isCompleted ? ", đã làm" : ""}"
+                ${i === current ? 'aria-current="step"' : ""} class="${ex.isCompleted ? "solved" : ""}">
+                  ${i+1}${ex.isCompleted ? icon("check") : ""}
+                </button>`).join("")}
+            </nav>
+            <span role="status">Đã làm ${quickDone}/${practice.length} câu</span>
+          </div>
+        </section>` : "";
+      const destination = current + 1 < practice.length ? current + 1 : practice.findIndex(ex => !ex.isCompleted);
+      const quickFooter = practice.length ? `<div class="practice-footer">
+          ${current > 0 ? `<button type="button" class="btn btn-secondary" data-question="${current-1}">${icon("arrowLeft")} Câu trước</button>` : ""}
+          ${destination >= 0 && destination !== current
+            ? `<button type="button" class="btn btn-primary" data-question="${destination}">${destination > current ? "Câu tiếp" : "Câu chưa làm"} ${icon("arrowRight")}</button>`
+            : `<a class="btn btn-primary" href="#/">Về trang chủ ${icon("arrowRight")}</a>`}
+        </div>` : "";
       root.innerHTML = `<div class="page-enter">
-        ${headerHtml}
+        ${quickHeader || headerHtml}
         <div class="ex-cards-stack">${cardsHtml}</div>
+        ${quickFooter}
       </div>`;
+      root.querySelectorAll("[data-question]").forEach(button => {
+        button.addEventListener("click", () => {
+          current = Number(button.dataset.question);
+          paintChapter();
+          root.querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
+          window.scrollTo(0, 0);
+        });
+      });
 
       enhanceKatexBoxes(root);
 
@@ -749,89 +806,92 @@ export async function renderExercisesView(
         });
       });
 
-      const syncAllToggleBtn = (parentKey) => {
-        const allBtn = root.querySelector(`.btn-ex-solution-all[data-key="${CSS.escape(parentKey)}"]`);
-        if (!allBtn) return;
-        const subBtns = Array.from(root.querySelectorAll(`.btn-subq-sol[data-parent-key="${CSS.escape(parentKey)}"]`));
-        const allOpen = subBtns.length > 0 && subBtns.every((b) => openSubSolutions.has(b.dataset.subqKey));
-        allBtn.classList.toggle("is-open", allOpen);
-        allBtn.setAttribute("aria-expanded", String(allOpen));
-        const span = allBtn.querySelector("span");
-        if (span) {
-          span.textContent = allOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${allBtn.dataset.subCount || subBtns.length} ý)`;
+      const setSolution = (fullBtn, page, back = false) => {
+        const key = fullBtn.dataset.subqKey || fullBtn.dataset.key;
+        const item = fullBtn.closest(".ex-subq-item, .exercise-card");
+        const guideBtn = item.querySelector(".btn-guide");
+        const panel = item.querySelector(".ex-collapse");
+        const slot = panel.querySelector(".ex-lazy-slot");
+        const full = page === "full";
+        const guided = Number.isInteger(page);
+        const open = full || guided;
+        if (open) solutionPages.set(key, page);
+        else solutionPages.delete(key);
+
+        fullBtn.classList.toggle("is-open", full);
+        fullBtn.setAttribute("aria-expanded", String(full));
+        fullBtn.querySelector("span").textContent = solutionLabel(fullBtn.dataset.subqLabel, full);
+        if (guideBtn) {
+          guideBtn.setAttribute("aria-expanded", String(guided));
+          guideBtn.querySelector("span").textContent = guided ? "Ẩn từng bước" : "Từng bước";
+        }
+
+        panel.classList.toggle("is-open", open);
+        panel.inert = !open;
+        if (!open) return;
+        // Reuse the full solution on reopen. Never insert future pages in guided mode.
+        if (!full || !slot.querySelector(".ex-sol-structured") || slot.querySelector(".ex-guide")) {
+          slot.innerHTML = renderStructuredSolutionHtml(solutions.get(key), page);
+          enhanceKatexBoxes(slot);
+        } else {
+          requestAnimationFrame(() => fitKatexBoxesIn(panel));
+        }
+        if (guided) {
+          const focus = back && page > 0 ? "[data-guide-back]" : "[data-guide-next]";
+          slot.querySelector(focus).focus({ preventScroll: true });
         }
       };
 
-      root.querySelectorAll(".btn-subq-sol").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const subKey = btn.dataset.subqKey;
-          const label = btn.dataset.subqLabel || "";
-          const parentKey = btn.dataset.parentKey || "";
-          const panel = root.querySelector(`.ex-collapse[data-subq-panel="${CSS.escape(subKey)}"]`);
-          const nowOpen = !openSubSolutions.has(subKey);
-          if (nowOpen) {
-            openSubSolutions.add(subKey);
-            hydrateLazySlot(panel, subSolutionMap.get(subKey) || "", false);
-            requestAnimationFrame(() => fitKatexBoxesIn(panel));
-            setTimeout(() => fitKatexBoxesIn(panel), 260);
-          } else {
-            openSubSolutions.delete(subKey);
-          }
-          panel?.classList.toggle("is-open", nowOpen);
-          btn.classList.toggle("is-open", nowOpen);
-          btn.setAttribute("aria-expanded", String(nowOpen));
-          const span = btn.querySelector("span");
-          if (span) span.textContent = nowOpen ? `Ẩn lời giải ý ${label}` : `Xem lời giải ý ${label}`;
-          if (parentKey) syncAllToggleBtn(parentKey);
-        });
+      const syncAllToggle = (btn, allOpen) => {
+        btn.classList.toggle("is-open", allOpen);
+        btn.setAttribute("aria-expanded", String(allOpen));
+        btn.querySelector("span").textContent = allOpen ? "Ẩn tất cả lời giải" : `Xem tất cả lời giải (${btn.dataset.subCount} ý)`;
+      };
+
+      const stack = root.querySelector(".ex-cards-stack");
+      stack.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-solution-full], .btn-ex-solution-all, .btn-guide, [data-guide-next], [data-guide-back]");
+        if (!btn) return;
+        const card = btn.closest(".exercise-card");
+        const allBtn = card.querySelector(".btn-ex-solution-all");
+        if (btn === allBtn) {
+          const open = btn.getAttribute("aria-expanded") !== "true";
+          card.querySelectorAll(".btn-subq-sol").forEach((sub) => setSolution(sub, open ? "full" : undefined));
+          syncAllToggle(btn, open);
+          return;
+        }
+
+        const item = btn.closest(".ex-subq-item, .exercise-card");
+        const fullBtn = item.querySelector("[data-solution-full]");
+        const key = fullBtn.dataset.subqKey || fullBtn.dataset.key;
+        const page = solutionPages.get(key);
+        if (btn === fullBtn) {
+          setSolution(fullBtn, page === "full" ? undefined : "full");
+        } else if (btn.matches(".btn-guide")) {
+          setSolution(fullBtn, Number.isInteger(page) ? undefined : 0);
+        } else {
+          const { steps, finalAnswer } = solutions.get(key);
+          const count = steps.length + Number(Boolean(finalAnswer));
+          const back = btn.matches("[data-guide-back]");
+          setSolution(fullBtn, back ? Math.max(0, page - 1) : (page + 1) % count, back);
+          return;
+        }
+        if (allBtn) syncAllToggle(allBtn, !card.querySelector('.btn-subq-sol[aria-expanded="false"]'));
       });
 
-      root.querySelectorAll(".btn-ex-solution-all").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const parentKey = btn.dataset.key || "";
-          const subBtns = Array.from(root.querySelectorAll(`.btn-subq-sol[data-parent-key="${CSS.escape(parentKey)}"]`));
-          const nextOpen = !subBtns.every((b) => openSubSolutions.has(b.dataset.subqKey));
-          subBtns.forEach((sb) => {
-            const sk = sb.dataset.subqKey;
-            const lbl = sb.dataset.subqLabel || "";
-            const panel = root.querySelector(`.ex-collapse[data-subq-panel="${CSS.escape(sk)}"]`);
-            if (nextOpen) {
-              openSubSolutions.add(sk);
-              hydrateLazySlot(panel, subSolutionMap.get(sk) || "", false);
-              requestAnimationFrame(() => fitKatexBoxesIn(panel));
-              setTimeout(() => fitKatexBoxesIn(panel), 260);
-            } else {
-              openSubSolutions.delete(sk);
-            }
-            panel?.classList.toggle("is-open", nextOpen);
-            sb.classList.toggle("is-open", nextOpen);
-            sb.setAttribute("aria-expanded", String(nextOpen));
-            const sSpan = sb.querySelector("span");
-            if (sSpan) sSpan.textContent = nextOpen ? `Ẩn lời giải ý ${lbl}` : `Xem lời giải ý ${lbl}`;
-          });
-          syncAllToggleBtn(parentKey);
-        });
-      });
-
-      root.querySelectorAll(".btn-ex-solution").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.key;
-          const panel = root.querySelector(`.ex-collapse[data-sol-panel="${CSS.escape(key)}"]`);
-          const nowOpen = !openSolutions.has(key);
-          if (nowOpen) {
-            openSolutions.add(key);
-            hydrateLazySlot(panel, singleSolutionMap.get(key) || "", false);
-            requestAnimationFrame(() => fitKatexBoxesIn(panel));
-            setTimeout(() => fitKatexBoxesIn(panel), 260);
-          } else {
-            openSolutions.delete(key);
-          }
-          panel?.classList.toggle("is-open", nowOpen);
-          btn.classList.toggle("is-open", nowOpen);
-          btn.setAttribute("aria-expanded", String(nowOpen));
-          const span = btn.querySelector("span");
-          if (span) span.textContent = nowOpen ? "Ẩn lời giải chi tiết" : "Xem lời giải chi tiết";
-        });
+      stack.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const bar = event.target.closest(".ex-guide-bar");
+        if (!bar) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          const toggle = bar.closest(".ex-subq-item, .exercise-card").querySelector(".btn-guide");
+          toggle.click();
+          toggle.focus({ preventScroll: true });
+        } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          bar.querySelector(event.key === "ArrowRight" ? "[data-guide-next]" : "[data-guide-back]").click();
+        }
       });
 
       root.querySelectorAll(".btn-ex-done").forEach((btn) => {
@@ -850,9 +910,11 @@ export async function renderExercisesView(
           if (nextDone && pkg.exercises.length > 0 && doneCnt === pkg.exercises.length) {
             celebrate("Xuất sắc! Bạn đã hoàn thành 100% bài tập của chương này!");
           } else if (nextDone) {
-            showToast("Đã lưu hoàn thành bài tập.");
+            const finished = practice.length && practice.every(ex => ex.isCompleted);
+            showToast(finished ? "Đã hoàn thành lượt luyện nhanh!" : "Đã lưu hoàn thành bài tập.");
           }
           paintChapter();
+          if (practice.length) root.querySelector(".btn-ex-done")?.focus({ preventScroll: true });
         });
       });
 

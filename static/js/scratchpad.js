@@ -22,6 +22,17 @@ export function initFloatingScratchpad() {
   fab.innerHTML = `${icon("edit3")} <span>Nháp nhanh</span>`;
   document.body.appendChild(fab);
 
+  // The lesson reader replaces the main navigation and keeps the floating version.
+  const shortcut = document.createElement("button");
+  shortcut.type = "button";
+  shortcut.className = "icon-btn scratchpad-shortcut";
+  shortcut.title = "Nháp nhanh";
+  shortcut.setAttribute("aria-label", "Nháp nhanh");
+  shortcut.setAttribute("aria-expanded", "false");
+  shortcut.setAttribute("aria-controls", "scratchpad-panel");
+  shortcut.innerHTML = icon("edit3");
+  document.querySelector(".topnav #btn-open-settings")?.before(shortcut);
+
   const panel = document.createElement("aside");
   panel.id = "scratchpad-panel";
   panel.setAttribute("data-lenis-prevent", "true");
@@ -110,15 +121,16 @@ export function initFloatingScratchpad() {
     panel.classList.toggle("is-open", open);
     panel.setAttribute("aria-hidden", String(!open));
     fab.classList.toggle("is-active", open);
+    shortcut.setAttribute("aria-expanded", String(open));
     if (open) {
       panel.classList.remove("is-minimized");
       setTimeout(() => textarea?.focus(), 90);
     }
   };
 
-  fab.addEventListener("click", () => {
-    setOpen(!panel.classList.contains("is-open"));
-  });
+  const toggle = () => setOpen(!panel.classList.contains("is-open"));
+  fab.addEventListener("click", toggle);
+  shortcut.addEventListener("click", toggle);
   closeBtn?.addEventListener("click", () => setOpen(false));
   minBtn?.addEventListener("click", () => {
     panel.classList.toggle("is-minimized");

@@ -3,6 +3,9 @@
 Nền tảng tự học và luyện thi chuẩn đại học chạy **100% Static trên trình duyệt** (không cần server cục bộ hay API key ngoài), tối ưu cho GitHub Pages.
 
 ## Tính năng nổi bật
+- **Học tiếp** mở lại bài và mục vừa xem. Mở **Các chương** trong mỗi môn để chọn bài học hoặc bài tập.
+- **Luyện 5 câu** chọn tối đa 5 câu chưa làm trong chương đang học. Bấm **Đã làm xong** để lưu tiến độ. Nếu đã làm hết chương, bạn có thể ôn lại.
+- **Từng bước** mở lần lượt từng phần lời giải. Dùng ← và → để chuyển bước, Esc để đóng hoặc bấm **Xem lời giải** để đọc toàn bộ.
 - **Bố cục bài học 4 khối rõ ràng:** Cốt lõi & Công thức (KaTeX + nút Copy LaTeX), Thuật toán giải nhanh từng bước, Ví dụ đặc trưng tương tác (Active Recall ẩn/hiện gợi ý & lời giải + đổi số luyện thêm), Bẫy hay gặp (ghim trực tiếp vào Sổ lỗi sai).
 - **Minh họa hình học SVG tương tác:** Đồng bộ chế độ Sáng/Tối, thanh trượt trị riêng $\lambda$ co giãn/đảo chiều vector $A\mathbf{u} = \lambda\mathbf{u}$ theo thời gian thực.
 - **Tối ưu hóa ôn thi:**

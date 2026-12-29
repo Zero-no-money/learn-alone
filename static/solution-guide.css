@@ -1,0 +1,93 @@
+/* Guided practice shares the existing frame, math styles and light/dark tokens. */
+.exercise-card .btn-guide {
+  color: var(--ink-primary);
+  background: var(--accent-soft);
+  border-radius: 6px;
+}
+
+.exercise-card .btn-guide:hover,
+.exercise-card .btn-guide[aria-expanded="true"] {
+  border-color: currentColor;
+}
+
+.exercise-card :is(.btn-guide, .ex-guide-bar button):focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.ex-solution-box:has(.ex-guide) {
+  border-left-color: var(--accent);
+}
+
+.ex-guide-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.ex-guide-meter {
+  display: flex;
+  align-items: center;
+  flex: 1 1 140px;
+  gap: 12px;
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ex-guide-track {
+  display: flex;
+  flex: 1 1 auto;
+  max-width: 180px;
+  gap: 3px;
+}
+
+.ex-guide-track i {
+  height: 5px;
+  border-radius: 6px;
+  flex: 1;
+  background: var(--border-strong);
+}
+
+.ex-guide-track .is-revealed {
+  background: var(--accent);
+}
+
+.ex-guide-bar .btn {
+  min-width: 84px;
+  min-height: 32px;
+}
+
+.ex-guide .ex-sol-step:last-child {
+  padding-bottom: 0;
+}
+
+/* The page counter in the toolbar already identifies the current step. */
+.ex-guide .ex-sol-step-num,
+.ex-guide .ex-sol-step-head:not(:has(.ex-sol-step-title)) {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .ex-guide-meter {
+    flex-basis: 100%;
+  }
+
+  .ex-guide-track {
+    max-width: none;
+  }
+
+  .ex-guide-bar .btn {
+    flex: 1;
+  }
+
+  .exercise-card :is(.btn-guide, .btn-subq-sol, .btn-ex-solution, .ex-guide-bar .btn) {
+    min-height: 38px;
+  }
+}
